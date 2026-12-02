@@ -10,11 +10,11 @@
 // public/voice/<언어>/<짧은 이름>.mp3 로 저장한 뒤, src/data/voice/<언어>.json 에 '문장 → 파일' 을 적는다.
 // 목록에서 빠진 문장의 파일은 지운다 (문장을 고치면 새로 녹음).
 // 필요한 것: ffmpeg, 인터넷, ElevenLabs API 키 (크레딧이 든다: 1글자에 약 1크레딧)
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { trimVoice } from './trim.mjs';
 
 const VOICES = { ko: 'XfOUWwmaVeeoarsTYigF' }; // 루루: Ajin (밝고 부드러운 목소리)
 const MODEL = process.env.VOICE_MODEL || 'eleven_v3';
@@ -50,10 +50,8 @@ async function record(text) {
   const raw = join(tmpdir(), `voice-${process.pid}-${Math.random().toString(36).slice(2)}.mp3`);
   writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
   const file = fileFor(text);
-  // 앞뒤 빈 소리 자르기, 크기 맞추기 (말소리 기준 -16 LUFS 근처), 모노 24kHz 48kbps (작고 또렷하게)
-  execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', raw,
-    '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_duration=0.12,areverse,loudnorm=I=-16:TP=-2:LRA=11',
-    '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '48k', join(outDir, file)]);
+  // 앞뒤 빈 소리 자르기, 크기 맞추기 (말소리 기준 -16 LUFS 근처), 모노 24kHz 48kbps (작고 또렷하게): trim.mjs
+  trimVoice(raw, join(outDir, file));
   rmSync(raw, { force: true });
   manifest[text] = file;
 }

@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { trimVoice } from './trim.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => {
@@ -103,10 +104,8 @@ for (const { no, text } of list) {
     continue;
   }
   const file = `${createHash('sha1').update(`web|${text}|${readFileSync(src).length}`).digest('hex').slice(0, 12)}.mp3`;
-  // 앞뒤 빈 소리 자르기 (끝쪽은 숨소리·딸깍 소리처럼 0.12초보다 짧은 소리도 함께 자른다), 크기 맞추기, 모노 24kHz 48kbps (record.mjs 와 같게)
-  execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', src,
-    '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_duration=0.12,areverse,loudnorm=I=-16:TP=-2:LRA=11',
-    '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '48k', join(outDir, file)]);
+  // 앞뒤 빈 소리 자르기, 크기 맞추기, 모노 24kHz 48kbps: trim.mjs (record.mjs 와 같게)
+  trimVoice(src, join(outDir, file));
   manifest[text] = file;
   added++;
 }
