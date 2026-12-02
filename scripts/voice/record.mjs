@@ -52,7 +52,7 @@ async function record(text) {
   const file = fileFor(text);
   // 앞뒤 빈 소리 자르기, 크기 맞추기 (말소리 기준 -16 LUFS 근처), 모노 24kHz 48kbps (작고 또렷하게)
   execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', raw,
-    '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-2:LRA=11',
+    '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_duration=0.12,areverse,loudnorm=I=-16:TP=-2:LRA=11',
     '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '48k', join(outDir, file)]);
   rmSync(raw, { force: true });
   manifest[text] = file;
