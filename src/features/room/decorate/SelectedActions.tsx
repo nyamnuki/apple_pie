@@ -17,7 +17,7 @@ interface Props {
 
 // 방의 가구를 골랐을 때 나오는 버튼들: 옮기기 / 돌리기 / 치우기 / 다 했어요
 export default function SelectedActions({ def, onMove, onTurn, onPutAway, onDone, tint = 0, onTint }: Props) {
-  const { t, tKey } = useI18n();
+  const { t, tKey, formatNumber } = useI18n();
   return (
     <div className="flex flex-col gap-3">
       {/* 지금 고른 물건: 그림 + 이름 (방에서도 화살표로 가리킨다) */}
@@ -37,7 +37,7 @@ export default function SelectedActions({ def, onMove, onTurn, onPutAway, onDone
               type="button"
               role="radio"
               aria-checked={tint === n}
-              aria-label={t('decorate.paintOption', { n: n + 1 })}
+              aria-label={t('decorate.paintOption', { n: formatNumber(n + 1) })}
               onClick={() => onTint(n)}
               className={`flex h-[64px] w-[64px] items-center justify-center rounded-2xl bg-cream shadow-pop-sm ring-4 ${tint === n ? 'ring-wood' : 'ring-transparent'}`}
             >

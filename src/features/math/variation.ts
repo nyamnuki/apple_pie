@@ -256,9 +256,11 @@ export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', b
         const remove = int(rng, Math.max(2, (start % 10) + 1), Math.min(19, start - 2)); // 아래 십의 자리로 내려가도록 (문장이 '{remove} fly away' 라 2 이상)
         return { ...scene, start, remove };
       }
-      // 13~19 에서 빼서 10 아래로 (빼는 수는 4 이상)
+      // 13~19 에서 빼서 10 아래로 (빼는 수는 4 이상). 19 에서는 한 자리(9)만 빼면 10 이 되므로 10 을 뺀다.
+      // 위·아래를 뒤집힌 채로 int 에 넘기지 않는다 (span 이 0 이라 우연히 아래값만 나오던 것).
       const start = int(rng, 13, 19);
-      const remove = int(rng, Math.max(4, start - 9), Math.min(9, start - 2));
+      const atLeast = Math.max(4, start - 9);
+      const remove = int(rng, atLeast, Math.max(atLeast, Math.min(9, start - 2)));
       return { ...scene, start, remove };
     }
     case 'groups':

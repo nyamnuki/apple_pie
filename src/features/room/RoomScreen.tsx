@@ -51,23 +51,27 @@ export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory
   // 방 사진: 화면의 방 그림을 그림 파일로 저장. 찰칵 소리와 함께 잠깐 하얗게 번쩍
   const roomRef = useRef<HTMLDivElement>(null);
   const [flash, setFlash] = useState(0);
+  // 저녁·밤 조명 켜고 끄기 (이 화면에 있는 동안만 기억한다). 사진 저장 실패도 같은 말풍선에 보여 준다.
+  const [lightsOff, setLightsOff] = useState<ReadonlySet<string>>(() => new Set());
+  const [note, setNote] = useState<'room.lightOn' | 'room.lightOff' | 'room.photoFailed' | null>(null);
   const takePhoto = async () => {
     const el = roomRef.current?.firstElementChild as HTMLElement | null;
-    if (!el) return;
+    if (!el) {
+      setNote('room.photoFailed');
+      return;
+    }
     setFlash((n) => n + 1);
     play.place();
     const now = new Date();
-    await saveRoomPhoto(el, `my-room-${now.toISOString().slice(0, 10)}.png`, t('room.photoCaption', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(now) }));
+    const ok = await saveRoomPhoto(el, `my-room-${now.toISOString().slice(0, 10)}.png`, t('room.photoCaption', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(now) }));
+    setNote(ok ? null : 'room.photoFailed');
   };
-  // 저녁·밤 조명 켜고 끄기 (이 화면에 있는 동안만 기억한다)
-  const [lightsOff, setLightsOff] = useState<ReadonlySet<string>>(() => new Set());
-  const [lightMsg, setLightMsg] = useState<'room.lightOn' | 'room.lightOff' | null>(null);
   const toggleLight = (uid: string) => {
     const next = new Set(lightsOff);
     const off = !next.delete(uid);
     if (off) next.add(uid);
     setLightsOff(next);
-    setLightMsg(off ? 'room.lightOff' : 'room.lightOn');
+    setNote(off ? 'room.lightOff' : 'room.lightOn');
     play.place();
   };
   const counting = Boolean(quiz && (quiz.solved || quiz.tried.length > 0)); // 한 번 답하면 같이 세어 본다
@@ -97,7 +101,12 @@ export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory
             expression={quiz.solved ? 'happy' : quiz.tried.length > 0 ? 'cheer' : 'thinking'}
           />
         ) : (
-          <GuideBubble compact text={lightMsg ? t(lightMsg) : tipText} say={[lightMsg ? t(lightMsg) : tipSay]} expression={lightMsg ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key.startsWith('room.tips.cozy') ? 'happy' : 'cheer'} />
+          <GuideBubble
+            compact
+            text={note ? t(note) : tipText}
+            say={[note ? t(note) : tipSay]}
+            expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key.startsWith('room.tips.cozy') ? 'happy' : 'cheer'}
+          />
         )}
       </div>
 
@@ -132,7 +141,7 @@ export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory
         {quiz ? (
           <div className="flex flex-col gap-3 [@media(max-height:500px)]:w-64 [@media(max-height:500px)]:justify-center">
             {/* 높이가 낮은 가로 화면에서는 말풍선이 숨어 있으므로 질문을 여기에 */}
-            <p className="hidden text-lg font-semibold [@media(max-height:500px)]:block">{quiz.solved ? t('room.quiz.right', { n: quiz.q.answer }) : t(quiz.q.question)}</p>
+            <p className="hidden text-lg font-semibold [@media(max-height:500px)]:block">{quiz.solved ? t('room.quiz.right', { n: formatNumber(quiz.q.answer) }) : t(quiz.q.question)}</p>
             <ChoiceButtons choices={quiz.q.choices} tried={quiz.tried} chosen={quiz.solved ? quiz.q.answer : null} onChoose={(c) => answer(c as number)} />
             <BigButton variant={quiz.solved ? 'primary' : 'soft'} onClick={() => setQuiz(null)}>
               <Check size={26} strokeWidth={3} aria-hidden />

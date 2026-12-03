@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { BACKUP_KEY, SAVE_KEY, SCHEMA_VERSION, backupText, loadGame, parseSave, readSavedAt, saveGame } from './gameSave';
+import { BACKUP_APP, BACKUP_KEY, SAVE_KEY, SCHEMA_VERSION, backupText, loadGame, parseSave, readSavedAt, saveGame } from './gameSave';
 import { createInitialGameState } from '../../app/gameState';
 import { DEFAULT_LAYOUT } from '../../features/room/roomState';
 
@@ -190,6 +190,9 @@ describe('백업 파일', () => {
   it('옛 버전 백업도 변환해서 읽고, 저장본이 아닌 파일은 거절한다', () => {
     expect(parseSave(JSON.stringify(v1Save))?.game.completedLessons).toEqual(['counting1']);
     for (const bad of ['', 'hello', '[]', '{}', '{"game": 3}', JSON.stringify({ ...v1Save, schemaVersion: 99 })]) expect(parseSave(bad), bad).toBeNull();
+    // 다른 앱이 만든 파일은 거절하고, 앱 이름이 없는 기기 저장본은 그대로 읽는다
+    expect(parseSave(JSON.stringify({ ...v1Save, app: 'other-game' }))).toBeNull();
+    expect(parseSave(JSON.stringify({ ...v1Save, app: BACKUP_APP }))?.game.completedLessons).toEqual(['counting1']);
   });
 });
 

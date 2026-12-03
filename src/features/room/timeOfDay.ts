@@ -10,12 +10,36 @@ export function timeOfDay(date: Date): TimeOfDay {
   return 'night';
 }
 
-// 1분마다 다시 확인 (방을 보는 동안 해가 지면 바뀐다)
+// 낮·저녁·밤이 바뀔 때만 다시 그린다. 1분마다 시각은 보지만, 분위기가 같으면 무거운 방 그림을 다시 그리지 않는다.
+// 다른 앱에 가 있는 동안에는 타이머가 늦어지므로, 다시 보이면 바로 맞춘다.
 export function useTimeOfDay(): TimeOfDay {
   const [time, setTime] = useState(() => timeOfDay(new Date()));
   useEffect(() => {
-    const timer = window.setInterval(() => setTime(timeOfDay(new Date())), 60_000);
-    return () => window.clearInterval(timer);
+    let timer = 0;
+    const update = () => {
+      const next = timeOfDay(new Date());
+      setTime((prev) => (prev === next ? prev : next));
+    };
+    const arm = () => {
+      window.clearTimeout(timer);
+      // 분이 바뀐 직후에 확인 (정각에 해가 바뀌면 1분을 기다리지 않게)
+      const wait = 60_000 - (Date.now() % 60_000) + 50;
+      timer = window.setTimeout(() => {
+        update();
+        arm();
+      }, wait);
+    };
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      update();
+      arm();
+    };
+    arm();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, []);
   return time;
 }

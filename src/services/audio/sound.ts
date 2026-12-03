@@ -62,7 +62,10 @@ function loadSamples(ac: AudioContext) {
   loading = true;
   for (const [id, url] of Object.entries(SAMPLE_URLS) as [SampleId, string][]) {
     fetch(url)
-      .then((r) => r.arrayBuffer())
+      .then((r) => {
+        if (!r.ok) throw new Error('sample');
+        return r.arrayBuffer();
+      })
       // 옛 사파리는 약속(Promise) 대신 콜백만 받는다
       .then((data) => new Promise<AudioBuffer>((ok, fail) => ac.decodeAudioData(data, ok, fail)))
       .then((buf) => buffers.set(id, buf))

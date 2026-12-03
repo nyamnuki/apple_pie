@@ -32,6 +32,7 @@ export const en = {
     lightOn: 'The light is on.',
     lightOff: 'The light is off. Good night!',
     photo: 'Take a photo of my room',
+    photoFailed: 'The photo could not be saved. Please try again.',
     quiz: {
       button: "Lulu's question",
       floor: 'How many things are standing on the floor? (Rugs don’t count.)',
