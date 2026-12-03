@@ -78,12 +78,16 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
   return (
     <AppShell background="bg-gradient-to-b from-apricot/40 via-cream to-moss">
       <ScreenHeader title={t('daily.title')} onBack={onBack} />
-      <div className="flex flex-1 flex-col gap-4">
-        <p className="text-lg font-semibold text-wood">{t('daily.from', { lesson: t(lessonKey(lesson.id, 'title')) })}</p>
-        <GuideBubble text={text} say={say} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
-        <section className="flex min-h-[200px] items-center justify-center rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4">
+      {/* 높이가 낮은 가로 화면: 장면을 왼쪽, 답 버튼을 오른쪽에 두어 답이 화면 아래로 숨지 않게 */}
+      <div className="flex flex-1 flex-col gap-4 [@media(max-height:500px)]:grid [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls']">
+        <p className="text-lg font-semibold text-wood [@media(max-height:500px)]:text-base [grid-area:from]">{t('daily.from', { lesson: t(lessonKey(lesson.id, 'title')) })}</p>
+        <div className="[grid-area:guide]">
+          <GuideBubble compact text={text} say={say} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
+        </div>
+        <section className="flex min-h-[200px] items-center justify-center overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 [@media(max-height:500px)]:!min-h-0 [grid-area:field]">
           <SceneField key={`${level}-${solved}`} scene={lesson.apply} mode={solved ? 'revealed' : level >= 3 ? 'demo' : level >= 2 ? 'interactive' : 'static'} />
         </section>
+        <div className="min-w-0 [grid-area:controls]">
         {solved ? (
           <div className="flex flex-col items-center gap-3">
             {/* 오늘의 도장 */}
@@ -111,6 +115,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
         ) : (
           <ChoiceButtons choices={lesson.applyChoices} scene={lesson.apply} tried={wrong} onChoose={choose} />
         )}
+        </div>
       </div>
     </AppShell>
   );

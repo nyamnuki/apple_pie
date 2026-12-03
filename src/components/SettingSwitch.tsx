@@ -24,10 +24,10 @@ export default function SettingSwitch({ id, title, icon, on, onLabel, offLabel, 
         aria-checked={on}
         aria-labelledby={id}
         onClick={onToggle}
-        className={`flex min-h-[56px] w-full items-center justify-between rounded-3xl border-4 px-5 text-xl font-bold transition-colors ${on ? 'border-wood bg-apricot' : 'border-transparent bg-cream'}`}
+        className={`flex min-h-[56px] w-full items-center justify-between gap-3 rounded-3xl border-4 px-5 text-xl font-bold transition-colors ${on ? 'border-wood bg-apricot' : 'border-transparent bg-cream'}`}
       >
-        <span>{on ? onLabel : offLabel}</span>
-        <span className={`flex h-9 w-16 items-center rounded-full p-1 transition-colors ${on ? 'justify-end bg-wood' : 'justify-start bg-bark/30'}`} aria-hidden="true">
+        <span className="min-w-0 flex-1 text-left leading-tight">{on ? onLabel : offLabel}</span>
+        <span className={`flex h-9 w-16 shrink-0 items-center rounded-full p-1 transition-colors ${on ? 'justify-end bg-wood' : 'justify-start bg-bark/30'}`} aria-hidden="true">
           <span className="h-7 w-7 rounded-full bg-cream shadow-pop-sm" />
         </span>
       </button>

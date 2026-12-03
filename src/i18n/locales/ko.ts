@@ -269,7 +269,7 @@ export const ko: Messages = {
       crystalCave: '2씩·5씩 뛰어 세기 · 10씩 묶어 세기',
       sunnyMeadow: '수직선 · 짝수와 홀수 · 10 만들기',
       windyHill: '시계 보기',
-      rainbowLake: '똑같이 나누기 · 두 배',
+      rainbowLake: '똑같이 나누기 · 두\u00A0배',
     },
   },
   map: {
