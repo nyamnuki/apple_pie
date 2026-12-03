@@ -58,7 +58,7 @@ const ROOM_OUTLINE = [
 ];
 
 export default function RoomView({ layout, selectedUid, validSpots, onTileClick, onFurnitureClick, validWallSpots, wallBand = 'middle', onWallClick, onTileHover, ghost, wallGhost, shake, celebrate, pets, marks, lightsOff, onLightClick }: Props) {
-  const { t, tKey } = useI18n();
+  const { t, tKey, formatNumber } = useI18n();
   const time = useTimeOfDay();
   const [season] = useState(() => seasonOf(new Date()));
   const shade = SHADE_OF[time];
@@ -137,7 +137,7 @@ export default function RoomView({ layout, selectedUid, validSpots, onTileClick,
                     fillOpacity={valid ? 0.45 : undefined}
                     role="button"
                     tabIndex={0}
-                    aria-label={t(wall === 'left' ? 'a11y.leftWallSpot' : 'a11y.rightWallSpot', { n: slot + 1 })}
+                    aria-label={t(wall === 'left' ? 'a11y.leftWallSpot' : 'a11y.rightWallSpot', { n: formatNumber(slot + 1) })}
                     onClick={() => onWallClick?.(wall, slot)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
@@ -174,7 +174,7 @@ export default function RoomView({ layout, selectedUid, validSpots, onTileClick,
               onFocus={() => onTileHover?.({ gx, gy })}
               role={validSpots ? 'button' : undefined}
               tabIndex={validSpots ? 0 : -1}
-              aria-label={validSpots ? t('a11y.floorSpot', { row: gy + 1, col: gx + 1 }) : undefined}
+              aria-label={validSpots ? t('a11y.floorSpot', { row: formatNumber(gy + 1), col: formatNumber(gx + 1) }) : undefined}
               onClick={() => onTileClick?.(gx, gy)}
               onKeyDown={(e) => tileKeyDown(e, gx, gy)}
             />

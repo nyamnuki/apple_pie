@@ -33,6 +33,7 @@ export const ko: Messages = {
     lightOn: '불을 켰어요.',
     lightOff: '불을 껐어요. 잘 자요!',
     photo: '내 방 사진 찍기',
+    photoFailed: '사진을 저장하지 못했어요. 다시 눌러 주세요.',
     quiz: {
       button: '루루의 질문',
       floor: '바닥에 서 있는 물건은 몇 개일까요? (러그는 빼고요)',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { itemsOf, lessonForPlay, sameKey, sceneKey, sceneMark, sceneSize } from './variation';
+import { itemsOf, lessonForPlay, sameKey, sceneKey, sceneMark, sceneSize, varyScene } from './variation';
 import { answerOf, sceneVars } from './answers';
 import { LESSONS, lessonKey } from '../../data/math/lessons';
 import { sizeOk } from '../../data/math/sceneRules';
@@ -235,11 +235,26 @@ describe('물건과 모양도 바뀐다', () => {
 
 describe('확인하기 시범 속도', () => {
   it('12개까지는 0.8초씩, 많으면 모두 10초 안팎 (가장 빨라도 0.3초)', async () => {
-    const { demoDelay } = await import('./fields/useSequence');
+    const { demoDelay, demoOrderKey } = await import('./fields/useSequence');
     expect(demoDelay(10)).toBe(800);
     expect(demoDelay(12)).toBe(800);
     for (const n of [16, 20, 32, 50]) expect(demoDelay(n) * n).toBeLessThanOrEqual(15000);
     expect(demoDelay(100)).toBe(300);
+    // 같은 순서면 같은 키 (시범 타이머가 새 배열 때문에 끊기지 않게)
+    expect(demoOrderKey([0, 1, 2])).toBe(demoOrderKey([0, 1, 2]));
+    expect(demoOrderKey([2, 0, 1])).not.toBe(demoOrderKey([0, 1, 2]));
+  });
+});
+
+describe('보통 빼기 범위', () => {
+  const scene = LESSONS.find((l) => l.id === 'subtraction1')!.predict;
+  const fixed = (n: number) => () => n;
+
+  it('13에서 4를 빼고, 19에서는 10을 빼 답이 9가 된다', () => {
+    expect(varyScene(scene, fixed(0))).toMatchObject({ kind: 'subtract', start: 13, remove: 4 });
+    const high = varyScene(scene, fixed(0.999));
+    expect(high).toMatchObject({ kind: 'subtract', start: 19, remove: 10 });
+    expect(answerOf(high)).toBe(9);
   });
 });
 

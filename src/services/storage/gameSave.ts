@@ -9,6 +9,7 @@ import type { RoomLayout } from '../../types/furniture';
 export const SAVE_KEY = 'mathTown.save';
 export const BACKUP_KEY = 'mathTown.save.backup'; // 읽을 수 없던 저장본을 버리지 않고 보관하는 칸
 export const SCHEMA_VERSION = 2;
+export const BACKUP_APP = 'math-town'; // 백업 파일에만 붙는 앱 이름 (기기 저장본에는 없다)
 
 // 저장 데이터의 모양 (schemaVersion 이 바뀌면 아래 MIGRATIONS 에 변환 방법을 추가한다)
 export interface SaveData {
@@ -74,6 +75,8 @@ export function parseSave(text: string): { game: GameState; room: RoomLayout } |
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null;
     const record = parsed as Record<string, unknown>;
     if (typeof record.game !== 'object' || record.game === null) return null;
+    // 기기 저장본에는 app 이 없다. 백업 파일에 다른 앱 이름이 있으면 거절한다.
+    if (record.app !== undefined && record.app !== BACKUP_APP) return null;
     const data = migrate(record);
     if (!data) return null;
     const game = sanitizeGame(data.game);
@@ -84,7 +87,6 @@ export function parseSave(text: string): { game: GameState; room: RoomLayout } |
 }
 
 // 백업 파일 내용 (어른 설정 → 파일로 저장). 서버로 보내지 않고 기기에 파일로만 내려받는다.
-export const BACKUP_APP = 'math-town';
 export function backupText(game: GameState, room: RoomLayout): string {
   return JSON.stringify({ app: BACKUP_APP, schemaVersion: SCHEMA_VERSION, savedAt: new Date().toISOString(), game, room }, null, 2);
 }

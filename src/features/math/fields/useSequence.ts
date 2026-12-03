@@ -19,10 +19,18 @@ interface Options {
 // (어려운 문제처럼 30개를 넘게 세면 0.8초씩은 25초가 넘어 기다리다 지친다)
 export const demoDelay = (steps: number) => (steps <= 12 ? 800 : Math.max(300, Math.round(9600 / steps)));
 
+// 같은 순서면 같은 글자. 화면이 다시 그려질 때마다 새 배열이 생겨도 시범 타이머를 끊지 않으려고 쓴다.
+export const demoOrderKey = (order: readonly number[]) => order.join(',');
+
 // '몇 번째 물건을 눌렀는지'를 기억하는 도우미. 모든 수학 장면이 같이 쓴다.
 export function useSequence({ steps, mode, demoOrder, onDone }: Options) {
   const [picked, setPicked] = useState<number[]>(() => (mode === 'revealed' ? demoOrder.slice(0, steps) : []));
   const finished = picked.length >= steps;
+  // 호출하는 쪽은 매 그리기마다 range() 로 새 배열을 만든다. 배열 자체가 바뀌었다고 타이머를 다시 세면
+  // 시범(확인하기·다시 보기)이 화면이 다시 그려질 때마다 멈추고, 물건이 많으면 끝나지 않을 수 있다.
+  const orderRef = useRef(demoOrder);
+  orderRef.current = demoOrder;
+  const demoKey = demoOrderKey(demoOrder);
 
   const pick = useCallback(
     (index: number) => setPicked((prev) => (prev.length >= steps || prev.includes(index) ? prev : [...prev, index])),
@@ -32,11 +40,11 @@ export function useSequence({ steps, mode, demoOrder, onDone }: Options) {
   // 자동 진행: 다음 순서의 물건을 하나씩 누른다
   useEffect(() => {
     if (mode !== 'demo' || finished) return;
-    const next = demoOrder.find((i) => !picked.includes(i));
+    const next = orderRef.current.find((i) => !picked.includes(i));
     if (next === undefined) return;
     const timer = setTimeout(() => pick(next), demoDelay(steps));
     return () => clearTimeout(timer);
-  }, [mode, finished, picked, demoOrder, pick, steps]);
+  }, [mode, finished, picked, demoKey, pick, steps]);
 
   // 하나 누를 때마다 음이 한 칸씩 올라간다 (처음부터 끝난 모습일 때는 소리 없음)
   const { play } = useSound();

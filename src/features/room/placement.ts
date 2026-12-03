@@ -3,7 +3,7 @@ import { getFurniture } from '../../data/furniture/furniture';
 import type { FurnitureDef, PlacedFurniture, WallItem, WallSide } from '../../types/furniture';
 
 // ===== 가구 배치 규칙 =====
-// - 가구는 바닥 6 × 6 칸 안에만 놓을 수 있다.
+// - 가구는 바닥 GRID × GRID 칸 안에만 놓을 수 있다 (칸 수는 iso.ts).
 // - 러그는 바닥에 깔리므로 다른 가구가 위에 올라갈 수 있다. (러그끼리는 겹치지 않음)
 // - 그 밖의 가구끼리는 같은 칸을 쓸 수 없다.
 

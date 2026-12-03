@@ -35,9 +35,13 @@ export default function BackupSection({ className }: { className: string }) {
     const file = e.target.files?.[0];
     e.target.value = ''; // 같은 파일을 다시 고를 수 있게
     if (!file) return;
-    // 아주 큰 파일은 저장본이 아니다
-    const data = file.size < 1_000_000 ? parseSave(await file.text()) : null;
-    setStep(data ? { kind: 'confirm', data } : { kind: 'bad' });
+    try {
+      // 아주 큰 파일은 저장본이 아니다. 읽다가 실패해도 앱은 멈추지 않고 '읽을 수 없어요'를 보여 준다.
+      const data = file.size < 1_000_000 ? parseSave(await file.text()) : null;
+      setStep(data ? { kind: 'confirm', data } : { kind: 'bad' });
+    } catch {
+      setStep({ kind: 'bad' });
+    }
   };
 
   const restore = () => {
