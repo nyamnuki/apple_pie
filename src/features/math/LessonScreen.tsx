@@ -201,7 +201,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
   );
 
   return (
-    <AppShell background="bg-gradient-to-b from-mist/60 via-cream to-moss" fit={state.stage !== 'complete'}>
+    <AppShell background="bg-gradient-to-b from-mist/60 via-cream to-moss" fit>
       <ScreenHeader title={t(k('title'))} onBack={requestExit} />
 
       {state.stage === 'complete' && earned ? (

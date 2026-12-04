@@ -45,9 +45,10 @@ export default function RewardPanel({ rewards, bonus, discovery, newRegion, stic
   const stickerButton = useRef<HTMLButtonElement>(null);
 
   return (
-    // 세로 화면: 위에서 아래로 / 높이가 낮은 가로 화면: 왼쪽 받은 재료, 오른쪽 발견한 것과 버튼
-    <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:items-start [@media(max-height:500px)]:gap-4">
-      <div className="flex w-full flex-col items-center gap-4">
+    // 받은 것은 필요하면 스크롤되고, 다시 하기·공방 버튼은 화면 아래에 고정된다.
+    // 높이가 낮은 가로 화면: 왼쪽 받은 것, 오른쪽 버튼.
+    <div className="flex min-h-0 flex-1 flex-col gap-3 text-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:items-stretch [@media(max-height:500px)]:gap-3">
+      <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-3 overflow-y-auto [@media(max-height:500px)]:h-full [@media(max-height:500px)]:flex-none [@media(min-height:780px)]:flex-none [@media(min-height:780px)]:overflow-visible">
         <div className="flex items-center gap-3">
           <span className="animate-hop">
             <Character id={guide} expression="cheer" size={96} bob />
@@ -143,35 +144,32 @@ export default function RewardPanel({ rewards, bonus, discovery, newRegion, stic
             <RegionIcon id={newRegion} size={36} inline /> {t('reward.newRegion', { region: tKey(getRegion(newRegion).nameKey) })}
           </p>
         )}
-      </div>
-
-      <div className="flex w-full flex-col items-center gap-4">
         <section className="w-full max-w-md rounded-3xl bg-moss/70 p-4">
           <h3 className="mb-1 text-lg font-semibold">{t('math.learned')}</h3>
           <p className="text-lg font-semibold">{discovery}</p>
         </section>
+      </div>
 
-        <div className="grid w-full max-w-md gap-3">
-          <BigButton size="lg" onClick={onWorkshop}>
-            <Hammer size={28} aria-hidden />
-            {t('reward.goWorkshop')}
+      <div className="grid w-full shrink-0 gap-2 bg-gradient-to-t from-moss via-moss/95 to-transparent pt-1 [@media(max-height:500px)]:content-end">
+        <BigButton size="lg" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={onWorkshop}>
+          <Hammer size={28} aria-hidden />
+          {t('reward.goWorkshop')}
+        </BigButton>
+        {next && (
+          <BigButton variant="sage" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={next.onClick}>
+            <Play size={24} aria-hidden />
+            {t('reward.nextGame', { title: next.title })}
           </BigButton>
-          {next && (
-            <BigButton variant="sage" onClick={next.onClick}>
-              <Play size={24} aria-hidden />
-              {t('reward.nextGame', { title: next.title })}
-            </BigButton>
-          )}
-          <div className="grid grid-cols-2 gap-3">
-            <BigButton variant="soft" onClick={onAgain}>
-              <RotateCcw size={24} aria-hidden />
-              {t('math.again')}
-            </BigButton>
-            <BigButton variant="soft" onClick={onMoreGames}>
-              <LayoutGrid size={24} aria-hidden />
-              {t('math.moreGames')}
-            </BigButton>
-          </div>
+        )}
+        <div className="grid grid-cols-2 gap-2">
+          <BigButton variant="soft" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onAgain}>
+            <RotateCcw size={24} aria-hidden />
+            {t('math.again')}
+          </BigButton>
+          <BigButton variant="soft" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onMoreGames}>
+            <LayoutGrid size={24} aria-hidden />
+            {t('math.moreGames')}
+          </BigButton>
         </div>
       </div>
     </div>

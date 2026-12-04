@@ -160,24 +160,31 @@ export default function RoomView({ layout, selectedUid, validSpots, onTileClick,
         {/* 바닥 칸: 꾸미기 화면에서 누를 수 있다 */}
         {!validWallSpots && tiles.map(({ gx, gy }) => {
           const c = footprintCorners(gx, gy, 1, 1);
-          // 바닥을 고를 때만 키보드로 칸에 갈 수 있게 한다 (평소에는 가구만)
+          const center = toScreen(gx + 0.5, gy + 0.5);
+          const picking = Boolean(validSpots);
+          // 마름모는 세로가 짧다. 가운데 투명 원으로 누르는 자리를 키운다.
+          // 바로 아래 칸 중심까지가 60이라, 반지름은 그 안(58)에 둔다. 그래도 짧으면 방 확대(1.7배)로 44px를 넘긴다.
           return (
-            <polygon
+            <g
               key={spotKey(gx, gy)}
-              points={toPoints([c.top, c.right, c.bottom, c.left])}
-              // 놓을 수 있는 칸은 연한 초록으로 칠한다 (+ 표시도 함께 있어 색만으로 알리지 않는다)
-              fill={validSpots?.has(spotKey(gx, gy)) ? '#A8C3A0' : 'transparent'}
-              fillOpacity={validSpots?.has(spotKey(gx, gy)) ? 0.45 : undefined}
-              stroke={validSpots?.has(spotKey(gx, gy)) ? '#FFF5DF' : undefined}
-              strokeWidth={validSpots?.has(spotKey(gx, gy)) ? 3 : undefined}
+              role={picking ? 'button' : undefined}
+              tabIndex={picking ? 0 : -1}
+              aria-label={picking ? t('a11y.floorSpot', { row: formatNumber(gy + 1), col: formatNumber(gx + 1) }) : undefined}
               onPointerEnter={(e) => e.pointerType === 'mouse' && onTileHover?.({ gx, gy })}
               onFocus={() => onTileHover?.({ gx, gy })}
-              role={validSpots ? 'button' : undefined}
-              tabIndex={validSpots ? 0 : -1}
-              aria-label={validSpots ? t('a11y.floorSpot', { row: formatNumber(gy + 1), col: formatNumber(gx + 1) }) : undefined}
               onClick={() => onTileClick?.(gx, gy)}
-              onKeyDown={(e) => tileKeyDown(e, gx, gy)}
-            />
+              onKeyDown={picking ? (e) => tileKeyDown(e, gx, gy) : undefined}
+            >
+              {picking && <circle cx={center.x} cy={center.y} r={58} fill="transparent" />}
+              <polygon
+                points={toPoints([c.top, c.right, c.bottom, c.left])}
+                // 놓을 수 있는 칸은 연한 초록으로 칠한다 (+ 표시도 함께 있어 색만으로 알리지 않는다)
+                fill={validSpots?.has(spotKey(gx, gy)) ? '#A8C3A0' : 'transparent'}
+                fillOpacity={validSpots?.has(spotKey(gx, gy)) ? 0.45 : undefined}
+                stroke={validSpots?.has(spotKey(gx, gy)) ? '#FFF5DF' : undefined}
+                strokeWidth={validSpots?.has(spotKey(gx, gy)) ? 3 : undefined}
+              />
+            </g>
           );
         })}
 
