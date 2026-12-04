@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
 import RoomView from './RoomView';
+import ZoomableRoom from './decorate/ZoomableRoom';
 import { useRoom } from './RoomProvider';
 import GuideBubble from '../../components/GuideBubble';
 import { useGame } from '../../app/GameProvider';
@@ -111,16 +112,19 @@ export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(max-height:500px)]:flex-row">
-        <section className="relative min-h-[240px] flex-1 [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[190px]">
-          <div ref={roomRef} className="h-full w-full">
-            <RoomView
-              layout={layout}
-              pets={petsFor(game.stickers.length)}
-              marks={counting ? quiz!.q.counted : undefined}
-              lightsOff={lightsOff}
-              onLightClick={quiz ? undefined : toggleLight}
-            />
-          </div>
+        <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[190px]">
+          {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
+          <ZoomableRoom className="min-h-0 w-full flex-1">
+            <div ref={roomRef} className="h-full w-full">
+              <RoomView
+                layout={layout}
+                pets={petsFor(game.stickers.length)}
+                marks={counting ? quiz!.q.counted : undefined}
+                lightsOff={lightsOff}
+                onLightClick={quiz ? undefined : toggleLight}
+              />
+            </div>
+          </ZoomableRoom>
           {flash > 0 && <div key={flash} aria-hidden="true" className="pointer-events-none absolute inset-0 animate-flash rounded-3xl bg-white" />}
           {/* 방 사진 찍기 (그림 파일로 기기에 저장) */}
           {!quiz && (
