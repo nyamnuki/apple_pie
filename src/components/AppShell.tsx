@@ -10,7 +10,7 @@ export default function AppShell({ children, background = 'bg-cream', fit = fals
     <div className={`fixed inset-0 flex justify-center overflow-y-auto ${background}`}>
       {/* 수채화 종이 결 (화면 전체에 아주 옅게, 누르기에는 영향 없음) */}
       <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0" />
-      <main className={`safe-pad relative flex w-full max-w-3xl flex-col ${fit ? 'h-full' : 'min-h-full'}`}>{children}</main>
+      <main className={`safe-pad relative flex w-full min-w-0 max-w-3xl flex-col ${fit ? 'h-full' : 'min-h-full'}`}>{children}</main>
     </div>
   );
 }

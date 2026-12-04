@@ -254,9 +254,9 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
             <GuideBubble text={guide} say={guideSay} expression={expression} speaker={speaker} />
           </div>
 
-          {/* 놀이판: 장면이 크면(어려움 단계 등) 이 안에서만 스크롤된다. m-auto 로 가운데 두되 넘치면 위가 잘리지 않게 */}
-          <section className="flex min-h-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field]">
-            <div className="m-auto flex w-full justify-center">
+          {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
+          <section className="min-h-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field]">
+            <div className="flex min-h-full w-full items-center justify-center">
               <SceneField key={fieldKey} scene={field.scene} mode={field.mode} onDone={onFieldDone} />
             </div>
           </section>

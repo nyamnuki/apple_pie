@@ -25,8 +25,8 @@ const CARD_STYLE: Record<RegionId, string> = {
 function Trail() {
   const steps = [0.18, 0.42, 0.66, 0.88];
   return (
-    <span aria-hidden="true" className="mx-auto block h-16 w-16 [@media(max-height:500px)]:h-16 [@media(max-height:500px)]:w-12 [@media(max-height:500px)]:-rotate-90">
-      <svg viewBox="0 0 40 64" className="h-full w-full overflow-visible">
+    <span aria-hidden="true" className="pointer-events-none mx-auto block h-16 w-16 shrink-0 [@media(max-height:500px)]:hidden">
+      <svg viewBox="0 0 40 64" className="pointer-events-none h-full w-full">
         <path d="M20 0 C4 16 36 28 20 40 C8 50 28 58 20 64" fill="none" stroke="#F1DDBC" strokeWidth="12" strokeLinecap="round" />
         <path d="M20 0 C4 16 36 28 20 40 C8 50 28 58 20 64" fill="none" stroke="#B9855A" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="1 7" strokeLinecap="round" />
         {/* 작은 발자국 */}
@@ -71,14 +71,16 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
         </button>
       )}
 
-      <ol className="flex flex-1 flex-col justify-center [@media(max-height:500px)]:flex-row-reverse [@media(max-height:500px)]:items-center">
+      {/* 높이가 낮은 가로 화면: 카드를 옆으로 찌그러뜨리면 글자가 잘리고, 돌린 오솔길이 버튼을 가린다.
+          두 줄로 쌓고 화면이 아래로 스크롤되게 한다. */}
+      <ol className="flex flex-1 flex-col justify-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:flex-none [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:content-start [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:pb-2">
         {regions.map((region, index) => {
           const open = isRegionOpen(region.id, game.completedLessons);
           const { done, total } = regionProgress(region.id, game.completedLessons);
           const unlock = region.unlock;
           const need = unlock.type === 'lessons' ? regionProgress(unlock.region, game.completedLessons).done : 0;
           return (
-            <li key={region.id} className="flex flex-col items-stretch [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:flex-row-reverse [@media(max-height:500px)]:items-center">
+            <li key={region.id} className="flex min-w-0 flex-col items-stretch">
               {/* 마을 사이를 잇는 구불구불한 오솔길과 발자국 (첫 카드 위에는 없음) */}
               {index > 0 && <Trail />}
               <button
@@ -86,7 +88,7 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
                 disabled={!open}
                 onClick={() => onPick(region.id)}
                 // 잠긴 마을: 투명하게 하지 않고 점선 테두리로 구분 (글자가 흐려지지 않게)
-                className={`flex min-h-[112px] w-full items-center gap-3 rounded-[2rem] border-4 p-3 text-left min-[360px]:gap-4 min-[360px]:p-4 transition-transform [@media(max-height:500px)]:flex-col [@media(max-height:500px)]:items-start [@media(max-height:500px)]:gap-1 [@media(max-height:500px)]:p-3 ${CARD_STYLE[region.id]} ${
+                className={`flex min-h-[112px] w-full min-w-0 items-center gap-3 rounded-[2rem] border-4 p-3 text-left min-[360px]:gap-4 min-[360px]:p-4 transition-transform [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-2 ${CARD_STYLE[region.id]} ${
                   open ? 'border-transparent shadow-pop active:translate-y-1 active:shadow-pop-sm' : 'border-dashed border-bark/30'
                 }`}
               >
