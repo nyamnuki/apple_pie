@@ -125,6 +125,11 @@ export function sceneSize(s: MathScene): number {
       return s.total;
     case 'double':
       return s.n * 2;
+    case 'equalGroups':
+    case 'times':
+      return s.groups * s.size;
+    case 'array':
+      return s.rows * s.cols;
     case 'shapes':
       return s.shapes.length;
     case 'hops':
@@ -188,6 +193,15 @@ function boostedHard(scene: MathScene, rng: Rng, boost: number): MathScene | nul
       return { ...scene, total: pickRange([[14, 20], [16, 24], [20, 25]]) * 2 };
     case 'double':
       return { ...scene, n: pickRange([[13, 18], [16, 22], [20, 25]]) };
+    case 'equalGroups':
+    case 'times':
+    case 'array': {
+      // 한 줄(또는 한 묶음)은 5까지, 줄·바구니 수만 도전 단계마다 조금 늘린다. 곱은 40까지
+      const groups = pickRange([[4, 6], [5, 7], [6, 8]]);
+      const size = pickRange([[3, 5], [4, 5], [5, 5]]);
+      const [a, b] = fitProduct(groups, size, 40);
+      return scene.kind === 'array' ? { ...scene, rows: a, cols: b } : { ...scene, groups: a, size: b };
+    }
     case 'difference': {
       const b = pickRange([[12, 18], [15, 22], [18, 25]]);
       return { ...scene, b, a: b + int(rng, 3, 8) };
@@ -322,7 +336,36 @@ export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', b
     case 'pattern':
       // 되풀이 묶음은 그대로 두고 멈추는 자리만 바꾼다 (묶음이 두 번 넘게 보이게) → 다음에 올 것이 판마다 달라진다
       return { ...scene, shown: int(rng, scene.unit.length * 2, scene.unit.length * 3 - 1) };
+    case 'equalGroups':
+    case 'array': {
+      // 보통: 두 인수 모두 2~5 (곱 25 안). 어려움: 줄·바구니는 8까지, 한 줄은 5까지, 곱 40까지
+      const cap = hard ? 40 : 25;
+      const groups = hard ? int(rng, 2, 7) : int(rng, 2, 5);
+      const size = int(rng, 2, 5);
+      const [a, b] = fitProduct(groups, size, cap);
+      return scene.kind === 'array' ? { ...scene, rows: a, cols: b } : { ...scene, groups: a, size: b };
+    }
+    case 'times': {
+      // 곱하기 표시. 가끔 인수 1 (1 × 4 처럼). 어려움은 바구니 수를 조금 늘린다
+      const cap = hard ? 40 : 25;
+      let groups = hard ? int(rng, 2, 7) : int(rng, 2, 5);
+      let size = int(rng, 2, 5);
+      if (!hard && rng() < 0.15) {
+        if (rng() < 0.5) groups = 1;
+        else size = 1;
+      }
+      const [a, b] = fitProduct(groups, size, cap);
+      return { ...scene, groups: a, size: b };
+    }
   }
+}
+
+// 곱이 cap 을 넘지 않게 묶음 수를 줄인다. 둘 다 1이면 2 × 1 로 올린다
+function fitProduct(groups: number, size: number, cap: number): [number, number] {
+  let a = groups;
+  while (a * size > cap && a > 1) a--;
+  if (a * size < 2) return [2, 1];
+  return [a, size];
 }
 
 // 숫자 답의 선택지 4 개: 정답 + 아이가 실제로 하기 쉬운 실수
@@ -340,6 +383,8 @@ export function numberChoices(scene: MathScene, rng: Rng): number[] {
   else if (scene.kind === 'double') likely = [scene.n, scene.n + 1]; // 한쪽만 세기, 하나만 더하기
   else if (scene.kind === 'makeTen') likely = [scene.have, 10 + scene.have]; // 있는 수를 답하기, 10 에 더하기
   else if (scene.kind === 'difference') likely = [scene.b, scene.a, scene.a + scene.b]; // 적은 쪽·많은 쪽 수, 둘을 더하기
+  else if (scene.kind === 'equalGroups' || scene.kind === 'times') likely = [scene.groups, scene.size, scene.groups + scene.size, answer - scene.size]; // 바구니만 세기, 한 바구니, 더하기, 바구니 하나 빼먹기
+  else if (scene.kind === 'array') likely = [scene.rows, scene.cols, scene.rows + scene.cols, answer - scene.cols]; // 줄 수, 한 줄, 더하기, 한 줄 빼먹기
   const pool = [...new Set([...shuffle(rng, likely), ...shuffle(rng, near)])].filter((n) => n > 0 && n !== answer);
   return [answer, ...pool.slice(0, 3)].sort((x, y) => x - y);
 }

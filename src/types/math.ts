@@ -20,7 +20,7 @@ export interface ShapeSpec {
 }
 
 // 학습 영역
-export type MathArea = 'counting' | 'comparing' | 'addition' | 'subtraction' | 'patterns' | 'shapes' | 'skipCounting' | 'placeValue' | 'measuring' | 'numberLine' | 'evenOdd' | 'clock' | 'sharing' | 'doubling' | 'makingTen' | 'ordinal';
+export type MathArea = 'counting' | 'comparing' | 'addition' | 'subtraction' | 'patterns' | 'shapes' | 'skipCounting' | 'placeValue' | 'measuring' | 'numberLine' | 'evenOdd' | 'clock' | 'sharing' | 'doubling' | 'makingTen' | 'ordinal' | 'equalGroups' | 'arrays' | 'multiplying';
 
 // 한 장면의 수량 정보 — 언어와 상관없이 같은 값을 쓴다.
 export type MathScene =
@@ -49,7 +49,13 @@ export type MathScene =
   // 몇 개 더 많을까: a 개와 b 개(a > b)를 하나씩 짝지으면 짝 없이 남는 수가 차이
   | { kind: 'difference'; itemA: MathItemId; itemB: MathItemId; a: number; b: number }
   // 몇 번째: 줄을 선 items 중 앞(왼쪽)에서 position 번째는 무엇인지 (items 는 서로 다르다)
-  | { kind: 'ordinal'; items: MathItemId[]; position: number };
+  | { kind: 'ordinal'; items: MathItemId[]; position: number }
+  // 같은 수씩 묶기: 바구니 groups 개에 size 개씩 (나머지가 없다). 누르면 size 씩 뛰어 센다
+  | { kind: 'equalGroups'; item: MathItemId; groups: number; size: number }
+  // 칸 배열: rows 줄, 한 줄에 cols 개. 줄을 누르면 cols 씩 뛰어 센다
+  | { kind: 'array'; item: MathItemId; rows: number; cols: number }
+  // 곱하기 표시: 같은 수 묶기와 같은 그림 위에 groups × size 를 보여 준다. 외우지 않고 그림을 센다
+  | { kind: 'times'; item: MathItemId; groups: number; size: number };
 
 // 길이를 재는 물건 (그림은 src/features/math/fields/MeasureField.tsx)
 export type MeasureThing = 'twig' | 'ribbon' | 'caterpillar';
@@ -77,7 +83,7 @@ export interface MathLesson {
 }
 
 // 놀이 id 목록 (언어 파일의 lessons.<id> 와 같아야 한다)
-export type LessonId = 'counting1' | 'comparing1' | 'addition1' | 'subtraction1' | 'patterns1' | 'shapes1' | 'skipCount1' | 'tens1' | 'measure1' | 'numberLine1' | 'evenOdd1' | 'clock1' | 'clock2' | 'share1' | 'double1' | 'skipCount5' | 'makeTen1' | 'difference1' | 'ordinal1';
+export type LessonId = 'counting1' | 'comparing1' | 'addition1' | 'subtraction1' | 'patterns1' | 'shapes1' | 'skipCount1' | 'tens1' | 'measure1' | 'numberLine1' | 'evenOdd1' | 'clock1' | 'clock2' | 'share1' | 'double1' | 'skipCount5' | 'makeTen1' | 'difference1' | 'ordinal1' | 'equalGroups1' | 'array1' | 'times1';
 
 // 놀이마다 언어 파일에 있어야 하는 문장들
 export type LessonTextPart =

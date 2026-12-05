@@ -364,6 +364,33 @@ export const FURNITURE: FurnitureDef[] = [
     unlockCondition: { type: 'recipe', cost: { crystal: 2, mithril: 1 } },
     placeholder: { shape: 'gemGarland', color: '#C8DFE8', emoji: '✨', height: 0 },
   },
+  {
+    id: 'wovenBasket',
+    nameKey: 'furniture.wovenBasket.name',
+    descriptionKey: 'furniture.wovenBasket.description',
+    assetPath: 'furniture/woven-basket.png',
+    category: 'decor',
+    width: 120,
+    height: 140,
+    gridWidth: 1,
+    gridHeight: 1,
+    // 사과 과수원 재료
+    unlockCondition: { type: 'recipe', cost: { basket: 4 } },
+    placeholder: { shape: 'basket', color: '#F5D0AD', emoji: '🧺', height: 50 },
+  },
+  {
+    id: 'pieStand',
+    nameKey: 'furniture.pieStand.name',
+    descriptionKey: 'furniture.pieStand.description',
+    assetPath: 'furniture/pie-stand.png',
+    category: 'table',
+    width: 120,
+    height: 150,
+    gridWidth: 1,
+    gridHeight: 1,
+    unlockCondition: { type: 'recipe', cost: { basket: 2, pie: 1 } },
+    placeholder: { shape: 'stool', color: '#F3C6D2', emoji: '🥧', height: 55 },
+  },
 ];
 
 const BY_ID = new Map(FURNITURE.map((f) => [f.id, f]));

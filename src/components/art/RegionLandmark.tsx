@@ -163,7 +163,42 @@ function RainbowLake() {
   );
 }
 
-const SCENES: Record<RegionId, () => JSX.Element> = { acornVillage: AcornVillage, moonlightForest: MoonlightForest, crystalCave: CrystalCave, sunnyMeadow: SunnyMeadow, windyHill: WindyHill, rainbowLake: RainbowLake };
+function AppleOrchard() {
+  return (
+    <g>
+      <path d="M0 0 H160 V110 H0 Z" fill="#F3F7EE" />
+      <path d="M0 110 L0 78 C40 62 120 64 160 80 L160 110 Z" fill="#C5D8BB" />
+      <path d="M0 110 L0 94 C50 84 110 86 160 96 L160 110 Z" fill="#A8C3A0" />
+      {/* 사과나무 둘 */}
+      {[
+        [46, 70],
+        [112, 64],
+      ].map(([x, y]) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <path d="M-3 28 L-2 8 L2 8 L3 28 Z" fill="#B9855A" {...L} strokeWidth={1.2} />
+          <circle cx="0" cy="0" r="16" fill="#A8C3A0" {...L} />
+          <circle cx="-8" cy="-4" r="3" fill="#E07A5F" {...L} strokeWidth={1} />
+          <circle cx="6" cy="2" r="3" fill="#E07A5F" {...L} strokeWidth={1} />
+          <circle cx="1" cy="-8" r="2.4" fill="#F3C6D2" {...L} strokeWidth={1} />
+        </g>
+      ))}
+      {/* 바구니 둘 */}
+      {[
+        [28, 96],
+        [78, 98],
+      ].map(([x, y]) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <path d="M-10 -2 L-8 8 H8 L10 -2 Z" fill="#F5D0AD" {...L} strokeWidth={1.2} />
+          <path d="M-8 -2 C-8 -8 -3 -8 0 -4 C3 -8 8 -8 8 -2" fill="none" stroke="#B9855A" strokeWidth="1.4" />
+          <circle cx="-3" cy="1" r="2" fill="#E07A5F" />
+          <circle cx="3" cy="2" r="2" fill="#E07A5F" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+const SCENES: Record<RegionId, () => JSX.Element> = { acornVillage: AcornVillage, moonlightForest: MoonlightForest, crystalCave: CrystalCave, sunnyMeadow: SunnyMeadow, windyHill: WindyHill, rainbowLake: RainbowLake, appleOrchard: AppleOrchard };
 
 export default function RegionLandmark({ id, locked }: { id: RegionId; locked: boolean }) {
   const Scene = SCENES[id];

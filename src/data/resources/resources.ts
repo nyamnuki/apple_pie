@@ -23,6 +23,9 @@ export const RESOURCES: ResourceDef[] = [
   { id: 'pearl', nameKey: 'resources.pearl', region: 'rainbowLake', rare: true, assetPath: 'items/res-pearl.png', placeholder: { emoji: '🫧', color: '#F1E9F7' } },
   // 수정 동굴의 희귀 재료 (목록 맨 끝. 가방에 보이는 순서를 바꾸지 않으려고 자리를 옮기지 않는다)
   { id: 'mithril', nameKey: 'resources.mithril', region: 'crystalCave', rare: true, assetPath: 'items/res-mithril.png', placeholder: { emoji: '🪙', color: '#D9D0EC' } },
+  // 사과 과수원 (목록 맨 끝. 가방에 보이는 순서를 바꾸지 않으려고 자리를 옮기지 않는다)
+  { id: 'basket', nameKey: 'resources.basket', region: 'appleOrchard', rare: false, assetPath: 'items/res-basket.png', placeholder: { emoji: '🧺', color: '#F5D0AD' } },
+  { id: 'pie', nameKey: 'resources.pie', region: 'appleOrchard', rare: true, assetPath: 'items/res-pie.png', placeholder: { emoji: '🥧', color: '#F3C6D2' } },
 ];
 
 export const getResource = (id: ResourceId) => RESOURCES.find((r) => r.id === id)!;

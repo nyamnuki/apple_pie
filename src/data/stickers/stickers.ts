@@ -52,6 +52,12 @@ export const STICKERS: StickerDef[] = [
   s('lily', 'rainbowLake', 'items/lily.png', 'mathItems.lily'),
   s('lilyPad', 'rainbowLake', 'items/res-lily-pad.png', 'resources.lilyPad'),
   s('pearl', 'rainbowLake', 'items/res-pearl.png', 'resources.pearl'),
+  s('pear', 'appleOrchard', 'items/pear.png', 'mathItems.pear'),
+  s('cookie', 'appleOrchard', 'items/cookie.png', 'mathItems.cookie'),
+  s('blueberry', 'appleOrchard', 'items/blueberry.png', 'mathItems.blueberry'),
+  s('mushroom', 'appleOrchard', 'items/mushroom.png', 'mathItems.mushroom'),
+  s('basket', 'appleOrchard', 'items/res-basket.png', 'resources.basket'),
+  s('pie', 'appleOrchard', 'items/res-pie.png', 'resources.pie'),
 ];
 
 export const getSticker = (id: string) => STICKERS.find((x) => x.id === id);

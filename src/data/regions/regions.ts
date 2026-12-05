@@ -48,6 +48,15 @@ export const REGIONS: RegionDef[] = [
     art: 'items/fish.png',
     unlock: { type: 'lessons', region: 'windyHill', count: 2 },
   },
+  // 무지개 호수 놀이를 2개 끝내면 열린다 (두 배·똑같이 나누기 다음의 곱하기)
+  {
+    id: 'appleOrchard',
+    nameKey: 'regions.appleOrchard',
+    topicsKey: 'regions.topics.appleOrchard',
+    emoji: '🍎',
+    art: 'items/apple.png',
+    unlock: { type: 'lessons', region: 'rainbowLake', count: 2 },
+  },
 ];
 
 export const getRegion = (id: RegionId) => REGIONS.find((r) => r.id === id)!;

@@ -484,6 +484,28 @@ const LilyPad = () => (
   </g>
 );
 
+const Basket = () => (
+  <g>
+    <Shadow rx={16} />
+    <path d="M14 34 H50 L46 52 H18 Z" fill="#F5D0AD" {...L} />
+    <path d="M16 34 H48" stroke="#B9855A" strokeWidth="2" />
+    <path d="M22 34 C22 22 28 18 32 24 C36 18 42 22 42 34" fill="none" stroke="#B9855A" strokeWidth="2.2" strokeLinecap="round" />
+    <circle cx="26" cy="42" r="4" fill="#E07A5F" {...L} strokeWidth={1.1} />
+    <circle cx="36" cy="44" r="4" fill="#E07A5F" {...L} strokeWidth={1.1} />
+    <path d="M24 40 C26 38 28 38 30 40" fill="none" stroke="#7FA077" strokeWidth="1.4" strokeLinecap="round" />
+  </g>
+);
+
+const Pie = () => (
+  <g>
+    <Shadow rx={18} />
+    <path d="M12 36 H52 L48 50 H16 Z" fill="#F3C6D2" {...L} />
+    <path d="M14 36 C14 22 50 22 50 36 Z" fill="#F5D0AD" {...L} />
+    <path d="M18 30 H46 M20 26 H44 M32 22 V36" stroke="#E8C39A" strokeWidth="1.4" />
+    <circle cx="32" cy="28" r="3" fill="#E07A5F" {...L} strokeWidth={1} />
+  </g>
+);
+
 const Pearl = () => (
   <g>
     <Shadow rx={14} />
@@ -539,6 +561,8 @@ export const ITEM_ART: Record<string, () => ReactElement> = {
   'items/res-moon-dew.png': MoonDew,
   'items/res-crystal.png': Crystal,
   'items/res-mithril.png': Mithril,
+  'items/res-basket.png': Basket,
+  'items/res-pie.png': Pie,
 };
 
 // 그림 하나를 size px 로 (수채화 효과 포함)

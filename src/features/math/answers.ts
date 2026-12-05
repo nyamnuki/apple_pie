@@ -36,6 +36,11 @@ export function answerOf(scene: MathScene): MathAnswer {
       return scene.a - scene.b;
     case 'ordinal':
       return scene.items[scene.position - 1];
+    case 'equalGroups':
+    case 'times':
+      return scene.groups * scene.size;
+    case 'array':
+      return scene.rows * scene.cols;
   }
 }
 
@@ -113,6 +118,11 @@ export function sceneVars(scene: MathScene, formatNumber: (n: number) => string,
     case 'ordinal':
       // nthWord: 소리로 읽는 말 ('두' 번째 / 'second')
       return { ...vars, nth: formatNumber(scene.position), nthWord: tr(`ordinalWords.n${scene.position}`), total: formatNumber(scene.items.length) };
+    case 'equalGroups':
+    case 'times':
+      return { ...vars, ...itemWords('item', scene.item, tr), groups: formatNumber(scene.groups), size: formatNumber(scene.size) };
+    case 'array':
+      return { ...vars, ...itemWords('item', scene.item, tr), rows: formatNumber(scene.rows), cols: formatNumber(scene.cols) };
   }
 }
 
