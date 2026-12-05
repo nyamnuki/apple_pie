@@ -1,7 +1,7 @@
 # 글꼴을 앱 안에 넣기 위해, 앱 글에 실제로 쓰는 글자만 남겨 작게 만든다.
 #
 # 왜: Google Fonts 에서 받으면 (1) 아이 기기의 주소가 Google 로 가고 (2) 인터넷 없이 쓸 때 처음 보는 한글이
-# 기본 글꼴로 나오고 (3) 첫 화면에서 글꼴이 늦게 바뀐다. 한글 글꼴 원본은 하나에 7~8MB 라서
+# 기본 글꼴로 나오고 (3) 첫 화면에서 글꼴이 늦게 바뀐다. 나눔스퀘어라운드 원본은 굵기마다 약 1MB 라서
 # 쓰는 글자만 남긴다 (모두 합쳐 수백 KB).
 #
 # 언제 다시 돌리나: 언어 파일(src/i18n/locales/*.ts)에 새 한글 글자가 들어가면.
@@ -11,8 +11,9 @@
 #   pip install fonttools brotli
 #   python3 scripts/subset-fonts.py <원본 글꼴 폴더>
 # 원본 폴더에는 google/fonts 저장소(ofl/)에서 받은 아래 파일이 있어야 한다:
-#   Fraunces[SOFT,WONK,opsz,wght].ttf, Nunito[wght].ttf,
-#   GowunBatang-Bold.ttf, GowunDodum-Regular.ttf, 그리고 각 OFL.txt
+#   fraunces__Fraunces[SOFT,WONK,opsz,wght].ttf, nunito__Nunito[wght].ttf,
+#   NanumSquareRoundR.ttf, NanumSquareRoundB.ttf, NanumSquareRoundEB.ttf (네이버 나눔스퀘어라운드, OFL),
+#   NanumSquareRound-OFL.txt, fraunces__OFL.txt, nunito__OFL.txt
 import json
 import re
 import shutil
@@ -73,12 +74,16 @@ def main(src_dir: Path) -> None:
     save(TTFont(src_dir / 'fraunces__Fraunces[SOFT,WONK,opsz,wght].ttf'), latin, 'fraunces.woff2', {'SOFT': 100, 'WONK': 0, 'wght': (400, 700)})
     # 본문: Nunito (굵기 400~800)
     save(TTFont(src_dir / 'nunito__Nunito[wght].ttf'), latin, 'nunito.woff2', {'wght': (400, 800)})
-    # 한글: 고운바탕(제목·버튼은 모두 굵게 쓰므로 굵은 것만), 고운돋움(본문)
-    save(TTFont(src_dir / 'gowunbatang__GowunBatang-Bold.ttf'), hangul, 'gowun-batang-700.woff2')
-    save(TTFont(src_dir / 'gowundodum__GowunDodum-Regular.ttf'), hangul, 'gowun-dodum.woff2')
+    # 한글: 나눔스퀘어라운드. 제목 ExtraBold(800), 버튼·숫자 Bold(700), 본문 Regular(400).
+    # 버튼 글꼴을 이 글꼴로 두므로 숫자·기본 라틴도 함께 남긴다 (없으면 그 글자만 영문 글꼴로 나온다).
+    hangul_and_latin = hangul + latin
+    save(TTFont(src_dir / 'NanumSquareRoundR.ttf'), hangul_and_latin, 'nanum-square-round-400.woff2')
+    save(TTFont(src_dir / 'NanumSquareRoundB.ttf'), hangul_and_latin, 'nanum-square-round-700.woff2')
+    save(TTFont(src_dir / 'NanumSquareRoundEB.ttf'), hangul_and_latin, 'nanum-square-round-800.woff2')
 
-    for family in ['fraunces', 'nunito', 'gowunbatang', 'gowundodum']:
+    for family in ['fraunces', 'nunito']:
         shutil.copy(src_dir / f'{family}__OFL.txt', OUT / f'OFL-{family}.txt')
+    shutil.copy(src_dir / 'NanumSquareRound-OFL.txt', OUT / 'OFL-nanumsquareround.txt')
     # 테스트가 읽는 '넣은 글자' 목록
     (OUT / 'glyphs.json').write_text(json.dumps({'latin': ''.join(latin), 'hangul': ''.join(hangul)}, ensure_ascii=False), encoding='utf-8')
     print(f'latin {len(latin)}자, hangul {len(hangul)}자')

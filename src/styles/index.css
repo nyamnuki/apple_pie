@@ -18,16 +18,23 @@
   font-weight: 400 800;
   font-display: swap;
 }
+/* 한글: 나눔스퀘어라운드. 본문 400, 버튼·숫자 700, 제목 800. */
 @font-face {
-  font-family: 'Gowun Batang';
-  src: url('../assets/fonts/gowun-batang-700.woff2') format('woff2');
+  font-family: 'NanumSquareRound';
+  src: url('../assets/fonts/nanum-square-round-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NanumSquareRound';
+  src: url('../assets/fonts/nanum-square-round-700.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Gowun Dodum';
-  src: url('../assets/fonts/gowun-dodum.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'NanumSquareRound';
+  src: url('../assets/fonts/nanum-square-round-800.woff2') format('woff2');
+  font-weight: 800;
   font-display: swap;
 }
 
@@ -78,7 +85,7 @@
     word-break: keep-all;
     overflow-wrap: break-word;
   }
-  /* 제목과 버튼은 그림책 제목처럼 부드러운 세리프 (본문은 읽기 쉬운 둥근 고딕) */
+  /* 제목과 버튼: 영문은 Fraunces, 한글은 나눔스퀘어라운드 (본문은 Nunito · 나눔스퀘어라운드) */
   h1,
   h2,
   h3,
@@ -164,19 +171,15 @@
   }
 }
 
-/* 한국어 본문 글꼴(고운돋움)은 굵기가 한 가지뿐이고 가늘어서, 작은 글씨~보통 글씨만 조금 키운다.
-   제목 크기(text-xl 이상)와 화면 배치는 그대로. (큰 글씨 설정과 함께 쓰면 그 위에 곱해진다) */
-@layer utilities {
-  html[lang='ko'] .text-xs {
-    font-size: 0.85rem;
-  }
-  html[lang='ko'] .text-sm {
-    font-size: 0.975rem;
-  }
-  html[lang='ko'] .text-base {
-    font-size: 1.075rem;
-  }
-  html[lang='ko'] .text-lg {
-    font-size: 1.2rem;
-  }
+/* 한국어: 제목은 나눔스퀘어라운드 ExtraBold(800), 버튼과 그 안의 숫자는 Bold(700).
+   영문 화면은 Fraunces 굵기를 그대로 둔다. Tailwind 의 font-bold(620)보다 우선하도록 레이어 밖에 둔다. */
+html[lang='ko'] h1,
+html[lang='ko'] h2,
+html[lang='ko'] h3 {
+  font-family: 'NanumSquareRound', 'Fraunces', sans-serif;
+  font-weight: 800;
+}
+html[lang='ko'] button {
+  font-family: 'NanumSquareRound', 'Fraunces', sans-serif;
+  font-weight: 700;
 }
