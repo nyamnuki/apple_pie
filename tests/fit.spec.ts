@@ -15,6 +15,8 @@ const spread = (s: MathScene): number =>
   : s.kind === 'groups' ? s.groups * s.size + s.ones
   : s.kind === 'pairs' || s.kind === 'share' ? s.total
   : s.kind === 'double' ? s.n * 2
+  : s.kind === 'equalGroups' || s.kind === 'times' ? s.groups * s.size
+  : s.kind === 'array' ? s.rows * s.cols
   : s.kind === 'shapes' ? s.shapes.length
   : s.kind === 'hops' ? Math.max(s.start, s.start + s.hop)
   : s.kind === 'measure' ? s.length

@@ -101,7 +101,7 @@ describe('어려움 단계 (50까지)', () => {
   });
 
   it('수가 커지는 놀이에서는 보통 단계보다 큰 수가 나온다', () => {
-    const SCALED = ['count', 'compare', 'add', 'subtract', 'groups', 'hops', 'pairs', 'share', 'double', 'difference'];
+    const SCALED = ['count', 'compare', 'add', 'subtract', 'groups', 'hops', 'pairs', 'share', 'double', 'difference', 'equalGroups', 'array', 'times'];
     for (const lesson of LESSONS) {
       if (!SCALED.includes(lesson.apply.kind)) continue;
       const top = (level: 'normal' | 'hard') => Math.max(...HARD_PLAYS.map((p) => biggest(lessonForPlay(lesson, p, level).apply)));
@@ -259,7 +259,7 @@ describe('보통 빼기 범위', () => {
 });
 
 describe('도전 단계 (한 번에 맞힐수록 큰 수)', () => {
-  const SCALED = ['count', 'compare', 'add', 'subtract', 'groups', 'hops', 'pairs', 'share', 'double', 'difference'];
+  const SCALED = ['count', 'compare', 'add', 'subtract', 'groups', 'hops', 'pairs', 'share', 'double', 'difference', 'equalGroups', 'array', 'times'];
   for (const level of ['normal', 'hard'] as const)
     for (const boost of [1, 2, 3])
       it(`${level} 도전 ${boost}: 범위 안, 정답이 선택지에 딱 한 번, 가르치는 점 그대로`, () => {

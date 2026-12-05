@@ -14,6 +14,9 @@ import DoubleField from './DoubleField';
 import MakeTenField from './MakeTenField';
 import DifferenceField from './DifferenceField';
 import OrdinalField from './OrdinalField';
+import EqualGroupsField from './EqualGroupsField';
+import ArrayField from './ArrayField';
+import TimesField from './TimesField';
 import type { FieldMode } from './useSequence';
 import type { MathScene } from '../../../types/math';
 
@@ -52,5 +55,11 @@ export default function SceneField({ scene, mode, onDone }: { scene: MathScene; 
       return <DifferenceField scene={scene} mode={mode} onDone={onDone} />;
     case 'ordinal':
       return <OrdinalField scene={scene} mode={mode} onDone={onDone} />;
+    case 'equalGroups':
+      return <EqualGroupsField scene={scene} mode={mode} onDone={onDone} />;
+    case 'array':
+      return <ArrayField scene={scene} mode={mode} onDone={onDone} />;
+    case 'times':
+      return <TimesField scene={scene} mode={mode} onDone={onDone} />;
   }
 }

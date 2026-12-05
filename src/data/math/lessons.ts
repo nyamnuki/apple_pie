@@ -22,6 +22,7 @@ const BOXABLE: MathItemId[] = ['gem', 'pebble', 'mushroom', 'candle', 'shell', '
 const MEADOW: MathItemId[] = ['snail', 'sunflower', 'bee', 'ladybug', 'butterfly', 'dandelion'];
 const SHAREABLE: MathItemId[] = ['fish', 'lily', 'shell', 'cookie', 'apple', 'blueberry'];
 const BY_THE_LAKE: MathItemId[] = ['fish', 'shell', 'duck', 'frog', 'lily', 'bird'];
+const IN_A_BASKET: MathItemId[] = ['apple', 'pear', 'blueberry', 'cookie', 'mushroom', 'acorn', 'flower']; // 바구니·칸에 담는 것
 
 export const LESSONS: MathLesson[] = [
   {
@@ -366,6 +367,55 @@ export const LESSONS: MathLesson[] = [
     predictChoices: [6, 11, 12, 13],
     apply: { kind: 'double', item: 'shell', n: 8 }, // 16
     applyChoices: [8, 15, 16, 17],
+  },
+
+  // ===== 사과 과수원 =====
+  // 수정 동굴의 2·5·10씩 뛰어 세기, 호수의 두 배 다음에 오는 곱하기.
+  // 묶음은 적고(보통 2~5), 한 묶음도 1~5, 곱은 보통 25까지. 구구단을 외우지 않고 그림을 센다.
+  {
+    id: 'equalGroups1',
+    pools: { predict: IN_A_BASKET, apply: IN_A_BASKET },
+    rewards: { basket: 3 },
+    firstTimeBonus: { pie: 1 },
+    area: 'equalGroups',
+    region: 'appleOrchard',
+    icon: 'apple',
+    // 바구니 3개에 2개씩. 누르면 2, 4, 6
+    explore: { kind: 'equalGroups', item: 'apple', groups: 3, size: 2 }, // 6
+    predict: { kind: 'equalGroups', item: 'pear', groups: 4, size: 3 }, // 12 (4 는 바구니 수만 센 실수)
+    predictChoices: [3, 4, 9, 12],
+    apply: { kind: 'equalGroups', item: 'cookie', groups: 4, size: 5 }, // 20
+    applyChoices: [4, 5, 15, 20],
+  },
+  {
+    id: 'array1',
+    pools: { predict: IN_A_BASKET, apply: IN_A_BASKET },
+    rewards: { basket: 2, pie: 1 },
+    firstTimeBonus: { pie: 1 },
+    area: 'arrays',
+    region: 'appleOrchard',
+    icon: 'blueberry',
+    // 2줄 × 한 줄 3개. 줄을 누르면 3, 6
+    explore: { kind: 'array', item: 'apple', rows: 2, cols: 3 }, // 6
+    predict: { kind: 'array', item: 'blueberry', rows: 3, cols: 4 }, // 12 (3 은 줄 수, 4 는 한 줄)
+    predictChoices: [3, 4, 8, 12],
+    apply: { kind: 'array', item: 'mushroom', rows: 4, cols: 5 }, // 20
+    applyChoices: [4, 5, 15, 20],
+  },
+  {
+    id: 'times1',
+    pools: { predict: IN_A_BASKET, apply: IN_A_BASKET },
+    rewards: { basket: 2, pie: 1 },
+    firstTimeBonus: { basket: 1 },
+    area: 'multiplying',
+    region: 'appleOrchard',
+    icon: 'cookie',
+    // 같은 그림 위에 2 × 3. 표시를 본 뒤에도 바구니를 세어 답을 구한다
+    explore: { kind: 'times', item: 'apple', groups: 2, size: 3 }, // 6
+    predict: { kind: 'times', item: 'pear', groups: 3, size: 4 }, // 12 (7 은 더한 실수)
+    predictChoices: [3, 4, 7, 12],
+    apply: { kind: 'times', item: 'cookie', groups: 4, size: 5 }, // 20 (9 는 더한 실수)
+    applyChoices: [4, 5, 9, 20],
   },
 ];
 

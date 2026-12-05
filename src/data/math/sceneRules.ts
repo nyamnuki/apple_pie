@@ -53,5 +53,11 @@ export function sizeOk(scene: MathScene, level: Level = 'normal'): boolean {
     case 'ordinal':
       // 좁은 화면에서도 한 줄에 서도록 5개까지, 서로 다른 것만
       return scene.items.length >= 3 && scene.items.length <= 5 && new Set(scene.items).size === scene.items.length && scene.position >= 1 && scene.position <= scene.items.length;
+    case 'equalGroups':
+    case 'times':
+      // 인수는 보통 5까지(곱 25). 어려움은 묶음 수를 조금 늘려 곱 40까지. 1도 인수 (1 × 4). 둘 다 1은 안 된다
+      return scene.groups >= 1 && scene.size >= 1 && scene.groups <= (level === 'hard' ? 8 : 5) && scene.size <= 5 && scene.groups * scene.size >= 2 && scene.groups * scene.size <= (level === 'hard' ? 40 : 25);
+    case 'array':
+      return scene.rows >= 1 && scene.cols >= 1 && scene.rows <= (level === 'hard' ? 8 : 5) && scene.cols <= 5 && scene.rows * scene.cols >= 2 && scene.rows * scene.cols <= (level === 'hard' ? 40 : 25);
   }
 }
