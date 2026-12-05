@@ -19,10 +19,10 @@ export default {
         bark: v('text'),
       },
       fontFamily: {
-        // 본문: 영문 Nunito, 한글 고운돋움 (index.html 에서 불러온다)
-        display: ['Nunito', 'Gowun Dodum', 'system-ui', 'sans-serif'],
-        // 제목·버튼: 그림책 느낌의 부드러운 세리프. 영문 Fraunces(SOFT), 한글 고운바탕
-        title: ['Fraunces', 'Gowun Batang', 'Georgia', 'serif'],
+        // 본문: 영문 Nunito, 한글 나눔스퀘어라운드 Regular (index.css 에서 불러온다)
+        display: ['Nunito', 'NanumSquareRound', 'system-ui', 'sans-serif'],
+        // 제목·버튼: 영문 Fraunces. 한글은 한국어 화면에서 나눔스퀘어라운드(제목 800, 버튼 700)로 덮어 쓴다.
+        title: ['Fraunces', 'NanumSquareRound', 'Georgia', 'serif'],
       },
       // 굵기를 한 단계 낮춘다 (Nunito·Fraunces 는 가변 글꼴이라 중간 굵기도 그대로 그린다)
       fontWeight: {

@@ -203,8 +203,8 @@ docs/             배포 안내
 
 ## 글꼴
 
-- 제목·버튼: Fraunces(영문) · 고운바탕(한글). 본문: Nunito(영문) · 고운돋움(한글). 모두 SIL OFL 1.1 (`src/assets/fonts/OFL-*.txt`).
-- 앱 글에 쓰는 글자만 남긴 파일(모두 약 160KB)을 앱 안에 넣습니다. 원본 한글 글꼴은 하나에 7~8MB 라서 그대로 넣지 않습니다.
+- 영문: 제목·버튼 Fraunces, 본문 Nunito. 한글: 나눔스퀘어라운드 (제목 ExtraBold 800, 버튼·숫자 Bold 700, 본문 Regular 400). 모두 SIL OFL 1.1 (`src/assets/fonts/OFL-*.txt`).
+- 앱 글에 쓰는 글자만 남긴 파일을 앱 안에 넣습니다. 나눔스퀘어라운드 세 굵기 합계는 약 160KB이고, 영문 글꼴까지 넣으면 약 220KB입니다. 원본은 굵기마다 약 1MB라서 그대로 넣지 않습니다.
 - 언어 파일에 새 한글 글자가 생기면 `src/i18n/fontGlyphs.test.ts` 가 실패하며 알려 줍니다. 그때 다시 만듭니다:
   ```bash
   pip install fonttools brotli
