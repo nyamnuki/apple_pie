@@ -32,18 +32,23 @@ export default function StageProgress({ stage }: { stage: Stage }) {
   const { t, formatNumber } = useI18n();
   if (stage === 'complete') return null;
   const index = STAGES.indexOf(stage);
+  const name = t(STAGE_KEY[stage]);
+  const full = t('math.stepOf', { n: formatNumber(index + 1), total: formatNumber(STAGES.length), name });
+  const short = t('math.stepShort', { n: formatNumber(index + 1), total: formatNumber(STAGES.length), name });
   return (
-    <div className="flex items-center gap-3">
-      <ol className="flex items-center gap-1" aria-hidden="true">
+    <div className="flex min-w-0 items-center gap-2 min-[400px]:gap-3">
+      <ol className="flex shrink-0 items-center gap-0.5 min-[400px]:gap-1" aria-hidden="true">
         {STAGES.map((s, i) => (
           <li key={s} className="flex">
             <LeafStep state={i < index ? 'done' : i === index ? 'now' : 'todo'} />
           </li>
         ))}
       </ol>
-      <span className="text-lg font-semibold [@media(max-height:500px)]:text-base">
-        {t('math.stepOf', { n: formatNumber(index + 1), total: formatNumber(STAGES.length), name: t(STAGE_KEY[stage]) })}
-      </span>
+      {/* 좁은 화면에서는 '6/6 해 보기'처럼 짧게. 긴 문장은 화면 읽기용으로 남긴다 */}
+      <p className="min-w-0 text-sm font-semibold leading-snug whitespace-nowrap min-[360px]:text-base min-[420px]:text-lg [@media(max-height:500px)]:text-base">
+        <span className="sr-only">{full}</span>
+        <span aria-hidden="true">{short}</span>
+      </p>
     </div>
   );
 }

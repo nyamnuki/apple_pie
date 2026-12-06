@@ -1,9 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { Lock, ChevronRight, Check, Question } from '../../components/icons';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import { REGIONS, getRegion } from '../../data/regions/regions';
 import { useGame } from '../../app/GameProvider';
-import { isRegionOpen, regionProgress } from '../../utils/regions';
+import { currentRegion, isRegionOpen, regionProgress } from '../../utils/regions';
 import Rosette from '../../components/art/Rosette';
 import { useI18n } from '../../i18n';
 import RegionLandmark from '../../components/art/RegionLandmark';
@@ -45,6 +46,23 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
   const { game } = useGame();
   // 지도는 아래(처음 마을)에서 위(다음 마을)로 올라간다
   const regions = [...REGIONS].reverse();
+  const focusId = currentRegion(game.completedLessons);
+  const focusRef = useRef<HTMLButtonElement>(null);
+  // 잠긴 마을이 위에 쌓여 있어도, 열리면 지금 할 마을이 화면 안에 있게 데려간다
+  useEffect(() => {
+    const el = focusRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const go = () => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    go();
+    let cancel = false;
+    document.fonts?.ready.then(() => {
+      if (!cancel) go();
+    });
+    return () => {
+      cancel = true;
+    };
+  }, [focusId]);
   const doneToday = game.dailyDone.includes(dateKey(new Date()));
   const days = streak(game.dailyDone, new Date()); // 연속으로 푼 날 (2일부터 보여 준다)
 
@@ -58,13 +76,13 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
         <button
           type="button"
           onClick={onDaily}
-          className="mb-4 flex min-h-[72px] w-full items-center gap-3 rounded-[2rem] border-2 border-bark/10 bg-cream px-4 py-3 text-left shadow-pop active:translate-y-1 active:shadow-pop-sm"
+          className="mb-4 flex min-h-[72px] w-full shrink-0 items-center gap-3 rounded-[2rem] border-2 border-bark/10 bg-cream px-4 py-3 text-left shadow-pop active:translate-y-1 active:shadow-pop-sm"
         >
           <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-4 ${doneToday ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark/60'}`} aria-hidden="true">
             {doneToday ? <Check size={24} strokeWidth={3} /> : <Question size={24} />}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-xl font-bold">{t('daily.title')}</span>
+            <span className="block text-xl font-bold leading-normal">{t('daily.title')}</span>
             <span className="block text-base">{t(doneToday ? 'daily.doneToday' : 'daily.waiting')}</span>
             {days >= 2 && <span className="mt-0.5 block text-base font-bold text-wood">{t('daily.streak', { n: formatNumber(days) })}</span>}
           </span>
@@ -86,14 +104,19 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
               {index > 0 && <Trail />}
               <button
                 type="button"
+                ref={region.id === focusId ? focusRef : undefined}
                 disabled={!open}
+                data-current={region.id === focusId ? '' : undefined}
                 onClick={() => onPick(region.id)}
-                // 잠긴 마을: 투명하게 하지 않고 점선 테두리로 구분 (글자가 흐려지지 않게)
-                className={`flex min-h-[112px] w-full min-w-0 items-center gap-3 rounded-[2rem] border-4 p-3 text-left min-[360px]:gap-4 min-[360px]:p-4 transition-transform [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-2 ${CARD_STYLE[region.id]} ${
-                  open ? 'border-transparent shadow-pop active:translate-y-1 active:shadow-pop-sm' : 'border-dashed border-bark/30'
+                // 잠긴 마을: 투명하게 하지 않고 점선 테두리로 구분 (글자가 흐려지지 않게).
+                // 잠긴 카드는 조금 낮게 해서 지금 할 마을이 너무 아래로 밀리지 않게 한다.
+                className={`flex w-full min-w-0 items-center text-left transition-transform [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-2 ${CARD_STYLE[region.id]} ${
+                  open
+                    ? `min-h-[112px] gap-3 rounded-[2rem] border-4 p-3 min-[360px]:gap-4 min-[360px]:p-4 active:translate-y-1 active:shadow-pop-sm ${region.id === focusId ? 'village-now border-transparent' : 'border-transparent shadow-pop'}`
+                    : 'min-h-[76px] gap-2 rounded-[1.5rem] border-4 border-dashed border-bark/30 p-2.5'
                 }`}
               >
-                <span className="relative h-[3.6rem] w-20 shrink-0 overflow-visible rounded-[22px] min-[360px]:h-[4.4rem] min-[360px]:w-24 min-[400px]:h-[5.5rem] min-[400px]:w-32 [@media(max-height:500px)]:!h-16 [@media(max-height:500px)]:!w-24 shadow-[inset_0_0_0_2px_rgb(89_72_60/0.12)]" aria-hidden="true">
+                <span className={`relative shrink-0 overflow-visible shadow-[inset_0_0_0_2px_rgb(89_72_60/0.12)] ${open ? 'h-[3.6rem] w-20 rounded-[22px] min-[360px]:h-[4.4rem] min-[360px]:w-24 min-[400px]:h-[5.5rem] min-[400px]:w-32 [@media(max-height:500px)]:!h-16 [@media(max-height:500px)]:!w-24' : 'h-12 w-16 rounded-2xl'}`} aria-hidden="true">
                   <RegionLandmark id={region.id} locked={!open} />
                   {/* 놀이를 모두 끝낸 마을: 모서리에 리본 */}
                   {open && done === total && (
@@ -108,7 +131,7 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xl font-bold leading-tight min-[360px]:text-2xl">{tKey(region.nameKey)}</span>
+                  <span className={`block font-bold leading-tight ${open ? 'text-xl min-[360px]:text-2xl' : 'text-lg'}`}>{tKey(region.nameKey)}</span>
                   <span className="block text-base">{tKey(region.topicsKey)}</span>
                   {open ? (
                     <span className="mt-1 block text-base font-bold">

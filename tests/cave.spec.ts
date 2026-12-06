@@ -128,6 +128,7 @@ test('수정 동굴 재료로 가구를 만들고, 동굴 마을은 한국어로
   await page.goto('/');
   await page.getByRole('button', { name: '시작하기' }).click();
   await page.getByRole('button', { name: '공방' }).click();
+  await page.getByRole('tab', { name: '불빛', exact: true }).click();
   await page.getByRole('listitem').filter({ hasText: '수정 등불' }).getByRole('button', { name: '만들기!' }).click();
   await expect(page.getByText('수정 등불 완성!')).toBeVisible();
   await page.waitForTimeout(300);

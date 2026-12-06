@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { translate } from './translate';
-import { loadLocale, saveLocale } from './localeStorage';
+import { loadLocale, saveLocale, savedLocale } from './localeStorage';
 import type { Locale, TranslationKey } from './types';
 
 interface I18nValue {
@@ -27,10 +27,16 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     saveLocale(next);
   }, []);
 
-  // 화면 읽기 프로그램과 브라우저가 현재 언어를 알 수 있게 <html lang> 과 탭 제목을 맞춘다
+  // 화면 읽기 프로그램과 브라우저가 현재 언어를 알 수 있게 <html lang> 과 탭 제목을 맞춘다.
+  // 홈 화면 이름(매니페스트·아이폰 제목)은 고른 언어를 따르고, 아직 고르지 않았으면 셈셈마을.
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = translate(locale, 'app.title');
+    const install = savedLocale() ?? 'ko';
+    const installName = translate(install, 'app.title');
+    document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', installName);
+    const link = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+    if (link) link.href = install === 'en' ? './manifest.en.webmanifest' : './manifest.webmanifest';
   }, [locale]);
 
   const value = useMemo<I18nValue>(() => {

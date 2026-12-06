@@ -1,6 +1,6 @@
 {
-  "name": "Math Town",
-  "short_name": "Math Town",
+  "name": "셈셈마을",
+  "short_name": "셈셈마을",
   "description": "A cozy woodland room where children explore math and decorate their room.",
   "start_url": "./",
   "scope": "./",

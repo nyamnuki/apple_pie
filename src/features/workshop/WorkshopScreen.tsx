@@ -18,6 +18,10 @@ import { bundleEntries, canAfford, lockedRegionOf } from '../../utils/bundles';
 import { isRegionOpen } from '../../utils/regions';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
+import type { FurnitureCategory } from '../../types/furniture';
+
+// 아이가 고르기 쉬운 순서. 레시피가 있는 종류만 탭으로 보여 준다.
+const CATEGORY_ORDER: FurnitureCategory[] = ['seat', 'table', 'storage', 'light', 'bed', 'rug', 'plant', 'decor', 'wall', 'wallpaper'];
 
 // 공방: 모은 재료로 레시피대로 가구를 만든다
 export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => void; onDecorate: () => void }) {
@@ -25,12 +29,17 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
   const { game, dispatch } = useGame();
   const { play } = useSound();
   const [made, setMade] = useState<string | null>(null); // 방금 만든 가구
+  const [picked, setPicked] = useState<FurnitureCategory | null>(null);
   const recipes = FURNITURE.filter((f) => f.unlockCondition.type === 'recipe');
+  const categories = CATEGORY_ORDER.filter((c) => recipes.some((f) => f.category === c));
   // 지금 가진 재료 (열린 마을 재료는 0개여도 보여준다)
   const shownResources = RESOURCES.filter((r) => isRegionOpen(r.region, game.completedLessons) || (game.resources[r.id] ?? 0) > 0);
 
   const madeDef = made ? getFurniture(made) : undefined;
   const goal = nextGoal(game);
+  const active =
+    (picked && categories.includes(picked) ? picked : goal && categories.includes(goal.def.category) ? goal.def.category : categories[0]) ?? 'seat';
+  const shown = recipes.filter((f) => f.category === active);
   // 아래쪽 레시피를 만들었어도 완성 안내가 보이게 화면 위로 데려간다
   const madeRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -112,9 +121,28 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
         </section>
       )}
 
-      {/* 레시피 목록 */}
-      <ul className="grid gap-3 pb-4 sm:grid-cols-2">
-        {recipes.map((def) => {
+      {/* 종류 탭: 한 번에 한 종류만 펼쳐 휴대폰에서 목록이 너무 길어지지 않게 한다 */}
+      <div role="tablist" aria-label={t('workshop.kinds')} className="mb-3 flex w-full min-w-0 gap-2 overflow-x-auto pb-1">
+        {categories.map((c) => (
+          <button
+            key={c}
+            type="button"
+            role="tab"
+            id={`workshop-tab-${c}`}
+            aria-selected={c === active}
+            aria-controls="workshop-recipes"
+            onClick={() => setPicked(c)}
+            className={`min-h-12 shrink-0 whitespace-nowrap rounded-full px-4 text-base ${c === active ? 'bg-wood text-cream shadow-pop-sm' : 'bg-cream text-bark shadow-pop-sm ring-2 ring-bark/15'}`}
+          >
+            {t(`workshop.categories.${c}`)}
+          </button>
+        ))}
+      </div>
+
+      {/* 레시피 목록. 탭 패널은 ul 밖에 둔다 (ul에 role을 주면 안의 li가 목록이 아니게 된다) */}
+      <div id="workshop-recipes" role="tabpanel" aria-labelledby={`workshop-tab-${active}`}>
+        <ul className="grid gap-3 pb-4 sm:grid-cols-2">
+        {shown.map((def) => {
           if (def.unlockCondition.type !== 'recipe') return null;
           const { cost } = def.unlockCondition;
           const locked = lockedRegionOf(cost, game.completedLessons);
@@ -165,7 +193,8 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
             </li>
           );
         })}
-      </ul>
+        </ul>
+      </div>
     </AppShell>
   );
 }

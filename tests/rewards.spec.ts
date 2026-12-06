@@ -8,8 +8,10 @@ test('놀이 보상으로 재료를 모아 공방에서 가구를 만든다', as
   await page.getByRole('button', { name: 'Start' }).click();
 
   await page.getByRole('button', { name: 'Workshop' }).click();
+  await page.getByRole('tab', { name: 'Shelves', exact: true }).click();
   const bookshelf = page.getByRole('listitem').filter({ hasText: 'Forest Bookshelf' });
   await expect(bookshelf.getByRole('button', { name: /Make it!|Need more materials/ })).toBeDisabled();
+  await page.getByRole('tab', { name: 'Lights', exact: true }).click();
   await expect(page.getByText('You can make this when you can visit Moonlight Forest.').first()).toBeVisible();
   await page.getByRole('button', { name: 'Go back' }).click();
 
@@ -30,6 +32,7 @@ test('놀이 보상으로 재료를 모아 공방에서 가구를 만든다', as
   await expect(page.getByText('Great counting, step by step!')).toBeVisible(); // 두 번째 판은 다른 칭찬
 
   await page.getByRole('button', { name: 'Make something in the Workshop' }).click();
+  await page.getByRole('tab', { name: 'Shelves', exact: true }).click();
   await expect(bookshelf.getByRole('img', { name: 'Acorn: you have 6, need 4' })).toBeVisible();
   await bookshelf.getByRole('button', { name: 'Make it!' }).click();
   await expect(page.getByText('Ta-da! The Forest Bookshelf is ready!')).toBeVisible();
@@ -50,6 +53,7 @@ test('공방: 아래쪽 가구를 만들어도 완성 안내가 화면에 보인
   await page.goto('/');
   await page.getByRole('button', { name: 'Start' }).click();
   await page.getByRole('button', { name: 'Workshop' }).click();
+  await page.getByRole('tab', { name: 'Decor', exact: true }).click();
   await page.getByRole('listitem').filter({ hasText: 'Apple Basket' }).getByRole('button', { name: 'Make it!' }).click();
   await expect(page.getByText('Ta-da! The Apple Basket is ready!')).toBeInViewport();
 });

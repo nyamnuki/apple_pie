@@ -46,7 +46,7 @@ export function offline(): Plugin {
         );
       }
       const pictures = pictureFiles.map((f) => `./assets/${f}`);
-      const files = ['./', ...built.map((f) => `./${f}`), ...pictures, './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+      const files = ['./', ...built.map((f) => `./${f}`), ...pictures, './manifest.webmanifest', './manifest.en.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
       const version = [...built.filter((f) => f.startsWith('assets/')).sort(), ...pictures].join('|');
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: serviceWorker(files, version) });
     },

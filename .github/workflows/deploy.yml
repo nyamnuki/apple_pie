@@ -26,6 +26,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # 배포 전에 단위 테스트를 통과해야 한다. 화면 테스트(Playwright)는 따로 돌리고 배포를 막지 않는다.
+      - run: npm run test:unit
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
