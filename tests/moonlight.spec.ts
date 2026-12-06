@@ -52,7 +52,7 @@ test('놀이: 다음에 올 것은? (규칙 찾기)', async ({ page, context }) 
   for (const [i, name] of ['Star', 'Moon', 'Owl'].entries()) await expect(choices.getByRole('button').nth(i)).toHaveAccessibleName(name);
   await choices.getByRole('button', { name: 'Star' }).click();
   await waitLastButtonEnabled(page);
-  await expect(guide(page)).toHaveText(/next comes: Moon! Good guess!/); // 답(물건 이름)을 문장에 채워 넣는다
+  await expect(guide(page)).toHaveText(/next comes: Moon! That's okay, shall we count together\?/); // 틀린 예상은 칭찬하지 않는다
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
 
@@ -110,11 +110,13 @@ test('달빛 숲이 열리면 달빛 숲 재료 가구를 만들 수 있다', as
   await page.goto('/');
   await page.getByRole('button', { name: 'Start' }).click();
   await page.getByRole('button', { name: 'Workshop' }).click();
+  await page.getByRole('tab', { name: 'Lights', exact: true }).click();
   await expect(page.getByText('You can make this when you can visit Moonlight Forest.')).toHaveCount(0);
   const lantern = page.getByRole('listitem').filter({ hasText: 'Moon Lantern' });
   await lantern.getByRole('button', { name: 'Make it!' }).click();
   await expect(page.getByText('Ta-da! The Moon Lantern is ready!')).toBeVisible();
   await page.getByRole('button', { name: 'Keep making' }).click();
+  await page.getByRole('tab', { name: 'Wallpaper', exact: true }).click();
   await page.getByRole('listitem').filter({ hasText: 'Woodland Wallpaper' }).getByRole('button', { name: 'Make it!' }).click();
   await expect(page.getByText('Ta-da! The Woodland Wallpaper is ready!')).toBeVisible();
 });

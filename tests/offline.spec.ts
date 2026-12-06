@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { seed } from './helpers';
 
 // 홈 화면 설치 정보와 인터넷 없이 실행 (서비스 워커는 이 파일에서만 켠다)
 test.use({ serviceWorkers: 'allow' });
@@ -7,13 +8,24 @@ test('홈 화면에 설치할 수 있는 정보(이름·아이콘)가 있다', a
   await page.goto('/');
   const href = await page.locator('link[rel="manifest"]').getAttribute('href');
   const manifest = await (await request.get(href!)).json();
-  expect(manifest).toMatchObject({ name: 'Math Town', display: 'standalone', start_url: './' });
+  expect(manifest).toMatchObject({ name: '셈셈마을', short_name: '셈셈마을', display: 'standalone', start_url: './' });
+  await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', '셈셈마을');
   for (const icon of manifest.icons) {
     const res = await request.get(icon.src);
     expect(res.ok(), icon.src).toBe(true);
     expect(res.headers()['content-type']).toContain('image/png');
   }
   expect((await request.get(await page.locator('link[rel="apple-touch-icon"]').getAttribute('href') as string)).ok()).toBe(true);
+});
+
+test('영어를 저장하면 설치 이름은 Math Town', async ({ page, context, request }) => {
+  await seed(context, { locale: 'en' });
+  await page.goto('/');
+  await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', 'Math Town');
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  expect(href).toContain('manifest.en.webmanifest');
+  const manifest = await (await request.get(href!)).json();
+  expect(manifest).toMatchObject({ name: 'Math Town', short_name: 'Math Town' });
 });
 
 test('한 번 열고 나면 인터넷이 끊겨도 앱이 열리고 놀 수 있다', async ({ page, context }) => {

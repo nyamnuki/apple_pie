@@ -1,0 +1,22 @@
+# 화면 테스트. 풀 리퀘스트와 main 푸시에서 돌린다.
+# 배포(deploy.yml)와는 따로라서, 여기서 실패해도 배포를 막지 않는다.
+name: Playwright
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

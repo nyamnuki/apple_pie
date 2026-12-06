@@ -1,5 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { seed, makeSave } from './helpers';
+
+// 한국어는 녹음된 mp3 (src/data/voice/ko.json). 영어는 기기 음성.
+const koClips = JSON.parse(readFileSync(new URL('../src/data/voice/ko.json', import.meta.url), 'utf8')) as Record<string, string>;
+const koFile = (text: string) => {
+  const file = koClips[text];
+  if (!file) throw new Error(`녹음 목록에 없음: ${text}`);
+  return file;
+};
 
 // 말풍선 읽어 주기: 브라우저 음성을 흉내 내어 무엇을 어떤 언어로 읽었는지 기록한다
 async function mockSpeech(context: BrowserContext) {
@@ -21,6 +30,32 @@ async function mockSpeech(context: BrowserContext) {
 }
 const spoken = (page: Page) => page.evaluate(() => (window as unknown as { __spoken: { text: string; lang: string }[] }).__spoken);
 
+// 녹음 재생을 흉내 내어 어떤 파일을 어떤 빠르기로 틀었는지 기록한다
+async function mockClips(context: BrowserContext) {
+  await context.addInitScript(() => {
+    const w = window as unknown as { __clips: { src: string; rate: number }[] };
+    w.__clips = [];
+    class FakeAudio {
+      src: string;
+      playbackRate = 1;
+      preservesPitch = true;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor(src?: string) {
+        this.src = src ?? '';
+      }
+      play() {
+        w.__clips.push({ src: this.src, rate: this.playbackRate });
+        queueMicrotask(() => this.onended?.());
+        return Promise.resolve();
+      }
+      pause() {}
+    }
+    window.Audio = FakeAudio as unknown as typeof Audio;
+  });
+}
+const clips = (page: Page) => page.evaluate(() => (window as unknown as { __clips: { src: string; rate: number }[] }).__clips);
+
 async function openLesson(page: Page) {
   await page.goto('/');
   await page.getByRole('button', { name: /Start|시작하기/ }).click();
@@ -41,8 +76,9 @@ test('말이 바뀌면 자동으로 읽어 주고, 스피커 버튼으로 다시
   await expect.poll(async () => (await spoken(page)).length).toBe(before + 1);
 });
 
-test('설정에서 읽어 주기를 끄면 자동으로 읽지 않고, 스피커 버튼만 읽는다 (한국어 음성)', async ({ page, context }) => {
+test('설정에서 읽어 주기를 끄면 자동으로 읽지 않고, 스피커 버튼만 녹음을 튼다 (한국어)', async ({ page, context }) => {
   await mockSpeech(context);
+  await mockClips(context);
   await seed(context, { save: makeSave(), locale: 'ko' });
   await page.goto('/');
   await page.getByRole('button', { name: '설정 열기' }).click();
@@ -53,8 +89,10 @@ test('설정에서 읽어 주기를 끄면 자동으로 읽지 않고, 스피커
   await openLesson(page);
   await page.waitForTimeout(400);
   expect(await spoken(page)).toEqual([]);
+  expect(await clips(page)).toEqual([]);
   await page.getByRole('button', { name: '소리 내어 읽기' }).click();
-  await expect.poll(() => spoken(page)).toEqual([{ text: expect.stringContaining('사과'), lang: 'ko-KR' }]);
+  const file = koFile('사과를 살펴봐요. 같이 세어 볼까요?');
+  await expect.poll(async () => (await clips(page)).map((c) => c.src)).toEqual([expect.stringContaining(file)]);
 });
 
 test('음성이 없는 기기에서는 스피커 버튼이 보이지 않는다', async ({ page, context }) => {
@@ -96,16 +134,19 @@ test('스티커 크게 보기: 이름을 읽어 주고, 화살표로 넘기고, 
   await expect(page.getByRole('button', { name: 'Look closely: Apple' })).toBeFocused();
 });
 
-test('세기 놀이: 물건을 누를 때마다 센 수를 읽어 준다 (한국어는 하나·둘·셋)', async ({ page, context }) => {
+test('세기 놀이: 물건을 누를 때마다 센 수 녹음을 튼다 (한국어는 하나·둘·셋)', async ({ page, context }) => {
   await mockSpeech(context);
+  await mockClips(context);
   await seed(context, { save: makeSave(), locale: 'ko' });
   await openLesson(page);
   await page.getByRole('button', { name: '다음' }).click();
+  await expect(page.getByText('하나씩 눌러 세어 봐요')).toBeVisible();
   const items = page.getByRole('button', { name: '이것 세기' });
   await items.first().click();
-  await expect.poll(async () => (await spoken(page)).at(-1)).toEqual({ text: '하나', lang: 'ko-KR' });
+  await expect.poll(async () => (await clips(page)).at(-1)?.src ?? '').toContain(koFile('하나'));
   await items.nth(1).click();
-  await expect.poll(async () => (await spoken(page)).at(-1)?.text).toBe('둘');
+  await expect.poll(async () => (await clips(page)).at(-1)?.src ?? '').toContain(koFile('둘'));
+  expect(await spoken(page)).toEqual([]);
 });
 
 test('이름 듣기: 놀이 고르기 카드와 공방 가구 이름을 소리로', async ({ page, context }) => {
@@ -120,18 +161,21 @@ test('이름 듣기: 놀이 고르기 카드와 공방 가구 이름을 소리�
   await page.getByRole('button', { name: 'Go back' }).click();
   await page.getByRole('button', { name: 'Go back' }).click();
   await page.getByRole('button', { name: 'Workshop' }).click();
+  await page.getByRole('tab', { name: 'Shelves', exact: true }).click();
   await page.getByRole('listitem').filter({ hasText: 'Forest Bookshelf' }).getByRole('button', { name: 'Hear the name' }).click();
   await expect.poll(async () => (await spoken(page)).at(-1)?.text).toBe('Forest Bookshelf');
 });
 
-test('방 친구를 누르면 이름을 불러 준다', async ({ page, context }) => {
+test('방 친구를 누르면 이름 녹음을 틀어 준다', async ({ page, context }) => {
   await mockSpeech(context);
+  await mockClips(context);
   const save = makeSave();
   await seed(context, { save: { ...save, game: { ...save.game, stickers: ['apple', 'acorn', 'flower'] } }, locale: 'ko' });
   await page.goto('/');
   await page.getByRole('button', { name: '시작하기' }).click();
   await page.getByRole('button', { name: /아기 오리 두두/ }).click();
-  await expect.poll(async () => (await spoken(page)).at(-1)).toEqual({ text: '아기 오리 두두, 안녕!', lang: 'ko-KR' });
+  await expect.poll(async () => (await clips(page)).at(-1)?.src ?? '').toContain(koFile('아기 오리 두두, 안녕!'));
+  expect(await spoken(page)).toEqual([]);
 });
 
 test('읽어 주는 빠르기: 천천히로 바꾸면 바로 천천히 들려주고 저장된다', async ({ page, context }) => {

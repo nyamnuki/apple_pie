@@ -183,3 +183,34 @@ html[lang='ko'] button {
   font-family: 'NanumSquareRound', 'Fraunces', sans-serif;
   font-weight: 700;
 }
+
+/* 지도에서 지금 할 마을: 가만히 있어도 보이는 테두리, 움직임을 허용하면 살며시 숨 쉰다 */
+.village-now {
+  box-shadow:
+    0 5px 0 0 rgb(var(--color-text) / 0.18),
+    inset 0 2px 0 0 rgb(255 255 255 / 0.28),
+    0 0 0 3px rgb(var(--color-cream)),
+    0 0 0 7px rgb(var(--color-wood) / 0.9);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .village-now {
+    animation: village-glow 2.4s ease-in-out infinite;
+  }
+}
+@keyframes village-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 5px 0 0 rgb(var(--color-text) / 0.18),
+      inset 0 2px 0 0 rgb(255 255 255 / 0.28),
+      0 0 0 3px rgb(var(--color-cream)),
+      0 0 0 7px rgb(var(--color-wood) / 0.9);
+  }
+  50% {
+    box-shadow:
+      0 5px 0 0 rgb(var(--color-text) / 0.18),
+      inset 0 2px 0 0 rgb(255 255 255 / 0.28),
+      0 0 0 4px rgb(var(--color-cream)),
+      0 0 0 14px rgb(var(--color-wood) / 0.28);
+  }
+}
