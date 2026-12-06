@@ -1,4 +1,4 @@
-import { Puzzle, Sofa, Settings, Hammer, Backpack, BookHeart, Check, Question, Camera } from '../../components/icons';
+import { Puzzle, Sofa, Settings, Hammer, Backpack, BookHeart, Check, Question, Camera, Chest } from '../../components/icons';
 import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
@@ -22,12 +22,13 @@ interface Props {
   onWorkshop: () => void;
   onInventory: () => void;
   onStickers: () => void;
+  onLedger: () => void;
   onSettings: () => void;
   onBack: () => void;
 }
 
 // 내 방(홈) 화면: 지금 꾸며진 방을 보여주고, 놀이하기·방 꾸미기로 갈 수 있다.
-export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory, onStickers, onSettings, onBack }: Props) {
+export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
   const { t, tKey, locale, formatNumber } = useI18n();
   const { layout } = useRoom();
   const { game } = useGame();
@@ -173,6 +174,10 @@ export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory
             <BigButton variant="soft" className="!min-h-[52px] !px-2" onClick={onStickers}>
               <BookHeart size={24} aria-hidden />
               {t('menu.stickers')}
+            </BigButton>
+            <BigButton variant="soft" className="col-span-2 flex-col !gap-0.5 !px-3 [@media(max-height:700px)]:!min-h-[52px] [@media(max-height:700px)]:!py-1 [@media(max-height:700px)]:!text-lg" onClick={onLedger}>
+              <Chest size={26} aria-hidden />
+              {t('menu.ledger')}
             </BigButton>
           </nav>
         )}

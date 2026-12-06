@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShieldCheck, BarChart3, BookOpen, Trash2, Clock } from '../../components/icons';
+import { ShieldCheck, BarChart3, BookOpen, Trash2, Clock, Chest } from '../../components/icons';
 import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
@@ -45,6 +45,14 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
             {t('parent.privacyTitle')}
           </h2>
           <p className="text-lg">{t('parent.privacyBody')}</p>
+        </section>
+
+        <section aria-labelledby="ledger-h" className={card}>
+          <h2 id="ledger-h" className={heading}>
+            <Chest size={28} aria-hidden />
+            {t('parent.ledgerTitle')}
+          </h2>
+          <p className="text-lg">{t('parent.ledgerBody')}</p>
         </section>
 
         <section aria-labelledby="progress-h" className={card}>
