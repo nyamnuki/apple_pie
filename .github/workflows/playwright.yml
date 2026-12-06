@@ -9,7 +9,8 @@ on:
 
 jobs:
   playwright:
-    runs-on: ubuntu-latest
+    # ubuntu-latest 는 26.04 이고, Playwright 1.56 은 그 버전에 Chromium 의존성을 설치하지 못한다.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
