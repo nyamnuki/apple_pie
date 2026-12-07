@@ -3,6 +3,7 @@ import { canAfford, lockedRegionOf, bundleEntries } from '../utils/bundles';
 import { nextSticker } from '../data/stickers/stickers';
 import { NO_OUTFIT, canWear, type Outfit, type OutfitSlot } from '../features/outfits/outfits';
 import { dateKey } from '../utils/dates';
+import { nextLedgerBlock, type LedgerBlock } from '../features/ledger/stamp';
 import type { LessonId, MathLesson } from '../types/math';
 import { MAX_BOOST, RECENT_KEPT, sceneMark } from '../features/math/variation';
 import type { ResourceBundle } from '../types/resources';
@@ -36,6 +37,7 @@ export interface GameState {
   dailyDone: string[]; // 오늘의 문제를 푼 날짜 ('2026-10-26', 기기 날짜)
   outfit: Outfit; // 루루가 입은 모자·스카프 (스티커로 열림)
   playDays: Record<string, number>; // 날짜('2026-10-26', 기기 날짜)별 끝낸 놀이 수 (최근 60일, 어른 설정 '이번 주 놀이')
+  ledger: LedgerBlock[]; // 끝낸 놀이마다 보물 상자 하나 (도토리 사슬 장부). 없는 날은 적지 않는다.
 }
 
 // 처음 상태: 재료 없음, '처음부터 가진' 가구 1개씩
@@ -49,6 +51,7 @@ export function createInitialGameState(): GameState {
     dailyDone: [],
     outfit: NO_OUTFIT,
     playDays: {},
+    ledger: [],
   };
 }
 
@@ -113,9 +116,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'completeLesson': {
       const { rewards, bonus, sticker } = rewardFor(action.lesson, state);
+      const when = new Date(action.at);
+      const block = nextLedgerBlock(state.ledger, {
+        date: dateKey(Number.isNaN(when.getTime()) ? new Date() : when),
+        lessonId: action.lesson.id,
+        materials: addBundle(addBundle({}, rewards), bonus),
+      });
       return {
         ...state,
         resources: addBundle(addBundle(state.resources, rewards), bonus),
+        ledger: [...state.ledger, block],
         completedLessons: state.completedLessons.includes(action.lesson.id) ? state.completedLessons : [...state.completedLessons, action.lesson.id],
         lessonStats: { ...state.lessonStats, [action.lesson.id]: addPlay(state.lessonStats[action.lesson.id], action.wrongTries, action.at, action.lesson) },
         stickers: sticker ? [...state.stickers, sticker] : state.stickers,

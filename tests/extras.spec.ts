@@ -182,14 +182,15 @@ test('벽 장식: 걸기, 창문 피하기, 옮기기, 떼기', async ({ page, c
   expect(walls.map((w: { furnitureId: string }) => w.furnitureId)).toEqual(['acornGarland']);
 });
 
-test('버전 1 저장본은 버전 2로 바뀌고 진행 상황은 그대로다', async ({ page, context }) => {
+test('버전 1 저장본은 버전 3으로 바뀌고 진행 상황은 그대로다', async ({ page, context }) => {
   const v1 = makeSave({ resources: { acorn: 4 }, completedLessons: ['counting1'] }); // schemaVersion 1 (벽 장식 없음)
   await seed(context, { save: v1 });
   await page.goto('/');
   await expect(page.getByRole('status')).toHaveCount(0); // '새로 시작' 안내가 없어야 한다
   await page.waitForTimeout(500);
   const s = await readSave(page);
-  expect(s.schemaVersion).toBe(2);
+  expect(s.schemaVersion).toBe(3);
+  expect(s.game.ledger).toEqual([]);
   expect(s.room.wallItems).toEqual([]);
   expect(s.game.resources).toEqual({ acorn: 4 });
   expect(s.game.completedLessons).toEqual(['counting1']);

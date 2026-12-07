@@ -8,7 +8,7 @@ import type { RoomLayout } from '../../types/furniture';
 // 언어 설정(mathTown.locale)과는 다른 칸에 저장한다.
 export const SAVE_KEY = 'mathTown.save';
 export const BACKUP_KEY = 'mathTown.save.backup'; // 읽을 수 없던 저장본을 버리지 않고 보관하는 칸
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 export const BACKUP_APP = 'math-town'; // 백업 파일에만 붙는 앱 이름 (기기 저장본에는 없다)
 
 // 저장 데이터의 모양 (schemaVersion 이 바뀌면 아래 MIGRATIONS 에 변환 방법을 추가한다)
@@ -27,6 +27,12 @@ const MIGRATIONS: Record<number, Migration> = {
   1: (data) => {
     const room = typeof data.room === 'object' && data.room !== null ? data.room : {};
     return { ...data, schemaVersion: 2, room: { ...room, wallItems: [] } };
+  },
+  // 2 → 3: 도토리 사슬 장부(ledger)가 생겼다. 옛 저장본에는 상자가 없으므로 빈 목록으로.
+  2: (data) => {
+    const game = typeof data.game === 'object' && data.game !== null ? data.game : {};
+    const ledger = Array.isArray((game as { ledger?: unknown }).ledger) ? (game as { ledger: unknown[] }).ledger : [];
+    return { ...data, schemaVersion: 3, game: { ...game, ledger } };
   },
 };
 

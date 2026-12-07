@@ -1,4 +1,6 @@
 import { sceneMark } from '../features/math/variation';
+import { GENESIS_STAMP, verifyLedger } from '../features/ledger/stamp';
+import { dateKey } from '../utils/dates';
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState, gameReducer, rewardFor, type GameState, nextBoost } from './gameState';
 import { getLesson } from '../data/math/lessons';
@@ -16,6 +18,7 @@ describe('처음 상태', () => {
     expect(s.resources).toEqual({});
     expect(s.furniture).toEqual({ leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1 });
     expect(s.completedLessons).toEqual([]);
+    expect(s.ledger).toEqual([]);
   });
 });
 
@@ -121,6 +124,34 @@ describe('놀이 기록 (부모 화면)', () => {
   it('지우기 하면 기록도 사라진다', () => {
     const s = gameReducer(gameReducer(createInitialGameState(), finish(counting)), { type: 'reset' });
     expect(s.lessonStats).toEqual({});
+  });
+});
+
+describe('도토리 장부', () => {
+  it('놀이를 끝내면 보물 상자 하나가 사슬 끝에 붙고, 다시 하면 그 뒤에 이어진다', () => {
+    const s = gameReducer(createInitialGameState(), finish(counting));
+    expect(s.ledger).toHaveLength(1);
+    expect(s.ledger[0]).toMatchObject({
+      index: 1,
+      date: dateKey(new Date(AT)),
+      lessonId: 'counting1',
+      materials: { acorn: 3, apple: 1, goldenAcorn: 1 },
+      prevStamp: GENESIS_STAMP,
+    });
+    expect(verifyLedger(s.ledger)).toEqual([]);
+    const again = gameReducer(s, finish(counting));
+    expect(again.ledger).toHaveLength(2);
+    expect(again.ledger[1]).toMatchObject({ index: 2, lessonId: 'counting1', materials: { acorn: 3, apple: 1 }, prevStamp: again.ledger[0].stamp });
+    expect(verifyLedger(again.ledger)).toEqual([]);
+  });
+
+  it('오늘의 문제 도장과 가구 만들기는 상자를 늘리지 않는다', () => {
+    let s = gameReducer(createInitialGameState(), finish(counting));
+    s = gameReducer(s, finish(counting));
+    s = gameReducer(s, { type: 'dailyDone', date: '2026-10-26' });
+    s = gameReducer(s, { type: 'craft', furnitureId: 'forestBookshelf' });
+    expect(s.furniture.forestBookshelf).toBe(1);
+    expect(s.ledger).toHaveLength(2);
   });
 });
 

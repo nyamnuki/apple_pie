@@ -216,6 +216,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
           newPet={earned.newPet}
           completedRegion={earned.regionComplete ? lesson.region : null}
           levelUp={earned.levelUp}
+          chain={game.ledger.length > 0 && game.ledger[game.ledger.length - 1].lessonId === lesson.id ? game.ledger[game.ledger.length - 1] : null}
           onWorkshop={onWorkshop}
           onAgain={() => {
             rewarded.current = false; // 다시 하면 새 판 (새 수)

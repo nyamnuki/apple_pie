@@ -15,6 +15,8 @@ import StickerCloseUp from '../stickers/StickerCloseUp';
 import Rosette from '../../components/art/Rosette';
 import { PETS, type PetId } from '../pets/pets';
 import type { RegionId, ResourceBundle } from '../../types/resources';
+import ChainAttach from '../ledger/ChainAttach';
+import type { LedgerBlock } from '../ledger/stamp';
 
 interface Props {
   rewards: ResourceBundle;
@@ -27,6 +29,7 @@ interface Props {
   newPet?: PetId | null; // 이번에 방에 찾아온 친구
   completedRegion?: RegionId | null; // 이번에 놀이를 모두 끝낸 마을 (처음일 때만)
   levelUp?: number | null; // 이번 판으로 오른 도전 단계 (1~3). 내려갈 때는 알리지 않는다
+  chain?: LedgerBlock | null; // 방금 사슬 끝에 붙인 보물 상자
   onWorkshop: () => void;
   onAgain: () => void;
   onMoreGames: () => void;
@@ -36,7 +39,7 @@ interface Props {
 const PRAISE: TranslationKey[] = ['reward.praise1', 'reward.praise2', 'reward.praise3', 'reward.praise4', 'reward.praise5'];
 
 // 보상 화면: 받은 재료를 크게 보여주고, 발견한 원리를 다시 짚어 준다. (화려한 효과는 쓰지 않는다)
-export default function RewardPanel({ rewards, bonus, discovery, newRegion, sticker, newPet, completedRegion, levelUp, guide = 'lulu', praise = 0, onWorkshop, onAgain, onMoreGames, next }: Props) {
+export default function RewardPanel({ rewards, bonus, discovery, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 0, onWorkshop, onAgain, onMoreGames, next }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const bonusEntries = bundleEntries(bonus);
   const stickerDef = sticker ? getSticker(sticker) : undefined;
@@ -59,6 +62,8 @@ export default function RewardPanel({ rewards, bonus, discovery, newRegion, stic
             <p className="text-lg font-semibold text-wood">{t(PRAISE[praise % PRAISE.length])}</p>
           </div>
         </div>
+
+        {chain ? <ChainAttach block={chain} /> : null}
 
         <section aria-labelledby="reward-got" className="storybook-card w-full max-w-md rounded-3xl p-5">
           <h3 id="reward-got" className="mb-3 flex items-center justify-center gap-2 text-xl font-semibold">

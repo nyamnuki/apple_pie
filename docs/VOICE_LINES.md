@@ -117,3 +117,14 @@
 - 어색한 문장 다시 뽑기(약 15%): 약 4,000크레딧
 - **예상 합계: 약 33,000크레딧** (견적 단가로 약 6달러). 모든 문장을 2개씩 뽑아 고르면 약 60,000크레딧.
 - 한국어만 먼저 하면 약 12,000크레딧.
+
+## 도토리 장부 (아직 녹음 없음)
+
+화면 글과 같은 문장이다. 녹음 파일이 없으면 기기 음성으로 읽는다. id 는 언어 파일의 키 (`src/data/voice/lines.ts` 가 이 문장들을 녹음 목록에 넣는다).
+
+| id | 한국어 | English |
+|---|---|---|
+| `ledger.joined` | 새 보물 상자가 사슬 끝에 이어졌어요! | A new treasure box joined the chain! |
+| `ledger.empty` | 아직 보물 상자가 없어요. | No treasure boxes yet. |
+| `ledger.emptyHint` | 문제를 풀어 상자를 열어요. | Solve a problem to open the first box. |
+| `ledger.hello` | 사슬을 따라 보물 상자를 세어 봐요. | Count the treasure boxes along the chain. |
