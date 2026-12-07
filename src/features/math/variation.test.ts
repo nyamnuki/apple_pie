@@ -17,7 +17,8 @@ describe('다시 할 때 바뀌는 문제', () => {
   });
 
   it('바로 앞 판과 해 보기 정답이 같지 않다 (비교는 두 수가 같지 않다)', () => {
-    for (const lesson of LESSONS)
+    // 도장 사슬은 연습 상자와 질문이 늘 같아야 해서 판마다 바꾸지 않는다
+    for (const lesson of LESSONS.filter((l) => l.explore.kind !== 'chain'))
       for (const p of PLAYS) expect(sameKey(lessonForPlay(lesson, p).apply), `${lesson.id} ${p}`).not.toEqual(sameKey(lessonForPlay(lesson, p - 1).apply));
   });
 
@@ -71,6 +72,7 @@ describe('다시 할 때 바뀌는 문제', () => {
       });
 
       it('여러 판을 하면 실제로 다른 문제가 나온다', () => {
+        if (lesson.explore.kind === 'chain') return;
         // 비교는 '어느 쪽이 많은지'는 그대로 두고 수만 바꾸므로 장면 자체를 비교한다
         // 규칙 찾기는 멈추는 자리만 바뀐다 (묶음 하나 길이만큼, 예상하기 × 해 보기)
         const scenes = new Set(variants.map((v) => JSON.stringify([v.predict, v.apply])));
@@ -93,7 +95,10 @@ const biggest = (scene: MathScene): number => {
 
 describe('어려움 단계 (50까지)', () => {
   it('첫 판부터 문제를 바꾼다', () => {
-    for (const lesson of LESSONS) expect(lessonForPlay(lesson, 0, 'hard'), lesson.id).not.toBe(lesson);
+    for (const lesson of LESSONS) {
+      if (lesson.explore.kind === 'chain') continue;
+      expect(lessonForPlay(lesson, 0, 'hard'), lesson.id).not.toBe(lesson);
+    }
   });
 
   it('같은 판 번호면 같은 문제 (다시 열어도 바뀌지 않는다)', () => {
@@ -162,7 +167,7 @@ describe('정확히 같은 문제는 다시 나오지 않는다', () => {
   // 낼 수 있는 문제가 적은 놀이는 그만큼만 본다
   // (시계 12 가지, 길이 재기 3 물건 × 6·5 길이, 보통 단계 2씩 세기는 20 을 넘지 않는 짝 수 4 가지 × 물건)
   const runFor = (lesson: (typeof LESSONS)[number], level: 'normal' | 'hard') =>
-    lesson.apply.kind === 'clock' ? 12 : lesson.apply.kind === 'measure' ? (level === 'hard' ? 12 : 15) : lesson.id === 'skipCount1' && level === 'normal' ? 24 : 30;
+    lesson.apply.kind === 'chain' ? 1 : lesson.apply.kind === 'clock' ? 12 : lesson.apply.kind === 'measure' ? (level === 'hard' ? 12 : 15) : lesson.id === 'skipCount1' && level === 'normal' ? 24 : 30;
   for (const level of ['normal', 'hard'] as const) {
     for (const lesson of LESSONS) {
       it(`${level} ${lesson.id}: 처음 ${runFor(lesson, level)}판 동안 예상하기·해 보기 장면이 모두 다르다`, () => {
@@ -312,7 +317,7 @@ describe('도전 단계가 바뀌어도 같은 문제는 다시 나오지 않는
   for (const level of ['normal', 'hard'] as const)
     it(`${level}: 판마다 도전 단계가 오르내려도 30판 동안 해 보기 장면이 모두 다르다`, () => {
       const boosts = [0, 1, 2, 3, 3, 2, 1, 2, 3, 3];
-      for (const lesson of LESSONS.filter((l) => l.apply.kind !== 'clock' && l.apply.kind !== 'measure')) {
+      for (const lesson of LESSONS.filter((l) => l.apply.kind !== 'clock' && l.apply.kind !== 'measure' && l.apply.kind !== 'chain')) {
         const recent: string[] = [];
         const seen = new Set<string>();
         // 보통 단계 2씩 세기·똑같이 나누기는 20 을 넘지 않는 문제가 30가지 안팎이라 20판까지만

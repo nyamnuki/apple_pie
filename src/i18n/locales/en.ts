@@ -224,6 +224,7 @@ export const en = {
       equalGroups: 'Equal groups',
       arrays: 'Rows and columns',
       multiplying: 'The × sign',
+      chain: 'Stamp chain',
     },
     a11y: {
       guide: '{name} says',
@@ -680,6 +681,20 @@ export const en = {
       hint3: "Let's count from the front together.",
       correct: 'Yes! You found number {nth} in line.',
     },
+    chain1: {
+      title: 'Stamp Chain',
+      observe: 'Each box stamp is made from the stamp before it. This is box number 3.',
+      manipulate: 'Tap an earlier box and change one treasure.',
+      manipulateDone: 'You changed box number 2!',
+      predict: 'Which box did you change?',
+      verify: 'Change an earlier box and the stamps don’t match!',
+      discover: 'Later stamps are made from the one before, so they change too.',
+      apply: 'How many stamps don’t match?',
+      hint1: 'Count the stamps with a dotted outline.',
+      hint2: 'The dotted stamps are the ones that don’t match. They start at the box you changed.',
+      hint3: 'Count the dotted stamps from the box you changed to the end.',
+      correct: 'Yes! Now you can put the treasure back.',
+    },
     shapes1: {
       title: 'Shape Hunt',
       observe: 'Look at the shapes in the forest. Some of them are circles!',
@@ -987,6 +1002,11 @@ export const en = {
     seed: 'Starting stamp',
     seedHint: 'Every chain starts with this little stamp.',
     carried: 'It brought the previous stamp with it.',
+    demo: {
+      undo: 'Put it back',
+      warm: 'The stamps match again. You looked carefully!',
+      mismatch: 'This stamp does not match.',
+    },
   },
   workshop: {
     title: 'Workshop',
@@ -1074,7 +1094,7 @@ export const en = {
     privacyBody: 'Math Town has no ads and no purchases, and it does not collect personal data. Progress is saved only on this device.',
     ledgerTitle: 'Acorn Chain Ledger',
     ledgerBody:
-      'Each finished game adds one treasure box. The box stamp is a small picture made from the previous box’s stamp and the materials in this box. Linking the records this way means an earlier box can’t be quietly changed, because the stamps after it would no longer match. This is the same idea people call a blockchain. No money is involved. The boxes are not coins, and nothing here is bought, sold, or traded. It all stays on this device.',
+      'Each finished game adds one treasure box. The box stamp is a small picture made from the previous box’s stamp and the materials in this box. Linking the records this way means an earlier box can’t be quietly changed, because the stamps after it would no longer match. This is the same idea people call a blockchain. No money is involved. The boxes are not coins, and nothing here is bought, sold, or traded. It all stays on this device. In Moonlight Forest, a practice chain lets you change an earlier box and watch the later stamps stop matching. That practice chain is not the ledger saved on this device.',
     progressTitle: 'Progress',
     lessonsDone: 'Math games finished: {n} of {total}',
     furnitureOwned: 'Furniture owned: {n}',

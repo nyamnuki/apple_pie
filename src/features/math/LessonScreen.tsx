@@ -1,4 +1,4 @@
-import { useMemo, useReducer, useRef, useState } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { ArrowRight, RotateCcw } from '../../components/icons';
 import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
@@ -9,6 +9,8 @@ import ChoiceButtons from './components/ChoiceButtons';
 import WatchAgain from './components/WatchAgain';
 import ExitConfirm from './components/ExitConfirm';
 import SceneField from './fields/SceneField';
+import { ChainDemoProvider } from './fields/chainDemo';
+import { practiceChain, swapMaterial } from '../ledger/demo';
 import RewardPanel from '../rewards/RewardPanel';
 import { useGame } from '../../app/GameProvider';
 import { rewardFor } from '../../app/gameState';
@@ -111,6 +113,24 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
   const predictAnswer = answerOf(lesson.predict);
   const applyAnswer = answerOf(lesson.apply);
   const level = hintLevel(state);
+  const isChain = lesson.explore.kind === 'chain';
+  const [chainBoxes, setChainBoxes] = useState(practiceChain);
+  const [chainRestored, setChainRestored] = useState(false);
+  // 살펴보기로 돌아오면 (다시 하기) 연습 사슬을 처음 모습으로. 저장된 장부와는 다른 배열이다.
+  useEffect(() => {
+    if (!isChain || state.stage !== 'observe') return;
+    setChainBoxes(practiceChain());
+    setChainRestored(false);
+  }, [isChain, state.stage]);
+  const chainDemo = {
+    current: chainBoxes,
+    restored: chainRestored,
+    swap: (index: number) => setChainBoxes((cur) => swapMaterial(cur, index)),
+    undo: () => {
+      setChainBoxes(practiceChain());
+      setChainRestored(true);
+    },
+  };
 
   // 안내 말풍선 문장
   const guide = (() => {
@@ -127,6 +147,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
       case 'discover':
         return t(k('discover'));
       case 'apply':
+        if (state.solved && isChain && chainRestored) return t('ledger.demo.warm');
         if (state.solved) return t(k('correct'), vars(lesson.apply));
         if (level === 0) return t(k('apply'), vars(lesson.apply));
         return `${t('math.tryAgain')} ${t(k(`hint${level}`), vars(lesson.apply))}`;
@@ -149,6 +170,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
         if (!state.verified) return [guide];
         return [say('verify', lesson.predict), t(state.guess === predictAnswer ? 'math.guessRight' : 'math.guessGood')];
       case 'apply':
+        if (state.solved && isChain && chainRestored) return [t('ledger.demo.warm')];
         if (state.solved) return [say('correct', lesson.apply)];
         if (level === 0) return [say('apply', lesson.apply)];
         return [t('math.tryAgain'), say(`hint${level}` as 'hint1', lesson.apply)];
@@ -200,7 +222,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
     </BigButton>
   );
 
-  return (
+  const screen = (
     <AppShell background="bg-gradient-to-b from-mist/60 via-cream to-moss" fit>
       <ScreenHeader title={t(k('title'))} onBack={requestExit} />
 
@@ -302,4 +324,5 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
       )}
     </AppShell>
   );
+  return isChain ? <ChainDemoProvider value={chainDemo}>{screen}</ChainDemoProvider> : screen;
 }

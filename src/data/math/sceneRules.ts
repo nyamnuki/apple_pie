@@ -59,5 +59,8 @@ export function sizeOk(scene: MathScene, level: Level = 'normal'): boolean {
       return scene.groups >= 1 && scene.size >= 1 && scene.groups <= (level === 'hard' ? 8 : 5) && scene.size <= 5 && scene.groups * scene.size >= 2 && scene.groups * scene.size <= (level === 'hard' ? 40 : 25);
     case 'array':
       return scene.rows >= 1 && scene.cols >= 1 && scene.rows <= (level === 'hard' ? 8 : 5) && scene.cols <= 5 && scene.rows * scene.cols >= 2 && scene.rows * scene.cols <= (level === 'hard' ? 40 : 25);
+    case 'chain':
+      // 다섯이나 여섯 상자. 바꾸는 상자는 마지막이 아닌 앞 상자.
+      return (scene.boxes === 5 || scene.boxes === 6) && scene.change >= 1 && scene.change < scene.boxes && scene.look >= 1 && scene.look <= scene.boxes;
   }
 }

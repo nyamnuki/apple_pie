@@ -128,3 +128,23 @@
 | `ledger.empty` | 아직 보물 상자가 없어요. | No treasure boxes yet. |
 | `ledger.emptyHint` | 문제를 풀어 상자를 열어요. | Solve a problem to open the first box. |
 | `ledger.hello` | 사슬을 따라 보물 상자를 세어 봐요. | Count the treasure boxes along the chain. |
+
+## 도장 사슬 (아직 녹음 없음)
+
+달빛 숲 놀이 `chain1` 의 화면 글과, 되돌린 뒤 루루의 말. 녹음 파일은 없다.
+
+| id | 한국어 | English |
+|---|---|---|
+| `lessons.chain1.title` | 도장 사슬 | Stamp Chain |
+| `lessons.chain1.observe` | 상자 도장은 앞 도장으로 만들어요. 이것은 상자 번호 3이에요. | Each box stamp is made from the stamp before it. This is box number 3. |
+| `lessons.chain1.manipulate` | 앞쪽 상자를 눌러 재료 하나를 바꾸어 봐요. | Tap an earlier box and change one treasure. |
+| `lessons.chain1.manipulateDone` | 상자 번호 2를 바꾸었어요! | You changed box number 2! |
+| `lessons.chain1.predict` | 어떤 상자를 바꾸었나요? | Which box did you change? |
+| `lessons.chain1.verify` | 앞 칸을 바꾸면 도장이 안 맞아요! | Change an earlier box and the stamps don’t match! |
+| `lessons.chain1.discover` | 뒤의 도장은 앞 도장으로 만들어요. 앞을 바꾸면 뒤도 달라져요. | Later stamps are made from the one before, so they change too. |
+| `lessons.chain1.apply` | 도장이 안 맞는 상자는 몇 개인가요? | How many stamps don’t match? |
+| `lessons.chain1.hint1` | 점선 도장을 세어 봐요. | Count the stamps with a dotted outline. |
+| `lessons.chain1.hint2` | 점선 도장이 안 맞는 상자예요. 그 상자부터 끝까지예요. | The dotted stamps are the ones that don’t match. They start at the box you changed. |
+| `lessons.chain1.hint3` | 같이 세어 볼게요. 점선 도장은 그 상자부터 마지막까지예요. | Count the dotted stamps from the box you changed to the end. |
+| `lessons.chain1.correct` | 맞아요! 이제 재료를 되돌릴 수 있어요. | Yes! Now you can put the treasure back. |
+| `ledger.demo.warm` | 다시 맞추니 도장이 맞아요. 잘 보았어요! | The stamps match again. You looked carefully! |

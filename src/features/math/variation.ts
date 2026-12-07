@@ -66,6 +66,7 @@ export function itemsOf(scene: MathScene): MathItemId[] {
     case 'measure':
     case 'hops':
     case 'clock':
+    case 'chain':
       return [];
     default:
       return [scene.item];
@@ -92,6 +93,7 @@ function swapItems(scene: MathScene, rng: Rng, pool: MathItemId[], avoid: MathIt
     case 'measure':
     case 'hops':
     case 'clock':
+    case 'chain':
       return scene;
     default:
       return { ...scene, item: pickItems(rng, pool, 1, avoid)[0] };
@@ -345,6 +347,9 @@ export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', b
       const [a, b] = fitProduct(groups, size, cap);
       return scene.kind === 'array' ? { ...scene, rows: a, cols: b } : { ...scene, groups: a, size: b };
     }
+    case 'chain':
+      // 연습 사슬은 늘 같은 이야기다. 아이가 바꾼 상자와 질문이 어긋나지 않게 장면을 그대로 둔다.
+      return scene;
     case 'times': {
       // 곱하기 표시. 가끔 인수 1 (1 × 4 처럼). 어려움은 바구니 수를 조금 늘린다
       const cap = hard ? 40 : 25;
@@ -491,6 +496,8 @@ function findFresh(make: (relaxed: boolean) => MathScene, seen: Set<string>, ok:
 // recent: 이 놀이에서 최근에 실제로 낸 문제 표시 (놀이 기록에 저장, sceneMark). 도전 단계나 난이도가 바뀌어
 //   판마다 만드는 방식이 달라져도, 아이가 본 문제는 다시 내지 않는다
 export function lessonForPlay(lesson: MathLesson, play: number, level: Level = 'normal', boost = 0, recent: readonly string[] = []): MathLesson {
+  // 도장 사슬은 연습 상자가 질문과 같아야 해서 판을 바꿔도 같은 놀이다.
+  if (lesson.explore.kind === 'chain') return lesson;
   const want = Math.max(play, 0);
   if (level === 'normal' && want === 0) return lesson;
   if (recent.length > 0) return avoidingRecent(lesson, want, level, boost, new Set(recent));
