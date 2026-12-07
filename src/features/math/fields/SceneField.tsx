@@ -17,6 +17,7 @@ import OrdinalField from './OrdinalField';
 import EqualGroupsField from './EqualGroupsField';
 import ArrayField from './ArrayField';
 import TimesField from './TimesField';
+import ChainField from './ChainField';
 import type { FieldMode } from './useSequence';
 import type { MathScene } from '../../../types/math';
 
@@ -61,5 +62,7 @@ export default function SceneField({ scene, mode, onDone }: { scene: MathScene; 
       return <ArrayField scene={scene} mode={mode} onDone={onDone} />;
     case 'times':
       return <TimesField scene={scene} mode={mode} onDone={onDone} />;
+    case 'chain':
+      return <ChainField scene={scene} mode={mode} onDone={onDone} />;
   }
 }

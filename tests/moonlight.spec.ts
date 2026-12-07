@@ -19,7 +19,7 @@ test('도토리 마을 놀이 2개를 끝내면 달빛 숲이 열린다', async 
   await page.getByRole('button', { name: 'More games' }).click();
   await page.getByRole('button', { name: 'Go back' }).click(); // 놀이 고르기 → 지도
   await expect(forest).toBeEnabled();
-  await expect(forest).toContainText('0 of 4 games finished');
+  await expect(forest).toContainText('0 of 5 games finished');
 });
 
 test('놀이: 다음에 올 것은? (규칙 찾기)', async ({ page, context }) => {

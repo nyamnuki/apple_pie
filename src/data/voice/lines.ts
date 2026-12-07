@@ -44,7 +44,7 @@ export function voiceLines(locale: Locale): string[] {
         }
   }
 
-  for (const key of ['math.checking', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'settings.slowVoiceOn', 'settings.slowVoiceOff', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello'])
+  for (const key of ['math.checking', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'settings.slowVoiceOn', 'settings.slowVoiceOff', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello', 'ledger.demo.warm'])
     add(t(key));
   for (const r of REGIONS) add(t(`regions.intro.${r.id}`));
   // 방: 루루의 질문, 안내 (이름이 들어가는 안내는 짧은 문장으로)

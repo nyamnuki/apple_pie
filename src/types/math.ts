@@ -20,7 +20,7 @@ export interface ShapeSpec {
 }
 
 // 학습 영역
-export type MathArea = 'counting' | 'comparing' | 'addition' | 'subtraction' | 'patterns' | 'shapes' | 'skipCounting' | 'placeValue' | 'measuring' | 'numberLine' | 'evenOdd' | 'clock' | 'sharing' | 'doubling' | 'makingTen' | 'ordinal' | 'equalGroups' | 'arrays' | 'multiplying';
+export type MathArea = 'counting' | 'comparing' | 'addition' | 'subtraction' | 'patterns' | 'shapes' | 'skipCounting' | 'placeValue' | 'measuring' | 'numberLine' | 'evenOdd' | 'clock' | 'sharing' | 'doubling' | 'makingTen' | 'ordinal' | 'equalGroups' | 'arrays' | 'multiplying' | 'chain';
 
 // 한 장면의 수량 정보 — 언어와 상관없이 같은 값을 쓴다.
 export type MathScene =
@@ -55,7 +55,11 @@ export type MathScene =
   // 칸 배열: rows 줄, 한 줄에 cols 개. 줄을 누르면 cols 씩 뛰어 센다
   | { kind: 'array'; item: MathItemId; rows: number; cols: number }
   // 곱하기 표시: 같은 수 묶기와 같은 그림 위에 groups × size 를 보여 준다. 외우지 않고 그림을 센다
-  | { kind: 'times'; item: MathItemId; groups: number; size: number };
+  | { kind: 'times'; item: MathItemId; groups: number; size: number }
+  // 연습 사슬: boxes 개의 보물 상자. change 번 상자의 재료를 바꾸면 그 상자부터 도장이 안 맞는다.
+  // ask 'which' 는 어떤 상자를 바꾸었는지, 'howMany' 는 안 맞는 도장이 몇 개인지.
+  // look 은 살펴보기에서 '상자 번호 N'으로 가리키는 칸.
+  | { kind: 'chain'; boxes: number; change: number; look: number; ask: 'which' | 'howMany' };
 
 // 길이를 재는 물건 (그림은 src/features/math/fields/MeasureField.tsx)
 export type MeasureThing = 'twig' | 'ribbon' | 'caterpillar';
@@ -83,7 +87,7 @@ export interface MathLesson {
 }
 
 // 놀이 id 목록 (언어 파일의 lessons.<id> 와 같아야 한다)
-export type LessonId = 'counting1' | 'comparing1' | 'addition1' | 'subtraction1' | 'patterns1' | 'shapes1' | 'skipCount1' | 'tens1' | 'measure1' | 'numberLine1' | 'evenOdd1' | 'clock1' | 'clock2' | 'share1' | 'double1' | 'skipCount5' | 'makeTen1' | 'difference1' | 'ordinal1' | 'equalGroups1' | 'array1' | 'times1';
+export type LessonId = 'counting1' | 'comparing1' | 'addition1' | 'subtraction1' | 'patterns1' | 'shapes1' | 'skipCount1' | 'tens1' | 'measure1' | 'numberLine1' | 'evenOdd1' | 'clock1' | 'clock2' | 'share1' | 'double1' | 'skipCount5' | 'makeTen1' | 'difference1' | 'ordinal1' | 'chain1' | 'equalGroups1' | 'array1' | 'times1';
 
 // 놀이마다 언어 파일에 있어야 하는 문장들
 export type LessonTextPart =

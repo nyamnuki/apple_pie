@@ -41,6 +41,9 @@ export function answerOf(scene: MathScene): MathAnswer {
       return scene.groups * scene.size;
     case 'array':
       return scene.rows * scene.cols;
+    case 'chain':
+      // 어떤 상자인지, 또는 그 상자부터 끝까지 안 맞는 도장 수
+      return scene.ask === 'which' ? scene.change : scene.boxes - scene.change + 1;
   }
 }
 
@@ -123,6 +126,8 @@ export function sceneVars(scene: MathScene, formatNumber: (n: number) => string,
       return { ...vars, ...itemWords('item', scene.item, tr), groups: formatNumber(scene.groups), size: formatNumber(scene.size) };
     case 'array':
       return { ...vars, ...itemWords('item', scene.item, tr), rows: formatNumber(scene.rows), cols: formatNumber(scene.cols) };
+    case 'chain':
+      return { ...vars, n: formatNumber(scene.change), look: formatNumber(scene.look), count: formatNumber(scene.boxes - scene.change + 1), boxes: formatNumber(scene.boxes) };
   }
 }
 

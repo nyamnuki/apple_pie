@@ -34,6 +34,7 @@ const AREA_KEY: Record<MathArea, TranslationKey> = {
   equalGroups: 'math.areas.equalGroups',
   arrays: 'math.areas.arrays',
   multiplying: 'math.areas.multiplying',
+  chain: 'math.areas.chain',
 };
 
 interface Props {
