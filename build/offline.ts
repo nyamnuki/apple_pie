@@ -34,7 +34,11 @@ export function offline(): Plugin {
     name: 'math-town-offline',
     apply: 'build',
     generateBundle(_options, bundle) {
-      const built = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
+      // 배경 음악(day_a, day_b, night, cave)은 설치할 때 미리 받지 않는다. 처음 재생할 때 받고, 받으면 캐시에 남긴다.
+      const isLazyMusic = (file: string) => /(?:^|\/)(?:day_a|day_b|night|cave)(?:-[^/]+)?\.mp3$/.test(file);
+      const lazyMusic = Object.keys(bundle).filter(isLazyMusic);
+      if (lazyMusic.length) console.log(`[math-town] 배경 음악 ${lazyMusic.length}곡은 설치 목록에서 빼 두었습니다 (처음 재생할 때 받음)`);
+      const built = Object.keys(bundle).filter((f) => !f.endsWith('.map') && !isLazyMusic(f));
       // public/assets/ 의 그림도 함께 저장해 둔다 (그림을 바꾸면 목록이 바뀌어 새 버전이 된다)
       const pictureFiles = listAssets();
       const bytes = assetBytes(pictureFiles);
@@ -92,6 +96,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 같은 사이트의 파일: 저장해 둔 것이 있으면 바로, 없으면 받아서 저장
+  // 배경 음악은 위 FILES 에 없다. 처음 재생할 때 여기서 받아 둔다.
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {

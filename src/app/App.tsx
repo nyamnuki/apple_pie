@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Screen } from './screens';
 import TitleScreen from './screens/TitleScreen';
 import RoomScreen from '../features/room/RoomScreen';
@@ -18,7 +18,7 @@ import RegionMapScreen from '../features/map/RegionMapScreen';
 import { getLesson } from '../data/math/lessons';
 import type { RegionId } from '../types/resources';
 import MusicManager from '../services/audio/MusicManager';
-import type { TrackId } from '../services/audio/music';
+import { trackFor, type TrackId } from '../services/audio/music';
 import type { LessonId } from '../types/math';
 import type { LoadStatus } from '../services/storage/gameSave';
 
@@ -49,9 +49,14 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     setScreen('parentGate');
   };
 
-  // 배경 음악: 달빛 숲(놀이 고르기·놀이)은 밤의 곡, 수정 동굴은 동굴 곡, 나머지는 낮의 곡
+  // 배경 음악: 마을·바깥은 day_a, 내 방·안은 day_b, 달빛 숲은 밤, 수정 동굴은 동굴.
+  // 설정·어른 화면은 직전 곡을 유지한다 (trackFor 가 null).
   const here: RegionId | null = screen === 'math' ? regionId : screen === 'lesson' ? getLesson(lessonId).region : null;
-  const track: TrackId = here === 'moonlightForest' ? 'night' : here === 'crystalCave' ? 'cave' : 'day';
+  const nextTrack = trackFor(screen, here);
+  const [track, setTrack] = useState<TrackId>('village');
+  useEffect(() => {
+    if (nextTrack) setTrack(nextTrack);
+  }, [nextTrack]);
 
   return (
     <>
