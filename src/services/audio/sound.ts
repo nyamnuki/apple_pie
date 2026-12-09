@@ -53,10 +53,45 @@ function tone(freq: number, delay = 0, duration = 0.18, type: OscillatorType = '
 // ===== 녹음한 효과음 =====
 const SAMPLE_URLS = { correct: correctUrl, tryAgain: tryAgainUrl, nope: nopeUrl, place: placeUrl, craft: craftUrl, reward: rewardUrl, unlock: unlockUrl };
 type SampleId = keyof typeof SAMPLE_URLS;
+
+// 소리마다 크기. 녹음이 이미 서로 맞춰져 있어 거의 같다. 1을 넘기지 않는다.
+// (맞힘·보상 약 -15 LUFS, 마을 열림 -16.4, 만들기 -18, 놓기 -19.2, 다시 해 보기 -20.4, 도형 아님 -23.8. 피크는 -1 dBTP 아래.)
+export const SAMPLE_GAIN: Record<SampleId, number> = {
+  correct: 0.45,
+  reward: 0.45,
+  unlock: 0.45,
+  place: 0.45,
+  craft: 0.5,
+  tryAgain: 0.45,
+  nope: 0.45,
+};
+export const SAMPLE_DEBOUNCE_MS = 60;
+export const SAMPLE_MAX_COPIES = 3;
+
+// 같은 소리를 아주 빠르게 다시 누르거나, 이미 3개가 겹쳐 있으면 무시한다.
+export function sampleAllowed(lastAt: number, now: number, active: number): boolean {
+  if (now - lastAt < SAMPLE_DEBOUNCE_MS) return false;
+  return active < SAMPLE_MAX_COPIES;
+}
+
+// 코드로 만든 소리의 크기. 녹음 게인이 거의 같아서 대기도 서로 비슷하게 둔다. 0.3을 넘기지 않는다.
+export const FALLBACK_VOLUME = {
+  correct: 0.16,
+  tryAgain: 0.14,
+  nope: 0.14,
+  place: 0.16,
+  craftHit: 0.07,
+  craftSpark: 0.16,
+  reward: 0.14,
+  unlock: 0.16,
+} as const;
+
 const buffers = new Map<SampleId, AudioBuffer>();
+const lastAt = new Map<SampleId, number>();
+const copies = new Map<SampleId, number>();
 let loading = false;
 
-// 오디오를 처음 만들 때 소리 파일을 모두 불러 둔다 (모두 합쳐 50KB 안팎, 인터넷 없이도 앱 안에 있다)
+// 오디오를 처음 만들 때 소리 파일을 모두 불러 둔다 (모두 합쳐 60KB 안팎, 인터넷 없이도 앱 안에 있다)
 function loadSamples(ac: AudioContext) {
   if (loading || typeof fetch === 'undefined') return;
   loading = true;
@@ -74,7 +109,11 @@ function loadSamples(ac: AudioContext) {
 }
 
 // 녹음한 소리 재생. 아직 없으면 fallback (코드로 만든 소리)
-function sample(id: SampleId, fallback: () => void, volume = 0.45) {
+function sample(id: SampleId, fallback: () => void) {
+  const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const active = copies.get(id) ?? 0;
+  if (!sampleAllowed(lastAt.get(id) ?? Number.NEGATIVE_INFINITY, now, active)) return;
+  lastAt.set(id, now);
   const ac = audio();
   const buf = buffers.get(id);
   if (!ac || !buf) return fallback();
@@ -82,10 +121,13 @@ function sample(id: SampleId, fallback: () => void, volume = 0.45) {
     const src = ac.createBufferSource();
     const gain = ac.createGain();
     src.buffer = buf;
-    gain.gain.value = volume;
+    gain.gain.value = Math.min(1, SAMPLE_GAIN[id]);
     src.connect(gain).connect(ac.destination);
+    copies.set(id, active + 1);
+    src.onended = () => copies.set(id, Math.max(0, (copies.get(id) ?? 1) - 1));
     src.start();
   } catch {
+    copies.set(id, active);
     fallback();
   }
 }
@@ -96,22 +138,22 @@ const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5
 export const SOUNDS = {
   // 셀 때마다 한 음씩 올라간다 (n = 0, 1, 2 …)
   count: (n: number) => tone(PENTATONIC[Math.min(n, PENTATONIC.length - 1)], 0, 0.16, 'triangle', 0.14),
-  // 맞힘: 밝은 세 음 (마림바)
-  correct: () => sample('correct', () => [523.25, 659.25, 783.99].forEach((f, i) => tone(f, i * 0.09, 0.22))),
-  // 다시 해 보기: 부드러운 두 음 (벌칙처럼 들리지 않게 작게)
-  tryAgain: () => sample('tryAgain', () => [392, 349.23].forEach((f, i) => tone(f, i * 0.12, 0.22, 'sine', 0.08))),
-  // 다른 도형을 눌렀을 때: 아주 짧고 작게 '톡'
-  nope: () => sample('nope', () => tone(220, 0, 0.12, 'sine', 0.06)),
-  // 가구를 놓을 때: 나무 바닥에 '톡'
-  place: () => sample('place', () => tone(330, 0, 0.12, 'triangle', 0.14)),
-  // 가구 완성: 망치질 두 번 → 반짝
+  // 맞힘: 마림바 녹음. 없으면 밝은 세 음
+  correct: () => sample('correct', () => [523.25, 659.25, 783.99].forEach((f, i) => tone(f, i * 0.09, 0.22, 'sine', FALLBACK_VOLUME.correct))),
+  // 다시 해 보기: 부드러운 마림바 두 음 (G5 → E5). 없으면 낮은 두 음
+  tryAgain: () => sample('tryAgain', () => [392, 349.23].forEach((f, i) => tone(f, i * 0.12, 0.22, 'sine', FALLBACK_VOLUME.tryAgain))),
+  // 다른 도형: 짧고 중간 높이의 나무 톡. 없으면 짧은 사인파
+  nope: () => sample('nope', () => tone(440, 0, 0.08, 'triangle', FALLBACK_VOLUME.nope)),
+  // 가구를 놓을 때: 같은 나무 톡을 더 크게, 앞뒤를 잘라 둔 녹음. 없으면 짧은 삼각파
+  place: () => sample('place', () => tone(440, 0, 0.1, 'triangle', FALLBACK_VOLUME.place)),
+  // 가구 완성: 망치 두 번, 이어서 글로켄슈필이 G6–C7–E7 로 올라감. 없으면 망치 소리와 높은 세 음
   craft: () =>
     sample('craft', () => {
-      [0, 0.16, 0.32].forEach((at) => tone(196, at, 0.07, 'square', 0.04));
-      [659.25, 783.99, 987.77, 1318.51].forEach((f, i) => tone(f, 0.5 + i * 0.07, 0.2, 'triangle', 0.12));
+      [0, 0.16].forEach((at) => tone(196, at, 0.07, 'square', FALLBACK_VOLUME.craftHit));
+      [1567.98, 2093, 2637.02].forEach((f, i) => tone(f, 0.34 + i * 0.09, 0.22, 'triangle', FALLBACK_VOLUME.craftSpark));
     }),
   // 보상: 반짝이는 종소리
-  reward: () => sample('reward', () => [783.99, 1046.5, 1318.51].forEach((f, i) => tone(f, i * 0.12, 0.35, 'sine', 0.12))),
-  // 새 마을 열림: 하프와 종의 짧은 팡파르
-  unlock: () => sample('unlock', () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.4 + i * 0.1, i === 3 ? 0.5 : 0.18, 'triangle', 0.13))),
+  reward: () => sample('reward', () => [783.99, 1046.5, 1318.51].forEach((f, i) => tone(f, i * 0.12, 0.35, 'sine', FALLBACK_VOLUME.reward))),
+  // 새 마을 열림: 밝게 올라가는 하프·종 반짝임. 없으면 짧은 팡파르. 보상 소리 0.5초 뒤에 난다
+  unlock: () => sample('unlock', () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.08, i === 3 ? 0.4 : 0.18, 'triangle', FALLBACK_VOLUME.unlock))),
 };

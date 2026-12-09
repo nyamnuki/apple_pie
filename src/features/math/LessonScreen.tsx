@@ -85,6 +85,11 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
 
   // 한 판에 보상은 한 번만 (끝내기 버튼을 빠르게 두 번 눌러도 두 번 지급하지 않는다)
   const rewarded = useRef(false);
+  // 맞힘·마을 열림 소리는 조금 뒤에 낸다. 놀이를 떠나면 예약은 취소한다.
+  const playRef = useRef(play);
+  playRef.current = play;
+  const later = useRef<number[]>([]);
+  useEffect(() => () => later.current.forEach((id) => window.clearTimeout(id)), []);
   const [watching, setWatching] = useState(false); // 다시 보기 창
   // 놀이 도중 나가기: 만져 보기부터 해 보기까지는 한 번 묻는다 (나가면 이 판은 처음부터)
   const [askExit, setAskExit] = useState(false);
@@ -103,7 +108,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
     const boostAfter = nextBoost(boost, state.wrong.length);
     setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, regionComplete, levelUp: boostAfter > boost ? boostAfter : null });
     play.reward();
-    if (newRegion || regionComplete) play.unlock();
+    // 보상과 마을 열림이 겹치지 않게 마을 열림은 0.5초 뒤에
+    if (newRegion || regionComplete) later.current.push(window.setTimeout(() => playRef.current.unlock(), 500));
     gameDispatch({ type: 'completeLesson', lesson, wrongTries: state.wrong.length, at: new Date().toISOString() });
     dispatch({ type: 'next' });
   };
@@ -209,7 +215,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
     state.stage === 'manipulate'
       ? () => {
           dispatch({ type: 'manipulated' });
-          play.correct();
+          // 마지막 개수 소리와 맞힘 소리가 같은 순간에 나지 않게 0.15초 뒤에 맞힘
+          later.current.push(window.setTimeout(() => playRef.current.correct(), 150));
         }
       : state.stage === 'verify'
         ? () => dispatch({ type: 'verified' })

@@ -79,67 +79,88 @@ test('맞히면 녹음한 효과음(ElevenLabs)을 재생한다 (파일은 앱 �
 });
 
 test.describe('배경 음악', () => {
-  // 만들어진 음(오실레이터)의 개수와 음색을 기록한다
+  // 녹음 루프(loop 가 켜진 버퍼)와, 파일을 받기 전에 대신 나는 코드 음을 센다
   test.beforeEach(async ({ context }) => {
     await context.addInitScript(() => {
-      const w = window as unknown as { __types: string[] };
-      w.__types = [];
-      const original = AudioContext.prototype.createOscillator;
+      const w = window as unknown as { __osc: number; __loops: number; __loopStops: number };
+      w.__osc = 0;
+      w.__loops = 0;
+      w.__loopStops = 0;
+      const origOsc = AudioContext.prototype.createOscillator;
       AudioContext.prototype.createOscillator = function (this: AudioContext) {
-        const osc = original.call(this);
-        setTimeout(() => w.__types.push(osc.type), 0); // 음색은 만든 직후에 정해진다
-        return osc;
+        w.__osc++;
+        return origOsc.call(this);
+      };
+      const origBuf = AudioContext.prototype.createBufferSource;
+      AudioContext.prototype.createBufferSource = function (this: AudioContext) {
+        const src = origBuf.call(this);
+        const start = src.start.bind(src);
+        const stop = src.stop.bind(src);
+        src.start = (...args: Parameters<AudioBufferSourceNode['start']>) => {
+          if (src.loop) w.__loops++;
+          return start(...args);
+        };
+        src.stop = (...args: Parameters<AudioBufferSourceNode['stop']>) => {
+          if (src.loop) w.__loopStops++;
+          return stop(...args);
+        };
+        return src;
       };
     });
   });
-  const types = (page: import('@playwright/test').Page) => page.evaluate(() => (window as unknown as { __types: string[] }).__types.slice());
+  const music = (page: import('@playwright/test').Page) =>
+    page.evaluate(() => {
+      const w = window as unknown as { __osc: number; __loops: number; __loopStops: number };
+      return { osc: w.__osc, loops: w.__loops, stops: w.__loopStops };
+    });
 
-  test('처음 누르면 시작해서 계속 이어지고, 설정에서 끄면 멈추며 꺼진 상태가 유지된다', async ({ page, context }) => {
+  test('처음 누르면 녹음 루프가 이어지고, 설정에서 끄면 멈추며 꺼진 상태가 유지된다', async ({ page, context }) => {
     await seed(context, { save: makeSave() });
     await page.goto('/');
     await page.waitForTimeout(800);
-    expect(await types(page)).toEqual([]); // 누르기 전에는 소리 없음
+    expect(await music(page)).toEqual({ osc: 0, loops: 0, stops: 0 }); // 누르기 전에는 소리 없음
 
     await page.getByRole('button', { name: 'Open settings' }).click(); // 첫 누르기
-    await page.waitForTimeout(1500);
-    const first = (await types(page)).length;
-    expect(first).toBeGreaterThan(0);
+    await expect.poll(async () => (await music(page)).loops).toBeGreaterThan(0);
+    const started = await music(page);
     await page.waitForTimeout(2000);
-    expect((await types(page)).length).toBeGreaterThan(first); // 가만히 있어도 음악이 이어진다
+    const held = await music(page);
+    expect(held.loops).toBe(started.loops); // 같은 곡은 다시 시작하지 않고 루프로 이어진다
+    expect(held.stops).toBe(0);
 
     const sw = page.getByRole('switch', { name: 'Music' });
     await expect(sw).toHaveAttribute('aria-checked', 'true');
     await sw.click();
     await expect(sw).toContainText('Music is off');
-    await page.waitForTimeout(600);
-    const afterOff = (await types(page)).length;
+    await expect.poll(async () => (await music(page)).stops).toBeGreaterThan(0);
+    const afterOff = await music(page);
     await page.waitForTimeout(1500);
-    expect((await types(page)).length).toBe(afterOff); // 끈 뒤에는 새 음이 없다
+    expect(await music(page)).toEqual(afterOff); // 끈 뒤에는 새 루프도 새 음도 없다
     expect(JSON.parse((await page.evaluate(() => localStorage.getItem('mathTown.settings')))!)).toMatchObject({ sound: true, music: false });
 
     await page.reload();
     await page.getByRole('button', { name: 'Open settings' }).click();
     await page.waitForTimeout(1500);
-    expect(await types(page)).toEqual([]);
+    expect(await music(page)).toEqual({ osc: 0, loops: 0, stops: 0 });
     await expect(page.getByRole('switch', { name: 'Music' })).toHaveAttribute('aria-checked', 'false');
   });
 
-  test('달빛 숲에서는 밤의 곡(부드러운 음색)으로 바뀐다', async ({ page, context }) => {
+  test('달빛 숲에서는 밤 녹음으로 바뀐다', async ({ page, context }) => {
+    const files: string[] = [];
+    page.on('response', (r) => {
+      if (r.url().endsWith('.mp3') && r.ok()) files.push(r.url());
+    });
     await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }) });
     await page.goto('/');
     await page.getByRole('button', { name: 'Start' }).click();
-    await page.waitForTimeout(3000);
-    expect(await types(page)).toContain('triangle'); // 낮의 곡: 멜로디가 triangle 음색
+    await expect.poll(() => files.some((url) => url.includes('day_a') || url.includes('day_b'))).toBe(true);
 
     await page.getByRole('button', { name: 'Play' }).click();
     await goToRegion(page, /^Moonlight Forest/);
+    const before = (await music(page)).loops;
     await page.getByRole('button', { name: /Shape Hunt/ }).click();
-    await page.waitForTimeout(1000); // 곡이 바뀔 시간
-    const before = (await types(page)).length;
-    await page.waitForTimeout(3500);
-    const recent = (await types(page)).slice(before);
-    expect(recent.length).toBeGreaterThan(0);
-    expect(new Set(recent)).toEqual(new Set(['sine'])); // 밤의 곡: 모두 sine
+    await expect.poll(() => files.some((url) => /\/night[^/]*\.mp3$/.test(url))).toBe(true);
+    await expect.poll(async () => (await music(page)).loops).toBeGreaterThan(before);
   });
 });
 
