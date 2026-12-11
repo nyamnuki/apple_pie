@@ -62,7 +62,11 @@ test('놀이: 다음에 올 것은? (규칙 찾기)', async ({ page, context }) 
   await choices.getByRole('button', { name: 'Mushroom' }).click();
   await expect(guide(page)).toHaveText("Let's try another way! Look carefully. Which four things keep repeating?");
   await choices.getByRole('button', { name: 'Leaf' }).click();
-  await expect(page.getByRole('button', { name: /Say the next one/ }).first()).toBeVisible(); // 힌트 2: 직접 해 보기
+  // 힌트 2: 직접 해 보기. 끝까지 말해 봐야 다시 고를 수 있다
+  await expect(choices.getByRole('button', { name: 'Acorn' })).toBeDisabled();
+  const sayNext = page.getByRole('button', { name: /Say the next one/ });
+  await expect(sayNext.first()).toBeVisible();
+  while (await sayNext.count()) await sayNext.first().click();
   await choices.getByRole('button', { name: 'Acorn' }).click();
   await expect(guide(page)).toHaveText('Yes! The pattern starts again, so next comes: Acorn!');
 
@@ -98,11 +102,15 @@ test('놀이: 도형 찾기 (다른 도형을 누르면 흔들리기만 한다)'
   await choices.getByRole('button', { name: '4', exact: true }).click();
   await expect(guide(page)).toContainText('A square has 4 straight sides');
   await choices.getByRole('button', { name: '6', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Square' }).first()).toBeVisible(); // 힌트 2: 직접 찾아보기
+  // 힌트 2: 직접 찾아보기. 다 찾아야 다시 고를 수 있다
+  await expect(choices.getByRole('button', { name: '7', exact: true })).toBeDisabled();
+  const square = page.getByRole('button', { name: 'Square' });
+  await expect(square.first()).toBeVisible();
+  while (await square.count()) await square.first().click();
   await choices.getByRole('button', { name: '7', exact: true }).click();
+  // 남은 보기가 하나뿐이면 고르게 하지 않고 같이 찾아본다
   await expect(guide(page)).toHaveText("Let's try another way! Let's find the squares together.");
-  await choices.getByRole('button', { name: '5', exact: true }).click();
-  await expect(guide(page)).toHaveText('Yes! There are 5 squares — even the turned ones!');
+  await expect(guide(page)).toHaveText('We found it together! There are 5 squares — even the turned ones!', { timeout: 20_000 });
 });
 
 test('달빛 숲이 열리면 달빛 숲 재료 가구를 만들 수 있다', async ({ page, context }) => {
@@ -167,7 +175,11 @@ test('놀이: 얼마나 길까? (블록을 빈틈없이 놓아 길이 재기)', 
   await choices.getByRole('button', { name: '4', exact: true }).click();
   await expect(guide(page)).toHaveText(/Look where the caterpillar starts and ends/);
   await choices.getByRole('button', { name: '5', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Put a block' })).toBeVisible();
+  // 두 번 틀리면 직접 블록을 끝까지 놓아 봐야 다시 고를 수 있다
+  await expect(choices.getByRole('button', { name: '6', exact: true })).toBeDisabled();
+  const block = page.getByRole('button', { name: 'Put a block' });
+  await expect(block).toBeVisible();
+  while (await block.count()) await block.click();
   await choices.getByRole('button', { name: '6', exact: true }).click();
   await expect(guide(page)).toHaveText('Yes! The caterpillar is 6 blocks long!');
   await page.getByRole('button', { name: 'Finish' }).click();

@@ -7,11 +7,14 @@ import type { MathScene } from '../../../types/math';
 type Scene = Extract<MathScene, { kind: 'count' }>;
 
 // 수 세기: 물건을 하나씩 누르면 센 순서대로 숫자가 붙는다
-export default function CountField({ scene, mode, onDone }: { scene: Scene; mode: FieldMode; onDone?: () => void }) {
+// selfCount: 문제 그림(static)에서도 아이가 물건을 짚어 가며 셀 수 있게 한다 (해 보기 처음부터).
+//   번호는 붙지만 '모두 몇 개' 말풍선은 띄우지 않고, 다 세도 끝났다고 알리지 않는다 (답은 아이가 고른다).
+export default function CountField({ scene, mode, onDone, selfCount = false }: { scene: Scene; mode: FieldMode; onDone?: () => void; selfCount?: boolean }) {
   const { t, formatNumber } = useI18n();
   const compact = scene.total > 10; // 물건이 많으면 조금 작게
   const order = range(scene.total);
-  const { picked, pick } = useSequence({ steps: scene.total, mode, demoOrder: order, onDone });
+  const tally = selfCount && mode === 'static';
+  const { picked, pick } = useSequence({ steps: scene.total, mode: tally ? 'interactive' : mode, demoOrder: order, onDone: tally ? undefined : onDone });
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -24,7 +27,7 @@ export default function CountField({ scene, mode, onDone }: { scene: Scene; mode
               key={i}
               item={scene.item}
               badge={n >= 0 ? formatNumber(n + 1) : undefined}
-              onClick={mode === 'interactive' && n < 0 ? () => pick(i) : undefined}
+              onClick={(mode === 'interactive' || tally) && n < 0 ? () => pick(i) : undefined}
               label={t('math.a11y.countItem')}
             />
           );

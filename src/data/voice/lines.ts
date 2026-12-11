@@ -7,6 +7,7 @@ import { PETS } from '../../features/pets/pets';
 import { sceneVars } from '../../features/math/answers';
 import { lessonForPlay, MAX_BOOST } from '../../features/math/variation';
 import { spokenPart } from '../../features/math/speech';
+import { withoutPrefix } from '../../features/math/equation';
 import { countWord } from '../../services/speech/speech';
 import { lineKey } from '../../services/speech/clips';
 import type { Locale } from '../../i18n/types';
@@ -41,10 +42,12 @@ export function voiceLines(locale: Locale): string[] {
           const v = lessonForPlay(lesson, p, level, boost);
           for (const part of ['predict', 'verify'] as LessonTextPart[]) add(spokenPart(lesson.id, part, vars(v.predict), t));
           for (const part of ['apply', 'hint1', 'hint2', 'hint3', 'correct'] as LessonTextPart[]) add(spokenPart(lesson.id, part, vars(v.apply), t));
+          // 같이 찾았을 때: '같이 찾았어요!' 다음에 정답 문장에서 '맞아요!'를 뺀 나머지
+          add(withoutPrefix(spokenPart(lesson.id, 'correct', vars(v.apply), t), t('math.rightPrefix')));
         }
   }
 
-  for (const key of ['math.checking', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'settings.slowVoiceOn', 'settings.slowVoiceOff', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello', 'ledger.demo.warm'])
+  for (const key of ['math.checking', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.foundTogether', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'settings.slowVoiceOn', 'settings.slowVoiceOff', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello', 'ledger.demo.warm'])
     add(t(key));
   for (const r of REGIONS) add(t(`regions.intro.${r.id}`));
   // 방: 루루의 질문, 안내 (이름이 들어가는 안내는 짧은 문장으로)

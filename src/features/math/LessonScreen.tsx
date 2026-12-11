@@ -18,11 +18,13 @@ import { REGIONS } from '../../data/regions/regions';
 import { GUIDE_OF } from '../../data/regions/guides';
 import { isRegionOpen, regionProgress } from '../../utils/regions';
 import type { FieldMode } from './fields/useSequence';
-import { hintLevel, initialLessonState, lessonReducer, type LessonState, type Stage } from './lessonFlow';
+import { applyMode, canAnswer, hintLevel, initialLessonState, lessonReducer, type LessonState, type Stage } from './lessonFlow';
+import { equationOf, withoutPrefix } from './equation';
+import EquationLine from './components/EquationLine';
 import { answerOf, sceneVars } from './answers';
 import { lessonForPlay } from './variation';
 import { spokenPart } from './speech';
-import { nextBoost } from '../../app/gameState';
+import { nextChallenge } from '../../app/gameState';
 import { nextLesson } from './nextLesson';
 import { newPet, type PetId } from '../pets/pets';
 import { getLesson, lessonKey } from '../../data/math/lessons';
@@ -49,12 +51,9 @@ function fieldFor(lesson: MathLesson, s: LessonState): { scene: MathScene; mode:
     case 'discover':
       return { scene: lesson.predict, mode: 'revealed' };
     case 'apply':
-    case 'complete': {
-      if (s.solved) return { scene: lesson.apply, mode: 'revealed' };
-      const level = hintLevel(s);
-      // 힌트 2: 직접 눌러 보기 / 힌트 3: 같이 세는 시범
-      return { scene: lesson.apply, mode: level >= 3 ? 'demo' : level >= 2 ? 'interactive' : 'static' };
-    }
+    case 'complete':
+      // 처음·힌트 1: 문제 그림 / 힌트 2: 직접 눌러 보기 / 힌트 3: 같이 세는 시범 / 답이 나오면 끝난 모습
+      return { scene: lesson.apply, mode: applyMode(s) };
   }
 }
 
@@ -105,7 +104,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
     // 이 놀이로 그 마을 놀이를 처음 모두 끝냈는지
     const progress = regionProgress(lesson.region, after);
     const regionComplete = !game.completedLessons.includes(lesson.id) && progress.done === progress.total;
-    const boostAfter = nextBoost(boost, state.wrong.length);
+    const boostAfter = nextChallenge({ boost, streak: game.lessonStats[lesson.id]?.streak }, state.wrong.length).boost;
     setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, regionComplete, levelUp: boostAfter > boost ? boostAfter : null });
     play.reward();
     // 보상과 마을 열림이 겹치지 않게 마을 열림은 0.5초 뒤에
@@ -154,6 +153,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
         return t(k('discover'));
       case 'apply':
         if (state.solved && isChain && chainRestored) return t('ledger.demo.warm');
+        // 시범으로 같이 찾았으면 '맞아요!' 대신 '같이 찾았어요!'
+        if (state.solved && state.assisted) return `${t('math.foundTogether')} ${withoutPrefix(t(k('correct'), vars(lesson.apply)), t('math.rightPrefix'))}`;
         if (state.solved) return t(k('correct'), vars(lesson.apply));
         if (level === 0) return t(k('apply'), vars(lesson.apply));
         return `${t('math.tryAgain')} ${t(k(`hint${level}`), vars(lesson.apply))}`;
@@ -177,6 +178,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
         return [say('verify', lesson.predict), t(state.guess === predictAnswer ? 'math.guessRight' : 'math.guessGood')];
       case 'apply':
         if (state.solved && isChain && chainRestored) return [t('ledger.demo.warm')];
+        if (state.solved && state.assisted) return [t('math.foundTogether'), withoutPrefix(say('correct', lesson.apply), t('math.rightPrefix'))];
         if (state.solved) return [say('correct', lesson.apply)];
         if (level === 0) return [say('apply', lesson.apply)];
         return [t('math.tryAgain'), say(`hint${level}` as 'hint1', lesson.apply)];
@@ -209,8 +211,29 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
   const upNext = state.stage === 'complete' ? nextLesson(game.completedLessons, lesson) : null;
 
   const field = fieldFor(lesson, state);
-  // 장면이나 방식이 바뀌면 새로 그린다 (센 숫자 초기화)
-  const fieldKey = `${state.stage}-${field.mode}`;
+  // 장면이나 방식이 바뀌면 새로 그린다 (센 숫자 초기화). 해 보기는 힌트 2·3 이 될 때마다 새로 (직접 해 보기를 처음부터)
+  const fieldKey = `${state.stage}-${field.mode}${state.stage === 'apply' && !state.solved && level >= 2 ? `-${level}` : ''}`;
+  // 해 보기 처음(힌트 0·1)에도 세기 장면은 물건을 짚어 가며 셀 수 있다 (답 말풍선은 없음)
+  const selfCount = state.stage === 'apply' && !state.solved && level < 2;
+  // 더하기·빼기는 그림 아래에 식도 보여 준다 (답이 나오기 전에는 '?')
+  const equation = (() => {
+    switch (state.stage) {
+      case 'observe':
+        return equationOf(lesson.explore, false);
+      case 'manipulate':
+        return equationOf(lesson.explore, state.manipulated);
+      case 'predict':
+        return equationOf(lesson.predict, false);
+      case 'verify':
+        return equationOf(lesson.predict, state.verified);
+      case 'discover':
+        return equationOf(lesson.predict, true);
+      case 'apply':
+        return equationOf(lesson.apply, state.solved);
+      default:
+        return null;
+    }
+  })();
   const onFieldDone =
     state.stage === 'manipulate'
       ? () => {
@@ -220,7 +243,10 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
         }
       : state.stage === 'verify'
         ? () => dispatch({ type: 'verified' })
-        : undefined;
+        : state.stage === 'apply' && !state.solved && level >= 2
+          ? // 직접 해 보기·같이 해 보기를 끝까지 하면 다시 고를 수 있다 (같이 해 보기는 답을 같이 찾은 것)
+            () => dispatch({ type: 'helpDone' })
+          : undefined;
 
   const nextButton = (enabled: boolean) => (
     <BigButton size="lg" className="w-full" disabled={!enabled} onClick={() => dispatch({ type: 'next' })}>
@@ -238,6 +264,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
           rewards={earned.rewards}
           bonus={earned.bonus}
           discovery={t(k('discover'))}
+          equation={equationOf(lesson.apply, true)}
           newRegion={earned.newRegion}
           sticker={earned.sticker}
           guide={speaker}
@@ -287,12 +314,13 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
           <section className="min-h-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field]">
             <div className="flex min-h-full w-full items-center justify-center">
-              <SceneField key={fieldKey} scene={field.scene} mode={field.mode} onDone={onFieldDone} />
+              <SceneField key={fieldKey} scene={field.scene} mode={field.mode} onDone={onFieldDone} selfCount={selfCount} />
             </div>
           </section>
 
           {/* 아래 버튼: 단계마다 다르다 */}
-          <div className="[grid-area:controls]">
+          <div className="flex flex-col gap-3 [grid-area:controls] [@media(max-height:500px)]:gap-2">
+            {equation && <EquationLine eq={equation} />}
             {state.stage === 'observe' && nextButton(true)}
             {state.stage === 'manipulate' && nextButton(state.manipulated)}
             {state.stage === 'predict' && (
@@ -307,11 +335,14 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
                   scene={lesson.apply}
                   tried={state.wrong}
                   chosen={state.solved ? applyAnswer : null}
+                  locked={!canAnswer(state)}
                   onChoose={(answer) => {
+                    if (!canAnswer(state)) return;
                     // 맞히면 밝은 소리, 아니면 부드러운 '다시 해 볼까' 소리
                     if (answer === applyAnswer) play.correct();
                     else play.tryAgain();
-                    dispatch({ type: 'answer', answer, correct: applyAnswer });
+                    // 도장 사슬은 해 보기에서 만질 것이 없다 (힌트 2를 이미 한 것으로)
+                    dispatch({ type: 'answer', answer, correct: applyAnswer, choices: lesson.applyChoices.length, handsOn: !isChain });
                   }}
                 />
                 {state.solved && (

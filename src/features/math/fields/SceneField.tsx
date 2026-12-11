@@ -22,10 +22,11 @@ import type { FieldMode } from './useSequence';
 import type { MathScene } from '../../../types/math';
 
 // 장면 종류에 맞는 화면을 고른다
-export default function SceneField({ scene, mode, onDone }: { scene: MathScene; mode: FieldMode; onDone?: () => void }) {
+// selfCount: 문제 그림에서도 짚어 세기 (지금은 세기 장면만. CountField 참고)
+export default function SceneField({ scene, mode, onDone, selfCount }: { scene: MathScene; mode: FieldMode; onDone?: () => void; selfCount?: boolean }) {
   switch (scene.kind) {
     case 'count':
-      return <CountField scene={scene} mode={mode} onDone={onDone} />;
+      return <CountField scene={scene} mode={mode} onDone={onDone} selfCount={selfCount} />;
     case 'compare':
       return <CompareField scene={scene} mode={mode} onDone={onDone} />;
     case 'add':

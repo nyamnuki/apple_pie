@@ -179,6 +179,9 @@ export const ko: Messages = {
     exitLeave: '그만하기',
     chooseLesson: '하고 싶은 놀이를 골라요!',
     tryAgain: '다른 방법으로 해 볼까?',
+    rightPrefix: '맞아요!', // 정답 문장(correct)의 칭찬 첫마디. 같이 찾았을 때는 이것을 빼고 foundTogether 를 붙인다
+    foundTogether: '같이 찾았어요!',
+    equation: '식으로 나타내면',
     next: '다음',
     finish: '끝내기',
     checking: '같이 확인해 볼까요…',
@@ -230,6 +233,9 @@ export const ko: Messages = {
     a11y: {
       guide: '{name}의 말',
       counter: '센 수: {n}',
+      equationAdd: '{a} 더하기 {b} 하면 {c}',
+      equationSubtract: '{a} 빼기 {b} 하면 {c}',
+      equationUnknown: '몇',
       countItem: '이것 세기',
       countGroup: '{n}개 묶음 세기',
       countBasket: '{n}개씩인 바구니 세기',

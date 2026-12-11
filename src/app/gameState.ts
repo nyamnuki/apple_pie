@@ -5,7 +5,7 @@ import { NO_OUTFIT, canWear, type Outfit, type OutfitSlot } from '../features/ou
 import { dateKey } from '../utils/dates';
 import { nextLedgerBlock, type LedgerBlock } from '../features/ledger/stamp';
 import type { LessonId, MathLesson } from '../types/math';
-import { MAX_BOOST, RECENT_KEPT, sceneMark } from '../features/math/variation';
+import { MAX_BOOST, RECENT_KEPT, STREAK_TO_LEVEL_UP, sceneMark } from '../features/math/variation';
 import type { ResourceBundle } from '../types/resources';
 
 // 놀이 하나의 기록 (부모 화면에서 보여준다. 이 기기에만 저장된다)
@@ -15,16 +15,26 @@ export interface LessonStats {
   hints: number; // 본 힌트 수 (한 판에 최대 3)
   lastPlayed: string; // 마지막으로 끝낸 시각 (ISO 형식)
   recent?: string[]; // 최근에 낸 문제 표시 (같은 문제를 다시 내지 않으려고, variation.ts 의 sceneMark)
-  boost?: number; // 도전 단계 0~3: 한 번에 맞히면 +1, 두 번 넘게 틀리면 -1 (다음 판의 수가 커지거나 작아진다)
+  boost?: number; // 도전 단계 0~3: 두 판 연속 한 번에 맞히면 +1, 두 번 이상 틀리면 -1 (다음 판의 수가 커지거나 작아진다)
+  streak?: number; // 연달아 한 번에 맞힌 판 수 (도전 단계가 오르면 0부터 다시. 없으면 0)
 }
 
-// 도전 단계 바꾸기: 한 번에 맞힘 → 한 단계 위, 두 번 넘게 틀림 → 한 단계 아래, 한 번 틀림 → 그대로
-export function nextBoost(boost: number | undefined, wrongTries: number): number {
-  const b = boost ?? 0;
-  if (wrongTries === 0) return Math.min(MAX_BOOST, b + 1);
-  if (wrongTries >= 2) return Math.max(0, b - 1);
-  return b;
+// 도전 단계 바꾸기
+// - 두 판 연달아 '해 보기'를 한 번에 맞히면 한 단계 위 (한 판만으로는 4개 중 하나를 찍어서도 맞힐 수 있다)
+// - 두 번 이상 틀리면 한 단계 아래, 한 번 틀리면 그대로 (틀리면 연달아 맞힌 수는 0부터 다시)
+export function nextChallenge(prev: { boost?: number; streak?: number }, wrongTries: number): { boost: number; streak: number } {
+  const b = prev.boost ?? 0;
+  if (wrongTries === 0) {
+    const streak = (prev.streak ?? 0) + 1;
+    if (streak >= STREAK_TO_LEVEL_UP && b < MAX_BOOST) return { boost: b + 1, streak: 0 };
+    return { boost: b, streak: Math.min(streak, STREAK_TO_LEVEL_UP) };
+  }
+  if (wrongTries >= 2) return { boost: Math.max(0, b - 1), streak: 0 };
+  return { boost: b, streak: 0 };
 }
+
+// 다음 판의 도전 단계만 (streak: 이번 판 전까지 연달아 한 번에 맞힌 판 수)
+export const nextBoost = (boost: number | undefined, wrongTries: number, streak = 0): number => nextChallenge({ boost, streak }, wrongTries).boost;
 
 // ===== 플레이어 상태: 가진 재료, 가진 가구, 끝낸 놀이 =====
 // (방에 무엇을 어디에 놓았는지는 RoomProvider 가 따로 관리한다)
@@ -71,7 +81,8 @@ function addBundle(have: ResourceBundle, add: ResourceBundle, sign = 1): Resourc
 function addPlay(prev: LessonStats | undefined, wrongTries: number, at: string, lesson: MathLesson): LessonStats {
   const s = prev ?? { plays: 0, firstTry: 0, hints: 0, lastPlayed: at };
   const recent = [...(s.recent ?? []), sceneMark('p', lesson.predict), sceneMark('a', lesson.apply)].slice(-RECENT_KEPT);
-  return { plays: s.plays + 1, firstTry: s.firstTry + (wrongTries === 0 ? 1 : 0), hints: s.hints + Math.min(Math.max(wrongTries, 0), 3), lastPlayed: at, boost: nextBoost(s.boost, wrongTries), recent };
+  const { boost, streak } = nextChallenge(s, wrongTries);
+  return { plays: s.plays + 1, firstTry: s.firstTry + (wrongTries === 0 ? 1 : 0), hints: s.hints + Math.min(Math.max(wrongTries, 0), 3), lastPlayed: at, boost, ...(streak ? { streak } : {}), recent };
 }
 
 // 오늘의 문제 도장 n번째에 황금 도토리를 받는지 (3개마다)

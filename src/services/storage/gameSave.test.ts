@@ -141,8 +141,8 @@ describe('놀이 기록', () => {
       game: {
         ...createInitialGameState(),
         lessonStats: {
-          counting1: { plays: 3, firstTry: 2, hints: 1, lastPlayed: at },
-          addition1: { plays: 2, firstTry: 9, hints: 99, lastPlayed: at }, // 횟수보다 많으면 줄인다
+          counting1: { plays: 3, firstTry: 2, hints: 1, lastPlayed: at, boost: 1, streak: 1 },
+          addition1: { plays: 2, firstTry: 9, hints: 99, lastPlayed: at, streak: 7 }, // 횟수보다 많으면 줄인다, 연달아 맞힌 수는 2까지
           comparing1: { plays: -1, firstTry: 0, hints: 0, lastPlayed: at }, // 음수
           subtraction1: { plays: 1, firstTry: 0, hints: 0, lastPlayed: 'yesterday' }, // 날짜가 아님
           noSuchLesson: { plays: 1, firstTry: 0, hints: 0, lastPlayed: at },
@@ -151,8 +151,8 @@ describe('놀이 기록', () => {
       room: DEFAULT_LAYOUT,
     });
     expect(loadGame().game.lessonStats).toEqual({
-      counting1: { plays: 3, firstTry: 2, hints: 1, lastPlayed: at },
-      addition1: { plays: 2, firstTry: 2, hints: 6, lastPlayed: at },
+      counting1: { plays: 3, firstTry: 2, hints: 1, lastPlayed: at, boost: 1, streak: 1 },
+      addition1: { plays: 2, firstTry: 2, hints: 6, lastPlayed: at, streak: 2 },
     });
   });
 });

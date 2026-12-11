@@ -107,6 +107,8 @@ const THINGS: MeasureThing[] = ['twig', 'ribbon', 'caterpillar'];
 // ===== 도전 단계 (아이 실력에 맞춰 저절로) =====
 // 놀이마다 '해 보기'를 한 번에 맞히면 다음 판이 한 단계 어려워지고, 두 번 넘게 틀리면 한 단계 쉬워진다 (0~3, src/app/gameState.ts).
 export const MAX_BOOST = 3;
+// 도전 단계를 올리려면 연속으로 한 번에 맞혀야 하는 판 수 (한 판만으로는 찍어서 맞힐 수 있다: app/gameState.ts nextChallenge)
+export const STREAK_TO_LEVEL_UP = 2;
 
 // 장면에 늘어놓는 것의 수 (클수록 큰 수, 화면도 많이 차지한다)
 export function sceneSize(s: MathScene): number {
