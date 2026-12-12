@@ -5,7 +5,7 @@ import { getLesson } from '../src/data/math/lessons';
 import type { LessonId } from '../src/types/math';
 
 // play 번째 판(0 = 처음)의 예상하기 첫 선택지와 해 보기 정답 — 다시 할 때는 수가 바뀌므로 앱과 같은 규칙으로 계산한다
-// boost: 그 놀이의 도전 단계 (한 번에 맞힐 때마다 오른다. 저장된 기록에서 읽는다: savedBoost)
+// boost: 그 놀이의 도전 단계 (두 판 연속 한 번에 맞히면 오른다. 저장된 기록에서 읽는다: savedBoost)
 export function answersFor(id: LessonId, play = 0, boost = 0, recent: string[] = []) {
   const lesson = lessonForPlay(getLesson(id), play, 'normal', boost, recent);
   return { firstPredict: String(lesson.predictChoices[0]), apply: String(answerOf(lesson.apply)), lesson };

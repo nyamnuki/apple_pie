@@ -5,13 +5,19 @@ import type { MathAnswer } from '../../types/math';
 export const STAGES = ['observe', 'manipulate', 'predict', 'verify', 'discover', 'apply'] as const;
 export type Stage = (typeof STAGES)[number] | 'complete';
 
+// 해 보기 힌트 단계: 0 = 처음, 1 = 관찰 힌트, 2 = 직접 해 보기, 3 = 같이 해 보기(시범)
+export type HintLevel = 0 | 1 | 2 | 3;
+
 export interface LessonState {
   stage: Stage;
   manipulated: boolean; // 만져 보기를 끝냈는지
   guess: MathAnswer | null; // 예상한 답
   verified: boolean; // 확인하기(자동 세기)가 끝났는지
-  wrong: MathAnswer[]; // 해 보기에서 고른 오답들 (힌트 단계를 정한다)
-  solved: boolean; // 해 보기를 맞혔는지
+  wrong: MathAnswer[]; // 해 보기에서 고른 오답들
+  level: HintLevel; // 해 보기 힌트 단계 (틀린 횟수와 남은 선택지로 정한다: answerReducer)
+  helpDone: boolean; // 지금 힌트(직접 해 보기·같이 해 보기)를 끝까지 했는지. 힌트 2·3 동안은 이걸 끝내야 답을 고를 수 있다
+  solved: boolean; // 해 보기 답이 나왔는지 (스스로 맞혔거나 같이 찾았거나)
+  assisted: boolean; // 해 보기 답을 시범으로 같이 찾았는지 (스스로 맞힌 게 아님 → '맞아요!' 대신 '같이 찾았어요!')
 }
 
 export const initialLessonState: LessonState = {
@@ -20,7 +26,10 @@ export const initialLessonState: LessonState = {
   guess: null,
   verified: false,
   wrong: [],
+  level: 0,
+  helpDone: false,
   solved: false,
+  assisted: false,
 };
 
 export type LessonAction =
@@ -28,7 +37,10 @@ export type LessonAction =
   | { type: 'manipulated' }
   | { type: 'guess'; answer: MathAnswer }
   | { type: 'verified' }
-  | { type: 'answer'; answer: MathAnswer; correct: MathAnswer }
+  // choices: 선택지 수 (남은 선택지가 하나뿐이면 고를 것이 없으므로 같이 해 보기로 간다)
+  // handsOn: 이 장면을 직접 눌러 볼 수 있는지 (도장 사슬처럼 해 보기에서 만질 것이 없으면 false)
+  | { type: 'answer'; answer: MathAnswer; correct: MathAnswer; choices: number; handsOn?: boolean }
+  | { type: 'helpDone' } // 힌트 2(직접 해 보기)나 힌트 3(같이 해 보기 시범)이 끝났다
   | { type: 'restart' };
 
 const NEXT: Record<Stage, Stage> = {
@@ -40,6 +52,32 @@ const NEXT: Record<Stage, Stage> = {
   apply: 'complete',
   complete: 'complete',
 };
+
+// 해 보기 부분만 (오늘의 문제도 같이 쓴다)
+// - 한 번 틀리면 관찰 힌트, 두 번 틀리면 직접 해 보기를 끝내야 다시 고를 수 있다.
+// - 세 번 틀리거나 남은 선택지가 하나뿐이면 같이 해 보기(시범). 시범이 끝나면 답을 '같이 찾았어요'로 보여 준다.
+//   (오답을 하나씩 지워 가며 찍어도 '맞아요!'가 나오지 않게)
+export function answerReducer<S extends Pick<LessonState, 'wrong' | 'level' | 'helpDone' | 'solved' | 'assisted'>>(state: S, action: LessonAction): S {
+  switch (action.type) {
+    case 'answer': {
+      if (!canAnswer(state)) return state;
+      if (action.answer === action.correct) return { ...state, solved: true };
+      if (state.wrong.includes(action.answer)) return state;
+      const wrong = [...state.wrong, action.answer];
+      const left = action.choices - wrong.length;
+      const level: HintLevel = left <= 1 ? 3 : (Math.min(wrong.length, 3) as HintLevel);
+      // 직접 만질 것이 없는 장면은 힌트 2를 이미 한 것으로 본다 (답을 영영 못 고르는 일이 없게)
+      return { ...state, wrong, level, helpDone: level === 2 && action.handsOn === false };
+    }
+    case 'helpDone':
+      if (state.solved || state.level < 2) return state;
+      // 같이 해 보기(시범)가 끝나면 답을 같이 찾은 것
+      if (state.level >= 3) return { ...state, helpDone: true, solved: true, assisted: true };
+      return { ...state, helpDone: true };
+    default:
+      return state;
+  }
+}
 
 export function lessonReducer(state: LessonState, action: LessonAction): LessonState {
   switch (action.type) {
@@ -53,13 +91,19 @@ export function lessonReducer(state: LessonState, action: LessonAction): LessonS
     case 'verified':
       return { ...state, verified: true };
     case 'answer':
-      if (action.answer === action.correct) return { ...state, solved: true };
-      if (state.wrong.includes(action.answer)) return state;
-      return { ...state, wrong: [...state.wrong, action.answer] };
+    case 'helpDone':
+      return state.stage === 'apply' ? answerReducer(state, action) : state;
     case 'restart':
       return initialLessonState;
   }
 }
 
-// 틀린 횟수에 따른 힌트 단계: 1 = 관찰 힌트, 2 = 직접 해 보기, 3 = 시범 보기
-export const hintLevel = (state: LessonState) => Math.min(state.wrong.length, 3) as 0 | 1 | 2 | 3;
+// 해 보기 힌트 단계
+export const hintLevel = (state: Pick<LessonState, 'level'>): HintLevel => state.level;
+
+// 지금 답 버튼을 누를 수 있는지: 직접 해 보기·같이 해 보기 중에는 그것을 끝내야 고를 수 있다
+export const canAnswer = (state: Pick<LessonState, 'level' | 'helpDone' | 'solved'>) => !state.solved && (state.level < 2 || state.helpDone);
+
+// 해 보기 장면을 어떻게 보여 줄지: 처음·힌트 1 = 문제 그림(세기는 짚어 세기 가능), 힌트 2 = 직접 해 보기, 힌트 3 = 시범
+export const applyMode = (state: Pick<LessonState, 'level' | 'solved'>) =>
+  state.solved ? 'revealed' : state.level >= 3 ? 'demo' : state.level >= 2 ? 'interactive' : 'static';

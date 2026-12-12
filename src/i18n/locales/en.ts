@@ -178,6 +178,9 @@ export const en = {
     exitLeave: 'Stop',
     chooseLesson: 'Choose a game to play!',
     tryAgain: "Let's try another way!",
+    rightPrefix: 'Yes!', // 정답 문장(correct)의 칭찬 첫마디. 같이 찾았을 때는 이것을 빼고 foundTogether 를 붙인다
+    foundTogether: 'We found it together!',
+    equation: 'As a number sentence',
     next: 'Next',
     finish: 'Finish',
     checking: "Let's check together…",
@@ -229,6 +232,9 @@ export const en = {
     a11y: {
       guide: '{name} says',
       counter: 'Count: {n}',
+      equationAdd: '{a} plus {b} equals {c}',
+      equationSubtract: '{a} minus {b} equals {c}',
+      equationUnknown: 'what',
       countItem: 'Count this one',
       countGroup: 'Count this group of {n}',
       countBasket: 'Count this basket of {n}',

@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react';
+import EquationLine from '../math/components/EquationLine';
+import type { Equation } from '../math/equation';
 import { Hammer, LayoutGrid, RotateCcw, Backpack, Play } from '../../components/icons';
 import BigButton from '../../components/BigButton';
 import ResourceChip from '../../components/ResourceChip';
@@ -22,6 +24,7 @@ interface Props {
   rewards: ResourceBundle;
   bonus: ResourceBundle; // 처음 끝냈을 때 보너스 (없으면 빈 묶음)
   discovery: string; // 이번 놀이에서 발견한 원리
+  equation?: Equation | null; // 이번 판 해 보기의 식 (더하기·빼기만)
   newRegion?: RegionId | null; // 이번에 새로 열린 마을
   sticker?: string | null; // 이번에 받은 스티커
   guide?: CharacterId; // 칭찬해 주는 친구 (그 마을 안내 친구)
@@ -39,7 +42,7 @@ interface Props {
 const PRAISE: TranslationKey[] = ['reward.praise1', 'reward.praise2', 'reward.praise3', 'reward.praise4', 'reward.praise5'];
 
 // 보상 화면: 받은 재료를 크게 보여주고, 발견한 원리를 다시 짚어 준다. (화려한 효과는 쓰지 않는다)
-export default function RewardPanel({ rewards, bonus, discovery, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 0, onWorkshop, onAgain, onMoreGames, next }: Props) {
+export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 0, onWorkshop, onAgain, onMoreGames, next }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const bonusEntries = bundleEntries(bonus);
   const stickerDef = sticker ? getSticker(sticker) : undefined;
@@ -152,6 +155,12 @@ export default function RewardPanel({ rewards, bonus, discovery, newRegion, stic
         <section className="w-full max-w-md rounded-3xl bg-moss/70 p-4">
           <h3 className="mb-1 text-lg font-semibold">{t('math.learned')}</h3>
           <p className="text-lg font-semibold">{discovery}</p>
+          {equation && (
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-reward-equation>
+              <span className="text-base font-semibold text-bark/85">{t('math.equation')}</span>
+              <EquationLine eq={equation} />
+            </div>
+          )}
         </section>
       </div>
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useReducer, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ResourceChip from '../../components/ResourceChip';
 import { STAMPS_PER_GOLDEN, goldenForStamp } from '../../app/gameState';
@@ -11,6 +11,8 @@ import { GUIDE_OF } from '../../data/regions/guides';
 import { answerOf, sceneVars } from '../math/answers';
 import { spokenPart } from '../math/speech';
 import { lessonKey } from '../../data/math/lessons';
+import { answerReducer, applyMode, canAnswer, type LessonAction, type LessonState } from '../math/lessonFlow';
+import { withoutPrefix } from '../math/equation';
 import { streak, dailyLesson } from './daily';
 import { dateKey } from '../../utils/dates';
 import { readString, writeString } from '../../services/storage/localStore';
@@ -23,7 +25,10 @@ import { useI18n } from '../../i18n';
 import { Check } from '../../components/icons';
 import type { LessonId, MathAnswer } from '../../types/math';
 
-// 오늘의 문제: 끝낸 놀이에서 하루 한 문제. 틀리면 그 놀이의 힌트, 두 번 틀리면 직접 만져 보기, 세 번이면 같이 해 보기.
+// 오늘의 문제: 끝낸 놀이에서 하루 한 문제. 틀리면 그 놀이의 힌트, 두 번 틀리면 직접 만져 보기(끝내야 다시 고름),
+// 세 번이면(남은 답이 하나면) 같이 해 보기 → 답을 '같이 찾았어요'로 보여 준다. 놀이 화면의 해 보기와 같은 규칙 (math/lessonFlow.ts).
+type Try = Pick<LessonState, 'wrong' | 'level' | 'helpDone' | 'solved' | 'assisted'>;
+const tryReducer = (s: Try, a: LessonAction): Try => answerReducer(s, a);
 export default function DailyScreen({ onBack }: { onBack: () => void }) {
   const { t, tKey, formatNumber } = useI18n();
   const { game, dispatch } = useGame();
@@ -45,35 +50,41 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
   useEffect(() => {
     if (lesson) writeString(PICK_KEY, JSON.stringify({ date: key, lessonId: lesson.id }));
   }, [lesson, key]);
-  const [wrong, setWrong] = useState<MathAnswer[]>([]);
-  const [solved, setSolved] = useState(game.dailyDone.includes(key));
+  const [attempt, act] = useReducer(tryReducer, undefined, () => ({ wrong: [], level: 0, helpDone: false, solved: game.dailyDone.includes(key), assisted: false }) as Try);
+  const { wrong, level, solved, assisted } = attempt;
   const [justSolved, setJustSolved] = useState(false); // 이 화면에서 방금 풀었는지 (선물은 그때만 보여 준다)
+  // 방금 답이 나오면 (스스로 맞혔거나 같이 찾았거나) 도장. 틀려도 벌칙은 없다.
+  useEffect(() => {
+    if (!solved || game.dailyDone.includes(key)) return;
+    play.reward();
+    setJustSolved(true);
+    dispatch({ type: 'dailyDone', date: key });
+  }, [solved, game.dailyDone, key, play, dispatch]);
 
   if (!lesson) return null;
   const answer = answerOf(lesson.apply);
   const vars = sceneVars(lesson.apply, formatNumber, tKey);
-  const level = Math.min(wrong.length, 3);
   const k = (part: Parameters<typeof lessonKey>[1]) => t(lessonKey(lesson.id, part), vars);
-  const text = solved ? `${k('correct')} ${t('daily.stamp')}` : level === 0 ? k('apply') : `${t('math.tryAgain')} ${k(`hint${level}` as 'hint1')}`;
+  // 같이 찾았으면 '맞아요!' 대신 '같이 찾았어요!'
+  const right = (text: string) => (assisted ? `${t('math.foundTogether')} ${withoutPrefix(text, t('math.rightPrefix'))}` : text);
+  const text = solved ? `${right(k('correct'))} ${t('daily.stamp')}` : level === 0 ? k('apply') : `${t('math.tryAgain')} ${k(`hint${level}` as 'hint1')}`;
   // 소리로 읽을 글 (수·물건이 바뀌는 문장은 짧은 듣기용 문장: math/speech.ts)
   const tr = t as (key: string, v?: Record<string, string | number>) => string;
   const sayPart = (part: 'apply' | 'correct' | 'hint1' | 'hint2' | 'hint3') => spokenPart(lesson.id, part, vars, tr);
-  const say = solved ? [sayPart('correct'), t('daily.stamp')] : level === 0 ? [sayPart('apply')] : [t('math.tryAgain'), sayPart(`hint${level}` as 'hint1')];
+  const say = solved
+    ? [...(assisted ? [t('math.foundTogether'), withoutPrefix(sayPart('correct'), t('math.rightPrefix'))] : [sayPart('correct')]), t('daily.stamp')]
+    : level === 0
+      ? [sayPart('apply')]
+      : [t('math.tryAgain'), sayPart(`hint${level}` as 'hint1')];
 
   const days = streak(game.dailyDone, today); // 연속으로 푼 날
 
   const choose = (c: MathAnswer) => {
-    if (solved) return;
-    if (c === answer) {
-      play.reward();
-      setSolved(true);
-      setJustSolved(true);
-      dispatch({ type: 'dailyDone', date: key });
-    } else {
-      play.tryAgain();
-      if (!wrong.includes(c)) setWrong([...wrong, c]);
-    }
+    if (!canAnswer(attempt)) return;
+    if (c !== answer) play.tryAgain();
+    act({ type: 'answer', answer: c, correct: answer, choices: lesson.applyChoices.length, handsOn: lesson.apply.kind !== 'chain' });
   };
+  const mode = applyMode(attempt);
 
   return (
     <AppShell background="bg-gradient-to-b from-apricot/40 via-cream to-moss">
@@ -85,7 +96,13 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
           <GuideBubble compact text={text} say={say} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
         </div>
         <section className="flex min-h-[200px] items-center justify-center overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 [@media(max-height:500px)]:!min-h-0 [grid-area:field]">
-          <SceneField key={`${level}-${solved}`} scene={lesson.apply} mode={solved ? 'revealed' : level >= 3 ? 'demo' : level >= 2 ? 'interactive' : 'static'} />
+          <SceneField
+            key={`${level >= 2 ? level : 0}-${solved}`}
+            scene={lesson.apply}
+            mode={mode}
+            selfCount={!solved && level < 2}
+            onDone={!solved && level >= 2 ? () => act({ type: 'helpDone' }) : undefined}
+          />
         </section>
         <div className="min-w-0 [grid-area:controls]">
         {solved ? (
@@ -113,7 +130,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
             </BigButton>
           </div>
         ) : (
-          <ChoiceButtons choices={lesson.applyChoices} scene={lesson.apply} tried={wrong} onChoose={choose} />
+          <ChoiceButtons choices={lesson.applyChoices} scene={lesson.apply} tried={wrong} locked={!canAnswer(attempt)} onChoose={choose} />
         )}
         </div>
       </div>
