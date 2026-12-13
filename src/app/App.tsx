@@ -13,6 +13,7 @@ import MusicManager from '../services/audio/MusicManager';
 import { trackFor, type TrackId } from '../services/audio/music';
 import type { LessonId } from '../types/math';
 import type { LoadStatus } from '../services/storage/gameSave';
+import { useBackHandler } from './backButton';
 
 // 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
 const DecorateScreen = lazy(() => import('../features/room/decorate/DecorateScreen'));
@@ -64,10 +65,35 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     <>
       <MusicManager track={track} />
       {/* 나중에 불러오는 화면을 받는 동안은 빈 배경 (보통 눈에 띄지 않을 만큼 짧다) */}
-      <Suspense fallback={<div className="min-h-dvh bg-cream" aria-busy="true" />}>{renderScreen()}</Suspense>
+      <Suspense fallback={<Loading onBack={loadingBack()} />}>{renderScreen()}</Suspense>
       <BreakReminder />
     </>
   );
+
+  // 나중에 불러오는 화면을 받는 동안 뒤로 가기가 오면: 그 화면의 ← 와 같은 곳으로 간다
+  // (받을 화면이 없으면 뒤로 가기가 브라우저로 넘어가 앱을 나가 버린다)
+  function loadingBack(): (() => void) | undefined {
+    switch (screen) {
+      case 'decorate':
+        return () => {
+          setPlaceFirst(null);
+          setScreen('room');
+        };
+      case 'settings':
+        return () => setScreen(settingsFrom);
+      case 'parentGate':
+      case 'parent':
+        return () => setScreen(parentFrom);
+      case 'workshop':
+      case 'stickers':
+      case 'inventory':
+        return () => setScreen('room');
+      case 'ledger':
+        return () => setScreen(ledgerFrom);
+      default:
+        return undefined;
+    }
+  }
 
   // 지금 화면 그리기
   function renderScreen() {
@@ -173,4 +199,9 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <LedgerScreen onBack={() => setScreen(ledgerFrom)} />;
     }
   }
+}
+
+function Loading({ onBack }: { onBack?: () => void }) {
+  useBackHandler(onBack);
+  return <div className="min-h-dvh bg-cream" aria-busy="true" />;
 }
