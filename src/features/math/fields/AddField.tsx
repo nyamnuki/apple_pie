@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Plus } from '../../../components/icons';
 import ItemToken from './ItemToken';
 import TenBox, { BOX_FROM } from './TenBox';
@@ -8,6 +9,24 @@ import type { MathScene } from '../../../types/math';
 
 type Scene = Extract<MathScene, { kind: 'add' }>;
 
+// 두 묶음과 사이 기호가 한 줄에 들어가는지. 들어가면 [묶음] + [묶음], 아니면 기호를 두 묶음 사이 가운데에 둔다.
+// (flex-wrap 으로 두면 기호만 위 묶음 오른쪽에 남고 아래 묶음이 다음 줄로 내려간다)
+export function groupsNeedStack(childWidths: readonly number[], gap: number, containerWidth: number): boolean {
+  if (childWidths.length < 2) return false;
+  if (containerWidth <= 0) return true;
+  const needed = childWidths.reduce((sum, w) => sum + w, 0) + gap * (childWidths.length - 1);
+  return needed > containerWidth + 1;
+}
+
+function gapPx(el: HTMLElement) {
+  const raw = getComputedStyle(el).columnGap;
+  if (raw === 'normal') return 0;
+  const n = Number.parseFloat(raw);
+  if (!Number.isFinite(n)) return 0;
+  if (raw.endsWith('rem')) return n * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return n;
+}
+
 // 더하기: 처음 묶음(왼쪽)에 기다리는 물건(오른쪽)을 하나씩 옮기며 이어 센다
 export default function AddField({ scene, mode, onDone }: { scene: Scene; mode: FieldMode; onDone?: () => void }) {
   const { t, formatNumber } = useI18n();
@@ -17,12 +36,39 @@ export default function AddField({ scene, mode, onDone }: { scene: Scene; mode: 
   // 처음 묶음이 크면 꽉 찬 10 묶음은 10 상자로 (큰 수에서도 화면에 들어오게)
   const boxes = scene.start >= BOX_FROM ? Math.floor(scene.start / 10) : 0;
   const ones = scene.start - boxes * 10;
+  const waiting = picked.length < scene.add;
+  const rowRef = useRef<HTMLDivElement>(null);
+  // 기본은 세로(기호가 두 묶음 사이). 한 줄에 들어가면 가로로 바꾼다.
+  const [stacked, setStacked] = useState(true);
+
+  useLayoutEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const measure = () => {
+      const kids = [...el.children] as HTMLElement[];
+      const next = groupsNeedStack(
+        kids.map((kid) => kid.getBoundingClientRect().width),
+        gapPx(el),
+        el.clientWidth,
+      );
+      setStacked((prev) => (prev === next ? prev : next));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    for (const kid of el.children) ro.observe(kid);
+    return () => ro.disconnect();
+  }, [waiting, picked.length, scene.start, scene.add, compact]);
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div className="flex w-full flex-wrap items-center justify-center gap-3">
-        {/* 처음 묶음 + 옮겨 온 물건 */}
-        <div className="flex min-h-[88px] max-w-xs flex-wrap justify-center gap-2 rounded-3xl bg-moss/70 p-3">
+    <div className="flex w-full min-w-0 flex-col items-center gap-4">
+      <div
+        ref={rowRef}
+        data-add-layout={stacked ? 'stack' : 'row'}
+        className={`flex w-full min-w-0 items-center justify-center gap-3 ${stacked ? 'flex-col' : 'flex-row flex-nowrap'}`}
+      >
+        {/* 처음 묶음 + 옮겨 온 물건. 너비는 내용만큼, 20rem 과 칸 너비를 넘지 않는다. */}
+        <div className="flex w-fit max-w-[min(20rem,100%)] flex-wrap justify-center gap-2 rounded-3xl bg-moss/70 p-3 min-h-[88px]">
           {range(boxes).map((b) => (
             <TenBox key={`b${b}`} item={scene.item} badge={showNumbers ? formatNumber((b + 1) * 10) : undefined} />
           ))}
@@ -34,11 +80,13 @@ export default function AddField({ scene, mode, onDone }: { scene: Scene; mode: 
           ))}
         </div>
 
-        {picked.length < scene.add && (
+        {waiting && (
           <>
-            <Plus size={36} strokeWidth={3} aria-hidden />
-            {/* 기다리는 물건 */}
-            <div className="flex min-h-[88px] flex-wrap justify-center gap-2 rounded-3xl border-4 border-dashed border-oak/40 p-2">
+            <span className="shrink-0">
+              <Plus size={36} strokeWidth={3} aria-hidden />
+            </span>
+            {/* 기다리는 물건. 칸보다 넓으면 안에서 줄바꿈한다. */}
+            <div className="flex w-fit max-w-full flex-wrap justify-center gap-2 rounded-3xl border-4 border-dashed border-oak/40 p-2 min-h-[88px]">
               {range(scene.add)
                 .filter((i) => !picked.includes(i))
                 .map((i) => (

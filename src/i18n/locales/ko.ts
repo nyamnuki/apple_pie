@@ -178,7 +178,7 @@ export const ko: Messages = {
     exitStay: '계속할래요',
     exitLeave: '그만하기',
     chooseLesson: '하고 싶은 놀이를 골라요!',
-    tryAgain: '다른 방법으로 해 볼까?',
+    tryAgain: '다른 방법으로 해 볼까요?',
     rightPrefix: '맞아요!', // 정답 문장(correct)의 칭찬 첫마디. 같이 찾았을 때는 이것을 빼고 foundTogether 를 붙인다
     foundTogether: '같이 찾았어요!',
     equation: '식으로 나타내면',
