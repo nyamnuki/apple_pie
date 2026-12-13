@@ -52,7 +52,7 @@ test('놀이: 다음에 올 것은? (규칙 찾기)', async ({ page, context }) 
   for (const [i, name] of ['Star', 'Moon', 'Owl'].entries()) await expect(choices.getByRole('button').nth(i)).toHaveAccessibleName(name);
   await choices.getByRole('button', { name: 'Star' }).click();
   await waitLastButtonEnabled(page);
-  await expect(guide(page)).toHaveText(/next comes: Moon! That's okay, shall we count together\?/); // 틀린 예상은 칭찬하지 않는다
+  await expect(guide(page)).toHaveText(/next comes: Moon! Not what you guessed, and that's okay\. Now we know!/); // 틀린 예상은 칭찬하지 않는다
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
 

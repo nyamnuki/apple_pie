@@ -383,6 +383,8 @@ export function numberChoices(scene: MathScene, rng: Rng): number[] {
   if (scene.kind === 'groups' && scene.size === 10) likely = [scene.ones * 10 + scene.groups, answer - 10, scene.groups * 10]; // 자리 바꾸기, 묶음 하나 덜 세기, 낱개 빼먹기
   else if (scene.kind === 'groups' && scene.size === 5) likely = [scene.groups + scene.ones, answer - 5, scene.groups * 5]; // 묶음을 1 로 세기, 묶음 하나 덜 세기, 따로 있는 것 빼먹기
   else if (scene.kind === 'groups') likely = [scene.groups * 2, scene.groups]; // 혼자인 것 빼먹기, 짝을 1 로 세기
+  else if (scene.kind === 'subtract') likely = shuffle(rng, [scene.remove, scene.start, scene.start + scene.remove]).slice(0, 2); // 빼는 수를 답하기, 처음 수 그대로, 더해 버리기 중 둘 (하나는 가까운 수: 세다 틀린 실수)
+  else if (scene.kind === 'count') likely = [answer - 1, answer + 1]; // 하나 빠뜨리기, 하나를 두 번 세기
   else if (scene.kind === 'add') likely = [answer - 10 > 0 ? answer - 10 : answer + 3];
   else if (scene.kind === 'shapes') likely = [scene.shapes.length];
   else if (scene.kind === 'hops') likely = [scene.start - scene.hop]; // 반대쪽으로 뛰기
@@ -498,8 +500,8 @@ function findFresh(make: (relaxed: boolean) => MathScene, seen: Set<string>, ok:
 // recent: 이 놀이에서 최근에 실제로 낸 문제 표시 (놀이 기록에 저장, sceneMark). 도전 단계나 난이도가 바뀌어
 //   판마다 만드는 방식이 달라져도, 아이가 본 문제는 다시 내지 않는다
 export function lessonForPlay(lesson: MathLesson, play: number, level: Level = 'normal', boost = 0, recent: readonly string[] = []): MathLesson {
-  // 도장 사슬은 연습 상자가 질문과 같아야 해서 판을 바꿔도 같은 놀이다.
-  if (lesson.explore.kind === 'chain') return lesson;
+  // 도장 사슬은 연습 상자가 질문과 같아야 해서 판마다 상자 수만 바꾼다 (chainForPlay).
+  if (lesson.explore.kind === 'chain') return chainForPlay(lesson, play);
   const want = Math.max(play, 0);
   if (level === 'normal' && want === 0) return lesson;
   if (recent.length > 0) return avoidingRecent(lesson, want, level, boost, new Set(recent));
@@ -523,6 +525,27 @@ export function lessonForPlay(lesson: MathLesson, play: number, level: Level = '
     plays.push(withScenes(lesson, predict, apply, rng));
   }
   return plays[want];
+}
+
+// 도장 사슬: 판마다 상자 수를 6 → 5 → 6 … 으로 바꾼다 (0 판은 원래 여섯 상자. 사슬은 다섯이나 여섯 상자: sceneRules).
+// 바꾸는 상자(2번)와 살펴보기에서 가리키는 상자(3번)는 그대로라 안내 문장·녹음이 그대로 맞고,
+// '도장이 안 맞는 상자는 몇 개?'의 답이 판마다 5 → 4 로 달라진다 (늘 5만 고르면 되는 놀이가 아니게).
+export const CHAIN_BOXES = [6, 5] as const;
+export function chainForPlay(lesson: MathLesson, play: number): MathLesson {
+  const { explore, predict, apply } = lesson;
+  if (explore.kind !== 'chain' || predict.kind !== 'chain' || apply.kind !== 'chain') return lesson;
+  const boxes = CHAIN_BOXES[Math.max(0, Math.floor(play)) % CHAIN_BOXES.length];
+  if (boxes === apply.boxes) return lesson;
+  const nextApply = { ...apply, boxes };
+  const answer = answerOf(nextApply) as number;
+  return {
+    ...lesson,
+    explore: { ...explore, boxes },
+    predict: { ...predict, boxes },
+    apply: nextApply,
+    // 1개(바꾼 상자만), 하나 덜 셈, 정답, 하나 더 셈(상자 전체)
+    applyChoices: [...new Set([1, answer - 1, answer, answer + 1])].filter((n) => n > 0).sort((a, b) => a - b),
+  };
 }
 
 // 문제 표시: 장면의 짧은 지문 ('p:' 예상하기 / 'a:' 해 보기). 놀이 기록에 최근 것만 남긴다

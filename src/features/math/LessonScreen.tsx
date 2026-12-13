@@ -12,6 +12,7 @@ import SceneField from './fields/SceneField';
 import { ChainDemoProvider } from './fields/chainDemo';
 import { practiceChain, swapMaterial } from '../ledger/demo';
 import RewardPanel from '../rewards/RewardPanel';
+import { praiseFor } from '../rewards/praise';
 import { useGame } from '../../app/GameProvider';
 import { rewardFor } from '../../app/gameState';
 import { REGIONS } from '../../data/regions/regions';
@@ -21,6 +22,7 @@ import type { FieldMode } from './fields/useSequence';
 import { applyMode, canAnswer, hintLevel, initialLessonState, lessonReducer, type LessonState, type Stage } from './lessonFlow';
 import { equationOf, withoutPrefix } from './equation';
 import EquationLine from './components/EquationLine';
+import GuessCompare from './components/GuessCompare';
 import { answerOf, sceneVars } from './answers';
 import { lessonForPlay } from './variation';
 import { spokenPart } from './speech';
@@ -33,6 +35,9 @@ import { useSound } from '../../services/audio/SoundProvider';
 import type { LessonId, MathLesson, MathScene } from '../../types/math';
 import type { RegionId, ResourceBundle } from '../../types/resources';
 import type { Expression } from '../../data/characters/characters';
+
+// 하나씩 세어 답을 찾는 장면 (보상 화면에서 '차근차근 잘 셌어요' 칭찬도 쓸 수 있다)
+const COUNTING_KINDS: MathScene['kind'][] = ['count', 'add', 'subtract', 'groups', 'shapes', 'difference'];
 
 // 다시 보기 버튼이 나오는 단계 (살펴보기·만져 보기 중에는 이미 그 장면을 보고 있다)
 const WATCH_STAGES: Stage[] = ['predict', 'verify', 'discover', 'apply'];
@@ -119,20 +124,22 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
   const applyAnswer = answerOf(lesson.apply);
   const level = hintLevel(state);
   const isChain = lesson.explore.kind === 'chain';
-  const [chainBoxes, setChainBoxes] = useState(practiceChain);
+  // 연습 사슬의 상자 수 (판마다 달라진다: variation.ts chainForPlay)
+  const chainLength = lesson.explore.kind === 'chain' ? lesson.explore.boxes : undefined;
+  const [chainBoxes, setChainBoxes] = useState(() => practiceChain(chainLength));
   const [chainRestored, setChainRestored] = useState(false);
   // 살펴보기로 돌아오면 (다시 하기) 연습 사슬을 처음 모습으로. 저장된 장부와는 다른 배열이다.
   useEffect(() => {
     if (!isChain || state.stage !== 'observe') return;
-    setChainBoxes(practiceChain());
+    setChainBoxes(practiceChain(chainLength));
     setChainRestored(false);
-  }, [isChain, state.stage]);
+  }, [isChain, state.stage, chainLength]);
   const chainDemo = {
     current: chainBoxes,
     restored: chainRestored,
     swap: (index: number) => setChainBoxes((cur) => swapMaterial(cur, index)),
     undo: () => {
-      setChainBoxes(practiceChain());
+      setChainBoxes(practiceChain(chainLength));
       setChainRestored(true);
     },
   };
@@ -215,6 +222,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
   const fieldKey = `${state.stage}-${field.mode}${state.stage === 'apply' && !state.solved && level >= 2 ? `-${level}` : ''}`;
   // 해 보기 처음(힌트 0·1)에도 세기 장면은 물건을 짚어 가며 셀 수 있다 (답 말풍선은 없음)
   const selfCount = state.stage === 'apply' && !state.solved && level < 2;
+  // 빼기 해 보기: 도전 단계 1부터는 덜어 낼 물건에 점선을 치지 않는다 (남은 것만 세면 답이 나오지 않게)
+  const hideLeaving = state.stage === 'apply' && boost >= 1;
   // 더하기·빼기는 그림 아래에 식도 보여 준다 (답이 나오기 전에는 '?')
   const equation = (() => {
     switch (state.stage) {
@@ -268,7 +277,13 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
           newRegion={earned.newRegion}
           sticker={earned.sticker}
           guide={speaker}
-          praise={playNo}
+          praise={praiseFor({
+            wrongTries: state.wrong.length,
+            assisted: state.assisted,
+            guessRight: state.guess !== null && state.guess === predictAnswer,
+            counting: COUNTING_KINDS.includes(lesson.apply.kind),
+            play: playNo,
+          })}
           newPet={earned.newPet}
           completedRegion={earned.regionComplete ? lesson.region : null}
           levelUp={earned.levelUp}
@@ -314,7 +329,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
           <section className="min-h-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field]">
             <div className="flex min-h-full w-full items-center justify-center">
-              <SceneField key={fieldKey} scene={field.scene} mode={field.mode} onDone={onFieldDone} selfCount={selfCount} />
+              <SceneField key={fieldKey} scene={field.scene} mode={field.mode} onDone={onFieldDone} selfCount={selfCount} hideLeaving={hideLeaving} />
             </div>
           </section>
 
@@ -326,6 +341,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
             {state.stage === 'predict' && (
               <ChoiceButtons choices={lesson.predictChoices} scene={lesson.predict} onChoose={(answer) => dispatch({ type: 'guess', answer })} />
             )}
+            {state.stage === 'verify' && state.guess !== null && <GuessCompare guess={state.guess} answer={predictAnswer} scene={lesson.predict} revealed={state.verified} />}
             {state.stage === 'verify' && nextButton(state.verified)}
             {state.stage === 'discover' && nextButton(true)}
             {state.stage === 'apply' && (

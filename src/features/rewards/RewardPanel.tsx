@@ -28,7 +28,7 @@ interface Props {
   newRegion?: RegionId | null; // 이번에 새로 열린 마을
   sticker?: string | null; // 이번에 받은 스티커
   guide?: CharacterId; // 칭찬해 주는 친구 (그 마을 안내 친구)
-  praise?: number; // 칭찬 말 번호 (판마다 달라진다)
+  praise?: TranslationKey; // 칭찬 한마디 (그 판에 한 일에 맞게: praise.ts)
   newPet?: PetId | null; // 이번에 방에 찾아온 친구
   completedRegion?: RegionId | null; // 이번에 놀이를 모두 끝낸 마을 (처음일 때만)
   levelUp?: number | null; // 이번 판으로 오른 도전 단계 (1~3). 내려갈 때는 알리지 않는다
@@ -39,10 +39,8 @@ interface Props {
   next?: { title: string; onClick: () => void }; // 아직 안 한 다음 놀이
 }
 
-const PRAISE: TranslationKey[] = ['reward.praise1', 'reward.praise2', 'reward.praise3', 'reward.praise4', 'reward.praise5'];
-
 // 보상 화면: 받은 재료를 크게 보여주고, 발견한 원리를 다시 짚어 준다. (화려한 효과는 쓰지 않는다)
-export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 0, onWorkshop, onAgain, onMoreGames, next }: Props) {
+export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', onWorkshop, onAgain, onMoreGames, next }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const bonusEntries = bundleEntries(bonus);
   const stickerDef = sticker ? getSticker(sticker) : undefined;
@@ -61,12 +59,10 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
           </span>
           <div className="text-left">
             <h2 className="text-3xl font-bold sm:text-4xl [@media(max-height:500px)]:text-2xl">{t('reward.title')}</h2>
-            {/* 판마다 다른 칭찬 한마디 */}
-            <p className="text-lg font-semibold text-wood">{t(PRAISE[praise % PRAISE.length])}</p>
+            {/* 그 판에 한 일에 맞는 칭찬 한마디 */}
+            <p className="text-lg font-semibold text-wood">{t(praise)}</p>
           </div>
         </div>
-
-        {chain ? <ChainAttach block={chain} /> : null}
 
         <section aria-labelledby="reward-got" className="storybook-card w-full max-w-md rounded-3xl p-5">
           <h3 id="reward-got" className="mb-3 flex items-center justify-center gap-2 text-xl font-semibold">
@@ -131,6 +127,9 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             <span className="text-left text-xl font-bold">{t('reward.newPet', { name: tKey(petDef.nameKey) })}</span>
           </div>
         )}
+
+        {/* 보물 상자 사슬은 받은 재료·새 스티커 다음에 (5~7세에게는 받은 것이 먼저 보이는 게 더 큰 기쁨) */}
+        {chain ? <ChainAttach block={chain} /> : null}
 
         {completedRegion && (
           <div role="status" className="flex w-full max-w-md animate-rise items-center gap-3 rounded-3xl bg-apricot p-3" style={{ animationDelay: '580ms' }}>

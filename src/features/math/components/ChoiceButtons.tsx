@@ -18,26 +18,8 @@ interface Props {
 
 // 큰 답 버튼들. 상태를 색만이 아니라 ✓ / ✕ 표시로도 알려준다.
 export default function ChoiceButtons({ choices, scene, tried = [], chosen = null, locked = false, onChoose }: Props) {
-  const { t, tKey, formatNumber } = useI18n();
-  const groupLabel = (side: 'a' | 'b') =>
-    scene?.kind === 'compare' ? t('math.groupLabel', { item: tKey(itemManyKey(side === 'a' ? scene.itemA : scene.itemB)) }) : side;
-  // 시각: 영어 '7:00' / 한국어 '7시', '7시 30분'
-  const timeLabel = (c: MathAnswer) => {
-    const [h, m] = String(c).split(':');
-    return t(m === '30' ? 'math.timeHalf' : 'math.timeHour', { h: formatNumber(Number(h)) });
-  };
-  const labelOf = (c: MathAnswer) =>
-    typeof c === 'number'
-      ? formatNumber(c)
-      : isItem(c)
-        ? t(itemNameKey(c))
-        : c === 'same'
-          ? t('math.same')
-          : c === 'even' || c === 'odd'
-            ? t(c === 'even' ? 'math.even' : 'math.odd')
-            : isTime(c)
-              ? timeLabel(c)
-          : groupLabel(c === 'a' ? 'a' : 'b');
+  const { t } = useI18n();
+  const labelOf = useAnswerLabel(scene);
   const numeric = typeof choices[0] === 'number';
   const items = isItem(choices[0]);
 
@@ -80,4 +62,28 @@ export default function ChoiceButtons({ choices, scene, tried = [], chosen = nul
       })}
     </div>
   );
+}
+
+// 답을 화면에 보일 글자로 (숫자, 물건 이름, '똑같아요', 시각 …). 답 버튼과 '내 예상' 칩이 같이 쓴다
+export function useAnswerLabel(scene?: MathScene) {
+  const { t, tKey, formatNumber } = useI18n();
+  const groupLabel = (side: 'a' | 'b') =>
+    scene?.kind === 'compare' ? t('math.groupLabel', { item: tKey(itemManyKey(side === 'a' ? scene.itemA : scene.itemB)) }) : side;
+  // 시각: 영어 '7:00' / 한국어 '7시', '7시 30분'
+  const timeLabel = (c: MathAnswer) => {
+    const [h, m] = String(c).split(':');
+    return t(m === '30' ? 'math.timeHalf' : 'math.timeHour', { h: formatNumber(Number(h)) });
+  };
+  return (c: MathAnswer) =>
+    typeof c === 'number'
+      ? formatNumber(c)
+      : isItem(c)
+        ? t(itemNameKey(c))
+        : c === 'same'
+          ? t('math.same')
+          : c === 'even' || c === 'odd'
+            ? t(c === 'even' ? 'math.even' : 'math.odd')
+            : isTime(c)
+              ? timeLabel(c)
+          : groupLabel(c === 'a' ? 'a' : 'b');
 }

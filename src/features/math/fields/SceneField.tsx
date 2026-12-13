@@ -22,8 +22,9 @@ import type { FieldMode } from './useSequence';
 import type { MathScene } from '../../../types/math';
 
 // 장면 종류에 맞는 화면을 고른다
-// selfCount: 문제 그림에서도 짚어 세기 (지금은 세기 장면만. CountField 참고)
-export default function SceneField({ scene, mode, onDone, selfCount }: { scene: MathScene; mode: FieldMode; onDone?: () => void; selfCount?: boolean }) {
+// selfCount: 문제 그림에서도 짚어 세기·덜어 내 보기 (세기·빼기 장면. CountField·SubtractField 참고)
+// hideLeaving: 빼기 문제 그림에서 덜어 낼 물건의 점선을 숨긴다 (도전 단계 1부터)
+export default function SceneField({ scene, mode, onDone, selfCount, hideLeaving }: { scene: MathScene; mode: FieldMode; onDone?: () => void; selfCount?: boolean; hideLeaving?: boolean }) {
   switch (scene.kind) {
     case 'count':
       return <CountField scene={scene} mode={mode} onDone={onDone} selfCount={selfCount} />;
@@ -32,7 +33,7 @@ export default function SceneField({ scene, mode, onDone, selfCount }: { scene: 
     case 'add':
       return <AddField scene={scene} mode={mode} onDone={onDone} />;
     case 'subtract':
-      return <SubtractField scene={scene} mode={mode} onDone={onDone} />;
+      return <SubtractField scene={scene} mode={mode} onDone={onDone} selfCount={selfCount} hideLeaving={hideLeaving} />;
     case 'pattern':
       return <PatternField scene={scene} mode={mode} onDone={onDone} />;
     case 'shapes':

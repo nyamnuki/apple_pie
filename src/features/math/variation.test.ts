@@ -56,8 +56,9 @@ describe('다시 할 때 바뀌는 문제', () => {
               else expect(next.groups).toBeGreaterThanOrEqual(3); // 문장이 '10, 20, 30…' 하고 센다
             }
           }
-          // 처음 살펴보는 장면은 바뀌지 않는다
-          expect(v.explore).toBe(lesson.explore);
+          // 처음 살펴보는 장면은 바뀌지 않는다 (도장 사슬은 한 사슬을 같이 쓰므로 상자 수만 같이 바뀐다)
+          if (lesson.explore.kind === 'chain') expect({ ...v.explore, boxes: 6 }).toEqual(lesson.explore);
+          else expect(v.explore).toBe(lesson.explore);
         }
       });
 
@@ -145,7 +146,9 @@ describe('어려움 단계 (50까지)', () => {
               else expect(next.groups).toBeGreaterThanOrEqual(3); // 문장이 '10, 20, 30…' 하고 센다
             }
           }
-          expect(v.explore).toBe(lesson.explore); // 처음 살펴보는 장면은 두 단계가 같다
+          // 처음 살펴보는 장면은 두 단계가 같다 (도장 사슬은 상자 수만 같이 바뀐다)
+          if (lesson.explore.kind === 'chain') expect({ ...v.explore, boxes: 6 }).toEqual(lesson.explore);
+          else expect(v.explore).toBe(lesson.explore);
         }
       });
 
@@ -330,4 +333,21 @@ describe('도전 단계가 바뀌어도 같은 문제는 다시 나오지 않는
         }
       }
     });
+});
+
+describe('도장 사슬은 판마다 상자 수가 바뀐다', () => {
+  const chain = LESSONS.find((l) => l.id === 'chain1')!;
+  it('여섯 → 다섯 → 여섯 상자, 세 장면이 같은 사슬이고 답과 선택지가 맞는다', () => {
+    const answers = [0, 1, 2, 3].map((p) => {
+      const v = lessonForPlay(chain, p);
+      const boxes = (v.apply as { boxes: number }).boxes;
+      expect(v.explore).toMatchObject({ boxes });
+      expect(v.predict).toMatchObject({ boxes });
+      expect(v.applyChoices).toContain(answerOf(v.apply));
+      expect(new Set(v.applyChoices).size).toBe(v.applyChoices.length);
+      return answerOf(v.apply);
+    });
+    expect(answers).toEqual([5, 4, 5, 4]);
+    expect(lessonForPlay(chain, 0)).toBe(chain); // 0 판은 원래 놀이 그대로
+  });
 });
