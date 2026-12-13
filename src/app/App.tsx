@@ -1,19 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { Screen } from './screens';
 import TitleScreen from './screens/TitleScreen';
 import RoomScreen from '../features/room/RoomScreen';
-import DecorateScreen from '../features/room/decorate/DecorateScreen';
-import SettingsScreen from '../features/settings/SettingsScreen';
 import MathMenuScreen from '../features/math/MathMenuScreen';
 import LessonScreen from '../features/math/LessonScreen';
-import WorkshopScreen from '../features/workshop/WorkshopScreen';
-import InventoryScreen from '../features/inventory/InventoryScreen';
-import StickerBookScreen from '../features/stickers/StickerBookScreen';
-import LedgerScreen from '../features/ledger/LedgerScreen';
 import BreakReminder from '../features/breaks/BreakReminder';
 import DailyScreen from '../features/daily/DailyScreen';
-import ParentGate from '../features/settings/ParentGate';
-import ParentScreen from '../features/settings/ParentScreen';
 import RegionMapScreen from '../features/map/RegionMapScreen';
 import { getLesson } from '../data/math/lessons';
 import type { RegionId } from '../types/resources';
@@ -21,6 +13,16 @@ import MusicManager from '../services/audio/MusicManager';
 import { trackFor, type TrackId } from '../services/audio/music';
 import type { LessonId } from '../types/math';
 import type { LoadStatus } from '../services/storage/gameSave';
+
+// 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
+const DecorateScreen = lazy(() => import('../features/room/decorate/DecorateScreen'));
+const SettingsScreen = lazy(() => import('../features/settings/SettingsScreen'));
+const WorkshopScreen = lazy(() => import('../features/workshop/WorkshopScreen'));
+const InventoryScreen = lazy(() => import('../features/inventory/InventoryScreen'));
+const StickerBookScreen = lazy(() => import('../features/stickers/StickerBookScreen'));
+const LedgerScreen = lazy(() => import('../features/ledger/LedgerScreen'));
+const ParentGate = lazy(() => import('../features/settings/ParentGate'));
+const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
 
 // 화면 전환. 설정에서 '뒤로'를 누르면 설정을 열기 전 화면으로 돌아간다.
 export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
@@ -61,7 +63,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   return (
     <>
       <MusicManager track={track} />
-      {renderScreen()}
+      {/* 나중에 불러오는 화면을 받는 동안은 빈 배경 (보통 눈에 띄지 않을 만큼 짧다) */}
+      <Suspense fallback={<div className="min-h-dvh bg-cream" aria-busy="true" />}>{renderScreen()}</Suspense>
       <BreakReminder />
     </>
   );

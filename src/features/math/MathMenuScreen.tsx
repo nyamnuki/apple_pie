@@ -74,7 +74,8 @@ export default function MathMenuScreen({ regionId, onPick, onBack }: Props) {
                   <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={44} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-wood">{t(AREA_KEY[lesson.area])}</span>
+                  {/* 분류 이름이 놀이 이름과 같으면 ('더하기 / 더하기') 한 번만 */}
+                  {t(AREA_KEY[lesson.area]) !== t(lessonKey(lesson.id, 'title')) && <span className="block text-sm font-semibold text-wood">{t(AREA_KEY[lesson.area])}</span>}
                   <span className="block text-2xl font-bold leading-tight">{t(lessonKey(lesson.id, 'title'))}</span>
                   {/* 해 본 놀이: 체크, '해 보기'를 한 번에 맞힌 적이 있으면 별 (글자와 모양으로 표시) */}
                   {game.completedLessons.includes(lesson.id) && (

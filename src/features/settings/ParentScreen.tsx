@@ -11,7 +11,7 @@ import RegionIcon from '../../components/RegionIcon';
 import BackupSection from './BackupSection';
 import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
-import { practiceSuggestions } from './practice';
+import { practiceSuggestions, skippedLessons } from './practice';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 
@@ -31,6 +31,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   };
 
   const practice = practiceSuggestions(game.lessonStats);
+  const skipped = skippedLessons(game.completedLessons);
   const card = 'rounded-[2rem] border-2 border-bark/10 bg-moss/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]';
   const heading = 'mb-2 flex items-center gap-2 text-2xl font-bold';
 
@@ -85,6 +86,18 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
                 ))}
               </ul>
               <p className="mt-1 text-base">{t('parent.practiceTip')}</p>
+            </div>
+          )}
+          {/* 뒤 마을로 먼저 간 경우: 앞 마을에서 아직 안 한 놀이 */}
+          {skipped.length > 0 && (
+            <div data-skipped className="mb-3 rounded-2xl border-2 border-dashed border-oak/60 bg-cream/80 px-4 py-3">
+              <p className="text-lg font-bold">{t('parent.skippedTitle')}</p>
+              <ul className="list-disc pl-6 text-base">
+                {skipped.map((l) => (
+                  <li key={l.id}>{t(lessonKey(l.id, 'title'))}</li>
+                ))}
+              </ul>
+              <p className="mt-1 text-base">{t('parent.skippedTip')}</p>
             </div>
           )}
           {REGIONS.map((region) => (

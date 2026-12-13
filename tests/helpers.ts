@@ -2,6 +2,8 @@ import type { Page, BrowserContext } from '@playwright/test';
 import { lessonForPlay } from '../src/features/math/variation';
 import { answerOf } from '../src/features/math/answers';
 import { getLesson } from '../src/data/math/lessons';
+import { praiseFor } from '../src/features/rewards/praise';
+import { en } from '../src/i18n/locales/en';
 import type { LessonId } from '../src/types/math';
 
 // play 번째 판(0 = 처음)의 예상하기 첫 선택지와 해 보기 정답 — 다시 할 때는 수가 바뀌므로 앱과 같은 규칙으로 계산한다
@@ -106,7 +108,7 @@ export async function playLesson(page: Page, title: RegExp, tapLabel: string, ri
 // '사과 세기' 놀이를 처음부터 끝까지 (예상은 첫 선택지, 해 보기는 정답). play: 몇 번째 판인지 (0 = 처음)
 export async function playCountingApples(page: Page, fromMenu = true, play = 0) {
   const { boost, recent } = await savedStats(page, 'counting1', play);
-  const { firstPredict, apply } = answersFor('counting1', play, boost, recent);
+  const { firstPredict, apply, lesson } = answersFor('counting1', play, boost, recent);
   if (fromMenu) await page.getByRole('button', { name: /Counting Apples/ }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   const apple = page.getByRole('button', { name: 'Count this one' });
@@ -119,6 +121,9 @@ export async function playCountingApples(page: Page, fromMenu = true, play = 0) 
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('group', { name: 'Answer choices' }).getByRole('button', { name: apply, exact: true }).click();
   await page.getByRole('button', { name: 'Finish' }).click();
+  // 보상 화면에 나올 칭찬 (예상이 맞았는지에 따라 달라진다)
+  const key = praiseFor({ wrongTries: 0, assisted: false, guessRight: firstPredict === String(answerOf(lesson.predict)), counting: true, play });
+  return en.reward[key.slice('reward.'.length) as keyof typeof en.reward] as string;
 }
 
 // 저장된 놀이 기록의 도전 단계와 최근 문제. 앞 판의 기록이 저장될 때까지(끝낸 횟수가 play 가 될 때까지) 기다린다
