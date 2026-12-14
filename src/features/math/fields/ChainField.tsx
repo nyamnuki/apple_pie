@@ -3,9 +3,9 @@ import AssetIcon from '../../../components/AssetIcon';
 import { getResource } from '../../../data/resources/resources';
 import { useI18n } from '../../../i18n';
 import { bundleEntries } from '../../../utils/bundles';
-import StampMark from '../../ledger/StampMark';
-import { mismatchFrom, practiceChain } from '../../ledger/demo';
-import type { LedgerBlock } from '../../ledger/stamp';
+import Necklace from '../../ledger/Necklace';
+import { mismatchFrom, practiceChain, wrongBeadsOf } from '../../ledger/demo';
+import { necklaceOf, type LedgerBlock } from '../../ledger/necklace';
 import type { FieldMode } from './useSequence';
 import type { MathScene } from '../../../types/math';
 import { useChainDemo } from './chainDemo';
@@ -13,7 +13,7 @@ import { useReduceMotion } from '../../../services/audio/reduceMotion';
 
 type Scene = Extract<MathScene, { kind: 'chain' }>;
 
-// 연습 사슬. 빨간 점선은 맞지 않는 도장만. 상자는 사라지지 않는다.
+// 연습 상자와 구슬 목걸이. 빨간 점선은 맞지 않는 목걸이만, 그 안에서 재료와 다른 구슬에 빨간 테두리. 상자는 사라지지 않는다.
 export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode: FieldMode; onDone?: () => void }) {
   const { t } = useI18n();
   const reduceMotion = useReduceMotion();
@@ -24,6 +24,7 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
   // 점선은 확인하기부터. 어떤 상자인지 묻는 동안에는 재료만 바뀐 모습.
   const reveal = tampered && mode !== 'interactive' && !(mode === 'static' && scene.ask === 'which');
   const bad = new Set(reveal ? mismatchFrom(blocks) : []);
+  const wrongBeads = new Set(reveal ? wrongBeadsOf(blocks) : []);
   const canSwap = mode === 'interactive' && !tampered;
 
   const onDoneRef = useRef(onDone);
@@ -48,8 +49,18 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
   return (
     <div className="flex w-full max-w-full flex-col gap-2" data-chain-demo data-restored={demo?.restored ? '1' : '0'}>
       <ol className="flex flex-col gap-2">
-        {blocks.map((block) => (
-          <BoxRow key={block.index} block={block} scene={scene} mode={mode} mismatch={bad.has(block.index)} canSwap={canSwap && block.index === scene.change} onSwap={() => swap(block.index)} />
+        {blocks.map((block, i) => (
+          <BoxRow
+            key={block.index}
+            block={block}
+            beads={necklaceOf(blocks, i + 1)}
+            wrongBeads={wrongBeads}
+            scene={scene}
+            mode={mode}
+            mismatch={bad.has(block.index)}
+            canSwap={canSwap && block.index === scene.change}
+            onSwap={() => swap(block.index)}
+          />
         ))}
       </ol>
       {mode === 'revealed' && tampered && (
@@ -63,6 +74,8 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
 
 function BoxRow({
   block,
+  beads,
+  wrongBeads,
   scene,
   mode,
   mismatch,
@@ -70,6 +83,8 @@ function BoxRow({
   onSwap,
 }: {
   block: LedgerBlock;
+  beads: LedgerBlock['bead'][];
+  wrongBeads: ReadonlySet<number>;
   scene: Scene;
   mode: FieldMode;
   mismatch: boolean;
@@ -77,7 +92,7 @@ function BoxRow({
   onSwap: () => void;
 }) {
   const { t, tKey, formatNumber } = useI18n();
-  // '상자 번호 3' 테두리는 살펴보기(아직 안 바꾼 때)에만. 되돌린 뒤에는 모두 보통 모습.
+  // '3번 상자' 테두리는 살펴보기(아직 안 바꾼 때)에만. 되돌린 뒤에는 모두 보통 모습.
   const look = mode === 'static' && !mismatch && block.index === scene.look;
   const frame = `flex min-h-12 w-full items-center gap-2 rounded-2xl border-[3px] px-2 py-1 ${
     mismatch ? 'border-dashed border-[#E0796B] bg-cream' : look ? 'border-solid border-wood bg-cream' : 'border-transparent bg-moss/50'
@@ -97,8 +112,8 @@ function BoxRow({
           );
         })}
       </span>
-      <span data-mismatch={mismatch ? '1' : '0'}>
-        <StampMark stamp={block.stamp} size={64} />
+      <span data-mismatch={mismatch ? '1' : '0'} className="shrink-0">
+        <Necklace beads={beads} size={22} max={6} wrong={mismatch ? wrongBeads : undefined} />
         {mismatch && <span className="sr-only">{t('ledger.demo.mismatch')}</span>}
       </span>
     </>

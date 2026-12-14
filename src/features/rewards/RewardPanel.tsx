@@ -18,7 +18,7 @@ import Rosette from '../../components/art/Rosette';
 import { PETS, type PetId } from '../pets/pets';
 import type { RegionId, ResourceBundle } from '../../types/resources';
 import ChainAttach from '../ledger/ChainAttach';
-import type { LedgerBlock } from '../ledger/stamp';
+import type { LedgerBlock } from '../ledger/necklace';
 
 interface Props {
   rewards: ResourceBundle;

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BACKUP_APP, BACKUP_KEY, SAVE_KEY, SCHEMA_VERSION, backupText, loadGame, parseSave, readSavedAt, saveGame } from './gameSave';
 import { createInitialGameState } from '../../app/gameState';
-import { GENESIS_STAMP, LEDGER_KEPT, nextLedgerBlock, verifyLedger, type LedgerBlock } from '../../features/ledger/stamp';
+import { LEDGER_KEPT, nextLedgerBlock, verifyLedger, type LedgerBlock } from '../../features/ledger/necklace';
 import { DEFAULT_LAYOUT } from '../../features/room/roomState';
 
 // 저장·불러오기·복구·버전 변환. 브라우저 저장소(localStorage)를 메모리로 흉내 낸다.
@@ -203,7 +203,7 @@ describe('도토리 장부 저장', () => {
     return ledger;
   };
 
-  it('이어 붙인 장부를 저장하면 같은 사슬이 돌아온다', () => {
+  it('이어 붙인 상자를 저장하면 같은 목걸이가 돌아온다', () => {
     const ledger = grown();
     const game = { ...createInitialGameState(), ledger };
     expect(saveGame(game, DEFAULT_LAYOUT)).toBe(true);
@@ -211,7 +211,7 @@ describe('도토리 장부 저장', () => {
     expect(verifyLedger(loadGame().game.ledger)).toEqual([]);
   });
 
-  it('도장이 어긋난 상자는 지우지 않고, 깨진 칸만 버린다', () => {
+  it('구슬이 어긋난 상자는 지우지 않고 다시 꿰지도 않으며, 깨진 칸만 버린다', () => {
     const [block] = grown();
     const tampered = { ...block, materials: { apple: 9 } };
     put({
@@ -219,13 +219,32 @@ describe('도토리 장부 저장', () => {
       savedAt: 'x',
       game: {
         ...createInitialGameState(),
-        ledger: [tampered, { index: 'no' }, null, { ...block, lessonId: 'nope', index: 9, stamp: 'not-a-stamp' }],
+        ledger: [tampered, { index: 'no' }, null, { ...block, lessonId: 'nope', index: 9 }, { ...block, index: 2, bead: 'not-a-bead' }],
       },
       room: DEFAULT_LAYOUT,
     });
     const loaded = loadGame().game.ledger;
-    expect(loaded).toEqual([{ ...tampered, prevStamp: GENESIS_STAMP }]);
+    expect(loaded).toEqual([tampered]);
+    expect(loaded[0].bead).toBe('acorn'); // 꿰어 둔 구슬 그대로 (재료는 사과로 바뀜)
     expect(verifyLedger(loaded)).toEqual([1]);
+  });
+
+  it('버전 4 저장본의 도장 상자는 받은 재료로 구슬을 다시 꿰고, 상자·날짜·재료는 그대로 남는다', () => {
+    const old = [
+      { index: 1, date: '2026-10-26', lessonId: 'counting1', materials: { acorn: 3, apple: 1, goldenAcorn: 1 }, prevStamp: '1L1L1L1L', stamp: '2A7D4R1L' },
+      { index: 2, date: '2026-10-27', lessonId: 'patterns1', materials: { glowBranch: 2, moonDew: 1 }, prevStamp: '2A7D4R1L', stamp: '6L5P2A7D' },
+      { index: 3, date: '2026-10-27', lessonId: 'counting1', materials: {}, prevStamp: '6L5P2A7D', stamp: '1L1L1L1L' },
+    ];
+    put({ schemaVersion: 4, savedAt: 'x', game: { ...createInitialGameState(), ledger: old }, room: DEFAULT_LAYOUT });
+    const r = loadGame();
+    expect(r.status).toBe('loaded');
+    expect(r.game.ledger).toEqual([
+      { index: 1, date: '2026-10-26', lessonId: 'counting1', materials: { acorn: 3, apple: 1, goldenAcorn: 1 }, bead: 'acorn' },
+      { index: 2, date: '2026-10-27', lessonId: 'patterns1', materials: { glowBranch: 2, moonDew: 1 }, bead: 'glowBranch' },
+      { index: 3, date: '2026-10-27', lessonId: 'counting1', materials: {}, bead: 'acorn' }, // 재료가 없던 칸은 그 마을 첫 재료
+    ]);
+    expect(verifyLedger(r.game.ledger)).toEqual([]);
+    expect(JSON.stringify(r.game.ledger)).not.toContain('stamp');
   });
 
   it('너무 긴 파일은 사슬의 시작 쪽만 남긴다', () => {

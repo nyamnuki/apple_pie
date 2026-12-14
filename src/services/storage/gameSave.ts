@@ -3,12 +3,14 @@ import { sanitizeGame, sanitizeRoom } from './sanitize';
 import { createInitialGameState, type GameState } from '../../app/gameState';
 import { DEFAULT_LAYOUT } from '../../features/room/roomState';
 import type { RoomLayout } from '../../types/furniture';
+import type { ResourceBundle } from '../../types/resources';
+import { beadOf } from '../../features/ledger/necklace';
 
 // ===== 게임 저장 =====
 // 언어 설정(mathTown.locale)과는 다른 칸에 저장한다.
 export const SAVE_KEY = 'mathTown.save';
 export const BACKUP_KEY = 'mathTown.save.backup'; // 읽을 수 없던 저장본을 버리지 않고 보관하는 칸
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 export const BACKUP_APP = 'math-town'; // 백업 파일에만 붙는 앱 이름 (기기 저장본에는 없다)
 
 // 저장 데이터의 모양 (schemaVersion 이 바뀌면 아래 MIGRATIONS 에 변환 방법을 추가한다)
@@ -39,6 +41,23 @@ const MIGRATIONS: Record<number, Migration> = {
     const game = typeof data.game === 'object' && data.game !== null ? data.game : {};
     const startRegion = (game as { startRegion?: unknown }).startRegion ?? null;
     return { ...data, schemaVersion: 4, game: { ...game, startRegion } };
+  },
+  // 4 → 5: 상자 도장(숨은 계산으로 만든 구슬 4개 그림)이 구슬 목걸이로 바뀌었다.
+  // 옛 도장 그림은 목걸이 구슬로 바꿀 수 없으므로 버리고, 상자마다 저장된 '받은 재료'로 구슬을 다시 꿴다
+  // (가장 많이 받은 재료: features/ledger/necklace.ts beadOf). 상자 수·날짜·놀이·재료는 그대로 남는다.
+  // 재료가 이상한 칸은 여기서 구슬을 정하지 않고 sanitize 가 고르거나 버린다.
+  4: (data) => {
+    const game = typeof data.game === 'object' && data.game !== null ? (data.game as Record<string, unknown>) : {};
+    const ledger = Array.isArray(game.ledger)
+      ? game.ledger.map((item) => {
+          if (typeof item !== 'object' || item === null || Array.isArray(item)) return item;
+          const { prevStamp: _prev, stamp: _stamp, ...rest } = item as Record<string, unknown>;
+          const materials = typeof rest.materials === 'object' && rest.materials !== null ? (rest.materials as ResourceBundle) : {};
+          const bead = beadOf(Object.fromEntries(Object.entries(materials).filter(([, n]) => typeof n === 'number' && Number.isFinite(n))) as ResourceBundle);
+          return bead ? { ...rest, bead } : rest;
+        })
+      : [];
+    return { ...data, schemaVersion: 5, game: { ...game, ledger } };
   },
 };
 

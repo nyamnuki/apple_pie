@@ -1,5 +1,5 @@
 import { sceneMark } from '../features/math/variation';
-import { GENESIS_STAMP, verifyLedger } from '../features/ledger/stamp';
+import { necklaceOf, verifyLedger } from '../features/ledger/necklace';
 import { dateKey } from '../utils/dates';
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState, gameReducer, rewardFor, type GameState, nextBoost, nextChallenge } from './gameState';
@@ -145,7 +145,7 @@ describe('놀이 기록 (부모 화면)', () => {
 });
 
 describe('도토리 장부', () => {
-  it('놀이를 끝내면 보물 상자 하나가 사슬 끝에 붙고, 다시 하면 그 뒤에 이어진다', () => {
+  it('놀이를 끝내면 보물 상자 하나가 붙고 목걸이에 구슬 하나가 늘며, 다시 하면 그 뒤에 이어진다', () => {
     const s = gameReducer(createInitialGameState(), finish(counting));
     expect(s.ledger).toHaveLength(1);
     expect(s.ledger[0]).toMatchObject({
@@ -153,12 +153,13 @@ describe('도토리 장부', () => {
       date: dateKey(new Date(AT)),
       lessonId: 'counting1',
       materials: { acorn: 3, apple: 1, goldenAcorn: 1 },
-      prevStamp: GENESIS_STAMP,
+      bead: 'acorn',
     });
     expect(verifyLedger(s.ledger)).toEqual([]);
     const again = gameReducer(s, finish(counting));
     expect(again.ledger).toHaveLength(2);
-    expect(again.ledger[1]).toMatchObject({ index: 2, lessonId: 'counting1', materials: { acorn: 3, apple: 1 }, prevStamp: again.ledger[0].stamp });
+    expect(again.ledger[1]).toMatchObject({ index: 2, lessonId: 'counting1', materials: { acorn: 3, apple: 1 }, bead: 'acorn' });
+    expect(necklaceOf(again.ledger, 2)).toEqual(['acorn', 'acorn']);
     expect(verifyLedger(again.ledger)).toEqual([]);
   });
 

@@ -3,7 +3,7 @@ import { canAfford, lockedRegionOf, bundleEntries } from '../utils/bundles';
 import { nextSticker } from '../data/stickers/stickers';
 import { NO_OUTFIT, canWear, type Outfit, type OutfitSlot } from '../features/outfits/outfits';
 import { dateKey } from '../utils/dates';
-import { nextLedgerBlock, type LedgerBlock } from '../features/ledger/stamp';
+import { nextLedgerBlock, type LedgerBlock } from '../features/ledger/necklace';
 import type { LessonId, MathLesson } from '../types/math';
 import { MAX_BOOST, RECENT_KEPT, STREAK_TO_LEVEL_UP, sceneMark } from '../features/math/variation';
 import type { RegionId, ResourceBundle } from '../types/resources';
