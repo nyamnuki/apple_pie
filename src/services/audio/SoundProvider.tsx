@@ -14,7 +14,7 @@ interface Settings {
   bigText: boolean; // 큰 글씨 (앱 전체 글자 12.5% 크게)
   slowVoice: boolean; // 천천히 읽어 주기
   breakMinutes: 0 | 15 | 20 | 30; // 쉬어 가기 알림 (0 = 끔). 타이틀 화면에서 어른 설정으로 간다
-  mathLevel: Level; // 문제의 어려움 (타이틀 화면에서 고른다). 'normal' = 20 까지, 'hard' = 50 까지
+  mathLevel: Level; // 문제의 어려움 (어른 설정에서 고른다). 'normal' = 20 까지, 'hard' = 50 까지
 }
 
 function loadSettings(): Settings {

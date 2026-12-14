@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, playLesson, englishWords } from './helpers';
+import { startApp, seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, playLesson, englishWords } from './helpers';
 
 // 달빛 숲: 지도 잠금/열림, 규칙 찾기·도형 찾기 놀이, 달빛 숲 재료로 만드는 가구
 
 test('도토리 마을 놀이 2개를 끝내면 달빛 숲이 열린다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   const forest = page.getByRole('button', { name: /^Moonlight Forest/ });
   await expect(forest).toBeDisabled();
@@ -26,7 +26,7 @@ test('놀이: 다음에 올 것은? (규칙 찾기)', async ({ page, context }) 
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }) });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Moonlight Forest/);
   await page.getByRole('button', { name: /What Comes Next\?/ }).click();
@@ -79,7 +79,7 @@ test('놀이: 다음에 올 것은? (규칙 찾기)', async ({ page, context }) 
 test('놀이: 도형 찾기 (다른 도형을 누르면 흔들리기만 한다)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Moonlight Forest/);
   await page.getByRole('button', { name: /Shape Hunt/ }).click();
@@ -116,7 +116,7 @@ test('놀이: 도형 찾기 (다른 도형을 누르면 흔들리기만 한다)'
 test('달빛 숲이 열리면 달빛 숲 재료 가구를 만들 수 있다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'], resources: { glowBranch: 4, moonDew: 2, acorn: 2 } }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Workshop' }).click();
   await page.getByRole('tab', { name: 'Lights', exact: true }).click();
   await expect(page.getByText('You can make this when you can visit Moonlight Forest.')).toHaveCount(0);
@@ -132,7 +132,7 @@ test('달빛 숲이 열리면 달빛 숲 재료 가구를 만들 수 있다', as
 test('한국어: 지도와 규칙 찾기 놀이', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }), locale: 'ko' });
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
   expect(await englishWords(page)).toBeNull();
   await goToRegion(page, /^달빛 숲/);
@@ -146,7 +146,7 @@ test('놀이: 얼마나 길까? (블록을 빈틈없이 놓아 길이 재기)', 
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }) });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Moonlight Forest/);
   await page.getByRole('button', { name: /How Long Is It\?/ }).click();
@@ -190,7 +190,7 @@ test('놀이: 얼마나 길까? (블록을 빈틈없이 놓아 길이 재기)', 
 test('놀이: 줄을 선 친구들 (맨 앞부터 차례로 세기, 몇 번째)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Moonlight Forest/);
   await page.getByRole('button', { name: /Who Is in Line\?/ }).click();

@@ -13,12 +13,13 @@ interface Props {
   speaker?: CharacterId; // 말하는 캐릭터 (기본: 루루)
   compact?: boolean; // 작은 말풍선 (방 화면처럼 자리가 좁을 때)
   say?: string[]; // 소리로 읽을 글 조각 (없으면 text). 조각마다 녹음된 목소리를 찾는다 (services/speech/clips.ts)
+  bounce?: 'cheer'; // 맞혔을 때 한 번 폴짝 (약 1초). 움직임 줄이기에서는 움직이지 않는다.
 }
 
 // 캐릭터의 말풍선. 상황에 맞는 표정을 함께 보여준다.
 // 화면 읽기 프로그램이 바뀐 말을 읽어 주도록 aria-live 를 쓴다.
 // 스피커 버튼을 누르면 소리 내어 읽어 주고, 설정의 '읽어 주기'가 켜져 있으면 말이 바뀔 때마다 자동으로 읽는다.
-export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say }: Props) {
+export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, bounce }: Props) {
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted } = useSound();
   const speakable = useCanSpeak(locale);
@@ -35,7 +36,7 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   return (
     <div className="flex items-start gap-2">
       {/* 기쁘거나 놀랄 때 한 번 폴짝 (표정이 바뀔 때마다 다시) */}
-      <span key={expression} className={expression === 'happy' || expression === 'surprised' ? 'animate-hop' : undefined}>
+      <span key={`${expression}-${bounce ?? ''}`} className={bounce === 'cheer' ? 'animate-cheer-hop' : expression === 'happy' || expression === 'surprised' ? 'animate-hop' : undefined}>
         <Character id={speaker} expression={expression} size={compact ? 58 : 72} bob />
       </span>
       <div className="storybook-card relative min-h-[3.5rem] flex-1 rounded-3xl rounded-tl-none">

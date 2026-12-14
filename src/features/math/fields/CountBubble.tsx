@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useI18n } from '../../../i18n';
+import { scaledPx, usePlayScale } from './PlayScale';
 import { useSound } from '../../../services/audio/SoundProvider';
 import { speakNumber } from '../../../services/speech/speech';
 import { useCanSpeak } from '../../../services/speech/useCanSpeak';
@@ -11,6 +12,7 @@ export default function CountBubble({ value }: { value: number }) {
   const { voiceOn, interacted } = useSound();
   const speakable = useCanSpeak(locale);
   const heard = useRef(value);
+  const px = scaledPx(64, usePlayScale());
   useEffect(() => {
     if (value > heard.current && speakable && voiceOn && interacted) speakNumber(value, locale);
     heard.current = value;
@@ -19,7 +21,9 @@ export default function CountBubble({ value }: { value: number }) {
     <div
       role="status"
       aria-label={t('math.a11y.counter', { n: formatNumber(value) })}
-      className="flex h-16 min-w-16 items-center justify-center rounded-full bg-apricot px-3 text-4xl font-bold shadow-pop-sm"
+      data-count=""
+      style={{ height: px, minWidth: px, fontSize: Math.round(px * 0.56) }}
+      className="flex items-center justify-center rounded-full bg-apricot px-3 font-bold shadow-pop-sm"
     >
       {formatNumber(value)}
     </div>

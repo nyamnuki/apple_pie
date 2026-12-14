@@ -18,7 +18,7 @@ export const en = {
     ledger: 'Acorn Ledger',
     back: 'Back',
   },
-  // 타이틀 화면에서 고르는 문제 어려움 단계
+  // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
   level: {
     label: 'Number size',
     normal: 'Normal',
@@ -979,6 +979,13 @@ export const en = {
     hello: 'Hi, {name}!',
   },
   reward: {
+    cheer1: 'Well done!',
+    cheer2: 'Wonderful!',
+    cheer3: "That's it!",
+    meetRoom: 'The things you collected are in your room.',
+    meetMap: 'The village map has more games.',
+    seeRoom: 'See my room',
+    seeMap: 'See the map',
     nextGame: 'Next: {title}',
     regionComplete: 'You finished every game in {region}!',
     praise1: 'You thought it through all by yourself!',
@@ -986,7 +993,7 @@ export const en = {
     praise3: 'You kept trying. That is how we learn!',
     praise4: 'Your guess helped you find the answer!',
     praise5: 'What a clever math explorer!',
-    title: 'You discovered something new!',
+    title: 'Well done!',
     youGot: 'You collected:',
     firstTimeBonus: 'First-time bonus!',
     goWorkshop: 'Make something in the Workshop',

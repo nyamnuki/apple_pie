@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, playCountingApples, goToRegion, guide, waitLastButtonEnabled } from './helpers';
+import { startApp, seed, makeSave, playCountingApples, goToRegion, guide, waitLastButtonEnabled } from './helpers';
 
 // 보상 → 공방 → 방에 놓기 → 가방
 test('놀이 보상으로 재료를 모아 공방에서 가구를 만든다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
 
   await page.getByRole('button', { name: 'Workshop' }).click();
   await page.getByRole('tab', { name: 'Shelves', exact: true }).click();
@@ -51,7 +51,7 @@ test('놀이 보상으로 재료를 모아 공방에서 가구를 만든다', as
 test('공방: 아래쪽 가구를 만들어도 완성 안내가 화면에 보인다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ resources: { acorn: 9, apple: 9 }, completedLessons: ['counting1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Workshop' }).click();
   await page.getByRole('tab', { name: 'Decor', exact: true }).click();
   await page.getByRole('listitem').filter({ hasText: 'Apple Basket' }).getByRole('button', { name: 'Make it!' }).click();
@@ -61,7 +61,7 @@ test('공방: 아래쪽 가구를 만들어도 완성 안내가 화면에 보인
 test('공방 다음 목표: 곧 만들 가구, 모자란 재료, 그 재료를 주는 놀이', async ({ page, context }) => {
   await seed(context, { save: makeSave({ resources: { acorn: 3, apple: 1 }, completedLessons: ['counting1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Workshop' }).click();
   const goal = page.getByRole('region', { name: /Next goal/ });
   await expect(goal).toContainText('Make the Clover Cushion!');
@@ -72,7 +72,7 @@ test('공방 다음 목표: 곧 만들 가구, 모자란 재료, 그 재료를 �
 test('마을 완성: 마지막 놀이를 처음 끝내면 축하, 지도에 리본 (다시 해도 축하는 한 번)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['comparing1', 'addition1', 'subtraction1', 'difference1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.locator('[data-complete]')).toHaveCount(0);
   await goToRegion(page, /^Acorn Village/);
@@ -88,14 +88,14 @@ test('마을 완성: 마지막 놀이를 처음 끝내면 축하, 지도에 리�
 
   await goToRegion(page, /^Acorn Village/);
   await playCountingApples(page, true, 1); // 두 번째 판 (수가 바뀐다)
-  await expect(page.getByRole('heading', { name: 'You discovered something new!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Wonderful!' })).toBeVisible();
   await expect(page.getByText('You finished every game in Acorn Village!')).toHaveCount(0);
 });
 
 test('가방: 재료마다 더 얻을 수 있는 놀이 (황금 도토리는 오늘의 문제 도장)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ resources: { acorn: 2, goldenAcorn: 1 } }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'My Bag' }).click();
   await expect(page.locator('[data-from="acorn"]')).toContainText('More from: Counting Apples');
   await expect(page.locator('[data-from="goldenAcorn"]')).toHaveText("More from Today's puzzle stamps (one for every 3)");
@@ -104,7 +104,7 @@ test('가방: 재료마다 더 얻을 수 있는 놀이 (황금 도토리는 오
 test('보상 화면 다음 놀이: 같은 마을의 안 한 놀이로 바로 간다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await playCountingApples(page);
@@ -123,7 +123,7 @@ test('보상 화면 다음 놀이: 같은 마을의 안 한 놀이로 바로 간
 test('놀이: 몇 개 더 많을까? (위아래로 짝지으면 남는 수)', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await page.getByRole('button', { name: /How Many More\?/ }).click();

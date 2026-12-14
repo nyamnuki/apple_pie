@@ -4,6 +4,7 @@ import AssetIcon from '../../../components/AssetIcon';
 import { MATH_ITEMS } from '../../../data/math/items';
 import { range, useSequence, type FieldMode } from './useSequence';
 import { useI18n } from '../../../i18n';
+import { scaledPx, usePlayScale } from './PlayScale';
 import type { MathScene } from '../../../types/math';
 
 type Scene = Extract<MathScene, { kind: 'groups' }>;
@@ -20,12 +21,13 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
   const runningTotal = (upTo: number) => picked.slice(0, upTo + 1).reduce((sum, i) => sum + valueOf(i), 0);
   const counted = picked.reduce((sum, i) => sum + valueOf(i), 0);
   const { emoji, assetPath } = MATH_ITEMS[scene.item];
+  const scale = usePlayScale();
   const ten = scene.size >= 10;
   const five = scene.size === 5;
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex max-w-md flex-wrap items-center justify-center gap-3">
+      <div className="flex max-w-full flex-wrap items-center justify-center gap-3">
         {range(scene.groups).map((g) => {
           const n = picked.indexOf(g);
           const body = (
@@ -34,13 +36,13 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
               {five ? (
                 <span className="grid grid-cols-3 gap-0.5">
                   {range(9).map((k) =>
-                    k % 2 === 0 ? <AssetIcon key={k} path={assetPath} emoji={emoji} size={24} /> : <span key={k} className="h-6 w-6" />,
+                    k % 2 === 0 ? <AssetIcon key={k} path={assetPath} emoji={emoji} size={scaledPx(24, scale)} /> : <span key={k} className="h-6 w-6" />,
                   )}
                 </span>
               ) : (
                 <span className={`grid gap-0.5 ${ten ? 'grid-cols-5' : 'grid-cols-2'}`}>
                   {range(scene.size).map((k) => (
-                    <AssetIcon key={k} path={assetPath} emoji={emoji} size={ten ? 22 : 34} />
+                    <AssetIcon key={k} path={assetPath} emoji={emoji} size={scaledPx(ten ? 22 : 34, scale)} />
                   ))}
                 </span>
               )}

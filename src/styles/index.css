@@ -196,6 +196,89 @@ html[lang='ko'] button {
   .village-now {
     animation: village-glow 2.4s ease-in-out infinite;
   }
+  /* 맞혔을 때: 물건이 통통 튀고, 숫자가 커지고, 루루가 한 번 폴짝 (약 1초). 보상 재료는 가방으로 한 번. */
+  .cheer-token,
+  [data-celebrate='1'] [data-token] {
+    animation: cheer-bounce 0.9s ease-out both;
+  }
+  .cheer-number {
+    animation: number-grow 0.9s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+  }
+  .animate-cheer-hop {
+    animation: cheer-hop 1s ease-out both;
+  }
+  .reward-fly {
+    animation: reward-fly 0.75s ease-out both;
+  }
+  .reward-bag {
+    animation: reward-bag 0.9s ease-out both;
+  }
+}
+@keyframes cheer-bounce {
+  0% {
+    transform: translateY(10px);
+  }
+  35% {
+    transform: translateY(-16px);
+  }
+  65% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes number-grow {
+  0% {
+    transform: scale(0.65);
+  }
+  55% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes cheer-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-18px);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  78% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes reward-fly {
+  0% {
+    transform: translateY(-40px) scale(0.7);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(6px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes reward-bag {
+  0%,
+  45% {
+    transform: scale(1);
+  }
+  70% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 @keyframes village-glow {
   0%,

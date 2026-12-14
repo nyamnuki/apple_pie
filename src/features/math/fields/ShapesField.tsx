@@ -38,7 +38,7 @@ export default function ShapesField({ scene, mode, onDone }: { scene: Scene; mod
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex max-w-md flex-wrap items-center justify-center gap-2">
+      <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
         {scene.shapes.map((spec, i) => {
           const n = picked.indexOf(i);
           const counted = n >= 0;

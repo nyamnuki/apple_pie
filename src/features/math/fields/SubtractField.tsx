@@ -50,7 +50,7 @@ export default function SubtractField({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex max-w-md flex-wrap items-start justify-center gap-3 rounded-3xl bg-moss/70 p-3">
+      <div className="flex max-w-full flex-wrap items-start justify-center gap-3 rounded-3xl bg-moss/70 p-3">
         {range(boxes).map((b) => (
           <TenBox key={`b${b}`} item={scene.item} badge={finished && mode !== 'static' ? formatNumber((b + 1) * 10) : undefined} />
         ))}

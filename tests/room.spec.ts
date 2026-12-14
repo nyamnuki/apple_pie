@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { VIEW_W, VIEW_H } from '../src/features/room/iso';
-import { seed, makeSave, guide, readSave } from './helpers';
+import { startApp, seed, makeSave, guide, readSave } from './helpers';
 
 // 방 꾸미기: 놓기, 겹침 막기, 옆 칸 보정, 옮기기, 돌리기, 치우기
 test('방 꾸미기 기본 동작', async ({ page, context }) => {
   await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, forestBookshelf: 1 } }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   await expect(guide(page)).toHaveText('Pick something for your room!');
 
@@ -48,7 +48,7 @@ test('방 꾸미기 기본 동작', async ({ page, context }) => {
 test('놓을 수 없는 칸을 누르면 저절로 놓지 않고, 옆 빈 칸을 미리 보여준 뒤 고르게 한다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 } }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   await page.getByRole('button', { name: /Toy Chest/ }).click();
   // 무엇을 놓는지 그림과 함께 보여준다
@@ -73,7 +73,7 @@ test('놓을 수 없는 칸을 누르면 저절로 놓지 않고, 옆 빈 칸을
 test('권한 자리 대신 다른 빈 칸을 누르면 그 칸에 놓는다, 그만두기는 아무것도 바꾸지 않는다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 } }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   await page.getByRole('button', { name: /Toy Chest/ }).click();
   await page.getByRole('button', { name: 'Floor spot, row 3, column 1' }).click({ force: true });
@@ -99,7 +99,7 @@ test('마우스로 칸 위에 올리면 놓일 모습을 미리 보여준다, �
     }),
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   await page.getByRole('button', { name: /Flower Pot/ }).click();
   await page.getByRole('button', { name: 'Floor spot, row 5, column 5' }).hover({ force: true });
@@ -120,7 +120,7 @@ test('루루의 질문: 방의 물건을 세고, 답하면 번호를 붙여 같�
   // 기본 방: 침대·버섯 조명·러그·화분 → 바닥에 서 있는 물건(러그 빼고) 3개
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: "Lulu's question" }).click();
   await expect(guide(page)).toHaveText('How many things are standing on the floor? (Rugs don’t count.)');
   const choices = page.getByRole('group', { name: 'Answer choices' });
@@ -140,13 +140,13 @@ test('밤에는 창밖에 달과 별, 방이 어두워지고 조명 둘레가 �
   await seed(context, { save: makeSave() });
   await page.clock.setFixedTime(new Date(2026, 9, 26, 21, 0));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await expect(page.locator('[data-sky="night"]')).toHaveCount(1);
   await expect(page.locator('[data-time="night"]')).toHaveCount(1);
   await expect(page.locator('[data-glow="mushroomLamp-1"]')).toHaveCount(1); // 버섯 조명
   await page.clock.setFixedTime(new Date(2026, 9, 26, 10, 0));
   await page.reload();
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await expect(page.locator('[data-sky="day"]')).toHaveCount(1);
   await expect(page.locator('[data-time]')).toHaveCount(0);
 });
@@ -155,18 +155,18 @@ test('계절 장식: 가을에는 낙엽, 겨울에는 눈', async ({ page, cont
   await seed(context, { save: makeSave() });
   await page.clock.setFixedTime(new Date(2026, 9, 26, 10, 0)); // 10월
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await expect(page.locator('[data-season="autumn"]')).toHaveCount(1);
   await page.clock.setFixedTime(new Date(2026, 11, 24, 10, 0)); // 12월
   await page.reload();
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await expect(page.locator('[data-season="winter"]')).toHaveCount(1);
 });
 
 test('방 사진 찍기: 꾸민 방을 그림 파일(PNG)로 내려받는다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Take a photo of my room' }).click()]);
   expect(download.suggestedFilename()).toMatch(/^my-room-\d{4}-\d{2}-\d{2}\.png$/);
   const bytes = Buffer.concat(await (await download.createReadStream()).toArray());
@@ -181,7 +181,7 @@ test('저녁·밤에는 조명을 눌러 끄고 켤 수 있다 (낮에는 누를
   await seed(context, { save: makeSave() });
   await page.clock.setFixedTime(new Date(2026, 9, 26, 21, 0));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   const lamp = page.getByRole('button', { name: 'Mushroom Lamp light' });
   await expect(lamp).toHaveAttribute('aria-pressed', 'true');
   await lamp.click();
@@ -198,7 +198,7 @@ test('낮에는 조명이 버튼이 아니다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.clock.setFixedTime(new Date(2026, 9, 26, 11, 0));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Mushroom Lamp light' })).toHaveCount(0);
 });
@@ -206,7 +206,7 @@ test('낮에는 조명이 버튼이 아니다', async ({ page, context }) => {
 test('꾸미기 모두 치우기: 한 번 더 묻고, 치운 뒤 다시 원래대로 되돌릴 수 있다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   await page.getByRole('button', { name: 'Put everything away' }).click();
   await page.getByRole('button', { name: 'Cancel' }).click();
@@ -228,7 +228,7 @@ test('꾸미기 모두 치우기: 한 번 더 묻고, 치운 뒤 다시 원래�
 test('꾸미기 되돌리기: 방금 바꾼 것 하나를 되돌린다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   await expect(page.getByRole('button', { name: 'Undo' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Flower Pot in your room' }).click();
@@ -245,7 +245,7 @@ test('꾸미기 되돌리기: 방금 바꾼 것 하나를 되돌린다', async (
 test('가방에서 가구를 누르면 꾸미기에서 바로 놓을 자리를 고른다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 } }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'My Bag' }).click();
   await page.getByRole('button', { name: /Toy Chest/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Decorate');
@@ -261,7 +261,7 @@ test('가방에서 가구를 누르면 꾸미기에서 바로 놓을 자리를 �
 test('가방에서 이미 붙인 벽지를 눌러도 떼지 않는다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, woodlandWallpaper: 1 }, wallpaperId: 'woodlandWallpaper' }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'My Bag' }).click();
   await page.getByRole('button', { name: /Woodland Wallpaper/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Decorate');

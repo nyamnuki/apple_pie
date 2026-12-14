@@ -19,7 +19,7 @@ export const ko: Messages = {
     ledger: '도토리 장부',
     back: '뒤로',
   },
-  // 타이틀 화면에서 고르는 문제 어려움 단계
+  // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
   level: {
     label: '수의 크기',
     normal: '보통',
@@ -178,7 +178,7 @@ export const ko: Messages = {
     exitStay: '계속할래요',
     exitLeave: '그만하기',
     chooseLesson: '하고 싶은 놀이를 골라요!',
-    tryAgain: '다른 방법으로 해 볼까?',
+    tryAgain: '다른 방법으로 해 볼까요?',
     rightPrefix: '맞아요!', // 정답 문장(correct)의 칭찬 첫마디. 같이 찾았을 때는 이것을 빼고 foundTogether 를 붙인다
     foundTogether: '같이 찾았어요!',
     equation: '식으로 나타내면',
@@ -981,6 +981,13 @@ export const ko: Messages = {
     hello: '{name}, 안녕!',
   },
   reward: {
+    cheer1: '잘했어요!',
+    cheer2: '멋져요!',
+    cheer3: '바로 그거예요!',
+    meetRoom: '모은 것은 내 방에 있어요.',
+    meetMap: '마을 지도에서 다른 놀이도 만나요.',
+    seeRoom: '내 방 보기',
+    seeMap: '마을 지도',
     nextGame: '다음 놀이: {title}',
     regionComplete: '{region}의 놀이를 모두 끝냈어요!',
     praise1: '혼자서 끝까지 생각했어요!',
@@ -988,7 +995,7 @@ export const ko: Messages = {
     praise3: '포기하지 않고 계속 해 봤어요. 그렇게 배우는 거예요!',
     praise4: '예상해 본 덕분에 답을 찾았어요!',
     praise5: '정말 멋진 수학 탐험가예요!',
-    title: '새로운 것을 발견했어요!',
+    title: '잘했어요!',
     youGot: '모은 재료:',
     firstTimeBonus: '처음 해낸 보너스!',
     goWorkshop: '공방에서 만들어 보기',

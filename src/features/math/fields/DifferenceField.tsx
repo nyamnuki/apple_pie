@@ -16,7 +16,7 @@ export default function DifferenceField({ scene, mode, onDone }: { scene: Scene;
   return (
     <div className="flex flex-col items-center gap-4">
       {/* 한 칸 = 한 짝. 칸마다 테두리를 둘러, 줄이 접혀도 위아래 짝이 한 덩어리로 보이게 한다 */}
-      <div className="flex max-w-md flex-wrap justify-center gap-x-1.5 gap-y-4">
+      <div className="flex max-w-full flex-wrap justify-center gap-x-1.5 gap-y-4">
         {range(scene.a).map((i) => {
           const paired = picked.includes(i);
           const extra = i >= scene.b;

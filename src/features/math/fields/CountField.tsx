@@ -18,7 +18,7 @@ export default function CountField({ scene, mode, onDone, selfCount = false }: {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex max-w-md flex-wrap justify-center gap-3">
+      <div className="flex max-w-full flex-wrap justify-center gap-3">
         {order.map((i) => {
           const n = picked.indexOf(i);
           return (

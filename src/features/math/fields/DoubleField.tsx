@@ -15,7 +15,7 @@ export default function DoubleField({ scene, mode, onDone }: { scene: Scene; mod
   const { picked, pick } = useSequence({ steps: scene.n, mode, demoOrder: order, onDone });
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-3">
+    <div className="flex w-full max-w-full flex-col items-center gap-3">
       <div className="w-full overflow-hidden rounded-[2rem] ring-4 ring-mist">
         {/* 호숫가 */}
         <div role="group" aria-label={t('math.a11y.shore')} className="flex flex-wrap justify-center gap-2 bg-moss/70 px-2 pb-2 pt-3">

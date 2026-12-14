@@ -44,7 +44,7 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
   };
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-2" data-chain-demo data-restored={demo?.restored ? '1' : '0'}>
+    <div className="flex w-full max-w-full flex-col gap-2" data-chain-demo data-restored={demo?.restored ? '1' : '0'}>
       <ol className="flex flex-col gap-2">
         {blocks.map((block) => (
           <BoxRow key={block.index} block={block} scene={scene} mode={mode} mismatch={bad.has(block.index)} canSwap={canSwap && block.index === scene.change} onSwap={() => swap(block.index)} />

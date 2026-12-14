@@ -3,6 +3,7 @@ import CountBubble from './CountBubble';
 import { MATH_ITEMS } from '../../../data/math/items';
 import { range, useSequence, type FieldMode } from './useSequence';
 import { useI18n } from '../../../i18n';
+import { scaledPx, usePlayScale } from './PlayScale';
 import type { MathScene } from '../../../types/math';
 
 type Scene = Extract<MathScene, { kind: 'array' }>;
@@ -15,11 +16,11 @@ export default function ArrayField({ scene, mode, onDone }: { scene: Scene; mode
   const counted = picked.length * scene.cols;
   const { emoji, assetPath } = MATH_ITEMS[scene.item];
   const many = scene.rows * scene.cols > 12;
-  const icon = many ? 22 : 32;
+  const icon = scaledPx(many ? 22 : 32, usePlayScale());
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-3">
-      <div className="flex w-full max-w-sm flex-col items-stretch gap-2">
+    <div className="flex w-full max-w-full flex-col items-center gap-3">
+      <div className="flex w-full max-w-full flex-col items-stretch gap-2">
         {order.map((row) => {
           const n = picked.indexOf(row);
           const body = (

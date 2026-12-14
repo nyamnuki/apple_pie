@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, guide } from './helpers';
+import { startApp, seed, makeSave, guide } from './helpers';
 import { dailyLesson } from '../src/features/daily/daily';
 import { answerOf } from '../src/features/math/answers';
 
@@ -13,7 +13,7 @@ test('오늘의 문제를 풀면 도장을 받고, 지도에 오늘 푼 것으�
   const wrong = String(lesson.applyChoices.find((c) => String(c) !== right));
 
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.getByRole('button', { name: /^Today's puzzle/ })).toContainText('A new one every day!');
   await page.getByRole('button', { name: /^Today's puzzle/ }).click();
@@ -32,7 +32,7 @@ test('오늘의 문제를 풀면 도장을 받고, 지도에 오늘 푼 것으�
 test('끝낸 놀이가 없으면 오늘의 문제 버튼이 없다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.getByRole('button', { name: /^Today's puzzle/ })).toHaveCount(0);
 });
@@ -44,7 +44,7 @@ test('도장 3개째에 황금 도토리 선물', async ({ page, context }) => {
   await seed(context, { save: { ...save, game: { ...save.game, dailyDone: ['2026-10-20', '2026-10-21'] } } });
   const lesson = dailyLesson(day, ['counting1'])!;
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await page.getByRole('button', { name: /^Today's puzzle/ }).click();
   await page.getByRole('group', { name: 'Answer choices' }).getByRole('button', { name: String(answerOf(lesson.apply)), exact: true }).click();
@@ -60,7 +60,7 @@ test('연속 기록: 이틀 이상 이어서 풀면 지도와 도장에 며칠�
   const save = makeSave({ completedLessons: ['counting1'] });
   await seed(context, { save: { ...save, game: { ...save.game, dailyDone: ['2026-10-24', '2026-10-25'] } } });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.getByRole('button', { name: /^Today's puzzle/ })).toContainText('2 days in a row!');
   await page.getByRole('button', { name: /^Today's puzzle/ }).click();

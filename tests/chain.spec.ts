@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { seed, makeSave, readSave, goToRegion } from './helpers';
+import { startApp, seed, makeSave, readSave, goToRegion } from './helpers';
 import { nextLedgerBlock } from '../src/features/ledger/stamp';
 
 async function shot(page: Page, name: string) {
@@ -17,7 +17,7 @@ test('도장 사슬: 앞 상자를 바꾸면 뒤 도장이 점선이 되고, 되
     localStorage.setItem('mathTown.settings', JSON.stringify({ sound: false, music: false, voice: false, bigText: false, breakMinutes: 0 }));
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await goToRegion(page, /^Moonlight Forest/);
   await page.getByRole('button', { name: 'Stamp Chain' }).click();

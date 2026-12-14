@@ -11,6 +11,7 @@ import RegionLandmark from '../../components/art/RegionLandmark';
 import { streak } from '../daily/daily';
 import { dateKey } from '../../utils/dates';
 import type { RegionId } from '../../types/resources';
+import { keepMiddotWithPrevious } from './topicLine';
 
 // 마을마다 카드 색 (도토리 마을: 낮의 숲, 달빛 숲: 밤의 숲, 수정 동굴: 푸른 동굴)
 const CARD_STYLE: Record<RegionId, string> = {
@@ -132,7 +133,7 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className={`block font-bold leading-tight ${open ? 'text-xl min-[360px]:text-2xl' : 'text-lg'}`}>{tKey(region.nameKey)}</span>
-                  <span className="block text-base">{tKey(region.topicsKey)}</span>
+                  <span className="block text-base">{keepMiddotWithPrevious(tKey(region.topicsKey))}</span>
                   {open ? (
                     <span className="mt-1 block text-base font-bold">
                       {done === total ? t('map.complete') : t('map.gamesDone', { n: formatNumber(done), total: formatNumber(total) })}

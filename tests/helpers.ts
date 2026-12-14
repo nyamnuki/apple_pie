@@ -1,4 +1,4 @@
-import type { Page, BrowserContext } from '@playwright/test';
+import { expect, type Page, type BrowserContext } from '@playwright/test';
 import { lessonForPlay } from '../src/features/math/variation';
 import { answerOf } from '../src/features/math/answers';
 import { getLesson } from '../src/data/math/lessons';
@@ -82,6 +82,18 @@ export function collectProblems(page: Page) {
     if (m.type() === 'warning' || (m.type() === 'error' && !m.text().includes('404'))) problems.push(m.text());
   });
   return problems;
+}
+
+// 시작하기. 아직 놀이를 끝내지 않은 아이는 바로 첫 놀이로 들어가므로, 방을 보려는 테스트는 뒤로 가서 방으로 나온다.
+// 이미 놀이를 끝낸 아이는 시작하기가 곧 방이다.
+export async function startApp(page: Page) {
+  await page.getByRole('button', { name: /^(Start|시작하기)$/ }).click();
+  const play = page.getByRole('button', { name: /^(Play|놀이하기)$/ });
+  const back = page.getByRole('button', { name: /^(Go back|뒤로 가기)$/ });
+  // 방에는 놀이하기와 뒤로가 같이 있고, 첫 놀이 화면에는 뒤로만 있다.
+  await back.or(play).first().waitFor({ state: 'visible' });
+  if (!(await play.isVisible())) await back.click();
+  await expect(play).toBeVisible();
 }
 
 // 지도에서 마을 고르기 (놀이하기 버튼 다음)

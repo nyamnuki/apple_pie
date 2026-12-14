@@ -50,6 +50,17 @@ describe('영어·한국어 언어 파일', () => {
   it('없는 키는 키 이름을 그대로 보여준다 (앱이 멈추지 않는다)', () => {
     expect(translate('en', 'no.such.key')).toBe('no.such.key');
   });
+
+  // 오답 말풍선은 tryAgain 과 힌트를 이어 붙인다. 앞만 반말이면 말투가 섞인다.
+  it('오답 힌트·격려는 존댓말로 끝난다', () => {
+    const casual = /(?:볼까|할까|될까|길까|어떨까)\?|(?:보자|하자)(?:[.!]|$)/;
+    const keys = Object.keys(KO).filter(
+      (k) => /(?:^|\.)hint\d$/.test(k) || k.startsWith('reward.praise') || k === 'math.tryAgain' || k === 'math.guessGood' || k === 'math.guessRight' || k === 'math.foundTogether' || k === 'math.completeTitle',
+    );
+    expect(keys.length).toBeGreaterThan(20);
+    for (const k of keys) expect(casual.test(KO[k]), `${k}: ${KO[k]}`).toBe(false);
+    expect(KO['math.tryAgain']).toBe('다른 방법으로 해 볼까요?');
+  });
 });
 
 describe('코드와 데이터에서 쓰는 키가 모두 있다', () => {
