@@ -169,7 +169,7 @@ export const ko: Messages = {
     reduceMotion: '움직임 줄이기',
     reduceMotionOn: '움직임이 작아져요',
     reduceMotionOff: '움직임이 그대로예요',
-    leftHand: '왼쪽 모드',
+    leftHand: '왼손 모드',
     leftHandOn: '가로 화면에서 놀이판이 오른쪽에 있어요',
     leftHandOff: '가로 화면에서 놀이판이 왼쪽에 있어요',
   },
