@@ -431,6 +431,7 @@ export const ko: Messages = {
   // 소리로 읽을 때만 쓰는 짧은 문장 (화면 글과 따로). 수·물건 이름이 바뀌는 문장은 그것을 빼고 읽는다
   // (녹음해 둔 목소리로 읽기 위해: src/services/speech/clips.ts, docs/VOICE_LINES.md)
   say: {
+    cheer2: '멋져요…',
     lessons: {
       counting1: {
         predict: '모두 얼마나 있을 것 같아요?',

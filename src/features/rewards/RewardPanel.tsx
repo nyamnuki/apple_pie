@@ -51,6 +51,8 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
   const petDef = newPet ? PETS.find((p) => p.id === newPet) : undefined;
   const [closeUp, setCloseUp] = useState(false); // 새 스티커 크게 보기
   const stickerButton = useRef<HTMLButtonElement>(null);
+  // 화면에 보이는 짧은 칭찬과 읽어 주는 말이 다를 수 있다 (멋져요! 는 멋져요… 로 읽는다)
+  const spokenCheer = cheer === 'reward.cheer2' ? t('say.cheer2') : t(cheer);
 
   return (
     // 받은 것은 필요하면 스크롤되고, 다시 하기·공방 버튼은 화면 아래에 고정된다.
@@ -63,7 +65,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
           expression="happy"
           bounce="cheer"
           text={firstTown ? `${t(cheer)} ${t('reward.meetRoom')} ${t('reward.meetMap')}` : t(cheer)}
-          say={firstTown ? [t(cheer), t('reward.meetRoom'), t('reward.meetMap')] : [t(cheer)]}
+          say={firstTown ? [spokenCheer, t('reward.meetRoom'), t('reward.meetMap')] : [spokenCheer]}
         />
         {/* 그 판에 한 일에 맞는 칭찬 한마디 (과정). 짧은 칭찬과 겹치지 않게 따로. */}
         <p className="text-lg font-semibold text-wood">{t(praise)}</p>
