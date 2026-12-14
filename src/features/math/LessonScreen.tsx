@@ -5,14 +5,18 @@ import BigButton from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import StageProgress from './components/StageProgress';
-import ChoiceButtons from './components/ChoiceButtons';
+import ChoiceButtons, { useAnswerLabel } from './components/ChoiceButtons';
 import WatchAgain from './components/WatchAgain';
 import ExitConfirm from './components/ExitConfirm';
 import SceneField from './fields/SceneField';
+import PlayScale from './fields/PlayScale';
+import { pieceCount } from './fields/playScale';
+import CheerBurst from './fields/CheerBurst';
 import { ChainDemoProvider } from './fields/chainDemo';
 import { practiceChain, swapMaterial } from '../ledger/demo';
 import RewardPanel from '../rewards/RewardPanel';
 import { praiseFor } from '../rewards/praise';
+import { cheerKey } from '../rewards/cheerLine';
 import { useGame } from '../../app/GameProvider';
 import { rewardFor } from '../../app/gameState';
 import { REGIONS } from '../../data/regions/regions';
@@ -67,9 +71,11 @@ interface Props {
   onExit: () => void;
   onWorkshop: () => void;
   onNext?: (id: LessonId) => void; // 보상 화면에서 '다음 놀이'로 바로 가기
+  onSeeRoom?: () => void; // 첫 놀이 보상에서 내 방
+  onSeeMap?: () => void; // 첫 놀이 보상에서 마을 지도
 }
 
-export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: Props) {
+export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const [state, dispatch] = useReducer(lessonReducer, initialLessonState);
   const { game, dispatch: gameDispatch } = useGame();
@@ -82,10 +88,11 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
   // 최근에 낸 문제 (도전 단계가 바뀌어도 같은 문제를 다시 내지 않게. 판을 시작할 때 정한다)
   const recentNow = game.lessonStats[lessonId]?.recent;
   const [recent, setRecent] = useState(recentNow);
-  const { play, mathLevel } = useSound();
+  const { play, mathLevel, textSize, leftHand } = useSound();
   const lesson = useMemo(() => lessonForPlay(getLesson(lessonId), playNo, mathLevel, boost, recent), [lessonId, playNo, mathLevel, boost, recent]);
   // 이번에 받은 보상 (보상 화면에 보여준다)
-  const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; regionComplete: boolean; levelUp: number | null } | null>(null);
+  const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; regionComplete: boolean; levelUp: number | null; firstTown: boolean } | null>(null);
+  const boardRef = useRef<HTMLElement>(null);
 
   // 한 판에 보상은 한 번만 (끝내기 버튼을 빠르게 두 번 눌러도 두 번 지급하지 않는다)
   const rewarded = useRef(false);
@@ -110,7 +117,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
     const progress = regionProgress(lesson.region, after);
     const regionComplete = !game.completedLessons.includes(lesson.id) && progress.done === progress.total;
     const boostAfter = nextChallenge({ boost, streak: game.lessonStats[lesson.id]?.streak }, state.wrong.length).boost;
-    setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, regionComplete, levelUp: boostAfter > boost ? boostAfter : null });
+    setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, regionComplete, levelUp: boostAfter > boost ? boostAfter : null, firstTown: game.completedLessons.length === 0 });
     play.reward();
     // 보상과 마을 열림이 겹치지 않게 마을 열림은 0.5초 뒤에
     if (newRegion || regionComplete) later.current.push(window.setTimeout(() => playRef.current.unlock(), 500));
@@ -218,6 +225,9 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
   const upNext = state.stage === 'complete' ? nextLesson(game.completedLessons, lesson) : null;
 
   const field = fieldFor(lesson, state);
+  const labelOf = useAnswerLabel(field.scene);
+  const cheerLabel = labelOf(state.stage === 'apply' || state.stage === 'complete' ? applyAnswer : predictAnswer);
+  const celebrate = state.stage === 'apply' && state.solved;
   // 장면이나 방식이 바뀌면 새로 그린다 (센 숫자 초기화). 해 보기는 힌트 2·3 이 될 때마다 새로 (직접 해 보기를 처음부터)
   const fieldKey = `${state.stage}-${field.mode}${state.stage === 'apply' && !state.solved && level >= 2 ? `-${level}` : ''}`;
   // 해 보기 처음(힌트 0·1)에도 세기 장면은 물건을 짚어 가며 셀 수 있다 (답 말풍선은 없음)
@@ -284,6 +294,10 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
             counting: COUNTING_KINDS.includes(lesson.apply.kind),
             play: playNo,
           })}
+          cheer={cheerKey(playNo)}
+          firstTown={earned.firstTown}
+          onSeeRoom={onSeeRoom}
+          onSeeMap={onSeeMap}
           newPet={earned.newPet}
           completedRegion={earned.regionComplete ? lesson.region : null}
           levelUp={earned.levelUp}
@@ -306,7 +320,9 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
       ) : (
         // 세로 화면: 단계 → 말풍선 → 장면 → 버튼 (위에서 아래로)
         // 높이가 낮은 가로 화면: 왼쪽에 장면, 오른쪽에 단계·말풍선·버튼
-        <div className="grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']">
+        <div className={leftHand
+          ? "grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
+          : "grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
           <div className="flex items-center gap-2 [grid-area:progress]">
             <div className="min-w-0 flex-1">
               <StageProgress stage={state.stage} />
@@ -323,14 +339,22 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext }: P
             )}
           </div>
           <div className="[grid-area:guide]">
-            <GuideBubble text={guide} say={guideSay} expression={expression} speaker={speaker} />
+            <GuideBubble text={guide} say={guideSay} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
-          <section className="min-h-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field]">
-            <div className="flex min-h-full w-full items-center justify-center">
-              <SceneField key={fieldKey} scene={field.scene} mode={field.mode} onDone={onFieldDone} selfCount={selfCount} hideLeaving={hideLeaving} />
-            </div>
+          <section ref={boardRef} data-play-board="" className="min-h-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field]">
+            <PlayScale boardRef={boardRef} pieces={pieceCount(field.scene)}>
+              {/* 도장 사슬은 맞힌 뒤에도 '다시 맞추기' 버튼이 장면에 남아 있어야 한다 */}
+              {celebrate && field.scene.kind !== 'chain' ? (
+                <CheerBurst scene={field.scene} label={cheerLabel} />
+              ) : (
+                <div data-celebrate={celebrate ? '1' : undefined} className="flex w-full flex-col items-center gap-3">
+                  <SceneField key={fieldKey} scene={field.scene} mode={field.mode} onDone={onFieldDone} selfCount={selfCount} hideLeaving={hideLeaving} />
+                  {celebrate && <p className="cheer-number text-6xl font-bold leading-none text-wood">{cheerLabel}</p>}
+                </div>
+              )}
+            </PlayScale>
           </section>
 
           {/* 아래 버튼: 단계마다 다르다 */}

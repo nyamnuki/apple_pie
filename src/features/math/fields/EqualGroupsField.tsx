@@ -3,6 +3,7 @@ import CountBubble from './CountBubble';
 import { MATH_ITEMS } from '../../../data/math/items';
 import { range, useSequence, type FieldMode } from './useSequence';
 import { useI18n } from '../../../i18n';
+import { scaledPx, usePlayScale } from './PlayScale';
 import type { MathItemId } from '../../../types/math';
 
 // 같은 수씩 담긴 바구니. 바구니를 누르면 그 수만큼 이어 센다 (2, 4, 6… / 3, 6, 9…).
@@ -24,10 +25,10 @@ export default function EqualGroupsField({
   const counted = picked.length * scene.size;
   const { emoji, assetPath } = MATH_ITEMS[scene.item];
   const many = scene.groups * scene.size > 12 || scene.groups > 4;
-  const icon = many ? 22 : 30;
+  const icon = scaledPx(many ? 22 : 30, usePlayScale());
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-3">
+    <div className="flex w-full max-w-full flex-col items-center gap-3">
       {showSign && (
         <p data-times-sign className="rounded-full bg-cream/90 px-4 py-1 text-3xl font-bold text-wood [@media(max-height:500px)]:text-2xl" aria-label={t('math.a11y.timesSign', { groups: formatNumber(scene.groups), size: formatNumber(scene.size) })}>
           {formatNumber(scene.groups)} × {formatNumber(scene.size)}

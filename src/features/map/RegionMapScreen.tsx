@@ -11,6 +11,8 @@ import RegionLandmark from '../../components/art/RegionLandmark';
 import { streak } from '../daily/daily';
 import { dateKey } from '../../utils/dates';
 import type { RegionId } from '../../types/resources';
+import { keepMiddotWithPrevious } from './topicLine';
+import { useReduceMotion } from '../../services/audio/reduceMotion';
 
 // 마을마다 카드 색 (도토리 마을: 낮의 숲, 달빛 숲: 밤의 숲, 수정 동굴: 푸른 동굴)
 const CARD_STYLE: Record<RegionId, string> = {
@@ -44,6 +46,7 @@ function Trail() {
 export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (id: RegionId) => void; onBack: () => void; onDaily?: () => void }) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
+  const reduceMotion = useReduceMotion();
   // 지도는 아래(처음 마을)에서 위(다음 마을)로 올라간다
   const regions = [...REGIONS].reverse();
   const focusId = currentRegion(game.completedLessons);
@@ -52,8 +55,7 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
   useEffect(() => {
     const el = focusRef.current;
     if (!el) return;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const go = () => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    const go = () => el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
     go();
     let cancel = false;
     document.fonts?.ready.then(() => {
@@ -62,7 +64,7 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
     return () => {
       cancel = true;
     };
-  }, [focusId]);
+  }, [focusId, reduceMotion]);
   const doneToday = game.dailyDone.includes(dateKey(new Date()));
   const days = streak(game.dailyDone, new Date()); // 연속으로 푼 날 (2일부터 보여 준다)
 
@@ -132,7 +134,7 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className={`block font-bold leading-tight ${open ? 'text-xl min-[360px]:text-2xl' : 'text-lg'}`}>{tKey(region.nameKey)}</span>
-                  <span className="block text-base">{tKey(region.topicsKey)}</span>
+                  <span className="block text-base">{keepMiddotWithPrevious(tKey(region.topicsKey))}</span>
                   {open ? (
                     <span className="mt-1 block text-base font-bold">
                       {done === total ? t('map.complete') : t('map.gamesDone', { n: formatNumber(done), total: formatNumber(total) })}

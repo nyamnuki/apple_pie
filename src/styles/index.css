@@ -74,9 +74,16 @@
     touch-action: manipulation;
     overscroll-behavior: none;
   }
-  /* 설정의 '큰 글씨' */
-  html[data-big-text] {
+  /* 글씨 크기: 조금 크게 12.5%, 아주 크게 40%. 버튼 글자는 rem 이라 함께 커진다 */
+  html[data-text='large'] {
     font-size: 112.5%;
+  }
+  html[data-text='xlarge'] {
+    font-size: 140%;
+  }
+  html[data-text='xlarge'] button svg[data-icon] {
+    width: 1.35em;
+    height: 1.35em;
   }
   body {
     @apply bg-cream font-display text-bark antialiased;
@@ -160,7 +167,7 @@
   transform-origin: 50% 50%;
 }
 
-/* 움직임 줄이기 설정을 켠 기기에서는 애니메이션을 끈다 */
+/* 움직임 줄이기: 기기 설정 또는 앱 스위치. 둘 중 하나면 움직임을 거의 없앤다 */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -168,7 +175,17 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+}
+html[data-reduce-motion],
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 /* 한국어: 제목은 나눔스퀘어라운드 ExtraBold(800), 버튼과 그 안의 숫자는 Bold(700).
@@ -193,8 +210,91 @@ html[lang='ko'] button {
     0 0 0 7px rgb(var(--color-wood) / 0.9);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .village-now {
+  html:not([data-reduce-motion]) .village-now {
     animation: village-glow 2.4s ease-in-out infinite;
+  }
+  /* 맞혔을 때: 물건이 통통 튀고, 숫자가 커지고, 루루가 한 번 폴짝 (약 1초). 보상 재료는 가방으로 한 번. */
+  html:not([data-reduce-motion]) .cheer-token,
+  html:not([data-reduce-motion]) [data-celebrate='1'] [data-token] {
+    animation: cheer-bounce 0.9s ease-out both;
+  }
+  html:not([data-reduce-motion]) .cheer-number {
+    animation: number-grow 0.9s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+  }
+  html:not([data-reduce-motion]) .animate-cheer-hop {
+    animation: cheer-hop 1s ease-out both;
+  }
+  html:not([data-reduce-motion]) .reward-fly {
+    animation: reward-fly 0.75s ease-out both;
+  }
+  html:not([data-reduce-motion]) .reward-bag {
+    animation: reward-bag 0.9s ease-out both;
+  }
+}
+@keyframes cheer-bounce {
+  0% {
+    transform: translateY(10px);
+  }
+  35% {
+    transform: translateY(-16px);
+  }
+  65% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes number-grow {
+  0% {
+    transform: scale(0.65);
+  }
+  55% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes cheer-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-18px);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  78% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes reward-fly {
+  0% {
+    transform: translateY(-40px) scale(0.7);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(6px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes reward-bag {
+  0%,
+  45% {
+    transform: scale(1);
+  }
+  70% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 @keyframes village-glow {

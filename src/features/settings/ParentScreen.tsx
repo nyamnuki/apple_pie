@@ -12,6 +12,7 @@ import BackupSection from './BackupSection';
 import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import { practiceSuggestions, skippedLessons } from './practice';
+import LevelPicker from './LevelPicker';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 
@@ -40,6 +41,15 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
       <ScreenHeader title={t('parent.title')} onBack={onBack} />
       {/* 어른용 안내 화면: 글을 복사할 수 있게 글자 선택을 허용한다 (버튼은 그대로) */}
       <div className="selectable flex flex-col gap-4 pb-4">
+        {/* 수의 크기: 아이 첫 화면에서 옮김. 처음 값은 보통. */}
+        <section aria-labelledby="level-h" className={card}>
+          <h2 id="level-h" className={heading}>
+            {t('level.label')}
+          </h2>
+          <p className="mb-3 text-lg">{t('level.hint')}</p>
+          <LevelPicker />
+        </section>
+
         <section aria-labelledby="privacy-h" className={card}>
           <h2 id="privacy-h" className={heading}>
             <ShieldCheck size={28} aria-hidden />

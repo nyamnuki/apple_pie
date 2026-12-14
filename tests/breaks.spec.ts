@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave } from './helpers';
+import { startApp, seed, makeSave } from './helpers';
 
 // 쉬어 가기: 화면을 보는 시간만 세고, 정한 시간이 되면 루루가 쉬자고 한다
 test('20분(기본) 놀면 쉬자는 창, 20초 뒤 다시 놀기', async ({ page, context }) => {
@@ -7,7 +7,7 @@ test('20분(기본) 놀면 쉬자는 창, 20초 뒤 다시 놀기', async ({ pag
   await page.clock.install();
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.clock.runFor(19 * 60 * 1000);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.clock.runFor(61 * 1000);

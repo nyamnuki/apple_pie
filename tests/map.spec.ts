@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave } from './helpers';
+import { startApp, seed, makeSave } from './helpers';
 
 // 처음 저장: 잠긴 마을이 위에 있어도, 지도가 열리면 지금 할 수 있는 마을이 화면 안에 있다
 for (const vp of [
@@ -11,7 +11,7 @@ for (const vp of [
     await seed(context, { save: makeSave(), locale: 'ko' });
     const page = await context.newPage();
     await page.goto('/');
-    await page.getByRole('button', { name: '시작하기' }).click();
+    await startApp(page);
     await page.getByRole('button', { name: '놀이하기' }).click();
     const village = page.getByRole('button', { name: /^도토리 마을/ });
     await expect(village).toBeInViewport();

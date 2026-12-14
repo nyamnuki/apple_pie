@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, readSave } from './helpers';
+import { startApp, seed, makeSave, readSave } from './helpers';
 
 // 저장·복원·복구
 test('바뀐 내용은 바로 새로고침해도 남는다 (떠날 때 즉시 저장)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 } }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   await page.getByRole('button', { name: /Toy Chest/ }).click();
   await page.getByRole('button', { name: 'Floor spot, row 5, column 4' }).click({ force: true });
@@ -82,7 +82,7 @@ test('저장이 막힌 브라우저에서도 앱은 동작하고 안내한다', 
   });
   await page.goto('/');
   await expect(page.getByText("This browser can't save your progress. It will be gone when you close the game.")).toBeVisible();
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   await page.getByRole('button', { name: 'Leaf Bed in your room' }).click();
   await expect(page.getByRole('button', { name: 'Move' })).toBeVisible();

@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, readSave, waitLastButtonEnabled, goToRegion } from './helpers';
+import { startApp, seed, makeSave, readSave, waitLastButtonEnabled, goToRegion } from './helpers';
 
 // 실제로 발견해 고친 버그가 다시 생기지 않는지 (아이의 빠른 연타)
 
 test('끝내기를 빠르게 두 번 눌러도 보상은 한 번만', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await page.getByRole('button', { name: /Counting Apples/ }).click();
@@ -27,7 +27,7 @@ test('끝내기를 빠르게 두 번 눌러도 보상은 한 번만', async ({ p
     b.click();
     b.click();
   });
-  await expect(page.getByRole('heading', { name: 'You discovered something new!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Well done!' })).toBeVisible();
   await page.waitForTimeout(500);
   expect((await readSave(page)).game.resources).toEqual({ acorn: 3, apple: 1, goldenAcorn: 1 });
 });
@@ -40,7 +40,7 @@ test('같은 칸을 빠르게 두 번 눌러도 가진 개수만큼만 놓인다
     }),
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   const doubleTap = (name: string) =>
     page.getByRole('button', { name }).evaluate((el: Element) => {

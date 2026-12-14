@@ -2,6 +2,7 @@ import BigButton from '../../../components/BigButton';
 import { RotateCw } from '../../../components/icons';
 import { range, useSequence, type FieldMode } from './useSequence';
 import { useI18n } from '../../../i18n';
+import { scaledPx, usePlayScale } from './PlayScale';
 import type { MathScene } from '../../../types/math';
 
 type Scene = Extract<MathScene, { kind: 'clock' }>;
@@ -21,12 +22,13 @@ export default function ClockField({ scene, mode, onDone }: { scene: Scene; mode
   // 지금 바늘 위치
   const minutes = scene.half ? (moving ? k * 5 : 30) : 0;
   const hour = scene.half ? scene.hour : moving ? k : scene.hour;
+  const clock = scaledPx(220, usePlayScale());
   const hA = hourAngle(hour, minutes);
   const mA = minuteAngle(minutes);
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <svg viewBox="0 0 200 200" width="220" height="220" className="max-w-full" role="img" aria-label={t('math.a11y.clock')}>
+      <svg viewBox="0 0 200 200" width={clock} height={clock} className="h-auto max-w-full" role="img" aria-label={t('math.a11y.clock')}>
         <g filter="url(#wc-small)">
           <circle cx="100" cy="100" r="92" fill="#B9855A" stroke="#6B5444" strokeOpacity="0.6" strokeWidth="3" />
           <circle cx="100" cy="100" r="80" fill="#FFF8EA" />

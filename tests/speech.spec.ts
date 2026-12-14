@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
-import { seed, makeSave } from './helpers';
+import { startApp, seed, makeSave } from './helpers';
 
 // 한국어는 녹음된 mp3 (src/data/voice/ko.json). 영어는 기기 음성.
 const koClips = JSON.parse(readFileSync(new URL('../src/data/voice/ko.json', import.meta.url), 'utf8')) as Record<string, string>;
@@ -58,7 +58,7 @@ const clips = (page: Page) => page.evaluate(() => (window as unknown as { __clip
 
 async function openLesson(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: /Start|시작하기/ }).click();
+  await startApp(page);
   await page.getByRole('button', { name: /^Play$|^놀이하기$/ }).click();
   await page.getByRole('button', { name: /^Acorn Village|^도토리 마을/ }).click();
   await page.getByRole('button', { name: /Counting Apples|사과 세기/ }).click();
@@ -110,7 +110,7 @@ test('스티커 크게 보기: 이름을 읽어 주고, 화살표로 넘기고, 
   const save = makeSave();
   await seed(context, { save: { ...save, game: { ...save.game, stickers: ['apple', 'acorn', 'moon'] } } });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Sticker Book' }).click();
   await page.getByRole('button', { name: 'Look closely: Acorn' }).click();
 
@@ -153,7 +153,7 @@ test('이름 듣기: 놀이 고르기 카드와 공방 가구 이름을 소리�
   await mockSpeech(context);
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await page.getByRole('button', { name: /^Acorn Village/ }).click();
   await page.getByRole('listitem').filter({ hasText: 'Which Has More?' }).getByRole('button', { name: 'Hear the name' }).click();
@@ -172,7 +172,7 @@ test('방 친구를 누르면 이름 녹음을 틀어 준다', async ({ page, co
   const save = makeSave();
   await seed(context, { save: { ...save, game: { ...save.game, stickers: ['apple', 'acorn', 'flower'] } }, locale: 'ko' });
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: /아기 오리 두두/ }).click();
   await expect.poll(async () => (await clips(page)).at(-1)?.src ?? '').toContain(koFile('아기 오리 두두, 안녕!'));
   expect(await spoken(page)).toEqual([]);

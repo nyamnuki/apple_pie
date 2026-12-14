@@ -19,7 +19,7 @@ export default function ShareField({ scene, mode, onDone }: { scene: Scene; mode
   const plates = FRIENDS.map((_, f) => picked.filter((_, k) => k % 2 === f));
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-3">
+    <div className="flex w-full max-w-full flex-col items-center gap-3">
       {/* 나눌 물건 (나눠 준 자리는 점선으로 비워 둔다: 자리가 움직이지 않아 잘못 누르지 않게) */}
       <div className="flex flex-wrap justify-center gap-2">
         {order.map((i) =>

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave } from './helpers';
+import { startApp, seed, makeSave } from './helpers';
 import { LESSONS, lessonKey } from '../src/data/math/lessons';
 import { getRegion } from '../src/data/regions/regions';
 import { translate } from '../src/i18n/translate';
@@ -49,7 +49,7 @@ for (const level of ['normal', 'hard'] as const)
       await seed(context, { save: makeSave({ completedLessons: LESSONS.map((l) => l.id), lessonStats: plays ? { [lesson.id]: { plays, firstTry: 0, hints: 0, lastPlayed: '2026-11-01T00:00:00Z', boost } } : undefined }) });
       await context.addInitScript((lv) => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, mathLevel: lv })), level);
       await page.goto('/');
-      await page.getByRole('button', { name: 'Start', exact: true }).click();
+      await startApp(page);
       await page.getByRole('button', { name: 'Play', exact: true }).click();
       await page.getByRole('button', { name: new RegExp(`^${translate('en', getRegion(lesson.region).nameKey)}`) }).click();
       await page.getByRole('button', { name: translate('en', lessonKey(lesson.id, 'title')) }).first().click();

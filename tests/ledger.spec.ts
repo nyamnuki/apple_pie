@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
+import { startApp, seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
 import { GENESIS_STAMP, nextLedgerBlock, type LedgerBlock } from '../src/features/ledger/stamp';
 
 function sampleLedger(): LedgerBlock[] {
@@ -46,7 +46,7 @@ test('도토리 장부: 있는 상자만 날짜별 사슬로 보여주고, 휴�
   test.setTimeout(90_000);
   await seed(context, { save: saveWith(sampleLedger()) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Acorn Ledger' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Acorn Chain Ledger');
   await expect(page.getByText('Treasure boxes: 3')).toBeVisible();
@@ -93,7 +93,7 @@ test('보상 화면에서 새 보물 상자가 앞 도장을 달고 사슬 끝�
   test.setTimeout(90_000);
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await playCountingApples(page);
@@ -139,7 +139,7 @@ test('빈 장부는 빈 날을 그리지 않고, 블록체인이라는 말은 �
   test.setTimeout(90_000);
   await seed(context, { save: makeSave(), locale: 'ko' });
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '도토리 장부' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('도토리 사슬 장부');
   await expect(page.getByText('아직 보물 상자가 없어요.')).toBeVisible();

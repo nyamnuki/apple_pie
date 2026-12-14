@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion } from './helpers';
+import { startApp, seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion } from './helpers';
 
 // 사과 과수원: 무지개 호수 놀이 2개 다음. 같은 수 묶기, 칸 배열, 곱하기 표시
 const LAKE = ['share1', 'double1'] as const;
@@ -7,7 +7,7 @@ const LAKE = ['share1', 'double1'] as const;
 test('지도: 무지개 호수 놀이 2개를 끝내면 사과 과수원이 열린다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['share1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.getByRole('button', { name: /^Apple Orchard/ })).toBeDisabled();
   await expect(page.getByRole('button', { name: /^Apple Orchard/ })).toContainText('Finish 2 games in Rainbow Lake to open it. (1/2)');
@@ -17,7 +17,7 @@ test('놀이: 같은 수씩 묶기 (바구니를 누르면 2씩 늘어난다)', 
   await seed(context, { save: makeSave({ completedLessons: [...LAKE] }) });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Apple Orchard/);
   await page.getByRole('button', { name: /Equal Groups/ }).click();
@@ -48,7 +48,7 @@ test('놀이: 칸에 놓기와 곱하기 표시 (한국어)', async ({ page, con
   await seed(context, { save: makeSave({ completedLessons: [...LAKE] }), locale: 'ko' });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
   await goToRegion(page, /^사과 과수원/);
   await page.getByRole('button', { name: /칸에 놓기/ }).click();

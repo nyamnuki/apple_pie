@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion } from './helpers';
+import { startApp, seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion } from './helpers';
 
 // 무지개 호수: 똑같이 나누기, 두 배
 const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2'];
@@ -7,7 +7,7 @@ const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', '
 test('지도: 바람 언덕 놀이 2개를 끝내면 무지개 호수가 열린다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: OPEN.slice(0, -1) }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.getByRole('button', { name: /^Rainbow Lake/ })).toBeDisabled();
   await expect(page.getByRole('button', { name: /^Rainbow Lake/ })).toContainText('Finish 2 games in Windy Hill to open it. (1/2)');
@@ -17,7 +17,7 @@ test('놀이: 똑같이 나누기 (하나씩 번갈아 두 접시에)', async ({
   await seed(context, { save: makeSave({ completedLessons: OPEN }) });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Rainbow Lake/);
   await page.getByRole('button', { name: /Share Fairly/ }).click();
@@ -48,7 +48,7 @@ test('놀이: 두 배 (한국어, 물에 비친 모습으로 이어 세기)', as
   await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
   await goToRegion(page, /^무지개 호수/);
   await page.getByRole('button', { name: /호수에 비친 두 배/ }).click();

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, guide, waitLastButtonEnabled, answersFor, collectProblems } from './helpers';
+import { startApp, seed, makeSave, guide, waitLastButtonEnabled, answersFor, collectProblems } from './helpers';
 import { sceneKey } from '../src/features/math/variation';
 
 // 다시 할 때 (물건까지 바뀌는 문제): 수만이 아니라 물건·많은 쪽도 바뀌고, 문장과 답 버튼 이름이 그 장면을 따른다
@@ -10,7 +10,7 @@ test('다시 하면 물건도 바뀌고 문장·답 버튼이 그 물건 이름�
   await seed(context, { save: makeSave({ lessonStats: { comparing1: { plays: 3, firstTry: 3, hints: 0, lastPlayed: '2026-10-26T09:00:00Z' } } }) });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await page.getByRole('button', { name: /^Acorn Village/ }).click();
   await page.getByRole('button', { name: /Which Has More\?/ }).click();

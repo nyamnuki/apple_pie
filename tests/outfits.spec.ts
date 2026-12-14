@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, readSave } from './helpers';
+import { startApp, seed, makeSave, readSave } from './helpers';
 
 // 루루 옷장: 스티커 수만큼 모자·스카프가 열리고, 고른 옷은 저장되어 다른 화면의 루루도 입는다
 const STICKERS = 'apple acorn flower ladybug butterfly frog moon star'.split(' '); // 8장: 도토리 모자(4), 산딸기 스카프(7)
@@ -8,7 +8,7 @@ test('스티커로 열린 옷만 고를 수 있고, 고른 옷은 저장된다',
   const save = makeSave();
   await seed(context, { save: { ...save, game: { ...save.game, stickers: STICKERS } } });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Sticker Book' }).click();
 
   await expect(page.getByRole('heading', { name: "Lulu's Closet" })).toBeVisible();
@@ -29,7 +29,7 @@ test('스티커로 열린 옷만 고를 수 있고, 고른 옷은 저장된다',
 
   // 다시 열어도 그대로
   await page.reload();
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Sticker Book' }).click();
   await expect(page.getByRole('radiogroup', { name: 'Hats' }).getByRole('radio', { name: 'Acorn Cap' })).toBeChecked();
   await page.getByRole('radiogroup', { name: 'Hats' }).getByRole('radio', { name: 'Nothing' }).click();
@@ -40,7 +40,7 @@ test('스티커로 열린 옷만 고를 수 있고, 고른 옷은 저장된다',
 test('한국어: 옷장 이름과 잠긴 옷 안내', async ({ page, context }) => {
   await seed(context, { save: makeSave(), locale: 'ko' });
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '스티커 도감' }).click();
   await expect(page.getByRole('heading', { name: '루루 옷장' })).toBeVisible();
   await expect(page.getByRole('radio', { name: '도토리 모자: 스티커 4장 모으면 열려요' })).toBeVisible();

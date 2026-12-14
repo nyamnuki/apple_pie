@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
+import { startApp, seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
 
 // 스티커 도감: 놀이를 끝내면 마을 스티커를 받고, 도감에 붙는다
 test('놀이를 끝내면 새 스티커를 받고 도감에 붙는다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Sticker Book' }).click();
   await expect(page.getByText('You have 0 of 42.')).toBeVisible();
   await expect(page.locator('[data-owned="true"]')).toHaveCount(0);
@@ -32,7 +32,7 @@ test('놀이를 끝내면 새 스티커를 받고 도감에 붙는다', async ({
 test('한국어 도감: 마을별 개수와 이름', async ({ page, context }) => {
   await seed(context, { save: { ...makeSave(), game: { ...makeSave().game, stickers: ['apple', 'moon', 'gem'] } }, locale: 'ko' });
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '스티커 도감' }).click();
   await expect(page.getByText('지금 42장 중 3장 모았어요.')).toBeVisible();
   await expect(page.getByRole('heading', { name: /수정 동굴/ })).toContainText('1/6');
@@ -42,7 +42,7 @@ test('한국어 도감: 마을별 개수와 이름', async ({ page, context }) =
 test('보상 화면에서 새 스티커를 누르면 크게 보인다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await playCountingApples(page);
@@ -58,7 +58,7 @@ test('보상 화면에서 새 스티커를 누르면 크게 보인다', async ({
 test('마을 스티커 6장을 다 모으면 금테두리와 "다 모았어요"', async ({ page, context }) => {
   await seed(context, { save: { ...makeSave(), game: { ...makeSave().game, stickers: ['apple', 'acorn', 'flower', 'ladybug', 'butterfly', 'frog', 'moon'] } } });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Sticker Book' }).click();
   await expect(page.locator('[data-complete]')).toHaveCount(1);
   await expect(page.getByRole('region', { name: /Acorn Village/ })).toContainText('All found!');

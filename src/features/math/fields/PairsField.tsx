@@ -15,7 +15,7 @@ export default function PairsField({ scene, mode, onDone }: { scene: Scene; mode
   const { picked, pick, finished } = useSequence({ steps: scene.total, mode, demoOrder: order, onDone });
 
   return (
-    <div className="flex max-w-md flex-wrap justify-center gap-3">
+    <div className="flex max-w-full flex-wrap justify-center gap-3">
       {order.map((i) => {
         const k = picked.indexOf(i);
         const pair = k >= 0 ? Math.floor(k / 2) : -1;

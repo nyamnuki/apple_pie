@@ -1,0 +1,39 @@
+import type { Level } from '../../data/math/sceneRules';
+
+// 글씨 크기. 예전 저장의 bigText:true 는 '조금 크게'로 옮긴다.
+export type TextSize = 'normal' | 'large' | 'xlarge';
+
+export interface Settings {
+  sound: boolean;
+  music: boolean;
+  voice: boolean;
+  textSize: TextSize;
+  slowVoice: boolean;
+  reduceMotion: boolean; // 앱에서 움직임 줄이기. 기기 설정과 같이 보면 된다
+  leftHand: boolean; // 가로 화면에서 놀이판을 오른쪽으로
+  breakMinutes: 0 | 15 | 20 | 30;
+  mathLevel: Level;
+}
+
+const TEXT: TextSize[] = ['normal', 'large', 'xlarge'];
+
+// 저장본을 읽는다. 없는 칸은 처음 값. 모르는 값은 버리고 앱이 멈추지 않게 한다.
+export function parseSettings(raw: unknown): Settings {
+  const o = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const flag = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
+  const breakMinutes = [0, 15, 20, 30].includes(o.breakMinutes as number) ? (o.breakMinutes as Settings['breakMinutes']) : 20;
+  let textSize: TextSize = 'normal';
+  if (TEXT.includes(o.textSize as TextSize)) textSize = o.textSize as TextSize;
+  else if (o.bigText === true) textSize = 'large';
+  return {
+    sound: flag(o.sound, true),
+    music: flag(o.music, true),
+    voice: flag(o.voice, true),
+    textSize,
+    slowVoice: o.slowVoice === true,
+    reduceMotion: o.reduceMotion === true,
+    leftHand: o.leftHand === true,
+    breakMinutes,
+    mathLevel: o.mathLevel === 'hard' ? 'hard' : 'normal',
+  };
+}

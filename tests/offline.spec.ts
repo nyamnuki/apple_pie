@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed } from './helpers';
+import { startApp, seed } from './helpers';
 
 // 홈 화면 설치 정보와 인터넷 없이 실행 (서비스 워커는 이 파일에서만 켠다)
 test.use({ serviceWorkers: 'allow' });
@@ -37,7 +37,7 @@ test('한 번 열고 나면 인터넷이 끊겨도 앱이 열리고 놀 수 있�
 
   await context.setOffline(true);
   await page.reload();
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await page.getByRole('button', { name: /^Acorn Village/ }).click();
   await page.getByRole('button', { name: /Counting Apples/ }).click();

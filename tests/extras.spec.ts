@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, readSave, guide, goToRegion, playCountingApples } from './helpers';
+import { startApp, seed, makeSave, readSave, guide, goToRegion, playCountingApples } from './helpers';
 
 // 효과음, 벽 장식, 저장 버전 변환, 도토·모모
 
@@ -24,7 +24,7 @@ test.describe('효과음', () => {
     });
 
   const countApples = async (page: import('@playwright/test').Page) => {
-    await page.getByRole('button', { name: 'Start' }).click();
+    await startApp(page);
     await page.getByRole('button', { name: 'Play' }).click();
     await goToRegion(page, /^Acorn Village/);
     await page.getByRole('button', { name: /Counting Apples/ }).click();
@@ -70,7 +70,7 @@ test('맞히면 녹음한 효과음(ElevenLabs)을 재생한다 (파일은 앱 �
   const files: string[] = [];
   page.on('response', (r) => r.url().endsWith('.mp3') && r.ok() && files.push(r.url()));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await playCountingApples(page);
@@ -152,7 +152,7 @@ test.describe('배경 음악', () => {
     });
     await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }) });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Start' }).click();
+    await startApp(page);
     await expect.poll(() => files.some((url) => url.includes('day_a') || url.includes('day_b'))).toBe(true);
 
     await page.getByRole('button', { name: 'Play' }).click();
@@ -167,7 +167,7 @@ test.describe('배경 음악', () => {
 test('벽 장식: 걸기, 창문 피하기, 옮기기, 떼기', async ({ page, context }) => {
   await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, leafFrame: 1, acornGarland: 1 } }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
 
   await page.getByRole('button', { name: /Leaf Picture/ }).click();
@@ -225,7 +225,7 @@ test('친구들: 타이틀의 세 친구, 공방의 도토, 달빛 숲의 모모
   await expect(page.getByRole('img', { name: 'Lulu (cheering you on)' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Momo (happy)' })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Workshop' }).click();
   await expect(page.getByLabel("Doto says: Hi, I'm Doto! Let's use your materials to make furniture.")).toBeVisible();
 
@@ -241,7 +241,7 @@ test('친구들 (한국어)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }), locale: 'ko' });
   await page.goto('/');
   await expect(page.getByRole('img', { name: '도토 (기쁜 얼굴)' })).toBeVisible();
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
   await goToRegion(page, /^달빛 숲/);
   await page.getByRole('button', { name: /도형 찾기/ }).click();
@@ -254,8 +254,7 @@ test('큰 글씨: 켜면 글자가 커지고 다시 열어도 유지된다', asy
   const rootSize = () => page.evaluate(() => getComputedStyle(document.documentElement).fontSize);
   expect(await rootSize()).toBe('16px');
   await page.getByRole('button', { name: 'Open settings' }).click();
-  await page.getByRole('switch', { name: /Bigger text/ }).click();
-  await expect(page.getByText('Text is bigger')).toBeVisible();
+  await page.getByRole('radio', { name: 'A bit bigger' }).click();
   expect(await rootSize()).toBe('18px');
   await page.reload();
   expect(await rootSize()).toBe('18px');

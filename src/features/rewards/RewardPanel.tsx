@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react';
 import EquationLine from '../math/components/EquationLine';
 import type { Equation } from '../math/equation';
-import { Hammer, LayoutGrid, RotateCcw, Backpack, Play } from '../../components/icons';
+import { Hammer, LayoutGrid, RotateCcw, Backpack, Play, Sofa } from '../../components/icons';
 import BigButton from '../../components/BigButton';
 import ResourceChip from '../../components/ResourceChip';
-import Character from '../../components/characters/Character';
 import { bundleEntries } from '../../utils/bundles';
 import { getRegion } from '../../data/regions/regions';
 import RegionIcon from '../../components/RegionIcon';
 import { useI18n, type TranslationKey } from '../../i18n';
+import GuideBubble from '../../components/GuideBubble';
 import type { CharacterId } from '../../data/characters/characters';
 import { ItemArt } from '../../components/art/itemArt';
 import { getSticker } from '../../data/stickers/stickers';
@@ -29,6 +29,10 @@ interface Props {
   sticker?: string | null; // 이번에 받은 스티커
   guide?: CharacterId; // 칭찬해 주는 친구 (그 마을 안내 친구)
   praise?: TranslationKey; // 칭찬 한마디 (그 판에 한 일에 맞게: praise.ts)
+  cheer?: TranslationKey; // 짧은 칭찬 (잘했어요! 를 번갈아)
+  firstTown?: boolean; // 처음 놀이를 끝낸 뒤: 내 방과 마을 지도를 소개
+  onSeeRoom?: () => void;
+  onSeeMap?: () => void;
   newPet?: PetId | null; // 이번에 방에 찾아온 친구
   completedRegion?: RegionId | null; // 이번에 놀이를 모두 끝낸 마을 (처음일 때만)
   levelUp?: number | null; // 이번 판으로 오른 도전 단계 (1~3). 내려갈 때는 알리지 않는다
@@ -40,7 +44,7 @@ interface Props {
 }
 
 // 보상 화면: 받은 재료를 크게 보여주고, 발견한 원리를 다시 짚어 준다. (화려한 효과는 쓰지 않는다)
-export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', onWorkshop, onAgain, onMoreGames, next }: Props) {
+export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, onSeeRoom, onSeeMap, onWorkshop, onAgain, onMoreGames, next }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const bonusEntries = bundleEntries(bonus);
   const stickerDef = sticker ? getSticker(sticker) : undefined;
@@ -51,30 +55,29 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
   return (
     // 받은 것은 필요하면 스크롤되고, 다시 하기·공방 버튼은 화면 아래에 고정된다.
     // 높이가 낮은 가로 화면: 왼쪽 받은 것, 오른쪽 버튼.
-    <div className="flex min-h-0 flex-1 flex-col gap-3 text-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:items-stretch [@media(max-height:500px)]:gap-3">
+    <div className="flex min-h-0 flex-1 flex-col gap-3 text-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:items-stretch [@media(max-height:500px)]:gap-3 min-[800px]:grid min-[800px]:grid-cols-[minmax(0,1fr)_20rem] min-[800px]:items-center min-[800px]:gap-6">
       <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-3 overflow-y-auto [@media(max-height:500px)]:h-full [@media(max-height:500px)]:flex-none [@media(min-height:780px)]:flex-none [@media(min-height:780px)]:overflow-visible">
-        <div className="flex items-center gap-3">
-          <span className="animate-hop">
-            <Character id={guide} expression="cheer" size={96} bob />
-          </span>
-          <div className="text-left">
-            <h2 className="text-3xl font-bold sm:text-4xl [@media(max-height:500px)]:text-2xl">{t('reward.title')}</h2>
-            {/* 그 판에 한 일에 맞는 칭찬 한마디 */}
-            <p className="text-lg font-semibold text-wood">{t(praise)}</p>
-          </div>
-        </div>
+        <h2 className="sr-only">{t(cheer)}</h2>
+        <GuideBubble
+          speaker={guide}
+          expression="happy"
+          bounce="cheer"
+          text={firstTown ? `${t(cheer)} ${t('reward.meetRoom')} ${t('reward.meetMap')}` : t(cheer)}
+          say={firstTown ? [t(cheer), t('reward.meetRoom'), t('reward.meetMap')] : [t(cheer)]}
+        />
+        {/* 그 판에 한 일에 맞는 칭찬 한마디 (과정). 짧은 칭찬과 겹치지 않게 따로. */}
+        <p className="text-lg font-semibold text-wood">{t(praise)}</p>
 
-        <section aria-labelledby="reward-got" className="storybook-card w-full max-w-md rounded-3xl p-5">
-          <h3 id="reward-got" className="mb-3 flex items-center justify-center gap-2 text-xl font-semibold">
+        <section aria-labelledby="reward-got" className="storybook-card h-fit w-full max-w-md self-center rounded-3xl px-4 py-3">
+          <h3 id="reward-got" className="sr-only">
             {t('reward.youGot')}
-            {/* 재료가 다 나타난 뒤 가방이 한 번 통통 (가방에 들어갔다는 느낌) */}
-            <span className="inline-flex animate-hop text-wood" style={{ animationDelay: `${(bundleEntries(rewards).length + 1) * 150 + 200}ms` }} aria-hidden="true">
-              <Backpack size={26} />
-            </span>
           </h3>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <span className="reward-bag inline-flex text-wood" aria-hidden="true">
+              <Backpack size={32} />
+            </span>
             {bundleEntries(rewards).map(([id, n], i) => (
-              <span key={id} className="animate-rise" style={{ animationDelay: `${i * 150}ms` }}>
+              <span key={id} className="reward-fly" style={{ animationDelay: `${i * 120}ms` }}>
                 <ResourceChip id={id} amount={n} prefix="+" size="lg" withName />
               </span>
             ))}
@@ -151,8 +154,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             <RegionIcon id={newRegion} size={36} inline /> {t('reward.newRegion', { region: tKey(getRegion(newRegion).nameKey) })}
           </p>
         )}
-        <section className="w-full max-w-md rounded-3xl bg-moss/70 p-4">
-          <h3 className="mb-1 text-lg font-semibold">{t('math.learned')}</h3>
+        <section className="w-full max-w-md rounded-3xl bg-moss/70 p-3">
           <p className="text-lg font-semibold">{discovery}</p>
           {equation && (
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-reward-equation>
@@ -164,6 +166,18 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
       </div>
 
       <div className="grid w-full shrink-0 gap-2 bg-gradient-to-t from-moss via-moss/95 to-transparent pt-1 [@media(max-height:500px)]:content-end">
+        {firstTown && onSeeRoom && onSeeMap && (
+          <div className="grid grid-cols-2 gap-2">
+            <BigButton variant="sage" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onSeeRoom}>
+              <Sofa size={24} aria-hidden />
+              {t('reward.seeRoom')}
+            </BigButton>
+            <BigButton variant="sage" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onSeeMap}>
+              <LayoutGrid size={24} aria-hidden />
+              {t('reward.seeMap')}
+            </BigButton>
+          </div>
+        )}
         <BigButton size="lg" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={onWorkshop}>
           <Hammer size={28} aria-hidden />
           {t('reward.goWorkshop')}

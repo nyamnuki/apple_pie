@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import PetArt from './PetArt';
 import { startSpots, step, type PetDef, type Spot } from './pets';
 import { footprintCorners, TILE_H } from '../room/iso';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
+import { useReduceMotion } from '../../services/audio/reduceMotion';
 import { speak } from '../../services/speech/speech';
 import { useCanSpeak } from '../../services/speech/useCanSpeak';
 import type { RoomLayout } from '../../types/furniture';
@@ -30,7 +31,7 @@ export default function PetLayer({ pets, layout }: { pets: PetDef[]; layout: Roo
   useEffect(() => setSpots(startSpots(layoutRef.current, pets.length)), [pets.length]);
 
   // 걷기
-  const still = useMemo(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, []);
+  const still = useReduceMotion();
   useEffect(() => {
     if (still || pets.length === 0) return;
     const timer = window.setInterval(() => {

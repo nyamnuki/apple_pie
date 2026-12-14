@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
+import { startApp, seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
 
 // 어른 확인(곱셈 2문제) → 어른 설정 → 진행 상황 지우기
 async function answer(page: Page, correct: boolean, submit: string) {
@@ -153,7 +153,7 @@ test('홈 화면에 추가하기: 기기에 맞는 안내가 먼저, 다른 기�
 test('이번 주 놀이: 놀이를 끝내면 오늘 막대가 1 늘어난다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await playCountingApples(page);

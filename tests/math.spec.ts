@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion } from './helpers';
+import { startApp, seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion } from './helpers';
 
 // 수학 놀이 4종: 6단계 진행, 예상 비교, 힌트 3단계, 정답, 보상 화면
 interface Case {
@@ -65,7 +65,7 @@ for (const c of CASES) {
     await seed(context, { save: makeSave() });
     const problems = collectProblems(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Start' }).click();
+    await startApp(page);
     await page.getByRole('button', { name: 'Play' }).click();
     await goToRegion(page, /^Acorn Village/);
     await page.getByRole('button', { name: new RegExp(c.title.replace('?', '\\?')) }).click();
@@ -109,7 +109,7 @@ for (const c of CASES) {
     await expect(choices.getByRole('button', { name: c.right, exact: true })).toBeDisabled();
 
     await page.getByRole('button', { name: 'Finish' }).click();
-    await expect(page.getByRole('heading', { name: 'You discovered something new!' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Well done!' })).toBeVisible();
     expect(problems).toEqual([]);
   });
 }
@@ -117,7 +117,7 @@ for (const c of CASES) {
 test('한국어로도 놀이가 자연스럽게 진행된다 (빼기)', async ({ page, context }) => {
   await seed(context, { save: makeSave(), locale: 'ko' });
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
   await goToRegion(page, /^도토리 마을/);
   await page.getByRole('button', { name: /빼기/ }).click();

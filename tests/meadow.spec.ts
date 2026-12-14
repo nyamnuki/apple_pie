@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, englishWords } from './helpers';
+import { startApp, seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, englishWords } from './helpers';
 
 // 햇살 들판: 잠금/열림, 수직선 뛰기, 짝수·홀수
 const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1'];
@@ -7,7 +7,7 @@ const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', '
 test('수정 동굴 놀이 2개를 끝내면 햇살 들판이 열린다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: OPEN.slice(0, 5) }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   const meadow = page.getByRole('button', { name: /^Sunny Meadow/ });
   await expect(meadow).toBeDisabled();
@@ -18,7 +18,7 @@ test('놀이: 수직선 뛰기 (뛰기 버튼으로 한 칸씩, 왼쪽은 빼기
   await seed(context, { save: makeSave({ completedLessons: OPEN }) });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Sunny Meadow/);
   await page.getByRole('button', { name: /Hop on the Number Line/ }).click();
@@ -50,7 +50,7 @@ test('놀이: 수직선 뛰기 (뛰기 버튼으로 한 칸씩, 왼쪽은 빼기
 test('놀이: 짝이 될까, 하나 남을까? (한국어)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
   await goToRegion(page, /^햇살 들판/);
   await page.getByRole('button', { name: /짝이 될까, 하나 남을까\?/ }).click();
@@ -76,7 +76,7 @@ test('놀이: 10 만들기 (빈칸을 채우며 몇 개 더인지 세기)', asyn
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1'] }) });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Sunny Meadow/);
   await page.getByRole('button', { name: /Make Ten/ }).click();

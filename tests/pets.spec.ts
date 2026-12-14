@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, playCountingApples, goToRegion } from './helpers';
+import { startApp, seed, makeSave, playCountingApples, goToRegion } from './helpers';
 
 // 반려 친구: 스티커를 모으면 방에 찾아오고, 누르면 인사한다
 const withStickers = (stickers: string[]) => {
@@ -10,7 +10,7 @@ const withStickers = (stickers: string[]) => {
 test('스티커 3장이면 아기 오리가 방에 있고, 누르면 폴짝 뛴다', async ({ page, context }) => {
   await seed(context, { save: withStickers(['apple', 'acorn', 'flower']) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   const duck = page.getByRole('button', { name: 'Dudu the duckling: tap to say hi' });
   await expect(duck).toBeVisible();
   await expect(page.locator('[data-pet]')).toHaveCount(1);
@@ -25,7 +25,7 @@ test('친구는 가구가 없는 칸에서 돌아다닌다', async ({ page, cont
   await page.clock.install();
   await seed(context, { save: withStickers(['apple', 'acorn', 'flower', 'ladybug', 'butterfly', 'frog', 'moon', 'star', 'owl']) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await expect(page.locator('[data-pet]')).toHaveCount(2);
   const where = () => page.locator('[data-pet]').evaluateAll((els) => els.map((e) => e.getAttribute('data-spot')).join(' '));
   // 걸음은 무작위라 제자리로 돌아올 수도 있으므로, 중간중간 본 자리 가운데 하나라도 달라졌는지 본다
@@ -43,7 +43,7 @@ test('친구는 가구가 없는 칸에서 돌아다닌다', async ({ page, cont
 test('놀이로 3번째 스티커를 받으면 새 친구가 왔다고 알려 준다 + 도감에 다음 친구까지 남은 수', async ({ page, context }) => {
   await seed(context, { save: withStickers(['moon', 'gem']) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Sticker Book' }).click();
   await expect(page.getByText('Collect 1 more and a new friend will visit your room!')).toBeVisible();
   await page.getByRole('button', { name: 'Go back' }).click();
@@ -56,7 +56,7 @@ test('놀이로 3번째 스티커를 받으면 새 친구가 왔다고 알려 �
 test('방 친구는 손가락으로 누르기 쉬운 크기 (44px 이상)', async ({ page, context }) => {
   await seed(context, { save: withStickers(['apple', 'acorn', 'flower']) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await startApp(page);
   const pet = page.getByRole('button', { name: /Dudu the duckling/ });
   const box = (await pet.boundingBox())!;
   expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);

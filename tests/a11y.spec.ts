@@ -84,13 +84,8 @@ test('키보드만으로 놀이 하나를 끝까지 (초점이 늘 보인다)', 
   await tabTo(page, /^Start$/);
   // 초점 테두리가 보인다
   expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).not.toBe('none');
-  await page.keyboard.press('Enter');
-  await tabTo(page, /^Play$/);
-  await page.keyboard.press('Enter');
-  await tabTo(page, /^Acorn Village/);
-  await page.keyboard.press('Enter');
-  await tabTo(page, /Counting Apples/);
-  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter'); // 아직 놀이를 안 한 아이는 바로 사과 세기
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Counting Apples');
   await tabTo(page, /^Next/);
   await page.keyboard.press('Enter');
   // 사과 10개를 키보드로 센다
@@ -111,5 +106,5 @@ test('키보드만으로 놀이 하나를 끝까지 (초점이 늘 보인다)', 
   await page.keyboard.press('Enter');
   await tabTo(page, /^Finish/);
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'You discovered something new!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Well done!' })).toBeVisible();
 });

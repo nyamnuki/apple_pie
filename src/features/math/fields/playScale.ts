@@ -1,0 +1,60 @@
+import type { MathScene } from '../../../types/math';
+
+// 놀이판이 넓을수록 세는 물건을 키운다. 휴대폰(짧은 변 360 안팎)은 지금 크기(1),
+// 태블릿처럼 짧은 변이 그 두 배면 최대 2배. 물건이 아주 많으면 지금 크기를 넘기지 않는다.
+const PHONE_SIDE = 360;
+
+export function pieceCount(scene: MathScene): number {
+  switch (scene.kind) {
+    case 'count':
+      return scene.total;
+    case 'compare':
+    case 'difference':
+      return scene.a + scene.b;
+    case 'add':
+      return scene.start + scene.add;
+    case 'subtract':
+      return scene.start;
+    case 'groups':
+      return scene.groups * scene.size + scene.ones;
+    case 'pairs':
+    case 'share':
+      return scene.total;
+    case 'double':
+      return scene.n * 2;
+    case 'equalGroups':
+    case 'times':
+      return scene.groups * scene.size;
+    case 'array':
+      return scene.rows * scene.cols;
+    case 'shapes':
+      return scene.shapes.length;
+    case 'pattern':
+      return scene.shown;
+    case 'ordinal':
+      return scene.items.length;
+    case 'makeTen':
+      return 10;
+    case 'hops':
+      return Math.abs(scene.hop) + 1;
+    case 'measure':
+      return scene.length;
+    default:
+      return 0;
+  }
+}
+
+// 물건 수에 따른 최대 배율. 16개부터는 조금만, 24개부터는 지금 크기.
+export function scaleCap(pieces: number): number {
+  if (pieces >= 24) return 1;
+  if (pieces >= 16) return 1.35;
+  return 2;
+}
+
+export function boardScale(boardW: number, boardH: number, pieces = 0): number {
+  const side = Math.min(boardW, boardH);
+  if (side < 8) return 1;
+  const raw = side / PHONE_SIDE;
+  const scale = Math.min(scaleCap(pieces), Math.max(1, raw));
+  return Math.round(scale * 100) / 100;
+}

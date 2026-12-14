@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { seed, makeSave, goToRegion, guide } from './helpers';
+import { startApp, seed, makeSave, goToRegion, guide } from './helpers';
 
 // 그래픽·화면 다듬기 점검: 없는 그림 요청 없음, 목록 그림, 권하는 자리 화면 배치, 상태 표시, 글자 선택, 움직임 줄이기
 
@@ -22,7 +22,7 @@ test('그림 요청은 모두 성공한다 (없는 그림은 요청하지 않는
     if (IMAGE.test(r.url())) broken.push(`요청 실패 ${r.url()}`);
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   await page.getByRole('button', { name: 'Go back' }).click();
   await page.getByRole('button', { name: 'Workshop' }).click();
@@ -40,7 +40,7 @@ test('그림 요청은 모두 성공한다 (없는 그림은 요청하지 않는
 test('꾸미기 목록의 그림은 방에 그려지는 것과 같은 그림이다 (그림 문자가 아님)', async ({ page, context }) => {
   await seed(context, { save: SAVE });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Decorate' }).click();
   const cards = page.getByRole('list', { name: 'Things you can put in your room' }).getByRole('button');
   await expect(cards).toHaveCount(7);
@@ -72,7 +72,7 @@ for (const vp of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
     await seed(context, { save: SAVE, locale: 'ko' });
     const page = await context.newPage();
     await page.goto('/');
-    await page.getByRole('button', { name: '시작하기' }).click();
+    await startApp(page);
     await page.getByRole('button', { name: '방 꾸미기' }).click();
     await page.getByRole('button', { name: /장난감 상자/ }).click();
     await page.getByRole('button', { name: '바닥 3번째 줄 1번째 칸' }).click({ force: true });
@@ -89,7 +89,7 @@ for (const vp of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
 test('누를 수 없는 버튼은 색만이 아니라 점선 테두리와 그림자 없음으로도 구분된다', async ({ page, context }) => {
   await seed(context, { save: SAVE });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await page.getByRole('button', { name: /^Acorn Village/ }).click();
   await page.getByRole('button', { name: /Counting Apples/ }).click();
@@ -129,7 +129,7 @@ test('주요 화면에 그림 문자(이모지)가 남아 있지 않다 (물건�
   const emoji = () => page.evaluate(() => document.body.innerText.match(/\p{Extended_Pictographic}/gu));
   await page.goto('/');
   expect(await emoji(), 'title').toBeNull();
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Workshop' }).click();
   expect(await emoji(), 'workshop').toBeNull();
   await page.getByRole('button', { name: 'Go back' }).click();
@@ -165,7 +165,7 @@ test('놀이 메뉴: 해 본 놀이는 체크, 한 번에 맞힌 적이 있으�
     }),
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await expect(page.getByRole('button', { name: /Counting Apples/ })).toContainText('PlayedFirst-try star');
@@ -178,7 +178,7 @@ test('놀이 메뉴: 해 본 놀이는 체크, 한 번에 맞힌 적이 있으�
 test('놀이 중 다시 보기: 살펴보기 시범을 다시 보고 닫으면 하던 단계 그대로', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await page.getByRole('button', { name: /Counting Apples/ }).click();
@@ -218,24 +218,42 @@ test('처음 하는 아이의 타이틀에는 이어서 하기가 없다', async
   await expect(page.getByRole('button', { name: /^Play again/ })).toHaveCount(0);
 });
 
-// 타이틀 화면에서 바로 고르는 것 두 가지: 문제의 수 크기, 그리고 쉬어 가기(어른 설정으로 가는 길)
-test('타이틀에서 수의 크기를 고르면 바로 저장된다', async ({ page, context }) => {
+// 수의 크기는 아이 첫 화면이 아니라 어른 설정에 있다. 처음 값은 보통.
+test('수의 크기는 어른 설정에서 고르고, 바로 저장된다', async ({ page, context }) => {
   await seed(context, { save: SAVE });
   await page.goto('/');
+  await expect(page.getByRole('radio', { name: /Normal|Harder/ })).toHaveCount(0);
+
+  await page.getByRole('button', { name: /Rest every 20 min/ }).click();
+  for (let i = 0; i < 2; i++) {
+    const q = await page.locator('[aria-live="polite"]').textContent();
+    const [a, b] = (q ?? '').match(/\d+/g)!.map(Number);
+    for (const d of String(a * b)) await page.locator('.grid-cols-3').getByRole('button', { name: d, exact: true }).click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Grown-up settings');
+
   const normal = page.getByRole('radio', { name: /Normal/ });
   const harder = page.getByRole('radio', { name: /Harder/ });
-  await expect(normal).toHaveAttribute('aria-checked', 'true'); // 처음은 보통
+  await expect(normal).toHaveAttribute('aria-checked', 'true');
   await expect(harder).toHaveAttribute('aria-checked', 'false');
 
   await harder.click();
   await expect(harder).toHaveAttribute('aria-checked', 'true');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('mathTown.settings') ?? '{}').mathLevel)).toBe('hard');
 
-  // 새로 열어도 고른 단계가 남아 있다
+  // 새로 열어도 고른 단계가 남아 있다 (화면은 타이틀로 돌아오므로 어른 설정을 다시 연다)
   await page.reload();
+  await expect(page.getByRole('radio', { name: /Harder/ })).toHaveCount(0);
+  await page.getByRole('button', { name: /Rest every 20 min/ }).click();
+  for (let i = 0; i < 2; i++) {
+    const q = await page.locator('[aria-live="polite"]').textContent();
+    const [a, b] = (q ?? '').match(/\d+/g)!.map(Number);
+    for (const d of String(a * b)) await page.locator('.grid-cols-3').getByRole('button', { name: d, exact: true }).click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+  }
   await expect(page.getByRole('radio', { name: /Harder/ })).toHaveAttribute('aria-checked', 'true');
 
-  // 다시 보통으로
   await page.getByRole('radio', { name: /Normal/ }).click();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('mathTown.settings') ?? '{}').mathLevel)).toBe('normal');
 });

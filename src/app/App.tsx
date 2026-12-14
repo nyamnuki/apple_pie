@@ -14,6 +14,8 @@ import { trackFor, type TrackId } from '../services/audio/music';
 import type { LessonId } from '../types/math';
 import type { LoadStatus } from '../services/storage/gameSave';
 import { useBackHandler } from './backButton';
+import { useGame } from './GameProvider';
+import { FIRST_LESSON, isNewChild } from '../features/math/firstPlay';
 
 // 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
 const DecorateScreen = lazy(() => import('../features/room/decorate/DecorateScreen'));
@@ -27,6 +29,7 @@ const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
 
 // 화면 전환. 설정에서 '뒤로'를 누르면 설정을 열기 전 화면으로 돌아간다.
 export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
+  const { game } = useGame();
   const [screen, setScreen] = useState<Screen>('title');
   // 저장 안내는 한 번 닫으면 이번 실행 동안 다시 보이지 않는다
   const [notice, setNotice] = useState<LoadStatus | null>(loadStatus);
@@ -34,6 +37,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   // 어른 설정을 어디서 열었는지 (타이틀의 쉬어 가기 표시에서도 열 수 있다)
   const [parentFrom, setParentFrom] = useState<Screen>('settings');
   const [lessonId, setLessonId] = useState<LessonId>('counting1');
+  // 시작하기가 바로 첫 놀이로 들어온 경우. 그때 나가면 방으로, 지도에서 들어온 놀이는 놀이 목록으로.
+  const [directStart, setDirectStart] = useState(false);
   const [regionId, setRegionId] = useState<RegionId>('acornVillage');
   const [placeFirst, setPlaceFirst] = useState<string | null>(null); // 가방에서 고른 가구 (꾸미기에서 바로 놓기)
   const [ledgerFrom, setLedgerFrom] = useState<Screen>('room');
@@ -101,7 +106,17 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'title':
         return (
           <TitleScreen
-            onStart={() => setScreen('room')}
+            onStart={() => {
+              // 아직 놀이를 끝내지 않은 아이: 시작하기 한 번으로 사과 세기 살펴보기
+              if (isNewChild(game.completedLessons)) {
+                setDirectStart(true);
+                setLessonId(FIRST_LESSON);
+                setScreen('lesson');
+                return;
+              }
+              setDirectStart(false);
+              setScreen('room');
+            }}
             onSettings={() => openSettings('title')}
             notice={notice}
             onCloseNotice={() => setNotice(null)}
@@ -169,9 +184,18 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             key={lessonId}
             lessonId={lessonId}
             onExit={() => {
+              // 시작하기로 바로 들어온 첫 놀이에서 나가면 방. 놀이 목록에서 들어온 것은 그 목록으로.
+              if (directStart && isNewChild(game.completedLessons)) {
+                setDirectStart(false);
+                setScreen('room');
+                return;
+              }
+              setDirectStart(false);
               setRegionId(getLesson(lessonId).region);
               setScreen('math');
             }}
+            onSeeRoom={() => setScreen('room')}
+            onSeeMap={() => setScreen('map')}
             onWorkshop={() => setScreen('workshop')}
             onNext={(id) => setLessonId(id)}
           />

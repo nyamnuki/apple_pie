@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, englishWords } from './helpers';
+import { startApp, seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, englishWords } from './helpers';
 
 // 바람 언덕: 시계 읽기 (정각, 30분)
 const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1'];
@@ -8,7 +8,7 @@ test('놀이: 몇 시일까? (짧은바늘을 한 칸씩 돌리기)', async ({ p
   await seed(context, { save: makeSave({ completedLessons: OPEN }) });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Windy Hill/);
   await page.getByRole('button', { name: /What Time Is It\?/ }).click();
@@ -40,7 +40,7 @@ test('놀이: 몇 시일까? (짧은바늘을 한 칸씩 돌리기)', async ({ p
 test('놀이: 30분 (한국어, 긴바늘 돌리기와 "○시 30분" 선택지)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
   await goToRegion(page, /^바람 언덕/);
   await page.getByRole('button', { name: /30분/ }).click();

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, readSave, englishWords, collectProblems, LOCALE_KEY } from './helpers';
+import { startApp, seed, makeSave, readSave, englishWords, collectProblems, LOCALE_KEY } from './helpers';
 
 // 다국어 완료 기준 (기획서 4.7) 확인
 test.describe('언어', () => {
@@ -38,7 +38,7 @@ test.describe('언어', () => {
     await seed(context, { save: makeSave({ resources: { acorn: 3, apple: 2 } }), locale: 'ko' });
     await page.goto('/');
     expect(await englishWords(page)).toBeNull();
-    await page.getByRole('button', { name: '시작하기' }).click();
+    await startApp(page);
     expect(await englishWords(page)).toBeNull();
     for (const menu of ['방 꾸미기', '공방', '내 가방']) {
       await page.getByRole('button', { name: menu, exact: true }).click();

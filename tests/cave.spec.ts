@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { seed, makeSave, readSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, englishWords } from './helpers';
+import { startApp, seed, makeSave, readSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, englishWords } from './helpers';
 
 // 수정 동굴: 잠금/열림, 2씩 뛰어 세기·10씩 묶어 세기 놀이, 동굴 재료 가구, 놀이 기록
 
@@ -8,7 +8,7 @@ const ACORN_TWO = ['counting1', 'comparing1'];
 test('달빛 숲 놀이 2개를 끝내면 수정 동굴이 열린다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: [...ACORN_TWO, 'patterns1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   const cave = page.getByRole('button', { name: /^Crystal Cave/ });
   await expect(cave).toBeDisabled();
@@ -40,7 +40,7 @@ test('놀이: 2씩 뛰어 세기 (묶음을 누르면 2, 4, 6…)', async ({ pag
   await seed(context, { save: makeSave({ completedLessons: [...ACORN_TWO, 'patterns1', 'shapes1'] }) });
   const problems = collectProblems(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Crystal Cave/);
   await page.getByRole('button', { name: /Counting by Twos/ }).click();
@@ -84,7 +84,7 @@ test('놀이: 2씩 뛰어 세기 (묶음을 누르면 2, 4, 6…)', async ({ pag
 test('놀이: 10씩 묶어 세기 (10, 20, 21, 22, 23)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: [...ACORN_TWO, 'patterns1', 'shapes1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Crystal Cave/);
   await page.getByRole('button', { name: /Bundles of Ten/ }).click();
@@ -126,7 +126,7 @@ test('수정 동굴 재료로 가구를 만들고, 동굴 마을은 한국어로
     locale: 'ko',
   });
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '공방' }).click();
   await page.getByRole('tab', { name: '불빛', exact: true }).click();
   await page.getByRole('listitem').filter({ hasText: '수정 등불' }).getByRole('button', { name: '만들기!' }).click();
@@ -138,7 +138,7 @@ test('수정 동굴 재료로 가구를 만들고, 동굴 마을은 한국어로
 
   // 지도와 놀이 고르기
   await page.goto('/');
-  await page.getByRole('button', { name: '시작하기' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
   await expect(page.getByRole('button', { name: /^수정 동굴/ })).toContainText('2씩·5씩 뛰어 세기 · 10씩 묶어 세기');
   await goToRegion(page, /^수정 동굴/);
@@ -153,7 +153,7 @@ test('수정 동굴 재료로 가구를 만들고, 동굴 마을은 한국어로
 test('놀이: 5씩 뛰어 세기 (주사위 눈 모양 묶음, 5, 10, 15, 20)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: [...ACORN_TWO, 'patterns1', 'shapes1'] }) });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Crystal Cave/);
   await page.getByRole('button', { name: /Counting by Fives/ }).click();
