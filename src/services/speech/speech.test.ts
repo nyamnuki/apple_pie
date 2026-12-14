@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { countWord } from './speech';
 
 describe('세는 말', () => {
-  it('한국어는 하나·둘·셋 (1~99), 영어와 그 밖의 수는 숫자 그대로', () => {
+  it('한국어는 하나·둘·셋 (1~99), 영어는 녹음과 같은 단어', () => {
     expect([1, 2, 3, 10, 11, 20, 24, 50, 99].map((n) => countWord(n, 'ko'))).toEqual(['하나', '둘', '셋', '열', '열하나', '스물', '스물넷', '쉰', '아흔아홉']);
     expect(countWord(100, 'ko')).toBe('100');
-    expect(countWord(7, 'en')).toBe('7');
+    expect(countWord(7, 'en')).toBe('Seven.');
+    expect(countWord(21, 'en')).toBe('Twenty-one.');
+    expect(countWord(100, 'en')).toBe('One hundred.');
   });
 });
 
@@ -38,10 +40,10 @@ describe('세는 수와 안내 문장', () => {
     speak('Tap each apple', 'en');
     speakNumber(1, 'en');
     speakNumber(2, 'en');
-    expect(log).toEqual(['cancel', 'Tap each apple', '1', '2']); // 문장 뒤에 이어서
+    expect(log).toEqual(['cancel', 'Tap each apple', 'One.', 'Two.']); // 문장 뒤에 이어서
     queue[0].onend?.(); // 문장이 끝남
     speakNumber(3, 'en');
-    expect(log.slice(-2)).toEqual(['cancel', '3']); // 이제는 앞의 수를 끊고 바로
+    expect(log.slice(-2)).toEqual(['cancel', 'Three.']); // 이제는 앞의 수를 끊고 바로
     delete g.window;
     delete g.SpeechSynthesisUtterance;
   });

@@ -17,63 +17,12 @@ import { lessonForPlay, MAX_BOOST } from '../../src/features/math/variation';
 import { spokenPart } from '../../src/features/math/speech';
 import { withoutPrefix } from '../../src/features/math/equation';
 import { lineKey } from '../../src/services/speech/clips';
+import { readAloud } from '../../src/services/speech/readAloud';
 import type { LessonTextPart, MathScene } from '../../src/types/math';
 
+export { readAloud } from '../../src/services/speech/readAloud';
+
 const PLAYS = 160;
-const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-
-export function numberWords(n: number): string {
-  if (!Number.isInteger(n) || n < 0 || n > 100) return String(n);
-  if (n < 20) return ONES[n];
-  if (n === 100) return 'one hundred';
-  const ten = TENS[Math.floor(n / 10)];
-  const one = n % 10;
-  return one === 0 ? ten : `${ten}-${ONES[one]}`;
-}
-
-// 문장 안의 수를 단어로. 10, 20, 30… 과 7 처럼 따로 선 숫자만 바꾼다.
-// 기호 × + = - 도 말로 바꾼다 (녹음이 기호를 건너뛰지 않게).
-export function spellNumbers(text: string): string {
-  const startedWithDigit = /^\d/.test(text.trim());
-  const spoken = text
-    .replace(/×/g, ' times ')
-    .replace(/\s+\+\s+/g, ' plus ')
-    .replace(/\s+=\s+/g, ' equals ')
-    .replace(/\s+-\s+/g, ' minus ')
-    .replace(/times Sign/g, 'times sign')
-    .replace(/[ ]{2,}/g, ' ')
-    .trim();
-  let out = spoken.replace(/\d+/g, (raw, offset: number) => {
-    const before = offset > 0 ? spoken[offset - 1] : '';
-    const after = spoken[offset + raw.length] ?? '';
-    if (/[A-Za-z]/.test(before) || /[A-Za-z]/.test(after)) return raw;
-    const n = Number(raw);
-    return n <= 100 ? numberWords(n) : raw;
-  });
-  if (startedWithDigit) out = out.replace(/^([a-z])/, (ch) => ch.toUpperCase());
-  return out.replace(/([.!?…]\s+)([a-z])/g, (_m, lead: string, ch: string) => lead + ch.toUpperCase());
-}
-
-// 끝이 없는 짧은 말. 수·한 단어는 '.' (한국어 '마흔다섯.' 처럼 끝까지 읽히게).
-// 두 단어이고 글자가 열 자 안쪽이면 '…'.
-const NUMBER_WORD = /^(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|[a-z]+-[a-z]+)$/i;
-
-export function finishShort(text: string): string {
-  const t = text.trim();
-  if (/[.!?…]$/.test(t)) return t;
-  const words = t.split(/\s+/).filter(Boolean);
-  // 수 하나만 읽는 녹음은 마침표로 끝까지 읽힌다
-  if (words.every((w) => NUMBER_WORD.test(w))) return `${t}.`;
-  if (words.length === 1) return `${t}.`;
-  const letters = t.replace(/[^A-Za-z]/g, '');
-  if (words.length === 2 && letters.length <= 10) return `${t}…`;
-  return t;
-}
-
-export function readAloud(spoken: string): string {
-  return finishShort(spellNumbers(lineKey(spoken)));
-}
 
 export interface EnglishLine {
   no: number;
