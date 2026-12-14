@@ -12,15 +12,17 @@ import BackupSection from './BackupSection';
 import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import { practiceSuggestions, skippedLessons } from './practice';
+import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
 import { useSound } from '../../services/audio/SoundProvider';
-import { useI18n } from '../../i18n';
+import { useI18n, type TranslationKey } from '../../i18n';
+import type { SkillId } from './skills';
 
 // 부모 설정: 개인정보 안내, 진행 요약, 진행 상황 지우기 (언어 설정은 그대로 둔다)
 export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const { t, tKey, formatNumber, formatDateTime } = useI18n();
   const { game, dispatch } = useGame();
-  const { breakMinutes, setBreakMinutes } = useSound();
+  const { breakMinutes, setBreakMinutes, easyRead, setEasyRead } = useSound();
   const { dispatch: roomDispatch } = useRoom();
   const [step, setStep] = useState<'idle' | 'confirm' | 'done'>('idle');
   const furnitureCount = Object.values(game.furniture).reduce((a, b) => a + b, 0);
@@ -33,6 +35,9 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
 
   const practice = practiceSuggestions(game.lessonStats);
   const skipped = skippedLessons(game.completedLessons);
+  const skills = skillMap(game.completedLessons, game.lessonStats);
+  const week = weeklySuggestion(game.completedLessons, game.lessonStats, game.startRegion);
+  const skillKey = (id: SkillId): TranslationKey => `parent.skills.${id}` as TranslationKey;
   const card = 'rounded-[2rem] border-2 border-bark/10 bg-moss/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]';
   const heading = 'mb-2 flex items-center gap-2 text-2xl font-bold';
 
@@ -41,6 +46,53 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
       <ScreenHeader title={t('parent.title')} onBack={onBack} />
       {/* 어른용 안내 화면: 글을 복사할 수 있게 글자 선택을 허용한다 (버튼은 그대로) */}
       <div className="selectable flex flex-col gap-4 pb-4">
+        <section aria-labelledby="skills-h" className={card}>
+          <h2 id="skills-h" className={heading}>
+            {t('parent.skillsTitle')}
+          </h2>
+          <p data-skill-map className="text-lg leading-relaxed">
+            {skills.map((s, i) => (
+              <span key={s.id}>
+                {i > 0 ? ' · ' : ''}
+                {t(skillKey(s.id))} {s.status === 'done' ? '✓' : t(s.status === 'practicing' ? 'parent.skillPractice' : 'parent.skillLater')}
+              </span>
+            ))}
+          </p>
+          <h3 className="mb-1 mt-3 text-xl font-bold">{t('parent.weekSuggestTitle')}</h3>
+          <p data-week-suggest className="text-lg font-bold">{week.lessonId ? t(lessonKey(week.lessonId, 'title')) : t('parent.weekSuggestEnjoy')}</p>
+          {week.reason !== 'enjoy' && <p className="text-lg">{t(week.reason === 'hints' ? 'parent.weekSuggestHints' : 'parent.weekSuggestNext')}</p>}
+        </section>
+
+        <section aria-labelledby="start-h" className={card}>
+          <h2 id="start-h" className={heading}>
+            {t('parent.startVillage')}
+          </h2>
+          <p className="mb-3 text-lg">{t('parent.startVillageHint')}</p>
+          <div role="radiogroup" aria-labelledby="start-h" className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={game.startRegion === null}
+              onClick={() => dispatch({ type: 'setStartRegion', region: null })}
+              className={`min-h-[56px] rounded-3xl border-4 px-3 text-lg font-bold ${game.startRegion === null ? 'border-wood bg-apricot' : 'border-transparent bg-cream'}`}
+            >
+              {t('parent.startVillageAuto')}
+            </button>
+            {REGIONS.map((region) => (
+              <button
+                key={region.id}
+                type="button"
+                role="radio"
+                aria-checked={game.startRegion === region.id}
+                onClick={() => dispatch({ type: 'setStartRegion', region: region.id })}
+                className={`min-h-[56px] rounded-3xl border-4 px-3 text-lg font-bold ${game.startRegion === region.id ? 'border-wood bg-apricot' : 'border-transparent bg-cream'}`}
+              >
+                {tKey(region.nameKey)}
+              </button>
+            ))}
+          </div>
+        </section>
+
         {/* 수의 크기: 아이 첫 화면에서 옮김. 처음 값은 보통. */}
         <section aria-labelledby="level-h" className={card}>
           <h2 id="level-h" className={heading}>
@@ -50,20 +102,24 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
           <LevelPicker />
         </section>
 
-        <section aria-labelledby="privacy-h" className={card}>
-          <h2 id="privacy-h" className={heading}>
-            <ShieldCheck size={28} aria-hidden />
-            {t('parent.privacyTitle')}
+        <section aria-labelledby="easy-h" className={card}>
+          <h2 id="easy-h" className={heading}>
+            {t('parent.easyRead')}
           </h2>
-          <p className="text-lg">{t('parent.privacyBody')}</p>
-        </section>
-
-        <section aria-labelledby="ledger-h" className={card}>
-          <h2 id="ledger-h" className={heading}>
-            <Chest size={28} aria-hidden />
-            {t('parent.ledgerTitle')}
-          </h2>
-          <p className="text-lg">{t('parent.ledgerBody')}</p>
+          <p className="mb-3 text-lg">{t('parent.easyReadHint')}</p>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={easyRead}
+            aria-labelledby="easy-h"
+            onClick={() => setEasyRead(!easyRead)}
+            className={`flex min-h-[56px] w-full items-center justify-between gap-3 rounded-3xl border-4 px-5 text-xl font-bold ${easyRead ? 'border-wood bg-apricot' : 'border-transparent bg-cream'}`}
+          >
+            <span className="min-w-0 flex-1 text-left leading-tight">{easyRead ? t('parent.easyReadOn') : t('parent.easyReadOff')}</span>
+            <span className={`flex h-9 w-16 shrink-0 items-center rounded-full p-1 ${easyRead ? 'justify-end bg-wood' : 'justify-start bg-bark/30'}`} aria-hidden="true">
+              <span className="h-7 w-7 rounded-full bg-cream shadow-pop-sm" />
+            </span>
+          </button>
         </section>
 
         <section aria-labelledby="progress-h" className={card}>
@@ -137,6 +193,26 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
             </div>
           ))}
         </section>
+
+        <details className={card}>
+          <summary className="cursor-pointer">
+            <h2 className={heading}>
+              <ShieldCheck size={28} aria-hidden />
+              {t('parent.privacyTitle')}
+            </h2>
+          </summary>
+          <p className="text-lg">{t('parent.privacyBody')}</p>
+        </details>
+
+        <details className={card}>
+          <summary className="cursor-pointer">
+            <h2 className={heading}>
+              <Chest size={28} aria-hidden />
+              {t('parent.ledgerTitle')}
+            </h2>
+          </summary>
+          <p className="text-lg">{t('parent.ledgerBody')}</p>
+        </details>
 
         {/* 쉬어 가기 알림 */}
         <section aria-labelledby="break-h" className={card}>

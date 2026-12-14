@@ -29,6 +29,8 @@ interface SoundValue {
   setReduceMotion: (on: boolean) => void;
   leftHand: boolean;
   setLeftHand: (on: boolean) => void;
+  easyRead: boolean;
+  setEasyRead: (on: boolean) => void;
   slowVoice: boolean;
   setSlowVoice: (on: boolean) => void;
   breakMinutes: Settings['breakMinutes'];
@@ -59,6 +61,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const setTextSize = useCallback((textSize: TextSize) => update({ textSize }), [update]);
   const setReduceMotion = useCallback((reduceMotion: boolean) => update({ reduceMotion }), [update]);
   const setLeftHand = useCallback((leftHand: boolean) => update({ leftHand }), [update]);
+  const setEasyRead = useCallback((easyRead: boolean) => update({ easyRead }), [update]);
   const setSlowVoice = useCallback((on: boolean) => update({ slowVoice: on }), [update]);
 
   // 읽어 주는 빠르기는 음성 모듈이 직접 쓴다
@@ -73,7 +76,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     else el.setAttribute('data-text', settings.textSize);
     el.toggleAttribute('data-reduce-motion', settings.reduceMotion);
     el.toggleAttribute('data-left-hand', settings.leftHand);
-  }, [settings.textSize, settings.reduceMotion, settings.leftHand]);
+    el.toggleAttribute('data-easy-read', settings.easyRead);
+  }, [settings.textSize, settings.reduceMotion, settings.leftHand, settings.easyRead]);
 
   // 첫 터치·클릭·키 입력을 기다린다.
   // 브라우저는 손가락을 '뗄 때'(pointerup·touchend·click)나 키를 누를 때만 소리를 허락하므로
@@ -95,8 +99,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   }, [settings.sound]);
 
   const value = useMemo(
-    () => ({ soundOn: settings.sound, setSoundOn, musicOn: settings.music, setMusicOn, voiceOn: settings.voice, setVoiceOn, textSize: settings.textSize, setTextSize, reduceMotion: settings.reduceMotion, setReduceMotion, leftHand: settings.leftHand, setLeftHand, slowVoice: settings.slowVoice, setSlowVoice, breakMinutes: settings.breakMinutes, setBreakMinutes, mathLevel: settings.mathLevel, setMathLevel, interacted, play }),
-    [settings, setSoundOn, setMusicOn, setVoiceOn, setTextSize, setReduceMotion, setLeftHand, setSlowVoice, setBreakMinutes, setMathLevel, interacted, play],
+    () => ({ soundOn: settings.sound, setSoundOn, musicOn: settings.music, setMusicOn, voiceOn: settings.voice, setVoiceOn, textSize: settings.textSize, setTextSize, reduceMotion: settings.reduceMotion, setReduceMotion, leftHand: settings.leftHand, setLeftHand, easyRead: settings.easyRead, setEasyRead, slowVoice: settings.slowVoice, setSlowVoice, breakMinutes: settings.breakMinutes, setBreakMinutes, mathLevel: settings.mathLevel, setMathLevel, interacted, play }),
+    [settings, setSoundOn, setMusicOn, setVoiceOn, setTextSize, setReduceMotion, setLeftHand, setEasyRead, setSlowVoice, setBreakMinutes, setMathLevel, interacted, play],
   );
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
 }

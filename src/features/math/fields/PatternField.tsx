@@ -48,7 +48,7 @@ export default function PatternField({ scene, mode, onDone }: { scene: Scene; mo
           <span
             role="img"
             aria-label={t('math.a11y.nextSlot')}
-            className={`flex ${compact ? 'h-12 w-12' : 'h-16 w-16'} items-center justify-center rounded-2xl border-4 border-dashed border-wood/60 text-3xl font-bold text-wood`}
+            className={`flex ${compact ? 'h-14 w-14' : 'h-16 w-16'} items-center justify-center rounded-2xl border-4 border-dashed border-wood/60 text-3xl font-bold text-wood`}
           >
             ?
           </span>

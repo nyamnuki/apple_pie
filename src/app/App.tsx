@@ -26,6 +26,7 @@ const StickerBookScreen = lazy(() => import('../features/stickers/StickerBookScr
 const LedgerScreen = lazy(() => import('../features/ledger/LedgerScreen'));
 const ParentGate = lazy(() => import('../features/settings/ParentGate'));
 const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
+const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
 
 // 화면 전환. 설정에서 '뒤로'를 누르면 설정을 열기 전 화면으로 돌아간다.
 export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
@@ -196,10 +197,13 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             }}
             onSeeRoom={() => setScreen('room')}
             onSeeMap={() => setScreen('map')}
+            onCheck={() => setScreen('check')}
             onWorkshop={() => setScreen('workshop')}
             onNext={(id) => setLessonId(id)}
           />
         );
+      case 'check':
+        return <CheckScreen onRoom={() => setScreen('room')} onMap={() => setScreen('map')} />;
       case 'workshop':
         return <WorkshopScreen onBack={() => setScreen('room')} onDecorate={() => setScreen('decorate')} />;
       case 'daily':

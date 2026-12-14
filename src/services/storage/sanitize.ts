@@ -10,7 +10,8 @@ import { isTint } from '../../features/room/tints';
 import { canWear } from '../../features/outfits/outfits';
 import { DATE_KEY } from '../../utils/dates';
 import type { PlacedFurniture, RoomLayout, WallItem } from '../../types/furniture';
-import type { ResourceBundle } from '../../types/resources';
+import { REGIONS } from '../../data/regions/regions';
+import type { RegionId, ResourceBundle } from '../../types/resources';
 import type { LessonId } from '../../types/math';
 import { MAX_BOOST, RECENT_KEPT, STREAK_TO_LEVEL_UP } from '../../features/math/variation';
 
@@ -105,7 +106,9 @@ export function sanitizeGame(raw: unknown): GameState {
     }
   }
 
-  return { resources, furniture, completedLessons, lessonStats, stickers, dailyDone, outfit, playDays, ledger };
+  const startRegion = typeof raw.startRegion === 'string' && REGIONS.some((r) => r.id === raw.startRegion) ? (raw.startRegion as RegionId) : null;
+
+  return { resources, furniture, completedLessons, lessonStats, stickers, dailyDone, outfit, playDays, ledger, startRegion };
 }
 
 export function sanitizeRoom(raw: unknown, game: GameState): RoomLayout {

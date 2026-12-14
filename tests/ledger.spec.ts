@@ -121,7 +121,7 @@ test('보상 화면에서 새 보물 상자가 앞 도장을 달고 사슬 끝�
 
   await expect.poll(async () => (await readSave(page))?.game?.ledger?.length ?? 0).toBe(1);
   const save = await readSave(page);
-  expect(save.schemaVersion).toBe(3);
+  expect(save.schemaVersion).toBe(4);
   expect(save.game.ledger[0].lessonId).toBe('counting1');
   expect(save.game.ledger[0].prevStamp).toBe(GENESIS_STAMP);
   expect(save.game.ledger[0].materials).toMatchObject({ acorn: 3, apple: 1, goldenAcorn: 1 });
@@ -156,6 +156,7 @@ test('빈 장부는 빈 날을 그리지 않고, 블록체인이라는 말은 �
   await answer(page, true, '답 확인');
   await answer(page, true, '답 확인');
   await expect(page.getByRole('heading', { name: '도토리 사슬 장부' })).toBeVisible();
+  await page.getByRole('heading', { name: '도토리 사슬 장부' }).click();
   await expect(page.getByText('블록체인', { exact: false })).toBeVisible();
   await expect(page.getByText('사고파는 것이 아니에요.')).toBeVisible();
 });

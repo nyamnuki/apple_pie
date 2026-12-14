@@ -73,9 +73,10 @@ interface Props {
   onNext?: (id: LessonId) => void; // 보상 화면에서 '다음 놀이'로 바로 가기
   onSeeRoom?: () => void; // 첫 놀이 보상에서 내 방
   onSeeMap?: () => void; // 첫 놀이 보상에서 마을 지도
+  onCheck?: () => void; // 첫 놀이 뒤 짧은 확인
 }
 
-export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap }: Props) {
+export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const [state, dispatch] = useReducer(lessonReducer, initialLessonState);
   const { game, dispatch: gameDispatch } = useGame();
@@ -110,7 +111,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     if (rewarded.current) return;
     rewarded.current = true;
     const after = game.completedLessons.includes(lesson.id) ? game.completedLessons : [...game.completedLessons, lesson.id];
-    const newRegion = REGIONS.find((r) => !isRegionOpen(r.id, game.completedLessons) && isRegionOpen(r.id, after))?.id ?? null;
+    const newRegion = REGIONS.find((r) => !isRegionOpen(r.id, game.completedLessons, game.startRegion) && isRegionOpen(r.id, after, game.startRegion))?.id ?? null;
     const reward = rewardFor(lesson, game);
     const pet = newPet(game.stickers.length, game.stickers.length + (reward.sticker ? 1 : 0));
     // 이 놀이로 그 마을 놀이를 처음 모두 끝냈는지
@@ -222,7 +223,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
 
   const speaker = GUIDE_OF[lesson.region];
   // 끝낸 뒤 권할 다음 놀이 (끝낸 기록이 반영된 뒤 계산된다)
-  const upNext = state.stage === 'complete' ? nextLesson(game.completedLessons, lesson) : null;
+  const upNext = state.stage === 'complete' ? nextLesson(game.completedLessons, lesson, game.startRegion) : null;
 
   const field = fieldFor(lesson, state);
   const labelOf = useAnswerLabel(field.scene);
@@ -298,6 +299,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           firstTown={earned.firstTown}
           onSeeRoom={onSeeRoom}
           onSeeMap={onSeeMap}
+          onCheck={earned.firstTown && onCheck && !isRegionOpen('moonlightForest', game.completedLessons, game.startRegion) ? onCheck : undefined}
           newPet={earned.newPet}
           completedRegion={earned.regionComplete ? lesson.region : null}
           levelUp={earned.levelUp}
@@ -321,8 +323,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
         // 세로 화면: 단계 → 말풍선 → 장면 → 버튼 (위에서 아래로)
         // 높이가 낮은 가로 화면: 왼쪽에 장면, 오른쪽에 단계·말풍선·버튼
         <div className={leftHand
-          ? "grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
-          : "grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
+          ? "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
+          : "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
           <div className="flex items-center gap-2 [grid-area:progress]">
             <div className="min-w-0 flex-1">
               <StageProgress stage={state.stage} />
@@ -343,7 +345,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
-          <section ref={boardRef} data-play-board="" className="min-h-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field]">
+          <section ref={boardRef} data-play-board="" className="min-h-0 min-w-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field] max-[380px]:px-1">
             <PlayScale boardRef={boardRef} pieces={pieceCount(field.scene)}>
               {/* 도장 사슬은 맞힌 뒤에도 '다시 맞추기' 버튼이 장면에 남아 있어야 한다 */}
               {celebrate && field.scene.kind !== 'chain' ? (

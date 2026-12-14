@@ -43,6 +43,20 @@ test('움직임 줄이기 스위치가 저장되고 기기 설정과 같이 움�
   expect(parseFloat(duration)).toBeLessThan(0.001);
 });
 
+test('읽기 쉬운 글씨는 영어 화면에만 적용된다', async ({ page, context }) => {
+  await seed(context, { save: makeSave(), locale: 'en' });
+  await context.addInitScript(() => {
+    localStorage.setItem('mathTown.settings', JSON.stringify({ sound: false, music: false, voice: false, breakMinutes: 0, easyRead: true }));
+  });
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('Atkinson');
+  await page.evaluate(() => localStorage.setItem('mathTown.locale', 'ko'));
+  await page.reload();
+  const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+  expect(family).not.toContain('Atkinson');
+  expect(family).toContain('NanumSquareRound');
+});
+
 test('왼쪽 모드면 가로 화면에서 놀이판이 오른쪽이다', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await context.addInitScript(() => {

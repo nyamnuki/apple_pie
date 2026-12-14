@@ -49,7 +49,7 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
   const reduceMotion = useReduceMotion();
   // 지도는 아래(처음 마을)에서 위(다음 마을)로 올라간다
   const regions = [...REGIONS].reverse();
-  const focusId = currentRegion(game.completedLessons);
+  const focusId = currentRegion(game.completedLessons, game.startRegion);
   const focusRef = useRef<HTMLButtonElement>(null);
   // 잠긴 마을이 위에 쌓여 있어도, 열리면 지금 할 마을이 화면 안에 있게 데려간다
   useEffect(() => {
@@ -96,7 +96,7 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
           두 줄로 쌓고 화면이 아래로 스크롤되게 한다. */}
       <ol className="flex flex-1 flex-col justify-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:flex-none [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:content-start [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:pb-2">
         {regions.map((region, index) => {
-          const open = isRegionOpen(region.id, game.completedLessons);
+          const open = isRegionOpen(region.id, game.completedLessons, game.startRegion);
           const { done, total } = regionProgress(region.id, game.completedLessons);
           const unlock = region.unlock;
           const need = unlock.type === 'lessons' ? regionProgress(unlock.region, game.completedLessons).done : 0;
