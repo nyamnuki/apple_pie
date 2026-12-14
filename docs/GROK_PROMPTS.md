@@ -86,6 +86,20 @@
 | `items/res-lily-pad` | A round sage-green lily pad seen from above with one V-shaped notch on the right, five veins from the center, one tiny white water drop on the upper left. |
 | `items/res-pearl` | One pearl: very pale lilac-white ball (#F1E9F7), bright on the upper left fading softly toward the lower right, white highlight and one tiny sparkle on the upper left, very faint outline. |
 
+## 3-1. 사과 과수원 재료 (2장, 아직 없음)
+
+사과 과수원 곱하기 놀이(#5)에서 생긴 재료입니다. 43장을 만든 뒤에 생겨서 그림이 없고, 지금은 코드로 그린 임시 그림이 보입니다.
+다른 그림과 같게: **고른 사과 그림(`items/apple`)을 참고 그림으로 함께 올리고** "같은 화풍으로" 라고 쓴 뒤, 아래 지시문 + 공통 STYLE 을 붙입니다. 정사각형(1:1).
+
+| 파일 | 지시문 |
+|---|---|
+| `items/res-basket` | A small round woven wicker basket (#C99A66) seen slightly from above, with one arched handle over the top, a lightly drawn crisscross weave pattern on the front, a slightly darker rim (#A97B4F), and three small round red apples (#E0796B) with tiny brown stems peeking out of the top. The three apples must be countable. Must look clearly different from the honey pot and the acorn. |
+| `items/res-pie` | A whole round apple pie seen slightly from above: golden-brown crust (#DDAF77) with a wavy pinched edge, a lattice of four crossing crust strips on top, warm apple filling (#E8A87C) showing through the gaps, one small sage-green leaf-shaped crust decoration, a soft white highlight and one tiny star sparkle on the upper left. Special and precious. Must look clearly different from the round cookie (no chocolate chips). |
+
+- 파이는 드문 재료라서 게임이 **오른쪽 위**에 반짝이를 따로 붙입니다. 그림 안 반짝이는 **왼쪽 위**에만.
+- 바꾸기: `python3 scripts/prepare-art.py ~/Downloads/바구니.png items/res-basket`, `python3 scripts/prepare-art.py ~/Downloads/파이.png items/res-pie`
+- 확인: `npm run test:unit` 의 그림 현황이 `resource: '15/15'` 가 되면 1단계 그림이 모두 들어온 것입니다.
+
 ## 4. 캐릭터 (루루 먼저)
 
 캐릭터는 세로 4:5 로 뽑고 `--size 480 --ratio 4:5` 로 넣습니다. **`lulu-default` 하나만 넣어도** 다른 표정이 없을 때 그 그림을 씁니다.
