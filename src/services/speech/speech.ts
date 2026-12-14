@@ -1,5 +1,6 @@
 import type { Locale } from '../../i18n/types';
 import { clipUrl, hasClips, isPlayingClip, playClips, stopClips } from './clips';
+import { readAloud } from './readAloud';
 
 // ===== 말풍선 읽어 주기 (브라우저에 들어 있는 음성, Web Speech API) =====
 // 서버로 아무것도 보내지 않는다. 기기에 해당 언어 음성이 없으면 읽기 버튼을 숨긴다.
@@ -54,11 +55,12 @@ export function speak(text: string | string[], locale: Locale) {
   say(s, parts.join(' '), locale, 'line');
 }
 
-// 물건을 셀 때 쓰는 말: 한국어는 '하나, 둘, 셋…' (1~99), 그 밖에는 숫자 그대로
+// 물건을 셀 때 쓰는 말: 한국어는 '하나, 둘, 셋…' (1~99). 영어는 녹음과 같은 단어 (7 → Seven.).
 const KO_ONES = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'];
 const KO_TENS = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
 export function countWord(n: number, locale: Locale): string {
   if (locale === 'ko' && Number.isInteger(n) && n >= 1 && n <= 99) return KO_TENS[Math.floor(n / 10)] + KO_ONES[n % 10];
+  if (locale === 'en' && Number.isInteger(n) && n >= 1 && n <= 100) return readAloud(String(n));
   return String(n);
 }
 
