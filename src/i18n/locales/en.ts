@@ -967,6 +967,17 @@ export const en = {
     everyOff: 'Rest reminder off',
     open: 'Rest reminder: {state}. Go to grown-up settings.',
   },
+  check: {
+    title: 'A short check',
+    ask: 'Want to try something a little harder?',
+    intro: 'Just four questions.',
+    yes: 'Yes, I’ll try',
+    later: 'Maybe later',
+    progress: '{n} / {total}',
+    finish: 'See how it went',
+    opened: 'Moonlight Forest is open.',
+    stay: 'Let’s keep playing in Acorn Village.',
+  },
   daily: {
     title: "Today's puzzle",
     waiting: 'One quick puzzle from a game you played. A new one every day!',
@@ -1121,6 +1132,9 @@ export const en = {
     weekSuggestHints: 'Your child saw a lot of hints here. Play it together and talk about what you see.',
     weekSuggestNext: 'A good one to open together next.',
     weekSuggestEnjoy: 'Play a favorite game one more time.',
+    startVillage: 'Where to start',
+    startVillageHint: 'Villages up to the one you pick stay open. Villages opened by play stay open. You can change this anytime.',
+    startVillageAuto: 'Opened by play',
     skills: {
       counting: 'Counting',
       comparing: 'Comparing',

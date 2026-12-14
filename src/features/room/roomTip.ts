@@ -17,7 +17,7 @@ export function roomTip(game: GameState, layout: RoomLayout): RoomTip {
   if (game.completedLessons.length === 0) return { key: 'room.tips.firstGame' };
 
   // 2) 새로 열렸는데 아직 안 가 본 마을
-  const fresh = REGIONS.find((r) => r.unlock.type !== 'always' && isRegionOpen(r.id, game.completedLessons) && regionProgress(r.id, game.completedLessons).done === 0);
+  const fresh = REGIONS.find((r) => r.unlock.type !== 'always' && isRegionOpen(r.id, game.completedLessons, game.startRegion) && regionProgress(r.id, game.completedLessons).done === 0);
   if (fresh) return { key: 'room.tips.newRegion', regionKey: fresh.nameKey };
 
   // 3) 가방에 있는데 방에 안 놓은 가구 (벽지 제외)
@@ -30,7 +30,7 @@ export function roomTip(game: GameState, layout: RoomLayout): RoomTip {
 
   // 4) 지금 재료로 만들 수 있는 가구 (아직 없는 것부터)
   const craftable = FURNITURE.filter(
-    (f) => f.unlockCondition.type === 'recipe' && canAfford(game.resources, f.unlockCondition.cost) && !lockedRegionOf(f.unlockCondition.cost, game.completedLessons),
+    (f) => f.unlockCondition.type === 'recipe' && canAfford(game.resources, f.unlockCondition.cost) && !lockedRegionOf(f.unlockCondition.cost, game.completedLessons, game.startRegion),
   ).sort((a, b) => (game.furniture[a.id] ?? 0) - (game.furniture[b.id] ?? 0))[0];
   if (craftable) return { key: 'room.tips.canCraft', nameKey: craftable.nameKey };
 

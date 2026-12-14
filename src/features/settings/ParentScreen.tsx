@@ -36,7 +36,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const practice = practiceSuggestions(game.lessonStats);
   const skipped = skippedLessons(game.completedLessons);
   const skills = skillMap(game.completedLessons, game.lessonStats);
-  const week = weeklySuggestion(game.completedLessons, game.lessonStats);
+  const week = weeklySuggestion(game.completedLessons, game.lessonStats, game.startRegion);
   const skillKey = (id: SkillId): TranslationKey => `parent.skills.${id}` as TranslationKey;
   const card = 'rounded-[2rem] border-2 border-bark/10 bg-moss/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]';
   const heading = 'mb-2 flex items-center gap-2 text-2xl font-bold';
@@ -61,6 +61,36 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
           <h3 className="mb-1 mt-3 text-xl font-bold">{t('parent.weekSuggestTitle')}</h3>
           <p data-week-suggest className="text-lg font-bold">{week.lessonId ? t(lessonKey(week.lessonId, 'title')) : t('parent.weekSuggestEnjoy')}</p>
           {week.reason !== 'enjoy' && <p className="text-lg">{t(week.reason === 'hints' ? 'parent.weekSuggestHints' : 'parent.weekSuggestNext')}</p>}
+        </section>
+
+        <section aria-labelledby="start-h" className={card}>
+          <h2 id="start-h" className={heading}>
+            {t('parent.startVillage')}
+          </h2>
+          <p className="mb-3 text-lg">{t('parent.startVillageHint')}</p>
+          <div role="radiogroup" aria-labelledby="start-h" className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={game.startRegion === null}
+              onClick={() => dispatch({ type: 'setStartRegion', region: null })}
+              className={`min-h-[56px] rounded-3xl border-4 px-3 text-lg font-bold ${game.startRegion === null ? 'border-wood bg-apricot' : 'border-transparent bg-cream'}`}
+            >
+              {t('parent.startVillageAuto')}
+            </button>
+            {REGIONS.map((region) => (
+              <button
+                key={region.id}
+                type="button"
+                role="radio"
+                aria-checked={game.startRegion === region.id}
+                onClick={() => dispatch({ type: 'setStartRegion', region: region.id })}
+                className={`min-h-[56px] rounded-3xl border-4 px-3 text-lg font-bold ${game.startRegion === region.id ? 'border-wood bg-apricot' : 'border-transparent bg-cream'}`}
+              >
+                {tKey(region.nameKey)}
+              </button>
+            ))}
+          </div>
         </section>
 
         {/* 수의 크기: 아이 첫 화면에서 옮김. 처음 값은 보통. */}
@@ -165,17 +195,21 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
         </section>
 
         <details className={card}>
-          <summary className={`${heading} cursor-pointer`}>
-            <ShieldCheck size={28} aria-hidden />
-            {t('parent.privacyTitle')}
+          <summary className="cursor-pointer">
+            <h2 className={heading}>
+              <ShieldCheck size={28} aria-hidden />
+              {t('parent.privacyTitle')}
+            </h2>
           </summary>
           <p className="text-lg">{t('parent.privacyBody')}</p>
         </details>
 
         <details className={card}>
-          <summary className={`${heading} cursor-pointer`}>
-            <Chest size={28} aria-hidden />
-            {t('parent.ledgerTitle')}
+          <summary className="cursor-pointer">
+            <h2 className={heading}>
+              <Chest size={28} aria-hidden />
+              {t('parent.ledgerTitle')}
+            </h2>
           </summary>
           <p className="text-lg">{t('parent.ledgerBody')}</p>
         </details>

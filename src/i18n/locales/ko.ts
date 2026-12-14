@@ -969,6 +969,17 @@ export const ko: Messages = {
     everyOff: '쉬어 가기 꺼짐',
     open: '쉬어 가기: {state}. 어른 설정으로 가기.',
   },
+  check: {
+    title: '짧은 확인',
+    ask: '더 어려운 것도 해 볼까요?',
+    intro: '네 문제만 해 봐요.',
+    yes: '네, 해 볼게요',
+    later: '나중에 할게요',
+    progress: '{n} / {total}',
+    finish: '결과 보기',
+    opened: '달빛 숲이 열렸어요.',
+    stay: '도토리 마을에서 이어서 놀아 봐요.',
+  },
   daily: {
     title: '오늘의 문제',
     waiting: '했던 놀이에서 한 문제! 날마다 새 문제가 나와요.',
@@ -1123,6 +1134,9 @@ export const ko: Messages = {
     weekSuggestHints: '힌트를 많이 본 놀이예요. 같이 해 보면서 이야기해 보세요.',
     weekSuggestNext: '다음에 같이 열어 보면 좋아요.',
     weekSuggestEnjoy: '좋아하는 놀이를 한 번 더 해 봐요.',
+    startVillage: '시작할 마을',
+    startVillageHint: '고르면 그 마을까지 열려요. 놀이로 연 마을은 그대로예요. 언제든 되돌릴 수 있어요.',
+    startVillageAuto: '놀이로 열기',
     skills: {
       counting: '수 세기',
       comparing: '비교하기',

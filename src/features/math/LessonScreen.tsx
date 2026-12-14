@@ -73,9 +73,10 @@ interface Props {
   onNext?: (id: LessonId) => void; // 보상 화면에서 '다음 놀이'로 바로 가기
   onSeeRoom?: () => void; // 첫 놀이 보상에서 내 방
   onSeeMap?: () => void; // 첫 놀이 보상에서 마을 지도
+  onCheck?: () => void; // 첫 놀이 뒤 짧은 확인
 }
 
-export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap }: Props) {
+export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const [state, dispatch] = useReducer(lessonReducer, initialLessonState);
   const { game, dispatch: gameDispatch } = useGame();
@@ -110,7 +111,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     if (rewarded.current) return;
     rewarded.current = true;
     const after = game.completedLessons.includes(lesson.id) ? game.completedLessons : [...game.completedLessons, lesson.id];
-    const newRegion = REGIONS.find((r) => !isRegionOpen(r.id, game.completedLessons) && isRegionOpen(r.id, after))?.id ?? null;
+    const newRegion = REGIONS.find((r) => !isRegionOpen(r.id, game.completedLessons, game.startRegion) && isRegionOpen(r.id, after, game.startRegion))?.id ?? null;
     const reward = rewardFor(lesson, game);
     const pet = newPet(game.stickers.length, game.stickers.length + (reward.sticker ? 1 : 0));
     // 이 놀이로 그 마을 놀이를 처음 모두 끝냈는지
@@ -222,7 +223,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
 
   const speaker = GUIDE_OF[lesson.region];
   // 끝낸 뒤 권할 다음 놀이 (끝낸 기록이 반영된 뒤 계산된다)
-  const upNext = state.stage === 'complete' ? nextLesson(game.completedLessons, lesson) : null;
+  const upNext = state.stage === 'complete' ? nextLesson(game.completedLessons, lesson, game.startRegion) : null;
 
   const field = fieldFor(lesson, state);
   const labelOf = useAnswerLabel(field.scene);
@@ -298,6 +299,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           firstTown={earned.firstTown}
           onSeeRoom={onSeeRoom}
           onSeeMap={onSeeMap}
+          onCheck={earned.firstTown && onCheck && !isRegionOpen('moonlightForest', game.completedLessons, game.startRegion) ? onCheck : undefined}
           newPet={earned.newPet}
           completedRegion={earned.regionComplete ? lesson.region : null}
           levelUp={earned.levelUp}

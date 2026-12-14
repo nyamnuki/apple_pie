@@ -8,7 +8,7 @@ import type { RoomLayout } from '../../types/furniture';
 // 언어 설정(mathTown.locale)과는 다른 칸에 저장한다.
 export const SAVE_KEY = 'mathTown.save';
 export const BACKUP_KEY = 'mathTown.save.backup'; // 읽을 수 없던 저장본을 버리지 않고 보관하는 칸
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 export const BACKUP_APP = 'math-town'; // 백업 파일에만 붙는 앱 이름 (기기 저장본에는 없다)
 
 // 저장 데이터의 모양 (schemaVersion 이 바뀌면 아래 MIGRATIONS 에 변환 방법을 추가한다)
@@ -33,6 +33,12 @@ const MIGRATIONS: Record<number, Migration> = {
     const game = typeof data.game === 'object' && data.game !== null ? data.game : {};
     const ledger = Array.isArray((game as { ledger?: unknown }).ledger) ? (game as { ledger: unknown[] }).ledger : [];
     return { ...data, schemaVersion: 3, game: { ...game, ledger } };
+  },
+  // 3 → 4: 시작할 마을. 옛 저장본은 놀이로만 연다.
+  3: (data) => {
+    const game = typeof data.game === 'object' && data.game !== null ? data.game : {};
+    const startRegion = (game as { startRegion?: unknown }).startRegion ?? null;
+    return { ...data, schemaVersion: 4, game: { ...game, startRegion } };
   },
 };
 

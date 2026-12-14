@@ -35,7 +35,7 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
   const recipes = FURNITURE.filter((f) => f.unlockCondition.type === 'recipe');
   const categories = CATEGORY_ORDER.filter((c) => recipes.some((f) => f.category === c));
   // 지금 가진 재료 (열린 마을 재료는 0개여도 보여준다)
-  const shownResources = RESOURCES.filter((r) => isRegionOpen(r.region, game.completedLessons) || (game.resources[r.id] ?? 0) > 0);
+  const shownResources = RESOURCES.filter((r) => isRegionOpen(r.region, game.completedLessons, game.startRegion) || (game.resources[r.id] ?? 0) > 0);
 
   const madeDef = made ? getFurniture(made) : undefined;
   const goal = nextGoal(game);
@@ -146,7 +146,7 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
         {shown.map((def) => {
           if (def.unlockCondition.type !== 'recipe') return null;
           const { cost } = def.unlockCondition;
-          const locked = lockedRegionOf(cost, game.completedLessons);
+          const locked = lockedRegionOf(cost, game.completedLessons, game.startRegion);
           const affordable = !locked && canAfford(game.resources, cost);
           const owned = game.furniture[def.id] ?? 0;
           return (

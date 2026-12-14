@@ -33,10 +33,10 @@ export function skillMap(completed: readonly LessonId[], stats: Partial<Record<L
 }
 
 // 이번 주에 같이 해 볼 것 하나. 힌트를 많이 본 놀이, 없으면 열린 마을의 다음 놀이, 모두 끝났으면 없음.
-export function weeklySuggestion(completed: readonly LessonId[], stats: Partial<Record<LessonId, LessonStats>>): { lessonId: LessonId | null; reason: 'hints' | 'next' | 'enjoy' } {
+export function weeklySuggestion(completed: readonly LessonId[], stats: Partial<Record<LessonId, LessonStats>>, start: import('../../types/resources').RegionId | null = null): { lessonId: LessonId | null; reason: 'hints' | 'next' | 'enjoy' } {
   const hinted = practiceSuggestions(stats)[0];
   if (hinted) return { lessonId: hinted.id, reason: 'hints' };
-  const next = LESSONS.find((l) => !completed.includes(l.id) && isRegionOpen(l.region, [...completed]));
+  const next = LESSONS.find((l) => !completed.includes(l.id) && isRegionOpen(l.region, [...completed], start));
   if (next) return { lessonId: next.id, reason: 'next' };
   return { lessonId: null, reason: 'enjoy' };
 }

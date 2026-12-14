@@ -207,7 +207,7 @@ docs/             배포 안내
 - 일부만 이상하면(없는 가구, 음수, 방 밖 위치 등) 그 부분만 버리고 나머지는 살립니다 (`src/services/storage/sanitize.ts`).
 - **저장 데이터 모양을 바꿀 때:** `src/services/storage/gameSave.ts` 의 `SCHEMA_VERSION` 을 1 올리고,
   `MIGRATIONS` 에 옛 버전 → 새 버전 변환 방법을 추가합니다. 그래야 기존 사용자의 진행 상황이 유지됩니다.
-  (예: 버전 1 → 2 에서 벽 장식 `wallItems` 를 빈 목록으로, 버전 2 → 3 에서 도토리 장부 `ledger` 를 빈 목록으로 추가)
+  (예: 버전 1 → 2 에서 벽 장식 `wallItems` 를 빈 목록으로, 버전 2 → 3 에서 도토리 장부 `ledger` 를 빈 목록으로, 버전 3 → 4 에서 시작할 마을 `startRegion` 를 비움)
 
 ## 글꼴
 
