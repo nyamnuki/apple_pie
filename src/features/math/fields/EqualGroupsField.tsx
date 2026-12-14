@@ -51,7 +51,7 @@ export default function EqualGroupsField({
               )}
             </>
           );
-          const frame = `relative flex min-h-12 min-w-12 items-center justify-center rounded-2xl border-4 p-1.5 ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
+          const frame = `relative flex min-h-14 min-w-14 items-center justify-center rounded-2xl border-4 p-1.5 ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
           return mode === 'interactive' && n < 0 ? (
             <button key={g} type="button" onClick={() => pick(g)} aria-label={t('math.a11y.countBasket', { n: formatNumber(scene.size) })} className={`${frame} shadow-pop-sm transition-transform active:scale-95`}>
               {body}

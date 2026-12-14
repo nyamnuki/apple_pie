@@ -321,8 +321,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
         // 세로 화면: 단계 → 말풍선 → 장면 → 버튼 (위에서 아래로)
         // 높이가 낮은 가로 화면: 왼쪽에 장면, 오른쪽에 단계·말풍선·버튼
         <div className={leftHand
-          ? "grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
-          : "grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
+          ? "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
+          : "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
           <div className="flex items-center gap-2 [grid-area:progress]">
             <div className="min-w-0 flex-1">
               <StageProgress stage={state.stage} />
@@ -343,7 +343,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
-          <section ref={boardRef} data-play-board="" className="min-h-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field]">
+          <section ref={boardRef} data-play-board="" className="min-h-0 min-w-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field] max-[380px]:px-1">
             <PlayScale boardRef={boardRef} pieces={pieceCount(field.scene)}>
               {/* 도장 사슬은 맞힌 뒤에도 '다시 맞추기' 버튼이 장면에 남아 있어야 한다 */}
               {celebrate && field.scene.kind !== 'chain' ? (

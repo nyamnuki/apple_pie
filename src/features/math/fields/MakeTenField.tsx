@@ -14,13 +14,13 @@ export default function MakeTenField({ scene, mode, onDone }: { scene: Scene; mo
   const more = 10 - scene.have;
   const { picked, pick } = useSequence({ steps: more, mode, demoOrder: range(more), onDone });
   const { emoji, assetPath } = MATH_ITEMS[scene.item];
-  // 좁은 화면(320px)에서도 5칸이 한 줄에 들어가게 칸 크기를 줄인다
-  const cellSize = 'h-11 w-11 min-[400px]:h-14 min-[400px]:w-14';
+  // 5칸이 한 줄이다. 칸은 줄 너비에 맞추고, 좁은 화면에서도 48px보다 크게 (놀이판 여백을 줄여 약 52px).
+  const cellSize = 'aspect-square w-full';
   const icon = <AssetIcon path={assetPath} emoji={emoji} size={30} />;
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div role="group" aria-label={t('math.a11y.tenFrame')} className="grid grid-cols-5 gap-1 rounded-3xl bg-oak/30 p-1.5 ring-4 ring-oak/50 min-[400px]:gap-1.5 min-[400px]:p-2">
+    <div className="flex w-full min-w-0 flex-col items-center gap-4">
+      <div role="group" data-ten-frame="" aria-label={t('math.a11y.tenFrame')} className="grid w-full max-w-[min(22rem,100%)] grid-cols-5 gap-px rounded-3xl bg-oak/30 p-0 min-[400px]:gap-1.5 min-[400px]:p-2 min-[400px]:ring-4 min-[400px]:ring-oak/50">
         {range(10).map((cell) => {
           if (cell < scene.have)
             return (
