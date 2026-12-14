@@ -55,7 +55,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
   return (
     // 받은 것은 필요하면 스크롤되고, 다시 하기·공방 버튼은 화면 아래에 고정된다.
     // 높이가 낮은 가로 화면: 왼쪽 받은 것, 오른쪽 버튼.
-    <div className="flex min-h-0 flex-1 flex-col gap-3 text-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:items-stretch [@media(max-height:500px)]:gap-3">
+    <div className="flex min-h-0 flex-1 flex-col gap-3 text-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:items-stretch [@media(max-height:500px)]:gap-3 min-[800px]:grid min-[800px]:grid-cols-[minmax(0,1fr)_20rem] min-[800px]:items-center min-[800px]:gap-6">
       <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-3 overflow-y-auto [@media(max-height:500px)]:h-full [@media(max-height:500px)]:flex-none [@media(min-height:780px)]:flex-none [@media(min-height:780px)]:overflow-visible">
         <h2 className="sr-only">{t(cheer)}</h2>
         <GuideBubble
@@ -68,16 +68,14 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         {/* 그 판에 한 일에 맞는 칭찬 한마디 (과정). 짧은 칭찬과 겹치지 않게 따로. */}
         <p className="text-lg font-semibold text-wood">{t(praise)}</p>
 
-        <section aria-labelledby="reward-got" className="storybook-card w-full max-w-md rounded-3xl p-5">
+        <section aria-labelledby="reward-got" className="storybook-card h-fit w-full max-w-md self-center rounded-3xl px-4 py-3">
           <h3 id="reward-got" className="sr-only">
             {t('reward.youGot')}
           </h3>
-          <div className="mb-3 flex justify-center text-wood" aria-hidden="true">
-            <span className="reward-bag inline-flex">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <span className="reward-bag inline-flex text-wood" aria-hidden="true">
               <Backpack size={32} />
             </span>
-          </div>
-          <div className="flex flex-wrap justify-center gap-3">
             {bundleEntries(rewards).map(([id, n], i) => (
               <span key={id} className="reward-fly" style={{ animationDelay: `${i * 120}ms` }}>
                 <ResourceChip id={id} amount={n} prefix="+" size="lg" withName />

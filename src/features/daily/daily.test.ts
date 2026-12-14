@@ -46,6 +46,37 @@ describe('연속 기록', () => {
   });
 });
 
+describe('힌트와 오래 안 한 놀이를 먼저', () => {
+  const day = new Date(2026, 9, 26, 9);
+  const done = ['counting1', 'patterns1'] as const;
+  it('힌트를 많이 본 놀이를 고르고, 같은 날은 같다', () => {
+    const stats = {
+      counting1: { hints: 6, plays: 2, lastPlayed: '2026-10-26T08:00:00Z' },
+      patterns1: { hints: 0, plays: 4, lastPlayed: '2026-10-26T08:00:00Z' },
+    };
+    const a = dailyLesson(day, [...done], null, 'normal', () => 0, stats)!;
+    const b = dailyLesson(new Date(2026, 9, 26, 21), [...done], null, 'normal', () => 0, stats)!;
+    expect(a.id).toBe('counting1');
+    expect(b).toEqual(a);
+  });
+
+  it('힌트가 비슷하면 오래 안 한 놀이를 고른다', () => {
+    const stats = {
+      counting1: { hints: 0, plays: 2, lastPlayed: '2026-10-26T08:00:00Z' },
+      patterns1: { hints: 0, plays: 2, lastPlayed: '2026-09-01T08:00:00Z' },
+    };
+    expect(dailyLesson(day, [...done], null, 'normal', () => 0, stats)!.id).toBe('patterns1');
+  });
+
+  it('오늘 기억해 둔 놀이는 점수가 달라도 바뀌지 않는다', () => {
+    const stats = {
+      counting1: { hints: 9, plays: 2, lastPlayed: '2026-10-26T08:00:00Z' },
+      patterns1: { hints: 0, plays: 1, lastPlayed: '2026-10-26T08:00:00Z' },
+    };
+    expect(dailyLesson(day, [...done], 'patterns1', 'normal', () => 0, stats)!.id).toBe('patterns1');
+  });
+});
+
 describe('오늘 보여 준 놀이는 그날 그대로', () => {
   it('놀이를 더 끝내도 기억해 둔 놀이로 같은 문제, 기억한 놀이가 없으면 새로 고른다', () => {
     const day = new Date(2026, 9, 26, 9);

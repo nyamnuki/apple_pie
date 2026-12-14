@@ -88,7 +88,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
   // 최근에 낸 문제 (도전 단계가 바뀌어도 같은 문제를 다시 내지 않게. 판을 시작할 때 정한다)
   const recentNow = game.lessonStats[lessonId]?.recent;
   const [recent, setRecent] = useState(recentNow);
-  const { play, mathLevel } = useSound();
+  const { play, mathLevel, textSize, leftHand } = useSound();
   const lesson = useMemo(() => lessonForPlay(getLesson(lessonId), playNo, mathLevel, boost, recent), [lessonId, playNo, mathLevel, boost, recent]);
   // 이번에 받은 보상 (보상 화면에 보여준다)
   const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; regionComplete: boolean; levelUp: number | null; firstTown: boolean } | null>(null);
@@ -320,7 +320,9 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
       ) : (
         // 세로 화면: 단계 → 말풍선 → 장면 → 버튼 (위에서 아래로)
         // 높이가 낮은 가로 화면: 왼쪽에 장면, 오른쪽에 단계·말풍선·버튼
-        <div className="grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']">
+        <div className={leftHand
+          ? "grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
+          : "grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
           <div className="flex items-center gap-2 [grid-area:progress]">
             <div className="min-w-0 flex-1">
               <StageProgress stage={state.stage} />
@@ -337,7 +339,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
             )}
           </div>
           <div className="[grid-area:guide]">
-            <GuideBubble text={guide} say={guideSay} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} />
+            <GuideBubble text={guide} say={guideSay} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}

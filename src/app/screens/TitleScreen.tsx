@@ -25,7 +25,7 @@ interface Props {
 export default function TitleScreen({ onStart, onSettings, notice, onCloseNotice, onContinue, onParent }: Props) {
   const { t, formatNumber } = useI18n();
   const { game } = useGame();
-  const { breakMinutes, bigText } = useSound();
+  const { breakMinutes, textSize } = useSound();
   const last = lastLesson(game.lessonStats);
   // 이어서 하기(와 큰 글씨)가 있으면 iPhone SE 세로(667)에서 쉬어 가기가 화면 밖으로 밀린다.
   const crowded = Boolean(onContinue && last);
@@ -81,7 +81,7 @@ export default function TitleScreen({ onStart, onSettings, notice, onCloseNotice
         {restState}
       </button>
 
-      <p className={`relative mx-auto mt-2 rounded-full bg-cream/85 px-4 py-1 text-center text-sm text-bark [@media(max-height:500px)]:hidden ${crowded && bigText ? '[@media(max-height:740px)]:hidden' : ''}`}>{t('app.promise')}</p>
+      <p className={`relative mx-auto mt-2 rounded-full bg-cream/85 px-4 py-1 text-center text-sm text-bark [@media(max-height:500px)]:hidden ${crowded && textSize !== 'normal' ? '[@media(max-height:740px)]:hidden' : ''}`}>{t('app.promise')}</p>
     </AppShell>
   );
 }

@@ -18,6 +18,7 @@ import { bundleEntries, canAfford, lockedRegionOf } from '../../utils/bundles';
 import { isRegionOpen } from '../../utils/regions';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
+import { useReduceMotion } from '../../services/audio/reduceMotion';
 import type { FurnitureCategory } from '../../types/furniture';
 
 // 아이가 고르기 쉬운 순서. 레시피가 있는 종류만 탭으로 보여 준다.
@@ -28,6 +29,7 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
   const { t, tKey, formatNumber } = useI18n();
   const { game, dispatch } = useGame();
   const { play } = useSound();
+  const reduceMotion = useReduceMotion();
   const [made, setMade] = useState<string | null>(null); // 방금 만든 가구
   const [picked, setPicked] = useState<FurnitureCategory | null>(null);
   const recipes = FURNITURE.filter((f) => f.unlockCondition.type === 'recipe');
@@ -44,9 +46,8 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
   const madeRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!made) return;
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    madeRef.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-  }, [made]);
+    madeRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }, [made, reduceMotion]);
 
   return (
     <AppShell background="bg-gradient-to-b from-apricot/50 via-cream to-moss">

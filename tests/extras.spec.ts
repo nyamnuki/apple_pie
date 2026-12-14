@@ -254,8 +254,7 @@ test('큰 글씨: 켜면 글자가 커지고 다시 열어도 유지된다', asy
   const rootSize = () => page.evaluate(() => getComputedStyle(document.documentElement).fontSize);
   expect(await rootSize()).toBe('16px');
   await page.getByRole('button', { name: 'Open settings' }).click();
-  await page.getByRole('switch', { name: /Bigger text/ }).click();
-  await expect(page.getByText('Text is bigger')).toBeVisible();
+  await page.getByRole('radio', { name: 'A bit bigger' }).click();
   expect(await rootSize()).toBe('18px');
   await page.reload();
   expect(await rootSize()).toBe('18px');

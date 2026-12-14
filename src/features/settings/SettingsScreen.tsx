@@ -1,4 +1,4 @@
-import { Languages, Save, Lock, Volume2, VolumeX, Music, MessageCircle, BookOpen, Clock } from '../../components/icons';
+import { Languages, Save, Lock, Volume2, VolumeX, Music, MessageCircle, BookOpen, Clock, Move } from '../../components/icons';
 import { speak, setSlowSpeech } from '../../services/speech/speech';
 import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
@@ -9,12 +9,13 @@ import { useI18n } from '../../i18n';
 import { readSavedAt } from '../../services/storage/gameSave';
 import { useSound } from '../../services/audio/SoundProvider';
 import { SOUNDS } from '../../services/audio/sound';
+import type { TextSize } from '../../services/audio/settings';
 
 // 설정 화면: 언어 선택, 효과음·배경 음악 켜기/끄기, 저장 상태 안내, 어른 전용 설정으로 가는 버튼
 export default function SettingsScreen({ onBack, onParent, canSave }: { onBack: () => void; onParent: () => void; canSave: boolean }) {
   const { t, formatDateTime, locale } = useI18n();
   const savedAt = canSave ? readSavedAt() : null;
-  const { soundOn, setSoundOn, musicOn, setMusicOn, voiceOn, setVoiceOn, bigText, setBigText, slowVoice, setSlowVoice } = useSound();
+  const { soundOn, setSoundOn, musicOn, setMusicOn, voiceOn, setVoiceOn, textSize, setTextSize, reduceMotion, setReduceMotion, leftHand, setLeftHand, slowVoice, setSlowVoice } = useSound();
   return (
     <AppShell>
       <ScreenHeader title={t('settings.title')} onBack={onBack} />
@@ -71,14 +72,44 @@ export default function SettingsScreen({ onBack, onParent, canSave }: { onBack: 
           speak(t(!slowVoice ? 'settings.slowVoiceOn' : 'settings.slowVoiceOff'), locale); // 바뀐 빠르기로 들려준다
         }}
       />
+      <section aria-labelledby="text-heading" className="rounded-[2rem] border-2 border-bark/10 bg-moss/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]">
+        <h2 id="text-heading" className="mb-1 flex items-center gap-2 text-2xl font-bold">
+          <BookOpen size={28} aria-hidden />
+          {t('settings.textSize')}
+        </h2>
+        <p className="mb-3 text-lg text-bark/85">{t('settings.textHint')}</p>
+        <div role="radiogroup" aria-labelledby="text-heading" className="grid grid-cols-3 gap-2">
+          {(['normal', 'large', 'xlarge'] as const satisfies readonly TextSize[]).map((size) => (
+            <button
+              key={size}
+              type="button"
+              role="radio"
+              aria-checked={textSize === size}
+              onClick={() => setTextSize(size)}
+              className={`min-h-[56px] rounded-3xl border-4 px-2 text-lg font-bold ${textSize === size ? 'border-wood bg-apricot' : 'border-transparent bg-cream'}`}
+            >
+              {t(size === 'normal' ? 'settings.textNormal' : size === 'large' ? 'settings.textLarge' : 'settings.textXLarge')}
+            </button>
+          ))}
+        </div>
+      </section>
       <SettingSwitch
-        id="text-heading"
-        title={t('settings.bigText')}
-        icon={<BookOpen size={28} aria-hidden />}
-        on={bigText}
-        onLabel={t('settings.bigTextOn')}
-        offLabel={t('settings.bigTextOff')}
-        onToggle={() => setBigText(!bigText)}
+        id="motion-heading"
+        title={t('settings.reduceMotion')}
+        icon={<Move size={28} aria-hidden />}
+        on={reduceMotion}
+        onLabel={t('settings.reduceMotionOn')}
+        offLabel={t('settings.reduceMotionOff')}
+        onToggle={() => setReduceMotion(!reduceMotion)}
+      />
+      <SettingSwitch
+        id="hand-heading"
+        title={t('settings.leftHand')}
+        icon={<Move size={28} aria-hidden />}
+        on={leftHand}
+        onLabel={t('settings.leftHandOn')}
+        offLabel={t('settings.leftHandOff')}
+        onToggle={() => setLeftHand(!leftHand)}
       />
 
       <section aria-labelledby="save-heading" className="selectable mt-4 rounded-[2rem] border-2 border-bark/10 bg-moss/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]">

@@ -9,12 +9,14 @@ import type { LedgerBlock } from '../../ledger/stamp';
 import type { FieldMode } from './useSequence';
 import type { MathScene } from '../../../types/math';
 import { useChainDemo } from './chainDemo';
+import { useReduceMotion } from '../../../services/audio/reduceMotion';
 
 type Scene = Extract<MathScene, { kind: 'chain' }>;
 
 // 연습 사슬. 빨간 점선은 맞지 않는 도장만. 상자는 사라지지 않는다.
 export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode: FieldMode; onDone?: () => void }) {
   const { t } = useI18n();
+  const reduceMotion = useReduceMotion();
   const demo = useChainDemo();
   const base = practiceChain(scene.boxes);
   const blocks = demo?.current ?? base;
@@ -29,14 +31,14 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
   const reported = useRef(false);
   useEffect(() => {
     if (mode !== 'demo' || reported.current) return;
-    const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = reduceMotion;
     const timer = window.setTimeout(() => {
       if (reported.current) return;
       reported.current = true;
       onDoneRef.current?.();
     }, reduce ? 0 : 500);
     return () => window.clearTimeout(timer);
-  }, [mode]);
+  }, [mode, reduceMotion]);
 
   const swap = (index: number) => {
     if (demo) demo.swap(index);
