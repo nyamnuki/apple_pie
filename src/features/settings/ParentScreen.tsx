@@ -12,9 +12,11 @@ import BackupSection from './BackupSection';
 import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import { practiceSuggestions, skippedLessons } from './practice';
+import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
 import { useSound } from '../../services/audio/SoundProvider';
-import { useI18n } from '../../i18n';
+import { useI18n, type TranslationKey } from '../../i18n';
+import type { SkillId } from './skills';
 
 // 부모 설정: 개인정보 안내, 진행 요약, 진행 상황 지우기 (언어 설정은 그대로 둔다)
 export default function ParentScreen({ onBack }: { onBack: () => void }) {
@@ -33,6 +35,9 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
 
   const practice = practiceSuggestions(game.lessonStats);
   const skipped = skippedLessons(game.completedLessons);
+  const skills = skillMap(game.completedLessons, game.lessonStats);
+  const week = weeklySuggestion(game.completedLessons, game.lessonStats);
+  const skillKey = (id: SkillId): TranslationKey => `parent.skills.${id}` as TranslationKey;
   const card = 'rounded-[2rem] border-2 border-bark/10 bg-moss/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]';
   const heading = 'mb-2 flex items-center gap-2 text-2xl font-bold';
 
@@ -41,6 +46,23 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
       <ScreenHeader title={t('parent.title')} onBack={onBack} />
       {/* 어른용 안내 화면: 글을 복사할 수 있게 글자 선택을 허용한다 (버튼은 그대로) */}
       <div className="selectable flex flex-col gap-4 pb-4">
+        <section aria-labelledby="skills-h" className={card}>
+          <h2 id="skills-h" className={heading}>
+            {t('parent.skillsTitle')}
+          </h2>
+          <p data-skill-map className="text-lg leading-relaxed">
+            {skills.map((s, i) => (
+              <span key={s.id}>
+                {i > 0 ? ' · ' : ''}
+                {t(skillKey(s.id))} {s.status === 'done' ? '✓' : t(s.status === 'practicing' ? 'parent.skillPractice' : 'parent.skillLater')}
+              </span>
+            ))}
+          </p>
+          <h3 className="mb-1 mt-3 text-xl font-bold">{t('parent.weekSuggestTitle')}</h3>
+          <p data-week-suggest className="text-lg font-bold">{week.lessonId ? t(lessonKey(week.lessonId, 'title')) : t('parent.weekSuggestEnjoy')}</p>
+          {week.reason !== 'enjoy' && <p className="text-lg">{t(week.reason === 'hints' ? 'parent.weekSuggestHints' : 'parent.weekSuggestNext')}</p>}
+        </section>
+
         {/* 수의 크기: 아이 첫 화면에서 옮김. 처음 값은 보통. */}
         <section aria-labelledby="level-h" className={card}>
           <h2 id="level-h" className={heading}>
@@ -68,22 +90,6 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
               <span className="h-7 w-7 rounded-full bg-cream shadow-pop-sm" />
             </span>
           </button>
-        </section>
-
-        <section aria-labelledby="privacy-h" className={card}>
-          <h2 id="privacy-h" className={heading}>
-            <ShieldCheck size={28} aria-hidden />
-            {t('parent.privacyTitle')}
-          </h2>
-          <p className="text-lg">{t('parent.privacyBody')}</p>
-        </section>
-
-        <section aria-labelledby="ledger-h" className={card}>
-          <h2 id="ledger-h" className={heading}>
-            <Chest size={28} aria-hidden />
-            {t('parent.ledgerTitle')}
-          </h2>
-          <p className="text-lg">{t('parent.ledgerBody')}</p>
         </section>
 
         <section aria-labelledby="progress-h" className={card}>
@@ -157,6 +163,22 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
             </div>
           ))}
         </section>
+
+        <details className={card}>
+          <summary className={`${heading} cursor-pointer`}>
+            <ShieldCheck size={28} aria-hidden />
+            {t('parent.privacyTitle')}
+          </summary>
+          <p className="text-lg">{t('parent.privacyBody')}</p>
+        </details>
+
+        <details className={card}>
+          <summary className={`${heading} cursor-pointer`}>
+            <Chest size={28} aria-hidden />
+            {t('parent.ledgerTitle')}
+          </summary>
+          <p className="text-lg">{t('parent.ledgerBody')}</p>
+        </details>
 
         {/* 쉬어 가기 알림 */}
         <section aria-labelledby="break-h" className={card}>
