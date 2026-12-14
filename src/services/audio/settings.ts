@@ -11,6 +11,7 @@ export interface Settings {
   slowVoice: boolean;
   reduceMotion: boolean; // 앱에서 움직임 줄이기. 기기 설정과 같이 보면 된다
   leftHand: boolean; // 가로 화면에서 놀이판을 오른쪽으로
+  easyRead: boolean; // 영어 화면만 읽기 쉬운 글씨. 한국어는 나눔스퀘어라운드
   breakMinutes: 0 | 15 | 20 | 30;
   mathLevel: Level;
 }
@@ -33,6 +34,7 @@ export function parseSettings(raw: unknown): Settings {
     slowVoice: o.slowVoice === true,
     reduceMotion: o.reduceMotion === true,
     leftHand: o.leftHand === true,
+    easyRead: o.easyRead === true,
     breakMinutes,
     mathLevel: o.mathLevel === 'hard' ? 'hard' : 'normal',
   };

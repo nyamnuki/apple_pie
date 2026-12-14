@@ -213,7 +213,8 @@ docs/             배포 안내
 
 - 영문: 제목·버튼 Fraunces, 본문 Nunito. 한글: 나눔스퀘어라운드 (제목 ExtraBold 800, 버튼·숫자 Bold 700, 본문 Regular 400). 모두 SIL OFL 1.1 (`src/assets/fonts/OFL-*.txt`).
 - 나눔스퀘어라운드 원본은 네이버가 배포하는 글꼴이다. 저작권 2017 NAVER Corporation, 디자인 산돌커뮤니케이션, 라이선스 SIL OFL 1.1, 예약된 이름 NanumSquareRound · 나눔스퀘어라운드. 받는 곳: [네이버 글꼴 모음](https://hangeul.naver.com/font)의 '나눔 글꼴 전체 내려받기' (`https://hangeul.naver.com/hangeul_static/webfont/zips/nanum-all_new.zip` 안의 `나눔스퀘어라운드/NanumFontSetup_TTF_SQUARE_ROUND/NanumSquareRoundR.ttf`, `B`, `EB`). 라이선스 원문은 `src/assets/fonts/OFL-nanumsquareround.txt`.
-- 앱 글에 쓰는 글자만 남긴 파일을 앱 안에 넣습니다. 나눔스퀘어라운드 세 굵기 합계는 약 160KB이고, 영문 글꼴까지 넣으면 약 220KB입니다. 원본은 굵기마다 약 1MB라서 그대로 넣지 않습니다. '손' 글자를 더해도 세 굵기 합은 166KB로, 같은 크기 한도 안이다.
+- 앱 글에 쓰는 글자만 남긴 파일을 앱 안에 넣습니다. 나눔스퀘어라운드 세 굵기 합계는 약 166KB이고, 영문 글꼴까지 넣으면 약 240KB입니다. 원본은 굵기마다 약 1MB라서 그대로 넣지 않습니다.
+- 영어 화면만 고를 수 있는 읽기 쉬운 글씨: Atkinson Hyperlegible (Braille Institute, 2020, SIL OFL 1.1, `src/assets/fonts/OFL-atkinson.txt`). 굵기 400과 700만 넣었고 woff2 합계는 약 21KB다. 어른 설정에서 켜며, 처음에는 꺼져 있다. 한국어 화면은 나눔스퀘어라운드를 그대로 쓴다.
 - 언어 파일에 새 한글 글자가 생기면 `src/i18n/fontGlyphs.test.ts` 가 실패하며 알려 줍니다. 그때 다시 만듭니다:
   ```bash
   pip install fonttools brotli

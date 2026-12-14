@@ -20,7 +20,7 @@ import { useI18n } from '../../i18n';
 export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const { t, tKey, formatNumber, formatDateTime } = useI18n();
   const { game, dispatch } = useGame();
-  const { breakMinutes, setBreakMinutes } = useSound();
+  const { breakMinutes, setBreakMinutes, easyRead, setEasyRead } = useSound();
   const { dispatch: roomDispatch } = useRoom();
   const [step, setStep] = useState<'idle' | 'confirm' | 'done'>('idle');
   const furnitureCount = Object.values(game.furniture).reduce((a, b) => a + b, 0);
@@ -48,6 +48,26 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
           </h2>
           <p className="mb-3 text-lg">{t('level.hint')}</p>
           <LevelPicker />
+        </section>
+
+        <section aria-labelledby="easy-h" className={card}>
+          <h2 id="easy-h" className={heading}>
+            {t('parent.easyRead')}
+          </h2>
+          <p className="mb-3 text-lg">{t('parent.easyReadHint')}</p>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={easyRead}
+            aria-labelledby="easy-h"
+            onClick={() => setEasyRead(!easyRead)}
+            className={`flex min-h-[56px] w-full items-center justify-between gap-3 rounded-3xl border-4 px-5 text-xl font-bold ${easyRead ? 'border-wood bg-apricot' : 'border-transparent bg-cream'}`}
+          >
+            <span className="min-w-0 flex-1 text-left leading-tight">{easyRead ? t('parent.easyReadOn') : t('parent.easyReadOff')}</span>
+            <span className={`flex h-9 w-16 shrink-0 items-center rounded-full p-1 ${easyRead ? 'justify-end bg-wood' : 'justify-start bg-bark/30'}`} aria-hidden="true">
+              <span className="h-7 w-7 rounded-full bg-cream shadow-pop-sm" />
+            </span>
+          </button>
         </section>
 
         <section aria-labelledby="privacy-h" className={card}>

@@ -17,8 +17,15 @@ describe('설정 저장 옮기기', () => {
     const s = parseSettings({ sound: false, bigText: true });
     expect(s.reduceMotion).toBe(false);
     expect(s.leftHand).toBe(false);
+    expect(s.easyRead).toBe(false);
     expect(s.sound).toBe(false);
     expect(s.textSize).toBe('large');
+  });
+
+  it('읽기 쉬운 글씨는 없으면 꺼짐이고, 켜 둔 값은 유지한다', () => {
+    expect(parseSettings({}).easyRead).toBe(false);
+    expect(parseSettings({ easyRead: true }).easyRead).toBe(true);
+    expect(parseSettings({ easyRead: 'yes' }).easyRead).toBe(false);
   });
 
   it('망가진 값은 처음 값으로', () => {

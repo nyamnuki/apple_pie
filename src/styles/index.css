@@ -37,6 +37,19 @@
   font-weight: 800;
   font-display: swap;
 }
+/* 영어 화면의 읽기 쉬운 글씨 (Atkinson Hyperlegible, OFL). 어른 설정이 켜져 있을 때만. 한국어는 아래 규칙이 그대로다. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('../assets/fonts/atkinson-400.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('../assets/fonts/atkinson-700.woff2') format('woff2');
+  font-weight: 700 800;
+  font-display: swap;
+}
 
 /* ===== 색상 팔레트 (CSS 변수) =====
    색을 바꾸려면 여기 숫자만 고치면 된다. 값은 "R G B" 형식.
@@ -199,6 +212,13 @@ html[lang='ko'] h3 {
 html[lang='ko'] button {
   font-family: 'NanumSquareRound', 'Fraunces', sans-serif;
   font-weight: 700;
+}
+html[data-easy-read]:not([lang='ko']) body,
+html[data-easy-read]:not([lang='ko']) h1,
+html[data-easy-read]:not([lang='ko']) h2,
+html[data-easy-read]:not([lang='ko']) h3,
+html[data-easy-read]:not([lang='ko']) button {
+  font-family: 'Atkinson Hyperlegible', sans-serif;
 }
 
 /* 지도에서 지금 할 마을: 가만히 있어도 보이는 테두리, 움직임을 허용하면 살며시 숨 쉰다 */
