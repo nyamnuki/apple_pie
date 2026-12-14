@@ -38,12 +38,13 @@ describe('세는 수와 안내 문장', () => {
     };
     const { speak, speakNumber } = await import('./speech');
     speak('Tap each apple', 'en');
-    speakNumber(1, 'en');
-    speakNumber(2, 'en');
-    expect(log).toEqual(['cancel', 'Tap each apple', 'One.', 'Two.']); // 문장 뒤에 이어서
+    // 1~100 은 녹음이 있어 녹음으로 읽는다. 기기 목소리로 읽는 길은 녹음 없는 수(101~)로 확인한다.
+    speakNumber(101, 'en');
+    speakNumber(102, 'en');
+    expect(log).toEqual(['cancel', 'Tap each apple', '101', '102']); // 문장 뒤에 이어서
     queue[0].onend?.(); // 문장이 끝남
-    speakNumber(3, 'en');
-    expect(log.slice(-2)).toEqual(['cancel', 'Three.']); // 이제는 앞의 수를 끊고 바로
+    speakNumber(103, 'en');
+    expect(log.slice(-2)).toEqual(['cancel', '103']); // 이제는 앞의 수를 끊고 바로
     delete g.window;
     delete g.SpeechSynthesisUtterance;
   });
