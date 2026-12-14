@@ -1,21 +1,24 @@
 import { useEffect } from 'react';
 import { Volume2 } from '../../components/icons';
+import { useGame } from '../../app/GameProvider';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
 import { speak, stopSpeaking } from '../../services/speech/speech';
 import { useCanSpeak } from '../../services/speech/useCanSpeak';
-import StampMark from './StampMark';
+import Necklace from './Necklace';
 import TreasureChest from './TreasureChest';
-import { GENESIS_STAMP, type LedgerBlock } from './stamp';
+import { necklaceOf, type LedgerBlock } from './necklace';
 
-// 보상 화면: 새 보물 상자가 사슬 끝에 살며시 붙는다. 앞 도장을 달고 온다.
-// 움직임 줄이기에서는 붙은 모습만 바로 보여 준다 (tailwind motion-reduce + 전역 CSS).
+// 보상 화면: 새 보물 상자가 오고, 앞 상자의 목걸이 끝에 이번 재료 구슬 하나가 꿰어진다.
+// 움직임 줄이기에서는 꿰어진 모습만 바로 보여 준다 (tailwind motion-reduce + 전역 CSS).
 export default function ChainAttach({ block }: { block: LedgerBlock }) {
   const { t, formatNumber, locale } = useI18n();
+  const { game } = useGame();
   const { voiceOn, interacted } = useSound();
   const speakable = useCanSpeak(locale);
   const line = t('ledger.joined');
-  const fromSeed = block.prevStamp === GENESIS_STAMP;
+  const position = game.ledger.indexOf(block) + 1;
+  const beads = position > 0 ? necklaceOf(game.ledger, position) : [block.bead];
 
   useEffect(() => {
     if (speakable && voiceOn && interacted) speak(line, locale);
@@ -24,22 +27,11 @@ export default function ChainAttach({ block }: { block: LedgerBlock }) {
 
   return (
     <section data-chain-attach aria-label={line} className="storybook-card w-full max-w-md rounded-3xl p-4">
-      <p className="text-base font-bold text-wood">{t('ledger.solveToOpen')}</p>
-      <div className="mt-2 flex flex-wrap items-end justify-center gap-2 px-2">
-        <StampMark stamp={block.prevStamp} caption={fromSeed ? t('ledger.seed') : t('ledger.prevStamp')} size={72} />
-        <svg viewBox="0 0 44 18" width="44" height="18" aria-hidden="true" className="mb-7 shrink-0">
-          <g fill="#C49262" stroke="#8F613C" strokeWidth="1.6">
-            <circle cx="7" cy="9" r="5" />
-            <circle cx="22" cy="9" r="5" />
-            <circle cx="37" cy="9" r="5" />
-          </g>
-        </svg>
-        <div className="animate-join motion-reduce:animate-none">
-          <TreasureChest stamp={block.stamp} carried={block.prevStamp} size={104} />
-          <p className="sr-only">{t('ledger.carried')}</p>
-        </div>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <TreasureChest n={formatNumber(block.index)} size={72} />
+        <Necklace beads={beads} size={30} max={7} fresh />
       </div>
-      <div className="mt-1 flex items-center justify-center gap-2">
+      <div className="mt-2 flex items-center justify-center gap-2">
         <p role="status" className="text-lg font-bold">
           {line} <span className="sr-only">{t('ledger.boxNumber', { n: formatNumber(block.index) })}</span>
         </p>

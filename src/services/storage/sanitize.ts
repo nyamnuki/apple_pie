@@ -3,7 +3,7 @@ import { RESOURCES } from '../../data/resources/resources';
 import { LESSONS } from '../../data/math/lessons';
 import { getSticker } from '../../data/stickers/stickers';
 import { PLAY_DAYS_KEPT, createInitialGameState, type GameState } from '../../app/gameState';
-import { isStamp, LEDGER_KEPT, type LedgerBlock } from '../../features/ledger/stamp';
+import { expectedBead, isBead, LEDGER_KEPT, type LedgerBlock } from '../../features/ledger/necklace';
 import { DEFAULT_LAYOUT } from '../../features/room/roomState';
 import { canPlace, canPlaceWall } from '../../features/room/placement';
 import { isTint } from '../../features/room/tints';
@@ -85,8 +85,9 @@ export function sanitizeGame(raw: unknown): GameState {
     if (n > 0) playDays[day] = n;
   }
 
-  // 도토리 장부 (예전 저장본에는 없다). 모양이 깨진 칸만 버리고, 도장이 어긋난 상자는 남긴다.
-  // (앞 상자를 바꾸면 도장이 안 맞는 모습을 나중에 보여 주어야 하므로, 여기서 다시 계산해 고치지 않는다.)
+  // 보물 상자 (예전 저장본에는 없다). 모양이 깨진 칸만 버리고, 구슬이 재료와 어긋난 상자는 남긴다.
+  // (앞 상자를 바꾸면 목걸이가 안 맞는 모습을 나중에 보여 주어야 하므로, 있는 구슬은 다시 계산해 고치지 않는다.)
+  // 구슬이 없는 칸(버전 5 전의 도장 저장본)만 받은 재료로 구슬을 꿴다: gameSave.ts 의 4 → 5 이전.
   const ledger: LedgerBlock[] = [];
   if (Array.isArray(raw.ledger)) {
     for (const item of raw.ledger) {
@@ -94,15 +95,17 @@ export function sanitizeGame(raw: unknown): GameState {
       const index = toCount(item.index);
       if (index < 1 || typeof item.date !== 'string' || !DATE_KEY.test(item.date)) continue;
       if (typeof item.lessonId !== 'string' || !knownLessons.has(item.lessonId)) continue;
-      if (typeof item.prevStamp !== 'string' || !isStamp(item.prevStamp) || typeof item.stamp !== 'string' || !isStamp(item.stamp)) continue;
       const rawMat = isObject(item.materials) ? item.materials : {};
       const materials: ResourceBundle = {};
       for (const r of RESOURCES) {
         const n = toCount(rawMat[r.id]);
         if (n > 0) materials[r.id] = n;
       }
-      ledger.push({ index, date: item.date, lessonId: item.lessonId as LessonId, materials, prevStamp: item.prevStamp, stamp: item.stamp });
-      if (ledger.length >= LEDGER_KEPT) break; // 사슬의 시작을 남긴다
+      const lessonId = item.lessonId as LessonId;
+      if (item.bead !== undefined && !isBead(item.bead)) continue;
+      const bead = isBead(item.bead) ? item.bead : expectedBead({ materials, lessonId });
+      ledger.push({ index, date: item.date, lessonId, materials, bead });
+      if (ledger.length >= LEDGER_KEPT) break; // 목걸이의 시작을 남긴다
     }
   }
 

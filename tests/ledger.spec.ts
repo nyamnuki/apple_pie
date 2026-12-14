@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startApp, seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
-import { GENESIS_STAMP, nextLedgerBlock, type LedgerBlock } from '../src/features/ledger/stamp';
+import { nextLedgerBlock, type LedgerBlock } from '../src/features/ledger/necklace';
 
 function sampleLedger(): LedgerBlock[] {
   let blocks: LedgerBlock[] = [];
@@ -16,7 +16,7 @@ function saveWith(ledger: LedgerBlock[]) {
     resources: { acorn: 5, apple: 1, goldenAcorn: 1, glowBranch: 2, moonDew: 1 },
     completedLessons: ['counting1', 'addition1', 'patterns1'],
   });
-  return { ...base, schemaVersion: 3, game: { ...base.game, ledger } };
+  return { ...base, schemaVersion: 5, game: { ...base.game, ledger } };
 }
 
 async function fits(page: Page, where: string) {
@@ -42,33 +42,29 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${dir}/${name}.png`, animations: 'disabled' });
 }
 
-test('도토리 장부: 있는 상자만 날짜별 사슬로 보여주고, 휴대폰·아이패드에서 넘치지 않는다', async ({ page, context }) => {
+test('보물 상자: 있는 상자만 날짜별로 보여주고, 목걸이는 상자마다 구슬이 하나씩 늘며, 휴대폰·아이패드에서 넘치지 않는다', async ({ page, context }) => {
   test.setTimeout(90_000);
   await seed(context, { save: saveWith(sampleLedger()) });
   await page.goto('/');
   await startApp(page);
-  await page.getByRole('button', { name: 'Acorn Ledger' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Acorn Chain Ledger');
+  await page.getByRole('button', { name: 'Treasure Boxes' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Treasure Boxes');
   await expect(page.getByText('Treasure boxes: 3')).toBeVisible();
   await expect(page.locator('[data-ledger-date]')).toHaveCount(2);
   await expect(page.locator('[data-ledger-date="2026-10-26"] [data-ledger-block]')).toHaveCount(2);
   await expect(page.locator('[data-ledger-date="2026-10-27"] [data-ledger-block]')).toHaveCount(1);
   const first = page.locator('[data-ledger-block="1"]');
-  await expect(first).toContainText('Box number 1');
-  await expect(first).toContainText('Treasure box block');
-  await expect(first).toContainText('Counting Apples');
-  await expect(first).toContainText('Starting stamp');
-  await expect(first).toContainText('Box stamp');
+  await expect(first).toHaveAttribute('aria-label', 'Box 1');
   await expect(first.getByRole('img', { name: 'Acorn 3' })).toBeVisible();
   await expect(first.getByRole('img', { name: 'Sweet Apple 1' })).toBeVisible();
-  await expect(page.locator('[data-ledger-block="2"]')).toContainText('Adding More');
-  await expect(page.locator('[data-ledger-block="2"]')).toContainText('Previous stamp');
-  await expect(page.locator('[data-ledger-block="3"]')).toContainText('What Comes Next?');
   await expect(page.locator('[data-ledger-block="3"]').getByRole('img', { name: 'Glow Branch 2' })).toBeVisible();
-  await expect(page.locator(`[data-stamp="${GENESIS_STAMP}"]`).first()).toBeVisible();
+  // 구슬은 상자에서 가장 많이 받은 재료 하나. 목걸이는 앞 상자 구슬을 이어 받는다
+  await expect(first.locator('[data-necklace]')).toHaveAttribute('data-necklace', 'acorn');
+  await expect(page.locator('[data-ledger-block="2"] [data-necklace]')).toHaveAttribute('data-necklace', 'acorn,acorn');
+  await expect(page.locator('[data-ledger-block="3"] [data-necklace]')).toHaveAttribute('data-necklace', 'acorn,acorn,glowBranch');
   const kid = await page.locator('main').innerText();
   expect(kid.toLowerCase()).not.toContain('blockchain');
-  expect(kid).not.toContain('블록체인');
+  expect(kid.toLowerCase()).not.toMatch(/ledger|stamp|chain/);
 
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   const serious = axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id);
@@ -81,15 +77,15 @@ test('도토리 장부: 있는 상자만 날짜별 사슬로 보여주고, 휴�
   await fits(page, 'ipad');
   await shot(page, 'ledger_ipad');
 
-  // 가방에서도 같은 장부로 들어간다
+  // 가방에서도 같은 화면으로 들어간다
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Go back' }).click();
   await page.getByRole('button', { name: 'My Bag' }).click();
-  await page.getByRole('button', { name: 'Acorn Ledger' }).click();
-  await expect(page.locator('[data-ledger-block="3"]')).toContainText('Box number 3');
+  await page.getByRole('button', { name: 'Treasure Boxes' }).click();
+  await expect(page.locator('[data-ledger-block="3"]')).toHaveAttribute('aria-label', 'Box 3');
 });
 
-test('보상 화면에서 새 보물 상자가 앞 도장을 달고 사슬 끝에 붙는다', async ({ page, context }) => {
+test('보상 화면에서 새 보물 상자가 오고, 목걸이에 구슬 하나가 더 달린다', async ({ page, context }) => {
   test.setTimeout(90_000);
   await seed(context, { save: makeSave() });
   await page.goto('/');
@@ -99,12 +95,8 @@ test('보상 화면에서 새 보물 상자가 앞 도장을 달고 사슬 끝�
   await playCountingApples(page);
   const chain = page.locator('[data-chain-attach]');
   await expect(chain).toBeVisible();
-  await expect(chain).toContainText('Solve to open the box');
-  await expect(chain).toContainText('A new treasure box joined the chain!');
-  await expect(chain).toContainText('Starting stamp');
-  const stamps = await chain.locator('[data-stamp]').evaluateAll((els) => els.map((e) => e.getAttribute('data-stamp')));
-  expect(stamps).toContain(GENESIS_STAMP);
-  expect(stamps.some((s) => s && s !== GENESIS_STAMP)).toBe(true);
+  await expect(chain).toContainText('A new box! One more bead on the necklace.');
+  await expect(chain.locator('[data-necklace]')).toHaveAttribute('data-necklace', 'acorn');
   expect((await page.locator('main').innerText()).toLowerCase()).not.toContain('blockchain');
 
   if (process.env.SHOT_DIR) {
@@ -121,11 +113,11 @@ test('보상 화면에서 새 보물 상자가 앞 도장을 달고 사슬 끝�
 
   await expect.poll(async () => (await readSave(page))?.game?.ledger?.length ?? 0).toBe(1);
   const save = await readSave(page);
-  expect(save.schemaVersion).toBe(4);
+  expect(save.schemaVersion).toBe(5);
   expect(save.game.ledger[0].lessonId).toBe('counting1');
-  expect(save.game.ledger[0].prevStamp).toBe(GENESIS_STAMP);
   expect(save.game.ledger[0].materials).toMatchObject({ acorn: 3, apple: 1, goldenAcorn: 1 });
-  expect(save.game.ledger[0].stamp).not.toBe(GENESIS_STAMP);
+  expect(save.game.ledger[0].bead).toBe('acorn');
+  expect(save.game.ledger[0]).not.toHaveProperty('stamp');
 });
 
 async function answer(page: Page, correct: boolean, submit: string) {
@@ -135,15 +127,14 @@ async function answer(page: Page, correct: boolean, submit: string) {
   await page.getByRole('button', { name: submit }).click();
 }
 
-test('빈 장부는 빈 날을 그리지 않고, 블록체인이라는 말은 어른 화면에만 있다', async ({ page, context }) => {
+test('빈 보물 상자 화면은 빈 날을 그리지 않고, 블록체인이라는 말은 어른 화면에만 있다', async ({ page, context }) => {
   test.setTimeout(90_000);
   await seed(context, { save: makeSave(), locale: 'ko' });
   await page.goto('/');
   await startApp(page);
-  await page.getByRole('button', { name: '도토리 장부' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('도토리 사슬 장부');
-  await expect(page.getByText('아직 보물 상자가 없어요.')).toBeVisible();
-  await expect(page.getByText('문제 풀어 상자 열기')).toBeVisible();
+  await page.getByRole('button', { name: '보물 상자' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('보물 상자');
+  await expect(page.getByText(/아직 보물 상자가 없어요\./)).toBeVisible();
   await expect(page.locator('[data-ledger-date]')).toHaveCount(0);
   await expect(page.locator('[data-ledger-block]')).toHaveCount(0);
   const kid = await page.locator('main').innerText();
@@ -155,8 +146,8 @@ test('빈 장부는 빈 날을 그리지 않고, 블록체인이라는 말은 �
   await page.getByRole('button', { name: '어른 전용' }).click();
   await answer(page, true, '답 확인');
   await answer(page, true, '답 확인');
-  await expect(page.getByRole('heading', { name: '도토리 사슬 장부' })).toBeVisible();
-  await page.getByRole('heading', { name: '도토리 사슬 장부' }).click();
+  await expect(page.getByRole('heading', { name: '보물 상자와 구슬 목걸이' })).toBeVisible();
+  await page.getByRole('heading', { name: '보물 상자와 구슬 목걸이' }).click();
   await expect(page.getByText('블록체인', { exact: false })).toBeVisible();
   await expect(page.getByText('사고파는 것이 아니에요.')).toBeVisible();
 });

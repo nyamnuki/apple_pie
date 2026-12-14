@@ -210,7 +210,7 @@ test('버전 1 저장본은 버전 3으로 바뀌고 진행 상황은 그대로�
   await expect(page.getByRole('status')).toHaveCount(0); // '새로 시작' 안내가 없어야 한다
   await page.waitForTimeout(500);
   const s = await readSave(page);
-  expect(s.schemaVersion).toBe(4);
+  expect(s.schemaVersion).toBe(5);
   expect(s.game.ledger).toEqual([]);
   expect(s.room.wallItems).toEqual([]);
   expect(s.game.resources).toEqual({ acorn: 4 });

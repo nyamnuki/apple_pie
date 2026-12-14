@@ -1,27 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { en } from '../../i18n/locales/en';
 import { ko } from '../../i18n/locales/ko';
-import { DEMO_BOXES, DEMO_CHANGE, mismatchFrom, practiceChain, swapMaterial } from './demo';
-import { verifyLedger } from './stamp';
+import { DEMO_BOXES, DEMO_CHANGE, mismatchFrom, practiceChain, swapMaterial, wrongBeadsOf } from './demo';
+import { necklaceOf, verifyLedger } from './necklace';
 import { createInitialGameState, gameReducer } from '../../app/gameState';
 import { getLesson } from '../../data/math/lessons';
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 describe('연습 사슬', () => {
-  it('여섯 상자가 처음부터 도장이 맞다', () => {
+  it('여섯 상자가 처음부터 목걸이가 맞고, 구슬은 그 상자의 재료다', () => {
     const chain = practiceChain();
     expect(chain).toHaveLength(DEMO_BOXES);
     expect(chain.map((b) => b.index)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(verifyLedger(chain)).toEqual([]);
+    expect(chain.map((b) => b.bead)).toEqual(['acorn', 'apple', 'glowBranch', 'moonDew', 'crystal', 'feather']);
+    expect(necklaceOf(chain, 3)).toEqual(['acorn', 'apple', 'glowBranch']);
   });
 
-  it('앞 상자의 재료를 바꾸면 그 상자부터 뒤 도장이 맞지 않고, 되돌리면 다시 맞다', () => {
+  it('앞 상자의 재료를 바꾸면 그 상자부터 뒤 목걸이가 맞지 않고, 되돌리면 다시 맞다', () => {
     const chain = practiceChain();
     const tampered = swapMaterial(chain, DEMO_CHANGE);
     expect(mismatchFrom(tampered)).toEqual([2, 3, 4, 5, 6]);
     expect(tampered[0]).toBe(chain[0]); // 안 바꾼 상자는 그대로
-    expect(tampered[1].stamp).toBe(chain[1].stamp); // 도장 그림은 남겨 둔다
+    expect(tampered[1].bead).toBe(chain[1].bead); // 꿰어 둔 구슬은 남겨 둔다
+    expect(wrongBeadsOf(tampered)).toEqual([2]); // 안 맞는 구슬은 2번 자리 하나
+    // 뒤 목걸이는 모두 바꾸기 전 2번 구슬(사과)을 그대로 달고 있다
+    for (let p = 2; p <= DEMO_BOXES; p++) expect(necklaceOf(tampered, p)[1]).toBe('apple');
     expect(tampered[1].materials).toEqual({ goldenAcorn: 1 });
     expect(chain[1].materials).toEqual({ apple: 1 }); // 원래 사슬은 안 바뀐다
     expect(mismatchFrom(chain)).toEqual([]);
@@ -67,8 +72,8 @@ describe('아이 화면 문구', () => {
   };
 
   it('확인하기 문장은 정해 둔 한 줄이고, 아이 화면에는 블록체인이 없다', () => {
-    expect(en.lessons.chain1.verify).toBe('Change an earlier box and the stamps don’t match!');
-    expect(ko.lessons.chain1.verify).toBe('앞 칸을 바꾸면 도장이 안 맞아요!');
+    expect(en.lessons.chain1.verify).toBe('Change an earlier box and the necklaces after it don’t match!');
+    expect(ko.lessons.chain1.verify).toBe('앞 상자를 바꾸면 뒤 목걸이가 안 맞아요!');
     for (const s of [...texts(en.lessons.chain1), ...texts(ko.lessons.chain1), en.ledger.demo.warm, ko.ledger.demo.warm]) {
       expect(s.toLowerCase()).not.toContain('blockchain');
       expect(s).not.toContain('블록체인');

@@ -131,20 +131,6 @@ export const LESSONS: MathLesson[] = [
     applyChoices: ['snail', 'butterfly', 'owl', 'ladybug'],
   },
   {
-    id: 'chain1',
-    rewards: { glowBranch: 2 },
-    firstTimeBonus: { moonDew: 1 },
-    area: 'chain',
-    region: 'moonlightForest',
-    icon: 'star',
-    // 연습 사슬 여섯 상자. 2번 상자의 재료를 바꾸면 2번부터 6번까지 도장이 안 맞는다 (5개).
-    explore: { kind: 'chain', boxes: 6, change: 2, look: 3, ask: 'which' },
-    predict: { kind: 'chain', boxes: 6, change: 2, look: 3, ask: 'which' },
-    predictChoices: [1, 2, 3, 4],
-    apply: { kind: 'chain', boxes: 6, change: 2, look: 3, ask: 'howMany' },
-    applyChoices: [1, 4, 5, 6],
-  },
-  {
     id: 'shapes1',
     rewards: { glowBranch: 1, moonDew: 1 },
     firstTimeBonus: { moonDew: 1 },
@@ -349,6 +335,22 @@ export const LESSONS: MathLesson[] = [
     predictChoices: ['6:00', '8:00', '8:30', '9:30'],
     apply: { kind: 'clock', hour: 2, half: true },
     applyChoices: ['1:30', '2:00', '2:30', '3:30'],
+  },
+  {
+    id: 'chain1',
+    rewards: { feather: 2 },
+    firstTimeBonus: { cloudCotton: 1 },
+    area: 'chain',
+    region: 'windyHill',
+    icon: 'star',
+    // 구슬 목걸이: 연습 상자 여섯 개. 상자마다 앞 상자의 목걸이에 재료 구슬 하나를 더 단다.
+    // 2번 상자의 재료를 바꾸면 2번 구슬이 안 맞고, 그 구슬을 가져간 2번부터 6번까지 목걸이가 안 맞는다 (5개).
+    // 바람 언덕(다섯 번째 마을)에 둔다: 몇 번째(달빛 숲)와 이어 세기를 익힌 뒤이고, 시계처럼 '먼저·나중' 순서를 다룬다.
+    explore: { kind: 'chain', boxes: 6, change: 2, look: 3, ask: 'which' },
+    predict: { kind: 'chain', boxes: 6, change: 2, look: 3, ask: 'which' },
+    predictChoices: [1, 2, 3, 4],
+    apply: { kind: 'chain', boxes: 6, change: 2, look: 3, ask: 'howMany' },
+    applyChoices: [1, 4, 5, 6],
   },
 
   // ===== 무지개 호수 =====

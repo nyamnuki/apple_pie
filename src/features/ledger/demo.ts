@@ -1,9 +1,9 @@
 import type { LessonId } from '../../types/math';
 import type { ResourceBundle, ResourceId } from '../../types/resources';
-import { nextLedgerBlock, verifyLedger, type LedgerBlock } from './stamp';
+import { nextLedgerBlock, verifyLedger, wrongBeads, type LedgerBlock } from './necklace';
 
 // ===== 연습 사슬 =====
-// 달빛 숲의 '도장 사슬' 놀이가 쓰는 가짜 장부다.
+// 바람 언덕의 '구슬 목걸이' 놀이가 쓰는 연습 상자들이다.
 // 아이의 저장된 장부와는 다른 배열이고, 여기 함수는 받은 배열을 바꾸지 않는다.
 
 export const DEMO_BOXES = 6;
@@ -28,7 +28,7 @@ const ROWS: { lessonId: LessonId; materials: ResourceBundle }[] = [
   { lessonId: 'measure1', materials: { feather: 1 } },
 ];
 
-// 늘 같은 연습 사슬. 받은 장부가 있으면 그것을 베끼지 않는다 (앞 도장이 시작 도장이 아니면 검사 결과가 달라진다).
+// 늘 같은 연습 상자들. 받은 장부가 있으면 그것을 베끼지 않는다 (첫 상자부터 시작해야 목걸이가 짧고 같다).
 export function practiceChain(length = DEMO_BOXES): LedgerBlock[] {
   const rows = ROWS.slice(0, length);
   return rows.reduce<LedgerBlock[]>((ledger, row, i) => {
@@ -37,7 +37,7 @@ export function practiceChain(length = DEMO_BOXES): LedgerBlock[] {
   }, []);
 }
 
-// 그 상자의 재료 하나를 다른 재료로 바꾼 새 사슬. 도장 그림은 그대로 둔다.
+// 그 상자의 재료 하나를 다른 재료로 바꾼 새 사슬. 꿰어 둔 구슬은 그대로 둔다.
 export function swapMaterial(blocks: readonly LedgerBlock[], index: number): LedgerBlock[] {
   return blocks.map((block) => {
     if (block.index !== index) return block;
@@ -50,7 +50,12 @@ export function swapMaterial(blocks: readonly LedgerBlock[], index: number): Led
   });
 }
 
-// 바뀐 상자부터 끝까지, 도장이 맞지 않는 자리 (1부터). 앞 상자는 그대로다.
+// 바뀐 상자부터 끝까지, 목걸이가 맞지 않는 자리 (1부터). 앞 상자는 그대로다.
 export function mismatchFrom(blocks: readonly LedgerBlock[]): number[] {
   return verifyLedger(blocks);
+}
+
+// 재료와 다른 구슬의 자리 (1부터). 뒤 목걸이마다 이 자리 구슬을 표시한다.
+export function wrongBeadsOf(blocks: readonly LedgerBlock[]): number[] {
+  return wrongBeads(blocks);
 }
