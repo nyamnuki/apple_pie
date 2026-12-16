@@ -95,6 +95,8 @@ test('키보드만으로 놀이 하나를 끝까지 (초점이 늘 보인다)', 
     await tabTo(page, /^Count this one$/);
     await page.keyboard.press('Enter');
   }
+  // 마지막 수를 다 말한 뒤에 다음 단계로 갈 수 있다
+  await expect(page.getByRole('button', { name: 'Next' })).toBeEnabled({ timeout: 20_000 });
   await tabTo(page, /^Next/);
   await page.keyboard.press('Enter');
   await tabTo(page, /^13$/);
