@@ -5,6 +5,8 @@ import BigButton from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import StageProgress from './components/StageProgress';
+import { OpponentPortrait } from '../world/WorldArt';
+import { OPPONENT_OF } from '../world/opponents';
 import ChoiceButtons, { useAnswerLabel } from './components/ChoiceButtons';
 import WatchAgain from './components/WatchAgain';
 import ExitConfirm from './components/ExitConfirm';
@@ -328,6 +330,10 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           ? "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
           : "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
           <div className="flex items-center gap-2 [grid-area:progress]">
+            {/* 이 마을의 상대 친구 (도트 그림): 함께 놀이를 하는 중 */}
+            <span className="shrink-0" data-opponent-lesson={OPPONENT_OF[lesson.region]}>
+              <OpponentPortrait id={OPPONENT_OF[lesson.region]} size={44} />
+            </span>
             <div className="min-w-0 flex-1">
               <StageProgress stage={state.stage} />
             </div>

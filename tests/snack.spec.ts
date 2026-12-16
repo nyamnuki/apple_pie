@@ -83,7 +83,6 @@ test('놀이 고르기 화면 위에 마을 배움터 간판', async ({ page, co
   await seed(context, { save: makeSave(), locale: 'ko' });
   await toMap(page, 'ko');
   await page.getByRole('button', { name: /^도토리 마을/ }).click();
-  await page.getByRole('button', { name: '놀이 목록으로 보기' }).click();
   await expect(page.locator('[data-hall="acornVillage"]')).toContainText('숲속 배움터');
 });
 

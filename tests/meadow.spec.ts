@@ -10,8 +10,8 @@ test('수정 동굴 놀이 2개를 끝내면 햇살 들판이 열린다', async 
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   const meadow = page.getByRole('button', { name: /^Sunny Meadow/ });
-  await expect(meadow).toBeDisabled();
-  await expect(meadow).toContainText('Finish 2 games in Crystal Cave to open it. (1/2)');
+  await expect(meadow).toHaveAttribute('data-locked', '');
+  await expect(meadow).toHaveAccessibleName(/Finish 2 games in Crystal Cave to open it\. \(1\/2\)/);
 });
 
 test('놀이: 수직선 뛰기 (뛰기 버튼으로 한 칸씩, 왼쪽은 빼기)', async ({ page, context }) => {

@@ -55,9 +55,8 @@ for (const locale of ['en', 'ko'] as const) {
     await back();
     await nav(0).click();
     await check(page, 'map');
-    await page.locator('ol li button:not([data-shop])').last().click();
-    await check(page, 'village');
-    await page.locator('header button').last().click(); // 놀이 목록으로 보기
+    await page.locator('[data-world] button[data-current]').click(); // 지금 할 마을 → 루루가 걸어가 놀이 고르기
+    await expect(page.locator('[data-hall]')).toBeVisible({ timeout: 15_000 });
     await check(page, 'menu');
     await page.locator('li button').first().click();
     await check(page, 'lesson-observe');

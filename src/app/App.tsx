@@ -6,10 +6,9 @@ import MathMenuScreen from '../features/math/MathMenuScreen';
 import LessonScreen from '../features/math/LessonScreen';
 import BreakReminder from '../features/breaks/BreakReminder';
 import DailyScreen from '../features/daily/DailyScreen';
-import RegionMapScreen from '../features/map/RegionMapScreen';
-import VillageScreen, { type VillageStart } from '../features/village/VillageScreen';
-import FestivalScreen from '../features/village/FestivalScreen';
-import type { SceneId } from '../features/village/layout';
+import WorldScreen, { type WorldStart } from '../features/world/WorldScreen';
+import { prewarmWorld } from '../features/world/WorldArt';
+import FestivalScreen, { type FestivalStart } from '../features/village/FestivalScreen';
 import { getLesson } from '../data/math/lessons';
 import type { RegionId } from '../types/resources';
 import MusicManager from '../services/audio/MusicManager';
@@ -49,22 +48,25 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   const [placeFirst, setPlaceFirst] = useState<string | null>(null); // 가방에서 고른 가구 (꾸미기에서 바로 놓기)
   const [ledgerFrom, setLedgerFrom] = useState<Screen>('room');
   const [shopId, setShopId] = useState<SnackShopId>('acornSnacks'); // 들른 간식가게
-  const [snackFrom, setSnackFrom] = useState<'map' | 'village'>('map'); // 간식가게에서 나가면 돌아갈 곳
-  // 걸어 다니는 마을: 들어올 때 루루가 설 곳, 놀이를 어디서 골랐는지 (마을 / 놀이 목록)
-  const [villageStart, setVillageStart] = useState<VillageStart>({});
-  const [lessonFrom, setLessonFrom] = useState<'village' | 'math' | 'festival'>('village');
+  // 큰 지도: 돌아올 때 루루가 설 문 앞 (마을·가게·천막·집)
+  const [worldStart, setWorldStart] = useState<WorldStart>({});
+  // 수학대회 광장: 무대 놀이에서 돌아올 때 설 무대, 메달 소식
+  const [festivalStart, setFestivalStart] = useState<FestivalStart>({});
+  // 놀이를 어디서 골랐는지 (마을 놀이 목록 / 수학대회 무대)
+  const [lessonFrom, setLessonFrom] = useState<'math' | 'festival'>('math');
   // 천하제일 수학대회: 지금 오른 무대(마을)와, 끝까지 했으면 메달 결과 (돌아가면 친구들이 응원)
   const [festivalRegion, setFestivalRegion] = useState<RegionId>('acornVillage');
   const [festivalResult, setFestivalResult] = useState<{ region: RegionId; isNew: boolean } | null>(null);
-  // 마을 ↔ 옆 마을 ↔ 대회 광장 걷기
-  const goScene = (to: SceneId, fromNorth: boolean) => {
-    setVillageStart(to === 'festival' ? {} : { fromNorth });
-    if (to === 'festival') setScreen('festival');
-    else {
-      setRegionId(to);
-      setScreen('village');
-    }
+  // 큰 지도로 돌아가기 (그 장소 문 앞에 선다)
+  const toWorld = (place?: string) => {
+    setWorldStart(place ? { place } : {});
+    setScreen('map');
   };
+  // 수학대회 광장의 출구: 큰 지도의 천막 앞으로
+  // 큰 지도 그림은 처음 그릴 때 조금 걸려서, 앱이 한가할 때 미리 그려 둔다
+  useEffect(() => {
+    prewarmWorld();
+  }, []);
   const openLedger = (from: Screen) => {
     setLedgerFrom(from);
     setScreen('ledger');
@@ -82,7 +84,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
 
   // 배경 음악: 마을·바깥은 day_a, 내 방·안은 day_b, 달빛 숲은 밤, 수정 동굴은 동굴.
   // 설정·어른 화면은 직전 곡을 유지한다 (trackFor 가 null).
-  const here: RegionId | null = screen === 'math' || screen === 'village' ? regionId : screen === 'lesson' ? getLesson(lessonId).region : null;
+  const here: RegionId | null = screen === 'math' ? regionId : screen === 'lesson' ? getLesson(lessonId).region : null;
   const nextTrack = trackFor(screen, here);
   const [track, setTrack] = useState<TrackId>('village');
   useEffect(() => {
@@ -119,9 +121,9 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'ledger':
         return () => setScreen(ledgerFrom);
       case 'snack':
-        return () => setScreen(snackFrom);
+        return () => toWorld(`shop-${shopId}`);
       case 'festival':
-        return () => setScreen('map');
+        return () => toWorld('festival');
       default:
         return undefined;
     }
@@ -185,47 +187,28 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <ParentScreen onBack={() => setScreen(parentFrom)} />;
       case 'map':
         return (
-          <RegionMapScreen
+          <WorldScreen
+            start={worldStart}
             onDaily={() => setScreen('daily')}
             onShop={(id) => {
               setShopId(id);
-              setSnackFrom('map');
               setScreen('snack');
             }}
-            onPick={(id) => {
+            onVillage={(id) => {
               setRegionId(id);
-              setVillageStart({});
-              setScreen('village');
+              setScreen('math');
             }}
-            onFestival={() => goScene('festival', false)}
-            onBack={() => setScreen('room')}
-          />
-        );
-      case 'village':
-        return (
-          <VillageScreen
-            key={regionId}
-            scene={regionId}
-            start={villageStart}
-            onLesson={(id) => {
-              setLessonId(id);
-              setLessonFrom('village');
-              setScreen('lesson');
+            onFestival={() => {
+              setFestivalStart({});
+              setScreen('festival');
             }}
-            onShop={(id) => {
-              setShopId(id);
-              setSnackFrom('village');
-              setScreen('snack');
-            }}
-            onScene={goScene}
-            onMap={() => setScreen('map')}
-            onList={() => setScreen('math')}
+            onHome={() => setScreen('room')}
           />
         );
       case 'festival':
         return (
           <FestivalScreen
-            start={villageStart}
+            start={festivalStart}
             onLesson={(id, region) => {
               setLessonId(id);
               setLessonFrom('festival');
@@ -233,8 +216,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
               setFestivalResult(null);
               setScreen('lesson');
             }}
-            onScene={goScene}
-            onMap={() => setScreen('map')}
+            onMap={() => toWorld('festival')}
           />
         );
       case 'math':
@@ -246,7 +228,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
               setLessonFrom('math');
               setScreen('lesson');
             }}
-            onBack={() => setScreen('village')}
+            onBack={() => toWorld(`village-${regionId}`)}
           />
         );
       case 'lesson':
@@ -264,19 +246,16 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
               setDirectStart(false);
               // 대회 무대에서 한 놀이는 그 무대 앞으로 (끝까지 했으면 친구들이 응원)
               if (lessonFrom === 'festival') {
-                setVillageStart({ place: `booth-${festivalRegion}`, medal: festivalResult ?? undefined });
+                setFestivalStart({ place: `booth-${festivalRegion}`, medal: festivalResult ?? undefined });
                 setScreen('festival');
                 return;
               }
+              // 마을 놀이 목록에서 들어온 놀이는 그 목록으로
               setRegionId(getLesson(lessonId).region);
-              // 마을에서 들어온 놀이는 그 배움터 문 앞으로, 놀이 목록에서 들어온 것은 목록으로
-              if (lessonFrom === 'village') {
-                setVillageStart({ lesson: lessonId });
-                setScreen('village');
-              } else setScreen('math');
+              setScreen('math');
             }}
             onSeeRoom={() => setScreen('room')}
-            onSeeMap={() => setScreen('map')}
+            onSeeMap={() => toWorld(`village-${getLesson(lessonId).region}`)}
             onCheck={() => setScreen('check')}
             onWorkshop={() => setScreen('workshop')}
             onNext={lessonFrom === 'festival' ? undefined : (id) => setLessonId(id)}
@@ -317,10 +296,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return (
           <SnackShopScreen
             shopId={shopId}
-            onBack={() => {
-              if (snackFrom === 'village') setVillageStart({ place: `shop-${shopId}` });
-              setScreen(snackFrom);
-            }}
+            onBack={() => toWorld(`shop-${shopId}`)}
           />
         );
       case 'ledger':

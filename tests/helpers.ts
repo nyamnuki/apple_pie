@@ -96,19 +96,16 @@ export async function startApp(page: Page) {
   await expect(play).toBeVisible();
 }
 
-// 지도에서 마을 고르기 (놀이하기 버튼 다음). 마을은 걸어 다니는 화면으로 열리므로,
-// 놀이 목록을 쓰는 테스트를 위해 머리말의 '놀이 목록으로 보기' 로 목록 화면까지 간다.
+// 큰 지도에서 마을 고르기 (놀이하기 버튼 다음): 마을을 누르면 루루가 대문까지 걸어가 바로 놀이 고르기 화면이 열린다
 export async function goToRegion(page: Page, regionName: RegExp | string) {
-  await page.getByRole('button', { name: regionName }).click();
-  await page.getByRole('button', { name: /^(See the game list|놀이 목록으로 보기)$/ }).click();
+  await page.locator('[data-world]').getByRole('button', { name: regionName }).click();
+  await expect(page.locator('[data-hall]')).toBeVisible({ timeout: 15_000 });
 }
 
-// 놀이 목록에서 지도로: 목록 → 걸어 다니는 마을 → 지도
+// 놀이 고르기에서 큰 지도로 (그 마을 대문 앞에 선다)
 export async function listBackToMap(page: Page) {
   await page.getByRole('button', { name: /^(Go back|뒤로 가기)$/ }).click();
-  await expect(page.locator('[data-village]')).toBeVisible();
-  await page.getByRole('button', { name: /^(Go back|뒤로 가기)$/ }).click();
-  await expect(page.locator('[data-village]')).toHaveCount(0);
+  await expect(page.locator('[data-world]')).toBeVisible();
 }
 
 // 놀이 하나를 빠르게 끝까지: 만져 보기에서 tapLabel 을 모두 누르고, 예상은 첫 번째, 해 보기는 right 를 고른다

@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { seed, makeSave, readSave, startApp, collectProblems, playCountingApples } from './helpers';
 import { LESSONS } from '../src/data/math/lessons';
 
-// 천하제일 수학대회: 지도 맨 위 카드, 사과 과수원 이정표, 마을 대회 천막으로 들어가는 축제 광장 (마을과 같은 수채화 그림, 그림 속 돌길을 따라 걷기).
+// 천하제일 수학대회: 큰 지도 아래 출발 광장의 대회 천막으로 들어가는 축제 광장 (수채화 그림, 그림 속 돌길을 따라 걷기).
 // 무대에 오르면 그 마을 놀이를 평소와 똑같이 하고, 끝내면 그 마을 메달. 친구들이 응원한다.
 
 const ALL_OPEN = LESSONS.map((l) => l.id); // 모든 마을이 열린 아이
@@ -16,8 +16,8 @@ async function toMap(page: Page) {
 
 async function toFestival(page: Page) {
   await toMap(page);
-  await page.locator('[data-festival]').click();
-  await expect(page.locator('[data-village="festival"]')).toBeVisible();
+  await page.locator('[data-festival]').click(); // 루루가 천막 앞까지 걸어가 들어간다
+  await expect(page.locator('[data-village="festival"]')).toBeVisible({ timeout: 15_000 });
 }
 const lulu = (page: Page) => page.locator('[data-lulu]');
 // 루루가 선 자리 (그림 너비·높이에 대한 %)
@@ -34,13 +34,13 @@ async function walkUntil(page: Page, key: string, done: () => Promise<boolean>) 
   }
 }
 
-test('지도 카드로 광장에 들어가면 무대 7개와 응원하는 친구들이 있고, 뒤로 가면 지도', async ({ page, context }) => {
+test('큰 지도의 대회 천막으로 광장에 들어가면 무대 7개와 응원하는 친구들이 있고, 뒤로 가면 지도', async ({ page, context }) => {
   await seed(context, { save: makeSave(), locale: 'en' });
   const problems = collectProblems(page);
   await toMap(page);
-  await expect(page.locator('[data-festival]')).toContainText('Medals 0 of 7');
+  await expect(page.locator('[data-festival]')).toHaveAccessibleName('Grand Math Festival, Medals 0 of 7');
   await page.locator('[data-festival]').click();
-  await expect(page.getByRole('heading', { name: 'Grand Math Festival' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Grand Math Festival' })).toBeVisible({ timeout: 15_000 });
   // 수채화 광장 그림, 루루는 아래 꽃 아치 입구 안쪽에 서서 아무 무대 앞도 아니다
   await expect(page.locator('[data-village="festival"][data-painted] > img')).toHaveAttribute('src', /village-festival/);
   expect((await luluAt(page)).y).toBeGreaterThan(80);
@@ -50,10 +50,9 @@ test('지도 카드로 광장에 들어가면 무대 7개와 응원하는 친구
   await expect(page.getByRole('button', { name: 'Stage 2: Moonlight Forest, locked' })).toBeVisible();
   // 놀이를 아직 안 한 아이: 도토·모모가 응원 (반려 친구는 스티커를 모으면 함께)
   await expect(page.locator('[data-cheer]')).toHaveCount(2);
-  // 놀이 목록 버튼은 마을에만
-  await expect(page.getByRole('button', { name: 'See the game list' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Go back' }).click();
   await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible();
+  await expect(lulu(page)).toHaveAttribute('data-at', 'festival'); // 큰 지도의 천막 앞
   expect(problems).toEqual([]);
 });
 
@@ -99,7 +98,7 @@ test('사과 세기 무대: 끝내면 메달이 저장되고 응원 문장, 지�
   await page.keyboard.up('ArrowRight');
   await expect(page.locator('[data-cheer-line]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Go back' }).click();
-  await expect(page.locator('[data-festival]')).toContainText('Medals 1 of 7');
+  await expect(page.locator('[data-festival]')).toHaveAccessibleName(/Medals 1 of 7/);
 });
 
 test('잠긴 무대는 여는 법을 알려 주고 올라가지 않는다', async ({ page, context }) => {
@@ -111,25 +110,17 @@ test('잠긴 무대는 여는 법을 알려 주고 올라가지 않는다', asyn
   await expect(page.locator('[data-village="festival"]')).toBeVisible();
 });
 
-test('사과 과수원 위 출구로 걸어 들어가고, 아래 출구로 과수원에 돌아온다', async ({ page, context }) => {
+test('모든 마을이 열린 아이는 무대 7개가 모두 열려 있고, 출구로 나가면 큰 지도의 천막 앞', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ALL_OPEN }), locale: 'en' });
-  await toMap(page);
-  await page.getByRole('button', { name: /^Apple Orchard/ }).click();
-  // 수채화 과수원: 이정표를 누르면 길을 따라 걸어가 광장으로
-  await page.getByRole('button', { name: 'To Grand Math Festival' }).click();
-  await expect(page.locator('[data-village="festival"]')).toBeVisible({ timeout: 8000 });
-  expect((await luluAt(page)).y).toBeGreaterThan(80);
-  // 메달 7개 무대가 모두 열려 있다
+  await toFestival(page);
+  await expect(page.locator('[data-place^="booth-"]')).toHaveCount(7);
   await expect(page.locator('[data-place^="booth-"][aria-label$="locked"]')).toHaveCount(0);
-  await page.getByRole('button', { name: 'To Apple Orchard' }).click();
-  await expect(page.locator('[data-village="appleOrchard"]')).toBeVisible({ timeout: 8000 });
-  // 과수원 이정표 바로 안쪽 (그림 높이의 %)
-  const [, y] = ((await lulu(page).getAttribute('data-lulu')) ?? '0,0').split(',').map(Number);
-  expect(y).toBeLessThan(25);
-  await expect(lulu(page)).not.toHaveAttribute('data-at', /.+/);
+  await page.getByRole('button', { name: 'Back to the map' }).click();
+  await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible({ timeout: 8000 });
+  await expect(page.locator('[data-world] [data-lulu]')).toHaveAttribute('data-at', 'festival');
 });
 
-test('과수원이 아직 닫혀 있으면 광장 아래 출구는 지도로', async ({ page, context }) => {
+test('광장 아래 출구는 큰 지도로', async ({ page, context }) => {
   await seed(context, { save: makeSave(), locale: 'en' });
   await toFestival(page);
   await page.getByRole('button', { name: 'Back to the map' }).click();
@@ -192,7 +183,7 @@ const VIEWPORTS = [
 ];
 for (const locale of ['en', 'ko'] as const) {
   for (const vp of VIEWPORTS) {
-    test(`대회 광장·지도 카드 배치 ${locale} ${vp.width}x${vp.height}`, async ({ browser }) => {
+    test(`대회 광장·지도 천막 배치 ${locale} ${vp.width}x${vp.height}`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: vp });
       await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }), locale });
       const page = await context.newPage();
@@ -213,7 +204,7 @@ for (const locale of ['en', 'ko'] as const) {
       await page.locator('[data-festival]').scrollIntoViewIfNeeded();
       expect(await check()).toEqual([]);
       await page.locator('[data-festival]').click();
-      await expect(page.locator('[data-village="festival"]')).toBeVisible();
+      await expect(page.locator('[data-village="festival"]')).toBeVisible({ timeout: 15_000 });
       const scene = (await page.locator('[data-village]').boundingBox())!;
       expect(scene.width).toBeGreaterThanOrEqual(180);
       expect(await check()).toEqual([]);

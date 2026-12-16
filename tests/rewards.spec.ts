@@ -83,7 +83,7 @@ test('마을 완성: 마지막 놀이를 처음 끝내면 축하, 지도에 리�
   await page.getByRole('button', { name: 'More games' }).click();
   await listBackToMap(page);
   await expect(page.locator('[data-complete="acornVillage"]')).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Acorn Village/ })).toContainText('All games done!');
+  await expect(page.getByRole('button', { name: /^Acorn Village/ })).toHaveAccessibleName('Acorn Village, All games done!');
   if (process.env.SHOT_DIR) await page.locator('[data-complete="acornVillage"]').scrollIntoViewIfNeeded().then(() => page.screenshot({ path: `${process.env.SHOT_DIR}/complete-map.png` }));
 
   await goToRegion(page, /^Acorn Village/);

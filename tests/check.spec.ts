@@ -15,8 +15,8 @@ test('고른 시작 마을은 놀이를 안 해도 열린다', async ({ page, co
   await page.goto('/');
   await startApp(page);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect(page.getByRole('button', { name: /^Moonlight Forest/ })).toBeEnabled();
-  await expect(page.getByRole('button', { name: /^Crystal Cave/ })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Moonlight Forest/ })).toHaveAccessibleName(/games finished/);
+  await expect(page.getByRole('button', { name: /^Crystal Cave/ })).toHaveAttribute('data-locked', '');
 });
 
 test('첫 놀이 뒤 짧은 확인에서 네 문제를 맞히면 달빛 숲이 열린다', async ({ page, context }) => {
@@ -34,5 +34,5 @@ test('첫 놀이 뒤 짧은 확인에서 네 문제를 맞히면 달빛 숲이 �
   }
   await expect(page.getByText('Moonlight Forest is open.')).toBeVisible();
   await page.getByRole('button', { name: 'See the map' }).click();
-  await expect(page.getByRole('button', { name: /^Moonlight Forest/ })).toBeEnabled();
+  await expect(page.getByRole('button', { name: /^Moonlight Forest/ })).toHaveAccessibleName(/games finished/);
 });
