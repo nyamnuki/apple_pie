@@ -192,8 +192,8 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
   }, [pos, map, here, enter]);
 
   const pct = (n: number, of: number) => `${(n / of) * 100}%`;
-  // 도트 루루: 픽셀이 또렷하도록 한 칸 높이의 1.5배 (16줄 그림)
-  const luluSize = Math.max(36, Math.round(tilePx * 1.5));
+  // 도트 루루: 배경과 같은 점 크기 (마을 한 칸 = 32점, 루루 키 = 44점)
+  const luluSize = Math.max(34, Math.round((tilePx * 44) / 32));
 
   return (
     <AppShell background={`bg-gradient-to-b ${GROUND_TINT[regionId].shell}`}>
@@ -241,8 +241,8 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
                 }}
               >
                 {p.kind === 'hall' && (
-                  <span className="pointer-events-none absolute left-1/2 top-[9%] flex -translate-x-1/2 items-center justify-center rounded-none border-2 border-[#3A2A20] bg-cream p-0.5" style={{ width: tilePx * 0.85, height: tilePx * 0.85 }}>
-                    <AssetIcon path={MATH_ITEMS[getLesson(p.lessonId).icon].assetPath} emoji={MATH_ITEMS[getLesson(p.lessonId).icon].emoji} size={Math.max(14, Math.round(tilePx * 0.68))} />
+                  <span className="pointer-events-none absolute left-1/2 top-[5%] flex -translate-x-1/2 items-center justify-center rounded-none border-2 border-[#3A2A20] bg-cream p-0.5" style={{ width: tilePx * 0.72, height: tilePx * 0.72 }}>
+                    <AssetIcon path={MATH_ITEMS[getLesson(p.lessonId).icon].assetPath} emoji={MATH_ITEMS[getLesson(p.lessonId).icon].emoji} size={Math.max(14, Math.round(tilePx * 0.56))} />
                   </span>
                 )}
                 {doneHere && (
