@@ -33,13 +33,13 @@ test('처음 지도: 도트 지도가 깔리고, 루루는 지금 할 마을(도
   expect(problems).toEqual([]);
 });
 
-test('들어가기: 마을 놀이 고르기 위에 상대 친구가 말을 건다', async ({ page, context }) => {
+test('들어가기: 마을 안은 지도 그림 없이 놀이 목록만, 상대 친구는 놀이 화면에', async ({ page, context }) => {
   await seed(context, { save: makeSave(), locale: 'en' });
   await toWorld(page);
   await page.getByRole('button', { name: 'Go in' }).click();
-  await expect(page.locator('[data-arrival="acornVillage"]')).toBeVisible();
-  await expect(page.locator('[data-opponent="tanu"]')).toContainText('Welcome to Acorn Village!');
   await expect(page.locator('[data-hall="acornVillage"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Counting Apples/ })).toBeVisible();
+  await expect(page.locator('[data-world], [data-world-art]')).toHaveCount(0); // 마을 안에는 지도 그림이 없다
   // 놀이 화면에도 작게 상대 친구
   await page.getByRole('button', { name: /Counting Apples/ }).click();
   await expect(page.locator('[data-opponent-lesson]')).toBeVisible();
@@ -53,7 +53,6 @@ test('열린 다른 마을을 누르면 루루가 걸어가 들어가고, 뒤로
   await page.getByRole('button', { name: /^Moonlight Forest/ }).click();
   await expect(lulu(page)).toHaveAttribute('data-walking', ''); // 바로 들어가지 않고 걸어간다
   await expect(page.locator('[data-hall="moonlightForest"]')).toBeVisible({ timeout: 15_000 });
-  await expect(page.locator('[data-opponent="bat"]')).toBeVisible();
   await page.getByRole('button', { name: 'Go back' }).click();
   await expect(lulu(page)).toHaveAttribute('data-at', 'village-moonlightForest');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Map');
@@ -183,7 +182,7 @@ for (const locale of ['en', 'ko'] as const) {
         page.evaluate((w) => {
           const found: string[] = [];
           if (document.documentElement.scrollWidth > innerWidth + 1) found.push(`${w} 가로 넘침`);
-          const scene = document.querySelector<HTMLElement>('[data-world], [data-arrival]');
+          const scene = document.querySelector<HTMLElement>('[data-world]');
           if (scene && scene.getBoundingClientRect().width < 180) found.push(`${w} 그림이 너무 작음`);
           for (const el of document.querySelectorAll<HTMLElement>('button')) {
             const r = el.getBoundingClientRect();
