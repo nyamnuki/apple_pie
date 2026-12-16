@@ -156,8 +156,8 @@ test.describe('배경 음악', () => {
     await expect.poll(() => files.some((url) => url.includes('day_a') || url.includes('day_b'))).toBe(true);
 
     await page.getByRole('button', { name: 'Play' }).click();
+    const before = (await music(page)).loops; // 지도(낮 음악)에서 센다: 마을 화면부터 밤 음악
     await goToRegion(page, /^Moonlight Forest/);
-    const before = (await music(page)).loops;
     await page.getByRole('button', { name: /Shape Hunt/ }).click();
     await expect.poll(() => files.some((url) => /\/night[^/]*\.mp3$/.test(url))).toBe(true);
     await expect.poll(async () => (await music(page)).loops).toBeGreaterThan(before);

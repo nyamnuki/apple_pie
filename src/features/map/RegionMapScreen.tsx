@@ -13,6 +13,8 @@ import { dateKey } from '../../utils/dates';
 import type { RegionId } from '../../types/resources';
 import { keepMiddotWithPrevious } from './topicLine';
 import { useReduceMotion } from '../../services/audio/reduceMotion';
+import Road from './Road';
+import { shopBetween, type SnackShopId } from '../../data/map/route';
 
 // 마을마다 카드 색 (도토리 마을: 낮의 숲, 달빛 숲: 밤의 숲, 수정 동굴: 푸른 동굴)
 const CARD_STYLE: Record<RegionId, string> = {
@@ -25,25 +27,8 @@ const CARD_STYLE: Record<RegionId, string> = {
   appleOrchard: 'bg-sage',
 };
 
-// 마을 사이 오솔길: 세로 화면은 위아래로, 높이가 낮은 가로 화면은 옆으로 구불구불
-function Trail() {
-  const steps = [0.18, 0.42, 0.66, 0.88];
-  return (
-    <span aria-hidden="true" className="pointer-events-none mx-auto block h-16 w-16 shrink-0 [@media(max-height:500px)]:hidden">
-      <svg viewBox="0 0 40 64" className="pointer-events-none h-full w-full">
-        <path d="M20 0 C4 16 36 28 20 40 C8 50 28 58 20 64" fill="none" stroke="#F1DDBC" strokeWidth="12" strokeLinecap="round" />
-        <path d="M20 0 C4 16 36 28 20 40 C8 50 28 58 20 64" fill="none" stroke="#B9855A" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="1 7" strokeLinecap="round" />
-        {/* 작은 발자국 */}
-        {steps.map((t, i) => (
-          <ellipse key={t} cx={i % 2 ? 24 : 16} cy={t * 64} rx="2.2" ry="3" fill="#946539" opacity="0.45" />
-        ))}
-      </svg>
-    </span>
-  );
-}
-
 // 마을 지도: 가고 싶은 마을을 고른다. 잠긴 마을은 열리는 조건과 진행 정도를 보여준다.
-export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (id: RegionId) => void; onBack: () => void; onDaily?: () => void }) {
+export default function RegionMapScreen({ onPick, onBack, onDaily, onShop }: { onPick: (id: RegionId) => void; onBack: () => void; onDaily?: () => void; onShop?: (id: SnackShopId) => void }) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const reduceMotion = useReduceMotion();
@@ -102,8 +87,12 @@ export default function RegionMapScreen({ onPick, onBack, onDaily }: { onPick: (
           const need = unlock.type === 'lessons' ? regionProgress(unlock.region, game.completedLessons).done : 0;
           return (
             <li key={region.id} className="flex min-w-0 flex-col items-stretch">
-              {/* 마을 사이를 잇는 구불구불한 오솔길과 발자국 (첫 카드 위에는 없음) */}
-              {index > 0 && <Trail />}
+              {/* 이 마을에서 위 마을로 가는 길목: 흙길, 이정표, (있으면) 들를 수 있는 간식가게. 맨 위 카드 위에는 없음 */}
+              {index > 0 && (() => {
+                const upper = regions[index - 1];
+                const shop = shopBetween(region.id, upper.id);
+                return <Road toward={t('road.toward', { region: tKey(upper.nameKey) })} shop={open ? shop : null} onShop={shop && onShop ? () => onShop(shop.id) : undefined} />;
+              })()}
               <button
                 type="button"
                 ref={region.id === focusId ? focusRef : undefined}

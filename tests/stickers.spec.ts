@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { startApp, seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
+import { startApp, seed, makeSave, readSave, playCountingApples, goToRegion, listBackToMap } from './helpers';
 
 // 스티커 도감: 놀이를 끝내면 마을 스티커를 받고, 도감에 붙는다
 test('놀이를 끝내면 새 스티커를 받고 도감에 붙는다', async ({ page, context }) => {
@@ -20,7 +20,7 @@ test('놀이를 끝내면 새 스티커를 받고 도감에 붙는다', async ({
 
   // 방 → 도감
   await page.getByRole('button', { name: 'More games' }).click();
-  await page.getByRole('button', { name: 'Go back' }).click();
+  await listBackToMap(page);
   await page.getByRole('button', { name: 'Go back' }).click();
   await page.getByRole('button', { name: 'Sticker Book' }).click();
   await expect(page.getByText('You have 1 of 42.')).toBeVisible();
