@@ -1,4 +1,10 @@
-// 타이틀 화면 뒤의 숲속 마을 풍경 (수채화). 글자·버튼과 겹쳐도 읽기 쉽도록 색을 옅게, 아래쪽에만 그린다.
+import { BACKGROUNDS, assetUrl } from '../../data/assets/assetRegistry';
+import { useAssetStatus } from '../../services/assets/useAssetStatus';
+
+// 타이틀 화면 뒤의 숲속 마을 풍경 (수채화).
+// 그림 한 장(backgrounds/title-scene, 제미나이로 그린 수채화 1200×675)을 화면 가득 깔고, 반딧불이만 코드로 얹는다.
+// 위쪽은 옅은 하늘이라 제목과 겹쳐도 또렷하다. 가운데(버섯 집·오솔길)가 좁은 세로 화면에서도 보이게 46% 를 맞춘다.
+// 그림을 아직 못 불러왔으면 바탕색만, 그림이 없으면 아래 코드 풍경(옅은 언덕·나무·버섯 오두막)을 그린다.
 const L = { stroke: '#6B5444', strokeOpacity: 0.5, strokeWidth: 2, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
 
 function Tree({ x, y, s, color }: { x: number; y: number; s: number; color: string }) {
@@ -12,10 +18,23 @@ function Tree({ x, y, s, color }: { x: number; y: number; s: number; color: stri
 }
 
 export default function TitleScene() {
+  const url = assetUrl(BACKGROUNDS.titleScene);
+  const status = useAssetStatus(url);
   return (
     <>
+    {status === 'ok' && (
+      <img
+        src={url}
+        alt=""
+        draggable={false}
+        data-title-art=""
+        className="pointer-events-none fixed inset-0 h-full w-full select-none object-cover"
+        style={{ objectPosition: '46% 100%' }}
+      />
+    )}
     {/* 풍경과 반짝이는 반딧불이를 서로 다른 층에 그린다 (will-change): 반딧불이가 반짝일 때마다
         화면 절반을 덮은 수채화 효과(무거운 필터)를 다시 계산하지 않게 */}
+    {status === 'missing' && (
     <svg aria-hidden="true" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" className="pointer-events-none fixed inset-x-0 bottom-0 h-[58%] w-full will-change-transform">
       <g filter="url(#wc-room)">
         {/* 먼 언덕 */}
@@ -56,6 +75,7 @@ export default function TitleScene() {
         ))}
       </g>
     </svg>
+    )}
     <svg aria-hidden="true" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" className="pointer-events-none fixed inset-x-0 bottom-0 h-[58%] w-full will-change-transform">
       {/* 반딧불이 (반짝임은 움직임 줄이기 설정을 따른다) */}
       {[[260, 250], [520, 220], [180, 200], [640, 170]].map(([x, y], i) => (

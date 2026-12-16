@@ -48,7 +48,7 @@ export function assetUrl(path: string): string {
 //  - roomBase: 바닥과 벽 (1000×760, 8×8 칸). 창문·햇빛·계절은 이 그림에 그리지 않는다 (앱이 그 위에 그린다)
 //  - windowSky: 창밖 하늘. 시간대마다 한 장 (해·달·별까지 그림에 넣는다)
 //  - windowWoods: 창밖 숲. 계절마다 한 장 (날리는 꽃잎·나비·낙엽·눈까지 넣는다)
-//  - titleScene: 타이틀 화면 풍경 (아직 화면에 연결하지 않았다 — 6단계)
+//  - titleScene: 타이틀 화면 풍경 (수채화 한 장, src/components/art/TitleScene.tsx. 없으면 코드 풍경)
 export const BACKGROUNDS = {
   roomBase: 'backgrounds/room-base.png',
   titleScene: 'backgrounds/title-scene.png',

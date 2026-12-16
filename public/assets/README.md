@@ -20,7 +20,7 @@
 | `backgrounds/` | 방의 바닥과 벽 (1000×760, 바닥 8×8 칸) | `room-base.png` |
 | `backgrounds/` | 창밖 하늘 (시간대마다 한 장, 해·달·별 포함) | `window-sky-day.png`, `window-sky-evening.png`, `window-sky-night.png` |
 | `backgrounds/` | 창밖 숲 (계절마다 한 장, 날리는 꽃잎·나비·낙엽·눈 포함) | `window-woods-spring.png`, `window-woods-summer.png`, `window-woods-autumn.png`, `window-woods-winter.png` |
-| `backgrounds/` | 타이틀 화면 풍경 *(아직 화면에 연결되지 않음 — 6단계)* | `title-scene.png` |
+| `backgrounds/` | 타이틀 화면 풍경 (가로 그림 16:9, 화면 가득 깔림. 위쪽은 제목이 놓이는 옅은 하늘, 가운데 46% 쯤이 세로 화면에서도 보임. 사람·동물·글자 없음) | `title-scene.png` |
 | `furniture/` | 가구·벽지 | `leaf-bed.png`, `petal-rug.png`, `mushroom-lamp.png`, `forest-bookshelf.png`, `wooden-desk.png`, `flower-pot.png`, `toy-chest.png`, `woodland-wallpaper.png`, `mushroom-stool.png`, `apple-basket.png`, `moon-lantern.png`, `crystal-lamp.png`, `sunflower-pot.png`, `honey-lamp.png`, `cloud-beanbag.png`, `lily-rug.png`, `shell-lamp.png`, `mushroom-bed.png`, `clover-cushion.png`, `crafting-bench.png` / 벽 장식: `leaf-frame.png`, `acorn-garland.png`, `starry-frame.png`, `kite-garland.png`, `mithril-mirror.png`, `gem-garland.png` |
 | `characters/` | 캐릭터 표정별 그림 | `lulu-default.png`, `lulu-happy.png`, `lulu-thinking.png`, `lulu-cheer.png`, `lulu-surprised.png` (도토: `doto-…`, 모모: `momo-…`) |
 | `items/` | 수학 놀이 물건 | `apple.png`, `pear.png`, `mushroom.png`, `acorn.png`, `leaf.png`, `flower.png`, `butterfly.png`, `ladybug.png`, `frog.png`, `blueberry.png`, `cookie.png`, `moon.png`, `star.png`, `owl.png`, `gem.png`, `pebble.png`, `bat.png`, `candle.png`, `bee.png`, `sunflower.png`, `snail.png`, `cloud.png`, `kite.png`, `windmill.png`, `dandelion.png`, `bird.png`, `fish.png`, `duck.png`, `shell.png`, `lily.png` |
