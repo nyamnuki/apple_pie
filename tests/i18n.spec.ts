@@ -48,8 +48,7 @@ test.describe('언어', () => {
     await page.getByRole('button', { name: '놀이하기' }).click();
     expect(await englishWords(page), '지도').toBeNull();
     await page.getByRole('button', { name: /^도토리 마을/ }).click();
-    expect(await englishWords(page), '걸어 다니는 마을').toBeNull();
-    await page.getByRole('button', { name: '놀이 목록으로 보기' }).click();
+    await expect(page.locator('[data-hall]')).toBeVisible({ timeout: 15_000 });
     expect(await englishWords(page), '놀이 고르기').toBeNull();
   });
 });

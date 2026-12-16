@@ -9,8 +9,8 @@ test('지도: 무지개 호수 놀이 2개를 끝내면 사과 과수원이 열�
   await page.goto('/');
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
-  await expect(page.getByRole('button', { name: /^Apple Orchard/ })).toBeDisabled();
-  await expect(page.getByRole('button', { name: /^Apple Orchard/ })).toContainText('Finish 2 games in Rainbow Lake to open it. (1/2)');
+  await expect(page.getByRole('button', { name: /^Apple Orchard/ })).toHaveAttribute('data-locked', '');
+  await expect(page.getByRole('button', { name: /^Apple Orchard/ })).toHaveAccessibleName(/Finish 2 games in Rainbow Lake to open it\. \(1\/2\)/);
 });
 
 test('놀이: 같은 수씩 묶기 (바구니를 누르면 2씩 늘어난다)', async ({ page, context }) => {

@@ -9,8 +9,8 @@ test('지도: 바람 언덕 놀이 2개를 끝내면 무지개 호수가 열린�
   await page.goto('/');
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
-  await expect(page.getByRole('button', { name: /^Rainbow Lake/ })).toBeDisabled();
-  await expect(page.getByRole('button', { name: /^Rainbow Lake/ })).toContainText('Finish 2 games in Windy Hill to open it. (1/2)');
+  await expect(page.getByRole('button', { name: /^Rainbow Lake/ })).toHaveAttribute('data-locked', '');
+  await expect(page.getByRole('button', { name: /^Rainbow Lake/ })).toHaveAccessibleName(/Finish 2 games in Windy Hill to open it\. \(1\/2\)/);
 });
 
 test('놀이: 똑같이 나누기 (하나씩 번갈아 두 접시에)', async ({ page, context }) => {

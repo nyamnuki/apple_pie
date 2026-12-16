@@ -310,6 +310,23 @@ export const en = {
     gamesDone: '{n} of {total} games finished',
     locked: 'Finish {count} games in {region} to open it.',
   },
+  world: {
+    sceneLabel: 'Math Town map. Tap a village and Lulu will walk there.',
+    hint: 'Tap a village, shop or tent and Lulu will walk there. Arrow keys work too.',
+    home: "Lulu's house",
+    homeGo: 'Go home',
+  },
+  // 마을마다 기다리는 상대 친구 (도트 그림). 이름과 처음 거는 말
+  opponents: {
+    tanu: { name: 'Tanu', challenge: 'Welcome to Acorn Village! Want to play a game?' },
+    bat: { name: 'Luna', challenge: "Shh, it's Moonlight Forest. Which game shall we try?" },
+    mole: { name: 'Digby', challenge: "Sparkle, sparkle! Let's dig into a game!" },
+    bee: { name: 'Buzzy', challenge: "Bzz! Pick a game and let's buzz along!" },
+    lamb: { name: 'Fluff', challenge: 'Baa! What shall we play today?' },
+    frog: { name: 'King Ribbit', challenge: 'Ribbit! Brave friend, choose a game!' },
+    bear: { name: 'Bramble', challenge: "Hello! Let's play, then share an apple!" },
+    a11y: '{name} says',
+  },
   village: {
     hall: '{lesson} hall',
     hint: 'Tap a place and Lulu will walk there. Arrow keys work too.',

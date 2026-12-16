@@ -311,6 +311,22 @@ export const ko: Messages = {
     gamesDone: '놀이 {total}개 중 {n}개 끝냄',
     locked: '{region}에서 놀이를 {count}개 끝내면 열려요.',
   },
+  world: {
+    sceneLabel: '셈셈마을 지도. 마을을 누르면 루루가 걸어가요.',
+    hint: '마을·가게·천막을 누르면 루루가 걸어가요. 화살표 키로도 움직여요.',
+    home: '루루네 집',
+    homeGo: '집에 가기',
+  },
+  opponents: {
+    tanu: { name: '너굴이', challenge: '도토리 마을에 온 걸 환영해! 놀이 한 판 할래?' },
+    bat: { name: '달콩이', challenge: '조용조용, 여기는 달빛 숲이야. 어떤 놀이 해 볼래?' },
+    mole: { name: '반짝이', challenge: '반짝반짝! 같이 놀이 속으로 들어가 볼까?' },
+    bee: { name: '꿀방울', challenge: '안녕! 꿀처럼 달콤한 놀이 하나 골라 봐!' },
+    lamb: { name: '보송이', challenge: '메에! 오늘은 무슨 놀이 할까?' },
+    frog: { name: '개굴 대장', challenge: '개굴! 용감한 친구, 놀이를 골라 봐!' },
+    bear: { name: '통통이', challenge: '안녕! 놀이 하고 사과 나눠 먹자!' },
+    a11y: '{name}의 말',
+  },
   village: {
     hall: '{lesson} 배움터',
     hint: '가고 싶은 곳을 누르면 루루가 걸어가요. 화살표 키로도 움직여요.',

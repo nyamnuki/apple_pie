@@ -9,19 +9,17 @@ test('도토리 마을 놀이 2개를 끝내면 달빛 숲이 열린다', async 
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   const forest = page.getByRole('button', { name: /^Moonlight Forest/ });
-  await expect(forest).toBeDisabled();
-  await expect(forest).toContainText('Finish 2 games in Acorn Village to open it. (1/2)');
+  await expect(forest).toHaveAttribute('data-locked', '');
+  await expect(forest).toHaveAccessibleName(/Finish 2 games in Acorn Village to open it\. \(1\/2\)/);
 
   await goToRegion(page, /^Acorn Village/);
   await playLesson(page, /Taking Away/, 'Take this one away', '7');
   await expect(page.getByRole('status').filter({ hasText: 'A new place opened' })).toHaveText(/A new place opened: Moonlight Forest!/);
 
   await page.getByRole('button', { name: 'More games' }).click();
-  await page.getByRole('button', { name: 'Go back' }).click(); // 놀이 고르기 → 걸어 다니는 마을
-  await expect(page.locator('[data-village="acornVillage"]')).toBeVisible();
-  await page.getByRole('button', { name: 'Go back' }).click(); // 마을 → 지도
-  await expect(forest).toBeEnabled();
-  await expect(forest).toContainText('0 of 4 games finished');
+  await page.getByRole('button', { name: 'Go back' }).click(); // 놀이 고르기 → 큰 지도 (도토리 마을 대문 앞)
+  await expect(page.locator('[data-lulu]')).toHaveAttribute('data-at', 'village-acornVillage');
+  await expect(forest).toHaveAccessibleName(/0 of 4 games finished/);
 });
 
 test('놀이: 다음에 올 것은? (규칙 찾기)', async ({ page, context }) => {

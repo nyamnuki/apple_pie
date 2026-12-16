@@ -18,25 +18,27 @@ import { petsFor, type PetId } from '../pets/pets';
 import { festivalMap, startPoint, type PlazaPlace } from './festivalLayout';
 import { FestivalBackdrop, PLAZA_TINT, useFestivalArt } from './FestivalArt';
 import { allMedals, festivalGame, FESTIVAL_STAGES } from './festival';
-import type { SceneId } from './layout';
 import { MAP_ASPECT } from './walk';
 import { useWalker } from './useWalker';
-import type { VillageStart } from './VillageScreen';
 
 // 응원하는 친구: 도토(고슴도치)·모모(다람쥐)와 지금까지 만난 반려 친구
 type CritterId = 'doto' | 'momo' | PetId;
 
 interface Props {
-  start: VillageStart; // place: 무대 놀이에서 돌아옴 → 그 무대 앞, medal: 끝까지 했으면 응원
+  start: FestivalStart; // place: 무대 놀이에서 돌아옴 → 그 무대 앞, medal: 끝까지 했으면 응원
   onLesson: (id: LessonId, festival: RegionId) => void; // 무대에서 시작한 놀이 (그 마을 메달)
-  onScene: (to: SceneId, fromNorth: boolean) => void; // 아래 출구 → 사과 과수원 (이정표 안쪽으로)
   onMap: () => void;
 }
 
 // 천하제일 수학대회 광장: 마을과 같은 수채화 그림 위 돌길을 따라 루루가 걷고, 무대 앞에서 오른다.
 // 걷기(누르기·화살표/WASD·움직임 줄이기)는 useWalker.ts (마을과 같다).
 // 루루가 어디 서 있었는지는 저장하지 않는다 (저장 형식 그대로).
-export default function FestivalScreen({ start, onLesson, onScene, onMap }: Props) {
+export interface FestivalStart {
+  place?: string; // 무대 놀이에서 돌아옴 → 그 무대 앞
+  medal?: { region: RegionId; isNew: boolean }; // 끝까지 했으면 응원
+}
+
+export default function FestivalScreen({ start, onLesson, onMap }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const { play } = useSound();
@@ -63,16 +65,12 @@ export default function FestivalScreen({ start, onLesson, onScene, onMap }: Prop
     return () => ro?.disconnect();
   }, []);
 
-  // 아래 출구가 이어지는 곳 (광장은 늘 열려 있다. 사과 과수원이 아직 닫혀 있으면 지도로)
-  const exitTo = useCallback((to: RegionId): RegionId | null => (isOpen(to) ? to : null), [isOpen]);
-
   const placeName = useCallback(
     (p: PlazaPlace): string => {
       if (p.kind === 'booth') return t('festival.stage', { n: formatNumber(p.stage), region: tKey(getRegion(p.region).nameKey) });
-      const to = exitTo(p.to);
-      return to ? t('road.toward', { region: tKey(getRegion(to).nameKey) }) : t('village.toMap');
+      return t('village.toMap'); // 광장 출구는 큰 지도의 대회 천막 앞으로
     },
-    [t, tKey, formatNumber, exitTo],
+    [t, tKey, formatNumber],
   );
 
   const locked = (p: PlazaPlace) => p.kind === 'booth' && !isOpen(p.region);
@@ -84,9 +82,7 @@ export default function FestivalScreen({ start, onLesson, onScene, onMap }: Prop
       onLesson(festivalGame(p.region, game), p.region);
       return;
     }
-    const to = exitTo(p.to);
-    if (to) onScene(to, true);
-    else onMap();
+    onMap();
   };
   const { pos, moving, facing, here, goPlace: walkToPlace, onGround } = useWalker({ grid: map.grid, places: map.places, initial, reduceMotion, sceneRef, onEnter: enter });
   const goPlace = (p: PlazaPlace) => {

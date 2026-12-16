@@ -51,10 +51,12 @@ test('지도: 마을마다 풍경 그림, 잠긴 마을은 안개와 자물쇠',
   await page.goto('/');
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
-  for (const name of [/^Acorn Village/, /^Moonlight Forest/, /^Crystal Cave/]) await expect(page.getByRole('button', { name }).locator('svg').first()).toBeVisible();
+  await expect(page.locator('img[data-world-art]')).toBeVisible(); // 도트로 그린 큰 지도
+  for (const id of ['acornVillage', 'moonlightForest', 'crystalCave']) await expect(page.locator(`[data-plate-for="${id}"]`)).toBeVisible();
   const cave = page.getByRole('button', { name: /^Crystal Cave/ });
-  await expect(cave).toBeDisabled();
-  await expect(cave.locator('svg[data-icon="lock"]')).toBeVisible();
+  await expect(cave).toHaveAttribute('data-locked', '');
+  await expect(page.locator('[data-plate-for="crystalCave"] svg[data-icon="lock"]')).toBeVisible();
+  await expect(page.locator('[data-plate-for="moonlightForest"] svg[data-icon="lock"]')).toHaveCount(0);
 });
 
 test('방 크게 보기: 돋보기 버튼으로 바닥 칸이 커지고, 커진 상태에서도 놓을 수 있다', async ({ page, context }) => {

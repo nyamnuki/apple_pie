@@ -11,6 +11,7 @@ import RegionIcon from '../../components/RegionIcon';
 import GuideBubble from '../../components/GuideBubble';
 import SpeakButton from '../../components/SpeakButton';
 import { GUIDE_OF } from '../../data/regions/guides';
+import VillageBanner from '../world/VillageBanner';
 import type { LessonId, MathArea } from '../../types/math';
 import type { RegionId } from '../../types/resources';
 
@@ -43,7 +44,7 @@ interface Props {
   onBack: () => void;
 }
 
-// 수학 놀이 고르기 (고른 마을의 놀이만)
+// 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 위에는 도트 마을 그림과 그 마을 상대 친구
 export default function MathMenuScreen({ regionId, onPick, onBack }: Props) {
   const { t, tKey } = useI18n();
   const { game } = useGame();
@@ -52,15 +53,22 @@ export default function MathMenuScreen({ regionId, onPick, onBack }: Props) {
   return (
     <AppShell background="bg-gradient-to-b from-mist/60 via-cream to-moss">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
-      {/* 마을 배움터 간판: 나무 지붕 아래 마을 이름 (놀이를 고르는 이곳이 그 마을의 숲속 배움터) */}
-      <div className="mb-2 flex items-center gap-3 self-start rounded-2xl border-2 border-[#8C6B52]/50 bg-[#F6E3C4] px-3 py-1.5 shadow-[0_3px_0_#B9855A]" data-hall={region.id}>
-        <HallRoof />
-        <span className="min-w-0">
-          <span className="block text-sm font-semibold leading-tight text-bark">{t('hall.caption')}</span>
-          <span className="block text-lg font-bold leading-tight">
-            <RegionIcon id={region.id} size={30} inline /> {tKey(region.nameKey)}
-          </span>
-        </span>
+      {/* 마을에 도착: 큰 지도에서 그 마을 대문 앞, 상대 친구가 놀이를 하자고 한다. 왼쪽 위에 배움터 간판 */}
+      <div className="mb-3">
+        <VillageBanner
+          region={region.id}
+          sign={
+          <div className="flex items-center gap-2 rounded-xl border-2 border-[#8C6B52]/60 bg-[#F6E3C4]/95 px-2 py-1 shadow-[0_3px_0_#B9855A]" data-hall={region.id}>
+            <HallRoof />
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold leading-tight text-bark">{t('hall.caption')}</span>
+              <span className="block whitespace-nowrap text-lg font-bold leading-tight">
+                <RegionIcon id={region.id} size={26} inline /> {tKey(region.nameKey)}
+              </span>
+            </span>
+          </div>
+          }
+        />
       </div>
       {/* 그 마을 안내 친구의 소개 (자동 읽기를 켜면 소리로도) */}
       <div className="mb-4">
@@ -116,7 +124,7 @@ export default function MathMenuScreen({ regionId, onPick, onBack }: Props) {
 // 작은 배움터 집: 나무 지붕, 둥근 창, 문 위 작은 깃발 (꾸밈 그림)
 function HallRoof() {
   return (
-    <svg viewBox="0 0 40 36" width="40" height="36" aria-hidden="true" className="shrink-0">
+    <svg viewBox="0 0 40 36" width="34" height="31" aria-hidden="true" className="shrink-0">
       <path d="M20 3 V0" stroke="#8C6B52" strokeWidth="1.6" />
       <path d="M20 0 l7 2.5 l-7 2.5 Z" fill="#E0796B" />
       <path d="M3 17 L20 5 L37 17 Z" fill="#B9855A" stroke="#8C6B52" strokeWidth="1.6" strokeLinejoin="round" />

@@ -11,8 +11,8 @@ test('달빛 숲 놀이 2개를 끝내면 수정 동굴이 열린다', async ({ 
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   const cave = page.getByRole('button', { name: /^Crystal Cave/ });
-  await expect(cave).toBeDisabled();
-  await expect(cave).toContainText('Finish 2 games in Moonlight Forest to open it. (1/2)');
+  await expect(cave).toHaveAttribute('data-locked', '');
+  await expect(cave).toHaveAccessibleName(/Finish 2 games in Moonlight Forest to open it\. \(1\/2\)/);
 
   await goToRegion(page, /^Moonlight Forest/);
   await page.getByRole('button', { name: /Shape Hunt/ }).click();
@@ -32,8 +32,7 @@ test('달빛 숲 놀이 2개를 끝내면 수정 동굴이 열린다', async ({ 
 
   await page.getByRole('button', { name: 'More games' }).click();
   await listBackToMap(page);
-  await expect(cave).toBeEnabled();
-  await expect(cave).toContainText('0 of 3 games finished');
+  await expect(cave).toHaveAccessibleName(/0 of 3 games finished/);
 });
 
 test('놀이: 2씩 뛰어 세기 (묶음을 누르면 2, 4, 6…)', async ({ page, context }) => {
@@ -140,7 +139,7 @@ test('수정 동굴 재료로 가구를 만들고, 동굴 마을은 한국어로
   await page.goto('/');
   await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
-  await expect(page.getByRole('button', { name: /^수정 동굴/ })).toContainText('2씩·5씩 뛰어 세기 · 10씩 묶어 세기');
+  await expect(page.getByRole('button', { name: /^수정 동굴/ })).not.toHaveAttribute('data-locked', '');
   await goToRegion(page, /^수정 동굴/);
   await expect(page.getByRole('button', { name: /2씩 뛰어 세기/ })).toBeVisible();
   await page.getByRole('button', { name: /10씩 묶어 세기/ }).click();
