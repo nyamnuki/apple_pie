@@ -1,6 +1,6 @@
 import { LESSONS } from '../../data/math/lessons';
 import { REGIONS } from '../../data/regions/regions';
-import { shopBetween, type SnackShopId } from '../../data/map/route';
+import { festivalEnabled, shopBetween, type SnackShopId } from '../../data/map/route';
 import type { LessonId } from '../../types/math';
 import type { RegionId } from '../../types/resources';
 
@@ -43,8 +43,12 @@ const HALL_SLOTS = ['A', 'B', 'C', 'D', 'E'] as const;
 export type Place =
   | { kind: 'hall'; id: string; lessonId: LessonId; rect: Rect; door: Tile }
   | { kind: 'shop'; id: string; shopId: SnackShopId; rect: Rect; door: Tile }
-  | { kind: 'exitNorth'; id: string; to: RegionId | null; rect: Rect; door: Tile } // null: 길 끝 (지도로)
-  | { kind: 'exitSouth'; id: string; to: RegionId | null; rect: Rect; door: Tile }; // null: 첫 마을 (지도로)
+  | { kind: 'exitNorth'; id: string; to: RegionId | 'festival' | null; rect: Rect; door: Tile } // null: 길 끝 (지도로), festival: 천하제일 수학대회
+  | { kind: 'exitSouth'; id: string; to: RegionId | null; rect: Rect; door: Tile } // null: 첫 마을 (지도로)
+  | { kind: 'booth'; id: string; region: RegionId; stage: number; rect: Rect; door: Tile }; // 천하제일 수학대회 무대 (stage: 1부터)
+
+// 걸어 다니는 장소: 마을 7곳 + 천하제일 수학대회
+export type SceneId = RegionId | 'festival';
 
 export interface Rect {
   c: number;
@@ -60,7 +64,8 @@ export interface Decor {
 }
 
 export interface VillageMap {
-  region: RegionId;
+  region: SceneId;
+  cheer: Tile[]; // 응원하는 친구들이 서는 자리 (수학대회만)
   places: Place[];
   decor: Decor[];
   blocked: boolean[][]; // [r][c]
@@ -94,9 +99,10 @@ export function villageMap(region: RegionId): VillageMap {
     if (lesson) places.push({ kind: 'hall', id: `hall-${lesson.id}`, lessonId: lesson.id, rect: rectOf(slot), door: findLetter(slot.toLowerCase())[0] });
     else decor.push({ kind: 'flowers', rect: rectOf(slot) });
   });
-  const next = REGIONS[index + 1]?.id ?? null;
+  // 길 끝(사과 과수원)의 위 출구는 천하제일 수학대회로 (켜져 있을 때), 아니면 지도로
+  const next: RegionId | 'festival' | null = index + 1 < REGIONS.length ? REGIONS[index + 1].id : festivalEnabled() ? 'festival' : null;
   const prev = REGIONS[index - 1]?.id ?? null;
-  const shop = next ? shopBetween(region, next) : null;
+  const shop = next && next !== 'festival' ? shopBetween(region, next) : null;
   if (shop) places.push({ kind: 'shop', id: `shop-${shop.id}`, shopId: shop.id, rect: rectOf('S'), door: findLetter('s')[0] });
   else decor.push({ kind: 'well', rect: rectOf('S') });
   places.push({ kind: 'exitNorth', id: 'exit-north', to: next, rect: rectOf('N'), door: findLetter('N')[0] });
@@ -104,8 +110,56 @@ export function villageMap(region: RegionId): VillageMap {
 
   const blocked = TEMPLATE.map((row) => [...row].map(isBlockedLetter));
   const ground = TEMPLATE.map((row) => row.replace(/[A-ESa-esNX]/g, (ch) => (/[a-esNX]/.test(ch) ? '#' : '.')));
-  return { region, places, decor, blocked, ground };
+  return { region, places, decor, blocked, ground, cheer: [] };
 }
+
+// ===== 천하제일 수학대회 =====
+// 마을 길 끝(사과 과수원 위 출구)에서 걸어 들어오는 축제 광장. 돌 깔린 광장 양옆에 무대 천막 6개,
+// 맨 위에 큰 무대(7번째 무대). 무대마다 그 마을 놀이 하나로 도전한다. 응원석(u)에는 친구들이 선다.
+// 글자 뜻:  .  풀밭   #  돌 광장   T  나무   K  큰 무대(2줄×6칸)  k 그 앞
+//          A~F 무대 천막(2×2)  a~f 그 앞   u 응원석(못 지나감)   X 아래 출구(사과 과수원·지도)
+const FESTIVAL = [
+  'TTKKKKKKTT',
+  'TTKKKKKKTT',
+  'T.u.k#.u.T',
+  '.AA.##.BB.',
+  '.AA.##.BB.',
+  'u.a####b.u',
+  '.CC.##.DD.',
+  '.CC.##.DD.',
+  'u.c####d.u',
+  '.EE.##.FF.',
+  '.EE.##.FF.',
+  '..e####f..',
+  'T.u.##.u.T',
+  'TTT.XX.TTT',
+] as const;
+const BOOTH_SLOTS = ['A', 'B', 'C', 'D', 'E', 'F', 'K'] as const;
+
+function letterIn(rows: readonly string[], ch: string): Tile[] {
+  const out: Tile[] = [];
+  rows.forEach((row, r) => [...row].forEach((x, c) => x === ch && out.push({ c, r })));
+  return out;
+}
+function rectIn(rows: readonly string[], ch: string): Rect {
+  const tiles = letterIn(rows, ch);
+  const c = Math.min(...tiles.map((t) => t.c));
+  const r = Math.min(...tiles.map((t) => t.r));
+  return { c, r, w: Math.max(...tiles.map((t) => t.c)) - c + 1, h: Math.max(...tiles.map((t) => t.r)) - r + 1 };
+}
+
+export function festivalMap(): VillageMap {
+  const places: Place[] = REGIONS.map((region, i) => {
+    const slot = BOOTH_SLOTS[i];
+    return { kind: 'booth', id: `booth-${region.id}`, region: region.id, stage: i + 1, rect: rectIn(FESTIVAL, slot), door: letterIn(FESTIVAL, slot.toLowerCase())[0] };
+  });
+  places.push({ kind: 'exitSouth', id: 'exit-south', to: REGIONS[REGIONS.length - 1].id, rect: rectIn(FESTIVAL, 'X'), door: letterIn(FESTIVAL, 'X')[0] });
+  const blocked = FESTIVAL.map((row) => [...row].map((ch) => ch === 'T' || ch === 'u' || /[A-FK]/.test(ch)));
+  const ground = FESTIVAL.map((row) => row.replace(/[A-FKu]/g, '.').replace(/[a-fkX]/g, '#'));
+  return { region: 'festival', places, decor: [], blocked, ground, cheer: letterIn(FESTIVAL, 'u') };
+}
+
+export const sceneMap = (scene: SceneId) => (scene === 'festival' ? festivalMap() : villageMap(scene));
 
 export const isWalkable = (map: VillageMap, t: Tile) => t.r >= 0 && t.r < ROWS && t.c >= 0 && t.c < COLS && !map.blocked[t.r][t.c];
 
@@ -153,6 +207,8 @@ export function startTile(map: VillageMap, from: { lesson?: LessonId; fromNorth?
     const hall = map.places.find((p) => p.kind === 'hall' && p.lessonId === from.lesson);
     if (hall) return hall.door;
   }
+  // 수학대회에는 위 출구가 없다: 늘 아래 출구로 들어온다
+  if (!map.places.some((p) => p.kind === 'exitNorth')) from = { ...from, fromNorth: false };
   // 출구 바로 안쪽 한 칸 (출구 위에 서 있으면 들어오자마자 '나가기' 안내가 떠서)
   const exit = map.places.find((p) => p.kind === (from.fromNorth ? 'exitNorth' : 'exitSouth'))!;
   return { c: exit.door.c, r: exit.door.r + (from.fromNorth ? 1 : -1) };

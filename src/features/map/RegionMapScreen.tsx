@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Lock, ChevronRight, Check, Question } from '../../components/icons';
+import { Lock, ChevronRight, Check, Question, Star } from '../../components/icons';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import { REGIONS, getRegion } from '../../data/regions/regions';
@@ -14,7 +14,7 @@ import type { RegionId } from '../../types/resources';
 import { keepMiddotWithPrevious } from './topicLine';
 import { useReduceMotion } from '../../services/audio/reduceMotion';
 import Road from './Road';
-import { shopBetween, type SnackShopId } from '../../data/map/route';
+import { festivalEnabled, shopBetween, type SnackShopId } from '../../data/map/route';
 
 // 마을마다 카드 색 (도토리 마을: 낮의 숲, 달빛 숲: 밤의 숲, 수정 동굴: 푸른 동굴)
 const CARD_STYLE: Record<RegionId, string> = {
@@ -28,7 +28,7 @@ const CARD_STYLE: Record<RegionId, string> = {
 };
 
 // 마을 지도: 가고 싶은 마을을 고른다. 잠긴 마을은 열리는 조건과 진행 정도를 보여준다.
-export default function RegionMapScreen({ onPick, onBack, onDaily, onShop }: { onPick: (id: RegionId) => void; onBack: () => void; onDaily?: () => void; onShop?: (id: SnackShopId) => void }) {
+export default function RegionMapScreen({ onPick, onBack, onDaily, onShop, onFestival }: { onPick: (id: RegionId) => void; onBack: () => void; onDaily?: () => void; onShop?: (id: SnackShopId) => void; onFestival?: () => void }) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const reduceMotion = useReduceMotion();
@@ -80,6 +80,27 @@ export default function RegionMapScreen({ onPick, onBack, onDaily, onShop }: { o
       {/* 높이가 낮은 가로 화면: 카드를 옆으로 찌그러뜨리면 글자가 잘리고, 돌린 오솔길이 버튼을 가린다.
           두 줄로 쌓고 화면이 아래로 스크롤되게 한다. */}
       <ol className="flex flex-1 flex-col justify-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:flex-none [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:content-start [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:pb-2">
+        {/* 길 끝(사과 과수원 위)의 천하제일 수학대회: 늘 열려 있다. 무대는 마을이 열린 만큼 오를 수 있다 */}
+        {onFestival && festivalEnabled() && (
+          <li className="flex min-w-0 flex-col items-stretch">
+            <button
+              type="button"
+              data-festival=""
+              onClick={onFestival}
+              className="flex min-h-[96px] w-full min-w-0 items-center gap-3 rounded-[2rem] border-4 border-dashed border-[#E0A93B] bg-gradient-to-r from-petal via-cream to-apricot p-3 text-left shadow-pop active:translate-y-1 active:shadow-pop-sm min-[360px]:gap-4 min-[360px]:p-4 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-2"
+            >
+              <span className="relative flex h-[3.6rem] w-20 shrink-0 items-center justify-center rounded-[22px] bg-[#F7D9E3] text-[#C9862A] shadow-[inset_0_0_0_2px_rgb(89_72_60/0.12)] min-[400px]:h-[4.4rem] min-[400px]:w-24 [@media(max-height:500px)]:!h-16" aria-hidden="true">
+                <Star size={44} strokeWidth={2.2} fill="#F4C542" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xl font-bold leading-tight min-[360px]:text-2xl">{t('festival.title')}</span>
+                <span className="block text-base">{t('festival.mapCard')}</span>
+                <span className="mt-1 block text-base font-bold">{t('festival.medals', { n: formatNumber(game.festivalMedals.length), total: formatNumber(REGIONS.length) })}</span>
+              </span>
+              <ChevronRight size={32} aria-hidden className="shrink-0" />
+            </button>
+          </li>
+        )}
         {regions.map((region, index) => {
           const open = isRegionOpen(region.id, game.completedLessons, game.startRegion);
           const { done, total } = regionProgress(region.id, game.completedLessons);
@@ -88,6 +109,7 @@ export default function RegionMapScreen({ onPick, onBack, onDaily, onShop }: { o
           return (
             <li key={region.id} className="flex min-w-0 flex-col items-stretch">
               {/* 이 마을에서 위 마을로 가는 길목: 흙길, 이정표, (있으면) 들를 수 있는 간식가게. 맨 위 카드 위에는 없음 */}
+              {index === 0 && onFestival && festivalEnabled() && <Road toward={t('road.toward', { region: t('festival.title') })} shop={null} />}
               {index > 0 && (() => {
                 const upper = regions[index - 1];
                 const shop = shopBetween(region.id, upper.id);

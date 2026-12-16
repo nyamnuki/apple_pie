@@ -111,7 +111,11 @@ export function sanitizeGame(raw: unknown): GameState {
 
   const startRegion = typeof raw.startRegion === 'string' && REGIONS.some((r) => r.id === raw.startRegion) ? (raw.startRegion as RegionId) : null;
 
-  return { resources, furniture, completedLessons, lessonStats, stickers, dailyDone, outfit, playDays, ledger, startRegion };
+  // 천하제일 수학대회 메달 (버전 6부터): 아는 마을만, 겹치지 않게, 마을 순서대로
+  const medalList = Array.isArray(raw.festivalMedals) ? raw.festivalMedals : [];
+  const festivalMedals = REGIONS.map((r) => r.id).filter((id) => medalList.includes(id));
+
+  return { resources, furniture, completedLessons, lessonStats, stickers, dailyDone, outfit, playDays, ledger, startRegion, festivalMedals };
 }
 
 export function sanitizeRoom(raw: unknown, game: GameState): RoomLayout {

@@ -18,13 +18,13 @@ describe('걸어 다니는 마을', () => {
     expect(all).toHaveLength(SNACK_SHOPS.length);
   });
 
-  it('출구는 앞뒤 마을로 이어지고, 길 끝과 처음은 지도로', () => {
+  it('출구는 앞뒤 마을로 이어지고, 길 끝은 수학대회, 처음은 지도로', () => {
     const ids = REGIONS.map((r) => r.id);
     ids.forEach((id, i) => {
       const map = villageMap(id);
       const north = map.places.find((p) => p.kind === 'exitNorth');
       const south = map.places.find((p) => p.kind === 'exitSouth');
-      expect(north && north.kind === 'exitNorth' && north.to).toBe(ids[i + 1] ?? null);
+      expect(north && north.kind === 'exitNorth' && north.to).toBe(ids[i + 1] ?? 'festival'); // 길 끝(사과 과수원) 위는 천하제일 수학대회
       expect(south && south.kind === 'exitSouth' && south.to).toBe(ids[i - 1] ?? null);
     });
   });
@@ -65,5 +65,39 @@ describe('걸어 다니는 마을', () => {
     const map = villageMap('acornVillage');
     const hall = map.places.find((p) => p.kind === 'hall' && p.lessonId === 'addition1')!;
     expect(startTile(map, { lesson: 'addition1' })).toEqual(hall.door);
+  });
+});
+
+describe('천하제일 수학대회 광장', () => {
+  it('마을마다 무대 하나 (7개), 아래 출구는 사과 과수원으로', async () => {
+    const { festivalMap } = await import('./layout');
+    const map = festivalMap();
+    const booths = map.places.filter((p) => p.kind === 'booth');
+    expect(booths.map((b) => b.kind === 'booth' && b.region)).toEqual(REGIONS.map((r) => r.id));
+    expect(booths.map((b) => b.kind === 'booth' && b.stage)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    const south = map.places.find((p) => p.kind === 'exitSouth');
+    expect(south && south.kind === 'exitSouth' && south.to).toBe('appleOrchard');
+    expect(map.places.some((p) => p.kind === 'exitNorth')).toBe(false);
+    expect(map.cheer.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('입구에서 모든 무대 문 앞까지 걸어갈 수 있고, 무대·응원석은 못 지나간다', async () => {
+    const { festivalMap } = await import('./layout');
+    const map = festivalMap();
+    const start = startTile(map, {});
+    expect(start).toEqual({ c: 4, r: 12 });
+    for (const p of map.places) {
+      expect(findPath(map, start, p.door), p.id).not.toBeNull();
+      expect(placeAt(map, p.door)?.id).toBe(p.id);
+      for (let r = p.rect.r; r < p.rect.r + p.rect.h; r++) for (let c = p.rect.c; c < p.rect.c + p.rect.w; c++) if (p.kind === 'booth') expect(isWalkable(map, { c, r })).toBe(false);
+    }
+    for (const t of map.cheer) expect(isWalkable(map, t)).toBe(false);
+    expect(map.ground).toHaveLength(ROWS);
+    for (const row of map.ground) expect(row).toHaveLength(COLS);
+  });
+
+  it('사과 과수원의 위 출구가 수학대회로 이어진다', () => {
+    const north = villageMap('appleOrchard').places.find((p) => p.kind === 'exitNorth');
+    expect(north && north.kind === 'exitNorth' && north.to).toBe('festival');
   });
 });
