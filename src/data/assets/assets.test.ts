@@ -22,7 +22,7 @@ import { CHARACTERS, EXPRESSIONS, characterAssetPath, type CharacterId } from '.
 import { OUTFITS } from '../../features/outfits/outfits';
 import { PETS } from '../../features/pets/pets';
 import { ITEM_ART } from '../../components/art/itemArt';
-import { villageArtPath } from '../../features/village/paintedMaps';
+import { FESTIVAL_ART_PATH, villageArtPath } from '../../features/village/paintedMaps';
 
 // 그림 경로 점검: 코드가 찾는 그림 이름이 규칙에 맞는지, public/assets/ 에 넣은 그림을 코드가 실제로 쓰는지
 // (이름을 잘못 지어 넣은 그림은 '쓰이지 않는 그림'으로 잡힌다)
@@ -39,6 +39,7 @@ const wanted: { group: string; path: string }[] = [
   ...PETS.map((p) => ({ group: 'pet', path: petPath(p.id) })),
   ...OUTFITS.map((o) => ({ group: 'outfit', path: outfitPath(o.id) })),
   ...REGIONS.map((r) => ({ group: 'villageArt', path: villageArtPath(r.id) })),
+  { group: 'villageArt', path: FESTIVAL_ART_PATH },
 ];
 const FOLDER: Record<string, string> = {
   background: 'backgrounds/',

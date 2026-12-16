@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import BigButton from '../../components/BigButton';
+import Character from '../../components/characters/Character';
 import { Lock, Star } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
 import { useI18n } from '../../i18n';
@@ -12,16 +13,18 @@ import { useReduceMotion } from '../../services/audio/reduceMotion';
 import { useSound } from '../../services/audio/SoundProvider';
 import type { LessonId } from '../../types/math';
 import type { RegionId } from '../../types/resources';
-import { petsFor } from '../pets/pets';
-import { COLS, ROWS, festivalMap, findPath, isWalkable, placeAt, same, startTile, type PlazaPlace, type Tile } from './festivalLayout';
-import { PlazaCanvas, PixelLulu, CritterSprite, PLAZA_TINT, type Facing } from './FestivalArt';
+import PetArt from '../pets/PetArt';
+import { petsFor, type PetId } from '../pets/pets';
+import { festivalMap, startPoint, type PlazaPlace } from './festivalLayout';
+import { FestivalBackdrop, PLAZA_TINT, useFestivalArt } from './FestivalArt';
 import { allMedals, festivalGame, FESTIVAL_STAGES } from './festival';
-import type { CritterId } from './critters';
 import type { SceneId } from './layout';
+import { MAP_ASPECT } from './walk';
+import { useWalker } from './useWalker';
 import type { VillageStart } from './VillageScreen';
 
-// 한 칸 걷는 시간 (움직임 줄이기면 걷지 않고 바로 그 자리로)
-const STEP_MS = 140;
+// 응원하는 친구: 도토(고슴도치)·모모(다람쥐)와 지금까지 만난 반려 친구
+type CritterId = 'doto' | 'momo' | PetId;
 
 interface Props {
   start: VillageStart; // place: 무대 놀이에서 돌아옴 → 그 무대 앞, medal: 끝까지 했으면 응원
@@ -30,9 +33,8 @@ interface Props {
   onMap: () => void;
 }
 
-// 천하제일 수학대회 광장: 루루가 돌 광장을 한 칸씩 걷고, 무대 앞에서 오른다 (2단계 도트 광장).
-// - 누르기: 무대를 누르면 그 앞까지 걸어가 바로 오른다. 풀밭·광장을 누르면 거기까지 걷기만 한다.
-// - 키보드: 화살표 / WASD 로 한 칸씩, 문 앞에서 Enter·Space 로 들어간다.
+// 천하제일 수학대회 광장: 마을과 같은 수채화 그림 위 돌길을 따라 루루가 걷고, 무대 앞에서 오른다.
+// 걷기(누르기·화살표/WASD·움직임 줄이기)는 useWalker.ts (마을과 같다).
 // 루루가 어디 서 있었는지는 저장하지 않는다 (저장 형식 그대로).
 export default function FestivalScreen({ start, onLesson, onScene, onMap }: Props) {
   const { t, tKey, formatNumber } = useI18n();
@@ -41,31 +43,20 @@ export default function FestivalScreen({ start, onLesson, onScene, onMap }: Prop
   const reduceMotion = useReduceMotion();
   const title = t('festival.title');
   const map = useMemo(() => festivalMap(), []);
+  const art = useFestivalArt();
   const isOpen = useCallback((id: RegionId) => isRegionOpen(id, game.completedLessons, game.startRegion), [game.completedLessons, game.startRegion]);
   const initial = useMemo(() => {
     const p = start.place ? map.places.find((x) => x.id === start.place) : undefined;
-    return p ? p.door : startTile(map);
+    return p ? p.door : startPoint(map);
   }, [map, start]);
-  const [pos, setPos] = useState<Tile>(initial);
-  const [queue, setQueue] = useState<Tile[]>([]);
-  const [target, setTarget] = useState<string | null>(null); // 도착하면 들어갈 장소
-  const [facing, setFacing] = useState<Facing>('down');
-  const [step, setStep] = useState<0 | 1>(0); // 걸음마다 발 바꾸기
   const sceneRef = useRef<HTMLDivElement>(null);
-  const [tilePx, setTilePx] = useState(28);
-  // 무대 놀이를 끝내고 돌아오면 친구들이 응원한다 (루루가 움직이면 안내는 평소대로)
-  const [cheer, setCheer] = useState(start.medal ?? null);
-  const moved = useRef(false);
-  useEffect(() => {
-    if (!same(pos, initial)) moved.current = true;
-    if (moved.current) setCheer(null);
-  }, [pos, initial]);
+  const [sceneW, setSceneW] = useState(240);
 
-  // 장면 크기 → 한 칸 크기 (루루 그림 크기에 쓴다)
+  // 장면 너비 (루루·친구 크기에 쓴다)
   useLayoutEffect(() => {
     const el = sceneRef.current;
     if (!el) return;
-    const measure = () => setTilePx(el.clientWidth / COLS || 28);
+    const measure = () => setSceneW(el.clientWidth || 240);
     measure();
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
     ro?.observe(el);
@@ -87,123 +78,56 @@ export default function FestivalScreen({ start, onLesson, onScene, onMap }: Prop
   const locked = (p: PlazaPlace) => p.kind === 'booth' && !isOpen(p.region);
 
   // 장소에 들어가기
-  const enter = useCallback(
-    (p: PlazaPlace) => {
-      if (locked(p)) return;
-      if (p.kind === 'booth') {
-        onLesson(festivalGame(p.region, game), p.region);
-        return;
-      }
-      const to = exitTo(p.to);
-      if (to) onScene(to, true);
-      else onMap();
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [onLesson, onScene, onMap, game, exitTo],
-  );
-
-  // 걷기: 한 칸씩. 다 걸으면 들어갈 곳이 있으면 들어간다
-  useEffect(() => {
-    if (!queue.length) {
-      if (target) {
-        const p = map.places.find((x) => x.id === target);
-        setTarget(null);
-        if (p && same(p.door, pos)) enter(p);
-      }
+  const enter = (p: PlazaPlace) => {
+    if (locked(p)) return;
+    if (p.kind === 'booth') {
+      onLesson(festivalGame(p.region, game), p.region);
       return;
     }
-    const next = queue[0];
-    const id = window.setTimeout(
-      () => {
-        setFacing(faceOf(next.c - pos.c, next.r - pos.r));
-        setStep((n) => (n ? 0 : 1));
-        setPos(next);
-        setQueue((q) => q.slice(1));
-      },
-      reduceMotion ? 0 : STEP_MS,
-    );
-    return () => window.clearTimeout(id);
-  }, [queue, target, pos, map, enter, reduceMotion]);
-
-  const walkTo = (to: Tile, then: string | null) => {
-    const path = findPath(map, pos, to);
-    if (!path) return;
-    // 움직임 줄이기: 걷지 않고 도착 칸으로 바로
-    setQueue(reduceMotion && path.length ? [path[path.length - 1]] : path);
-    setTarget(then);
+    const to = exitTo(p.to);
+    if (to) onScene(to, true);
+    else onMap();
   };
-
+  const { pos, moving, facing, here, goPlace: walkToPlace, onGround } = useWalker({ grid: map.grid, places: map.places, initial, reduceMotion, sceneRef, onEnter: enter });
   const goPlace = (p: PlazaPlace) => {
     play.place();
-    walkTo(p.door, p.id);
+    walkToPlace(p);
   };
 
-  // 풀밭·길 누르기: 그 칸까지 걷기만
-  const onGround = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const el = sceneRef.current;
-    if (!el) return;
-    const box = el.getBoundingClientRect();
-    const c = Math.floor(((e.clientX - box.left) / box.width) * COLS);
-    const r = Math.floor(((e.clientY - box.top) / box.height) * ROWS);
-    if (isWalkable(map, { c, r })) walkTo({ c, r }, null);
-  };
-
-  // 키보드: 화살표·WASD 로 한 칸, 문 앞에서 Enter·Space
-  const here = queue.length ? null : placeAt(map, pos);
+  // 무대 놀이를 끝내고 돌아오면 친구들이 응원한다 (루루가 움직이면 안내는 평소대로)
+  const [cheer, setCheer] = useState(start.medal ?? null);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      const dir: Record<string, [number, number]> = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0], W: [0, -1], S: [0, 1], A: [-1, 0], D: [1, 0] };
-      const d = dir[e.key];
-      if (d) {
-        e.preventDefault();
-        const next = { c: pos.c + d[0], r: pos.r + d[1] };
-        setQueue([]);
-        setTarget(null);
-        setFacing(faceOf(d[0], d[1]));
-        if (isWalkable(map, next)) {
-          setStep((n) => (n ? 0 : 1));
-          setPos(next);
-        }
-        return;
-      }
-      if ((e.key === 'Enter' || e.key === ' ') && tag !== 'BUTTON' && tag !== 'A' && here) {
-        e.preventDefault();
-        enter(here);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [pos, map, here, enter]);
+    if (moving) setCheer(null);
+  }, [moving]);
 
-  const pct = (n: number, of: number) => `${(n / of) * 100}%`;
-  // 도트 루루: 배경과 같은 점 크기 (광장 한 칸 = 32점, 루루 키 = 44점)
-  const luluSize = Math.max(34, Math.round((tilePx * 44) / 32));
+  const x = pos.u;
+  const y = pos.v / MAP_ASPECT;
+  const luluSize = Math.max(40, Math.round(sceneW * 0.16));
+  const friendSize = Math.round(luluSize * 0.8);
   const cheerers = (['doto', 'momo', ...petsFor(game.stickers.length).map((p) => p.id)] as CritterId[]).slice(0, map.cheer.length);
 
   return (
     <AppShell background={`bg-gradient-to-b ${PLAZA_TINT}`}>
       <ScreenHeader title={title} onBack={onMap} />
       <div className="flex min-h-0 flex-1 flex-col items-center gap-3 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:items-start">
-        {/* 광장 장면 (화면 높이에 맞춰 줄어든다) */}
+        {/* 광장 장면 (화면 높이에 맞춰 줄어든다, 그림 비율 9:16) */}
         <div
           ref={sceneRef}
           data-village="festival"
+          data-painted={art.painted ? '' : undefined}
           role="group"
           aria-label={t('festival.sceneLabel')}
           onPointerDown={onGround}
-          // 너비: 세로 화면은 화면 높이에서 머리말·안내 자리를 뺀 만큼, 높이가 낮은 가로 화면은 머리말만 빼고 옆에 안내
-          className="relative w-[min(100%,calc((100dvh_-_15rem)_*_10_/_14))] min-w-[12rem] shrink-0 touch-manipulation select-none overflow-hidden rounded-[1.5rem] border-4 border-white/70 shadow-pop [@media(max-height:500px)]:w-[calc((100dvh_-_6.5rem)_*_10_/_14)]"
-          style={{ aspectRatio: `${COLS} / ${ROWS}` }}
+          className="relative w-[min(100%,calc((100dvh_-_15rem)_*_9_/_16))] min-w-[11.5rem] shrink-0 touch-manipulation select-none overflow-hidden rounded-[1.5rem] border-4 border-white/70 shadow-pop [@media(max-height:500px)]:w-[calc((100dvh_-_6.5rem)_*_9_/_16)]"
+          style={{ aspectRatio: `${1 / MAP_ASPECT}` }}
         >
-          <PlazaCanvas map={map} locked={locked} />
+          <FestivalBackdrop map={map} url={art.url} painted={art.painted} />
           {map.places.map((p) => {
             const isLocked = locked(p);
             const medalHere = p.kind === 'booth' && game.festivalMedals.includes(p.region);
             const name = placeName(p);
             const label = medalHere ? `${name}, ${t('festival.medal')}` : isLocked ? `${name}, ${t('village.locked')}` : name;
+            const big = p.kind === 'booth' && p.stage === FESTIVAL_STAGES.length; // 큰 무대
             return (
               <button
                 key={p.id}
@@ -213,62 +137,83 @@ export default function FestivalScreen({ start, onLesson, onScene, onMap }: Prop
                 aria-label={label}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => goPlace(p)}
-                className="absolute flex items-center justify-center overflow-hidden rounded-md outline-offset-2"
+                className={`absolute flex items-start justify-end rounded-2xl outline-offset-2 ${art.painted ? '' : 'border-2 border-bark/40 bg-cream/80'}`}
                 style={{
-                  left: `calc(${pct(p.rect.c + p.rect.w / 2, COLS)} - max(${pct(p.rect.w / 2, COLS)}, 24px))`,
-                  top: `calc(${pct(p.rect.r + p.rect.h / 2, ROWS)} - max(${pct(p.rect.h / 2, ROWS)}, 24px))`,
-                  width: `max(${pct(p.rect.w, COLS)}, 48px)`,
-                  height: `max(${pct(p.rect.h, ROWS)}, 48px)`,
+                  left: `calc(${p.spot.x}% - max(${big ? 22 : 13}%, 24px))`,
+                  top: `calc(${p.spot.y}% - max(${big ? 6 : 6.5}%, 24px))`,
+                  width: `max(${big ? 44 : 26}%, 48px)`,
+                  height: `max(${big ? 12 : 13}%, 48px)`,
                 }}
               >
                 {medalHere && (
-                  <span className="pointer-events-none absolute right-0 top-0 rounded-full border-2 border-[#3A2A20] bg-[#F4C542] p-0.5 text-[#3A2A20]" aria-hidden="true">
+                  <span className="pointer-events-none rounded-full border-2 border-[#3A2A20] bg-[#F4C542] p-0.5 text-[#3A2A20]" aria-hidden="true">
                     <Star size={14} strokeWidth={2.4} fill="currentColor" />
                   </span>
                 )}
                 {isLocked && (
-                  <span className="pointer-events-none absolute right-0 top-0 rounded-full bg-bark p-1 text-cream" aria-hidden="true">
+                  <span className="pointer-events-none rounded-full bg-bark p-1 text-cream" aria-hidden="true">
                     <Lock size={14} />
                   </span>
                 )}
               </button>
             );
           })}
-          {/* 응원석 친구들: 도토·모모와 지금까지 만난 반려 친구 (움직임 줄이기면 가만히) */}
+          {/* 응원하는 친구들 (움직임 줄이기면 가만히) */}
           {cheerers.map((id, i) => {
-              const spot = map.cheer[i];
-              return (
+            const spot = map.cheer[i];
+            return (
+              <span key={id} data-cheer={id} className="pointer-events-none absolute" style={{ left: `${spot.x}%`, top: `${spot.y}%`, width: 0, height: 0 }} aria-hidden="true">
                 <span
-                  key={id}
-                  data-cheer={id}
-                  className="pointer-events-none absolute flex justify-center"
-                  style={{ left: pct(spot.c + 0.5, COLS), top: pct(spot.r + 1, ROWS), width: 0, height: 0 }}
-                  aria-hidden="true"
+                  className={`absolute bottom-0 left-0 block leading-none ${reduceMotion || cheer ? '' : 'animate-bob'}`}
+                  style={{
+                    animation: reduceMotion ? 'none' : cheer ? `hop 0.6s ease-out ${i * 0.08}s 4` : undefined,
+                    animationDelay: reduceMotion || cheer ? undefined : `${(i % 4) * 0.35}s`,
+                  }}
                 >
-                  <span
-                    className={`absolute bottom-0 -translate-x-1/2 leading-none ${reduceMotion ? '' : cheer ? '' : 'animate-bob'}`}
-                    style={{
-                      transform: 'translateX(-50%)',
-                      animation: reduceMotion ? 'none' : cheer ? `hop 0.6s ease-out ${i * 0.08}s 4` : undefined,
-                      animationDelay: reduceMotion || cheer ? undefined : `${(i % 4) * 0.35}s`,
-                    }}
-                  >
-                    <CritterSprite id={id} height={Math.round(luluSize * 0.82)} />
+                  {/* 가운데 맞춤은 안쪽에서 (살랑·깡충 움직임이 transform 을 쓰므로) */}
+                  <span className="block" style={{ transform: 'translateX(-50%)' }}>
+                    {id === 'doto' || id === 'momo' ? (
+                      <Character id={id} expression="happy" size={friendSize} />
+                    ) : (
+                      <svg width={friendSize} height={friendSize} viewBox="0 0 64 64" overflow="visible" className="block">
+                        <PetArt id={id} />
+                      </svg>
+                    )}
                   </span>
                 </span>
-              );
-            })}
-          {/* 루루 (발이 그 칸 아래쪽에 닿게) */}
+              </span>
+            );
+          })}
+          {/* 루루 (발이 서 있는 점에 닿게) */}
           <span
-            data-lulu={`${pos.c},${pos.r}`}
-            className="pointer-events-none absolute z-10 flex justify-center transition-[left,top] ease-linear"
-            style={{ left: pct(pos.c + 0.5, COLS), top: pct(pos.r + 1, ROWS), width: 0, height: 0, transitionDuration: `${STEP_MS}ms` }}
+            data-lulu={`${Math.round(x)},${Math.round(y)}`}
+            data-at={here?.id}
+            data-walking={moving ? '' : undefined}
+            className="pointer-events-none absolute z-10"
+            style={{ left: `${x}%`, top: `${y}%`, width: 0, height: 0 }}
+            aria-hidden="true"
           >
-            <span className="absolute bottom-0 -translate-x-1/2 leading-none" style={{ transform: 'translateX(-50%)' }}>
-              {/* 움직임 줄이기면 발을 바꾸지 않고 서 있는 그림만 */}
-              <PixelLulu facing={facing} step={reduceMotion ? 0 : step} height={luluSize} />
+            <span className="absolute bottom-0 left-0 block" style={{ transform: `translateX(-50%) scaleX(${facing})` }}>
+              <span className={`block ${moving ? 'animate-walk' : ''}`}>
+                <Character id="lulu" expression="happy" size={luluSize} />
+              </span>
             </span>
           </span>
+          {/* 문 앞이면 루루 머리 위에 그 장소 이름 말풍선 (읽기는 아래 안내 칸이 한다) */}
+          {here && !cheer && (
+            <span
+              data-bubble={here.id}
+              aria-hidden="true"
+              className="pointer-events-none absolute z-20 w-max max-w-[62%] rounded-2xl border-2 border-white bg-cream px-3 py-1 text-center text-base font-bold leading-tight shadow-pop"
+              style={{
+                left: `${Math.min(70, Math.max(30, x))}%`,
+                top: `${y}%`,
+                transform: y < 22 ? 'translate(-50%, 0.75rem)' : `translate(-50%, calc(-100% - ${luluSize + 6}px))`,
+              }}
+            >
+              {placeName(here)}
+            </span>
+          )}
         </div>
 
         {/* 안내: 문 앞이면 들어가기, 아니면 걷는 법 */}
@@ -319,10 +264,4 @@ function BoothLine({ region }: { region: RegionId }) {
       {game.festivalMedals.includes(region) && <span className="block text-base font-semibold text-wood">{t('festival.medalHas')}</span>}
     </>
   );
-}
-
-// 걸어 가는 방향 → 루루가 보는 쪽
-function faceOf(dc: number, dr: number): Facing {
-  if (dc) return dc < 0 ? 'left' : 'right';
-  return dr < 0 ? 'up' : 'down';
 }
