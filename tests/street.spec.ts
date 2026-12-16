@@ -55,7 +55,7 @@ test('마을 그림 지도: 수채화 마을 위의 교실·간식가게 자리�
   await expect(map).toBeVisible();
   await expect(map).toHaveAttribute('aria-hidden', 'true'); // 읽기·키보드는 아래 목록 버튼을 쓴다
   await expect(map.locator('[data-map-class]')).toHaveCount(5);
-  await expect(map.locator('[data-map-class="counting1"] [data-map-played]')).toHaveCount(1);
+  await expect(map.locator('[data-map-spot="counting1"] [data-map-played]')).toHaveCount(1);
   await expect(map.locator('[data-map-lulu]')).toHaveCount(1);
 
   // 지도 위 간식가게 → 목록의 가게와 같은 창
