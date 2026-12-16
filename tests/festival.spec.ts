@@ -140,12 +140,15 @@ test('키보드: 화살표·WASD 로 돌길을 걷고 (천막·풀밭으로는 �
   await seed(context, { save: makeSave({ completedLessons: ['counting1'] }), locale: 'en' });
   await toFestival(page);
   await page.locator('body').click({ position: { x: 1, y: 1 } });
-  // 가운데 돌길에서 왼쪽으로 오래 걸어도 길 밖 풀밭으로는 나가지 않는다
-  const a = await luluAt(page);
+  // 왼쪽으로 오래 걸으면 돌길을 따라 돌아가도, 길 끝(천막 앞, x 약 30%)을 지나 천막·풀밭으로는 들어가지 않는다
   await page.keyboard.down('ArrowLeft');
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(3000);
   await page.keyboard.up('ArrowLeft');
-  expect((await luluAt(page)).x).toBeGreaterThan(a.x - 8);
+  const a = await luluAt(page);
+  expect(a.x).toBeGreaterThan(20); // 그림 왼쪽 풀밭 끝까지 가지 않는다
+  expect(a.x).toBeLessThan(50); // 걷기는 했다
+  // 가운데 돌길로 돌아와서
+  await walkUntil(page, 'd', async () => (await luluAt(page)).x >= 49);
   // 위로 걸어 1번 무대 갈림길까지, 왼쪽으로 1번 무대 앞
   await walkUntil(page, 'w', async () => (await luluAt(page)).y <= 80);
   await walkUntil(page, 'ArrowUp', async () => (await luluAt(page)).y <= 80);
