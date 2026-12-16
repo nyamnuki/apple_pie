@@ -11,11 +11,30 @@ import rewardUrl from '../../assets/sounds/reward.mp3';
 import unlockUrl from '../../assets/sounds/unlock.mp3';
 
 let ctx: AudioContext | null = null;
+let stale = false;
+
+// 아이폰·아이패드 (요즘 아이패드는 맥처럼 보이지만 손가락 터치가 된다)
+export const isIOS = () =>
+  typeof navigator !== 'undefined' &&
+  (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+// 아이폰 사파리는 앱을 내렸다 올리거나, 전화·다른 앱 소리에 끊긴 뒤 같은 오디오로 틀면
+// 음악이 느리고 낮게 (늘어지게) 나오는 일이 있다. 그런 때는 다음에 소리를 낼 때 오디오를 새로 만든다.
+export function markAudioStale() {
+  stale = true;
+}
 
 // 브라우저 규칙상 소리는 아이가 화면을 누른 뒤에만 낼 수 있다. 처음 소리를 낼 때 만든다.
 // (배경 음악 music.ts 도 같은 오디오를 쓴다)
 export function audio(): AudioContext | null {
   try {
+    const state = ctx?.state as string | undefined;
+    if (ctx && (stale || state === 'closed' || state === 'interrupted')) {
+      const old = ctx;
+      ctx = null;
+      void old.close().catch(() => {});
+    }
+    stale = false;
     if (!ctx) {
       const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AC) return null;

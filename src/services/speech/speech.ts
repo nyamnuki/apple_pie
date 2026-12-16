@@ -1,5 +1,5 @@
 import type { Locale } from '../../i18n/types';
-import { clipUrl, hasClips, isPlayingClip, playClips, stopClips } from './clips';
+import { clipUrl, hasClips, isPlayingClip, playClips, preloadClips, stopClips } from './clips';
 import { readAloud } from './readAloud';
 
 // ===== 말풍선 읽어 주기 (브라우저에 들어 있는 음성, Web Speech API) =====
@@ -64,9 +64,17 @@ export function countWord(n: number, locale: Locale): string {
   return String(n);
 }
 
+// 많이 세는 시범(20개 넘게)은 10, 20, 30…과 마지막 몇 개만 소리로 읽는다 (useSequence 가 켠다).
+// 하나하나 다 읽으면 수십 초가 걸리고, 빨리 넘기면 숫자끼리 끊긴다.
+let quietCount = false;
+export const setQuietCount = (on: boolean) => {
+  quietCount = on;
+};
+
 // 세는 수 읽기 ('하나, 둘, 셋'): 앞의 수는 끊고 바로 다음 수를 읽지만,
 // 안내 문장이 끝나지 않았으면 끊지 않고 그 뒤에 이어서 읽는다 (빠르게 여러 번 눌러도).
 export function speakNumber(n: number, locale: Locale) {
+  if (quietCount && n % 10 !== 0) return;
   const clip = clipUrl(countWord(n, locale), locale);
   if (clip) {
     // 안내 문장을 읽는 중이면 그 뒤에, 아니면 앞의 수를 끊고 바로
@@ -97,6 +105,37 @@ function say(s: SpeechSynthesis, text: string, locale: Locale, kind: 'line' | 'n
     u.onerror = () => (lineActive = false);
   }
   s.speak(u);
+}
+
+// 목소리(녹음이든 기기 음성이든)가 아직 나오고 있는지
+export function voiceBusy(): boolean {
+  return isPlayingClip() || Boolean(synth()?.speaking);
+}
+
+// 목소리가 끝나면 한 번 부른다 (이미 조용하면 바로). maxMs 가 지나면 아직 말하고 있어도 부른다 (멈추지 않게).
+// 돌려준 함수를 부르면 취소된다.
+export function whenVoiceIdle(cb: () => void, maxMs = 4000): () => void {
+  if (!voiceBusy()) {
+    cb();
+    return () => {};
+  }
+  const started = Date.now();
+  const timer = setInterval(() => {
+    if (voiceBusy() && Date.now() - started < maxMs) return;
+    clearInterval(timer);
+    cb();
+  }, 50);
+  return () => clearInterval(timer);
+}
+
+// 세기 시범을 시작할 때 읽을 수(from~to)의 녹음을 미리 받아 둔다
+export function preloadNumbers(from: number, to: number, locale: Locale) {
+  const urls: string[] = [];
+  for (let n = Math.max(1, from); n <= Math.min(to, 100); n++) {
+    const url = clipUrl(countWord(n, locale), locale);
+    if (url) urls.push(url);
+  }
+  preloadClips(urls);
 }
 
 export function stopSpeaking() {

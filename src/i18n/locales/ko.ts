@@ -193,6 +193,7 @@ export const ko: Messages = {
     next: '다음',
     finish: '끝내기',
     checking: '같이 확인해 볼까요…',
+    checkingCount: '하나씩 세어 볼게요…', // 세기 놀이(counting1)의 확인: 먼저 이렇게 말하고 하나씩 센다
     guessRight: '예상이 딱 맞았어요!',
     guessGood: '예상과 달랐지만 괜찮아요. 확인해 보니 알 수 있어요!',
     myGuess: '내 예상: {answer}',
@@ -496,7 +497,7 @@ export const ko: Messages = {
     lessons: {
       counting1: {
         predict: '모두 얼마나 있을 것 같아요?',
-        verify: '하나씩 세어 볼게요… 마지막에 말한 수가 모두예요!',
+        verify: '마지막에 말한 수가 모두예요!',
         apply: '모두 얼마나 있을까요?',
         hint1: '천천히 살펴봐요. 하나씩, 한 번만 세었나요?',
         hint2: '하나씩 눌러서 세어 봐요. 숫자가 나타나요!',
@@ -541,7 +542,7 @@ export const ko: Messages = {
       },
       ordinal1: {
         predict: '이 줄을 봐요. 앞에서 {nthWord} 번째는 누구일까요?',
-        verify: '앞에서부터 세어 볼게요… 하나, 둘, 셋… {nthWord} 번째!',
+        verify: '앞에서부터 세어 볼게요… {countUpWord}… {nthWord} 번째!',
         apply: '이 줄에서 앞에서 {nthWord} 번째는 누구일까요?',
         correct: '맞아요! 앞에서 {nthWord} 번째를 찾았어요.',
       },
@@ -654,6 +655,7 @@ export const ko: Messages = {
   },
   // 몇 번째·몇 시를 소리로 읽는 말 (숫자를 잘못 읽지 않게)
   ordinalWords: { n1: '첫', n2: '두', n3: '세', n4: '네', n5: '다섯' },
+  countWords: { n1: '하나', n2: '둘', n3: '셋', n4: '넷', n5: '다섯' }, // 몇 번째까지 소리로 세어 갈 때
   hourWords: { h1: '한', h2: '두', h3: '세', h4: '네', h5: '다섯', h6: '여섯', h7: '일곱', h8: '여덟', h9: '아홉', h10: '열', h11: '열한', h12: '열두' },
   shapes: {
     circle: '동그라미',
@@ -669,7 +671,7 @@ export const ko: Messages = {
       manipulate: '사과를 하나씩 눌러 세어 봐요. 숫자를 소리 내어 말해 봐요!',
       manipulateDone: '마지막에 말한 숫자는 {total}! 그러니까 사과는 모두 {total}개예요!',
       predict: '{itemGa} 있어요. 모두 몇 {itemUnit}일 것 같아요?',
-      verify: '하나씩 세어 볼게요… {itemEun} 모두 {answer}{itemUnitYeyo}!',
+      verify: '마지막에 센 수가 모두예요. {itemEun} 모두 {answer}{itemUnitYeyo}!',
       discover: '셀 때는 하나에 한 번씩만 짚어요. 마지막에 말한 숫자가 전체 개수예요.',
       apply: '{itemEul} 살펴보세요. 모두 몇 {itemUnit}일까요?',
       hint1: '천천히 살펴봐요. {itemEul} 하나씩, 한 번만 세었나요?',
@@ -753,7 +755,7 @@ export const ko: Messages = {
       manipulate: '맨 앞부터 차례로 누르면서 세어 봐요. 1, 2, 3…',
       manipulateDone: '줄을 선 친구를 모두 셌어요! 이제 몇 번째든 찾을 수 있어요.',
       predict: '이 줄을 봐요. 앞에서 {nth}번째는 누구일까요?',
-      verify: '앞에서부터 세어 볼게요… 1, 2, 3… {nth}번째!',
+      verify: '앞에서부터 세어 볼게요… {countUp}… {nth}번째!',
       discover: '줄에서 3번째나 5번째를 찾으려면 맨 앞부터 1, 2, 3… 하고 세다가 그 수에서 멈춰요.',
       apply: '이 줄에서 앞에서 {nth}번째는 누구일까요?',
       hint1: '맨 앞부터 봐요. 맨 앞이 1번째예요.',

@@ -252,6 +252,30 @@ describe('확인하기 시범 속도', () => {
     expect(demoOrderKey([0, 1, 2])).toBe(demoOrderKey([0, 1, 2]));
     expect(demoOrderKey([2, 0, 1])).not.toBe(demoOrderKey([0, 1, 2]));
   });
+
+  it('20개가 넘으면 10의 배수와 마지막 3개만 소리로 읽는다', async () => {
+    const { quietStep } = await import('./fields/useSequence');
+    // 13개(배 13개)는 하나하나 다 읽는다
+    for (let i = 0; i < 13; i++) expect(quietStep(13, i)).toBe(false);
+    for (let i = 0; i < 20; i++) expect(quietStep(20, i)).toBe(false);
+    // 32개: 29번째(순서 28)까지는 조용히, 30·31·32번째는 읽는다
+    expect(quietStep(32, 0)).toBe(true);
+    expect(quietStep(32, 28)).toBe(true);
+    expect([29, 30, 31].map((i) => quietStep(32, i))).toEqual([false, false, false]);
+  });
+});
+
+describe('몇 번째 확인 문장', () => {
+  it('앞에서부터 그 자리까지만 센다 (넘어 세지 않는다)', async () => {
+    const { sceneVars } = await import('./answers');
+    const { translate } = await import('../../i18n/translate');
+    const scene = { kind: 'ordinal', items: ['apple', 'pear', 'acorn', 'leaf', 'shell'], position: 2 } as const;
+    const ko = sceneVars(scene as never, String, (k) => translate('ko', k));
+    expect(ko.countUp).toBe('1, 2');
+    expect(ko.countUpWord).toBe('하나, 둘');
+    const en = sceneVars({ ...scene, position: 4 } as never, String, (k) => translate('en', k));
+    expect(en.countUpWord).toBe('one, two, three, four');
+  });
 });
 
 describe('보통 빼기 범위', () => {

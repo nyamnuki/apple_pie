@@ -35,22 +35,23 @@ export function clipUrl(text: string, locale: Locale): string | null {
 export const hasClips = (locale: Locale) => Object.keys(MANIFEST[locale] ?? {}).length > 0;
 
 // ===== 재생 =====
+// 줄에 선 녹음은 저마다 빠르기를 갖는다 (느린 목소리로 읽는 문장 뒤에 보통 빠르기의 수가 붙어도 문장은 느린 채로)
+type Queued = { url: string; rate: number };
 let current: HTMLAudioElement | null = null;
-let queue: string[] = [];
+let queue: Queued[] = [];
 let token = 0;
-let rate = 1;
 let onIdle: (() => void) | null = null;
 
 function playNext(my: number) {
   if (my !== token) return;
-  const url = queue.shift();
-  if (!url) {
+  const next = queue.shift();
+  if (!next) {
     current = null;
     onIdle?.();
     return;
   }
-  const audio = new Audio(url);
-  audio.playbackRate = rate;
+  const audio = new Audio(next.url);
+  audio.playbackRate = next.rate;
   (audio as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
   current = audio;
   audio.onended = () => playNext(my);
@@ -60,13 +61,14 @@ function playNext(my: number) {
 
 // 녹음 여러 개를 차례로. append: 지금 읽는 것 뒤에 잇는다 (세는 수), 아니면 앞의 것을 멈추고 새로
 export function playClips(urls: string[], options: { rate?: number; append?: boolean; onDone?: () => void } = {}) {
-  rate = options.rate ?? 1;
+  const rate = options.rate ?? 1;
+  const items = urls.map((url) => ({ url, rate }));
   if (options.append && current) {
-    queue.push(...urls);
+    queue.push(...items);
     return;
   }
   stopClips();
-  queue = [...urls];
+  queue = items;
   onIdle = options.onDone ?? null;
   playNext(token);
 }
@@ -79,3 +81,14 @@ export function stopClips() {
 }
 
 export const isPlayingClip = () => current !== null;
+
+// 곧 읽을 녹음을 미리 받아 둔다 (세기 시범이 숫자마다 파일을 받느라 늦어지지 않게). 실패해도 그냥 넘어간다.
+const warmed = new Set<string>();
+export function preloadClips(urls: string[]) {
+  if (typeof fetch !== 'function') return;
+  for (const url of urls) {
+    if (warmed.has(url)) continue;
+    warmed.add(url);
+    fetch(url).catch(() => warmed.delete(url));
+  }
+}

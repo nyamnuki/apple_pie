@@ -2,21 +2,36 @@ import { useEffect, useRef } from 'react';
 import { useI18n } from '../../../i18n';
 import { scaledPx, usePlayScale } from './PlayScale';
 import { useSound } from '../../../services/audio/SoundProvider';
-import { speakNumber } from '../../../services/speech/speech';
+import { preloadNumbers, speakNumber } from '../../../services/speech/speech';
 import { useCanSpeak } from '../../../services/speech/useCanSpeak';
 
 // 지금까지 센 수를 크게 보여주는 동그라미.
 // 수가 하나 늘 때마다 그 수를 소리 내어 읽어 준다 (자동 읽기를 켰을 때. 처음부터 끝난 모습이면 읽지 않음)
-export default function CountBubble({ value }: { value: number }) {
+// sayOnShow: 나타날 때 그 수를 한 번 읽는다 (빼기·차이처럼 다 하고 나서 결과로 나타나는 동그라미)
+// sayAnyChange: 줄어들 때도 읽는다 (수직선에서 뒤로 뛰는 개구리 자리)
+export default function CountBubble({
+  value,
+  sayOnShow = false,
+  sayAnyChange = false,
+}: {
+  value: number;
+  sayOnShow?: boolean;
+  sayAnyChange?: boolean;
+}) {
   const { t, formatNumber, locale } = useI18n();
   const { voiceOn, interacted } = useSound();
   const speakable = useCanSpeak(locale);
-  const heard = useRef(value);
+  const heard = useRef(sayOnShow ? Number.NaN : value);
   const px = scaledPx(64, usePlayScale());
   useEffect(() => {
-    if (value > heard.current && speakable && voiceOn && interacted) speakNumber(value, locale);
+    const changed = Number.isNaN(heard.current) || (sayAnyChange ? value !== heard.current : value > heard.current);
+    if (changed && speakable && voiceOn && interacted) speakNumber(value, locale);
     heard.current = value;
-  }, [value, speakable, voiceOn, interacted, locale]);
+  }, [value, speakable, voiceOn, interacted, locale, sayAnyChange]);
+  // 앞으로 읽을 수의 녹음을 미리 받아 둔다 (빠르게 셀 때 소리가 늦게 나오지 않게)
+  useEffect(() => {
+    if (speakable && voiceOn) preloadNumbers(value + 1, value + 20, locale);
+  }, [speakable, voiceOn, locale]);
   return (
     <div
       role="status"

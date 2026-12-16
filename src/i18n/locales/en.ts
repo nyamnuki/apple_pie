@@ -192,6 +192,7 @@ export const en = {
     next: 'Next',
     finish: 'Finish',
     checking: "Let's check together…",
+    checkingCount: "Let's count them one by one…",
     guessRight: 'Your guess was right!',
     guessGood: "Not what you guessed, and that's okay. Now we know!",
     myGuess: 'My guess: {answer}',
@@ -495,7 +496,7 @@ export const en = {
     lessons: {
       counting1: {
         predict: 'How many do you think there are?',
-        verify: "Let's count them one by one… the last number we say is how many there are!",
+        verify: "The last number we say is how many there are!",
         apply: 'How many are there?',
         hint1: 'Look carefully. Did you count each one just once?',
         hint2: 'Tap each one to count it. Watch the numbers!',
@@ -540,7 +541,7 @@ export const en = {
       },
       ordinal1: {
         predict: 'Look at this line. Who is {nthWord} from the front?',
-        verify: "Let's count from the front… one, two, three… {nthWord}!",
+        verify: "Let's count from the front… {countUpWord}… {nthWord}!",
         apply: 'Who is {nthWord} from the front of this line?',
         correct: 'Yes! You found {nthWord} in line.',
       },
@@ -653,6 +654,7 @@ export const en = {
   },
   // 몇 번째·몇 시를 소리로 읽는 말 (숫자를 잘못 읽지 않게)
   ordinalWords: { n1: 'first', n2: 'second', n3: 'third', n4: 'fourth', n5: 'fifth' },
+  countWords: { n1: 'one', n2: 'two', n3: 'three', n4: 'four', n5: 'five' },
   hourWords: { h1: 'one', h2: 'two', h3: 'three', h4: 'four', h5: 'five', h6: 'six', h7: 'seven', h8: 'eight', h9: 'nine', h10: 'ten', h11: 'eleven', h12: 'twelve' },
   shapes: {
     circle: 'Circle',
@@ -667,7 +669,7 @@ export const en = {
       manipulate: 'Tap each apple to count it. Say the number out loud!',
       manipulateDone: 'The last number we said was {total}. So there are {total} apples!',
       predict: 'Here are some {item}. How many do you think there are?',
-      verify: "Let's count them one by one… There are {answer} {item}!",
+      verify: "The last number we said tells how many. There are {answer} {item}!",
       discover: 'When we count, we touch each thing just once. The last number we say tells how many there are.',
       apply: 'Look at the {item}. How many are there?',
       hint1: 'Look carefully. Did you count every {itemOne} just once?',
@@ -751,7 +753,7 @@ export const en = {
       manipulate: 'Tap the animals from the front and count: 1, 2, 3…',
       manipulateDone: 'You counted everyone in line! Now you can find any number in line.',
       predict: 'Look at this line. Who is number {nth} from the front?',
-      verify: "Let's count from the front… 1, 2, 3… number {nth}!",
+      verify: "Let's count from the front… {countUp}… number {nth}!",
       discover: 'To find who is number 3 or number 5 in a line, start at the front: 1, 2, 3… and stop at that number.',
       apply: 'Who is number {nth} from the front of this line?',
       hint1: 'Start at the front of the line. That one is number 1.',

@@ -83,7 +83,7 @@ export default function HopsField({ scene, mode, onDone }: { scene: Scene; mode:
           </svg>
         </BigButton>
       )}
-      {mode !== 'static' && <CountBubble value={done} />}
+      {mode !== 'static' && <CountBubble value={at} sayAnyChange />}
     </div>
   );
 }
