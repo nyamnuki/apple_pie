@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { startApp, seed, makeSave, readSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, englishWords } from './helpers';
+import { startApp, seed, makeSave, readSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, englishWords, listBackToMap } from './helpers';
 
 // 수정 동굴: 잠금/열림, 2씩 뛰어 세기·10씩 묶어 세기 놀이, 동굴 재료 가구, 놀이 기록
 
@@ -31,7 +31,7 @@ test('달빛 숲 놀이 2개를 끝내면 수정 동굴이 열린다', async ({ 
   await expect(page.getByRole('status').filter({ hasText: 'A new place opened' })).toHaveText(/A new place opened: Crystal Cave!/);
 
   await page.getByRole('button', { name: 'More games' }).click();
-  await page.getByRole('button', { name: 'Go back' }).click();
+  await listBackToMap(page);
   await expect(cave).toBeEnabled();
   await expect(cave).toContainText('0 of 3 games finished');
 });

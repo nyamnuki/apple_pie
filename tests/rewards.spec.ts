@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { startApp, seed, makeSave, playCountingApples, goToRegion, guide, waitLastButtonEnabled } from './helpers';
+import { startApp, seed, makeSave, playCountingApples, goToRegion, guide, waitLastButtonEnabled, listBackToMap } from './helpers';
 
 // 보상 → 공방 → 방에 놓기 → 가방
 test('놀이 보상으로 재료를 모아 공방에서 가구를 만든다', async ({ page, context }) => {
@@ -81,7 +81,7 @@ test('마을 완성: 마지막 놀이를 처음 끝내면 축하, 지도에 리�
   if (process.env.SHOT_DIR) await page.waitForTimeout(1500).then(() => page.screenshot({ path: `${process.env.SHOT_DIR}/complete-reward.png` }));
 
   await page.getByRole('button', { name: 'More games' }).click();
-  await page.getByRole('button', { name: 'Go back' }).click();
+  await listBackToMap(page);
   await expect(page.locator('[data-complete="acornVillage"]')).toBeVisible();
   await expect(page.getByRole('button', { name: /^Acorn Village/ })).toContainText('All games done!');
   if (process.env.SHOT_DIR) await page.locator('[data-complete="acornVillage"]').scrollIntoViewIfNeeded().then(() => page.screenshot({ path: `${process.env.SHOT_DIR}/complete-map.png` }));

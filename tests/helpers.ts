@@ -103,6 +103,14 @@ export async function goToRegion(page: Page, regionName: RegExp | string) {
   await page.getByRole('button', { name: /^(See the game list|놀이 목록으로 보기)$/ }).click();
 }
 
+// 놀이 목록에서 지도로: 목록 → 걸어 다니는 마을 → 지도
+export async function listBackToMap(page: Page) {
+  await page.getByRole('button', { name: /^(Go back|뒤로 가기)$/ }).click();
+  await expect(page.locator('[data-village]')).toBeVisible();
+  await page.getByRole('button', { name: /^(Go back|뒤로 가기)$/ }).click();
+  await expect(page.locator('[data-village]')).toHaveCount(0);
+}
+
 // 놀이 하나를 빠르게 끝까지: 만져 보기에서 tapLabel 을 모두 누르고, 예상은 첫 번째, 해 보기는 right 를 고른다
 export async function playLesson(page: Page, title: RegExp, tapLabel: string, right: string) {
   await page.getByRole('button', { name: title }).click();
