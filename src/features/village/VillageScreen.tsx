@@ -16,7 +16,7 @@ import type { LessonId } from '../../types/math';
 import type { RegionId } from '../../types/resources';
 import type { SnackShopId } from '../../data/map/route';
 import { COLS, ROWS, findPath, isWalkable, placeAt, same, startTile, villageMap, type Place, type Tile } from './layout';
-import { VillageGround, PlaceArt, PixelLulu, GROUND_TINT, type Facing } from './VillageArt';
+import { VillageCanvas, PixelLulu, GROUND_TINT, type Facing } from './VillageArt';
 
 // 한 칸 걷는 시간 (움직임 줄이기면 걷지 않고 바로 그 자리로)
 const STEP_MS = 140;
@@ -194,7 +194,6 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
   const pct = (n: number, of: number) => `${(n / of) * 100}%`;
   // 도트 루루: 픽셀이 또렷하도록 한 칸 높이의 1.5배 (16줄 그림)
   const luluSize = Math.max(36, Math.round(tilePx * 1.5));
-  const halls: Place[] = map.places.filter((p) => p.kind === 'hall');
 
   return (
     <AppShell background={`bg-gradient-to-b ${GROUND_TINT[regionId].shell}`}>
@@ -219,7 +218,7 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
           className="relative w-[min(100%,calc((100dvh_-_15rem)_*_10_/_14))] min-w-[12rem] shrink-0 touch-manipulation select-none overflow-hidden rounded-[1.5rem] border-4 border-white/70 shadow-pop [@media(max-height:500px)]:w-[calc((100dvh_-_6.5rem)_*_10_/_14)]"
           style={{ aspectRatio: `${COLS} / ${ROWS}` }}
         >
-          <VillageGround map={map} region={regionId} />
+          <VillageCanvas map={map} locked={locked} />
           {map.places.map((p) => {
             const isLocked = locked(p);
             const doneHere = p.kind === 'hall' && game.completedLessons.includes(p.lessonId);
@@ -241,10 +240,9 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
                   height: `max(${pct(p.rect.h, ROWS)}, 48px)`,
                 }}
               >
-                <PlaceArt place={p} locked={isLocked} index={Math.max(0, halls.indexOf(p))} />
                 {p.kind === 'hall' && (
-                  <span className="pointer-events-none absolute left-1/2 top-[38%] flex -translate-x-1/2 items-center justify-center rounded-none border-2 border-[#5B4636] bg-cream p-0.5" style={{ width: tilePx * 1.05, height: tilePx * 1.05 }}>
-                    <AssetIcon path={MATH_ITEMS[getLesson(p.lessonId).icon].assetPath} emoji={MATH_ITEMS[getLesson(p.lessonId).icon].emoji} size={Math.max(16, Math.round(tilePx * 0.9))} />
+                  <span className="pointer-events-none absolute left-1/2 top-[9%] flex -translate-x-1/2 items-center justify-center rounded-none border-2 border-[#3A2A20] bg-cream p-0.5" style={{ width: tilePx * 0.85, height: tilePx * 0.85 }}>
+                    <AssetIcon path={MATH_ITEMS[getLesson(p.lessonId).icon].assetPath} emoji={MATH_ITEMS[getLesson(p.lessonId).icon].emoji} size={Math.max(14, Math.round(tilePx * 0.68))} />
                   </span>
                 )}
                 {doneHere && (
