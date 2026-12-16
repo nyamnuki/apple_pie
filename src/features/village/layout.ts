@@ -1,6 +1,6 @@
 import { LESSONS } from '../../data/math/lessons';
 import { REGIONS } from '../../data/regions/regions';
-import { shopBetween, type SnackShopId } from '../../data/map/route';
+import { festivalEnabled, shopBetween, type SnackShopId } from '../../data/map/route';
 import type { LessonId } from '../../types/math';
 import type { RegionId } from '../../types/resources';
 import { PAINTED_MAPS, type MapSpot } from './paintedMaps';
@@ -9,7 +9,8 @@ import { buildGrid, dist, findPath, nearestWalkable, toPt, type Pt, type WalkGri
 // ===== 걸어 다니는 마을 =====
 // 마을마다 수채화 한 장(paintedMaps.ts) 위를 루루가 걷는다. 걸을 수 있는 곳은 그림 속 길뿐이고 (walk.ts),
 // 길가의 배움터(놀이 하나에 한 채)·간식가게·이정표 앞에 서면 들어갈 수 있다.
-// 아래 입구 = 앞 마을(첫 마을은 지도)로, 길 끝 이정표 = 다음 마을(길 끝은 지도)로.
+// 아래 입구 = 앞 마을(첫 마을은 지도)로, 길 끝 이정표 = 다음 마을로. 사과 과수원의 이정표는 천하제일 수학대회 광장으로.
+// 마을마다 그림 속 대회 천막도 수학대회 광장으로 이어진다 (광장은 FestivalScreen.tsx).
 // 좌표: 장소의 spot 은 그림 위 자리(%), door 는 루루가 서는 길 위 점(walk.ts 의 u·v).
 
 // 문 앞에 섰다고 보는 거리 (너비 % 단위)
@@ -17,11 +18,14 @@ export const AT_DIST = 6;
 // 출구로 들어올 때 출구에서 이만큼 안쪽에 선다 (들어오자마자 '나가기' 안내가 뜨지 않게)
 const ENTRY_STEP = 12;
 
+// 걸어 다니는 장소: 마을 7곳 + 천하제일 수학대회 광장
+export type SceneId = RegionId | 'festival';
+
 export type Place =
   | { kind: 'hall'; id: string; lessonId: LessonId; spot: MapSpot; door: Pt }
   | { kind: 'shop'; id: string; shopId: SnackShopId; spot: MapSpot; door: Pt }
-  | { kind: 'contest'; id: string; spot: MapSpot; door: Pt } // 2단계 수학대회장 자리 (아직 닫힘)
-  | { kind: 'exitNorth'; id: string; to: RegionId | null; spot: MapSpot; door: Pt } // null: 길 끝 (지도로)
+  | { kind: 'contest'; id: string; spot: MapSpot; door: Pt } // 수학대회 천막: 천하제일 수학대회 광장으로 (꺼져 있으면 닫힘)
+  | { kind: 'exitNorth'; id: string; to: RegionId | 'festival' | null; spot: MapSpot; door: Pt } // null: 길 끝 (지도로), festival: 수학대회 광장
   | { kind: 'exitSouth'; id: string; to: RegionId | null; spot: MapSpot; door: Pt }; // null: 첫 마을 (지도로)
 
 export interface VillageMap {
@@ -40,9 +44,10 @@ export function villageMap(region: RegionId): VillageMap {
   if (lessons.length !== art.halls.length) throw new Error(`배움터 집 수가 놀이 수와 달라요: ${region}`);
   const grid = buildGrid(art.paths);
   const places: Place[] = lessons.map((lesson, i) => ({ kind: 'hall', id: `hall-${lesson.id}`, lessonId: lesson.id, spot: art.halls[i], door: door(grid, art.halls[i]) }));
-  const next = REGIONS[index + 1]?.id ?? null;
+  // 길 끝(사과 과수원)의 이정표는 천하제일 수학대회로 (켜져 있을 때), 아니면 지도로
+  const next: RegionId | 'festival' | null = index + 1 < REGIONS.length ? REGIONS[index + 1].id : festivalEnabled() ? 'festival' : null;
   const prev = REGIONS[index - 1]?.id ?? null;
-  const shop = next ? shopBetween(region, next) : null;
+  const shop = next && next !== 'festival' ? shopBetween(region, next) : null;
   if (shop) places.push({ kind: 'shop', id: `shop-${shop.id}`, shopId: shop.id, spot: art.shop, door: door(grid, art.shop) });
   places.push({ kind: 'contest', id: 'contest', spot: art.contest, door: door(grid, art.contest) });
   places.push({ kind: 'exitNorth', id: 'exit-north', to: next, spot: art.sign, door: door(grid, art.sign) });

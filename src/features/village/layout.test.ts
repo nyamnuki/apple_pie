@@ -20,13 +20,13 @@ describe('걸어 다니는 마을', () => {
     expect(all).toHaveLength(SNACK_SHOPS.length);
   });
 
-  it('출구는 앞뒤 마을로 이어지고, 길 끝과 처음은 지도로', () => {
+  it('출구는 앞뒤 마을로 이어지고, 길 끝은 수학대회, 처음은 지도로', () => {
     const ids = REGIONS.map((r) => r.id);
     ids.forEach((id, i) => {
       const map = villageMap(id);
       const north = map.places.find((p) => p.kind === 'exitNorth');
       const south = map.places.find((p) => p.kind === 'exitSouth');
-      expect(north && north.kind === 'exitNorth' && north.to).toBe(ids[i + 1] ?? null);
+      expect(north && north.kind === 'exitNorth' && north.to).toBe(ids[i + 1] ?? 'festival'); // 길 끝(사과 과수원) 위는 천하제일 수학대회
       expect(south && south.kind === 'exitSouth' && south.to).toBe(ids[i - 1] ?? null);
     });
   });
@@ -127,5 +127,16 @@ describe('길 위로만 걷기', () => {
     for (let i = 0; i < 200; i++) p = stepMove(g, p, 0, 1);
     expect(isWalkable(g, p)).toBe(true);
     expect(p.v).toBeLessThan(100 * MAP_ASPECT);
+  });
+});
+
+describe('천하제일 수학대회로 가는 길', () => {
+  it('사과 과수원의 이정표가 수학대회로 이어진다', () => {
+    const north = villageMap('appleOrchard').places.find((p) => p.kind === 'exitNorth');
+    expect(north && north.kind === 'exitNorth' && north.to).toBe('festival');
+  });
+
+  it('마을마다 대회 천막이 하나 있다', () => {
+    for (const r of REGIONS) expect(villageMap(r.id).places.filter((p) => p.kind === 'contest'), r.id).toHaveLength(1);
   });
 });

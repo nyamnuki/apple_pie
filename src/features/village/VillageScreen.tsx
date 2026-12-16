@@ -15,8 +15,8 @@ import { useReduceMotion } from '../../services/audio/reduceMotion';
 import { useSound } from '../../services/audio/SoundProvider';
 import type { LessonId } from '../../types/math';
 import type { RegionId } from '../../types/resources';
-import type { SnackShopId } from '../../data/map/route';
-import { AT_DIST, placeAt, startPoint, villageMap, type Place } from './layout';
+import { festivalEnabled, type SnackShopId } from '../../data/map/route';
+import { AT_DIST, placeAt, startPoint, villageMap, type Place, type SceneId } from './layout';
 import { MAP_ASPECT, dist, findPath, nearestWalkable, stepMove, type Pt } from './walk';
 import { GROUND_TINT, VillageBackdrop, useVillageArt } from './VillageArt';
 
@@ -29,15 +29,16 @@ const KEY_NUDGE = 3;
 export interface VillageStart {
   lesson?: LessonId; // 놀이를 마치고 돌아옴 → 그 배움터 문 앞
   fromNorth?: boolean; // 다음 마을에서 돌아옴 → 이정표 안쪽
-  place?: string; // 간식가게에서 돌아옴 → 그 문 앞
+  place?: string; // 간식가게·대회 무대에서 돌아옴 → 그 문 앞
+  medal?: { region: RegionId; isNew: boolean }; // 대회 무대 놀이를 끝내고 돌아옴 → 응원 (FestivalScreen)
 }
 
 interface Props {
-  regionId: RegionId;
+  scene: RegionId; // 마을 하나 (천하제일 수학대회 광장은 FestivalScreen)
   start: VillageStart;
   onLesson: (id: LessonId) => void;
   onShop: (id: SnackShopId) => void;
-  onRegion: (id: RegionId, fromNorth: boolean) => void; // 옆 마을로 (fromNorth: 위쪽 마을에서 내려옴)
+  onScene: (to: SceneId, fromNorth: boolean) => void; // 옆 마을·수학대회 광장으로 (fromNorth: 위쪽에서 내려옴)
   onMap: () => void;
   onList: () => void; // 놀이 목록 화면으로 (빨리 고르기·화면 읽기)
 }
@@ -59,7 +60,7 @@ const keyOf = (e: KeyboardEvent) => (KEY_DIR[e.code] ? e.code : KEY_DIR[e.key] ?
 // - 키보드: 화살표 / WASD 를 누르고 있으면 걷는다 (집·담장·물은 못 지나감). 문 앞에서 Enter·Space 로 들어간다.
 // - 움직임 줄이기: 누른 곳으로는 걷지 않고 바로 옮겨 간다. 방향키 걷기는 그대로 된다.
 // 루루가 어디 서 있었는지는 저장하지 않는다 (저장 형식 그대로).
-export default function VillageScreen({ regionId, start, onLesson, onShop, onRegion, onMap, onList }: Props) {
+export default function VillageScreen({ scene: regionId, start, onLesson, onShop, onScene, onMap, onList }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const { play } = useSound();
@@ -106,14 +107,16 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
           return t('village.contest');
         case 'exitNorth':
         case 'exitSouth':
-          return p.to ? t('road.toward', { region: tKey(getRegion(p.to).nameKey) }) : t('village.toMap');
+          return p.to === 'festival' ? t('road.toward', { region: t('festival.title') }) : p.to ? t('road.toward', { region: tKey(getRegion(p.to).nameKey) }) : t('village.toMap');
       }
     },
     [t, tKey],
   );
 
-  // 대회장은 2단계에서 연다. 잠긴 옆 마을 출구도 들어갈 수 없다
-  const locked = (p: Place) => p.kind === 'contest' || ((p.kind === 'exitNorth' || p.kind === 'exitSouth') && p.to !== null && !isRegionOpen(p.to, game.completedLessons, game.startRegion));
+  // 수학대회 광장은 늘 열려 있다 (꺼져 있으면 천막도 닫힘). 잠긴 옆 마을 출구는 들어갈 수 없다
+  const festivalOn = festivalEnabled();
+  const locked = (p: Place) =>
+    (p.kind === 'contest' && !festivalOn) || ((p.kind === 'exitNorth' || p.kind === 'exitSouth') && p.to !== null && p.to !== 'festival' && !isRegionOpen(p.to, game.completedLessons, game.startRegion));
 
   // 장소에 들어가기
   const enter = (p: Place) => {
@@ -125,12 +128,15 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
       case 'shop':
         onShop(p.shopId);
         return;
+      case 'contest':
+        onScene('festival', false);
+        return;
       case 'exitNorth':
-        if (p.to) onRegion(p.to, false);
+        if (p.to) onScene(p.to, false);
         else onMap();
         return;
       case 'exitSouth':
-        if (p.to) onRegion(p.to, true);
+        if (p.to) onScene(p.to, true);
         else onMap();
         return;
     }
@@ -400,12 +406,12 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="min-w-0">
                 <span className="block text-xl font-bold leading-tight">{placeName(here)}</span>
-                {here.kind === 'contest' && <span className="block text-base">{t('village.contestSoon')}</span>}
-                {(here.kind === 'exitNorth' || here.kind === 'exitSouth') && here.to && locked(here) && <LockedLine to={here.to} />}
+                {here.kind === 'contest' && locked(here) && <span className="block text-base">{t('village.contestSoon')}</span>}
+                {(here.kind === 'exitNorth' || here.kind === 'exitSouth') && here.to && here.to !== 'festival' && locked(here) && <LockedLine to={here.to} />}
               </span>
               {!locked(here) && (
                 <BigButton onClick={() => enter(here)} data-enter={here.id}>
-                  {here.kind === 'exitNorth' || here.kind === 'exitSouth' ? t('village.go') : t('village.enter')}
+                  {here.kind === 'exitNorth' || here.kind === 'exitSouth' || here.kind === 'contest' ? t('village.go') : t('village.enter')}
                 </BigButton>
               )}
             </div>

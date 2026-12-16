@@ -52,8 +52,8 @@ export function shopBetween(lower: RegionId, upper: RegionId): SnackShop | null 
 export const PLATE_MAX = 5;
 
 // ===== 다음 단계 자리 =====
-// 길 끝(사과 과수원 위)에 이어 붙일 곳. 2단계 '수학 대회'가 여기에 들어온다.
-// enabled 가 false 인 동안은 지도에 아무것도 그리지 않는다.
+// 길 끝(사과 과수원 위)에 이어 붙인 곳: 2단계 '천하제일 수학대회' (src/features/village/festival.ts).
+// enabled 를 false 로 바꾸면 지도 카드와 과수원 위 출구가 사라지고, 과수원 위 출구는 다시 지도로 간다.
 export type RouteExtensionKind = 'tournament';
 export interface RouteExtension {
   id: string;
@@ -62,6 +62,9 @@ export interface RouteExtension {
   enabled: boolean;
 }
 
-export const ROUTE_EXTENSIONS: readonly RouteExtension[] = [{ id: 'mathTournament', kind: 'tournament', after: REGIONS[REGIONS.length - 1].id, enabled: false }];
+export const ROUTE_EXTENSIONS: readonly RouteExtension[] = [{ id: 'mathTournament', kind: 'tournament', after: REGIONS[REGIONS.length - 1].id, enabled: true }];
 
 export const enabledExtensions = (list: readonly RouteExtension[] = ROUTE_EXTENSIONS) => list.filter((e) => e.enabled);
+
+// 천하제일 수학대회가 켜져 있는지 (길 끝 사과 과수원의 위 출구, 지도 맨 위 카드)
+export const festivalEnabled = (list: readonly RouteExtension[] = ROUTE_EXTENSIONS) => enabledExtensions(list).some((e) => e.kind === 'tournament');

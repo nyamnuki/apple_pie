@@ -283,3 +283,27 @@ describe('저장이 막힌 브라우저', () => {
     expect(readSavedAt()).toBeNull();
   });
 });
+
+describe('천하제일 수학대회 메달 (버전 6)', () => {
+  it('버전 5 저장본은 빈 메달 목록을 달고 진행 상황은 그대로', () => {
+    put({ schemaVersion: 5, savedAt: 'x', game: { ...createInitialGameState(), completedLessons: ['counting1', 'comparing1'], festivalMedals: undefined }, room: DEFAULT_LAYOUT });
+    const r = loadGame();
+    expect(r.status).toBe('loaded');
+    expect(r.game.festivalMedals).toEqual([]);
+    expect(r.game.completedLessons).toEqual(['counting1', 'comparing1']);
+  });
+
+  it('버전 1 저장본도 차례로 바꿔 빈 메달 목록이 된다', () => {
+    put(v1Save);
+    const r = loadGame();
+    expect(r.status).toBe('loaded');
+    expect(r.game.festivalMedals).toEqual([]);
+  });
+
+  it('받은 메달은 저장했다가 그대로 불러오고, 모르는 마을·겹친 메달은 버리고 마을 순서로', () => {
+    saveGame({ ...createInitialGameState(), festivalMedals: ['acornVillage', 'crystalCave'] }, DEFAULT_LAYOUT);
+    expect(loadGame().game.festivalMedals).toEqual(['acornVillage', 'crystalCave']);
+    put({ schemaVersion: SCHEMA_VERSION, savedAt: 'x', game: { ...createInitialGameState(), festivalMedals: ['crystalCave', 'dragonLand', 'acornVillage', 'crystalCave', 3] }, room: DEFAULT_LAYOUT });
+    expect(loadGame().game.festivalMedals).toEqual(['acornVillage', 'crystalCave']);
+  });
+});

@@ -213,3 +213,17 @@ describe('가구 만들기', () => {
     expect(rewardFor(patterns, createInitialGameState())).toEqual({ rewards: { glowBranch: 2 }, bonus: { moonDew: 1 }, sticker: 'moon' });
   });
 });
+
+describe('천하제일 수학대회 메달', () => {
+  it('무대를 끝내면 그 마을 메달 하나, 다시 해도 하나, 마을 순서대로', () => {
+    let s = createInitialGameState();
+    s = gameReducer(s, { type: 'festivalMedal', region: 'crystalCave' });
+    s = gameReducer(s, { type: 'festivalMedal', region: 'acornVillage' });
+    const again = gameReducer(s, { type: 'festivalMedal', region: 'acornVillage' });
+    expect(again).toBe(s);
+    expect(s.festivalMedals).toEqual(['acornVillage', 'crystalCave']);
+    // 재료·놀이 기록은 바뀌지 않는다 (메달은 보상과 따로)
+    expect(s.resources).toEqual({});
+    expect(s.completedLessons).toEqual([]);
+  });
+});

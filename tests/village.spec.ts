@@ -99,13 +99,13 @@ test('간식가게는 마을 안에서 들르고, 나오면 가게 앞', async (
   expect(await readSave(page)).toEqual(before);
 });
 
-test('수학대회 천막은 아직 닫혀 있다', async ({ page, context }) => {
+test('수학대회 천막을 누르면 걸어가 천하제일 수학대회 광장으로 간다', async ({ page, context }) => {
   await seed(context, { save: makeSave(), locale: 'en' });
   await toVillage(page, /^Acorn Village/);
-  await page.getByRole('button', { name: 'Math Contest tent, locked' }).click();
-  await expect(lulu(page)).toHaveAttribute('data-at', 'contest', { timeout: 8000 });
-  await expect(page.getByText('The Math Contest opens later. Practice in the halls first!')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Go in' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Math Contest tent' }).click();
+  await expect(page.locator('[data-village="festival"]')).toBeVisible({ timeout: 8000 });
+  await expect(page.getByRole('heading', { name: 'Grand Math Festival' })).toBeVisible();
+  await expect(page.locator('[data-place^="booth-"]')).toHaveCount(7);
 });
 
 test('이정표(위 출구): 잠긴 다음 마을은 여는 법을 알려 준다', async ({ page, context }) => {
