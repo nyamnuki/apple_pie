@@ -309,6 +309,16 @@ export const en = {
     gamesDone: '{n} of {total} games finished',
     locked: 'Finish {count} games in {region} to open it.',
   },
+  village: {
+    hall: '{lesson} hall',
+    hint: 'Tap a place and Lulu will walk there. Arrow keys work too.',
+    sceneLabel: 'Inside {region}. Tap a place to walk there.',
+    enter: 'Go in',
+    go: 'Go',
+    toMap: 'Back to the map',
+    locked: 'locked',
+    listView: 'See the game list',
+  },
   road: {
     toward: 'To {region}',
   },

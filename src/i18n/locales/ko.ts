@@ -310,6 +310,16 @@ export const ko: Messages = {
     gamesDone: '놀이 {total}개 중 {n}개 끝냄',
     locked: '{region}에서 놀이를 {count}개 끝내면 열려요.',
   },
+  village: {
+    hall: '{lesson} 배움터',
+    hint: '가고 싶은 곳을 누르면 루루가 걸어가요. 화살표 키로도 움직여요.',
+    sceneLabel: '{region} 안. 가고 싶은 곳을 누르면 걸어가요.',
+    enter: '들어가기',
+    go: '가기',
+    toMap: '지도로 가기',
+    locked: '잠겨 있어요',
+    listView: '놀이 목록으로 보기',
+  },
   road: {
     toward: '{region} 가는 길',
   },
