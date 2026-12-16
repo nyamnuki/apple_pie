@@ -16,6 +16,7 @@ import type { LoadStatus } from '../services/storage/gameSave';
 import { useBackHandler } from './backButton';
 import { useGame } from './GameProvider';
 import { FIRST_LESSON, isNewChild } from '../features/math/firstPlay';
+import type { SnackShopId } from '../data/map/route';
 
 // 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
 const DecorateScreen = lazy(() => import('../features/room/decorate/DecorateScreen'));
@@ -27,6 +28,7 @@ const LedgerScreen = lazy(() => import('../features/ledger/LedgerScreen'));
 const ParentGate = lazy(() => import('../features/settings/ParentGate'));
 const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
 const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
+const SnackShopScreen = lazy(() => import('../features/snack/SnackShopScreen'));
 
 // 화면 전환. 설정에서 '뒤로'를 누르면 설정을 열기 전 화면으로 돌아간다.
 export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
@@ -43,6 +45,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   const [regionId, setRegionId] = useState<RegionId>('acornVillage');
   const [placeFirst, setPlaceFirst] = useState<string | null>(null); // 가방에서 고른 가구 (꾸미기에서 바로 놓기)
   const [ledgerFrom, setLedgerFrom] = useState<Screen>('room');
+  const [shopId, setShopId] = useState<SnackShopId>('acornSnacks'); // 지도 길목에서 들른 간식가게
   const openLedger = (from: Screen) => {
     setLedgerFrom(from);
     setScreen('ledger');
@@ -96,6 +99,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return () => setScreen('room');
       case 'ledger':
         return () => setScreen(ledgerFrom);
+      case 'snack':
+        return () => setScreen('map');
       default:
         return undefined;
     }
@@ -161,6 +166,10 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return (
           <RegionMapScreen
             onDaily={() => setScreen('daily')}
+            onShop={(id) => {
+              setShopId(id);
+              setScreen('snack');
+            }}
             onPick={(id) => {
               setRegionId(id);
               setScreen('math');
@@ -223,6 +232,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             }}
           />
         );
+      case 'snack':
+        return <SnackShopScreen shopId={shopId} onBack={() => setScreen('map')} />;
       case 'ledger':
         return <LedgerScreen onBack={() => setScreen(ledgerFrom)} />;
     }

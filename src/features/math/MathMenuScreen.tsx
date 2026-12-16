@@ -52,9 +52,16 @@ export default function MathMenuScreen({ regionId, onPick, onBack }: Props) {
   return (
     <AppShell background="bg-gradient-to-b from-mist/60 via-cream to-moss">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
-      <p className="mb-1 text-lg font-semibold text-wood">
-        <RegionIcon id={region.id} size={34} inline /> {tKey(region.nameKey)}
-      </p>
+      {/* 마을 배움터 간판: 나무 지붕 아래 마을 이름 (놀이를 고르는 이곳이 그 마을의 숲속 배움터) */}
+      <div className="mb-2 flex items-center gap-3 self-start rounded-2xl border-2 border-[#8C6B52]/50 bg-[#F6E3C4] px-3 py-1.5 shadow-[0_3px_0_#B9855A]" data-hall={region.id}>
+        <HallRoof />
+        <span className="min-w-0">
+          <span className="block text-sm font-semibold leading-tight text-bark">{t('hall.caption')}</span>
+          <span className="block text-lg font-bold leading-tight">
+            <RegionIcon id={region.id} size={30} inline /> {tKey(region.nameKey)}
+          </span>
+        </span>
+      </div>
       {/* 그 마을 안내 친구의 소개 (자동 읽기를 켜면 소리로도) */}
       <div className="mb-4">
         <GuideBubble compact speaker={GUIDE_OF[region.id]} expression="happy" text={`${t(`regions.intro.${region.id}`)} ${t('math.chooseLesson')}`} say={[t(`regions.intro.${region.id}`), t('math.chooseLesson')]} />
@@ -103,5 +110,20 @@ export default function MathMenuScreen({ regionId, onPick, onBack }: Props) {
         })}
       </ul>
     </AppShell>
+  );
+}
+
+// 작은 배움터 집: 나무 지붕, 둥근 창, 문 위 작은 깃발 (꾸밈 그림)
+function HallRoof() {
+  return (
+    <svg viewBox="0 0 40 36" width="40" height="36" aria-hidden="true" className="shrink-0">
+      <path d="M20 3 V0" stroke="#8C6B52" strokeWidth="1.6" />
+      <path d="M20 0 l7 2.5 l-7 2.5 Z" fill="#E0796B" />
+      <path d="M3 17 L20 5 L37 17 Z" fill="#B9855A" stroke="#8C6B52" strokeWidth="1.6" strokeLinejoin="round" />
+      <rect x="7" y="16" width="26" height="18" rx="2" fill="#FBF1DF" stroke="#8C6B52" strokeWidth="1.6" />
+      <rect x="17" y="23" width="7" height="11" rx="3.5" fill="#A8C3A0" stroke="#8C6B52" strokeWidth="1.2" />
+      <circle cx="11.5" cy="22" r="2.6" fill="#C8DFE8" stroke="#8C6B52" strokeWidth="1" />
+      <circle cx="28.5" cy="22" r="2.6" fill="#C8DFE8" stroke="#8C6B52" strokeWidth="1" />
+    </svg>
   );
 }
