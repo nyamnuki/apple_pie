@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { seed, makeSave, readSave, startApp, collectProblems, playCountingApples } from './helpers';
 import { LESSONS } from '../src/data/math/lessons';
 
-// 천하제일 수학대회: 지도 맨 위 카드, 사과 과수원 이정표, 마을 대회 천막으로 들어가는 축제 광장 (도트 그림, 한 칸씩 걷기).
+// 천하제일 수학대회: 지도 맨 위 카드, 사과 과수원 이정표, 마을 대회 천막으로 들어가는 축제 광장 (마을과 같은 수채화 그림, 그림 속 돌길을 따라 걷기).
 // 무대에 오르면 그 마을 놀이를 평소와 똑같이 하고, 끝내면 그 마을 메달. 친구들이 응원한다.
 
 const ALL_OPEN = LESSONS.map((l) => l.id); // 모든 마을이 열린 아이
@@ -20,6 +20,19 @@ async function toFestival(page: Page) {
   await expect(page.locator('[data-village="festival"]')).toBeVisible();
 }
 const lulu = (page: Page) => page.locator('[data-lulu]');
+// 루루가 선 자리 (그림 너비·높이에 대한 %)
+async function luluAt(page: Page) {
+  const [x, y] = ((await lulu(page).getAttribute('data-lulu')) ?? '0,0').split(',').map(Number);
+  return { x, y };
+}
+// 방향키를 조금씩 누르며 조건이 될 때까지 걷는다
+async function walkUntil(page: Page, key: string, done: () => Promise<boolean>) {
+  for (let i = 0; i < 40 && !(await done()); i++) {
+    await page.keyboard.down(key);
+    await page.waitForTimeout(90);
+    await page.keyboard.up(key);
+  }
+}
 
 test('지도 카드로 광장에 들어가면 무대 7개와 응원하는 친구들이 있고, 뒤로 가면 지도', async ({ page, context }) => {
   await seed(context, { save: makeSave(), locale: 'en' });
@@ -28,7 +41,10 @@ test('지도 카드로 광장에 들어가면 무대 7개와 응원하는 친구
   await expect(page.locator('[data-festival]')).toContainText('Medals 0 of 7');
   await page.locator('[data-festival]').click();
   await expect(page.getByRole('heading', { name: 'Grand Math Festival' })).toBeVisible();
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '4,12');
+  // 수채화 광장 그림, 루루는 아래 꽃 아치 입구 안쪽에 서서 아무 무대 앞도 아니다
+  await expect(page.locator('[data-village="festival"][data-painted] > img')).toHaveAttribute('src', /village-festival/);
+  expect((await luluAt(page)).y).toBeGreaterThan(80);
+  await expect(lulu(page)).not.toHaveAttribute('data-at', /.+/);
   await expect(page.locator('[data-place^="booth-"]')).toHaveCount(7);
   await expect(page.getByRole('button', { name: 'Stage 1: Acorn Village' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Stage 2: Moonlight Forest, locked' })).toBeVisible();
@@ -46,11 +62,11 @@ test('무대 놀이를 끝까지 하면 그 마을 메달을 받고, 무대 앞�
   await toFestival(page);
   // 무대를 누르면 배움터처럼 걸어가 바로 오른다. 오늘의 놀이는 그 마을에서 가장 덜 해 본 놀이
   await page.getByRole('button', { name: 'Stage 1: Acorn Village' }).click();
-  await expect(page.getByRole('heading', { name: 'Which Has More?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Which Has More?' })).toBeVisible({ timeout: 8000 });
   // 살펴보기에서 바로 나가면 메달 없이 무대 앞으로
   await page.getByRole('button', { name: 'Go back' }).click();
   await expect(page.locator('[data-village="festival"]')).toBeVisible();
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '2,5');
+  await expect(lulu(page)).toHaveAttribute('data-at', 'booth-acornVillage');
   await expect(page.locator('[data-cheer-line]')).toHaveCount(0);
   expect((await readSave(page))?.game?.festivalMedals ?? []).toEqual([]);
 });
@@ -64,13 +80,13 @@ test('사과 세기 무대: 끝내면 메달이 저장되고 응원 문장, 지�
   await page.getByRole('button', { name: 'Play' }).click();
   await page.locator('[data-festival]').click();
   await page.getByRole('button', { name: 'Stage 1: Acorn Village' }).click();
-  await expect(page.getByRole('heading', { name: 'Counting Apples' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Counting Apples' })).toBeVisible({ timeout: 8000 });
   await playCountingApples(page, false);
   await expect(page.getByRole('button', { name: 'More games' })).toBeVisible();
   await expect.poll(async () => (await readSave(page))?.game?.festivalMedals).toEqual(['acornVillage']);
   await page.getByRole('button', { name: 'More games' }).click();
   await expect(page.locator('[data-village="festival"]')).toBeVisible();
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '2,5');
+  await expect(lulu(page)).toHaveAttribute('data-at', 'booth-acornVillage');
   await expect(page.locator('[data-cheer-line]')).toHaveText('Acorn Village medal! Everyone is cheering!');
   await expect(page.getByRole('button', { name: 'Stage 1: Acorn Village, medal' })).toBeVisible();
   await expect(page.getByText('Medals 1 of 7')).toBeVisible();
@@ -78,8 +94,9 @@ test('사과 세기 무대: 끝내면 메달이 저장되고 응원 문장, 지�
   expect((await readSave(page)).game.completedLessons).toContain('counting1');
   // 걸으면 응원 문장은 평소 안내로
   await page.locator('body').click({ position: { x: 1, y: 1 } });
-  await page.keyboard.press('ArrowRight');
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '3,5');
+  await page.keyboard.down('ArrowRight');
+  await page.waitForTimeout(400);
+  await page.keyboard.up('ArrowRight');
   await expect(page.locator('[data-cheer-line]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Go back' }).click();
   await expect(page.locator('[data-festival]')).toContainText('Medals 1 of 7');
@@ -89,7 +106,7 @@ test('잠긴 무대는 여는 법을 알려 주고 올라가지 않는다', asyn
   await seed(context, { save: makeSave(), locale: 'ko' });
   await toFestival(page);
   await page.getByRole('button', { name: '2번 무대: 달빛 숲, 잠겨 있어요' }).click();
-  await expect(page.getByText('도토리 마을에서 놀이를 2개 끝내면 열려요.')).toBeVisible();
+  await expect(page.getByText('도토리 마을에서 놀이를 2개 끝내면 열려요.')).toBeVisible({ timeout: 8000 });
   await expect(page.locator('[data-enter]')).toHaveCount(0);
   await expect(page.locator('[data-village="festival"]')).toBeVisible();
 });
@@ -101,11 +118,11 @@ test('사과 과수원 위 출구로 걸어 들어가고, 아래 출구로 과�
   // 수채화 과수원: 이정표를 누르면 길을 따라 걸어가 광장으로
   await page.getByRole('button', { name: 'To Grand Math Festival' }).click();
   await expect(page.locator('[data-village="festival"]')).toBeVisible({ timeout: 8000 });
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '4,12');
+  expect((await luluAt(page)).y).toBeGreaterThan(80);
   // 메달 7개 무대가 모두 열려 있다
   await expect(page.locator('[data-place^="booth-"][aria-label$="locked"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'To Apple Orchard' }).click();
-  await expect(page.locator('[data-village="appleOrchard"]')).toBeVisible();
+  await expect(page.locator('[data-village="appleOrchard"]')).toBeVisible({ timeout: 8000 });
   // 과수원 이정표 바로 안쪽 (그림 높이의 %)
   const [, y] = ((await lulu(page).getAttribute('data-lulu')) ?? '0,0').split(',').map(Number);
   expect(y).toBeLessThan(25);
@@ -116,22 +133,28 @@ test('과수원이 아직 닫혀 있으면 광장 아래 출구는 지도로', a
   await seed(context, { save: makeSave(), locale: 'en' });
   await toFestival(page);
   await page.getByRole('button', { name: 'Back to the map' }).click();
-  await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible({ timeout: 8000 });
 });
 
-test('키보드: 화살표·WASD 로 걷고, 무대 앞에서 Enter 로 오른다', async ({ page, context }) => {
+test('키보드: 화살표·WASD 로 돌길을 걷고 (천막·풀밭으로는 못 감), 무대 앞에서 Enter 로 오른다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1'] }), locale: 'en' });
   await toFestival(page);
   await page.locator('body').click({ position: { x: 1, y: 1 } });
-  // (4,12) → 위로 걸어 (4,5) → 왼쪽 (3,5),(2,5) = 1번 무대 앞
-  for (let i = 0; i < 7; i++) await page.keyboard.press(i % 2 ? 'w' : 'ArrowUp');
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '4,5');
-  await page.keyboard.press('ArrowLeft');
-  await page.keyboard.press('a');
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '2,5');
-  await page.keyboard.press('ArrowUp'); // (2,4) 는 천막 → 못 감
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '2,5');
-  await expect(page.getByText('Stage 1: Acorn Village')).toBeVisible();
+  // 왼쪽으로 오래 걸으면 돌길을 따라 돌아가도, 길 끝(천막 앞, x 약 30%)을 지나 천막·풀밭으로는 들어가지 않는다
+  await page.keyboard.down('ArrowLeft');
+  await page.waitForTimeout(3000);
+  await page.keyboard.up('ArrowLeft');
+  const a = await luluAt(page);
+  expect(a.x).toBeGreaterThan(20); // 그림 왼쪽 풀밭 끝까지 가지 않는다
+  expect(a.x).toBeLessThan(50); // 걷기는 했다
+  // 가운데 돌길로 돌아와서
+  await walkUntil(page, 'd', async () => (await luluAt(page)).x >= 49);
+  // 위로 걸어 1번 무대 갈림길까지, 왼쪽으로 1번 무대 앞
+  await walkUntil(page, 'w', async () => (await luluAt(page)).y <= 80);
+  await walkUntil(page, 'ArrowUp', async () => (await luluAt(page)).y <= 80);
+  await walkUntil(page, 'a', async () => (await lulu(page).getAttribute('data-at')) === 'booth-acornVillage');
+  await expect(lulu(page)).toHaveAttribute('data-at', 'booth-acornVillage');
+  await expect(page.locator('[data-bubble="booth-acornVillage"]')).toHaveText('Stage 1: Acorn Village');
   await expect(page.getByText("Today's game: Which Has More?")).toBeVisible();
   await expect(page.getByRole('button', { name: 'Go up' })).toBeVisible();
   await page.keyboard.press('Enter');
@@ -149,7 +172,8 @@ test('움직임 줄이기: 걷지 않고 바로 도착하고, 응원하는 친�
   expect(names.length).toBeGreaterThan(0);
   expect(names.every((n) => n === 'none')).toBe(true);
   await page.getByRole('button', { name: 'Stage 7: Apple Orchard, locked' }).click();
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '4,2', { timeout: 300 });
+  await expect(lulu(page)).toHaveAttribute('data-at', 'booth-appleOrchard', { timeout: 300 });
+  await expect(lulu(page)).not.toHaveAttribute('data-walking', '');
 });
 
 test('움직임을 줄이지 않으면 친구들이 살랑살랑 응원한다', async ({ page, context }) => {
@@ -195,16 +219,13 @@ for (const locale of ['en', 'ko'] as const) {
       expect(await check()).toEqual([]);
       // 잠긴 무대 앞 안내 (여는 법)
       await page.getByRole('button', { name: /^(Stage 3|3번 무대)/ }).click();
-      await expect(lulu(page)).toHaveAttribute('data-lulu', '2,8');
+      await expect(lulu(page)).toHaveAttribute('data-at', 'booth-crystalCave', { timeout: 8000 });
       expect(await check()).toEqual([]);
-      // 열린 무대 앞 안내 (오늘의 놀이·올라가기): 키보드로 한 칸 위 → 아래
-      await page.locator('body').click({ position: { x: 1, y: 1 } });
-      await page.keyboard.press('ArrowRight');
-      await page.keyboard.press('ArrowUp');
-      await page.keyboard.press('ArrowUp');
-      await page.keyboard.press('ArrowUp');
-      await page.keyboard.press('ArrowLeft');
-      await expect(lulu(page)).toHaveAttribute('data-lulu', '2,5');
+      // 열린 무대 앞 안내 (오늘의 놀이·올라가기): 무대 놀이에서 바로 나오면 그 무대 앞에 선다
+      await page.getByRole('button', { name: /^(Stage 1|1번 무대)/ }).click();
+      await expect(page.locator('[data-village="festival"]')).toHaveCount(0, { timeout: 8000 });
+      await page.getByRole('button', { name: /^(Go back|뒤로 가기)$/ }).click();
+      await expect(lulu(page)).toHaveAttribute('data-at', 'booth-acornVillage');
       await expect(page.locator('[data-enter]')).toBeVisible();
       expect(await check()).toEqual([]);
       await context.close();
@@ -214,7 +235,7 @@ for (const locale of ['en', 'ko'] as const) {
     await seed(context, { save: { ...makeSave({ completedLessons: ['counting1'] }) }, locale });
     await toFestival(page);
     await page.getByRole('button', { name: /^(Stage 2|2번 무대)/ }).click(); // 잠긴 무대 앞에서 안내까지
-    await expect(lulu(page)).toHaveAttribute('data-lulu', '7,5');
+    await expect(lulu(page)).toHaveAttribute('data-at', 'booth-moonlightForest', { timeout: 8000 });
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     const serious = result.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
     expect(serious).toEqual([]);

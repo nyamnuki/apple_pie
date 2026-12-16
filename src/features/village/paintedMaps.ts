@@ -168,3 +168,5 @@ export const PAINTED_MAPS: Record<RegionId, PaintedMap> = {
 
 // 마을 그림 경로 (경로는 .png 로 적고, 넣은 파일은 같은 이름의 .webp)
 export const villageArtPath = (region: RegionId) => `backgrounds/village-${kebab(region)}.png`;
+// 천하제일 수학대회 광장 그림 (좌표는 festivalLayout.ts)
+export const FESTIVAL_ART_PATH = 'backgrounds/village-festival.png';

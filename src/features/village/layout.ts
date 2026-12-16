@@ -16,7 +16,7 @@ import { buildGrid, dist, findPath, nearestWalkable, toPt, type Pt, type WalkGri
 // 문 앞에 섰다고 보는 거리 (너비 % 단위)
 export const AT_DIST = 6;
 // 출구로 들어올 때 출구에서 이만큼 안쪽에 선다 (들어오자마자 '나가기' 안내가 뜨지 않게)
-const ENTRY_STEP = 12;
+export const ENTRY_STEP = 12;
 
 // 걸어 다니는 장소: 마을 7곳 + 천하제일 수학대회 광장
 export type SceneId = RegionId | 'festival';
@@ -58,8 +58,9 @@ export function villageMap(region: RegionId): VillageMap {
 }
 
 // 지금 서 있는 곳이 어느 장소의 문 앞인지 (가장 가까운 문, AT_DIST 안)
-export function placeAt(map: VillageMap, p: Pt): Place | null {
-  let best: Place | null = null;
+// (수학대회 광장도 같은 방식이라 문(door)이 있는 장소면 무엇이든)
+export function placeAt<P extends { door: Pt }>(map: { places: P[] }, p: Pt): P | null {
+  let best: P | null = null;
   let bestD = AT_DIST;
   for (const place of map.places) {
     const d = dist(place.door, p);
@@ -72,7 +73,7 @@ export function placeAt(map: VillageMap, p: Pt): Place | null {
 }
 
 // 꺾은선을 따라 from 에서 d 만큼 간 점
-function along(from: Pt, points: Pt[], d: number): Pt {
+export function along(from: Pt, points: Pt[], d: number): Pt {
   let at = from;
   let left = d;
   for (const q of points) {
