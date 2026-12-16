@@ -1,5 +1,4 @@
-import type { RegionId } from '../../types/resources';
-import { COLS, ROWS, type Place, type VillageMap } from './layout';
+import { COLS, ROWS, type Place, type SceneId, type VillageMap } from './layout';
 import { hash } from './pixel';
 
 // 걸어 다니는 마을 그림을 한 장의 캔버스에 점(픽셀) 하나하나 그린다.
@@ -25,6 +24,7 @@ interface Palette {
   fruit: RGB[]; // 열매 (어두운, 보통, 밝은)
   bush: RGB[]; // 덤불 4단계 (가을 덤불·꽃 덤불)
   water: RGB[];
+  plaza?: boolean; // 길 대신 돌 깔린 광장 (수학대회)
 }
 
 const P = (grass: string[], dirt: string[], leaf: string[], fruit: string[], bush: string[], water = ['#2F6A92', '#4C8BB4', '#7DB8D6', '#C2E2EE']): Palette => ({
@@ -36,7 +36,9 @@ const P = (grass: string[], dirt: string[], leaf: string[], fruit: string[], bus
   water: water.map(rgb),
 });
 
-const PALETTES: Record<RegionId, Palette> = {
+const PALETTES: Record<SceneId, Palette> = {
+  // 천하제일 수학대회: 밝은 봄 풀밭, 따뜻한 돌 광장, 분홍 꽃나무
+  festival: { ...P(['#3F7A34', '#529140', '#67A64C', '#7EBA5A', '#9CCF72'], ['#8A7660', '#B09A80', '#C8B498', '#DECDB2'], ['#2B5A30', '#3B7438', '#4F8E42', '#6AAA52', '#8CC66C'], ['#C2508A', '#F08AB8', '#FFD0E4'], ['#C2508A', '#E070A4', '#F59AC2', '#FFC8E0']), plaza: true },
   acornVillage: P(['#33582A', '#46703A', '#5A8A43', '#6FA04E', '#8DB85F'], ['#7E4824', '#A0602F', '#BC793E', '#D39457'], ['#1F3F22', '#2E5A2C', '#3F7535', '#568F3E', '#78AC4E'], ['#B6461A', '#EE7F2F', '#FFB46A'], ['#8E3416', '#BF5420', '#E5782C', '#F7A650']),
   moonlightForest: P(['#26403F', '#33534F', '#43665F', '#557A70', '#6D9284'], ['#4A3D55', '#61516C', '#7A6884', '#94829C'], ['#182A45', '#22395C', '#2F4C76', '#406394', '#5C80B0'], ['#B8A43C', '#F4E58C', '#FFF8C8'], ['#3F3570', '#5A4C8C', '#7867AE', '#A08ED2'], ['#22406A', '#335A8A', '#5C84B4', '#A8C4E4']),
   crystalCave: P(['#3B5560', '#4C6974', '#5F7E87', '#75949A', '#91AFB2'], ['#525866', '#6A7280', '#848C9A', '#A0A8B4'], ['#163E46', '#20545C', '#2E6C72', '#43878A', '#62A5A6'], ['#5FA6C4', '#BDE7F5', '#F2FCFF'], ['#3F6A8C', '#5D86A6', '#7EA6C4', '#A9CBE0']),
@@ -149,15 +151,28 @@ function paintGround(cv: Canvas, map: VillageMap, pal: Palette) {
     for (let x = 0; x < WIDTH; x++) {
       const bx = x & ~1;
       const by = y & ~1;
-      const ox = (smooth(bx, by, 14, 11) - 0.5) * TILE * 0.42 + (smooth(bx, by, 5, 12) - 0.5) * 5;
-      const oy = (smooth(bx, by, 14, 23) - 0.5) * TILE * 0.42 + (smooth(bx, by, 5, 24) - 0.5) * 5;
+      const amp = pal.plaza ? 0 : 1;
+      const ox = amp * ((smooth(bx, by, 14, 11) - 0.5) * TILE * 0.42 + (smooth(bx, by, 5, 12) - 0.5) * 5);
+      const oy = amp * ((smooth(bx, by, 14, 23) - 0.5) * TILE * 0.42 + (smooth(bx, by, 5, 24) - 0.5) * 5);
       isDirt[y * WIDTH + x] = tileAt(Math.floor((bx + ox) / TILE), Math.floor((by + oy) / TILE)) === '#' ? 1 : 0;
     }
   const dirt = (x: number, y: number): boolean => (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT ? dirt(Math.min(WIDTH - 1, Math.max(0, x)), Math.min(HEIGHT - 1, Math.max(0, y))) : isDirt[y * WIDTH + x] === 1);
 
   for (let y = 0; y < HEIGHT; y++)
     for (let x = 0; x < WIDTH; x++) {
-      if (dirt(x, y)) {
+      if (dirt(x, y) && pal.plaza) {
+        // 돌 광장: 엇갈려 깐 네모 돌 (줄눈은 짙게, 돌마다 색이 조금 다르고 왼쪽 위가 밝다). 풀과 닿는 곳은 연석
+        const row = Math.floor(y / 7);
+        const sx = x + (row % 2) * 5;
+        const col = Math.floor(sx / 10);
+        const lx = sx % 10;
+        const ly = y % 7;
+        let i = 1 + (hash(col, row, 77) % 3);
+        if (lx === 0 || ly === 0) i = 0;
+        else if ((lx === 1 || ly === 1) && i < 3) i += 1;
+        if (!dirt(x, y - 1) || !dirt(x, y + 1) || !dirt(x - 1, y) || !dirt(x + 1, y)) i = 0;
+        cv.set(x, y, pal.dirt[i]);
+      } else if (dirt(x, y)) {
         // 흙: 밟혀 밝은 가운데 + 얼룩 + 잔 알갱이, 풀 턱 아래는 그늘
         const patch = smooth(x, y, 12, 5) * 0.7 + smooth(x, y, 4, 6) * 0.3;
         let i = patch > 0.6 ? 2 : 1;
@@ -786,6 +801,166 @@ function well(cv: Canvas, x0: number, y0: number) {
   cv.rect(cx - 3, y0 + 27, cx + 3, y0 + 27, C.stone[1]);
 }
 
+// ===== 천하제일 수학대회 =====
+const STAGE_COLORS = ['#E0584B', '#4F8AD0', '#F2C23B', '#B577C9', '#5FB36A', '#F08A3C', '#E070A4'].map(rgb);
+
+// 3×5 점 숫자 (무대 번호)
+const DIGITS: Record<string, string[]> = {
+  '1': [' # ', '## ', ' # ', ' # ', '###'],
+  '2': ['## ', '  #', ' # ', '#  ', '###'],
+  '3': ['## ', '  #', ' # ', '  #', '## '],
+  '4': ['# #', '# #', '###', '  #', '  #'],
+  '5': ['###', '#  ', '## ', '  #', '## '],
+  '6': [' ##', '#  ', '###', '# #', '###'],
+  '7': ['###', '  #', ' # ', ' # ', ' # '],
+};
+function digit(cv: Canvas, x: number, y: number, n: number, c: RGB, scale = 1) {
+  DIGITS[String(n)]?.forEach((row, ry) => [...row].forEach((ch, rx) => ch === '#' && cv.rect(x + rx * scale, y + ry * scale, x + rx * scale + scale - 1, y + ry * scale + scale - 1, c)));
+}
+
+const shade = (c: RGB, f: number): RGB => [Math.min(255, Math.round(c[0] * f)), Math.min(255, Math.round(c[1] * f)), Math.min(255, Math.round(c[2] * f))];
+
+// 무대 천막 (2×2칸): 줄무늬 원뿔 지붕, 깃발, 번호판, 어두운 입구와 상품 탁자
+function booth(cv: Canvas, x0: number, y0: number, color: RGB, stage: number) {
+  const dark = shade(color, 0.7);
+  const light = shade(color, 1.18);
+  cv.rect(x0 + 10, y0 + 60, x0 + 63, y0 + 63, C.shadow, 0.3);
+  // 천막 벽: 세로 줄무늬
+  for (let y = y0 + 22; y <= y0 + 59; y++)
+    for (let x = x0 + 7; x <= x0 + 56; x++) {
+      const stripe = Math.floor((x - x0 - 7) / 7) % 2;
+      let c = stripe ? C.plaster[3] : color;
+      if ((x - x0 - 7) % 7 === 6) c = stripe ? C.plaster[1] : dark;
+      if (y > y0 + 55) c = shade(c, 0.85);
+      cv.set(x, y, c);
+    }
+  cv.rect(x0 + 6, y0 + 22, x0 + 6, y0 + 59, C.ink);
+  cv.rect(x0 + 57, y0 + 22, x0 + 57, y0 + 59, C.ink);
+  cv.rect(x0 + 6, y0 + 59, x0 + 57, y0 + 59, C.ink);
+  // 입구 (커튼을 묶어 올린 곳) + 상품 탁자
+  for (let y = y0 + 34; y <= y0 + 58; y++) {
+    const hw = 6 + (y - y0 - 34) * 0.35;
+    for (let x = Math.round(x0 + 32 - hw); x <= x0 + 31 + hw; x++) cv.set(x, y, rgb('#3A2830'));
+  }
+  cv.rect(x0 + 24, y0 + 50, x0 + 39, y0 + 52, C.wood[3]);
+  cv.rect(x0 + 24, y0 + 53, x0 + 39, y0 + 58, C.wood[1]);
+  cv.ball(x0 + 31.5, y0 + 46, 3.5, 3.5, [C.goldDark, rgb('#E0B032'), C.gold, rgb('#FFF0A8')], C.ink); // 메달
+  cv.rect(x0 + 30, y0 + 40, x0 + 33, y0 + 42, color);
+  // 원뿔 지붕
+  for (let y = y0 + 4; y <= y0 + 26; y++) {
+    const t = (y - y0 - 4) / 22;
+    const hw = 3 + t * 28.5;
+    const bottomWave = y >= y0 + 23;
+    for (let x = Math.round(x0 + 32 - hw); x <= x0 + 31 + hw; x++) {
+      const local = Math.floor(((x - x0 - 32) / Math.max(1, hw)) * 4 + 4);
+      if (bottomWave && ((x - x0) % 8 < 2 || y === y0 + 26)) continue;
+      const edgePx = x === Math.round(x0 + 32 - hw) || x >= Math.floor(x0 + 31 + hw) || y === y0 + 4;
+      let c = local % 2 ? C.plaster[3] : color;
+      if (x < x0 + 26) c = local % 2 ? C.cream : light;
+      if (x > x0 + 40) c = local % 2 ? C.plaster[1] : dark;
+      cv.set(x, y, edgePx ? C.ink : c);
+    }
+  }
+  for (let x = x0 + 1; x <= x0 + 62; x++) if ((x - x0) % 8 >= 2) cv.set(x, y0 + 26, C.ink);
+  // 꼭대기 깃발과 번호판
+  cv.rect(x0 + 31, y0 - 6, x0 + 32, y0 + 4, C.wood[1]);
+  for (let k = 0; k < 7; k++) cv.rect(x0 + 33, y0 - 6 + Math.floor(k / 2), x0 + 33 + 7 - k, y0 - 6 + Math.floor(k / 2), color);
+  cv.rect(x0 + 25, y0 + 13, x0 + 38, y0 + 22, C.ink);
+  cv.rect(x0 + 26, y0 + 14, x0 + 37, y0 + 21, C.cream);
+  digit(cv, x0 + 29, y0 + 14, stage, C.ink, 1);
+  digit(cv, x0 + 30, y0 + 14, stage, C.ink, 1);
+}
+
+// 큰 무대 (6×2칸): 빨간 막, 금색 술, 별 현수막, 나무 단, 계단, 트로피, 조명
+function grandStage(cv: Canvas, x0: number, y0: number, w: number, color: RGB, stage: number) {
+  const right = x0 + w - 1;
+  cv.rect(x0 + 6, y0 + 60, right, y0 + 63, C.shadow, 0.3);
+  // 막 (주름)
+  for (let y = y0 + 2; y <= y0 + 42; y++)
+    for (let x = x0 + 4; x <= right - 4; x++) {
+      const f = (x - x0) % 8;
+      cv.set(x, y, f < 2 ? C.red[2] : f < 5 ? C.red[1] : C.red[0]);
+    }
+  // 위 장식 천 (금 술)
+  cv.rect(x0 + 2, y0 + 1, right - 2, y0 + 9, C.red[0]);
+  for (let x = x0 + 2; x <= right - 2; x++) {
+    const sc = (x - x0) % 12;
+    const drop = sc < 6 ? sc : 12 - sc;
+    cv.rect(x, y0 + 9, x, y0 + 9 + Math.round(drop / 2), C.red[0]);
+    cv.set(x, y0 + 10 + Math.round(drop / 2), C.gold);
+  }
+  cv.rect(x0 + 2, y0 + 1, right - 2, y0 + 1, C.gold);
+  // 현수막: 크림 띠에 색 별
+  cv.rect(x0 + 40, y0 + 3, right - 40, y0 + 8, C.cream);
+  cv.rect(x0 + 40, y0 + 8, right - 40, y0 + 8, C.paper[0]);
+  for (let x = x0 + 46, k = 0; x < right - 44; x += 10, k++) {
+    const c = STAGE_COLORS[k % STAGE_COLORS.length];
+    cv.set(x, y0 + 4, c);
+    cv.rect(x - 1, y0 + 5, x + 1, y0 + 5, c);
+    cv.set(x - 1, y0 + 6, c);
+    cv.set(x + 1, y0 + 6, c);
+  }
+  // 조명 빛
+  for (let y = y0 + 10; y <= y0 + 42; y++) {
+    const spread = (y - y0 - 10) * 0.45;
+    for (const cx of [x0 + 40, right - 40]) for (let x = Math.round(cx - spread); x <= cx + spread; x++) cv.set(x, y, C.gold, 0.12);
+  }
+  // 트로피
+  const tx = x0 + Math.round(w / 2);
+  cv.ball(tx, y0 + 24, 7, 6, [C.goldDark, rgb('#E0B032'), C.gold, rgb('#FFF0A8')], C.ink);
+  cv.rect(tx - 2, y0 + 29, tx + 1, y0 + 33, C.goldDark);
+  cv.rect(tx - 5, y0 + 34, tx + 4, y0 + 37, C.wood[1]);
+  cv.rect(tx - 5, y0 + 34, tx + 4, y0 + 34, C.wood[3]);
+  digit(cv, tx - 1, y0 + 21, stage, C.red[0]);
+  // 무대 단
+  cv.rect(x0 + 2, y0 + 42, right - 2, y0 + 44, C.wood[4]);
+  cv.rect(x0 + 2, y0 + 45, right - 2, y0 + 59, C.wood[2]);
+  for (let x = x0 + 2; x <= right - 2; x += 16) cv.rect(x, y0 + 45, x + 1, y0 + 59, C.wood[1]);
+  for (let y = y0 + 49; y <= y0 + 59; y += 5) cv.rect(x0 + 2, y, right - 2, y, C.wood[1]);
+  cv.rect(x0 + 2, y0 + 59, right - 2, y0 + 59, C.ink);
+  cv.rect(x0 + 1, y0 + 42, x0 + 1, y0 + 59, C.ink);
+  cv.rect(right - 1, y0 + 42, right - 1, y0 + 59, C.ink);
+  // 앞 장식 깃발 줄
+  for (let x = x0 + 4, k = 0; x < right - 8; x += 8, k++) {
+    const c = STAGE_COLORS[k % STAGE_COLORS.length];
+    for (let d = 0; d < 4; d++) cv.rect(x + d, y0 + 45 + d, x + 6 - d, y0 + 45 + d, c);
+  }
+  // 계단 (문 앞 쪽)
+  const sx = x0 + 66;
+  for (let k = 0; k < 3; k++) {
+    cv.rect(sx + k * 2, y0 + 52 + k * 4, sx + 28 - k * 2, y0 + 55 + k * 4, C.wood[3 - (k % 2)]);
+    cv.rect(sx + k * 2, y0 + 52 + k * 4, sx + 28 - k * 2, y0 + 52 + k * 4, C.wood[4]);
+  }
+  void color;
+}
+
+// 응원석: 나무 상자와 작은 깃발 (친구는 그 위에 따로 그린다)
+function cheerBox(cv: Canvas, x0: number, y0: number, color: RGB) {
+  cv.rect(x0 + 6, y0 + 29, x0 + 29, y0 + 31, C.shadow, 0.3);
+  cv.rect(x0 + 5, y0 + 19, x0 + 26, y0 + 29, C.wood[2]);
+  cv.rect(x0 + 5, y0 + 19, x0 + 26, y0 + 20, C.wood[4]);
+  cv.rect(x0 + 5, y0 + 24, x0 + 26, y0 + 24, C.wood[1]);
+  cv.rect(x0 + 4, y0 + 19, x0 + 4, y0 + 29, C.ink);
+  cv.rect(x0 + 27, y0 + 19, x0 + 27, y0 + 29, C.ink);
+  cv.rect(x0 + 4, y0 + 30, x0 + 27, y0 + 30, C.ink);
+  cv.rect(x0 + 28, y0 + 6, x0 + 28, y0 + 29, C.wood[1]);
+  for (let k = 0; k < 6; k++) cv.rect(x0 + 29, y0 + 6 + k, x0 + 29 + 6 - k, y0 + 6 + k, color);
+}
+
+// 깃발 줄: 처지는 줄을 따라 삼각 깃발
+function bunting(cv: Canvas, xa: number, xb: number, y: number, sag: number, seed: number) {
+  for (let x = xa; x <= xb; x++) {
+    const t = (x - xa) / (xb - xa);
+    const yy = Math.round(y + Math.sin(t * Math.PI) * sag);
+    cv.set(x, yy, C.ink);
+    if ((x - xa) % 9 === 0 && x + 6 <= xb) {
+      const c = STAGE_COLORS[(Math.floor((x - xa) / 9) + seed) % STAGE_COLORS.length];
+      for (let d = 0; d < 5; d++) cv.rect(x + d, yy + 1 + d, x + 6 - d, yy + 1 + d, c);
+      cv.set(x + 3, yy + 6, shade(c, 0.7));
+    }
+  }
+}
+
 export interface PaintInput {
   map: VillageMap;
   locked: (p: Place) => boolean;
@@ -822,7 +997,11 @@ export function paintVillage({ map, locked }: PaintInput): Uint8ClampedArray {
       const ribbon = ROOF_RIBBONS[hallIndex++ % ROOF_RIBBONS.length];
       items.push({ y: bottom, draw: () => hall(cv, x0, y0, ribbon, pal, hash(p.rect.c, p.rect.r, 300)) });
     } else if (p.kind === 'shop') items.push({ y: bottom, draw: () => shop(cv, x0, y0) });
-    else {
+    else if (p.kind === 'booth') {
+      const color = STAGE_COLORS[(p.stage - 1) % STAGE_COLORS.length];
+      if (p.rect.w > 2) items.push({ y: bottom, draw: () => grandStage(cv, x0, y0, p.rect.w * TILE, color, p.stage) });
+      else items.push({ y: bottom, draw: () => booth(cv, x0, y0, color, p.stage) });
+    } else {
       const isLocked = locked(p);
       items.push({ y: bottom, draw: () => gate(cv, x0, y0, isLocked) });
     }
@@ -832,6 +1011,12 @@ export function paintVillage({ map, locked }: PaintInput): Uint8ClampedArray {
     const y0 = d.rect.r * TILE;
     items.push({ y: (d.rect.r + d.rect.h) * TILE, draw: () => (d.kind === 'well' ? well(cv, x0, y0) : garden(cv, x0, y0, pal, hash(d.rect.c, d.rect.r, 400))) });
   }
+  map.cheer.forEach((t, i) => items.push({ y: (t.r + 1) * TILE, draw: () => cheerBox(cv, t.c * TILE, t.r * TILE, STAGE_COLORS[i % STAGE_COLORS.length]) }));
   items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+  // 수학대회: 광장 위 깃발 줄
+  if (map.region === 'festival') {
+    bunting(cv, TILE, WIDTH - TILE, TILE * 2 + 4, 10, 0);
+    bunting(cv, 0, WIDTH - 1, TILE * 8 + 26, 8, 3);
+  }
   return cv.data;
 }

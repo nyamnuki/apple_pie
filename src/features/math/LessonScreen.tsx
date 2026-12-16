@@ -74,9 +74,10 @@ interface Props {
   onSeeRoom?: () => void; // 첫 놀이 보상에서 내 방
   onSeeMap?: () => void; // 첫 놀이 보상에서 마을 지도
   onCheck?: () => void; // 첫 놀이 뒤 짧은 확인
+  onComplete?: () => void; // 끝까지 했을 때 (천하제일 수학대회 무대: 그 마을 메달)
 }
 
-export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck }: Props) {
+export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const [state, dispatch] = useReducer(lessonReducer, initialLessonState);
   const { game, dispatch: gameDispatch } = useGame();
@@ -123,6 +124,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     // 보상과 마을 열림이 겹치지 않게 마을 열림은 0.5초 뒤에
     if (newRegion || regionComplete) later.current.push(window.setTimeout(() => playRef.current.unlock(), 500));
     gameDispatch({ type: 'completeLesson', lesson, wrongTries: state.wrong.length, at: new Date().toISOString() });
+    onComplete?.();
     dispatch({ type: 'next' });
   };
   const k = (part: Parameters<typeof lessonKey>[1]) => lessonKey(lessonId, part);

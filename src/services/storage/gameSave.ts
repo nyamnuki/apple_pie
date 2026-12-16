@@ -10,7 +10,7 @@ import { beadOf } from '../../features/ledger/necklace';
 // 언어 설정(mathTown.locale)과는 다른 칸에 저장한다.
 export const SAVE_KEY = 'mathTown.save';
 export const BACKUP_KEY = 'mathTown.save.backup'; // 읽을 수 없던 저장본을 버리지 않고 보관하는 칸
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 export const BACKUP_APP = 'math-town'; // 백업 파일에만 붙는 앱 이름 (기기 저장본에는 없다)
 
 // 저장 데이터의 모양 (schemaVersion 이 바뀌면 아래 MIGRATIONS 에 변환 방법을 추가한다)
@@ -58,6 +58,12 @@ const MIGRATIONS: Record<number, Migration> = {
         })
       : [];
     return { ...data, schemaVersion: 5, game: { ...game, ledger } };
+  },
+  // 5 → 6: 천하제일 수학대회 메달(festivalMedals)이 생겼다. 옛 저장본은 아직 받은 메달이 없으므로 빈 목록으로.
+  5: (data) => {
+    const game = typeof data.game === 'object' && data.game !== null ? (data.game as Record<string, unknown>) : {};
+    const festivalMedals = Array.isArray(game.festivalMedals) ? game.festivalMedals : [];
+    return { ...data, schemaVersion: 6, game: { ...game, festivalMedals } };
   },
 };
 

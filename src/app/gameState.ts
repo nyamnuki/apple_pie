@@ -7,6 +7,7 @@ import { nextLedgerBlock, type LedgerBlock } from '../features/ledger/necklace';
 import type { LessonId, MathLesson } from '../types/math';
 import { MAX_BOOST, RECENT_KEPT, STREAK_TO_LEVEL_UP, sceneMark } from '../features/math/variation';
 import type { RegionId, ResourceBundle } from '../types/resources';
+import { REGIONS } from '../data/regions/regions';
 
 // 놀이 하나의 기록 (부모 화면에서 보여준다. 이 기기에만 저장된다)
 export interface LessonStats {
@@ -49,6 +50,7 @@ export interface GameState {
   playDays: Record<string, number>; // 날짜('2026-10-26', 기기 날짜)별 끝낸 놀이 수 (최근 60일, 어른 설정 '이번 주 놀이')
   ledger: LedgerBlock[]; // 끝낸 놀이마다 보물 상자 하나 (도토리 사슬 장부). 없는 날은 적지 않는다.
   startRegion: RegionId | null; // 어른이 고른 시작 마을. 그 마을까지 연다. 없으면 놀이 기록으로만 연다.
+  festivalMedals: RegionId[]; // 천하제일 수학대회에서 받은 무대 메달 (마을 하나에 메달 하나, 마을 순서대로)
 }
 
 // 처음 상태: 재료 없음, '처음부터 가진' 가구 1개씩
@@ -64,6 +66,7 @@ export function createInitialGameState(): GameState {
     playDays: {},
     ledger: [],
     startRegion: null,
+    festivalMedals: [],
   };
 }
 
@@ -108,7 +111,8 @@ export type GameAction =
   | { type: 'load'; state: GameState } // 백업 파일에서 되살리기 (검사를 마친 상태)
   | { type: 'dailyDone'; date: string } // 오늘의 문제를 풀었다 (도장)
   | { type: 'wear'; slot: OutfitSlot; id: string | null } // 루루 옷 고르기 (null = 벗기)
-  | { type: 'setStartRegion'; region: RegionId | null }; // 시작할 마을. null 이면 놀이로만 연다.
+  | { type: 'setStartRegion'; region: RegionId | null } // 시작할 마을. null 이면 놀이로만 연다.
+  | { type: 'festivalMedal'; region: RegionId }; // 천하제일 수학대회 무대 하나를 끝냈다 (맞고 틀림과 상관없이)
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
@@ -145,6 +149,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         stickers: sticker ? [...state.stickers, sticker] : state.stickers,
         playDays: addDay(state.playDays, dateKey(new Date(action.at))),
       };
+    }
+    case 'festivalMedal': {
+      if (state.festivalMedals.includes(action.region)) return state;
+      const order = REGIONS.map((r) => r.id);
+      const festivalMedals = [...state.festivalMedals, action.region].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      return { ...state, festivalMedals };
     }
     case 'setStartRegion':
       return state.startRegion === action.region ? state : { ...state, startRegion: action.region };

@@ -28,6 +28,7 @@ export function trackFor(screen: Screen, region: RegionId | null): TrackId | nul
     case 'check':
     case 'snack':
     case 'village':
+    case 'festival':
       return 'village';
     case 'room':
     case 'decorate':
