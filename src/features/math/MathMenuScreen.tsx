@@ -185,7 +185,7 @@ export default function MathMenuScreen({ regionId, onPick, onBack, onGoRegion }:
                   </span>
                   <span className="min-w-0 flex-1">
                     {/* 교실 간판: '수 세기 교실' */}
-                    <span className="mb-0.5 inline-block rounded-lg bg-oak/25 px-2 text-sm font-semibold text-wood">{t('street.classroom', { area })}</span>
+                    <span className="mb-0.5 inline-block rounded-lg bg-oak/25 px-2 text-sm font-semibold text-bark">{t('street.classroom', { area })}</span>
                     {/* 분류 이름이 놀이 이름과 같으면 ('더하기 / 더하기') 한 번만 (간판에 이미 있다) */}
                     <span className="block text-2xl font-bold leading-tight">{title}</span>
                     {/* 해 본 놀이: 체크, '해 보기'를 한 번에 맞힌 적이 있으면 별 (글자와 모양으로 표시) */}
@@ -228,7 +228,7 @@ export default function MathMenuScreen({ regionId, onPick, onBack, onGoRegion }:
         <SignPost />
         <div className="grid min-w-0 flex-1 gap-3">
           {next && nextVillage(next)}
-          {!next && <p className="rounded-2xl bg-oak/25 px-4 py-3 text-lg font-semibold text-wood">{t('street.lastVillage')}</p>}
+          {!next && <p className="rounded-2xl bg-oak/25 px-4 py-3 text-lg font-semibold text-bark">{t('street.lastVillage')}</p>}
           {/* 수학대회장 자리: 1단계에서는 '곧 열려요' 팻말만 (CONTEST_GATE.open 을 켜면 2단계 입구가 된다) */}
           <div data-slot={CONTEST_GATE.id} data-open={CONTEST_GATE.open ? '' : undefined} className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-bark/40 bg-cream/80 px-3 py-2">
             <ContestTent />

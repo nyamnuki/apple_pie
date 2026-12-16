@@ -40,7 +40,7 @@ export default function VillageMap({ regionId, lessons, here, onPick, onShop, on
       <img src={url} alt="" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
 
       {/* 길 끝 이정표: 누르면 아래 이정표(다음 마을·수학대회) 칸으로 */}
-      <button type="button" tabIndex={-1} onClick={onSign} className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bark/60 bg-cream/90 px-3 py-1 text-sm font-bold text-wood shadow-pop-sm active:translate-y-[-45%]" style={at(map.sign)} data-map-sign>
+      <button type="button" tabIndex={-1} onClick={onSign} className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bark/60 bg-cream/90 px-3 py-1 text-sm font-bold text-bark shadow-pop-sm active:translate-y-[-45%]" style={at(map.sign)} data-map-sign>
         {t('street.mapSign')}
       </button>
 

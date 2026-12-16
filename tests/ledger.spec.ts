@@ -113,7 +113,7 @@ test('보상 화면에서 새 보물 상자가 오고, 목걸이에 구슬 하�
 
   await expect.poll(async () => (await readSave(page))?.game?.ledger?.length ?? 0).toBe(1);
   const save = await readSave(page);
-  expect(save.schemaVersion).toBe(5);
+  expect(save.schemaVersion).toBe(6);
   expect(save.game.ledger[0].lessonId).toBe('counting1');
   expect(save.game.ledger[0].materials).toMatchObject({ acorn: 3, apple: 1, goldenAcorn: 1 });
   expect(save.game.ledger[0].bead).toBe('acorn');
