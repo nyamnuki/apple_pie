@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { REGIONS } from '../../data/regions/regions';
 import { SNACK_SHOPS } from '../../data/map/route';
-import { COLS, ROWS, fenceTile, findPath, isWalkable, nearestWalkable, placeAt, same, worldMap } from './worldLayout';
+import { COLS, ROWS, fenceIndex, fenceTile, findPath, isWalkable, nearestWalkable, placeAt, same, worldMap } from './worldLayout';
 import { HEIGHT, WIDTH, paintWorld } from './paintWorld';
 import { TILE } from './pixel';
 import { OPPONENT_H, OPPONENT_OF, OPPONENT_W, paintOpponent } from './opponents';
@@ -93,5 +93,31 @@ describe('상대 친구와 루루 (도트)', () => {
 
   it('루루는 네 방향 × 두 걸음', () => {
     for (const f of ['down', 'up', 'left', 'right'] as const) for (const s of [0, 1] as const) expect(paintLulu(f, s).length).toBe(LULU_W * LULU_H * 4);
+  });
+});
+
+describe('울타리를 칠 마을', () => {
+  it('보통은 처음으로 잠긴 마을', () => {
+    expect(fenceIndex([true, false, false, false, false, false, false])).toBe(1);
+    expect(fenceIndex([true, true, true, false, false, false, false])).toBe(3);
+  });
+  it('모두 열렸으면 울타리 없음', () => {
+    expect(fenceIndex([true, true, true, true, true, true, true])).toBeNull();
+  });
+  it('아래 마을이 잠긴 채 위 마을이 열려 있으면 열린 마을 위에 친다 (거기까지 걸어갈 수 있게)', () => {
+    // 도토리 마을과 무지개 호수만 열림 → 사과 과수원(6번) 위가 아니라, 호수(5번) 다음 마을에
+    expect(fenceIndex([true, false, false, false, false, true, false])).toBe(6);
+    // 과수원까지 열렸으면 울타리 없음
+    expect(fenceIndex([true, false, false, false, false, true, true])).toBeNull();
+  });
+  it('그렇게 쳐도 열린 위 마을 대문까지 가는 길이 있다', () => {
+    const map = worldMap();
+    const open = [true, false, false, false, false, true, true];
+    const fence = fenceTile(map, fenceIndex(open));
+    const from = map.places.find((p) => p.id === 'village-acornVillage')!.door;
+    for (const i of [5, 6]) {
+      const to = map.places.find((p) => p.kind === 'village' && p.region === REGIONS[i].id)!.door;
+      expect(findPath(map, from, to, fence)).not.toBeNull();
+    }
   });
 });

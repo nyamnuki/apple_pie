@@ -108,10 +108,19 @@ export function worldMap(): WorldMap {
   return cached;
 }
 
-// 아직 안 열린 첫 마을이 있으면, 그 대문 갈림길 바로 위 길을 막는 울타리 칸
-export function fenceTile(map: WorldMap, firstLocked: number | null): Tile | null {
-  if (firstLocked === null) return null;
-  return { c: map.roadCol(firstLocked), r: map.bandTop(firstLocked) + 4 };
+// 울타리를 칠 마을 (REGIONS 순서 번호): 열린 마을 가운데 가장 위 마을의 바로 다음, 그 마을이 잠겨 있으면.
+// 보통은 '처음으로 잠긴 마을'과 같다. 어른 설정이나 옛 저장 때문에 아래 마을이 잠긴 채 위 마을이 열려 있으면,
+// 열린 마을까지 걸어갈 수 있게 그 위에 친다 (잠긴 아래 마을은 지나가기만 하고 들어가지는 못한다).
+export function fenceIndex(open: readonly boolean[]): number | null {
+  const top = open.lastIndexOf(true);
+  const next = top + 1;
+  return next < open.length && !open[next] ? next : null;
+}
+
+// 울타리 마을이 있으면, 그 대문 갈림길 바로 위 길을 막는 울타리 칸
+export function fenceTile(map: WorldMap, locked: number | null): Tile | null {
+  if (locked === null) return null;
+  return { c: map.roadCol(locked), r: map.bandTop(locked) + 4 };
 }
 
 export const inMap = (t: Tile) => t.r >= 0 && t.r < ROWS && t.c >= 0 && t.c < COLS;

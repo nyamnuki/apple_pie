@@ -18,7 +18,7 @@ import type { RegionId } from '../../types/resources';
 import type { SnackShopId } from '../../data/map/route';
 import { TILE } from './pixel';
 import { HEIGHT, WIDTH, BARRIER_W, BARRIER_H } from './paintWorld';
-import { COLS, findPath, fenceTile, isWalkable, nearestWalkable, placeAt, same, worldMap, type Tile, type WorldPlace } from './worldLayout';
+import { COLS, fenceIndex, findPath, fenceTile, isWalkable, nearestWalkable, placeAt, same, worldMap, type Tile, type WorldPlace } from './worldLayout';
 import { LULU_H, LULU_W, type Facing } from './lulu';
 import { OPPONENT_H, OPPONENT_W, OPPONENT_OF } from './opponents';
 import { Standing, barrierUrl, luluUrl, opponentUrl, pixelStyle, useWorldUrl } from './WorldArt';
@@ -69,11 +69,8 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
 
   const isOpen = useCallback((id: RegionId) => isRegionOpen(id, game.completedLessons, game.startRegion), [game.completedLessons, game.startRegion]);
   const nowRegion = currentRegion(game.completedLessons, game.startRegion);
-  const firstLocked = useMemo(() => {
-    const i = REGIONS.findIndex((r) => !isOpen(r.id));
-    return i < 0 ? null : i;
-  }, [isOpen]);
-  const fence = useMemo(() => fenceTile(map, firstLocked), [map, firstLocked]);
+  const fenceAt = useMemo(() => fenceIndex(REGIONS.map((r) => isOpen(r.id))), [isOpen]);
+  const fence = useMemo(() => fenceTile(map, fenceAt), [map, fenceAt]);
   // 보이는 장소: 간식가게는 아랫마을이 열려 있을 때만
   const places = useMemo(() => map.places.filter((p) => p.kind !== 'shop' || isOpen(p.lower)), [map, isOpen]);
 
