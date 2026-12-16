@@ -7,6 +7,7 @@ import { en } from '../../i18n/locales/en';
 import { ko } from '../../i18n/locales/ko';
 import { CONTEST_GATE, luluStop, nextRegionOf, streetStops } from './street';
 import { SHOPS, SNACKS, getSnack, snacksOf } from './snacks';
+import { VILLAGE_MAPS } from './villageMaps';
 
 // 숲속 학원가: 길 순서, 루루 자리, 이정표, 간식가게
 describe('학원가 길', () => {
@@ -101,5 +102,40 @@ describe('간식 사 먹기 (buySnack)', () => {
     const pie = getSnack('pieSlice')!;
     const s = { ...createInitialGameState(), resources: { basket: 9 } };
     expect(gameReducer(s, { type: 'buySnack', snackId: pie.id })).toBe(s);
+  });
+});
+
+describe('마을 그림 지도 좌표', () => {
+  it('마을마다 교실 자리 수가 그 마을 놀이 수와 같다', () => {
+    for (const r of REGIONS) {
+      const lessons = LESSONS.filter((l) => l.region === r.id).length;
+      expect(VILLAGE_MAPS[r.id].classes.length, r.id).toBe(lessons);
+    }
+  });
+
+  it('모든 자리는 그림 안(0~100%)에 있고, 서로 겹치지 않는다', () => {
+    for (const r of REGIONS) {
+      const m = VILLAGE_MAPS[r.id];
+      const spots = [...m.classes, m.shop, m.sign];
+      for (const s of spots) {
+        expect(s.x, r.id).toBeGreaterThanOrEqual(5);
+        expect(s.x, r.id).toBeLessThanOrEqual(95);
+        expect(s.y, r.id).toBeGreaterThanOrEqual(5);
+        expect(s.y, r.id).toBeLessThanOrEqual(95);
+      }
+      // 손가락 자리(지름 약 14% 너비)가 겹치지 않게: 두 자리 사이가 너비 12%·높이 7% 이상 떨어져 있다
+      for (let i = 0; i < spots.length; i++)
+        for (let j = i + 1; j < spots.length; j++) {
+          const far = Math.abs(spots[i].x - spots[j].x) >= 12 || Math.abs(spots[i].y - spots[j].y) >= 7;
+          expect(far, `${r.id} ${i}-${j}`).toBe(true);
+        }
+    }
+  });
+
+  it('교실은 길을 따라 아래에서 위로 놓인다 (놀이 순서대로 y 가 줄어든다)', () => {
+    for (const r of REGIONS) {
+      const ys = VILLAGE_MAPS[r.id].classes.map((c) => c.y);
+      for (let i = 1; i < ys.length; i++) expect(ys[i], r.id).toBeLessThan(ys[i - 1]);
+    }
   });
 });

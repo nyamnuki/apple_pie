@@ -326,6 +326,7 @@ export const en = {
     firstOnly: 'Buy a snack once, then you can eat it again for free.',
     snackBook: 'Snack book {n}/{total}',
     signpost: 'Signpost at the crossroads',
+    mapSign: 'Crossroads',
     nextVillage: 'Next village: {region}',
     lastVillage: 'This is the last village.',
     contest: 'Grand Math Contest',

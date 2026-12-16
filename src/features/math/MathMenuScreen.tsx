@@ -19,6 +19,8 @@ import { CONTEST_GATE, luluStop, nextRegionOf, streetStops } from '../street/str
 import { getShop, shopNameKey, snacksOf } from '../street/snacks';
 import SnackArt from '../street/SnackArt';
 import SnackShopSheet from '../street/SnackShopSheet';
+import VillageMap from '../street/VillageMap';
+import { useReduceMotion } from '../../services/audio/reduceMotion';
 import { Awning, ClassWindow, ContestTent, EntranceGate, ForestRoad, RoadsideProp, Roof, SignPost, STREET_THEME } from '../street/StreetArt';
 import type { LessonId, MathArea } from '../../types/math';
 import type { RegionId } from '../../types/resources';
@@ -78,6 +80,8 @@ export default function MathMenuScreen({ regionId, onPick, onBack, onGoRegion }:
   const here = luluStop(regionId, game.completedLessons, lastPlayed);
   const [shopOpen, setShopOpen] = useState(false);
   const shopRef = useRef<HTMLButtonElement>(null);
+  const signRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReduceMotion();
   const next = nextRegionOf(regionId);
   const theme = STREET_THEME[regionId];
   let classIndex = -1;
@@ -96,6 +100,16 @@ export default function MathMenuScreen({ regionId, onPick, onBack, onGoRegion }:
       <div className="mb-3">
         <GuideBubble compact speaker={GUIDE_OF[region.id]} expression="happy" text={`${t(`regions.intro.${region.id}`)} ${t('math.chooseLesson')}`} say={[t(`regions.intro.${region.id}`), t('math.chooseLesson')]} />
       </div>
+
+      {/* 마을 그림 지도 (수채화 한 장 + 누르는 자리). 그림이 없으면 그리지 않고 아래 길과 목록만 */}
+      <VillageMap
+        regionId={regionId}
+        lessons={stops.flatMap((s) => (s.kind === 'class' ? [s.lessonId] : []))}
+        here={here}
+        onPick={onPick}
+        onShop={() => setShopOpen(true)}
+        onSign={() => signRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })}
+      />
 
       <div className="relative pb-3 pt-7" data-street={regionId}>
         {/* 숲길: 좁은 화면은 가운데로, 넓은 화면은 엇갈린 교실 사이로 구불구불 */}
@@ -210,7 +224,7 @@ export default function MathMenuScreen({ regionId, onPick, onBack, onGoRegion }:
       </div>
 
       {/* 길 끝 갈림길 이정표: 다음 마을, 천하제일 수학대회 (2단계) */}
-      <section aria-label={t('street.signpost')} className="mt-2 flex items-stretch gap-2 pb-2" data-signpost>
+      <section ref={signRef} aria-label={t('street.signpost')} className="mt-2 flex items-stretch gap-2 pb-2" data-signpost>
         <SignPost />
         <div className="grid min-w-0 flex-1 gap-3">
           {next && nextVillage(next)}

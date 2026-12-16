@@ -327,6 +327,7 @@ export const ko: Messages = {
     firstOnly: '한 번 사 먹으면 다음부터는 공짜로 또 먹어요.',
     snackBook: '간식 도감 {n}/{total}',
     signpost: '갈림길 이정표',
+    mapSign: '갈림길',
     nextVillage: '다음 마을로: {region}',
     lastVillage: '여기가 마지막 마을이에요.',
     contest: '천하제일 수학대회',
