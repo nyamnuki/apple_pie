@@ -156,8 +156,8 @@ test.describe('배경 음악', () => {
     await expect.poll(() => files.some((url) => url.includes('day_a') || url.includes('day_b'))).toBe(true);
 
     await page.getByRole('button', { name: 'Play' }).click();
+    const before = (await music(page)).loops; // 지도(낮 음악)에서 센다: 마을 화면부터 밤 음악
     await goToRegion(page, /^Moonlight Forest/);
-    const before = (await music(page)).loops;
     await page.getByRole('button', { name: /Shape Hunt/ }).click();
     await expect.poll(() => files.some((url) => /\/night[^/]*\.mp3$/.test(url))).toBe(true);
     await expect.poll(async () => (await music(page)).loops).toBeGreaterThan(before);
@@ -210,7 +210,7 @@ test('버전 1 저장본은 버전 3으로 바뀌고 진행 상황은 그대로�
   await expect(page.getByRole('status')).toHaveCount(0); // '새로 시작' 안내가 없어야 한다
   await page.waitForTimeout(500);
   const s = await readSave(page);
-  expect(s.schemaVersion).toBe(6);
+  expect(s.schemaVersion).toBe(5);
   expect(s.game.ledger).toEqual([]);
   expect(s.room.wallItems).toEqual([]);
   expect(s.game.resources).toEqual({ acorn: 4 });

@@ -22,9 +22,7 @@ import { CHARACTERS, EXPRESSIONS, characterAssetPath, type CharacterId } from '.
 import { OUTFITS } from '../../features/outfits/outfits';
 import { PETS } from '../../features/pets/pets';
 import { ITEM_ART } from '../../components/art/itemArt';
-import { SNACKS } from '../../features/street/snacks';
-import { snackAssetPath } from '../../features/street/SnackArt';
-import { streetMapPath } from '../../features/street/villageMaps';
+import { villageArtPath } from '../../features/village/paintedMaps';
 
 // 그림 경로 점검: 코드가 찾는 그림 이름이 규칙에 맞는지, public/assets/ 에 넣은 그림을 코드가 실제로 쓰는지
 // (이름을 잘못 지어 넣은 그림은 '쓰이지 않는 그림'으로 잡힌다)
@@ -40,8 +38,7 @@ const wanted: { group: string; path: string }[] = [
   ...REGIONS.map((r) => ({ group: 'landmark', path: landmarkPath(r.id) })),
   ...PETS.map((p) => ({ group: 'pet', path: petPath(p.id) })),
   ...OUTFITS.map((o) => ({ group: 'outfit', path: outfitPath(o.id) })),
-  ...SNACKS.map((s) => ({ group: 'snack', path: snackAssetPath(s.id) })),
-  ...REGIONS.map((r) => ({ group: 'streetMap', path: streetMapPath(r.id) })),
+  ...REGIONS.map((r) => ({ group: 'villageArt', path: villageArtPath(r.id) })),
 ];
 const FOLDER: Record<string, string> = {
   background: 'backgrounds/',
@@ -54,8 +51,7 @@ const FOLDER: Record<string, string> = {
   landmark: 'landmarks/',
   pet: 'pets/',
   outfit: 'outfits/',
-  snack: 'items/snack-',
-  streetMap: 'backgrounds/street-',
+  villageArt: 'backgrounds/village-',
 };
 // 그림을 넣을 수 있는 형식 (경로는 늘 .png 로 적고, 같은 이름의 .webp 를 넣으면 그 파일을 쓴다)
 const ALLOWED = /\.(png|webp)$/;
@@ -77,8 +73,7 @@ describe('그림 경로', () => {
     expect(petPath('foxKit')).toBe('pets/fox-kit.png');
     expect(landmarkPath('moonlightForest')).toBe('landmarks/moonlight-forest.png');
     expect(outfitPath('rainbowScarf')).toBe('outfits/rainbow-scarf.png');
-    expect(snackAssetPath('acornCookie')).toBe('items/snack-acorn-cookie.png');
-    expect(streetMapPath('rainbowLake')).toBe('backgrounds/street-rainbow-lake.png');
+    expect(villageArtPath('rainbowLake')).toBe('backgrounds/village-rainbow-lake.png');
   });
 
   it('같은 이름의 .webp 가 있으면 .png 로 적은 경로가 그 파일을 가리킨다', () => {

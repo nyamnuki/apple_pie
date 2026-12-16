@@ -2,32 +2,33 @@ import { kebab } from '../../data/assets/assetRegistry';
 import type { RegionId } from '../../types/resources';
 import type { Polyline } from './walk';
 
-// ===== 마을 그림 지도 =====
-// 학원가 위에 마을 한 장 그림(수채화, 756×1344, 세로 9:16)을 깐다. 그림은 public/assets/backgrounds/street-<마을>.webp.
-// 그림 위의 누르는 자리는 코드가 얹는다. 좌표는 그림 너비·높이에 대한 % (왼쪽 위가 0,0).
-// - classes: 교실 집. 길을 따라 아래에서 위로, 놀이 순서 그대로 (streetStops 의 교실 순서와 같다)
-// - shop: 간식가게 (차양 달린 매대)
-// - sign: 길 끝 갈림길 이정표
-// - contest: 그림 속 작은 천막 = 2단계 수학대회장 입구
-// - paths: 루루가 걸을 수 있는 길. 이 밖(집·담장·나무·물)은 못 지나간다 (walk.ts)
-// 그림을 바꾸면 이 좌표도 그림에 맞춰 다시 잰다. 교실 수는 그 마을 놀이 수와 같아야 한다 (street.test 가 확인).
+// ===== 마을 그림 (수채화) =====
+// 걸어 다니는 마을의 바탕은 마을마다 수채화 한 장(756×1344, 세로 9:16)이다. 그림은 public/assets/backgrounds/village-<마을>.webp.
+// 그림 위의 자리는 그림에 맞춰 잰 좌표다. 좌표는 그림 너비·높이에 대한 % (왼쪽 위가 0,0).
+// - halls: 배움터 집. 아래에서 위로, 그 마을 놀이 순서 그대로 (집 수 = 놀이 수, layout.test 가 확인)
+// - shop: 차양 달린 간식 매대. 그 길목에 간식가게가 있는 마을만 들어갈 수 있다 (route.ts 의 SNACK_SHOPS)
+// - sign: 길 끝 이정표 = 위 출구 (다음 마을로)
+// - contest: 그림 속 작은 천막 = 2단계 수학대회장 자리 (아직 닫혀 있음)
+// - paths: 루루가 걸을 수 있는 길 (꺾은선). 첫 줄은 그림 아래 입구(= 아래 출구)에서 시작하는 큰길.
+//   이 밖(집·담장·나무·물)은 못 지나간다 (walk.ts)
+// 그림을 바꾸면 이 좌표도 그림에 맞춰 다시 잰다.
 
 export interface MapSpot {
   x: number;
   y: number;
 }
 
-export interface VillageMap {
-  classes: MapSpot[];
+export interface PaintedMap {
+  halls: MapSpot[];
   shop: MapSpot;
   sign: MapSpot;
-  contest: MapSpot; // 그림 속 대회 천막 (2단계 천하제일 수학대회장 입구)
-  paths: Polyline[]; // 걸을 수 있는 길 (꺾은선, 둘레 WALK_RADIUS 폭). 첫 줄은 그림 아래 입구에서 시작하는 큰길
+  contest: MapSpot;
+  paths: Polyline[];
 }
 
-export const VILLAGE_MAPS: Record<RegionId, VillageMap> = {
+export const PAINTED_MAPS: Record<RegionId, PaintedMap> = {
   acornVillage: {
-    classes: [
+    halls: [
       { x: 27, y: 73 },
       { x: 72, y: 55 },
       { x: 22, y: 50 },
@@ -51,7 +52,7 @@ export const VILLAGE_MAPS: Record<RegionId, VillageMap> = {
     ],
   },
   moonlightForest: {
-    classes: [
+    halls: [
       { x: 34, y: 71 },
       { x: 70, y: 53 },
       { x: 30, y: 50 },
@@ -71,7 +72,7 @@ export const VILLAGE_MAPS: Record<RegionId, VillageMap> = {
     ],
   },
   crystalCave: {
-    classes: [
+    halls: [
       { x: 25, y: 76 },
       { x: 73, y: 55 },
       { x: 28, y: 36 },
@@ -90,7 +91,7 @@ export const VILLAGE_MAPS: Record<RegionId, VillageMap> = {
     ],
   },
   sunnyMeadow: {
-    classes: [
+    halls: [
       { x: 35, y: 73 },
       { x: 74, y: 53 },
       { x: 35, y: 30 },
@@ -109,7 +110,7 @@ export const VILLAGE_MAPS: Record<RegionId, VillageMap> = {
     ],
   },
   windyHill: {
-    classes: [
+    halls: [
       { x: 32, y: 76 },
       { x: 73, y: 58 },
       { x: 25, y: 35 },
@@ -128,7 +129,7 @@ export const VILLAGE_MAPS: Record<RegionId, VillageMap> = {
     ],
   },
   rainbowLake: {
-    classes: [
+    halls: [
       { x: 30, y: 72 },
       { x: 66, y: 33 },
     ],
@@ -146,7 +147,7 @@ export const VILLAGE_MAPS: Record<RegionId, VillageMap> = {
     ],
   },
   appleOrchard: {
-    classes: [
+    halls: [
       { x: 30, y: 77 },
       { x: 70, y: 59 },
       { x: 26, y: 30 },
@@ -166,4 +167,4 @@ export const VILLAGE_MAPS: Record<RegionId, VillageMap> = {
 };
 
 // 마을 그림 경로 (경로는 .png 로 적고, 넣은 파일은 같은 이름의 .webp)
-export const streetMapPath = (region: RegionId) => `backgrounds/street-${kebab(region)}.png`;
+export const villageArtPath = (region: RegionId) => `backgrounds/village-${kebab(region)}.png`;

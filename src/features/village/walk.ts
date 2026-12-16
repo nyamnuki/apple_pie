@@ -1,7 +1,7 @@
-import type { MapSpot } from './villageMaps';
+import type { MapSpot } from './paintedMaps';
 
 // ===== 마을 안을 걸어 다니기 =====
-// 마을 그림 위에서 루루가 다닐 수 있는 곳은 '길'뿐이다. 길은 villageMaps.ts 에 꺾은선(paths)으로 적고,
+// 마을 그림 위에서 루루가 다닐 수 있는 곳은 '길'뿐이다. 길은 paintedMaps.ts 에 꺾은선(paths)으로 적고,
 // 선 둘레로 일정한 폭(WALK_RADIUS)만큼이 걸을 수 있는 땅이다. 담장·나무·집·물가는 그 밖이라 지나가지 못한다.
 //
 // 좌표: 지도 좌표는 그림 너비·높이에 대한 % 다. 거리를 바르게 재려고 안에서는 '너비 % 단위'로 바꾼다.

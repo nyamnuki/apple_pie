@@ -44,7 +44,7 @@ export default {
         ring: { '0%': { transform: 'scale(0.7)', opacity: '0.9' }, '100%': { transform: 'scale(1.35)', opacity: '0' } },
         // 캐릭터가 기쁘거나 놀랄 때 한 번 폴짝
         hop: { '0%, 100%': { transform: 'translateY(0)' }, '40%': { transform: 'translateY(-10px)' } },
-        // 마을 지도에서 걸을 때 통통 (움직임 줄이기면 index.css 가 멈춘다)
+        // 마을에서 걸을 때 통통 (움직임 줄이기면 index.css 가 멈춘다)
         walk: { '0%, 100%': { transform: 'translateY(0) rotate(-3deg)' }, '50%': { transform: 'translateY(-4px) rotate(3deg)' } },
         // 사진 찍을 때 잠깐 하얗게 번쩍
         flash: { '0%': { opacity: '0.85' }, '100%': { opacity: '0' } },

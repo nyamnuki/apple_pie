@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
-import { startApp, seed, makeSave } from './helpers';
+import { startApp, seed, makeSave, goToRegion, listBackToMap } from './helpers';
 
 // 한국어·영어 모두 녹음된 mp3 (src/data/voice/ko.json, en.json). 녹음이 없는 문장만 기기 음성.
 const koClips = JSON.parse(readFileSync(new URL('../src/data/voice/ko.json', import.meta.url), 'utf8')) as Record<string, string>;
@@ -170,10 +170,10 @@ test('이름 듣기: 놀이 고르기 카드와 공방 가구 이름을 소리�
   await page.goto('/');
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
-  await page.getByRole('button', { name: /^Acorn Village/ }).click();
+  await goToRegion(page, /^Acorn Village/);
   await page.getByRole('listitem').filter({ hasText: 'Which Has More?' }).getByRole('button', { name: 'Hear the name' }).click();
   await expect.poll(async () => (await clips(page)).at(-1)?.src ?? '').toContain(enFile('Which Has More?'));
-  await page.getByRole('button', { name: 'Go back' }).click();
+  await listBackToMap(page);
   await page.getByRole('button', { name: 'Go back' }).click();
   await page.getByRole('button', { name: 'Workshop' }).click();
   await page.getByRole('tab', { name: 'Shelves', exact: true }).click();

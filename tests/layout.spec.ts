@@ -71,15 +71,19 @@ for (const locale of ['en', 'ko'] as const) {
       await back();
       await nav(0).click();
       await check(page, 'map');
-      await page.locator('ol li button').last().click(); // 지도 아래쪽 = 도토리 마을
+      await page.locator('ol li button:not([data-shop])').last().click(); // 지도 아래쪽 = 도토리 마을 (걸어 다니는 마을)
+      await check(page, 'village');
+      await page.getByRole('button', { name: /^(See the game list|놀이 목록으로 보기)$/ }).click();
       await check(page, 'math-menu');
       await page.locator('li button').first().click();
       await check(page, 'lesson');
       // 수정 동굴의 '10씩 묶어 세기' 만져 보기 (10묶음 버튼)
-      await back();
-      await back();
+      await back(); // 놀이 → 목록
+      await back(); // 목록 → 마을
+      await back(); // 마을 → 지도
       await page.getByRole('button', { name: /^Crystal Cave|^수정 동굴/ }).click(); // 마을이 늘어도 이름으로 찾는다
-      await page.locator('main [data-stop="class"] > button:not([aria-label])').last().click(); // 교실 카드 (이름 듣기 버튼 말고)
+      await page.getByRole('button', { name: /^(See the game list|놀이 목록으로 보기)$/ }).click();
+      await page.locator('main ul li > button:first-child').last().click(); // 놀이 카드 (이름 듣기 버튼 말고)
       await page.locator('main button:has(svg[data-icon="arrow-right"])').click();
       await check(page, 'lesson-groups');
       expect(problems).toEqual([]);
