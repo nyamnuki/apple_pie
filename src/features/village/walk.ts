@@ -24,6 +24,7 @@ export interface WalkGrid {
   cols: number;
   rows: number;
   open: Uint8Array; // 1 = 걸을 수 있는 칸
+  segs: [Pt, Pt][]; // 길 가운데 선 (방향키로 걸을 때 길을 따라가게)
 }
 
 export const toPt = (s: MapSpot): Pt => ({ u: s.x, v: s.y * MAP_ASPECT });
@@ -54,7 +55,7 @@ export function buildGrid(paths: Polyline[], radius = WALK_RADIUS): WalkGrid {
       if (segs.some(([a, b]) => segDist(p, a, b) <= radius)) open[r * cols + c] = 1;
     }
   }
-  return { cols, rows, open };
+  return { cols, rows, open, segs };
 }
 
 const cellCenter = (c: number, r: number): Pt => ({ u: (c + 0.5) * GRID_CELL, v: (r + 0.5) * GRID_CELL });
@@ -64,7 +65,7 @@ const cellOf = (g: WalkGrid, p: Pt) => ({
 });
 
 export function isWalkable(g: WalkGrid, p: Pt) {
-  if (p.u < 0 || p.v < 0 || p.u >= 100 || p.v >= g.rows * GRID_CELL) return false;
+  if (p.u < 0 || p.v < 0 || p.u >= 100 || p.v >= 100 * MAP_ASPECT) return false; // 그림 밖
   const { c, r } = cellOf(g, p);
   return g.open[r * g.cols + c] === 1;
 }
@@ -160,15 +161,64 @@ export function findPath(g: WalkGrid, from: Pt, to: Pt): Pt[] {
   return out;
 }
 
-// 방향키로 한 걸음: 막히면 가로나 세로만이라도 (벽을 따라 미끄러지듯)
+// 방향키로 한 걸음. 막히면 가장 가까운 길 가운데 선을 따라 (누른 쪽에 가까운 방향으로) 미끄러지고,
+// 길 가운데로 살짝 끌려간다. 비스듬한 길에서 위 키만 눌러도 길을 따라 올라가게. 그래도 막히면 방향을 조금씩 틀어 본다.
+const SLIDE_DEG = [30, -30, 55, -55, 80, -80, 90, -90];
 export function stepMove(g: WalkGrid, p: Pt, du: number, dv: number): Pt {
-  const tries: Pt[] = [
-    { u: p.u + du, v: p.v + dv },
-    { u: p.u + du, v: p.v },
-    { u: p.u, v: p.v + dv },
-  ];
-  for (const q of tries) if ((q.u !== p.u || q.v !== p.v) && isWalkable(g, q)) return q;
-  return p;
+  const len = Math.hypot(du, dv);
+  if (!len) return p;
+  const direct = { u: p.u + du, v: p.v + dv };
+  if (isWalkable(g, direct)) return direct;
+  // 가장 가까운 길 가운데 선
+  let best: { a: Pt; b: Pt; t: number; d: number } | null = null;
+  for (const [a, b] of g.segs) {
+    const su = b.u - a.u;
+    const sv = b.v - a.v;
+    const l2 = su * su + sv * sv;
+    if (!l2) continue;
+    const t = Math.max(0, Math.min(1, ((p.u - a.u) * su + (p.v - a.v) * sv) / l2));
+    const d = Math.hypot(p.u - (a.u + t * su), p.v - (a.v + t * sv));
+    if (!best || d < best.d) best = { a, b, t, d };
+  }
+  if (best) {
+    const su = best.b.u - best.a.u;
+    const sv = best.b.v - best.a.v;
+    const sl = Math.hypot(su, sv);
+    const tu = su / sl;
+    const tv = sv / sl;
+    const dot = (du * tu + dv * tv) / len;
+    if (Math.abs(dot) > 0.15) {
+      const sign = Math.sign(dot);
+      const speed = len * Math.max(Math.abs(dot), 0.5);
+      // 길 가운데 쪽으로 조금
+      const cu = best.a.u + best.t * su - p.u;
+      const cv = best.a.v + best.t * sv - p.v;
+      const cl = Math.hypot(cu, cv) || 1;
+      const pull = Math.min(best.d, len * 0.5);
+      const q = { u: p.u + sign * tu * speed + (cu / cl) * pull, v: p.v + sign * tv * speed + (cv / cl) * pull };
+      if (isWalkable(g, q)) return q;
+    }
+  }
+  // 방향을 틀어 본다: 누른 쪽으로 가장 많이 가는 것, 같으면 길 가운데에 더 가까운 것
+  let pick: Pt | null = null;
+  let pickScore = -Infinity;
+  for (const deg of SLIDE_DEG) {
+    const a = (deg * Math.PI) / 180;
+    const k = Math.max(Math.cos(a), 0.5); // 옆으로 꺾을수록 느리게 (바로 옆으로도 반 걸음)
+    const q = { u: p.u + (du * Math.cos(a) - dv * Math.sin(a)) * k, v: p.v + (du * Math.sin(a) + dv * Math.cos(a)) * k };
+    if (!isWalkable(g, q)) continue;
+    const score = ((q.u - p.u) * du + (q.v - p.v) * dv) / len - 0.05 * centerDist(g, q);
+    if (score > pickScore) {
+      pick = q;
+      pickScore = score;
+    }
+  }
+  return pick ?? p;
+}
+
+// 길 가운데 선까지 거리
+function centerDist(g: WalkGrid, p: Pt) {
+  return g.segs.reduce((m, [a, b]) => Math.min(m, segDist(p, a, b)), Infinity);
 }
 
 // 걸을 수 있는 칸끼리 이어진 덩어리 수 (테스트용: 마을마다 1이어야 어디든 갈 수 있다)

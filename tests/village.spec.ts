@@ -27,7 +27,7 @@ test('수채화 마을 그림이 깔리고, 들어오면 아래 입구 안쪽에
   await seed(context, { save: makeSave(), locale: 'en' });
   const problems = collectProblems(page);
   await toVillage(page, /^Acorn Village/);
-  await expect(page.locator('[data-village][data-painted] img')).toHaveAttribute('src', /village-acorn-village/);
+  await expect(page.locator('[data-village][data-painted] > img')).toHaveAttribute('src', /village-acorn-village/);
   await expect(lulu(page)).not.toHaveAttribute('data-at', /.+/);
   expect((await luluAt(page)).y).toBeGreaterThan(80);
   expect(problems).toEqual([]);

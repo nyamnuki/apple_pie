@@ -110,6 +110,17 @@ describe('길 위로만 걷기', () => {
     }
   });
 
+  it('위 키만 누르고 있어도 비스듬한 길을 따라 올라간다 (모서리에 걸려 멈추지 않는다)', () => {
+    for (const region of REGIONS) {
+      const map = villageMap(region.id);
+      const start = startPoint(map);
+      let p = start;
+      for (let i = 0; i < 300; i++) p = stepMove(map.grid, p, 0, -0.4);
+      expect(isWalkable(map.grid, p), region.id).toBe(true);
+      expect((start.v - p.v) / MAP_ASPECT, region.id).toBeGreaterThan(15);
+    }
+  });
+
   it('막힌 쪽으로 밀면 제자리에 선다', () => {
     const { g } = all[0];
     let p = nearestWalkable(g, { u: 66, v: 99 * MAP_ASPECT });
