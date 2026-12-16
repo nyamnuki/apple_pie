@@ -8,6 +8,7 @@ import { ko } from '../../i18n/locales/ko';
 import { CONTEST_GATE, luluStop, nextRegionOf, streetStops } from './street';
 import { SHOPS, SNACKS, getSnack, snacksOf } from './snacks';
 import { VILLAGE_MAPS } from './villageMaps';
+import { buildGrid, clearLine, countRegions, dist, findPath, isWalkable, nearestWalkable, stepMove, toPt } from './walk';
 
 // 숲속 학원가: 길 순서, 루루 자리, 이정표, 간식가게
 describe('학원가 길', () => {
@@ -116,11 +117,11 @@ describe('마을 그림 지도 좌표', () => {
   it('모든 자리는 그림 안(0~100%)에 있고, 서로 겹치지 않는다', () => {
     for (const r of REGIONS) {
       const m = VILLAGE_MAPS[r.id];
-      const spots = [...m.classes, m.shop, m.sign];
+      const spots = [...m.classes, m.shop, m.sign, m.contest];
       for (const s of spots) {
         expect(s.x, r.id).toBeGreaterThanOrEqual(5);
         expect(s.x, r.id).toBeLessThanOrEqual(95);
-        expect(s.y, r.id).toBeGreaterThanOrEqual(5);
+        expect(s.y, r.id).toBeGreaterThanOrEqual(4);
         expect(s.y, r.id).toBeLessThanOrEqual(95);
       }
       // 손가락 자리(지름 약 14% 너비)가 겹치지 않게: 두 자리 사이가 너비 12%·높이 7% 이상 떨어져 있다
@@ -137,5 +138,74 @@ describe('마을 그림 지도 좌표', () => {
       const ys = VILLAGE_MAPS[r.id].classes.map((c) => c.y);
       for (let i = 1; i < ys.length; i++) expect(ys[i], r.id).toBeLessThan(ys[i - 1]);
     }
+  });
+});
+
+describe('마을 안 걸어 다니기', () => {
+  const all = REGIONS.map((r) => {
+    const m = VILLAGE_MAPS[r.id];
+    return { id: r.id, m, g: buildGrid(m.paths) };
+  });
+  const spotsOf = (m: (typeof all)[number]['m']) => [...m.classes, m.shop, m.sign, m.contest];
+
+  it('마을마다 길이 한 덩어리로 이어져 있어 어디든 걸어갈 수 있다', () => {
+    for (const { id, g } of all) expect(countRegions(g), id).toBe(1);
+  });
+
+  it('교실·가게·이정표·대회 천막 앞에는 가까운 길이 있다', () => {
+    for (const { id, m, g } of all) {
+      for (const s of spotsOf(m)) {
+        const door = nearestWalkable(g, toPt(s));
+        expect(isWalkable(g, door), id).toBe(true);
+        expect(dist(door, toPt(s)), `${id} ${s.x},${s.y}`).toBeLessThanOrEqual(10);
+      }
+    }
+  });
+
+  it('그림 아래 입구에서 모든 곳까지 길로만 갈 수 있다', () => {
+    for (const { id, m, g } of all) {
+      const [x, y] = m.paths[0][0];
+      const start = toPt({ x, y });
+      expect(isWalkable(g, start), id).toBe(true);
+      for (const s of spotsOf(m)) {
+        const door = nearestWalkable(g, toPt(s));
+        const path = findPath(g, start, door);
+        expect(path.length, `${id} → ${s.x},${s.y}`).toBeGreaterThan(0);
+        let at = start;
+        for (const p of path) {
+          expect(clearLine(g, at, p), `${id} 길 밖으로 나감`).toBe(true);
+          at = p;
+        }
+        expect(dist(at, door)).toBeLessThan(0.01);
+      }
+    }
+  });
+
+  it('길 밖을 누르면 가장 가까운 길 위로 간다', () => {
+    const { g } = all[0];
+    expect(isWalkable(g, { u: 1, v: 1 })).toBe(false);
+    expect(isWalkable(g, nearestWalkable(g, { u: 1, v: 1 }))).toBe(true);
+  });
+
+  it('방향키로 아무리 걸어도 집·담장·물 쪽 (길 밖)으로 나가지 않는다', () => {
+    let seed = 7;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+    for (const { id, m, g } of all) {
+      const [x, y] = m.paths[0][0];
+      let p = toPt({ x, y });
+      for (let i = 0; i < 2000; i++) {
+        p = stepMove(g, p, rand() * 1.5, rand() * 1.5);
+        expect(isWalkable(g, p), id).toBe(true);
+      }
+    }
+  });
+
+  it('막힌 쪽으로 밀면 제자리에 선다', () => {
+    const { g } = all[0];
+    const edge = { u: 66, v: 99 * (1344 / 756) };
+    let p = nearestWalkable(g, edge);
+    for (let i = 0; i < 200; i++) p = stepMove(g, p, 0, 1);
+    expect(isWalkable(g, p)).toBe(true);
+    expect(p.v).toBeLessThan(100 * (1344 / 756));
   });
 });

@@ -44,27 +44,93 @@ test('이정표: 다음 마을은 앞 마을 놀이 2개 뒤에 열리고, 수�
   await expect(sign.locator('[data-slot="grandContest"]')).not.toHaveAttribute('data-open', /.*/);
 });
 
-test('마을 그림 지도: 수채화 마을 위의 교실·간식가게 자리를 손가락으로 누를 수 있다', async ({ page, context }) => {
+test('마을 그림 지도: 루루가 길을 걸어 다니고, 앞에 서면 말풍선으로 들어간다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ resources: { acorn: 3 }, completedLessons: ['counting1'] }) });
   await page.goto('/');
   await startApp(page);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await goToRegion(page, /^Acorn Village/);
 
-  const map = page.locator('[data-village-map="acornVillage"]');
+  const map = page.getByRole('application', { name: 'Village map' });
   await expect(map).toBeVisible();
-  await expect(map).toHaveAttribute('aria-hidden', 'true'); // 읽기·키보드는 아래 목록 버튼을 쓴다
+  await expect(map).toHaveAttribute('data-village-map', 'acornVillage');
   await expect(map.locator('[data-map-class]')).toHaveCount(5);
   await expect(map.locator('[data-map-spot="counting1"] [data-map-played]')).toHaveCount(1);
-  await expect(map.locator('[data-map-lulu]')).toHaveCount(1);
+  const lulu = map.locator('[data-map-lulu]');
+  await expect(lulu).toHaveCount(1);
 
-  // 지도 위 간식가게 → 목록의 가게와 같은 창
-  await map.locator('[data-map-shop]').click();
+  // 처음에는 다음에 할 교실(두 번째) 앞에 서 있고, 말풍선이 떠 있다
+  const second = await map.locator('[data-map-class]').nth(1).getAttribute('data-map-class');
+  await expect(map.locator(`[data-map-bubble="class:${second}"]`)).toBeVisible();
+
+  const leftOf = async () => parseFloat((await lulu.getAttribute('style'))!.match(/left: ([\d.]+)%/)![1]);
+  const topOf = async () => parseFloat((await lulu.getAttribute('style'))!.match(/top: ([\d.]+)%/)![1]);
+
+  // 길을 누르면 그 자리로 걸어간다 (아래쪽 큰길)
+  const box = (await map.boundingBox())!;
+  await map.click({ position: { x: box.width * 0.56, y: box.height * 0.77 } });
+  await expect(lulu).not.toHaveAttribute('data-walking', '');
+  await expect.poll(leftOf).toBeGreaterThan(50);
+  await expect.poll(leftOf).toBeLessThan(62);
+  await expect.poll(topOf).toBeGreaterThan(72);
+
+  // 길 밖(왼쪽 위 나무)을 누르면 가장 가까운 길까지만 간다
+  await map.click({ position: { x: box.width * 0.03, y: box.height * 0.03 } });
+  await expect(lulu).not.toHaveAttribute('data-walking', '');
+  await expect.poll(leftOf).toBeGreaterThan(20);
+
+  // 방향키로 걷는다 (아래쪽으로, 길 폭 안에서만)
+  await map.focus();
+  const before = await topOf();
+  await page.keyboard.down('ArrowDown');
+  await page.waitForTimeout(500);
+  await page.keyboard.up('ArrowDown');
+  await expect.poll(topOf).not.toBe(before);
+  // W·A·S·D 도 된다 (오른쪽으로)
+  const beforeD = await leftOf();
+  await page.keyboard.down('KeyD');
+  await page.waitForTimeout(400);
+  await page.keyboard.up('KeyD');
+  await expect.poll(leftOf).toBeGreaterThan(beforeD);
+
+  // 간식가게 자리를 누르면 그 앞까지 걸어가고, 말풍선 단추로 가게가 열린다
+  await map.locator('[data-map-shop]').dispatchEvent('click');
+  const shopBubble = map.locator('[data-map-bubble="shop"]');
+  await expect(shopBubble).toBeVisible();
+  await shopBubble.locator('[data-map-go]').click();
   const shop = page.getByRole('dialog', { name: 'Acorn Snack Stand' });
   await expect(shop).toBeVisible();
   await shop.getByRole('button', { name: 'Close' }).click();
 
-  // 지도 위 첫 교실 → 그 놀이가 열린다
-  await map.locator('[data-map-class="counting1"]').click();
+  // 대회 천막: 아직 '곧 열려요' (들어가기 단추 없음)
+  await map.locator('[data-map-contest]').dispatchEvent('click');
+  const contest = map.locator('[data-map-bubble="contest"]');
+  await expect(contest).toBeVisible();
+  await expect(contest.locator('[data-map-go]')).toHaveCount(0);
+
+  // 첫 교실까지 걸어가서, 키보드 엔터로 들어간다
+  await map.locator('[data-map-class="counting1"]').dispatchEvent('click');
+  await expect(map.locator('[data-map-bubble="class:counting1"]')).toBeVisible();
+  await map.focus();
+  await page.keyboard.press('Enter');
   await expect(page.locator('[data-village-map]')).toHaveCount(0);
+});
+
+test('마을 그림 지도: 움직임 줄이기면 걷지 않고 바로 옮겨 간다', async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await seed(context, { save: makeSave({ resources: { acorn: 3 } }) });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await goToRegion(page, /^Acorn Village/);
+
+  const map = page.getByRole('application', { name: 'Village map' });
+  await expect(map).toBeVisible();
+  await map.locator('[data-map-shop]').dispatchEvent('click');
+  // 걷는 모습 없이 바로 가게 앞 말풍선
+  await expect(map.locator('[data-map-bubble="shop"]')).toBeVisible({ timeout: 1000 });
+  await expect(map.locator('[data-map-lulu]')).not.toHaveAttribute('data-walking', '');
+  // 그림 위 자리를 한 번 더 누르면 바로 들어간다
+  await map.locator('[data-map-shop]').dispatchEvent('click');
+  await expect(page.getByRole('dialog', { name: 'Acorn Snack Stand' })).toBeVisible();
 });
