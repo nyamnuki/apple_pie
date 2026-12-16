@@ -39,7 +39,7 @@ export default function DifferenceField({ scene, mode, onDone }: { scene: Scene;
           );
         })}
       </div>
-      {showExtra && <CountBubble value={scene.a - scene.b} />}
+      {showExtra && <CountBubble value={scene.a - scene.b} sayOnShow />}
     </div>
   );
 }

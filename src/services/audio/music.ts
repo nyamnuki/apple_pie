@@ -73,7 +73,8 @@ const TRACKS: Record<TrackId, Track> = {
   room: DAY,
   // 밤의 숲 (달빛 숲): 더 느리고 조용한 곡 — 화음 Am · F · C · G 반복
   night: {
-    bpm: 70,
+    // 녹음(night.mp3)과 같은 빠르기. 다르면 녹음으로 넘어갈 때 곡이 갑자기 늘어진다
+    bpm: 60,
     wave: 'sine',
     chords: [
       ['A2', 'C3', 'E3'], ['F2', 'A2', 'C3'], ['C3', 'E3', 'G3'], ['G2', 'B2', 'D3'],
@@ -85,7 +86,8 @@ const TRACKS: Record<TrackId, Track> = {
   },
   // 수정 동굴: 높은 음이 물방울처럼 똑똑 떨어지는 곡 — 화음 Dm · C · Am · G 반복
   cave: {
-    bpm: 76,
+    // 녹음(cave.mp3)과 같은 빠르기
+    bpm: 60,
     wave: 'sine',
     chords: [
       ['D3', 'F3', 'A3'], ['C3', 'E3', 'G3'], ['A2', 'C3', 'E3'], ['G2', 'B2', 'D3'],
@@ -131,7 +133,7 @@ type SynthVoice = { kind: 'synth'; master: GainNode; timer: number; kick: () => 
 type LoopVoice = { kind: 'loop'; master: GainNode; source: AudioBufferSourceNode };
 type Voice = SynthVoice | LoopVoice;
 
-let playing: { track: TrackId; voice: Voice } | null = null;
+let playing: { track: TrackId; voice: Voice; ac: AudioContext } | null = null;
 const buffers = new Map<TrackId, AudioBuffer>();
 const loading = new Map<TrackId, Promise<AudioBuffer | null>>();
 
@@ -235,28 +237,30 @@ function loadLoop(track: TrackId): Promise<AudioBuffer | null> {
 export function playMusic(track: TrackId) {
   const ac = audio();
   if (!ac) return;
-  if (playing?.track === track) return;
-  if (playing) fadeOut(playing.voice, 0.4);
+  // 오디오를 새로 만들었으면 (sound.ts markAudioStale) 같은 곡이라도 새 오디오에서 다시 튼다
+  if (playing?.track === track && playing.ac === ac) return;
+  if (playing && playing.ac === ac) fadeOut(playing.voice, 0.4);
+  else if (playing && playing.voice.kind === 'synth') window.clearInterval(playing.voice.timer);
   const cached = buffers.get(track);
   if (cached) {
     try {
-      playing = { track, voice: startLoop(ac, cached, 1.5) };
+      playing = { track, voice: startLoop(ac, cached, 1.5), ac };
       return;
     } catch {
       /* 루프를 못 틀면 코드 연주로 */
     }
   }
   const voice = startSynth(ac, track);
-  playing = { track, voice };
+  playing = { track, voice, ac };
   voice.kick();
   void loadLoop(track).then((buf) => {
     if (!buf || playing?.track !== track || playing.voice.kind !== 'synth') return;
     const live = existingAudio();
-    if (!live) return;
+    if (!live || live !== playing.ac) return;
     try {
       const loop = startLoop(live, buf, 0.8);
       fadeOut(playing.voice, 0.8);
-      playing = { track, voice: loop };
+      playing = { track, voice: loop, ac: live };
     } catch {
       /* 녹음을 못 틀면 코드 연주를 유지한다 */
     }

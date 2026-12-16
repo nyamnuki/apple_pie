@@ -77,7 +77,7 @@ export default function SubtractField({
           </div>
         ))}
       </div>
-      {mode !== 'static' && finished && <CountBubble value={remaining.length} />}
+      {mode !== 'static' && finished && <CountBubble value={remaining.length} sayOnShow />}
     </div>
   );
 }

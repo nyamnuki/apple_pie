@@ -10,6 +10,7 @@ import { spokenPart } from '../../features/math/speech';
 import { withoutPrefix } from '../../features/math/equation';
 import { countWord } from '../../services/speech/speech';
 import { lineKey } from '../../services/speech/clips';
+import { PLATE_MAX } from '../map/route';
 import type { Locale } from '../../i18n/types';
 import type { LessonTextPart, MathScene } from '../../types/math';
 
@@ -47,9 +48,12 @@ export function voiceLines(locale: Locale): string[] {
         }
   }
 
-  for (const key of ['math.checking', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.foundTogether', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'settings.slowVoiceOn', 'settings.slowVoiceOff', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello', 'ledger.demo.warm', 'reward.cheer1', 'say.cheer2', 'reward.cheer3', 'reward.meetRoom', 'reward.meetMap', 'check.ask', 'check.intro', 'check.opened', 'check.stay'])
+  for (const key of ['math.checking', 'math.checkingCount', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.foundTogether', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'settings.slowVoiceOn', 'settings.slowVoiceOff', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello', 'ledger.demo.warm', 'reward.cheer1', 'say.cheer2', 'reward.cheer3', 'reward.meetRoom', 'reward.meetMap', 'check.ask', 'check.intro', 'check.opened', 'check.stay'])
     add(t(key));
   for (const r of REGIONS) add(t(`regions.intro.${r.id}`));
+  // 간식점: 루루의 말 (접시에 올린 간식 수마다)
+  for (const key of ['snack.welcome', 'snack.plateOne', 'snack.full', 'snack.eaten']) add(t(key));
+  for (let n = 2; n <= PLATE_MAX; n++) add(t('snack.plateMany', { n: fmt(n) }));
   // 방: 루루의 질문, 안내 (이름이 들어가는 안내는 짧은 문장으로)
   for (const q of ['floor', 'lights', 'wall', 'seats', 'all', 'countTogether']) add(t(`room.quiz.${q}`));
   for (const tip of ['firstGame', 'cozy1', 'cozy2', 'cozy3']) add(t(`room.tips.${tip}`));

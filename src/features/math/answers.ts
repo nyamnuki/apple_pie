@@ -120,7 +120,15 @@ export function sceneVars(scene: MathScene, formatNumber: (n: number) => string,
       return { ...vars, ...itemWords('itemA', scene.itemA, tr), ...itemWords('itemB', scene.itemB, tr), a: formatNumber(scene.a), b: formatNumber(scene.b), diff: formatNumber(scene.a - scene.b) };
     case 'ordinal':
       // nthWord: 소리로 읽는 말 ('두' 번째 / 'second')
-      return { ...vars, nth: formatNumber(scene.position), nthWord: tr(`ordinalWords.n${scene.position}`), total: formatNumber(scene.items.length) };
+      // countUp: 앞에서부터 그 자리까지 세는 수 ('1, 2' / 소리로 '하나, 둘'). 자리를 넘어 세지 않게
+      return {
+        ...vars,
+        nth: formatNumber(scene.position),
+        nthWord: tr(`ordinalWords.n${scene.position}`),
+        countUp: Array.from({ length: scene.position }, (_, i) => formatNumber(i + 1)).join(', '),
+        countUpWord: Array.from({ length: scene.position }, (_, i) => tr(`countWords.n${i + 1}`)).join(', '),
+        total: formatNumber(scene.items.length),
+      };
     case 'equalGroups':
     case 'times':
       return { ...vars, ...itemWords('item', scene.item, tr), groups: formatNumber(scene.groups), size: formatNumber(scene.size) };

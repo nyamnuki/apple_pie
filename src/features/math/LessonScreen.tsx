@@ -164,7 +164,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
       case 'predict':
         return t(k('predict'), vars(lesson.predict));
       case 'verify':
-        if (!state.verified) return t('math.checking');
+        if (!state.verified) return t(lessonId === 'counting1' ? 'math.checkingCount' : 'math.checking');
         return `${t(k('verify'), vars(lesson.predict))} ${t(state.guess === predictAnswer ? 'math.guessRight' : 'math.guessGood')}`;
       case 'discover':
         return t(k('discover'));

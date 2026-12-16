@@ -22,7 +22,7 @@ const CASES: Case[] = [
     title: 'Counting Apples', tap: 'Count this one', taps: 10,
     observe: "Look at the apples. Let's count them together!",
     manipulateDone: 'The last number we said was 10. So there are 10 apples!',
-    guess: '12', verifyStart: "Let's count them one by one… There are 13 pears!",
+    guess: '12', verifyStart: 'The last number we said tells how many. There are 13 pears!',
     wrong: ['15', '16', '18'], right: '17',
     hints: ['Look carefully. Did you count every mushroom just once?', 'Tap each mushroom to count it. Watch the numbers!', "Let's count together, one by one."],
     levels: [1, 2, 3],

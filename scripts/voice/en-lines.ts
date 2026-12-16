@@ -12,6 +12,7 @@ import { REGIONS } from '../../src/data/regions/regions';
 import { FURNITURE } from '../../src/data/furniture/furniture';
 import { STICKERS } from '../../src/data/stickers/stickers';
 import { PETS } from '../../src/features/pets/pets';
+import { PLATE_MAX } from '../../src/data/map/route';
 import { sceneVars } from '../../src/features/math/answers';
 import { lessonForPlay, MAX_BOOST } from '../../src/features/math/variation';
 import { spokenPart } from '../../src/features/math/speech';
@@ -84,8 +85,10 @@ export function collectEnglishDraft(): EnglishLine[] {
         }
   }
 
-  for (const key of ['math.checking', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.foundTogether', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'settings.slowVoiceOn', 'settings.slowVoiceOff', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello', 'ledger.demo.warm', 'reward.cheer1', 'say.cheer2', 'reward.cheer3', 'reward.meetRoom', 'reward.meetMap', 'check.ask', 'check.intro', 'check.opened', 'check.stay'])
+  for (const key of ['math.checking', 'math.checkingCount', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.foundTogether', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'settings.slowVoiceOn', 'settings.slowVoiceOff', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello', 'ledger.demo.warm', 'reward.cheer1', 'say.cheer2', 'reward.cheer3', 'reward.meetRoom', 'reward.meetMap', 'check.ask', 'check.intro', 'check.opened', 'check.stay'])
     add(key, t(key), t(key));
+  for (const key of ['snack.welcome', 'snack.plateOne', 'snack.full', 'snack.eaten']) add(key, t(key), t(key));
+  for (let n = 2; n <= PLATE_MAX; n++) add(`snack.plateMany:${n}`, t('snack.plateMany', { n: fmt(n) }), t('snack.plateMany', { n: fmt(n) }));
   for (const r of REGIONS) add(`regions.intro.${r.id}`, t(`regions.intro.${r.id}`), t(`regions.intro.${r.id}`));
   for (const q of ['floor', 'lights', 'wall', 'seats', 'all', 'countTogether']) add(`room.quiz.${q}`, t(`room.quiz.${q}`), t(`room.quiz.${q}`));
   for (const tip of ['firstGame', 'cozy1', 'cozy2', 'cozy3']) add(`room.tips.${tip}`, t(`room.tips.${tip}`), t(`room.tips.${tip}`));
