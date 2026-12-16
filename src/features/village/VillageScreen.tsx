@@ -3,7 +3,6 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import AssetIcon from '../../components/AssetIcon';
 import BigButton from '../../components/BigButton';
-import Character from '../../components/characters/Character';
 import { Check, LayoutGrid, Lock } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
 import { useI18n } from '../../i18n';
@@ -17,7 +16,7 @@ import type { LessonId } from '../../types/math';
 import type { RegionId } from '../../types/resources';
 import type { SnackShopId } from '../../data/map/route';
 import { COLS, ROWS, findPath, isWalkable, placeAt, same, startTile, villageMap, type Place, type Tile } from './layout';
-import { VillageGround, PlaceArt, GROUND_TINT } from './VillageArt';
+import { VillageGround, PlaceArt, PixelLulu, GROUND_TINT, type Facing } from './VillageArt';
 
 // 한 칸 걷는 시간 (움직임 줄이기면 걷지 않고 바로 그 자리로)
 const STEP_MS = 140;
@@ -56,7 +55,8 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
   const [pos, setPos] = useState<Tile>(initial);
   const [queue, setQueue] = useState<Tile[]>([]);
   const [target, setTarget] = useState<string | null>(null); // 도착하면 들어갈 장소
-  const [facingLeft, setFacingLeft] = useState(false);
+  const [facing, setFacing] = useState<Facing>('down');
+  const [step, setStep] = useState<0 | 1>(0); // 걸음마다 발 바꾸기
   const sceneRef = useRef<HTMLDivElement>(null);
   const [tilePx, setTilePx] = useState(28);
   const { done, total } = regionProgress(regionId, game.completedLessons);
@@ -128,7 +128,8 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
     const next = queue[0];
     const id = window.setTimeout(
       () => {
-        if (next.c !== pos.c) setFacingLeft(next.c < pos.c);
+        setFacing(faceOf(next.c - pos.c, next.r - pos.r));
+        setStep((n) => (n ? 0 : 1));
         setPos(next);
         setQueue((q) => q.slice(1));
       },
@@ -174,8 +175,11 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
         const next = { c: pos.c + d[0], r: pos.r + d[1] };
         setQueue([]);
         setTarget(null);
-        if (d[0]) setFacingLeft(d[0] < 0);
-        if (isWalkable(map, next)) setPos(next);
+        setFacing(faceOf(d[0], d[1]));
+        if (isWalkable(map, next)) {
+          setStep((n) => (n ? 0 : 1));
+          setPos(next);
+        }
         return;
       }
       if ((e.key === 'Enter' || e.key === ' ') && tag !== 'BUTTON' && tag !== 'A' && here) {
@@ -188,7 +192,9 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
   }, [pos, map, here, enter]);
 
   const pct = (n: number, of: number) => `${(n / of) * 100}%`;
-  const luluSize = Math.max(40, Math.round(tilePx * 2));
+  // 도트 루루: 픽셀이 또렷하도록 한 칸 높이의 1.5배 (16줄 그림)
+  const luluSize = Math.max(36, Math.round(tilePx * 1.5));
+  const halls: Place[] = map.places.filter((p) => p.kind === 'hall');
 
   return (
     <AppShell background={`bg-gradient-to-b ${GROUND_TINT[regionId].shell}`}>
@@ -235,9 +241,9 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
                   height: `max(${pct(p.rect.h, ROWS)}, 48px)`,
                 }}
               >
-                <PlaceArt place={p} locked={isLocked} />
+                <PlaceArt place={p} locked={isLocked} index={Math.max(0, halls.indexOf(p))} />
                 {p.kind === 'hall' && (
-                  <span className="pointer-events-none absolute left-1/2 top-[38%] flex -translate-x-1/2 items-center justify-center rounded-lg border border-[#8C6B52] bg-cream/95 p-0.5" style={{ width: tilePx * 1.05, height: tilePx * 1.05 }}>
+                  <span className="pointer-events-none absolute left-1/2 top-[38%] flex -translate-x-1/2 items-center justify-center rounded-none border-2 border-[#5B4636] bg-cream p-0.5" style={{ width: tilePx * 1.05, height: tilePx * 1.05 }}>
                     <AssetIcon path={MATH_ITEMS[getLesson(p.lessonId).icon].assetPath} emoji={MATH_ITEMS[getLesson(p.lessonId).icon].emoji} size={Math.max(16, Math.round(tilePx * 0.9))} />
                   </span>
                 )}
@@ -260,8 +266,9 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
             className="pointer-events-none absolute z-10 flex justify-center transition-[left,top] ease-linear"
             style={{ left: pct(pos.c + 0.5, COLS), top: pct(pos.r + 1, ROWS), width: 0, height: 0, transitionDuration: `${STEP_MS}ms` }}
           >
-            <span className="absolute bottom-0 -translate-x-1/2" style={{ transform: `translateX(-50%) ${facingLeft ? 'scaleX(-1)' : ''}` }}>
-              <Character size={luluSize} bob={!queue.length} />
+            <span className="absolute bottom-0 -translate-x-1/2 leading-none" style={{ transform: 'translateX(-50%)' }}>
+              {/* 움직임 줄이기면 발을 바꾸지 않고 서 있는 그림만 */}
+              <PixelLulu facing={facing} step={reduceMotion ? 0 : step} height={luluSize} />
             </span>
           </span>
         </div>
@@ -296,4 +303,10 @@ function LockedLine({ to }: { to: RegionId }) {
   const unlock = getRegion(to).unlock;
   if (unlock.type !== 'lessons') return null;
   return <span className="block text-base">{t('map.locked', { count: formatNumber(unlock.count), region: tKey(getRegion(unlock.region).nameKey) })}</span>;
+}
+
+// 걸어 가는 방향 → 루루가 보는 쪽
+function faceOf(dc: number, dr: number): Facing {
+  if (dc) return dc < 0 ? 'left' : 'right';
+  return dr < 0 ? 'up' : 'down';
 }
