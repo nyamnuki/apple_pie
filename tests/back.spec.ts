@@ -36,7 +36,7 @@ test('놀이 도중 뒤로 가기: 그만할지 묻고, 한 번 더 뒤로 가�
 
   await page.getByRole('button', { name: 'Go back' }).click();
   await ask.getByRole('button', { name: 'Stop' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Math Play');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Forest School Lane');
 });
 
 test('살펴보기에서는 묻지 않고 바로 나간다', async ({ page, context }) => {
@@ -47,7 +47,7 @@ test('살펴보기에서는 묻지 않고 바로 나간다', async ({ page, cont
   await goToRegion(page, /^Acorn Village/);
   await page.getByRole('button', { name: /Counting Apples/ }).click();
   await page.getByRole('button', { name: 'Go back' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Math Play');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Forest School Lane');
 });
 
 test('스티커 크게 보기에서 뒤로 가기는 창만 닫는다', async ({ page, context }) => {

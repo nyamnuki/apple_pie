@@ -16,7 +16,7 @@ function saveWith(ledger: LedgerBlock[]) {
     resources: { acorn: 5, apple: 1, goldenAcorn: 1, glowBranch: 2, moonDew: 1 },
     completedLessons: ['counting1', 'addition1', 'patterns1'],
   });
-  return { ...base, schemaVersion: 5, game: { ...base.game, ledger } };
+  return { ...base, schemaVersion: 5, game: { ...base.game, ledger } }; // 버전 5 저장본 (6으로 바뀌어 읽힌다)
 }
 
 async function fits(page: Page, where: string) {

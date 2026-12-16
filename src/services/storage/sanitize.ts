@@ -14,6 +14,7 @@ import { REGIONS } from '../../data/regions/regions';
 import type { RegionId, ResourceBundle } from '../../types/resources';
 import type { LessonId } from '../../types/math';
 import { MAX_BOOST, RECENT_KEPT, STREAK_TO_LEVEL_UP } from '../../features/math/variation';
+import { getSnack } from '../../features/street/snacks';
 
 // ===== 저장 데이터 검사 =====
 // 저장본의 일부가 이상해도(없는 가구, 음수, 방 밖 위치 등) 그 부분만 버리고 나머지는 살린다.
@@ -111,7 +112,10 @@ export function sanitizeGame(raw: unknown): GameState {
 
   const startRegion = typeof raw.startRegion === 'string' && REGIONS.some((r) => r.id === raw.startRegion) ? (raw.startRegion as RegionId) : null;
 
-  return { resources, furniture, completedLessons, lessonStats, stickers, dailyDone, outfit, playDays, ledger, startRegion };
+  // 간식 도감 (버전 6 전 저장본에는 없다): 아는 간식만, 겹치지 않게
+  const snacks = Array.isArray(raw.snacks) ? [...new Set(raw.snacks.filter((id): id is string => typeof id === 'string' && Boolean(getSnack(id))))] : [];
+
+  return { resources, furniture, completedLessons, lessonStats, stickers, dailyDone, outfit, playDays, ledger, startRegion, snacks };
 }
 
 export function sanitizeRoom(raw: unknown, game: GameState): RoomLayout {

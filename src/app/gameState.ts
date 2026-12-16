@@ -7,6 +7,7 @@ import { nextLedgerBlock, type LedgerBlock } from '../features/ledger/necklace';
 import type { LessonId, MathLesson } from '../types/math';
 import { MAX_BOOST, RECENT_KEPT, STREAK_TO_LEVEL_UP, sceneMark } from '../features/math/variation';
 import type { RegionId, ResourceBundle } from '../types/resources';
+import { getSnack } from '../features/street/snacks';
 
 // 놀이 하나의 기록 (부모 화면에서 보여준다. 이 기기에만 저장된다)
 export interface LessonStats {
@@ -49,6 +50,7 @@ export interface GameState {
   playDays: Record<string, number>; // 날짜('2026-10-26', 기기 날짜)별 끝낸 놀이 수 (최근 60일, 어른 설정 '이번 주 놀이')
   ledger: LedgerBlock[]; // 끝낸 놀이마다 보물 상자 하나 (도토리 사슬 장부). 없는 날은 적지 않는다.
   startRegion: RegionId | null; // 어른이 고른 시작 마을. 그 마을까지 연다. 없으면 놀이 기록으로만 연다.
+  snacks: string[]; // 학원가 간식가게에서 맛본 간식 id (간식 도감, 맛본 순서). 한 번 산 간식은 다음부터 공짜로 또 먹는다.
 }
 
 // 처음 상태: 재료 없음, '처음부터 가진' 가구 1개씩
@@ -64,6 +66,7 @@ export function createInitialGameState(): GameState {
     playDays: {},
     ledger: [],
     startRegion: null,
+    snacks: [],
   };
 }
 
@@ -108,7 +111,8 @@ export type GameAction =
   | { type: 'load'; state: GameState } // 백업 파일에서 되살리기 (검사를 마친 상태)
   | { type: 'dailyDone'; date: string } // 오늘의 문제를 풀었다 (도장)
   | { type: 'wear'; slot: OutfitSlot; id: string | null } // 루루 옷 고르기 (null = 벗기)
-  | { type: 'setStartRegion'; region: RegionId | null }; // 시작할 마을. null 이면 놀이로만 연다.
+  | { type: 'setStartRegion'; region: RegionId | null } // 시작할 마을. null 이면 놀이로만 연다.
+  | { type: 'buySnack'; snackId: string }; // 간식가게에서 처음 맛보기 (재료를 내고 도감에 넣는다)
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
@@ -148,6 +152,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'setStartRegion':
       return state.startRegion === action.region ? state : { ...state, startRegion: action.region };
+    case 'buySnack': {
+      // 이미 맛본 간식은 다시 사지 않는다 (또 먹기는 공짜, 상태가 바뀌지 않음).
+      // 재료가 모자라거나 아직 못 가는 마을의 재료가 필요하면 그대로.
+      const snack = getSnack(action.snackId);
+      if (!snack || state.snacks.includes(snack.id)) return state;
+      if (!canAfford(state.resources, snack.cost) || lockedRegionOf(snack.cost, state.completedLessons, state.startRegion)) return state;
+      return { ...state, resources: addBundle(state.resources, snack.cost, -1), snacks: [...state.snacks, snack.id] };
+    }
     case 'craft': {
       const def = getFurniture(action.furnitureId);
       if (!def || def.unlockCondition.type !== 'recipe') return state;

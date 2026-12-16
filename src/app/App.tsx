@@ -171,7 +171,13 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'math':
         return (
           <MathMenuScreen
+            key={regionId}
             regionId={regionId}
+            onGoRegion={(id) => {
+              // 길 끝 이정표: 다음 마을 학원가로 (맨 위 입구부터)
+              setRegionId(id);
+              window.scrollTo(0, 0);
+            }}
             onPick={(id) => {
               setLessonId(id);
               setScreen('lesson');

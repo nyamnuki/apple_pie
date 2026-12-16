@@ -10,7 +10,7 @@ import { beadOf } from '../../features/ledger/necklace';
 // 언어 설정(mathTown.locale)과는 다른 칸에 저장한다.
 export const SAVE_KEY = 'mathTown.save';
 export const BACKUP_KEY = 'mathTown.save.backup'; // 읽을 수 없던 저장본을 버리지 않고 보관하는 칸
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 export const BACKUP_APP = 'math-town'; // 백업 파일에만 붙는 앱 이름 (기기 저장본에는 없다)
 
 // 저장 데이터의 모양 (schemaVersion 이 바뀌면 아래 MIGRATIONS 에 변환 방법을 추가한다)
@@ -58,6 +58,13 @@ const MIGRATIONS: Record<number, Migration> = {
         })
       : [];
     return { ...data, schemaVersion: 5, game: { ...game, ledger } };
+  },
+  // 5 → 6: 학원가 간식가게의 간식 도감(snacks)이 생겼다. 옛 저장본은 맛본 간식이 없다.
+  // 이미 snacks 가 있으면 그대로 두고 sanitize 가 모르는 간식만 버린다.
+  5: (data) => {
+    const game = typeof data.game === 'object' && data.game !== null ? (data.game as Record<string, unknown>) : {};
+    const snacks = Array.isArray(game.snacks) ? game.snacks : [];
+    return { ...data, schemaVersion: 6, game: { ...game, snacks } };
   },
 };
 

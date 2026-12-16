@@ -76,6 +76,21 @@ describe('버전 변환', () => {
     expect(r.game.completedLessons).toEqual(['counting1']);
   });
 
+  it('버전 5 저장본은 빈 간식 도감을 달고 버전 6이 된다', () => {
+    put({ ...v1Save, schemaVersion: 5, game: { ...v1Save.game, ledger: [] } });
+    const r = loadGame();
+    expect(r.status).toBe('loaded');
+    expect(r.game.snacks).toEqual([]);
+    expect(r.game.completedLessons).toEqual(['counting1']);
+    saveGame(r.game, r.room);
+    expect(JSON.parse(store.data.get(SAVE_KEY)!).schemaVersion).toBe(6);
+  });
+
+  it('간식 도감은 아는 간식만 한 번씩 남긴다', () => {
+    put({ ...v1Save, schemaVersion: 6, game: { ...v1Save.game, ledger: [], snacks: ['acornCookie', 'nope', 'acornCookie', 3, 'pieSlice'] } });
+    expect(loadGame().game.snacks).toEqual(['acornCookie', 'pieSlice']);
+  });
+
   it('모르는(더 새로운) 버전은 새로 시작하고 원래 내용을 보관한다', () => {
     put({ ...v1Save, schemaVersion: 99 });
     expect(loadGame().status).toBe('recovered');
