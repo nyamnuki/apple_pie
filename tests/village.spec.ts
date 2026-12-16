@@ -69,14 +69,16 @@ test('간식가게는 마을 안에서 들르고, 나오면 가게 문 앞', asy
   expect(await readSave(page)).toEqual(before);
 });
 
-test('위 출구: 잠긴 다음 마을은 여는 법을 알려 주고, 열리면 걸어서 다음 마을로, 아래 출구로 돌아온다', async ({ page, context }) => {
+test('위 출구: 잠긴 다음 마을은 여는 법을 알려 준다', async ({ page, context }) => {
   await seed(context, { save: makeSave(), locale: 'en' });
   await toVillage(page, /^Acorn Village/);
   await page.getByRole('button', { name: /^To Moonlight Forest, locked/ }).click();
   await expect(lulu(page)).toHaveAttribute('data-lulu', '4,0');
   await expect(page.getByText('Finish 2 games in Acorn Village to open it.')).toBeVisible();
   await expect(page.locator('[data-village="acornVillage"]')).toBeVisible();
+});
 
+test('위 출구: 열리면 걸어서 다음 마을로, 아래 출구로 돌아온다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }), locale: 'en' });
   await toVillage(page, /^Acorn Village/);
   await page.getByRole('button', { name: /^To Moonlight Forest$/ }).click();

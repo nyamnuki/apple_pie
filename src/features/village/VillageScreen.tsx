@@ -233,7 +233,7 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
                 aria-label={label}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => goPlace(p)}
-                className="absolute flex items-center justify-center rounded-2xl outline-offset-2"
+                className="absolute flex items-center justify-center overflow-hidden rounded-md outline-offset-2"
                 style={{
                   left: `calc(${pct(p.rect.c + p.rect.w / 2, COLS)} - max(${pct(p.rect.w / 2, COLS)}, 24px))`,
                   top: `calc(${pct(p.rect.r + p.rect.h / 2, ROWS)} - max(${pct(p.rect.h / 2, ROWS)}, 24px))`,
@@ -248,12 +248,12 @@ export default function VillageScreen({ regionId, start, onLesson, onShop, onReg
                   </span>
                 )}
                 {doneHere && (
-                  <span className="pointer-events-none absolute -right-1 -top-1 rounded-full bg-wood p-0.5 text-cream" aria-hidden="true">
+                  <span className="pointer-events-none absolute right-0 top-0 rounded-full bg-wood p-0.5 text-cream" aria-hidden="true">
                     <Check size={14} strokeWidth={3} />
                   </span>
                 )}
                 {isLocked && (
-                  <span className="pointer-events-none absolute -right-1 -top-1 rounded-full bg-bark p-1 text-cream" aria-hidden="true">
+                  <span className="pointer-events-none absolute right-0 top-0 rounded-full bg-bark p-1 text-cream" aria-hidden="true">
                     <Lock size={14} />
                   </span>
                 )}

@@ -44,9 +44,10 @@ test('간식가게: 담으면 번호가 붙고, 다섯 개면 가득, 먹으면 
   await seed(context, { save: makeSave({ resources: { acorn: 3 } }), locale: 'en' });
   const problems = collectProblems(page);
   await toMap(page, 'en');
-  const before = await readSave(page);
   await page.getByRole('button', { name: /Acorn Snack Shop/ }).click();
   await expect(page.getByRole('heading', { name: 'Acorn Snack Shop' })).toBeVisible();
+  await expect.poll(async () => Object.keys((await readSave(page))?.game ?? {}).length).toBeGreaterThan(3); // 앱이 저장을 한 번 쓴 뒤
+  const before = await readSave(page);
   const plate = page.locator('[data-plate]');
   await expect(plate).toHaveAttribute('data-plate', '0');
   await expect(page.getByRole('button', { name: 'Eat' })).toBeDisabled();
@@ -82,6 +83,7 @@ test('놀이 고르기 화면 위에 마을 배움터 간판', async ({ page, co
   await seed(context, { save: makeSave(), locale: 'ko' });
   await toMap(page, 'ko');
   await page.getByRole('button', { name: /^도토리 마을/ }).click();
+  await page.getByRole('button', { name: '놀이 목록으로 보기' }).click();
   await expect(page.locator('[data-hall="acornVillage"]')).toContainText('숲속 배움터');
 });
 

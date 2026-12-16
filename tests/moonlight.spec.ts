@@ -17,7 +17,9 @@ test('도토리 마을 놀이 2개를 끝내면 달빛 숲이 열린다', async 
   await expect(page.getByRole('status').filter({ hasText: 'A new place opened' })).toHaveText(/A new place opened: Moonlight Forest!/);
 
   await page.getByRole('button', { name: 'More games' }).click();
-  await page.getByRole('button', { name: 'Go back' }).click(); // 놀이 고르기 → 지도
+  await page.getByRole('button', { name: 'Go back' }).click(); // 놀이 고르기 → 걸어 다니는 마을
+  await expect(page.locator('[data-village="acornVillage"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Go back' }).click(); // 마을 → 지도
   await expect(forest).toBeEnabled();
   await expect(forest).toContainText('0 of 4 games finished');
 });
