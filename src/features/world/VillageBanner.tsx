@@ -53,7 +53,7 @@ export default function VillageBanner({ region, sign }: { region: RegionId; sign
       {url && <img src={url} alt="" aria-hidden="true" draggable={false} className="absolute left-0 block max-w-none" style={{ top: -top * scale, width: WIDTH * scale, height: HEIGHT * scale, ...pixelStyle(scale) }} />}
       <Standing url={opponentUrl(opp)} w={OPPONENT_W} h={OPPONENT_H} x={oppX * scale} y={foot * scale} scale={scale * 1.25} flip={village.side === 'right'} className={reduceMotion ? '' : 'animate-bob'} z={2} />
       <Standing url={luluUrl(village.side === 'left' ? 'left' : 'right', 0)} w={LULU_W} h={LULU_H} x={(village.door.c + 0.5 - toward * 0.15) * TILE * scale} y={foot * scale} scale={scale * 1.1} z={2} />
-      {/* 상대 친구의 말 (화면 읽기는 이 글을 읽는다) */}
+      {/* 상대 친구의 말: 말풍선 글로만 (소리 내어 읽지 않는다, 사용자 결정 2026-12-17). 화면 읽기 프로그램은 이 글을 읽는다 */}
       <p
         data-opponent={opp}
         className={`absolute z-[3] max-w-[58%] rounded-2xl border-2 border-[#3b2a1e] bg-[#fff8ea] px-3 py-1.5 text-base font-bold leading-snug text-[#3b2a1e] shadow-pop ${bubbleLeft ? 'rounded-bl-none' : 'rounded-br-none'}`}
