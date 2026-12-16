@@ -8,6 +8,7 @@ import BreakReminder from '../features/breaks/BreakReminder';
 import DailyScreen from '../features/daily/DailyScreen';
 import RegionMapScreen from '../features/map/RegionMapScreen';
 import VillageScreen, { type VillageStart } from '../features/village/VillageScreen';
+import FestivalScreen from '../features/village/FestivalScreen';
 import type { SceneId } from '../features/village/layout';
 import { getLesson } from '../data/math/lessons';
 import type { RegionId } from '../types/resources';
@@ -223,21 +224,17 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         );
       case 'festival':
         return (
-          <VillageScreen
-            key="festival"
-            scene="festival"
+          <FestivalScreen
             start={villageStart}
             onLesson={(id, region) => {
               setLessonId(id);
               setLessonFrom('festival');
-              setFestivalRegion(region ?? getLesson(id).region);
+              setFestivalRegion(region);
               setFestivalResult(null);
               setScreen('lesson');
             }}
-            onShop={() => undefined}
             onScene={goScene}
             onMap={() => setScreen('map')}
-            onList={() => setScreen('map')}
           />
         );
       case 'math':

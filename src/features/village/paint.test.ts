@@ -1,25 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { REGIONS } from '../../data/regions/regions';
-import { villageMap } from './layout';
-import { HEIGHT, WIDTH, paintVillage } from './paint';
+import { festivalMap } from './festivalLayout';
+import { HEIGHT, WIDTH, paintPlaza } from './paint';
 import { LULU_H, LULU_W, paintLulu } from './lulu';
 
-describe('도트 마을 그림', () => {
-  it('마을마다 빈 점 없이 다 칠한다', () => {
-    for (const r of REGIONS) {
-      const data = paintVillage({ map: villageMap(r.id), locked: () => false });
-      expect(data.length).toBe(WIDTH * HEIGHT * 4);
-      let empty = 0;
-      for (let i = 3; i < data.length; i += 4) if (data[i] === 0) empty++;
-      expect(empty, r.id).toBe(0);
-    }
-  });
-
-  it('잠긴 출구는 그림이 달라진다', () => {
-    const map = villageMap('acornVillage');
-    const open = paintVillage({ map, locked: () => false });
-    const shut = paintVillage({ map, locked: (p) => p.kind === 'exitNorth' });
-    expect(Buffer.from(open).equals(Buffer.from(shut))).toBe(false);
+describe('수학대회 광장 도트 그림', () => {
+  it('광장을 빈 점 없이 다 칠한다', () => {
+    const data = paintPlaza({ map: festivalMap(), locked: () => false });
+    expect(data.length).toBe(WIDTH * HEIGHT * 4);
+    let empty = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] === 0) empty++;
+    expect(empty).toBe(0);
   });
 
   it('루루는 네 방향 × 두 걸음, 바탕은 투명', () => {

@@ -318,6 +318,8 @@ export const ko: Messages = {
     go: '가기',
     toMap: '지도로 가기',
     locked: '잠겨 있어요',
+    contest: '수학대회 천막',
+    contestSoon: '수학대회는 나중에 열려요. 먼저 배움터에서 연습해요!',
     listView: '놀이 목록으로 보기',
   },
   festival: {

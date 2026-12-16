@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { seed, makeSave, readSave, startApp, collectProblems, playCountingApples } from './helpers';
 import { LESSONS } from '../src/data/math/lessons';
 
-// 천하제일 수학대회: 지도 맨 위 카드나 사과 과수원 위 출구로 들어가는 축제 광장.
+// 천하제일 수학대회: 지도 맨 위 카드, 사과 과수원 이정표, 마을 대회 천막으로 들어가는 축제 광장 (도트 그림, 한 칸씩 걷기).
 // 무대에 오르면 그 마을 놀이를 평소와 똑같이 하고, 끝내면 그 마을 메달. 친구들이 응원한다.
 
 const ALL_OPEN = LESSONS.map((l) => l.id); // 모든 마을이 열린 아이
@@ -98,14 +98,18 @@ test('사과 과수원 위 출구로 걸어 들어가고, 아래 출구로 과�
   await seed(context, { save: makeSave({ completedLessons: ALL_OPEN }), locale: 'en' });
   await toMap(page);
   await page.getByRole('button', { name: /^Apple Orchard/ }).click();
+  // 수채화 과수원: 이정표를 누르면 길을 따라 걸어가 광장으로
   await page.getByRole('button', { name: 'To Grand Math Festival' }).click();
-  await expect(page.locator('[data-village="festival"]')).toBeVisible();
+  await expect(page.locator('[data-village="festival"]')).toBeVisible({ timeout: 8000 });
   await expect(lulu(page)).toHaveAttribute('data-lulu', '4,12');
   // 메달 7개 무대가 모두 열려 있다
   await expect(page.locator('[data-place^="booth-"][aria-label$="locked"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'To Apple Orchard' }).click();
   await expect(page.locator('[data-village="appleOrchard"]')).toBeVisible();
-  await expect(lulu(page)).toHaveAttribute('data-lulu', '4,1');
+  // 과수원 이정표 바로 안쪽 (그림 높이의 %)
+  const [, y] = ((await lulu(page).getAttribute('data-lulu')) ?? '0,0').split(',').map(Number);
+  expect(y).toBeLessThan(25);
+  await expect(lulu(page)).not.toHaveAttribute('data-at', /.+/);
 });
 
 test('과수원이 아직 닫혀 있으면 광장 아래 출구는 지도로', async ({ page, context }) => {

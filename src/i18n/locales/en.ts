@@ -317,6 +317,8 @@ export const en = {
     go: 'Go',
     toMap: 'Back to the map',
     locked: 'locked',
+    contest: 'Math Contest tent',
+    contestSoon: 'The Math Contest opens later. Practice in the halls first!',
     listView: 'See the game list',
   },
   festival: {
