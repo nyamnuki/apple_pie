@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
+import FirstVisitHint from '../../components/FirstVisitHint';
 import BigButton from '../../components/BigButton';
 import Character from '../../components/characters/Character';
 import { Lock, Star } from '../../components/icons';
@@ -130,6 +131,7 @@ export default function FestivalScreen({ start, onLesson, onMap }: Props) {
                 type="button"
                 data-place={p.id}
                 data-medal={medalHere ? '' : undefined}
+                data-open={isLocked ? undefined : ''}
                 aria-label={label}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => goPlace(p)}
@@ -238,6 +240,8 @@ export default function FestivalScreen({ start, onLesson, onMap }: Props) {
           </p>
         </div>
       </div>
+      {/* 처음 들어오면 한 번: 열린 무대를 손가락으로 */}
+      <FirstVisitHint id="festival" target={['[data-place^="booth-"][data-open]']} text={t('firstVisit.festival')} />
     </AppShell>
   );
 }

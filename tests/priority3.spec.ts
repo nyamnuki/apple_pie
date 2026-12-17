@@ -1,0 +1,151 @@
+import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { seed, makeSave, readSave, startApp, goToRegion, playCountingApples, collectProblems } from './helpers';
+
+// 개선 프롬프트 3순위: 오늘의 모험 끝(마무리 장면), 어른 화면 '이번 주 한눈에', 처음 보는 화면 한 번만 안내
+
+// 오늘 이미 놀이 2개를 끝낸 아이 (따로 된 칸 mathTown.dayLog, 진행 저장과 상관없다)
+async function seedDayLog(context: BrowserContext, lessons: string[], stickers: string[]) {
+  await context.addInitScript(
+    ([ls, ss]) => {
+      if (sessionStorage.getItem('__dayLogSeeded')) return;
+      sessionStorage.setItem('__dayLogSeeded', '1');
+      const d = new Date();
+      const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      localStorage.setItem('mathTown.dayLog', JSON.stringify({ date, lessons: ls, stickers: ss, shownAt: 0, restAt: null }));
+    },
+    [lessons, stickers] as const,
+  );
+}
+
+async function toWrapUp(page: Page, context: BrowserContext) {
+  await seed(context, { save: makeSave({ completedLessons: ['addition1', 'subtraction1'] }) });
+  await seedDayLog(context, ['addition1', 'subtraction1'], ['acorn', 'flower']);
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await goToRegion(page, /^Acorn Village/);
+  await playCountingApples(page); // 오늘 세 번째 놀이
+  // 보상 화면이 먼저 그대로 나온다
+  await expect(page.locator('[data-wrap-up]')).toHaveCount(0);
+  const next = page.getByRole('button', { name: /^Next: / });
+  const title = ((await next.textContent()) ?? '').replace(/^Next: /, '').trim();
+  await next.click();
+  await expect(page.locator('[data-wrap-up]')).toBeVisible();
+  return title;
+}
+
+test('놀이 3개를 끝내면 보상 다음에 오늘의 모험 끝. 기본은 오늘은 여기까지 (처음 화면으로)', async ({ page, context }) => {
+  const problems = collectProblems(page);
+  await toWrapUp(page, context);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("Today's adventure is done");
+  await expect(page.getByText('Games played today: 3.', { exact: false })).toBeVisible();
+  await expect(page.locator('[data-wrap-games] li')).toHaveCount(3);
+  expect(await page.locator('[data-wrap-stickers] li').count()).toBeGreaterThanOrEqual(2);
+  // 연속 일수·점수 같은 말은 없다
+  await expect(page.locator('main')).not.toContainText(/streak|in a row|score|points/i);
+  // 오늘은 여기까지가 앞(기본) 버튼
+  const stop = page.locator('[data-wrap-stop]');
+  const more = page.locator('[data-wrap-more]');
+  await expect(stop).toHaveText(/That's all for today/);
+  await expect(more).toHaveText(/Play more/);
+  const [sy, my] = await Promise.all([stop.boundingBox(), more.boundingBox()]);
+  expect(sy!.y).toBeLessThan(my!.y);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  for (const [w, h] of [[320, 640], [844, 390]]) {
+    await page.setViewportSize({ width: w, height: h });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    for (const b of await page.locator('main button').all()) {
+      const box = await b.boundingBox();
+      if (box) expect(box.height).toBeGreaterThanOrEqual(47.5);
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  const before = await readSave(page);
+  await stop.click();
+  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+  expect(await readSave(page)).toEqual(before); // 진행 저장은 그대로
+  expect(before.game.completedLessons).toContain('counting1');
+  expect(problems).toEqual([]);
+});
+
+test('더 하기를 고르면 가려던 다음 놀이로 가고, 다음 3개를 끝낼 때까지 다시 안 나온다', async ({ page, context }) => {
+  const title = await toWrapUp(page, context);
+  await page.locator('[data-wrap-more]').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+  const log = await page.evaluate(() => JSON.parse(localStorage.getItem('mathTown.dayLog') ?? 'null'));
+  expect(log.lessons).toHaveLength(3);
+  expect(log.shownAt).toBe(3);
+});
+
+test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많이 본 것과 집에서 해 볼 놀이', async ({ page, context }) => {
+  const now = new Date().toISOString();
+  await seed(context, {
+    save: makeSave({
+      completedLessons: ['counting1', 'addition1'],
+      lessonStats: {
+        counting1: { plays: 1, firstTry: 0, hints: 3, lastPlayed: now },
+        addition1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: now },
+      },
+    }),
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.getByRole('button', { name: 'For grown-ups' }).click();
+  for (let i = 0; i < 2; i++) {
+    const q = await page.locator('[aria-live="polite"]').textContent();
+    const [a, b] = (q ?? '').match(/\d+/g)!.map(Number);
+    for (const d of String(a * b)) await page.locator('.grid-cols-3').getByRole('button', { name: d, exact: true }).click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Grown-up settings');
+  const card = page.locator('[data-glance]');
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('This week at a glance');
+  await expect(card.locator('[data-glance-home="counting"]')).toBeVisible();
+  // 어른 화면 내용 가운데 맨 위
+  const first = await page.evaluate(() => {
+    const g = document.querySelector('[data-glance]')!.getBoundingClientRect().top;
+    return [...document.querySelectorAll('main section, main [data-glance]')].every((e) => e.getBoundingClientRect().top >= g - 1);
+  });
+  expect(first).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('공방은 처음 한 번만 손가락으로 누를 곳을 알려 준다 (진행 저장은 그대로)', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ resources: { acorn: 9, apple: 9 }, completedLessons: ['counting1'] }) });
+  await page.goto('/');
+  await startApp(page);
+  const before = await readSave(page);
+  await page.getByRole('button', { name: 'Workshop' }).click();
+  const hint = page.locator('[data-first-visit="workshop"]');
+  await expect(hint).toBeVisible();
+  await expect(hint).toContainText('When you have enough, tap here!');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // 아무 데나 누르면 사라진다. 손가락 그림은 누르기를 막지 않는다
+  await page.getByRole('heading', { level: 1 }).click();
+  await expect(hint).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('mathTown.firstVisit') ?? '[]'))).toContain('workshop');
+  expect(await readSave(page)).toEqual(before);
+
+  await page.getByRole('button', { name: 'Go back' }).click();
+  await page.getByRole('button', { name: 'Workshop' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(hint).toHaveCount(0); // 두 번째부터는 안 나온다
+});
+
+test('방 꾸미기 처음 안내는 가구 칸을 가리키고, 한국어로도 나온다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'] }), locale: 'ko' });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '방 꾸미기' }).click();
+  const hint = page.locator('[data-first-visit="decorate"]');
+  await expect(hint).toBeVisible();
+  await expect(hint).toContainText('가구를 하나 골라 방에 놓아 보세요!');
+  for (const [w, h] of [[320, 640], [844, 390]]) {
+    await page.setViewportSize({ width: w, height: h });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+});

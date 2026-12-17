@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import ZoomableRoom from './ZoomableRoom';
 import AppShell from '../../../components/AppShell';
 import ScreenHeader from '../../../components/ScreenHeader';
+import FirstVisitHint from '../../../components/FirstVisitHint';
 import BigButton from '../../../components/BigButton';
 import { PackageOpen, RotateCcw } from '../../../components/icons';
 import RoomView, { spotKey, wallKey, type FloorGhost, type WallGhostSpot } from '../RoomView';
@@ -371,6 +372,8 @@ export default function DecorateScreen({ onBack, initialPick = null }: { onBack:
           )}
         </div>
       </div>
+      {/* 처음 들어오면 한 번: 가구 고르는 곳을 손가락으로 */}
+      <FirstVisitHint id="decorate" target={['[data-tray] button']} text={t('firstVisit.decorate')} />
     </AppShell>
   );
 }

@@ -17,6 +17,7 @@ import CheerBurst from './fields/CheerBurst';
 import { ChainDemoProvider } from './fields/chainDemo';
 import { practiceChain, swapMaterial } from '../ledger/demo';
 import RewardPanel from '../rewards/RewardPanel';
+import { noteFinished } from '../wrapUp/dayLog';
 import { praiseFor } from '../rewards/praise';
 import { cheerKey } from '../rewards/cheerLine';
 import { useGame } from '../../app/GameProvider';
@@ -127,6 +128,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     // 보상과 마을 열림이 겹치지 않게 마을 열림은 0.5초 뒤에
     if (newRegion || regionComplete) later.current.push(window.setTimeout(() => playRef.current.unlock(), 500));
     gameDispatch({ type: 'completeLesson', lesson, wrongTries: state.wrong.length, at: new Date().toISOString() });
+    noteFinished(lesson.id, reward.sticker); // 오늘의 모험 끝 장면에 보여 줄 오늘 기록 (따로 된 칸)
     onComplete?.();
     dispatch({ type: 'next' });
   };

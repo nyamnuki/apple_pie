@@ -1,0 +1,72 @@
+import { dateKey } from '../../utils/dates';
+import { readString, writeString } from '../../services/storage/localStore';
+import { LESSONS } from '../../data/math/lessons';
+import type { LessonId } from '../../types/math';
+
+// ===== 오늘의 모험 끝: 마무리 장면 (개선 프롬프트 3-1) =====
+// 오늘 끝낸 놀이와 받은 스티커를 따로 된 칸(mathTown.dayLog)에 적어 둔다. 진행 저장 형식은 그대로다.
+// 마무리 장면은 놀이를 3개 끝낼 때마다, 또는 쉬어 가기 알림이 뜬 뒤 놀이를 하나 끝냈을 때 보상 화면 다음에 한 번 나온다.
+// 연속 일수·점수·시간 제한은 쓰지 않는다. '더 하기'를 고르면 다음 3개를 끝낼 때까지 다시 나오지 않는다.
+
+export const DAY_LOG_KEY = 'mathTown.dayLog';
+export const WRAP_EVERY = 3; // 놀이 몇 개마다 마무리 장면
+
+export interface DayLog {
+  date: string; // 기기 날짜 '2026-12-17'
+  lessons: LessonId[]; // 오늘 끝낸 놀이 (끝낸 순서, 같은 놀이를 다시 하면 또 적힌다)
+  stickers: string[]; // 오늘 받은 스티커
+  shownAt: number; // 마무리 장면을 마지막으로 보여 줬을 때 끝낸 놀이 수
+  restAt: number | null; // 쉬어 가기 알림이 떴을 때 끝낸 놀이 수 (마지막 마무리 장면 뒤에 뜬 것만, 없으면 null)
+}
+
+const LESSON_IDS = new Set<string>(LESSONS.map((l) => l.id));
+const empty = (date: string): DayLog => ({ date, lessons: [], stickers: [], shownAt: 0, restAt: null });
+
+// 오늘 기록 읽기. 다른 날 기록이거나 망가졌으면 빈 기록.
+export function readDayLog(now = new Date()): DayLog {
+  const today = dateKey(now);
+  try {
+    const v = JSON.parse(readString(DAY_LOG_KEY) ?? 'null') as Partial<DayLog> | null;
+    if (!v || typeof v !== 'object' || v.date !== today) return empty(today);
+    const lessons = Array.isArray(v.lessons) ? v.lessons.filter((id): id is LessonId => typeof id === 'string' && LESSON_IDS.has(id)).slice(-60) : [];
+    const stickers = Array.isArray(v.stickers) ? v.stickers.filter((s): s is string => typeof s === 'string').slice(-60) : [];
+    const shownAt = typeof v.shownAt === 'number' && Number.isInteger(v.shownAt) && v.shownAt >= 0 ? Math.min(v.shownAt, lessons.length) : 0;
+    const restAt = typeof v.restAt === 'number' && Number.isInteger(v.restAt) && v.restAt >= 0 ? Math.min(v.restAt, lessons.length) : null;
+    return { date: today, lessons, stickers, shownAt, restAt };
+  } catch {
+    return empty(today);
+  }
+}
+
+const write = (log: DayLog) => writeString(DAY_LOG_KEY, JSON.stringify(log));
+
+// 놀이를 끝냈을 때 (보상 화면이 뜰 때)
+export function noteFinished(lessonId: LessonId, sticker: string | null, now = new Date()): DayLog {
+  const log = readDayLog(now);
+  const next = { ...log, lessons: [...log.lessons, lessonId], stickers: sticker ? [...log.stickers, sticker] : log.stickers };
+  write(next);
+  return next;
+}
+
+// 쉬어 가기 알림이 떴을 때
+export function noteRest(now = new Date()): void {
+  const log = readDayLog(now);
+  if (log.restAt === null) write({ ...log, restAt: log.lessons.length });
+}
+
+// 지금 마무리 장면을 보여 줄 때인지
+export function wrapUpDue(log: DayLog): boolean {
+  const since = log.lessons.length - log.shownAt;
+  return since >= WRAP_EVERY || (log.restAt !== null && log.lessons.length > log.restAt);
+}
+
+// 마무리 장면을 보여 줬다고 적기 ('더 하기'를 고르면 다음 3개 뒤에 다시)
+export function markWrapUpShown(now = new Date()): DayLog {
+  const log = readDayLog(now);
+  const next = { ...log, shownAt: log.lessons.length, restAt: null };
+  write(next);
+  return next;
+}
+
+// 장면에 보여 줄 놀이: 같은 놀이는 한 번만, 끝낸 순서대로
+export const uniqueLessons = (log: DayLog): LessonId[] => [...new Set(log.lessons)];
