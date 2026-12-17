@@ -117,7 +117,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
                 </span>
               </button>
               {/* 놀이 이름 듣기 (카드 버튼 밖, 오른쪽 위) */}
-              <SpeakButton text={t(lessonKey(lesson.id, 'title'))} className="absolute right-2 top-1/2 !h-14 !w-14 -translate-y-1/2" />
+              <SpeakButton text={t(lessonKey(lesson.id, 'title'))} className="absolute right-2 top-1/2 z-10 !h-14 !w-14 -translate-y-1/2" />
             </li>
           );
         })}
