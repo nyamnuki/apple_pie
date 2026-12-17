@@ -133,21 +133,25 @@ test('홈 화면에 추가하기: 기기에 맞는 안내가 먼저, 다른 기�
   const context = await browser.newContext({
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
   });
-  const page = await context.newPage();
-  await seed(context, { save: makeSave() });
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Open settings' }).click();
-  await page.getByRole('button', { name: 'For grown-ups' }).click();
-  await answer(page, true, 'Check answer');
-  await answer(page, true, 'Check answer');
+  // 실패해도 이 테스트가 만든 브라우저 창은 닫는다 (다음 테스트에 남지 않게)
+  try {
+    const page = await context.newPage();
+    await seed(context, { save: makeSave() });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open settings' }).click();
+    await page.getByRole('button', { name: 'For grown-ups' }).click();
+    await answer(page, true, 'Check answer');
+    await answer(page, true, 'Check answer');
 
-  const section = page.getByRole('region', { name: 'Add to the home screen' });
-  await expect(section.getByRole('radio', { name: 'iPhone · iPad' })).toBeChecked();
-  await expect(section.getByRole('listitem').nth(1)).toHaveText('Tap the Share button (a square with an arrow pointing up).');
-  await section.getByRole('radio', { name: 'Android' }).click();
-  await expect(section.getByRole('listitem')).toHaveCount(3);
-  await expect(section.getByRole('listitem').nth(0)).toHaveText('Open this page in Chrome.');
-  await context.close();
+    const section = page.getByRole('region', { name: 'Add to the home screen' });
+    await expect(section.getByRole('radio', { name: 'iPhone · iPad' })).toBeChecked();
+    await expect(section.getByRole('listitem').nth(1)).toHaveText('Tap the Share button (a square with an arrow pointing up).');
+    await section.getByRole('radio', { name: 'Android' }).click();
+    await expect(section.getByRole('listitem')).toHaveCount(3);
+    await expect(section.getByRole('listitem').nth(0)).toHaveText('Open this page in Chrome.');
+  } finally {
+    await context.close();
+  }
 });
 
 test('이번 주 놀이: 놀이를 끝내면 오늘 막대가 1 늘어난다', async ({ page, context }) => {

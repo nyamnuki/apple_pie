@@ -11,8 +11,12 @@ export default defineConfig({
   testDir: './tests',
   timeout: 60_000,
   fullyParallel: true,
+  // CI 에서만 한 번 다시 돌린다: 드물게 한 번만 멈추는 테스트(2026-12-17 main, parent.spec 홈 화면에 추가하기)가
+  // 배포 뒤 검사를 빨갛게 만들지 않게. 다시 돌려 통과하면 결과에 'flaky' 로 남고, 처음 실패한 기록(trace)은 보관한다.
+  retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
   use: {
+    trace: 'retain-on-first-failure',
     baseURL: `http://localhost:${PORT}/`,
     ...devices['Pixel 7'], // 기본은 휴대폰 크기 (테스트마다 바꿀 수 있음)
     browserName: 'chromium',
