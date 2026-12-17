@@ -33,7 +33,7 @@ export default function TodayButton({ pick, onPlay, className = '' }: { pick: To
           <span className="block text-xl font-bold leading-tight">{title}</span>
         </span>
       </button>
-      <SpeakButton text={title} className="absolute right-2 top-1/2 -translate-y-1/2 bg-cream/90" />
+      <SpeakButton text={title} className="absolute right-2 top-1/2 z-10 -translate-y-1/2 bg-cream/90" />
     </div>
   );
 }

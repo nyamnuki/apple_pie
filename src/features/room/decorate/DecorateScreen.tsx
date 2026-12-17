@@ -292,8 +292,8 @@ export default function DecorateScreen({ onBack, initialPick = null }: { onBack:
       </p>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:flex-row">
-        <div className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0">
-          <ZoomableRoom className="min-h-[240px] flex-1 [@media(max-height:500px)]:min-h-0">
+        <div className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:501px)_and_(max-height:700px)]:min-h-[200px]">
+          <ZoomableRoom className="min-h-[240px] flex-1 [@media(max-height:500px)]:min-h-0 [@media(min-height:501px)_and_(max-height:700px)]:min-h-[200px]">
             <RoomView
               layout={layout}
               selectedUid={activeUid}

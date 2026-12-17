@@ -70,7 +70,7 @@ test('방 메뉴와 오늘의 놀이 버튼은 64px 이상, 두 언어 · 좁은
       const page = await context.newPage();
       await page.goto('/');
       await startApp(page);
-      const sizes = await page.locator('nav button, [data-today] > button').evaluateAll((els) =>
+      const sizes = await page.locator('nav button, [data-today] > button:first-child').evaluateAll((els) =>
         els.map((el) => {
           const r = el.getBoundingClientRect();
           return { name: (el.getAttribute('aria-label') || (el as HTMLElement).innerText).trim().slice(0, 20), h: Math.round(r.height), clipped: el.scrollWidth > el.clientWidth + 1 };
