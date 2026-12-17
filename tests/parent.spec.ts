@@ -165,7 +165,7 @@ test('이번 주 놀이: 놀이를 끝내면 오늘 막대가 1 늘어난다', a
   await page.getByRole('button', { name: 'For grown-ups' }).click();
   await answer(page, true, 'Check answer');
   await answer(page, true, 'Check answer');
-  const week = page.getByRole('region', { name: 'This week' });
+  const week = page.getByRole('region', { name: 'This week', exact: true });
   await expect(week).toContainText('Games finished in the last 7 days: 1');
   await expect(week.getByRole('listitem')).toHaveCount(7);
   await expect(week.getByRole('listitem').last()).toHaveAccessibleName('Today: 1');

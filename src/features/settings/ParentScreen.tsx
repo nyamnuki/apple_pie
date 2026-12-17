@@ -11,6 +11,7 @@ import RegionIcon from '../../components/RegionIcon';
 import BackupSection from './BackupSection';
 import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
+import WeekGlance from './WeekGlance';
 import { practiceSuggestions, skippedLessons } from './practice';
 import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
@@ -46,6 +47,9 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
       <ScreenHeader title={t('parent.title')} onBack={onBack} />
       {/* 어른용 안내 화면: 글을 복사할 수 있게 글자 선택을 허용한다 (버튼은 그대로) */}
       <div className="selectable flex flex-col gap-4 pb-4">
+        {/* 맨 위: 이번 주 한눈에 (개선 프롬프트 3-2) */}
+        <WeekGlance className={card} />
+
         <section aria-labelledby="skills-h" className={card}>
           <h2 id="skills-h" className={heading}>
             {t('parent.skillsTitle')}

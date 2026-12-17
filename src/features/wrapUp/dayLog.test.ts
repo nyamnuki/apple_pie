@@ -1,0 +1,77 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+
+const store = new Map<string, string>();
+(globalThis as unknown as { localStorage: Pick<Storage, 'getItem' | 'setItem' | 'clear' | 'removeItem'> }).localStorage = {
+  getItem: (k) => store.get(k) ?? null,
+  setItem: (k, v) => void store.set(k, String(v)),
+  removeItem: (k) => void store.delete(k),
+  clear: () => store.clear(),
+};
+
+import { DAY_LOG_KEY, markWrapUpShown, noteFinished, noteRest, readDayLog, uniqueLessons, wrapUpDue } from './dayLog';
+import { SAVE_KEY } from '../../services/storage/gameSave';
+
+const day = new Date(2026, 11, 17, 10);
+const nextDay = new Date(2026, 11, 18, 10);
+
+describe('오늘의 모험 끝 (마무리 장면)', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('처음에는 빈 기록이고 마무리 장면이 없다', () => {
+    const log = readDayLog(day);
+    expect(log.lessons).toEqual([]);
+    expect(wrapUpDue(log)).toBe(false);
+  });
+
+  it('놀이를 3개 끝내면 마무리 장면, 보여 준 뒤 다음 3개까지는 다시 나오지 않는다', () => {
+    noteFinished('counting1', 'apple', day);
+    expect(wrapUpDue(noteFinished('comparing1', null, day))).toBe(false);
+    expect(wrapUpDue(noteFinished('counting1', 'acorn', day))).toBe(true);
+    markWrapUpShown(day);
+    expect(wrapUpDue(readDayLog(day))).toBe(false);
+    noteFinished('addition1', null, day);
+    expect(wrapUpDue(noteFinished('addition1', null, day))).toBe(false);
+    expect(wrapUpDue(noteFinished('subtraction1', null, day))).toBe(true);
+  });
+
+  it('쉬어 가기 알림 뒤에는 놀이 하나만 끝내도 마무리 장면', () => {
+    noteFinished('counting1', null, day);
+    noteRest(day);
+    expect(wrapUpDue(readDayLog(day))).toBe(false); // 알림 뒤에 끝낸 놀이가 있어야
+    expect(wrapUpDue(noteFinished('comparing1', null, day))).toBe(true);
+    markWrapUpShown(day);
+    expect(readDayLog(day).restAt).toBeNull();
+  });
+
+  it('오늘 한 놀이는 한 번씩만 보여 주고, 받은 스티커를 모은다', () => {
+    noteFinished('counting1', 'apple', day);
+    noteFinished('comparing1', null, day);
+    const log = noteFinished('counting1', 'acorn', day);
+    expect(uniqueLessons(log)).toEqual(['counting1', 'comparing1']);
+    expect(log.stickers).toEqual(['apple', 'acorn']);
+  });
+
+  it('날이 바뀌면 새 기록', () => {
+    noteFinished('counting1', 'apple', day);
+    expect(readDayLog(nextDay).lessons).toEqual([]);
+  });
+
+  it('망가진 기록이나 없는 놀이 이름은 버린다', () => {
+    localStorage.setItem(DAY_LOG_KEY, '{oops');
+    expect(readDayLog(day).lessons).toEqual([]);
+    localStorage.setItem(DAY_LOG_KEY, JSON.stringify({ date: '2026-12-17', lessons: ['counting1', 'nope', 3], stickers: [1, 'apple'], shownAt: 99, restAt: 'yes' }));
+    const log = readDayLog(day);
+    expect(log.lessons).toEqual(['counting1']);
+    expect(log.stickers).toEqual(['apple']);
+    expect(log.shownAt).toBe(1);
+    expect(log.restAt).toBeNull();
+  });
+
+  it('진행 저장(mathTown.save)은 건드리지 않는다', () => {
+    localStorage.setItem(SAVE_KEY, 'keep');
+    noteFinished('counting1', 'apple', day);
+    noteRest(day);
+    markWrapUpShown(day);
+    expect(localStorage.getItem(SAVE_KEY)).toBe('keep');
+  });
+});

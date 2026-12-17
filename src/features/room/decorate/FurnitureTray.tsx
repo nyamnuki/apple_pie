@@ -20,6 +20,7 @@ export default function FurnitureTray({ layout, owned, onPick }: Props) {
   return (
     <ul
       aria-label={t('decorate.trayLabel')}
+      data-tray
       // 옆으로 밀면 카드가 한 장씩 딱 멈춘다 (좁은 화면에서 보기 쉽게)
       className="flex snap-x snap-mandatory scroll-px-1 gap-3 overflow-x-auto px-1 pb-2 pt-1 [scrollbar-width:thin] [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:overflow-y-auto"
     >

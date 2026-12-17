@@ -9,6 +9,7 @@ import AssetThumb from '../../components/AssetThumb';
 import ResourceChip from '../../components/ResourceChip';
 import Character from '../../components/characters/Character';
 import GuideBubble from '../../components/GuideBubble';
+import FirstVisitHint from '../../components/FirstVisitHint';
 import SpeakButton from '../../components/SpeakButton';
 import { FURNITURE, getFurniture } from '../../data/furniture/furniture';
 import { RESOURCES } from '../../data/resources/resources';
@@ -196,6 +197,8 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
         })}
         </ul>
       </div>
+      {/* 처음 들어오면 한 번: 만들기 버튼을 손가락으로 */}
+      <FirstVisitHint id="workshop" target={['#workshop-recipes button:not([disabled]):not([aria-label])', '#workshop-recipes li button:not([aria-label])']} text={t('firstVisit.workshop')} />
     </AppShell>
   );
 }

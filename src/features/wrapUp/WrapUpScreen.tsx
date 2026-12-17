@@ -1,0 +1,83 @@
+import { useState } from 'react';
+import { Moon, Play } from '../../components/icons';
+import AppShell from '../../components/AppShell';
+import ScreenHeader from '../../components/ScreenHeader';
+import GuideBubble from '../../components/GuideBubble';
+import BigButton from '../../components/BigButton';
+import AssetIcon from '../../components/AssetIcon';
+import { ItemArt } from '../../components/art/itemArt';
+import { getLesson, lessonKey } from '../../data/math/lessons';
+import { MATH_ITEMS } from '../../data/math/items';
+import { getSticker } from '../../data/stickers/stickers';
+import { useI18n } from '../../i18n';
+import { readDayLog, uniqueLessons } from './dayLog';
+
+// 오늘의 모험 끝 (개선 프롬프트 3-1): 보상 화면 다음에 나오는 마무리 장면 (수채화 톤).
+// 오늘 한 놀이와 받은 스티커를 그림으로 보여 주고, 루루가 하품하며 인사한다.
+// 기본 버튼은 '오늘은 여기까지', '더 하기'도 고를 수 있다. 연속 일수·점수·탓하는 말은 없다.
+export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; onMore: () => void }) {
+  const { t, tKey, formatNumber } = useI18n();
+  const [log] = useState(() => readDayLog());
+  const lessons = uniqueLessons(log);
+  const stickers = log.stickers.map((id) => getSticker(id)).filter((s): s is NonNullable<typeof s> => !!s);
+  const line = t('wrapUp.bubble', { n: formatNumber(log.lessons.length) });
+
+  return (
+    <AppShell background="bg-gradient-to-b from-lavender/60 via-cream to-apricot/50">
+      <ScreenHeader title={t('wrapUp.title')} onBack={onMore} />
+      <div data-wrap-up className="flex min-h-0 flex-1 flex-col gap-3">
+        <div className="relative">
+          <GuideBubble speaker="lulu" expression="happy" text={line} />
+          {/* 하품: 작은 Z 와 달 (움직임 줄이기면 가만히) */}
+          <span aria-hidden="true" className="pointer-events-none absolute left-14 top-0 animate-bob text-lg font-bold text-wood/80">
+            z<span className="text-sm">z</span>
+          </span>
+        </div>
+
+        <section aria-labelledby="wrap-games" className="storybook-card rounded-3xl px-4 py-3">
+          <h2 id="wrap-games" className="mb-2 flex items-center gap-2 text-xl font-bold">
+            <Play size={22} aria-hidden />
+            {t('wrapUp.games')}
+          </h2>
+          <ul className="flex flex-wrap gap-2" data-wrap-games={lessons.length}>
+            {lessons.map((id) => {
+              const icon = MATH_ITEMS[getLesson(id).icon];
+              const title = t(lessonKey(id, 'title'));
+              return (
+                <li key={id} className="flex w-[5.5rem] flex-col items-center gap-1 rounded-2xl bg-cream/90 p-2 text-center">
+                  <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={44} />
+                  <span className="text-sm font-semibold leading-tight">{title}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {stickers.length > 0 && (
+          <section aria-labelledby="wrap-stickers" className="storybook-card rounded-3xl px-4 py-3">
+            <h2 id="wrap-stickers" className="mb-2 text-xl font-bold">
+              {t('wrapUp.stickers')}
+            </h2>
+            <ul className="flex flex-wrap gap-2" data-wrap-stickers={stickers.length}>
+              {stickers.map((s, i) => (
+                <li key={`${s.id}-${i}`} className="flex h-16 w-16 rotate-[-4deg] items-center justify-center rounded-2xl bg-white shadow-pop-sm ring-4 ring-white" aria-label={tKey(s.nameKey)}>
+                  <ItemArt path={s.art} size={48} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div className="mt-auto grid gap-2 pb-4">
+          <BigButton size="lg" onClick={onStop} data-wrap-stop>
+            <Moon size={26} aria-hidden />
+            {t('wrapUp.stop')}
+          </BigButton>
+          <BigButton variant="soft" onClick={onMore} data-wrap-more>
+            {t('wrapUp.more')}
+          </BigButton>
+        </div>
+      </div>
+    </AppShell>
+  );
+}

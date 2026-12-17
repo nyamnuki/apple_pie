@@ -5,6 +5,7 @@ import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
 import { speak } from '../../services/speech/speech';
 import { useBackHandler } from '../../app/backButton';
+import { noteRest } from '../wrapUp/dayLog';
 
 const REST_SECONDS = 20; // 쉬는 시간 (이만큼 지나야 '다시 놀래요' 버튼이 켜진다)
 const AWAY_RESET = 5 * 60; // 이만큼(초) 앱을 떠나 있었으면 이미 쉰 것으로 친다
@@ -31,6 +32,7 @@ export default function BreakReminder() {
         active.current = 0;
         setLeft(REST_SECONDS);
         setResting(true);
+        noteRest(); // 이다음 놀이를 끝내면 오늘의 모험 끝 장면
       }
     }, 1000);
     return () => window.clearInterval(timer);

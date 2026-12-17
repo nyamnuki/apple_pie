@@ -21,6 +21,8 @@ import { FIRST_LESSON, isNewChild } from '../features/math/firstPlay';
 import { rememberedToday, type TodayPick } from '../features/math/todayPick';
 import { basketReady } from '../features/basket/basket';
 import type { SnackShopId } from '../data/map/route';
+import WrapUpScreen from '../features/wrapUp/WrapUpScreen';
+import { markWrapUpShown, readDayLog, wrapUpDue } from '../features/wrapUp/dayLog';
 
 // 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
 const DecorateScreen = lazy(() => import('../features/room/decorate/DecorateScreen'));
@@ -62,6 +64,21 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   const [festivalRegion, setFestivalRegion] = useState<RegionId>('acornVillage');
   const [festivalResult, setFestivalResult] = useState<{ region: RegionId; isNew: boolean } | null>(null);
   // 큰 지도로 돌아가기 (그 장소 문 앞에 선다)
+  // 오늘의 모험 끝: 놀이를 끝낸 뒤 보상 화면에서 떠날 때 (3개마다, 또는 쉬어 가기 알림 뒤) 마무리 장면을 먼저.
+  // '더 하기'를 고르면 원래 가려던 곳으로 간다.
+  const [finished, setFinished] = useState(false);
+  const [afterWrap, setAfterWrap] = useState<{ go: () => void } | null>(null);
+  const leaveLesson = (go: () => void) => {
+    const due = finished && wrapUpDue(readDayLog());
+    setFinished(false);
+    if (!due) {
+      go();
+      return;
+    }
+    markWrapUpShown();
+    setAfterWrap({ go });
+    setScreen('wrapUp');
+  };
   const toWorld = (place?: string) => {
     setWorldStart(place ? { place } : {});
     setScreen('map');
@@ -267,7 +284,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
           <LessonScreen
             key={lessonId}
             lessonId={lessonId}
-            onExit={() => {
+            onExit={() => leaveLesson(() => {
               // 시작하기로 바로 들어온 첫 놀이에서 나가면 방. 놀이 목록에서 들어온 것은 그 목록으로.
               if (directStart && isNewChild(game.completedLessons)) {
                 setDirectStart(false);
@@ -284,22 +301,43 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
               // 마을 놀이 목록에서 들어온 놀이는 그 목록으로
               setRegionId(getLesson(lessonId).region);
               setScreen('math');
-            }}
-            onSeeRoom={() => setScreen('room')}
-            onSeeMap={() => toWorld(`village-${getLesson(lessonId).region}`)}
-            onCheck={() => setScreen('check')}
-            onWorkshop={() => setScreen('workshop')}
-            onNext={lessonFrom === 'festival' ? undefined : (id) => setLessonId(id)}
-            onComplete={
+            })}
+            onSeeRoom={() => leaveLesson(() => setScreen('room'))}
+            onSeeMap={() => leaveLesson(() => toWorld(`village-${getLesson(lessonId).region}`))}
+            onCheck={() => leaveLesson(() => setScreen('check'))}
+            onWorkshop={() => leaveLesson(() => setScreen('workshop'))}
+            onNext={
               lessonFrom === 'festival'
-                ? () => {
-                    const isNew = !game.festivalMedals.includes(festivalRegion);
-                    // 다시 하기로 또 끝내도 처음 받은 메달 소식은 그대로
-                    setFestivalResult((prev) => (prev?.isNew ? prev : { region: festivalRegion, isNew }));
-                    dispatch({ type: 'festivalMedal', region: festivalRegion });
-                  }
-                : undefined
+                ? undefined
+                : (id) =>
+                    leaveLesson(() => {
+                      setLessonId(id);
+                      setScreen('lesson');
+                    })
             }
+            onComplete={() => {
+              setFinished(true);
+              if (lessonFrom !== 'festival') return;
+              const isNew = !game.festivalMedals.includes(festivalRegion);
+              // 다시 하기로 또 끝내도 처음 받은 메달 소식은 그대로
+              setFestivalResult((prev) => (prev?.isNew ? prev : { region: festivalRegion, isNew }));
+              dispatch({ type: 'festivalMedal', region: festivalRegion });
+            }}
+          />
+        );
+      case 'wrapUp':
+        return (
+          <WrapUpScreen
+            onStop={() => {
+              setAfterWrap(null);
+              setScreen('title');
+            }}
+            onMore={() => {
+              const go = afterWrap?.go;
+              setAfterWrap(null);
+              if (go) go();
+              else setScreen('room');
+            }}
           />
         );
       case 'check':
