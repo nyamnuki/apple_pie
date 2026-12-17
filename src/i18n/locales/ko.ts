@@ -25,6 +25,7 @@ export const ko: Messages = {
     aria: '오늘의 놀이: {title}',
     here: '여기!',
     startHere: '여기부터',
+    basket: '오늘의 놀이 · 골고루 바구니',
   },
   // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
   level: {
@@ -332,6 +333,34 @@ export const ko: Messages = {
     lamb: { name: '보송이' },
     frog: { name: '개굴 대장' },
     bear: { name: '통통이' },
+  },
+  // 상대 친구가 예상하기를 같이 한다 (글 말풍선만, 소리로 읽지 않는다)
+  friend: {
+    thinking: '{name}도 몰래 하나 골랐어요.',
+    guess: '{name} 예상: {answer}',
+    bothRight: '{name}: 우리 둘 다 딱 맞았어!',
+    friendRight: '{name}: 이번엔 내 예상이 맞았네! 같이 세어서 좋았어.',
+    youRight: '{name}: 네 예상이 맞았어! 나는 달랐네.',
+    bothOff: '{name}: 우리 둘 다 달랐네! 세어 보니 알겠다.',
+    reward1: '{name}: 같이 해서 좋았어! 또 놀자.',
+    reward2: '{name}: 같이 하니까 금방 찾았어!',
+    reward3: '{name}: 천천히 같이 세니까 다 알겠다!',
+  },
+  // 아이가 보는 '내가 할 수 있게 된 것' 지도 (스티커 책 맨 위)
+  growth: {
+    title: '내가 할 수 있게 된 것',
+    intro: '불이 켜진 그림은 내가 해 본 것이에요. 누르면 읽어 줘요.',
+    done: '{skill}: 다 할 수 있어요!',
+    practicing: '{skill}: 연습하고 있어요.',
+    later: '{skill}: 곧 만나요.',
+  },
+  // 골고루 바구니(복습): 끝낸 놀이를 섞어서 몇 문제
+  basket: {
+    title: '골고루 바구니',
+    line: '끝낸 놀이를 골고루 몇 문제 풀어요',
+    doneToday: '오늘 바구니를 채웠어요',
+    progress: '사과 {n} / {total}',
+    done: '바구니를 다 채웠어요! 여러 가지 놀이를 골고루 풀었어요.',
   },
   village: {
     hall: '{lesson} 배움터',

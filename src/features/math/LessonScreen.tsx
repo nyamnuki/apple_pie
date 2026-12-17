@@ -29,6 +29,7 @@ import { applyMode, canAnswer, hintLevel, initialLessonState, lessonReducer, typ
 import { equationOf, withoutPrefix } from './equation';
 import EquationLine from './components/EquationLine';
 import GuessCompare from './components/GuessCompare';
+import { friendGuess } from './friendGuess';
 import { answerOf, sceneVars } from './answers';
 import { lessonForPlay } from './variation';
 import { spokenPart } from './speech';
@@ -133,6 +134,10 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
   const vars = (scene: MathScene) => sceneVars(scene, formatNumber, tKey);
 
   const predictAnswer = answerOf(lesson.predict);
+  // 상대 친구도 예상하기를 같이 한다 (같은 판이면 언제나 같은 예상). 친구 말은 글로만.
+  const friendId = OPPONENT_OF[lesson.region];
+  const friendName = t(`opponents.${friendId}.name`);
+  const friendPick = useMemo(() => friendGuess(lesson.predictChoices, answerOf(lesson.predict), `${lesson.id}:${playNo}:${boost}`), [lesson, playNo, boost]);
   const applyAnswer = answerOf(lesson.apply);
   const level = hintLevel(state);
   const isChain = lesson.explore.kind === 'chain';
@@ -317,6 +322,10 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
             dispatch({ type: 'restart' });
           }}
           onMoreGames={onExit}
+          friend={{
+            id: friendId,
+            text: t(state.assisted || state.wrong.length > 0 ? 'friend.reward3' : playNo % 2 === 0 ? 'friend.reward1' : 'friend.reward2', { name: friendName }),
+          }}
           next={
             onNext && upNext
               ? { title: t(lessonKey(upNext.id, 'title')), onClick: () => onNext(upNext.id) }
@@ -331,8 +340,15 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           : "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
           <div className="flex items-center gap-2 [grid-area:progress]">
             {/* 이 마을의 상대 친구 (도트 그림): 함께 놀이를 하는 중 */}
-            <span className="shrink-0" data-opponent-lesson={OPPONENT_OF[lesson.region]}>
-              <OpponentPortrait id={OPPONENT_OF[lesson.region]} size={44} />
+            <span className="relative shrink-0" data-opponent-lesson={friendId}>
+              <OpponentPortrait id={friendId} size={44} />
+              {/* 예상하기: 친구도 몰래 하나 골랐다 (생각 말풍선). 확인하기에서 같이 펼쳐 본다 */}
+              {state.stage === 'predict' && (
+                <span data-friend-thinking="" className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-bark/30 bg-cream px-1 text-sm font-bold leading-none text-bark">
+                  <span aria-hidden="true">…</span>
+                  <span className="sr-only">{t('friend.thinking', { name: friendName })}</span>
+                </span>
+              )}
             </span>
             <div className="min-w-0 flex-1">
               <StageProgress stage={state.stage} />
@@ -375,7 +391,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
             {state.stage === 'predict' && (
               <ChoiceButtons choices={lesson.predictChoices} scene={lesson.predict} onChoose={(answer) => dispatch({ type: 'guess', answer })} />
             )}
-            {state.stage === 'verify' && state.guess !== null && <GuessCompare guess={state.guess} answer={predictAnswer} scene={lesson.predict} revealed={state.verified} />}
+            {state.stage === 'verify' && state.guess !== null && <GuessCompare guess={state.guess} answer={predictAnswer} scene={lesson.predict} revealed={state.verified} friend={{ id: friendId, name: friendName, guess: friendPick }} />}
             {state.stage === 'verify' && nextButton(state.verified)}
             {state.stage === 'discover' && nextButton(true)}
             {state.stage === 'apply' && (

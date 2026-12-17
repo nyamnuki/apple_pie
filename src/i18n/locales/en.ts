@@ -24,6 +24,7 @@ export const en = {
     aria: "Today's game: {title}",
     here: 'Here!',
     startHere: 'Start here',
+    basket: "Today's game · Mix-up basket",
   },
   // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
   level: {
@@ -332,6 +333,34 @@ export const en = {
     lamb: { name: 'Fluff' },
     frog: { name: 'King Ribbit' },
     bear: { name: 'Bramble' },
+  },
+  // 상대 친구가 예상하기를 같이 한다 (글 말풍선만, 소리로 읽지 않는다)
+  friend: {
+    thinking: '{name} secretly picked one too.',
+    guess: "{name}'s guess: {answer}",
+    bothRight: '{name}: We both got it!',
+    friendRight: '{name}: My guess was right this time! Counting together was fun.',
+    youRight: '{name}: Your guess was right! Mine was different.',
+    bothOff: '{name}: We were both different! Now we know.',
+    reward1: "{name}: That was fun together! Let's play again.",
+    reward2: '{name}: Playing with you made it quick!',
+    reward3: '{name}: Counting slowly together, we figured it out!',
+  },
+  // 아이가 보는 '내가 할 수 있게 된 것' 지도 (스티커 책 맨 위)
+  growth: {
+    title: 'Things I can do',
+    intro: 'Lit pictures are things you have tried. Tap one to hear it.',
+    done: '{skill}: I can do it all!',
+    practicing: '{skill}: I am practicing.',
+    later: '{skill}: Coming soon.',
+  },
+  // 복습 바구니: 끝낸 놀이를 섞어서 몇 문제
+  basket: {
+    title: 'Mix-up basket',
+    line: 'A few mixed problems from games you finished',
+    doneToday: 'You filled the basket today',
+    progress: 'Apple {n} / {total}',
+    done: 'Your basket is full! You mixed up lots of different games.',
   },
   village: {
     hall: '{lesson} hall',

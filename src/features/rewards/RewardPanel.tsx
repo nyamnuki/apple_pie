@@ -19,6 +19,8 @@ import { PETS, type PetId } from '../pets/pets';
 import type { RegionId, ResourceBundle } from '../../types/resources';
 import ChainAttach from '../ledger/ChainAttach';
 import type { LedgerBlock } from '../ledger/necklace';
+import { OpponentPortrait } from '../world/WorldArt';
+import type { OpponentId } from '../world/opponents';
 
 interface Props {
   rewards: ResourceBundle;
@@ -42,10 +44,11 @@ interface Props {
   onAgain: () => void;
   onMoreGames: () => void;
   next?: { title: string; onClick: () => void }; // 아직 안 한 다음 놀이
+  friend?: { id: OpponentId; text: string }; // 같이 놀이한 상대 친구의 한마디 (글만, 소리 없음)
 }
 
 // 보상 화면: 받은 재료를 크게 보여주고, 발견한 원리를 다시 짚어 준다. (화려한 효과는 쓰지 않는다)
-export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next }: Props) {
+export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next, friend }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const bonusEntries = bundleEntries(bonus);
   const stickerDef = sticker ? getSticker(sticker) : undefined;
@@ -70,6 +73,15 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         />
         {/* 그 판에 한 일에 맞는 칭찬 한마디 (과정). 짧은 칭찬과 겹치지 않게 따로. */}
         <p className="text-lg font-semibold text-wood">{t(praise)}</p>
+        {/* 같이 놀이한 상대 친구: 깡충 뛰며 한마디 (말풍선 글만. 점수·이기고 지기 없음) */}
+        {friend && (
+          <div data-friend-reward={friend.id} className="flex w-full max-w-md items-center gap-2 self-center">
+            <span className="animate-pop shrink-0">
+              <OpponentPortrait id={friend.id} size={48} />
+            </span>
+            <p className="min-w-0 flex-1 rounded-2xl border-2 border-bark/15 bg-white/80 px-3 py-1.5 text-left text-base font-semibold leading-snug">{friend.text}</p>
+          </div>
+        )}
 
         <section aria-labelledby="reward-got" className="storybook-card h-fit w-full max-w-md self-center rounded-3xl px-4 py-3">
           <h3 id="reward-got" className="sr-only">

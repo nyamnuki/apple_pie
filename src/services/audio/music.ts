@@ -26,6 +26,7 @@ export function trackFor(screen: Screen, region: RegionId | null): TrackId | nul
     case 'math':
     case 'lesson':
     case 'check':
+    case 'basket':
     case 'snack':
     case 'festival':
       return 'village';
