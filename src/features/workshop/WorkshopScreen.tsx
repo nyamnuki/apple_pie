@@ -151,7 +151,7 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
           const affordable = !locked && canAfford(game.resources, cost);
           const owned = game.furniture[def.id] ?? 0;
           return (
-            <li key={def.id} className={`storybook-card flex flex-col gap-3 rounded-3xl p-4 ${locked ? 'opacity-80' : ''}`}>
+            <li key={def.id} className={`storybook-card flex flex-col gap-3 rounded-3xl p-5 ${locked ? 'opacity-80' : ''}`}>
               <div className="flex items-center gap-3">
                 <span className="relative">
                   <AssetThumb def={def} size={64} />

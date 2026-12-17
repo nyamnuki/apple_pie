@@ -45,13 +45,13 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   useEffect(() => () => stopSpeaking(), []);
 
   return (
-    <div className="flex items-start gap-2">
+    <div className="flex items-start gap-3">
       {/* 기쁘거나 놀랄 때 한 번 폴짝 (표정이 바뀔 때마다 다시) */}
       <span key={`${expression}-${bounce ?? ''}`} className={bounce === 'cheer' && !summary ? 'animate-cheer-hop' : expression === 'happy' || expression === 'surprised' ? 'animate-hop' : undefined}>
         <Character id={speaker} expression={expression} size={summary ? 48 : compact ? 58 : 72} bob />
       </span>
       <div className={`storybook-card relative min-w-0 flex-1 rounded-3xl rounded-tl-none ${summary ? 'min-h-[48px]' : 'min-h-[3.5rem]'}`}>
-        <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`px-4 font-semibold ${summary ? 'truncate py-2 text-xl' : compact ? 'py-2 text-lg' : 'py-3 text-xl'} ${speakable ? 'pr-16' : 'pr-12'}`}>
+        <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`pl-5 font-semibold ${summary ? 'truncate py-2.5 text-xl' : compact ? 'py-3 text-lg leading-snug' : 'py-4 text-xl leading-snug'} ${speakable ? 'pr-16' : 'pr-12'}`}>
           {text}
         </p>
         {speakable && (
@@ -59,7 +59,7 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
             type="button"
             onClick={() => speak(spoken, locale)}
             aria-label={t('a11y.readAloud')}
-            className="absolute bottom-1 right-1 flex h-12 w-12 items-center justify-center rounded-full bg-sage/70 text-bark shadow-pop-sm active:translate-y-0.5"
+            className="absolute bottom-1.5 right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-sage/70 text-bark shadow-pop-sm active:translate-y-0.5"
           >
             <Volume2 size={26} aria-hidden />
           </button>

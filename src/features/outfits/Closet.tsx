@@ -18,7 +18,7 @@ export default function Closet() {
   const next = nextOutfit(count);
 
   return (
-    <section aria-labelledby="closet-title" className="storybook-card mb-4 flex flex-col items-center gap-3 rounded-[2rem] p-4 sm:flex-row sm:items-start">
+    <section aria-labelledby="closet-title" className="storybook-card mb-4 flex flex-col items-center gap-3 rounded-[2rem] p-5 sm:flex-row sm:items-start">
       <div className="flex flex-col items-center">
         <h2 id="closet-title" className="text-xl font-bold">
           {t('outfits.title')}

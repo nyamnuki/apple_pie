@@ -62,7 +62,7 @@ export default function LedgerScreen({ onBack }: { onBack: () => void }) {
                       <article
                         data-ledger-block={block.index}
                         aria-label={t('ledger.boxNumber', { n: formatNumber(block.index) })}
-                        className="storybook-card flex h-full flex-col gap-2 rounded-3xl p-3"
+                        className="storybook-card flex h-full flex-col gap-2 rounded-3xl p-4"
                       >
                         <div className="flex items-center gap-3">
                           <TreasureChest n={formatNumber(block.index)} size={64} />

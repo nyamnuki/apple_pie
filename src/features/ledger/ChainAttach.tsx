@@ -26,7 +26,7 @@ export default function ChainAttach({ block }: { block: LedgerBlock }) {
   useEffect(() => () => stopSpeaking(), []);
 
   return (
-    <section data-chain-attach aria-label={line} className="storybook-card w-full max-w-md rounded-3xl p-4">
+    <section data-chain-attach aria-label={line} className="storybook-card w-full max-w-md rounded-3xl p-5">
       <div className="flex flex-wrap items-center justify-center gap-3">
         <TreasureChest n={formatNumber(block.index)} size={72} />
         <Necklace beads={beads} size={30} max={7} fresh />

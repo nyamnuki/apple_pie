@@ -23,7 +23,7 @@ export default function GrowthMap() {
   const skills = skillMap(game.completedLessons, game.lessonStats);
   const lineOf = (id: SkillId, status: SkillStatus) => t(`growth.${status}`, { skill: t(`parent.skills.${id}`) });
   return (
-    <section aria-labelledby="growth-title" data-growth="" className="storybook-card mb-4 rounded-[2rem] p-4">
+    <section aria-labelledby="growth-title" data-growth="" className="storybook-card mb-4 rounded-[2rem] p-5">
       <h2 id="growth-title" className="text-xl font-bold">
         {t('growth.title')}
       </h2>

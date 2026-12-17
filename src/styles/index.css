@@ -163,11 +163,11 @@
   }
   /* 노치·홈 막대 영역을 피하는 여백 */
   .safe-pad {
-    padding-top: max(env(safe-area-inset-top), 0.75rem);
+    padding-top: max(env(safe-area-inset-top), 1rem);
     /* 아래 끝 버튼은 홈 막대·손가락 쥔 자리에서 16px 더 올린다 (개선 프롬프트 1-4) */
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
-    padding-left: max(env(safe-area-inset-left), 1rem);
-    padding-right: max(env(safe-area-inset-right), 1rem);
+    padding-left: max(env(safe-area-inset-left), 1.25rem);
+    padding-right: max(env(safe-area-inset-right), 1.25rem);
   }
 }
 
