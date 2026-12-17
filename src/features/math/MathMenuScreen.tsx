@@ -39,13 +39,14 @@ const AREA_KEY: Record<MathArea, TranslationKey> = {
 
 interface Props {
   regionId: RegionId;
+  startHere?: LessonId | null; // 오늘의 놀이 (이 마을 놀이면 '여기부터' 표시)
   onPick: (id: LessonId) => void;
   onBack: () => void;
 }
 
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).
 // 상대 친구는 놀이 화면 안에서 나온다
-export default function MathMenuScreen({ regionId, onPick, onBack }: Props) {
+export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: Props) {
   const { t, tKey } = useI18n();
   const { game } = useGame();
   const region = getRegion(regionId);
@@ -65,26 +66,37 @@ export default function MathMenuScreen({ regionId, onPick, onBack }: Props) {
       </div>
       {/* 그 마을 안내 친구의 소개 (자동 읽기를 켜면 소리로도) */}
       <div className="mb-4">
-        <GuideBubble compact speaker={GUIDE_OF[region.id]} expression="happy" text={`${t(`regions.intro.${region.id}`)} ${t('math.chooseLesson')}`} say={[t(`regions.intro.${region.id}`), t('math.chooseLesson')]} />
+        <GuideBubble compact daily={`village-${region.id}`} speaker={GUIDE_OF[region.id]} expression="happy" text={`${t(`regions.intro.${region.id}`)} ${t('math.chooseLesson')}`} say={[t(`regions.intro.${region.id}`), t('math.chooseLesson')]} />
       </div>
 
       <ul className="grid gap-3 sm:grid-cols-2">
         {lessons.map((lesson) => {
           const icon = MATH_ITEMS[lesson.icon];
+          const here = lesson.id === startHere;
           return (
-            <li key={lesson.id} className="relative">
+            <li key={lesson.id} className="flex items-center gap-2" data-start-here={here ? '' : undefined}>
               <button
                 type="button"
                 onClick={() => onPick(lesson.id)}
-                className="flex min-h-[88px] w-full items-center gap-4 rounded-3xl bg-cream py-3 pl-4 pr-16 text-left shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm"
+                className={`flex min-h-[96px] min-w-0 flex-1 items-center gap-4 rounded-3xl bg-cream py-3 pl-3 pr-4 text-left shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${here ? 'ring-4 ring-[#E0A93B] ring-offset-2 ring-offset-cream' : ''}`}
               >
-                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-apricot">
-                  <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={44} />
+                {/* 그림을 크게, 글자는 조금 작게 (글을 아직 못 읽는 아이는 그림으로 고른다: 개선 프롬프트 1-3) */}
+                <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl bg-apricot">
+                  <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={54} />
                 </span>
                 <span className="min-w-0 flex-1">
+                  {/* 다음에 할 놀이: 글자 띠와 테두리 (색만으로 알리지 않게 글자도) */}
+                  {here && (
+                    <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-[#F2CF5B] px-2 text-sm font-bold text-bark" data-here-badge="">
+                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                        <path d="M8 1.5 l1.9 4 l4.4 .5 l-3.3 3 l.9 4.4 l-3.9 -2.2 l-3.9 2.2 l.9 -4.4 l-3.3 -3 l4.4 -.5 z" fill="#fff8ea" stroke="#6B5444" strokeWidth="1.2" strokeLinejoin="round" />
+                      </svg>
+                      {t('today.startHere')}
+                    </span>
+                  )}
                   {/* 분류 이름이 놀이 이름과 같으면 ('더하기 / 더하기') 한 번만 */}
                   {t(AREA_KEY[lesson.area]) !== t(lessonKey(lesson.id, 'title')) && <span className="block text-sm font-semibold text-wood">{t(AREA_KEY[lesson.area])}</span>}
-                  <span className="block text-2xl font-bold leading-tight">{t(lessonKey(lesson.id, 'title'))}</span>
+                  <span className="block text-xl font-bold leading-tight">{t(lessonKey(lesson.id, 'title'))}</span>
                   {/* 해 본 놀이: 체크, '해 보기'를 한 번에 맞힌 적이 있으면 별 (글자와 모양으로 표시) */}
                   {game.completedLessons.includes(lesson.id) && (
                     <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm font-semibold">
@@ -104,8 +116,8 @@ export default function MathMenuScreen({ regionId, onPick, onBack }: Props) {
                   )}
                 </span>
               </button>
-              {/* 놀이 이름 듣기 (카드 버튼 밖, 오른쪽 위) */}
-              <SpeakButton text={t(lessonKey(lesson.id, 'title'))} className="absolute right-2 top-2" />
+              {/* 놀이 이름 듣기: 카드와 겹치지 않게 카드 옆에 따로 (겹치면 스피커를 눌러도 카드가 눌릴 수 있다) */}
+              <SpeakButton text={t(lessonKey(lesson.id, 'title'))} className="!h-14 !w-14" />
             </li>
           );
         })}

@@ -1,15 +1,13 @@
-import { Clock, Play, RotateCcw, Settings } from '../../components/icons';
+import { Clock, Play, Settings } from '../../components/icons';
 import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
 import SaveNotice from '../../components/SaveNotice';
 import Character from '../../components/characters/Character';
 import TitleScene from '../../components/art/TitleScene';
 import { useI18n } from '../../i18n';
-import { useGame } from '../GameProvider';
 import { useSound } from '../../services/audio/SoundProvider';
-import { lessonKey } from '../../data/math/lessons';
-import { lastLesson } from '../../features/math/lastLesson';
-import type { LessonId } from '../../types/math';
+import TodayButton from '../../features/math/TodayButton';
+import type { TodayPick } from '../../features/math/todayPick';
 import type { LoadStatus } from '../../services/storage/gameSave';
 
 // 타이틀 화면: 루루가 반겨 준다.
@@ -18,17 +16,17 @@ interface Props {
   onSettings: () => void;
   notice: LoadStatus | null; // 보여줄 저장 안내 (없으면 null)
   onCloseNotice: () => void;
-  onContinue?: (id: LessonId) => void; // 마지막으로 한 놀이를 바로 시작
+  today?: TodayPick | null; // 오늘의 놀이 (다시 온 아이만). 누르면 바로 그 놀이의 첫 장면
+  onToday?: (pick: TodayPick) => void;
   onParent: () => void; // 쉬어 가기 표시를 누르면 어른 설정 (곱하기 확인을 거친다)
 }
 
-export default function TitleScreen({ onStart, onSettings, notice, onCloseNotice, onContinue, onParent }: Props) {
+export default function TitleScreen({ onStart, onSettings, notice, onCloseNotice, today, onToday, onParent }: Props) {
   const { t, formatNumber } = useI18n();
-  const { game } = useGame();
   const { breakMinutes, textSize } = useSound();
-  const last = lastLesson(game.lessonStats);
-  // 이어서 하기(와 큰 글씨)가 있으면 iPhone SE 세로(667)에서 쉬어 가기가 화면 밖으로 밀린다.
-  const crowded = Boolean(onContinue && last);
+  // 오늘의 놀이(와 큰 글씨)가 있으면 iPhone SE 세로(667)에서 쉬어 가기가 화면 밖으로 밀린다.
+  // 그때는 그림과 제목을 줄이고, 버튼은 64px 아래로 줄이지 않는다 (개선 프롬프트 1-4).
+  const crowded = Boolean(onToday && today);
   // 쉬어 가기 상태 (어른이 바꾼다). 어디 있는지 찾지 않아도 되도록 타이틀에 그대로 보여 준다.
   const restState = breakMinutes ? t('breaks.every', { n: formatNumber(breakMinutes) }) : t('breaks.everyOff');
   return (
@@ -36,7 +34,7 @@ export default function TitleScreen({ onStart, onSettings, notice, onCloseNotice
       <TitleScene />
       {notice && <SaveNotice status={notice} onClose={onCloseNotice} />}
       <div className={`relative flex justify-end [@media(max-height:500px)]:absolute [@media(max-height:500px)]:right-0 [@media(max-height:500px)]:top-[max(env(safe-area-inset-top),0.25rem)] [@media(max-height:500px)]:z-10 ${crowded ? '[@media(max-height:740px)]:absolute [@media(max-height:740px)]:right-0 [@media(max-height:740px)]:top-1 [@media(max-height:740px)]:z-10' : ''}`}>
-        <BigButton variant="soft" size="icon" onClick={onSettings} aria-label={t('a11y.openSettings')} className={crowded ? '[@media(max-height:740px)]:!h-[48px] [@media(max-height:740px)]:!w-[48px]' : ''}>
+        <BigButton variant="soft" size="icon" onClick={onSettings} aria-label={t('a11y.openSettings')} className={crowded ? '[@media(max-height:740px)]:!h-[52px] [@media(max-height:740px)]:!w-[52px]' : ''}>
           <Settings size={28} aria-hidden />
         </BigButton>
       </div>
@@ -56,17 +54,12 @@ export default function TitleScreen({ onStart, onSettings, notice, onCloseNotice
             <h1 className={`storybook-card rounded-[2rem] px-6 py-2 text-5xl font-bold sm:text-6xl [@media(max-height:500px)]:px-4 [@media(max-height:500px)]:py-1 [@media(max-height:500px)]:text-4xl ${crowded ? '[@media(max-height:740px)]:px-4 [@media(max-height:740px)]:py-1 [@media(max-height:740px)]:text-4xl' : ''}`}>{t('app.title')}</h1>
             <p className={`mt-3 inline-block rounded-full bg-cream/80 px-4 text-2xl font-semibold text-wood [@media(max-height:500px)]:mt-1 [@media(max-height:500px)]:text-lg ${crowded ? '[@media(max-height:740px)]:mt-1 [@media(max-height:740px)]:text-lg' : ''}`}>{t('app.subtitle')}</p>
           </div>
-          <BigButton size="lg" onClick={onStart} className={`w-full [@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-xl ${crowded ? '[@media(max-height:740px)]:!min-h-[48px] [@media(max-height:740px)]:!py-1 [@media(max-height:740px)]:!text-xl' : ''}`}>
+          {/* 다시 온 아이: 오늘의 놀이가 맨 위 (한 번 눌러 바로 첫 문제). 시작하기는 내 방으로 */}
+          {onToday && today && <TodayButton pick={today} onPlay={() => onToday(today)} />}
+          <BigButton size="lg" onClick={onStart} className={`w-full [@media(max-height:500px)]:!min-h-[64px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-xl ${crowded ? '[@media(max-height:740px)]:!min-h-[64px] [@media(max-height:740px)]:!py-1 [@media(max-height:740px)]:!text-xl' : ''}`}>
             <Play size={30} fill="currentColor" aria-hidden />
             {t('menu.start')}
           </BigButton>
-          {/* 이어서 하기: 마지막으로 끝낸 놀이를 바로 (처음 하는 아이에게는 없음) */}
-          {onContinue && last && (
-            <BigButton variant="sage" onClick={() => onContinue(last)} className="w-full [@media(max-height:740px)]:!min-h-[48px] [@media(max-height:740px)]:!py-1 [@media(max-height:740px)]:!text-lg">
-              <RotateCcw size={24} aria-hidden />
-              {t('menu.continue', { title: t(lessonKey(last, 'title')) })}
-            </BigButton>
-          )}
         </div>
       </div>
 
@@ -75,7 +68,7 @@ export default function TitleScreen({ onStart, onSettings, notice, onCloseNotice
         type="button"
         onClick={onParent}
         aria-label={t('breaks.open', { state: restState })}
-        className={`relative mx-auto mt-4 flex min-h-[56px] items-center gap-2 rounded-full bg-cream/85 px-5 text-lg font-bold text-wood shadow-pop-sm [@media(max-height:500px)]:mt-1 [@media(max-height:500px)]:min-h-[48px] [@media(max-height:500px)]:text-base ${crowded ? '[@media(max-height:740px)]:mt-2 [@media(max-height:740px)]:min-h-[48px]' : ''}`}
+        className={`relative mx-auto mt-4 flex min-h-[56px] items-center gap-2 rounded-full bg-cream/85 px-5 text-lg font-bold text-wood shadow-pop-sm [@media(max-height:500px)]:mt-1 [@media(max-height:500px)]:min-h-[56px] [@media(max-height:500px)]:text-base ${crowded ? '[@media(max-height:740px)]:mt-2 [@media(max-height:740px)]:min-h-[56px]' : ''}`}
       >
         <Clock size={22} aria-hidden />
         {restState}

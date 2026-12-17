@@ -33,18 +33,18 @@ for (const locale of ['en', 'ko'] as const) {
     await page.locator('button:has(svg[data-icon="question"])').click();
     await check(page, 'room-quiz');
     await page.locator('main button:has(svg[data-icon="check"])').last().click(); // 다 했어요
-    await nav(1).click();
+    await nav(2).click();
     await check(page, 'decorate');
     await page.locator('ul li button').nth(4).click(); // 장난감 상자 (놓기)
     await check(page, 'decorate-placing');
     await back();
-    await nav(2).click();
+    await nav(3).click();
     await check(page, 'workshop');
     await back();
-    await nav(3).click();
+    await nav(4).click();
     await check(page, 'bag');
     await back();
-    await nav(4).click();
+    await nav(5).click();
     await check(page, 'stickers');
     await page.locator('[data-sticker="apple"] button').click();
     await check(page, 'sticker-closeup');

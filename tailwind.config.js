@@ -50,6 +50,8 @@ export default {
         flash: { '0%': { opacity: '0.85' }, '100%': { opacity: '0' } },
         // 새 보물 상자가 사슬 끝에 살며시 붙기
         join: { '0%': { transform: 'translateX(36px)', opacity: '0' }, '100%': { transform: 'translateX(0)', opacity: '1' } },
+        // 다음에 갈 곳 화살표가 그 자리를 콕콕 가리키기 (움직임 줄이기면 멈춘 화살표)
+        nudge: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(7px)' } },
       },
       animation: {
         pop: 'pop 0.25s ease-out both',
@@ -62,6 +64,7 @@ export default {
         walk: 'walk 0.36s ease-in-out infinite',
         flash: 'flash 0.5s ease-out both',
         join: 'join 1.1s ease-out both',
+        nudge: 'nudge 1.1s ease-in-out infinite',
       },
       boxShadow: {
         // 눌리는 느낌의 입체 버튼 그림자
