@@ -5536,5 +5536,446 @@
   ],
   "display": "100",
   "text": "One hundred."
+ },
+ {
+  "no": 615,
+  "file": "615.mp3",
+  "keys": [
+   "wrapUp.bubble:1"
+  ],
+  "display": "Games played today: 1. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: one. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 616,
+  "file": "616.mp3",
+  "keys": [
+   "wrapUp.bubble:2"
+  ],
+  "display": "Games played today: 2. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: two. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 617,
+  "file": "617.mp3",
+  "keys": [
+   "wrapUp.bubble:3"
+  ],
+  "display": "Games played today: 3. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: three. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 618,
+  "file": "618.mp3",
+  "keys": [
+   "wrapUp.bubble:4"
+  ],
+  "display": "Games played today: 4. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: four. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 619,
+  "file": "619.mp3",
+  "keys": [
+   "wrapUp.bubble:5"
+  ],
+  "display": "Games played today: 5. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: five. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 620,
+  "file": "620.mp3",
+  "keys": [
+   "wrapUp.bubble:6"
+  ],
+  "display": "Games played today: 6. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: six. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 621,
+  "file": "621.mp3",
+  "keys": [
+   "wrapUp.bubble:7"
+  ],
+  "display": "Games played today: 7. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: seven. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 622,
+  "file": "622.mp3",
+  "keys": [
+   "wrapUp.bubble:8"
+  ],
+  "display": "Games played today: 8. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: eight. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 623,
+  "file": "623.mp3",
+  "keys": [
+   "wrapUp.bubble:9"
+  ],
+  "display": "Games played today: 9. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: nine. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 624,
+  "file": "624.mp3",
+  "keys": [
+   "wrapUp.bubble:10"
+  ],
+  "display": "Games played today: 10. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: ten. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 625,
+  "file": "625.mp3",
+  "keys": [
+   "wrapUp.bubble:11"
+  ],
+  "display": "Games played today: 11. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: eleven. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 626,
+  "file": "626.mp3",
+  "keys": [
+   "wrapUp.bubble:12"
+  ],
+  "display": "Games played today: 12. Yawn... Lulu is getting sleepy. See you soon!",
+  "text": "Games played today: twelve. Yawn... Lulu is getting sleepy. See you soon!"
+ },
+ {
+  "no": 627,
+  "file": "627.mp3",
+  "keys": [
+   "firstVisit.workshop"
+  ],
+  "display": "Make furniture with the things you collected. When you have enough, tap here!",
+  "text": "Make furniture with the things you collected. When you have enough, tap here!"
+ },
+ {
+  "no": 628,
+  "file": "628.mp3",
+  "keys": [
+   "firstVisit.decorate"
+  ],
+  "display": "Pick a piece of furniture and put it in your room!",
+  "text": "Pick a piece of furniture and put it in your room!"
+ },
+ {
+  "no": 629,
+  "file": "629.mp3",
+  "keys": [
+   "firstVisit.festival"
+  ],
+  "display": "Tap a stage and Lulu walks there. Solve that village's puzzle on the stage!",
+  "text": "Tap a stage and Lulu walks there. Solve that village's puzzle on the stage!"
+ },
+ {
+  "no": 630,
+  "file": "630.mp3",
+  "keys": [
+   "basket.done"
+  ],
+  "display": "Your basket is full! You mixed up lots of different games.",
+  "text": "Your basket is full! You mixed up lots of different games."
+ },
+ {
+  "no": 631,
+  "file": "631.mp3",
+  "keys": [
+   "growth.done:counting"
+  ],
+  "display": "Counting: I can do it all!",
+  "text": "Counting: I can do it all!"
+ },
+ {
+  "no": 632,
+  "file": "632.mp3",
+  "keys": [
+   "growth.practicing:counting"
+  ],
+  "display": "Counting: I am practicing.",
+  "text": "Counting: I am practicing."
+ },
+ {
+  "no": 633,
+  "file": "633.mp3",
+  "keys": [
+   "growth.later:counting"
+  ],
+  "display": "Counting: Coming soon.",
+  "text": "Counting: Coming soon."
+ },
+ {
+  "no": 634,
+  "file": "634.mp3",
+  "keys": [
+   "growth.done:comparing"
+  ],
+  "display": "Comparing: I can do it all!",
+  "text": "Comparing: I can do it all!"
+ },
+ {
+  "no": 635,
+  "file": "635.mp3",
+  "keys": [
+   "growth.practicing:comparing"
+  ],
+  "display": "Comparing: I am practicing.",
+  "text": "Comparing: I am practicing."
+ },
+ {
+  "no": 636,
+  "file": "636.mp3",
+  "keys": [
+   "growth.later:comparing"
+  ],
+  "display": "Comparing: Coming soon.",
+  "text": "Comparing: Coming soon."
+ },
+ {
+  "no": 637,
+  "file": "637.mp3",
+  "keys": [
+   "growth.done:addition"
+  ],
+  "display": "Adding: I can do it all!",
+  "text": "Adding: I can do it all!"
+ },
+ {
+  "no": 638,
+  "file": "638.mp3",
+  "keys": [
+   "growth.practicing:addition"
+  ],
+  "display": "Adding: I am practicing.",
+  "text": "Adding: I am practicing."
+ },
+ {
+  "no": 639,
+  "file": "639.mp3",
+  "keys": [
+   "growth.later:addition"
+  ],
+  "display": "Adding: Coming soon.",
+  "text": "Adding: Coming soon."
+ },
+ {
+  "no": 640,
+  "file": "640.mp3",
+  "keys": [
+   "growth.done:subtraction"
+  ],
+  "display": "Taking away: I can do it all!",
+  "text": "Taking away: I can do it all!"
+ },
+ {
+  "no": 641,
+  "file": "641.mp3",
+  "keys": [
+   "growth.practicing:subtraction"
+  ],
+  "display": "Taking away: I am practicing.",
+  "text": "Taking away: I am practicing."
+ },
+ {
+  "no": 642,
+  "file": "642.mp3",
+  "keys": [
+   "growth.later:subtraction"
+  ],
+  "display": "Taking away: Coming soon.",
+  "text": "Taking away: Coming soon."
+ },
+ {
+  "no": 643,
+  "file": "643.mp3",
+  "keys": [
+   "growth.done:patterns"
+  ],
+  "display": "Patterns: I can do it all!",
+  "text": "Patterns: I can do it all!"
+ },
+ {
+  "no": 644,
+  "file": "644.mp3",
+  "keys": [
+   "growth.practicing:patterns"
+  ],
+  "display": "Patterns: I am practicing.",
+  "text": "Patterns: I am practicing."
+ },
+ {
+  "no": 645,
+  "file": "645.mp3",
+  "keys": [
+   "growth.later:patterns"
+  ],
+  "display": "Patterns: Coming soon.",
+  "text": "Patterns: Coming soon."
+ },
+ {
+  "no": 646,
+  "file": "646.mp3",
+  "keys": [
+   "growth.done:shapes"
+  ],
+  "display": "Shapes: I can do it all!",
+  "text": "Shapes: I can do it all!"
+ },
+ {
+  "no": 647,
+  "file": "647.mp3",
+  "keys": [
+   "growth.practicing:shapes"
+  ],
+  "display": "Shapes: I am practicing.",
+  "text": "Shapes: I am practicing."
+ },
+ {
+  "no": 648,
+  "file": "648.mp3",
+  "keys": [
+   "growth.later:shapes"
+  ],
+  "display": "Shapes: Coming soon.",
+  "text": "Shapes: Coming soon."
+ },
+ {
+  "no": 649,
+  "file": "649.mp3",
+  "keys": [
+   "growth.done:measuring"
+  ],
+  "display": "Measuring: I can do it all!",
+  "text": "Measuring: I can do it all!"
+ },
+ {
+  "no": 650,
+  "file": "650.mp3",
+  "keys": [
+   "growth.practicing:measuring"
+  ],
+  "display": "Measuring: I am practicing.",
+  "text": "Measuring: I am practicing."
+ },
+ {
+  "no": 651,
+  "file": "651.mp3",
+  "keys": [
+   "growth.later:measuring"
+  ],
+  "display": "Measuring: Coming soon.",
+  "text": "Measuring: Coming soon."
+ },
+ {
+  "no": 652,
+  "file": "652.mp3",
+  "keys": [
+   "growth.done:clock"
+  ],
+  "display": "Clocks: I can do it all!",
+  "text": "Clocks: I can do it all!"
+ },
+ {
+  "no": 653,
+  "file": "653.mp3",
+  "keys": [
+   "growth.practicing:clock"
+  ],
+  "display": "Clocks: I am practicing.",
+  "text": "Clocks: I am practicing."
+ },
+ {
+  "no": 654,
+  "file": "654.mp3",
+  "keys": [
+   "growth.later:clock"
+  ],
+  "display": "Clocks: Coming soon.",
+  "text": "Clocks: Coming soon."
+ },
+ {
+  "no": 655,
+  "file": "655.mp3",
+  "keys": [
+   "growth.done:sharing"
+  ],
+  "display": "Sharing: I can do it all!",
+  "text": "Sharing: I can do it all!"
+ },
+ {
+  "no": 656,
+  "file": "656.mp3",
+  "keys": [
+   "growth.practicing:sharing"
+  ],
+  "display": "Sharing: I am practicing.",
+  "text": "Sharing: I am practicing."
+ },
+ {
+  "no": 657,
+  "file": "657.mp3",
+  "keys": [
+   "growth.later:sharing"
+  ],
+  "display": "Sharing: Coming soon.",
+  "text": "Sharing: Coming soon."
+ },
+ {
+  "no": 658,
+  "file": "658.mp3",
+  "keys": [
+   "growth.done:multiplying"
+  ],
+  "display": "Multiplying: I can do it all!",
+  "text": "Multiplying: I can do it all!"
+ },
+ {
+  "no": 659,
+  "file": "659.mp3",
+  "keys": [
+   "growth.practicing:multiplying"
+  ],
+  "display": "Multiplying: I am practicing.",
+  "text": "Multiplying: I am practicing."
+ },
+ {
+  "no": 660,
+  "file": "660.mp3",
+  "keys": [
+   "growth.later:multiplying"
+  ],
+  "display": "Multiplying: Coming soon.",
+  "text": "Multiplying: Coming soon."
+ },
+ {
+  "no": 661,
+  "file": "661.mp3",
+  "keys": [
+   "growth.done:chain"
+  ],
+  "display": "Bead necklace: I can do it all!",
+  "text": "Bead necklace: I can do it all!"
+ },
+ {
+  "no": 662,
+  "file": "662.mp3",
+  "keys": [
+   "growth.practicing:chain"
+  ],
+  "display": "Bead necklace: I am practicing.",
+  "text": "Bead necklace: I am practicing."
+ },
+ {
+  "no": 663,
+  "file": "663.mp3",
+  "keys": [
+   "growth.later:chain"
+  ],
+  "display": "Bead necklace: Coming soon.",
+  "text": "Bead necklace: Coming soon."
  }
 ]
