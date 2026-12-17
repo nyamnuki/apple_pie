@@ -1,4 +1,5 @@
 import { Hammer, Sofa, Chest } from '../../components/icons';
+import { useDailyRead } from '../../services/speech/useDailyRead';
 import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
@@ -24,6 +25,7 @@ interface Props {
 // 인벤토리: 모은 재료와 가진 가구를 한눈에 본다
 export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedger, onPlace }: Props) {
   const { t, tKey, formatNumber } = useI18n();
+  useDailyRead('inventory', [t('inventory.title')]);
   const { game } = useGame();
   const { layout } = useRoom();
   const materials = RESOURCES.filter((r) => (game.resources[r.id] ?? 0) > 0);

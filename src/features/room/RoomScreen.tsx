@@ -11,12 +11,16 @@ import { roomTip } from './roomTip';
 import { roomQuiz, type RoomQuiz } from './roomQuiz';
 import { saveRoomPhoto } from '../photo/roomPhoto';
 import ChoiceButtons from '../math/components/ChoiceButtons';
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useSound } from '../../services/audio/SoundProvider';
 import { petsFor } from '../pets/pets';
 import { useI18n } from '../../i18n';
+import TodayButton from '../math/TodayButton';
+import type { TodayPick } from '../math/todayPick';
 
 interface Props {
+  today?: TodayPick | null; // 오늘의 놀이 (끝낸 놀이가 있는 아이). 누르면 바로 첫 장면
+  onToday?: (pick: TodayPick) => void;
   onPlay: () => void;
   onDecorate: () => void;
   onWorkshop: () => void;
@@ -28,7 +32,7 @@ interface Props {
 }
 
 // 내 방(홈) 화면: 지금 꾸며진 방을 보여주고, 놀이하기·방 꾸미기로 갈 수 있다.
-export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
+export default function RoomScreen({ today, onToday, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
   const { t, tKey, locale, formatNumber } = useI18n();
   const { layout } = useRoom();
   const { game } = useGame();
@@ -105,6 +109,7 @@ export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory
         ) : (
           <GuideBubble
             compact
+            daily="room"
             text={note ? t(note) : tipText}
             say={[note ? t(note) : tipSay]}
             expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key.startsWith('room.tips.cozy') ? 'happy' : 'cheer'}
@@ -113,7 +118,7 @@ export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(max-height:500px)]:flex-row">
-        <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[190px]">
+        <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[150px]">
           {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
           <ZoomableRoom className="min-h-0 w-full flex-1">
             <div ref={roomRef} className="h-full w-full">
@@ -154,34 +159,31 @@ export default function RoomScreen({ onPlay, onDecorate, onWorkshop, onInventory
             </BigButton>
           </div>
         ) : (
-          <nav className="grid grid-cols-2 gap-3 [@media(max-height:500px)]:w-64 [@media(max-height:500px)]:content-center">
-            <BigButton size="lg" variant="sage" className="col-span-2 flex-col !gap-1 !px-3 [@media(max-height:700px)]:!min-h-[60px] [@media(max-height:700px)]:!py-1" onClick={onPlay}>
-              <Puzzle size={30} aria-hidden />
-              {t('menu.play')}
-            </BigButton>
-            <BigButton variant="primary" className="flex-col !gap-1 !px-2" onClick={onDecorate}>
-              <Sofa size={26} aria-hidden />
-              {t('menu.decorate')}
-            </BigButton>
-            <BigButton variant="primary" className="flex-col !gap-1 !px-2" onClick={onWorkshop}>
-              <Hammer size={26} aria-hidden />
-              {t('menu.workshop')}
-            </BigButton>
-            <BigButton variant="soft" className="!min-h-[52px] !px-2" onClick={onInventory}>
-              <Backpack size={24} aria-hidden />
-              {t('menu.inventory')}
-            </BigButton>
-            <BigButton variant="soft" className="!min-h-[52px] !px-2" onClick={onStickers}>
-              <BookHeart size={24} aria-hidden />
-              {t('menu.stickers')}
-            </BigButton>
-            <BigButton variant="soft" className="col-span-2 flex-col !gap-0.5 !px-3 [@media(max-height:700px)]:!min-h-[52px] [@media(max-height:700px)]:!py-1 [@media(max-height:700px)]:!text-lg" onClick={onLedger}>
-              <Chest size={26} aria-hidden />
-              {t('menu.ledger')}
-            </BigButton>
-          </nav>
+          <div className="flex flex-col gap-3 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:justify-center">
+            {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1) */}
+            {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
+            {/* 버튼은 모두 64px 이상, 아이콘은 크게 글자는 조금 작게 (1-3, 1-4). 수학 놀이(초록) · 꾸미기·만들기(나무색) · 보기(크림) */}
+            <nav className="grid grid-cols-2 gap-3">
+              <NavButton variant="sage" onClick={onPlay} icon={<Puzzle size={32} aria-hidden />} label={t('menu.play')} />
+              <NavButton variant="sage" onClick={onLedger} icon={<Chest size={32} aria-hidden />} label={t('menu.ledger')} />
+              <NavButton variant="primary" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} />
+              <NavButton variant="primary" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} />
+              <NavButton variant="soft" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
+              <NavButton variant="soft" onClick={onStickers} icon={<BookHeart size={32} aria-hidden />} label={t('menu.stickers')} />
+            </nav>
+          </div>
         )}
       </div>
     </AppShell>
+  );
+}
+
+// 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
+function NavButton({ variant, onClick, icon, label }: { variant: 'sage' | 'primary' | 'soft'; onClick: () => void; icon: ReactNode; label: string }) {
+  return (
+    <BigButton variant={variant} className="!min-h-[64px] flex-col !gap-1 !px-2 !py-2 !text-lg [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2" onClick={onClick}>
+      {icon}
+      {label}
+    </BigButton>
   );
 }

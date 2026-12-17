@@ -3,6 +3,8 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import BigButton from '../../components/BigButton';
 import Rosette from '../../components/art/Rosette';
+import RegionIcon from '../../components/RegionIcon';
+import { useDailyRead } from '../../services/speech/useDailyRead';
 import { Check, Lock, Question } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
 import { useI18n } from '../../i18n';
@@ -34,6 +36,7 @@ interface Props {
   onFestival: () => void;
   onHome: () => void;
   onDaily?: () => void;
+  goal?: RegionId | null; // 다음에 갈 마을 (오늘의 놀이가 있는 마을). 없으면 지금 할 마을
 }
 
 // 한 칸 걷는 시간 (ms). 먼 길은 조금 빨리 걸어서 어디든 2초 안팎이면 닿는다
@@ -59,16 +62,20 @@ const faceOf = (dc: number, dr: number, was: Facing): Facing => (dc > 0 ? 'right
 // - 움직임 줄이기: 걷지 않고 바로 옮겨 간다.
 // - 아직 안 열린 마을은 대문 앞까지 가서 여는 법을 볼 수 있고, 그 위 길은 울타리와 안개로 막혀 있다.
 // 루루가 어디 서 있었는지는 저장하지 않는다 (저장 형식 그대로).
-export default function WorldScreen({ start, onVillage, onShop, onFestival, onHome, onDaily }: Props) {
+export default function WorldScreen({ start, onVillage, onShop, onFestival, onHome, onDaily, goal }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const { play } = useSound();
   const reduceMotion = useReduceMotion();
   const map = worldMap();
   const worldUrl = useWorldUrl();
+  useDailyRead('map', [t('world.hint')]);
 
   const isOpen = useCallback((id: RegionId) => isRegionOpen(id, game.completedLessons, game.startRegion), [game.completedLessons, game.startRegion]);
   const nowRegion = currentRegion(game.completedLessons, game.startRegion);
+  // 다음에 갈 곳 (개선 프롬프트 1-2): 그 마을 대문 위 화살표, 루루 위 말풍선
+  const goalRegion = goal && isOpen(goal) ? goal : nowRegion;
+  const goalPlace = map.places.find((p) => p.kind === 'village' && p.region === goalRegion);
   const fenceAt = useMemo(() => fenceIndex(REGIONS.map((r) => isOpen(r.id))), [isOpen]);
   const fence = useMemo(() => fenceTile(map, fenceAt), [map, fenceAt]);
   // 보이는 장소: 간식가게는 아랫마을이 열려 있을 때만
@@ -428,6 +435,18 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
               ) : null,
             )}
 
+            {/* 다음에 갈 마을: 대문 위에서 콕콕 가리키는 화살표 (루루가 이미 그 문 앞이면 숨김) */}
+            {goalPlace && here?.id !== goalPlace.id && (
+              <span
+                data-goal={goalRegion}
+                aria-hidden="true"
+                className={`pointer-events-none absolute z-[6] block ${reduceMotion ? '' : 'animate-nudge'}`}
+                style={{ left: px((goalPlace.door.c + 0.5) * TILE) - 18, top: px(goalPlace.door.r * TILE) - 40, width: 36, height: 40 }}
+              >
+                <GoalArrow />
+              </span>
+            )}
+
             {/* 루루 */}
             <span data-lulu={`${tile.c},${tile.r}`} data-at={here?.id} data-walking={moving ? '' : undefined} className="contents">
               <Standing url={luluSrc} w={LULU_W} h={LULU_H} x={lx} y={ly} scale={scale} z={6} />
@@ -440,6 +459,18 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
                 style={{ left: Math.min(px(WIDTH) * 0.75, Math.max(px(WIDTH) * 0.25, lx)), top: ly - px(LULU_H) - 8, transform: 'translate(-50%, -100%)' }}
               >
                 {placeName(here)}
+              </span>
+            )}
+            {/* 문 앞이 아니면 루루가 다음에 갈 마을을 그림으로 알려 준다 ('여기!') */}
+            {!here && !moving && goalPlace && (
+              <span
+                data-goal-bubble={goalRegion}
+                aria-hidden="true"
+                className="pointer-events-none absolute z-[7] flex w-max items-center gap-1 rounded-2xl border-2 border-[#3b2a1e] bg-[#fff8ea] px-2 py-0.5 text-base font-bold leading-tight text-[#3b2a1e] shadow-pop"
+                style={{ left: Math.min(px(WIDTH) * 0.8, Math.max(px(WIDTH) * 0.2, lx)), top: ly - px(LULU_H) - 8, transform: 'translate(-50%, -100%)' }}
+              >
+                <RegionIcon id={goalRegion} size={24} />
+                {t('today.here')}
               </span>
             )}
           </div>
@@ -489,5 +520,15 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
         </div>
       </div>
     </AppShell>
+  );
+}
+
+// 다음에 갈 곳 화살표: 노란 별빛 화살표 (테두리가 있어 풀밭·길 어디서나 또렷하게)
+function GoalArrow() {
+  return (
+    <svg viewBox="0 0 36 40" width="36" height="40" aria-hidden="true">
+      <path d="M11 3 H25 V19 H33 L18 37 L3 19 H11 Z" fill="#F2CF5B" stroke="#3b2a1e" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M15 7 V21" stroke="#fff8ea" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+    </svg>
   );
 }

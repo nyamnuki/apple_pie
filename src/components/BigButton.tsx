@@ -11,7 +11,7 @@ const VARIANTS: Record<Variant, string> = {
 
 const SIZES: Record<Size, string> = {
   // 문구가 길어져도 깨지지 않게 높이는 최소값만 정하고 줄바꿈을 허용한다
-  md: 'min-h-[56px] px-5 py-2 text-xl',
+  md: 'min-h-[64px] px-5 py-2 text-xl',
   lg: 'min-h-[72px] px-8 py-3 text-2xl',
   icon: 'h-14 w-14 shrink-0 text-xl',
 };
@@ -27,7 +27,7 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
 }
 
-// 아이가 누르기 쉬운 큰 버튼 (높이 최소 56px). 누르면 살짝 내려간다.
+// 아이가 누르기 쉬운 큰 버튼 (높이 최소 64px, 개선 프롬프트 1-4). 누르면 살짝 내려간다.
 // 쓰임: primary(진한 나무색) = 그 화면에서 가장 중요한 한 가지 / sage(초록) = 놀이·이동 / soft(크림) = 그만두기·뒤로 같은 보조 동작
 export default function BigButton({ variant = 'primary', size = 'md', className = '', children, ...rest }: Props) {
   return (

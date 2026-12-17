@@ -9,7 +9,6 @@ export const ko: Messages = {
     promise: '광고 없음 · 결제 없음 · 개인정보 수집 없음',
   },
   menu: {
-    continue: '이어서 하기: {title}',
     start: '시작하기',
     play: '놀이하기',
     decorate: '방 꾸미기',
@@ -18,6 +17,14 @@ export const ko: Messages = {
     stickers: '스티커 도감',
     ledger: '보물 상자',
     back: '뒤로',
+  },
+  // 오늘의 놀이: 타이틀·방에서 한 번 눌러 바로 첫 문제로
+  today: {
+    label: '오늘의 놀이',
+    again: '오늘의 놀이 · 다시 해 보기',
+    aria: '오늘의 놀이: {title}',
+    here: '여기!',
+    startHere: '여기부터',
   },
   // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
   level: {

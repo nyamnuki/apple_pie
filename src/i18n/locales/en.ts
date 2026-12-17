@@ -8,7 +8,6 @@ export const en = {
     promise: 'No ads · No purchases · No personal data',
   },
   menu: {
-    continue: 'Play again: {title}',
     start: 'Start',
     play: 'Play',
     decorate: 'Decorate',
@@ -17,6 +16,14 @@ export const en = {
     stickers: 'Sticker Book',
     ledger: 'Treasure Boxes',
     back: 'Back',
+  },
+  // Today's game: one tap from the title or room straight into the first problem
+  today: {
+    label: "Today's game",
+    again: "Today's game · Play again",
+    aria: "Today's game: {title}",
+    here: 'Here!',
+    startHere: 'Start here',
   },
   // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
   level: {

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { Screen } from './screens';
 import TitleScreen from './screens/TitleScreen';
 import RoomScreen from '../features/room/RoomScreen';
@@ -18,6 +18,7 @@ import type { LoadStatus } from '../services/storage/gameSave';
 import { useBackHandler } from './backButton';
 import { useGame } from './GameProvider';
 import { FIRST_LESSON, isNewChild } from '../features/math/firstPlay';
+import { rememberedToday, type TodayPick } from '../features/math/todayPick';
 import type { SnackShopId } from '../data/map/route';
 
 // 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
@@ -67,6 +68,19 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   useEffect(() => {
     prewarmWorld();
   }, []);
+  // 오늘의 놀이: 하루 동안 같은 놀이 (끝낸 새 놀이는 다음 놀이로). 저장 형식은 그대로, 기억은 따로 된 칸에
+  const today = useMemo(
+    () => rememberedToday(game.completedLessons, game.lessonStats, game.startRegion),
+    // 화면을 옮길 때 다시 본다 (자정이 지나 돌아와도 새 날의 놀이). 같은 날은 기억해 둔 놀이 그대로
+    // eslint 대신: lessonStats 는 일부러 뺐다 (힌트 기록이 바뀔 때마다 고르지 않게)
+    [game.completedLessons, game.startRegion, screen],
+  );
+  const openToday = (pick: TodayPick) => {
+    setDirectStart(false);
+    setLessonId(pick.lessonId);
+    setLessonFrom('math');
+    setScreen('lesson');
+  };
   const openLedger = (from: Screen) => {
     setLedgerFrom(from);
     setScreen('ledger');
@@ -149,16 +163,16 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             onSettings={() => openSettings('title')}
             notice={notice}
             onCloseNotice={() => setNotice(null)}
-            onContinue={(id) => {
-              setLessonId(id);
-              setScreen('lesson');
-            }}
+            today={today}
+            onToday={openToday}
             onParent={() => openParent('title')}
           />
         );
       case 'room':
         return (
           <RoomScreen
+            today={today}
+            onToday={openToday}
             onPlay={() => setScreen('map')}
             onDecorate={() => setScreen('decorate')}
             onWorkshop={() => setScreen('workshop')}
@@ -189,6 +203,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return (
           <WorldScreen
             start={worldStart}
+            goal={today ? getLesson(today.lessonId).region : null}
             onDaily={() => setScreen('daily')}
             onShop={(id) => {
               setShopId(id);
@@ -223,6 +238,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return (
           <MathMenuScreen
             regionId={regionId}
+            startHere={today?.lessonId ?? null}
             onPick={(id) => {
               setLessonId(id);
               setLessonFrom('math');

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDailyRead } from '../../services/speech/useDailyRead';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import RegionIcon from '../../components/RegionIcon';
@@ -18,6 +19,7 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
   const { game } = useGame();
   const owned = new Set(game.stickers);
   const goal = nextPetGoal(owned.size);
+  useDailyRead('stickers', [t('stickers.title')]);
   // 크게 보기: 모은 스티커(도감 순서) 중 몇 번째인지. 닫으면 그 스티커 버튼으로 초점을 돌린다
   const ownedList = STICKERS.filter((s) => owned.has(s.id));
   const [open, setOpen] = useState<number | null>(null);

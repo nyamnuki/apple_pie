@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { en } from '../src/i18n/locales/en';
 import { startApp, seed, makeSave, goToRegion, guide } from './helpers';
 
 // 그래픽·화면 다듬기 점검: 없는 그림 요청 없음, 목록 그림, 권하는 자리 화면 배치, 상태 표시, 글자 선택, 움직임 줄이기
@@ -196,7 +197,7 @@ test('놀이 중 다시 보기: 살펴보기 시범을 다시 보고 닫으면 �
   await expect(page.getByRole('group', { name: 'Answer choices' })).toBeVisible(); // 예상하기 그대로
 });
 
-test('타이틀 이어서 하기: 마지막으로 한 놀이를 바로 시작 (처음이면 없음)', async ({ page, context }) => {
+test('오늘의 놀이: 다시 온 아이는 타이틀에서 한 번 눌러 바로 첫 장면 (지금 마을의 안 한 놀이)', async ({ page, context }) => {
   await seed(context, {
     save: makeSave({
       completedLessons: ['counting1', 'addition1'],
@@ -207,15 +208,21 @@ test('타이틀 이어서 하기: 마지막으로 한 놀이를 바로 시작 (�
     }),
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Play again: Adding More' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Adding More');
+  const title = en.lessons.comparing1.title;
+  await page.getByRole('button', { name: `Today's game: ${title}` }).click(); // 한 번
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+  // 하루 동안 같은 놀이: 다시 열어도, 방에서도 같은 놀이
+  await page.reload();
+  await expect(page.locator('[data-today="comparing1"]')).toBeVisible();
+  await page.locator('main button:has(svg[data-icon="play"])').click(); // 시작하기 → 내 방
+  await expect(page.locator('[data-today="comparing1"]')).toBeVisible();
 });
 
-test('처음 하는 아이의 타이틀에는 이어서 하기가 없다', async ({ page, context }) => {
+test('처음 하는 아이의 타이틀에는 오늘의 놀이가 없다 (시작하기가 바로 첫 놀이)', async ({ page, context }) => {
   await seed(context, { save: makeSave() });
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Play again/ })).toHaveCount(0);
+  await expect(page.locator('[data-today]')).toHaveCount(0);
 });
 
 // 수의 크기는 아이 첫 화면이 아니라 어른 설정에 있다. 처음 값은 보통.

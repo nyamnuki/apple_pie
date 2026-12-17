@@ -90,7 +90,7 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
         </section>
       ) : (
         <div className="mb-3">
-          <GuideBubble speaker="doto" expression="cheer" text={t('workshop.intro')} />
+          <GuideBubble daily="workshop" speaker="doto" expression="cheer" text={t('workshop.intro')} />
         </div>
       )}
 

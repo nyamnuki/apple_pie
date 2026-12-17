@@ -16,7 +16,7 @@ const dayNumber = (d: Date) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth()
 const DAY_MS = 86_400_000;
 
 // 기록이 없으면 모두 같은 점수라, 날짜로 돌아가며 고른다 (예전과 같음).
-function reviewScore(stat: DailyStat | undefined, today: Date): number {
+export function reviewScore(stat: DailyStat | undefined, today: Date): number {
   const plays = stat?.plays ?? 0;
   const hints = stat?.hints ?? 0;
   const hintRate = plays > 0 ? hints / plays : 0;
