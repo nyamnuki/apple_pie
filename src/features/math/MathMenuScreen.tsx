@@ -74,11 +74,11 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
           const icon = MATH_ITEMS[lesson.icon];
           const here = lesson.id === startHere;
           return (
-            <li key={lesson.id} className="relative" data-start-here={here ? '' : undefined}>
+            <li key={lesson.id} className="flex items-center gap-2" data-start-here={here ? '' : undefined}>
               <button
                 type="button"
                 onClick={() => onPick(lesson.id)}
-                className={`flex min-h-[96px] w-full items-center gap-4 rounded-3xl bg-cream py-3 pl-3 pr-[4.5rem] text-left shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${here ? 'ring-4 ring-[#E0A93B] ring-offset-2 ring-offset-cream' : ''}`}
+                className={`flex min-h-[96px] min-w-0 flex-1 items-center gap-4 rounded-3xl bg-cream py-3 pl-3 pr-4 text-left shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${here ? 'ring-4 ring-[#E0A93B] ring-offset-2 ring-offset-cream' : ''}`}
               >
                 {/* 그림을 크게, 글자는 조금 작게 (글을 아직 못 읽는 아이는 그림으로 고른다: 개선 프롬프트 1-3) */}
                 <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl bg-apricot">
@@ -116,8 +116,8 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
                   )}
                 </span>
               </button>
-              {/* 놀이 이름 듣기 (카드 버튼 밖, 오른쪽 위) */}
-              <SpeakButton text={t(lessonKey(lesson.id, 'title'))} className="absolute right-2 top-1/2 z-10 !h-14 !w-14 -translate-y-1/2" />
+              {/* 놀이 이름 듣기: 카드와 겹치지 않게 카드 옆에 따로 (겹치면 스피커를 눌러도 카드가 눌릴 수 있다) */}
+              <SpeakButton text={t(lessonKey(lesson.id, 'title'))} className="!h-14 !w-14" />
             </li>
           );
         })}
