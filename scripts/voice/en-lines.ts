@@ -13,6 +13,7 @@ import { FURNITURE } from '../../src/data/furniture/furniture';
 import { STICKERS } from '../../src/data/stickers/stickers';
 import { PETS } from '../../src/features/pets/pets';
 import { PLATE_MAX } from '../../src/data/map/route';
+import { SKILL_GROUPS } from '../../src/features/settings/skills';
 import { sceneVars } from '../../src/features/math/answers';
 import { lessonForPlay, MAX_BOOST } from '../../src/features/math/variation';
 import { spokenPart } from '../../src/features/math/speech';
@@ -100,6 +101,14 @@ export function collectEnglishDraft(): EnglishLine[] {
     add(`pets.hello:${pet.id}`, t('pets.hello', { name }), t('pets.hello', { name }));
   }
   for (let n = 1; n <= 100; n++) add(`count.${n}`, String(n), String(n));
+  // 1~3순위에서 더한 말 (뒤에 붙여 앞 번호가 바뀌지 않게)
+  for (let n = 1; n <= 12; n++) add(`wrapUp.bubble:${n}`, t('wrapUp.bubble', { n: fmt(n) }), t('wrapUp.bubble', { n: fmt(n) }));
+  for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done']) add(key, t(key), t(key));
+  for (const g of SKILL_GROUPS)
+    for (const status of ['done', 'practicing', 'later'] as const) {
+      const line = t(`growth.${status}`, { skill: t(`parent.skills.${g.id}`) });
+      add(`growth.${status}:${g.id}`, line, line);
+    }
 
   const merged = new Map<string, Draft>();
   const aloudOrder: string[] = [];

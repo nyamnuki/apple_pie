@@ -11,6 +11,7 @@ import { withoutPrefix } from '../../features/math/equation';
 import { countWord } from '../../services/speech/speech';
 import { lineKey } from '../../services/speech/clips';
 import { PLATE_MAX } from '../map/route';
+import { SKILL_GROUPS } from '../../features/settings/skills';
 import type { Locale } from '../../i18n/types';
 import type { LessonTextPart, MathScene } from '../../types/math';
 
@@ -62,6 +63,13 @@ export function voiceLines(locale: Locale): string[] {
   for (const f of FURNITURE) add(t(f.nameKey));
   for (const s of STICKERS) add(t(s.nameKey));
   for (const pet of PETS) add(t('pets.hello', { name: t(pet.nameKey) }));
+  // 오늘의 모험 끝: 루루의 인사 (오늘 한 놀이 수마다, 12개까지 녹음. 더 많으면 기기 목소리)
+  for (let n = 1; n <= 12; n++) add(t('wrapUp.bubble', { n: fmt(n) }));
+  // 처음 화면 안내, 섞어 풀기 바구니
+  for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done']) add(t(key));
+  // 성장 스티커 지도: 칸을 누르면 읽는 문장
+  for (const g of SKILL_GROUPS)
+    for (const status of ['done', 'practicing', 'later'] as const) add(t(`growth.${status}`, { skill: t(`parent.skills.${g.id}`) }));
   // 셀 때 읽는 수 ('하나, 둘, 셋…')
   for (let n = 1; n <= 100; n++) add(countWord(n, locale));
 
