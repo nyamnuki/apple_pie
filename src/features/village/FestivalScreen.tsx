@@ -241,7 +241,7 @@ export default function FestivalScreen({ start, onLesson, onMap }: Props) {
         </div>
       </div>
       {/* 처음 들어오면 한 번: 열린 무대를 손가락으로 */}
-      <FirstVisitHint id="festival" target={['[data-place^="booth-"][data-open]']} text={t('firstVisit.festival')} />
+      <FirstVisitHint id="festival" known={game.festivalMedals.length > 0} target={['[data-place^="booth-"][data-open]']} text={t('firstVisit.festival')} />
     </AppShell>
   );
 }

@@ -41,6 +41,7 @@ interface Props {
   onDaily?: () => void;
   onBasket?: () => void; // 복습 바구니 (끝낸 놀이를 섞어서 몇 문제)
   goal?: RegionId | null; // 다음에 갈 마을 (오늘의 놀이가 있는 마을). 없으면 지금 할 마을
+  basketGoal?: boolean; // 오늘의 놀이가 골고루 바구니인 날: 마을 대신 아래 바구니 칸을 가리킨다
 }
 
 // 한 칸 걷는 시간 (ms). 먼 길은 조금 빨리 걸어서 어디든 2초 안팎이면 닿는다
@@ -66,7 +67,7 @@ const faceOf = (dc: number, dr: number, was: Facing): Facing => (dc > 0 ? 'right
 // - 움직임 줄이기: 걷지 않고 바로 옮겨 간다.
 // - 아직 안 열린 마을은 대문 앞까지 가서 여는 법을 볼 수 있고, 그 위 길은 울타리와 안개로 막혀 있다.
 // 루루가 어디 서 있었는지는 저장하지 않는다 (저장 형식 그대로).
-export default function WorldScreen({ start, onVillage, onShop, onFestival, onHome, onDaily, onBasket, goal }: Props) {
+export default function WorldScreen({ start, onVillage, onShop, onFestival, onHome, onDaily, onBasket, goal, basketGoal = false }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const { play } = useSound();
@@ -79,7 +80,9 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
   const nowRegion = currentRegion(game.completedLessons, game.startRegion);
   // 다음에 갈 곳 (개선 프롬프트 1-2): 그 마을 대문 위 화살표, 루루 위 말풍선
   const goalRegion = goal && isOpen(goal) ? goal : nowRegion;
-  const goalPlace = map.places.find((p) => p.kind === 'village' && p.region === goalRegion);
+  const showBasket = Boolean(onBasket) && basketReady(game.completedLessons);
+  const toBasket = basketGoal && showBasket;
+  const goalPlace = toBasket ? undefined : map.places.find((p) => p.kind === 'village' && p.region === goalRegion);
   const fenceAt = useMemo(() => fenceIndex(REGIONS.map((r) => isOpen(r.id))), [isOpen]);
   const fence = useMemo(() => fenceTile(map, fenceAt), [map, fenceAt]);
   // 보이는 장소: 간식가게는 아랫마을이 열려 있을 때만
@@ -534,12 +537,13 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
               </span>
             </button>
           )}
-          {onBasket && basketReady(game.completedLessons) && (
+          {showBasket && (
             <button
               type="button"
               onClick={onBasket}
               data-basket-open=""
-              className="mt-2 flex min-h-[52px] w-full items-center gap-2 rounded-2xl border-2 border-bark/10 bg-white/70 px-3 py-1.5 text-left active:translate-y-0.5"
+              data-goal={toBasket ? 'basket' : undefined}
+              className={`relative mt-2 flex min-h-[52px] w-full items-center gap-2 rounded-2xl border-2 px-3 py-1.5 text-left active:translate-y-0.5 ${toBasket ? 'border-[#3b2a1e] bg-[#fff8ea] shadow-pop-sm' : 'border-bark/10 bg-white/70'}`}
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center" aria-hidden="true">
                 <AssetIcon path={MATH_ITEMS.apple.assetPath} emoji={MATH_ITEMS.apple.emoji} size={34} />
@@ -548,6 +552,12 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
                 <span className="block text-lg font-bold leading-tight">{t('basket.title')}</span>
                 <span className="block text-sm">{t(basketDoneToday() ? 'basket.doneToday' : 'basket.line')}</span>
               </span>
+              {/* 오늘의 놀이가 바구니인 날: 마을 화살표 대신 여기를 가리킨다 */}
+              {toBasket && (
+                <span aria-hidden="true" className={`shrink-0 rotate-90 ${reduceMotion ? '' : 'animate-nudge'}`}>
+                  <GoalArrow />
+                </span>
+              )}
             </button>
           )}
         </div>

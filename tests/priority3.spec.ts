@@ -65,6 +65,7 @@ test('놀이 3개를 끝내면 보상 다음에 오늘의 모험 끝. 기본은 
   const before = await readSave(page);
   await stop.click();
   await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+  await expect(page.locator('[data-today-kind]')).toHaveCount(0); // 그만하기로 한 날은 오늘의 놀이 버튼을 숨긴다
   expect(await readSave(page)).toEqual(before); // 진행 저장은 그대로
   expect(before.game.completedLessons).toContain('counting1');
   expect(problems).toEqual([]);

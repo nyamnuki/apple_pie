@@ -8,10 +8,12 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { DAY_LOG_KEY, markWrapUpShown, noteFinished, noteRest, readDayLog, uniqueLessons, wrapUpDue } from './dayLog';
+import { DAY_LOG_KEY, markStoppedToday, markWrapUpShown, noteBasket, noteFinished, noteRest, readDayLog, stoppedToday, uniqueLessons, wrapUpDue } from './dayLog';
 import { SAVE_KEY } from '../../services/storage/gameSave';
+import { LESSONS } from '../../data/math/lessons';
 
 const day = new Date(2026, 11, 17, 10);
+const LESSON_IDS = LESSONS.map((l) => l.id);
 const nextDay = new Date(2026, 11, 18, 10);
 
 describe('오늘의 모험 끝 (마무리 장면)', () => {
@@ -73,5 +75,20 @@ describe('오늘의 모험 끝 (마무리 장면)', () => {
     noteRest(day);
     markWrapUpShown(day);
     expect(localStorage.getItem(SAVE_KEY)).toBe('keep');
+  });
+
+  it('골고루 바구니를 채우면 섞인 놀이를 오늘 한 놀이로 적는다', () => {
+    noteFinished('counting1', null, day);
+    const ids = LESSON_IDS.slice(0, 3);
+    const log = noteBasket(ids, day);
+    expect(log.lessons.slice(-3)).toEqual(ids);
+    expect(wrapUpDue(log)).toBe(true);
+  });
+
+  it("'오늘은 여기까지'를 고른 날만 기억한다", () => {
+    expect(stoppedToday(day)).toBe(false);
+    markStoppedToday(day);
+    expect(stoppedToday(day)).toBe(true);
+    expect(stoppedToday(nextDay)).toBe(false);
   });
 });

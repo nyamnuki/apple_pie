@@ -19,10 +19,10 @@ import { useBackHandler } from './backButton';
 import { useGame } from './GameProvider';
 import { FIRST_LESSON, isNewChild } from '../features/math/firstPlay';
 import { rememberedToday, type TodayPick } from '../features/math/todayPick';
-import { basketReady } from '../features/basket/basket';
+import { isBasketDay } from '../features/basket/basket';
 import type { SnackShopId } from '../data/map/route';
 import WrapUpScreen from '../features/wrapUp/WrapUpScreen';
-import { markWrapUpShown, readDayLog, wrapUpDue } from '../features/wrapUp/dayLog';
+import { markStoppedToday, markWrapUpShown, readDayLog, stoppedToday, wrapUpDue } from '../features/wrapUp/dayLog';
 
 // 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
 const DecorateScreen = lazy(() => import('../features/room/decorate/DecorateScreen'));
@@ -95,13 +95,15 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     // eslint 대신: lessonStats 는 일부러 뺐다 (힌트 기록이 바뀔 때마다 고르지 않게)
     [game.completedLessons, game.startRegion, screen],
   );
+  // 바구니 날: 오늘의 놀이 버튼, 큰 지도 화살표, 마을 안 '여기부터' 가 모두 바구니 쪽을 가리킨다
+  const basketDay = isBasketDay(today, game.completedLessons);
   const openBasket = (from: Screen) => {
     setBasketFrom(from);
     setScreen('basket');
   };
   const openToday = (pick: TodayPick, from: Screen) => {
-    // 모두 해 본 아이의 오늘의 놀이는 복습 바구니 (끝낸 놀이를 섞어서 몇 문제)
-    if (pick.kind === 'review' && basketReady(game.completedLessons)) {
+    // 모두 해 본 아이의 오늘의 놀이는 복습 바구니 (끝낸 놀이를 섞어서 몇 문제). 오늘 채웠으면 그 다시 해 보기 놀이
+    if (isBasketDay(pick, game.completedLessons)) {
       openBasket(from);
       return;
     }
@@ -194,7 +196,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             onSettings={() => openSettings('title')}
             notice={notice}
             onCloseNotice={() => setNotice(null)}
-            today={today}
+            today={stoppedToday() ? null : today}
             onToday={(pick) => openToday(pick, 'title')}
             onParent={() => openParent('title')}
           />
@@ -234,7 +236,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return (
           <WorldScreen
             start={worldStart}
-            goal={today ? getLesson(today.lessonId).region : null}
+            goal={today && !basketDay ? getLesson(today.lessonId).region : null}
+            basketGoal={basketDay}
             onDaily={() => setScreen('daily')}
             onBasket={() => openBasket('map')}
             onShop={(id) => {
@@ -270,7 +273,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return (
           <MathMenuScreen
             regionId={regionId}
-            startHere={today?.lessonId ?? null}
+            startHere={basketDay ? null : (today?.lessonId ?? null)}
             onPick={(id) => {
               setLessonId(id);
               setLessonFrom('math');
@@ -330,6 +333,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
           <WrapUpScreen
             onStop={() => {
               setAfterWrap(null);
+              markStoppedToday();
               setScreen('title');
             }}
             onMore={() => {
@@ -347,7 +351,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'daily':
         return <DailyScreen onBack={() => setScreen('map')} />;
       case 'basket':
-        return <BasketScreen onBack={() => setScreen(basketFrom)} />;
+        return <BasketScreen onComplete={() => setFinished(true)} onBack={() => leaveLesson(() => setScreen(basketFrom))} />;
       case 'stickers':
         return <StickerBookScreen onBack={() => setScreen('room')} />;
       case 'inventory':

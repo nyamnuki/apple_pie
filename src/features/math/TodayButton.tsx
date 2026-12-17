@@ -5,7 +5,7 @@ import { MATH_ITEMS } from '../../data/math/items';
 import { useI18n } from '../../i18n';
 import type { TodayPick } from './todayPick';
 import { useGame } from '../../app/GameProvider';
-import { basketReady } from '../basket/basket';
+import { isBasketDay } from '../basket/basket';
 
 // 오늘의 놀이 버튼: 놀이 그림 + 이름. 누르면 바로 그 놀이의 첫 장면(살펴보기)으로.
 // 글을 아직 못 읽는 아이를 위해 옆에 이름 듣기 (녹음된 놀이 이름).
@@ -13,8 +13,8 @@ export default function TodayButton({ pick, onPlay, className = '' }: { pick: To
   const { t } = useI18n();
   const { game } = useGame();
   const lesson = getLesson(pick.lessonId);
-  // 모두 해 본 아이: 오늘의 놀이는 복습 바구니 (끝낸 놀이를 섞어서 몇 문제)
-  const basket = pick.kind === 'review' && basketReady(game.completedLessons);
+  // 모두 해 본 아이: 오늘의 놀이는 복습 바구니 (끝낸 놀이를 섞어서 몇 문제). 오늘 채웠으면 다시 해 보기 놀이로
+  const basket = isBasketDay(pick, game.completedLessons);
   const icon = MATH_ITEMS[basket ? 'apple' : lesson.icon];
   const title = basket ? t('basket.title') : t(lessonKey(lesson.id, 'title'));
   return (

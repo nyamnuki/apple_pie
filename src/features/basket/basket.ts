@@ -82,3 +82,9 @@ export function rememberedBasket(completed: readonly LessonId[], stats: Partial<
 export const basketReady = (completed: readonly LessonId[]) => reviewable(completed).length >= BASKET_MIN;
 export const basketDoneToday = (today: Date = new Date()) => readString(BASKET_DONE_KEY) === dateKey(today);
 export const markBasketDone = (today: Date = new Date()) => writeString(BASKET_DONE_KEY, dateKey(today));
+
+// 오늘의 놀이가 바구니인 날: 모두 해 본 아이(다시 해 보기)이고, 바구니가 있고, 오늘 아직 안 채웠을 때.
+// 오늘의 놀이 버튼·큰 지도 화살표·마을 안 '여기부터' 가 모두 이것 하나로 정한다 (서로 다른 곳을 가리키지 않게).
+// 바구니를 다 채운 날은 오늘의 놀이가 그 다시 해 보기 놀이로 넘어간다.
+export const isBasketDay = (pick: { kind: 'new' | 'review' } | null, completed: readonly LessonId[], today: Date = new Date()) =>
+  pick?.kind === 'review' && basketReady(completed) && !basketDoneToday(today);

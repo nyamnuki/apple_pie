@@ -12,7 +12,7 @@ import PlacingPanel from './PlacingPanel';
 import { GRID } from '../iso';
 import { canPlace, canPlaceWall, isWallItem } from '../placement';
 import { newUid, useRoom } from '../RoomProvider';
-import type { RoomAction } from '../roomState';
+import { DEFAULT_LAYOUT, type RoomAction } from '../roomState';
 import { getFurniture } from '../../../data/furniture/furniture';
 import { useGame } from '../../../app/GameProvider';
 import { useSound } from '../../../services/audio/SoundProvider';
@@ -373,7 +373,7 @@ export default function DecorateScreen({ onBack, initialPick = null }: { onBack:
         </div>
       </div>
       {/* 처음 들어오면 한 번: 가구 고르는 곳을 손가락으로 */}
-      <FirstVisitHint id="decorate" target={['[data-tray] button']} text={t('firstVisit.decorate')} />
+      <FirstVisitHint id="decorate" known={JSON.stringify(layout) !== JSON.stringify(DEFAULT_LAYOUT)} target={['[data-tray] button']} text={t('firstVisit.decorate')} />
     </AppShell>
   );
 }

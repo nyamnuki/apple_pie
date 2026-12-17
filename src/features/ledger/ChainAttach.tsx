@@ -3,7 +3,7 @@ import { Volume2 } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
-import { speak, stopSpeaking } from '../../services/speech/speech';
+import { speak, stopSpeaking, whenVoiceIdle } from '../../services/speech/speech';
 import { useCanSpeak } from '../../services/speech/useCanSpeak';
 import Necklace from './Necklace';
 import TreasureChest from './TreasureChest';
@@ -20,8 +20,17 @@ export default function ChainAttach({ block }: { block: LedgerBlock }) {
   const position = game.ledger.indexOf(block) + 1;
   const beads = position > 0 ? necklaceOf(game.ledger, position) : [block.bead];
 
+  // 정답 칭찬 말이 먼저 끝나도록 조금 기다렸다가, 다른 목소리가 쉬면 말한다 (겹치거나 끊기지 않게)
   useEffect(() => {
-    if (speakable && voiceOn && interacted) speak(line, locale);
+    if (!(speakable && voiceOn && interacted)) return;
+    let cancelWait: (() => void) | undefined;
+    const timer = window.setTimeout(() => {
+      cancelWait = whenVoiceIdle(() => speak(line, locale), 8000);
+    }, 700);
+    return () => {
+      window.clearTimeout(timer);
+      cancelWait?.();
+    };
   }, [speakable, voiceOn, interacted, line, locale]);
   useEffect(() => () => stopSpeaking(), []);
 

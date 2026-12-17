@@ -65,8 +65,10 @@ export function voiceLines(locale: Locale): string[] {
   for (const pet of PETS) add(t('pets.hello', { name: t(pet.nameKey) }));
   // 오늘의 모험 끝: 루루의 인사 (오늘 한 놀이 수마다, 12개까지 녹음. 더 많으면 기기 목소리)
   for (let n = 1; n <= 12; n++) add(t('wrapUp.bubble', { n: fmt(n) }));
-  // 처음 화면 안내, 섞어 풀기 바구니
-  for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done']) add(t(key));
+  // 처음 화면 안내, 섞어 풀기 바구니 (오늘의 놀이 버튼의 이름 듣기도 '골고루 바구니')
+  for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done', 'basket.title']) add(t(key));
+  // 하루 한 번 자동 안내 (useDailyRead: 녹음이 있어야 읽는다): 큰 지도, 스티커 도감, 가방
+  for (const key of ['world.hint', 'stickers.title', 'inventory.title']) add(t(key));
   // 성장 스티커 지도: 칸을 누르면 읽는 문장
   for (const g of SKILL_GROUPS)
     for (const status of ['done', 'practicing', 'later'] as const) add(t(`growth.${status}`, { skill: t(`parent.skills.${g.id}`) }));

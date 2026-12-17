@@ -14,6 +14,7 @@ import { MATH_ITEMS } from '../../data/math/items';
 import { answerReducer, applyMode, canAnswer, type LessonAction, type LessonState } from '../math/lessonFlow';
 import { basketLessons, markBasketDone, rememberedBasket } from './basket';
 import { useGame } from '../../app/GameProvider';
+import { noteBasket } from '../wrapUp/dayLog';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n, type TranslationKey } from '../../i18n';
 import type { MathAnswer, MathLesson } from '../../types/math';
@@ -23,7 +24,7 @@ const tryReducer = (s: Try, a: LessonAction): Try => answerReducer(s, a);
 
 // 복습 바구니: 끝낸 놀이에서 섞은 3~5문제. 문제마다 해 보기와 같은 규칙 (틀리면 힌트, 같이 해 보기).
 // 맞힐 때마다 바구니에 사과가 하나씩. 점수·시간 제한 없음. 진행 기록(저장)은 바꾸지 않는다.
-export default function BasketScreen({ onBack }: { onBack: () => void }) {
+export default function BasketScreen({ onBack, onComplete }: { onBack: () => void; onComplete?: () => void }) {
   const { t } = useI18n();
   const { game } = useGame();
   const { mathLevel } = useSound();
@@ -41,7 +42,10 @@ export default function BasketScreen({ onBack }: { onBack: () => void }) {
     if (!finished || marked.current) return;
     marked.current = true;
     markBasketDone(today);
-  }, [finished, today]);
+    // 오늘 한 놀이로 적어 두고 (마무리 장면), 나갈 때 마무리 장면을 보여 줄지 App 이 정한다
+    noteBasket(lessons.map((l) => l.id), today);
+    onComplete?.();
+  }, [finished, today]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (lessons.length === 0) return null;
 

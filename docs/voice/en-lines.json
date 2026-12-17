@@ -5685,14 +5685,50 @@
   "no": 631,
   "file": "631.mp3",
   "keys": [
+   "basket.title"
+  ],
+  "display": "Mix-up basket",
+  "text": "Mix-up basket"
+ },
+ {
+  "no": 632,
+  "file": "632.mp3",
+  "keys": [
+   "world.hint"
+  ],
+  "display": "Tap a village, shop or tent and Lulu will walk there. Arrow keys work too.",
+  "text": "Tap a village, shop or tent and Lulu will walk there. Arrow keys work too."
+ },
+ {
+  "no": 633,
+  "file": "633.mp3",
+  "keys": [
+   "stickers.title"
+  ],
+  "display": "Sticker Book",
+  "text": "Sticker Book"
+ },
+ {
+  "no": 634,
+  "file": "634.mp3",
+  "keys": [
+   "inventory.title"
+  ],
+  "display": "My Bag",
+  "text": "My Bag…"
+ },
+ {
+  "no": 635,
+  "file": "635.mp3",
+  "keys": [
    "growth.done:counting"
   ],
   "display": "Counting: I can do it all!",
   "text": "Counting: I can do it all!"
  },
  {
-  "no": 632,
-  "file": "632.mp3",
+  "no": 636,
+  "file": "636.mp3",
   "keys": [
    "growth.practicing:counting"
   ],
@@ -5700,8 +5736,8 @@
   "text": "Counting: I am practicing."
  },
  {
-  "no": 633,
-  "file": "633.mp3",
+  "no": 637,
+  "file": "637.mp3",
   "keys": [
    "growth.later:counting"
   ],
@@ -5709,8 +5745,8 @@
   "text": "Counting: Coming soon."
  },
  {
-  "no": 634,
-  "file": "634.mp3",
+  "no": 638,
+  "file": "638.mp3",
   "keys": [
    "growth.done:comparing"
   ],
@@ -5718,8 +5754,8 @@
   "text": "Comparing: I can do it all!"
  },
  {
-  "no": 635,
-  "file": "635.mp3",
+  "no": 639,
+  "file": "639.mp3",
   "keys": [
    "growth.practicing:comparing"
   ],
@@ -5727,8 +5763,8 @@
   "text": "Comparing: I am practicing."
  },
  {
-  "no": 636,
-  "file": "636.mp3",
+  "no": 640,
+  "file": "640.mp3",
   "keys": [
    "growth.later:comparing"
   ],
@@ -5736,8 +5772,8 @@
   "text": "Comparing: Coming soon."
  },
  {
-  "no": 637,
-  "file": "637.mp3",
+  "no": 641,
+  "file": "641.mp3",
   "keys": [
    "growth.done:addition"
   ],
@@ -5745,8 +5781,8 @@
   "text": "Adding: I can do it all!"
  },
  {
-  "no": 638,
-  "file": "638.mp3",
+  "no": 642,
+  "file": "642.mp3",
   "keys": [
    "growth.practicing:addition"
   ],
@@ -5754,8 +5790,8 @@
   "text": "Adding: I am practicing."
  },
  {
-  "no": 639,
-  "file": "639.mp3",
+  "no": 643,
+  "file": "643.mp3",
   "keys": [
    "growth.later:addition"
   ],
@@ -5763,8 +5799,8 @@
   "text": "Adding: Coming soon."
  },
  {
-  "no": 640,
-  "file": "640.mp3",
+  "no": 644,
+  "file": "644.mp3",
   "keys": [
    "growth.done:subtraction"
   ],
@@ -5772,8 +5808,8 @@
   "text": "Taking away: I can do it all!"
  },
  {
-  "no": 641,
-  "file": "641.mp3",
+  "no": 645,
+  "file": "645.mp3",
   "keys": [
    "growth.practicing:subtraction"
   ],
@@ -5781,8 +5817,8 @@
   "text": "Taking away: I am practicing."
  },
  {
-  "no": 642,
-  "file": "642.mp3",
+  "no": 646,
+  "file": "646.mp3",
   "keys": [
    "growth.later:subtraction"
   ],
@@ -5790,8 +5826,8 @@
   "text": "Taking away: Coming soon."
  },
  {
-  "no": 643,
-  "file": "643.mp3",
+  "no": 647,
+  "file": "647.mp3",
   "keys": [
    "growth.done:patterns"
   ],
@@ -5799,8 +5835,8 @@
   "text": "Patterns: I can do it all!"
  },
  {
-  "no": 644,
-  "file": "644.mp3",
+  "no": 648,
+  "file": "648.mp3",
   "keys": [
    "growth.practicing:patterns"
   ],
@@ -5808,8 +5844,8 @@
   "text": "Patterns: I am practicing."
  },
  {
-  "no": 645,
-  "file": "645.mp3",
+  "no": 649,
+  "file": "649.mp3",
   "keys": [
    "growth.later:patterns"
   ],
@@ -5817,8 +5853,8 @@
   "text": "Patterns: Coming soon."
  },
  {
-  "no": 646,
-  "file": "646.mp3",
+  "no": 650,
+  "file": "650.mp3",
   "keys": [
    "growth.done:shapes"
   ],
@@ -5826,8 +5862,8 @@
   "text": "Shapes: I can do it all!"
  },
  {
-  "no": 647,
-  "file": "647.mp3",
+  "no": 651,
+  "file": "651.mp3",
   "keys": [
    "growth.practicing:shapes"
   ],
@@ -5835,8 +5871,8 @@
   "text": "Shapes: I am practicing."
  },
  {
-  "no": 648,
-  "file": "648.mp3",
+  "no": 652,
+  "file": "652.mp3",
   "keys": [
    "growth.later:shapes"
   ],
@@ -5844,8 +5880,8 @@
   "text": "Shapes: Coming soon."
  },
  {
-  "no": 649,
-  "file": "649.mp3",
+  "no": 653,
+  "file": "653.mp3",
   "keys": [
    "growth.done:measuring"
   ],
@@ -5853,8 +5889,8 @@
   "text": "Measuring: I can do it all!"
  },
  {
-  "no": 650,
-  "file": "650.mp3",
+  "no": 654,
+  "file": "654.mp3",
   "keys": [
    "growth.practicing:measuring"
   ],
@@ -5862,8 +5898,8 @@
   "text": "Measuring: I am practicing."
  },
  {
-  "no": 651,
-  "file": "651.mp3",
+  "no": 655,
+  "file": "655.mp3",
   "keys": [
    "growth.later:measuring"
   ],
@@ -5871,8 +5907,8 @@
   "text": "Measuring: Coming soon."
  },
  {
-  "no": 652,
-  "file": "652.mp3",
+  "no": 656,
+  "file": "656.mp3",
   "keys": [
    "growth.done:clock"
   ],
@@ -5880,8 +5916,8 @@
   "text": "Clocks: I can do it all!"
  },
  {
-  "no": 653,
-  "file": "653.mp3",
+  "no": 657,
+  "file": "657.mp3",
   "keys": [
    "growth.practicing:clock"
   ],
@@ -5889,8 +5925,8 @@
   "text": "Clocks: I am practicing."
  },
  {
-  "no": 654,
-  "file": "654.mp3",
+  "no": 658,
+  "file": "658.mp3",
   "keys": [
    "growth.later:clock"
   ],
@@ -5898,8 +5934,8 @@
   "text": "Clocks: Coming soon."
  },
  {
-  "no": 655,
-  "file": "655.mp3",
+  "no": 659,
+  "file": "659.mp3",
   "keys": [
    "growth.done:sharing"
   ],
@@ -5907,8 +5943,8 @@
   "text": "Sharing: I can do it all!"
  },
  {
-  "no": 656,
-  "file": "656.mp3",
+  "no": 660,
+  "file": "660.mp3",
   "keys": [
    "growth.practicing:sharing"
   ],
@@ -5916,8 +5952,8 @@
   "text": "Sharing: I am practicing."
  },
  {
-  "no": 657,
-  "file": "657.mp3",
+  "no": 661,
+  "file": "661.mp3",
   "keys": [
    "growth.later:sharing"
   ],
@@ -5925,8 +5961,8 @@
   "text": "Sharing: Coming soon."
  },
  {
-  "no": 658,
-  "file": "658.mp3",
+  "no": 662,
+  "file": "662.mp3",
   "keys": [
    "growth.done:multiplying"
   ],
@@ -5934,8 +5970,8 @@
   "text": "Multiplying: I can do it all!"
  },
  {
-  "no": 659,
-  "file": "659.mp3",
+  "no": 663,
+  "file": "663.mp3",
   "keys": [
    "growth.practicing:multiplying"
   ],
@@ -5943,8 +5979,8 @@
   "text": "Multiplying: I am practicing."
  },
  {
-  "no": 660,
-  "file": "660.mp3",
+  "no": 664,
+  "file": "664.mp3",
   "keys": [
    "growth.later:multiplying"
   ],
@@ -5952,8 +5988,8 @@
   "text": "Multiplying: Coming soon."
  },
  {
-  "no": 661,
-  "file": "661.mp3",
+  "no": 665,
+  "file": "665.mp3",
   "keys": [
    "growth.done:chain"
   ],
@@ -5961,8 +5997,8 @@
   "text": "Bead necklace: I can do it all!"
  },
  {
-  "no": 662,
-  "file": "662.mp3",
+  "no": 666,
+  "file": "666.mp3",
   "keys": [
    "growth.practicing:chain"
   ],
@@ -5970,8 +6006,8 @@
   "text": "Bead necklace: I am practicing."
  },
  {
-  "no": 663,
-  "file": "663.mp3",
+  "no": 667,
+  "file": "667.mp3",
   "keys": [
    "growth.later:chain"
   ],
