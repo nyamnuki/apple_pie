@@ -48,6 +48,19 @@ export function noteFinished(lessonId: LessonId, sticker: string | null, now = n
   return next;
 }
 
+// 골고루 바구니를 다 채웠을 때: 바구니에 섞인 놀이를 오늘 한 놀이로 적는다 (마무리 장면에 함께 보인다)
+export function noteBasket(lessonIds: readonly LessonId[], now = new Date()): DayLog {
+  const log = readDayLog(now);
+  const next = { ...log, lessons: [...log.lessons, ...lessonIds].slice(-60) };
+  write(next);
+  return next;
+}
+
+// '오늘은 여기까지'를 고른 날: 처음 화면의 오늘의 놀이 버튼을 그날은 숨긴다 (따로 된 칸)
+export const WRAP_STOP_KEY = 'mathTown.wrapStop';
+export const markStoppedToday = (now = new Date()) => writeString(WRAP_STOP_KEY, dateKey(now));
+export const stoppedToday = (now = new Date()) => readString(WRAP_STOP_KEY) === dateKey(now);
+
 // 쉬어 가기 알림이 떴을 때
 export function noteRest(now = new Date()): void {
   const log = readDayLog(now);

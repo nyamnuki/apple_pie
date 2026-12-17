@@ -136,6 +136,9 @@ test('복습 바구니: 지도에서 열고, 끝낸 놀이를 섞어 풀면 바�
   const serious = (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id);
   expect(serious).toEqual([]);
   await page.getByRole('button', { name: 'Finish' }).click();
+  // 바구니에 섞인 4개 놀이가 오늘 한 놀이로 적혀 마무리 장면이 먼저 나온다. 더 하기 → 지도
+  await expect(page.locator('[data-wrap-games="4"]')).toBeVisible();
+  await page.locator('[data-wrap-more]').click();
   await expect(page.locator('[data-basket-open]')).toContainText(en.basket.doneToday);
   expect(await page.evaluate(() => localStorage.getItem('mathTown.save'))).toBe(saveBefore);
   expect(problems).toEqual([]);
@@ -153,4 +156,17 @@ test('모두 해 본 아이: 오늘의 놀이는 복습 바구니 (한 번 눌�
   await today.getByRole('button', { name: `Today's game: ${en.basket.title}` }).click();
   await expect(page.locator('[data-basket-progress="1"]')).toBeVisible();
   await expect(page.getByRole('group', { name: 'Answer choices' })).toBeVisible();
+});
+
+test('바구니 날: 큰 지도 화살표도 바구니를 가리킨다 (마을 화살표 없음)', async ({ page, context }) => {
+  const all = LESSONS.map((l) => l.id);
+  await seed(context, {
+    save: makeSave({ completedLessons: all, lessonStats: Object.fromEntries(all.map((id) => [id, { plays: 1, firstTry: 1, hints: 0, lastPlayed: '2026-12-01T09:00:00Z' }])) }),
+    locale: 'en',
+  });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await expect(page.locator('[data-basket-open][data-goal="basket"]')).toBeVisible();
+  await expect(page.locator('[data-goal-bubble]')).toHaveCount(0);
 });

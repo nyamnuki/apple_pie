@@ -11,6 +11,7 @@ interface Props {
   id: FirstVisitId;
   target: string[]; // 가리킬 곳 (CSS 선택자, 앞의 것부터 찾는다)
   text: string;
+  known?: boolean; // 저장을 보니 이미 써 본 곳 (공방에서 만든 가구, 꾸민 방, 대회 메달): 안내 없이 본 것으로
 }
 
 const HAND = 52;
@@ -20,18 +21,22 @@ const SHOW_MS = 12_000; // 아무것도 누르지 않아도 이만큼 뒤에는 
 // 손가락 그림이 눌러 볼 곳을 가리키고, 루루 말풍선이 안내를 보여 주고 읽어 준다 ('읽어 주기'가 켜져 있으면).
 // 화면을 막지 않는다: 손가락·말풍선은 눌러지지 않고 (그 아래 버튼이 그대로 눌린다), 아무 곳이나 누르면 사라진다.
 // 움직임 줄이기면 손가락은 가만히 있다 (index.css 가 애니메이션을 멈춘다).
-export default function FirstVisitHint({ id, target, text }: Props) {
+export default function FirstVisitHint({ id, target, text, known = false }: Props) {
   const { locale } = useI18n();
   const { voiceOn, interacted } = useSound();
   const speakable = useCanSpeak(locale);
-  const [open, setOpen] = useState(() => isFirstVisit(id));
+  const [open, setOpen] = useState(() => !known && isFirstVisit(id));
   const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const targetKey = target.join(',');
 
-  // 보여 줬다고 적어 두기 (다음에 들어오면 나오지 않는다)
+  // 보여 줬다고 적어 두기 (다음에 들어오면 나오지 않는다): 손가락이 실제로 보였을 때만.
+  // 가리킬 곳을 못 찾아 안내가 안 보였으면 다음에 다시 보여 준다. 이미 써 본 곳이면 바로 적어 둔다.
   useEffect(() => {
-    if (open) markVisited(id);
-  }, [open, id]);
+    if (known) markVisited(id);
+  }, [known, id]);
+  useEffect(() => {
+    if (open && box) markVisited(id);
+  }, [open, box, id]);
 
   // 가리킬 곳 찾기: 화면이 그려진 뒤, 크기가 바뀔 때마다
   useEffect(() => {

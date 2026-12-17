@@ -103,7 +103,8 @@ export function collectEnglishDraft(): EnglishLine[] {
   for (let n = 1; n <= 100; n++) add(`count.${n}`, String(n), String(n));
   // 1~3순위에서 더한 말 (뒤에 붙여 앞 번호가 바뀌지 않게)
   for (let n = 1; n <= 12; n++) add(`wrapUp.bubble:${n}`, t('wrapUp.bubble', { n: fmt(n) }), t('wrapUp.bubble', { n: fmt(n) }));
-  for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done']) add(key, t(key), t(key));
+  for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done', 'basket.title']) add(key, t(key), t(key));
+  for (const key of ['world.hint', 'stickers.title', 'inventory.title']) add(key, t(key), t(key));
   for (const g of SKILL_GROUPS)
     for (const status of ['done', 'practicing', 'later'] as const) {
       const line = t(`growth.${status}`, { skill: t(`parent.skills.${g.id}`) });

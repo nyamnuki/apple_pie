@@ -20,11 +20,13 @@ export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; o
   const [log] = useState(() => readDayLog());
   const lessons = uniqueLessons(log);
   const stickers = log.stickers.map((id) => getSticker(id)).filter((s): s is NonNullable<typeof s> => !!s);
-  const line = t('wrapUp.bubble', { n: formatNumber(log.lessons.length) });
+  // 루루가 말하는 수 = 아래 그림 수 (같은 놀이를 다시 해도 한 번만 센다)
+  const line = t('wrapUp.bubble', { n: formatNumber(lessons.length) });
 
   return (
     <AppShell background="bg-gradient-to-b from-lavender/60 via-cream to-apricot/50">
-      <ScreenHeader title={t('wrapUp.title')} onBack={onMore} />
+      {/* ← 와 휴대폰 뒤로 가기는 '오늘은 여기까지' (쉬자는 장면에서 놀이로 되돌아가지 않게) */}
+      <ScreenHeader title={t('wrapUp.title')} onBack={onStop} />
       <div data-wrap-up className="flex min-h-0 flex-1 flex-col gap-3">
         <div className="relative">
           <GuideBubble speaker="lulu" expression="happy" text={line} />
