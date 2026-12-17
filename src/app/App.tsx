@@ -19,6 +19,7 @@ import { useBackHandler } from './backButton';
 import { useGame } from './GameProvider';
 import { FIRST_LESSON, isNewChild } from '../features/math/firstPlay';
 import { rememberedToday, type TodayPick } from '../features/math/todayPick';
+import { basketReady } from '../features/basket/basket';
 import type { SnackShopId } from '../data/map/route';
 
 // 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
@@ -32,6 +33,7 @@ const ParentGate = lazy(() => import('../features/settings/ParentGate'));
 const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
 const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
 const SnackShopScreen = lazy(() => import('../features/snack/SnackShopScreen'));
+const BasketScreen = lazy(() => import('../features/basket/BasketScreen'));
 
 // 화면 전환. 설정에서 '뒤로'를 누르면 설정을 열기 전 화면으로 돌아간다.
 export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
@@ -48,6 +50,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   const [regionId, setRegionId] = useState<RegionId>('acornVillage');
   const [placeFirst, setPlaceFirst] = useState<string | null>(null); // 가방에서 고른 가구 (꾸미기에서 바로 놓기)
   const [ledgerFrom, setLedgerFrom] = useState<Screen>('room');
+  const [basketFrom, setBasketFrom] = useState<Screen>('room'); // 복습 바구니를 어디서 열었는지
   const [shopId, setShopId] = useState<SnackShopId>('acornSnacks'); // 들른 간식가게
   // 큰 지도: 돌아올 때 루루가 설 문 앞 (마을·가게·천막·집)
   const [worldStart, setWorldStart] = useState<WorldStart>({});
@@ -75,7 +78,16 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     // eslint 대신: lessonStats 는 일부러 뺐다 (힌트 기록이 바뀔 때마다 고르지 않게)
     [game.completedLessons, game.startRegion, screen],
   );
-  const openToday = (pick: TodayPick) => {
+  const openBasket = (from: Screen) => {
+    setBasketFrom(from);
+    setScreen('basket');
+  };
+  const openToday = (pick: TodayPick, from: Screen) => {
+    // 모두 해 본 아이의 오늘의 놀이는 복습 바구니 (끝낸 놀이를 섞어서 몇 문제)
+    if (pick.kind === 'review' && basketReady(game.completedLessons)) {
+      openBasket(from);
+      return;
+    }
     setDirectStart(false);
     setLessonId(pick.lessonId);
     setLessonFrom('math');
@@ -134,6 +146,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return () => setScreen('room');
       case 'ledger':
         return () => setScreen(ledgerFrom);
+      case 'basket':
+        return () => setScreen(basketFrom);
       case 'snack':
         return () => toWorld(`shop-${shopId}`);
       case 'festival':
@@ -164,7 +178,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             notice={notice}
             onCloseNotice={() => setNotice(null)}
             today={today}
-            onToday={openToday}
+            onToday={(pick) => openToday(pick, 'title')}
             onParent={() => openParent('title')}
           />
         );
@@ -172,7 +186,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return (
           <RoomScreen
             today={today}
-            onToday={openToday}
+            onToday={(pick) => openToday(pick, 'room')}
             onPlay={() => setScreen('map')}
             onDecorate={() => setScreen('decorate')}
             onWorkshop={() => setScreen('workshop')}
@@ -205,6 +219,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             start={worldStart}
             goal={today ? getLesson(today.lessonId).region : null}
             onDaily={() => setScreen('daily')}
+            onBasket={() => openBasket('map')}
             onShop={(id) => {
               setShopId(id);
               setScreen('snack');
@@ -293,6 +308,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <WorkshopScreen onBack={() => setScreen('room')} onDecorate={() => setScreen('decorate')} />;
       case 'daily':
         return <DailyScreen onBack={() => setScreen('map')} />;
+      case 'basket':
+        return <BasketScreen onBack={() => setScreen(basketFrom)} />;
       case 'stickers':
         return <StickerBookScreen onBack={() => setScreen('room')} />;
       case 'inventory':

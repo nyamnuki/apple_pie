@@ -5,7 +5,10 @@ import BigButton from '../../components/BigButton';
 import Rosette from '../../components/art/Rosette';
 import RegionIcon from '../../components/RegionIcon';
 import { useDailyRead } from '../../services/speech/useDailyRead';
-import { Check, Lock, Question } from '../../components/icons';
+import { Check, Lock, Question, Star } from '../../components/icons';
+import AssetIcon from '../../components/AssetIcon';
+import { MATH_ITEMS } from '../../data/math/items';
+import { basketDoneToday, basketReady } from '../basket/basket';
 import { useGame } from '../../app/GameProvider';
 import { useI18n } from '../../i18n';
 import { REGIONS, getRegion } from '../../data/regions/regions';
@@ -36,6 +39,7 @@ interface Props {
   onFestival: () => void;
   onHome: () => void;
   onDaily?: () => void;
+  onBasket?: () => void; // 복습 바구니 (끝낸 놀이를 섞어서 몇 문제)
   goal?: RegionId | null; // 다음에 갈 마을 (오늘의 놀이가 있는 마을). 없으면 지금 할 마을
 }
 
@@ -62,7 +66,7 @@ const faceOf = (dc: number, dr: number, was: Facing): Facing => (dc > 0 ? 'right
 // - 움직임 줄이기: 걷지 않고 바로 옮겨 간다.
 // - 아직 안 열린 마을은 대문 앞까지 가서 여는 법을 볼 수 있고, 그 위 길은 울타리와 안개로 막혀 있다.
 // 루루가 어디 서 있었는지는 저장하지 않는다 (저장 형식 그대로).
-export default function WorldScreen({ start, onVillage, onShop, onFestival, onHome, onDaily, goal }: Props) {
+export default function WorldScreen({ start, onVillage, onShop, onFestival, onHome, onDaily, onBasket, goal }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const { play } = useSound();
@@ -368,7 +372,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
               const locked = lockedPlace(p);
               const name = placeName(p);
               const prog = p.kind === 'village' ? regionProgress(p.region, game.completedLessons) : null;
-              const label = p.kind === 'festival' ? `${name}, ${medalLine}` : locked ? `${name}, ${t('village.locked')}. ${lockLine(p) ?? ''}`.trim() : prog ? `${name}, ${gamesLine(prog)}` : name;
+              const label = p.kind === 'festival' ? `${name}, ${medalLine}` : locked ? `${name}, ${t('village.locked')}. ${lockLine(p) ?? ''}`.trim() : prog ? `${name}, ${gamesLine(prog)}${p.kind === 'village' && game.festivalMedals.includes(p.region) ? `, ${t('festival.medal')}` : ''}` : name;
               return (
                 <button
                   key={p.id}
@@ -410,6 +414,19 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
                     {!locked && prog.done === prog.total && (
                       <span className="-my-1 inline-block" data-complete={p.region}>
                         <Rosette size={20} />
+                      </span>
+                    )}
+                    {/* 대문 옆 별: 그 마을에서 끝낸 놀이 수 (다 끝내면 리본으로 바뀐다) */}
+                    {!locked && prog.done > 0 && prog.done < prog.total && (
+                      <span data-stars={p.region} className="inline-flex items-center gap-0.5 text-sm">
+                        <Star size={13} strokeWidth={2.4} fill="#F4C542" />
+                        {formatNumber(prog.done)}/{formatNumber(prog.total)}
+                      </span>
+                    )}
+                    {/* 대회 메달을 받은 마을: 금빛 별 동전 */}
+                    {game.festivalMedals.includes(p.region) && (
+                      <span data-medal-for={p.region} className="rounded-full border-2 border-[#3A2A20] bg-[#F4C542] p-0.5 text-[#3A2A20]">
+                        <Star size={11} strokeWidth={2.4} fill="currentColor" />
                       </span>
                     )}
                   </span>
@@ -514,6 +531,22 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
                   {t(doneToday ? 'daily.doneToday' : 'daily.waiting')}
                   {days >= 2 && ` · ${t('daily.streak', { n: formatNumber(days) })}`}
                 </span>
+              </span>
+            </button>
+          )}
+          {onBasket && basketReady(game.completedLessons) && (
+            <button
+              type="button"
+              onClick={onBasket}
+              data-basket-open=""
+              className="mt-2 flex min-h-[52px] w-full items-center gap-2 rounded-2xl border-2 border-bark/10 bg-white/70 px-3 py-1.5 text-left active:translate-y-0.5"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center" aria-hidden="true">
+                <AssetIcon path={MATH_ITEMS.apple.assetPath} emoji={MATH_ITEMS.apple.emoji} size={34} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-bold leading-tight">{t('basket.title')}</span>
+                <span className="block text-sm">{t(basketDoneToday() ? 'basket.doneToday' : 'basket.line')}</span>
               </span>
             </button>
           )}
