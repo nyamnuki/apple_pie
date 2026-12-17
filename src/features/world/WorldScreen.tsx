@@ -472,7 +472,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
               <span
                 data-bubble={here.id}
                 aria-hidden="true"
-                className="pointer-events-none absolute z-[7] w-max max-w-[70%] -translate-x-1/2 rounded-2xl border-2 border-[#3b2a1e] bg-[#fff8ea] px-3 py-1 text-center text-base font-bold leading-tight text-[#3b2a1e] shadow-pop"
+                className="pointer-events-none absolute z-[7] w-max max-w-[70%] -translate-x-1/2 rounded-2xl border-2 border-[#3b2a1e] bg-[#fff8ea] px-4 py-1.5 text-center text-base font-bold leading-snug text-[#3b2a1e] shadow-pop"
                 style={{ left: Math.min(px(WIDTH) * 0.75, Math.max(px(WIDTH) * 0.25, lx)), top: ly - px(LULU_H) - 8, transform: 'translate(-50%, -100%)' }}
               >
                 {placeName(here)}
@@ -483,7 +483,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
               <span
                 data-goal-bubble={goalRegion}
                 aria-hidden="true"
-                className="pointer-events-none absolute z-[7] flex w-max items-center gap-1 rounded-2xl border-2 border-[#3b2a1e] bg-[#fff8ea] px-2 py-0.5 text-base font-bold leading-tight text-[#3b2a1e] shadow-pop"
+                className="pointer-events-none absolute z-[7] flex w-max items-center gap-1 rounded-2xl border-2 border-[#3b2a1e] bg-[#fff8ea] px-3 py-1 text-base font-bold leading-tight text-[#3b2a1e] shadow-pop"
                 style={{ left: Math.min(px(WIDTH) * 0.8, Math.max(px(WIDTH) * 0.2, lx)), top: ly - px(LULU_H) - 8, transform: 'translate(-50%, -100%)' }}
               >
                 <RegionIcon id={goalRegion} size={24} />
@@ -494,7 +494,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
         </div>
 
         {/* 아래 안내: 문 앞이면 들어가기, 아니면 걷는 법 + 오늘의 문제 */}
-        <div className="shrink-0 rounded-[1.5rem] bg-cream/95 p-3 shadow-pop [@media(max-height:500px)]:w-64 [@media(max-height:500px)]:overflow-y-auto" aria-live="polite">
+        <div className="shrink-0 rounded-[1.5rem] bg-cream/95 p-4 shadow-pop [@media(max-height:500px)]:w-64 [@media(max-height:500px)]:overflow-y-auto" aria-live="polite">
           {here ? (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="min-w-0">

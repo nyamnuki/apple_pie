@@ -69,7 +69,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
         <GuideBubble compact daily={`village-${region.id}`} speaker={GUIDE_OF[region.id]} expression="happy" text={`${t(`regions.intro.${region.id}`)} ${t('math.chooseLesson')}`} say={[t(`regions.intro.${region.id}`), t('math.chooseLesson')]} />
       </div>
 
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {lessons.map((lesson) => {
           const icon = MATH_ITEMS[lesson.icon];
           const here = lesson.id === startHere;

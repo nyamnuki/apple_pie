@@ -75,15 +75,15 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         <p className="text-lg font-semibold text-wood">{t(praise)}</p>
         {/* 같이 놀이한 상대 친구: 깡충 뛰며 한마디 (말풍선 글만. 점수·이기고 지기 없음) */}
         {friend && (
-          <div data-friend-reward={friend.id} className="flex w-full max-w-md items-center gap-2 self-center">
+          <div data-friend-reward={friend.id} className="flex w-full max-w-md items-center gap-3 self-center">
             <span className="animate-pop shrink-0">
               <OpponentPortrait id={friend.id} size={48} />
             </span>
-            <p className="min-w-0 flex-1 rounded-2xl border-2 border-bark/15 bg-white/80 px-3 py-1.5 text-left text-base font-semibold leading-snug">{friend.text}</p>
+            <p className="min-w-0 flex-1 rounded-2xl border-2 border-bark/15 bg-white/80 px-4 py-2.5 text-left text-base font-semibold leading-snug">{friend.text}</p>
           </div>
         )}
 
-        <section aria-labelledby="reward-got" className="storybook-card h-fit w-full max-w-md self-center rounded-3xl px-4 py-3">
+        <section aria-labelledby="reward-got" className="storybook-card h-fit w-full max-w-md self-center rounded-3xl px-5 py-4">
           <h3 id="reward-got" className="sr-only">
             {t('reward.youGot')}
           </h3>

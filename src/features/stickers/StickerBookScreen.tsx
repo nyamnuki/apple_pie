@@ -47,7 +47,7 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
               key={region.id}
               aria-labelledby={`stickers-${region.id}`}
               data-complete={complete || undefined}
-              className={`storybook-card rounded-[2rem] p-4 ${complete ? 'ring-4 ring-[#E7B24C]' : ''}`}
+              className={`storybook-card rounded-[2rem] p-5 ${complete ? 'ring-4 ring-[#E7B24C]' : ''}`}
             >
               <h2 id={`stickers-${region.id}`} className="mb-3 flex items-center gap-2 text-xl font-bold">
                 <RegionIcon id={region.id} size={30} />

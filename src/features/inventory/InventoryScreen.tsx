@@ -49,7 +49,7 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedg
         {t('menu.ledger')}
       </BigButton>
 
-      <section aria-labelledby="inv-materials" className="storybook-card mb-5 rounded-3xl p-4">
+      <section aria-labelledby="inv-materials" className="storybook-card mb-5 rounded-3xl p-5">
         <h2 id="inv-materials" className="mb-3 text-2xl font-bold">
           {t('inventory.materials')}
         </h2>
@@ -75,7 +75,7 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedg
         )}
       </section>
 
-      <section aria-labelledby="inv-furniture" className="storybook-card mb-5 rounded-3xl p-4">
+      <section aria-labelledby="inv-furniture" className="storybook-card mb-5 rounded-3xl p-5">
         <h2 id="inv-furniture" className="mb-3 text-2xl font-bold">
           {t('inventory.furniture')}
         </h2>

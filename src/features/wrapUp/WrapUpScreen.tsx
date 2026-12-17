@@ -34,7 +34,7 @@ export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; o
           </span>
         </div>
 
-        <section aria-labelledby="wrap-games" className="storybook-card rounded-3xl px-4 py-3">
+        <section aria-labelledby="wrap-games" className="storybook-card rounded-3xl px-5 py-4">
           <h2 id="wrap-games" className="mb-2 flex items-center gap-2 text-xl font-bold">
             <Play size={22} aria-hidden />
             {t('wrapUp.games')}
@@ -54,7 +54,7 @@ export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; o
         </section>
 
         {stickers.length > 0 && (
-          <section aria-labelledby="wrap-stickers" className="storybook-card rounded-3xl px-4 py-3">
+          <section aria-labelledby="wrap-stickers" className="storybook-card rounded-3xl px-5 py-4">
             <h2 id="wrap-stickers" className="mb-2 text-xl font-bold">
               {t('wrapUp.stickers')}
             </h2>

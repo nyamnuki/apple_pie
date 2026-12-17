@@ -202,7 +202,7 @@ export default function FestivalScreen({ start, onLesson, onMap }: Props) {
             <span
               data-bubble={here.id}
               aria-hidden="true"
-              className="pointer-events-none absolute z-20 w-max max-w-[62%] rounded-2xl border-2 border-white bg-cream px-3 py-1 text-center text-base font-bold leading-tight shadow-pop"
+              className="pointer-events-none absolute z-20 w-max max-w-[62%] rounded-2xl border-2 border-white bg-cream px-4 py-1.5 text-center text-base font-bold leading-snug shadow-pop"
               style={{
                 left: `${Math.min(70, Math.max(30, x))}%`,
                 top: `${y}%`,
