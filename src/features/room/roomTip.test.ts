@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newCraftableCount, roomTip, unplacedCount } from './roomTip';
+import { newCraftable, newCraftableCount, roomTip, unplacedCount } from './roomTip';
 import { createInitialGameState, type GameState } from '../../app/gameState';
 import { DEFAULT_LAYOUT } from './roomState';
 
@@ -51,5 +51,13 @@ describe('roomTip', () => {
     expect(newCraftableCount({ ...rich, furniture: { ...rich.furniture, [id]: 1 } })).toBe(n - 1);
     // 잠긴 마을 재료만 있으면 0
     expect(newCraftableCount(game({ completedLessons: ['counting1'], resources: { moonDew: 9, glowBranch: 9 } }))).toBe(0);
+  });
+});
+
+describe('newCraftable', () => {
+  it('공방 탭의 점: 새로 만들 수 있는 가구 수와 같은 목록', () => {
+    const rich = game({ completedLessons: ['counting1'], resources: { acorn: 4, apple: 2 } });
+    expect(newCraftable(rich)).toHaveLength(newCraftableCount(rich));
+    expect(newCraftable(createInitialGameState())).toEqual([]);
   });
 });
