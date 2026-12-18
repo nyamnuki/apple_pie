@@ -1145,7 +1145,7 @@ export const ko: Messages = {
     golden: '도장 3개 선물:',
     nextGolden: '도장을 {n}개 더 모으면 황금 도토리를 받아요!',
     streak: '{n}일 연속으로 풀었어요!',
-    back: '지도로 돌아가기',
+    back: '내 방으로 돌아가기',
   },
   pets: {
     duckling: '아기 오리 두두',

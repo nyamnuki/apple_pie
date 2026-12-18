@@ -5,20 +5,15 @@ import BigButton from '../../components/BigButton';
 import Rosette from '../../components/art/Rosette';
 import RegionIcon from '../../components/RegionIcon';
 import { useDailyRead } from '../../services/speech/useDailyRead';
-import { Check, Lock, Question, Star } from '../../components/icons';
-import AssetIcon from '../../components/AssetIcon';
-import { MATH_ITEMS } from '../../data/math/items';
-import { basketDoneToday, basketReady } from '../basket/basket';
+import { Lock, Star } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
 import { useI18n } from '../../i18n';
 import { REGIONS, getRegion } from '../../data/regions/regions';
 import { currentRegion, isRegionOpen, regionProgress } from '../../utils/regions';
 import { useReduceMotion } from '../../services/audio/reduceMotion';
 import { useSound } from '../../services/audio/SoundProvider';
-import { streak } from '../daily/daily';
 import { keepMiddotWithPrevious } from '../map/topicLine';
 import { FESTIVAL_STAGES } from '../village/festival';
-import { dateKey } from '../../utils/dates';
 import type { RegionId } from '../../types/resources';
 import type { SnackShopId } from '../../data/map/route';
 import { TILE } from './pixel';
@@ -38,10 +33,10 @@ interface Props {
   onShop: (id: SnackShopId) => void;
   onFestival: () => void;
   onHome: () => void;
-  onDaily?: () => void;
-  onBasket?: () => void; // 복습 바구니 (끝낸 놀이를 섞어서 몇 문제)
   goal?: RegionId | null; // 다음에 갈 마을 (오늘의 놀이가 있는 마을). 없으면 지금 할 마을
-  basketGoal?: boolean; // 오늘의 놀이가 골고루 바구니인 날: 마을 대신 아래 바구니 칸을 가리킨다
+  // 오늘의 놀이가 골고루 바구니인 날: 마을 화살표를 띄우지 않는다 (바구니는 내 방에 있다).
+  // 2026-12-18 의견으로 오늘의 문제·골고루 바구니는 내 방으로 옮기고, 그만큼 지도를 크게 보여 준다.
+  basketGoal?: boolean;
 }
 
 // 한 칸 걷는 시간 (ms). 먼 길은 조금 빨리 걸어서 어디든 2초 안팎이면 닿는다
@@ -67,7 +62,7 @@ const faceOf = (dc: number, dr: number, was: Facing): Facing => (dc > 0 ? 'right
 // - 움직임 줄이기: 걷지 않고 바로 옮겨 간다.
 // - 아직 안 열린 마을은 대문 앞까지 가서 여는 법을 볼 수 있고, 그 위 길은 울타리와 안개로 막혀 있다.
 // 루루가 어디 서 있었는지는 저장하지 않는다 (저장 형식 그대로).
-export default function WorldScreen({ start, onVillage, onShop, onFestival, onHome, onDaily, onBasket, goal, basketGoal = false }: Props) {
+export default function WorldScreen({ start, onVillage, onShop, onFestival, onHome, goal, basketGoal = false }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const { play } = useSound();
@@ -80,9 +75,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
   const nowRegion = currentRegion(game.completedLessons, game.startRegion);
   // 다음에 갈 곳 (개선 프롬프트 1-2): 그 마을 대문 위 화살표, 루루 위 말풍선
   const goalRegion = goal && isOpen(goal) ? goal : nowRegion;
-  const showBasket = Boolean(onBasket) && basketReady(game.completedLessons);
-  const toBasket = basketGoal && showBasket;
-  const goalPlace = toBasket ? undefined : map.places.find((p) => p.kind === 'village' && p.region === goalRegion);
+  const goalPlace = basketGoal ? undefined : map.places.find((p) => p.kind === 'village' && p.region === goalRegion);
   const fenceAt = useMemo(() => fenceIndex(REGIONS.map((r) => isOpen(r.id))), [isOpen]);
   const fence = useMemo(() => fenceTile(map, fenceAt), [map, fenceAt]);
   // 보이는 장소: 간식가게는 아랫마을이 열려 있을 때만
@@ -319,8 +312,6 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
 
   const gamesLine = (prog: { done: number; total: number }) => (prog.done === prog.total ? t('map.complete') : t('map.gamesDone', { n: formatNumber(prog.done), total: formatNumber(prog.total) }));
   const medalLine = t('festival.medals', { n: formatNumber(game.festivalMedals.length), total: formatNumber(FESTIVAL_STAGES.length) });
-  const doneToday = game.dailyDone.includes(dateKey(new Date()));
-  const days = streak(game.dailyDone, new Date());
   const frameKey = moving ? step : 0;
   const luluSrc = luluUrl(facing, frameKey as 0 | 1);
   const lx = px((pos.c + 0.5) * TILE);
@@ -496,8 +487,8 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
           </div>
         </div>
 
-        {/* 아래 안내: 문 앞이면 들어가기, 아니면 걷는 법 + 오늘의 문제 */}
-        <div className="shrink-0 rounded-[1.5rem] bg-cream/95 p-4 shadow-pop [@media(max-height:500px)]:w-64 [@media(max-height:500px)]:overflow-y-auto" aria-live="polite">
+        {/* 아래 안내: 문 앞이면 들어가기, 아니면 걷는 법 (짧게 두어 지도를 크게) */}
+        <div className="shrink-0 rounded-[1.5rem] bg-cream/95 px-4 py-3 shadow-pop [@media(max-height:500px)]:w-64 [@media(max-height:500px)]:overflow-y-auto" aria-live="polite">
           {here ? (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="min-w-0">
@@ -517,48 +508,6 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
             </div>
           ) : (
             <p className="text-lg leading-snug">{t('world.hint')}</p>
-          )}
-          {onDaily && game.completedLessons.length > 0 && (
-            <button
-              type="button"
-              onClick={onDaily}
-              data-daily=""
-              className="mt-2 flex min-h-[52px] w-full items-center gap-2 rounded-2xl border-2 border-bark/10 bg-white/70 px-3 py-1.5 text-left active:translate-y-0.5"
-            >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[3px] ${doneToday ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark/60'}`} aria-hidden="true">
-                {doneToday ? <Check size={20} strokeWidth={3} /> : <Question size={20} />}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg font-bold leading-tight">{t('daily.title')}</span>
-                <span className="block text-sm">
-                  {t(doneToday ? 'daily.doneToday' : 'daily.waiting')}
-                  {days >= 2 && ` · ${t('daily.streak', { n: formatNumber(days) })}`}
-                </span>
-              </span>
-            </button>
-          )}
-          {showBasket && (
-            <button
-              type="button"
-              onClick={onBasket}
-              data-basket-open=""
-              data-goal={toBasket ? 'basket' : undefined}
-              className={`relative mt-2 flex min-h-[52px] w-full items-center gap-2 rounded-2xl border-2 px-3 py-1.5 text-left active:translate-y-0.5 ${toBasket ? 'border-[#3b2a1e] bg-[#fff8ea] shadow-pop-sm' : 'border-bark/10 bg-white/70'}`}
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center" aria-hidden="true">
-                <AssetIcon path={MATH_ITEMS.apple.assetPath} emoji={MATH_ITEMS.apple.emoji} size={34} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg font-bold leading-tight">{t('basket.title')}</span>
-                <span className="block text-sm">{t(basketDoneToday() ? 'basket.doneToday' : 'basket.line')}</span>
-              </span>
-              {/* 오늘의 놀이가 바구니인 날: 마을 화살표 대신 여기를 가리킨다 */}
-              {toBasket && (
-                <span aria-hidden="true" className={`shrink-0 rotate-90 ${reduceMotion ? '' : 'animate-nudge'}`}>
-                  <GoalArrow />
-                </span>
-              )}
-            </button>
           )}
         </div>
       </div>
