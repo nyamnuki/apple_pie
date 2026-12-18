@@ -497,10 +497,10 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
                 {lockedPlace(here) && <span className="block text-base">{lockLine(here)}</span>}
                 {here.kind === 'festival' && <span className="block text-base">{medalLine}</span>}
                 {here.kind === 'village' && !lockedPlace(here) && (
-                  <>
-                    <span className="block text-base font-bold">{gamesLine(regionProgress(here.region, game.completedLessons))}</span>
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="text-base font-bold">{gamesLine(regionProgress(here.region, game.completedLessons))}</span>
                     <Pips {...regionProgress(here.region, game.completedLessons)} />
-                  </>
+                  </span>
                 )}
               </span>
               {!lockedPlace(here) && (
@@ -521,7 +521,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
 // 마을 놀이 진행 칸: 끝낸 놀이만큼 노란 칸 (글자 줄 아래, 한눈에 보이게)
 function Pips({ done, total }: { done: number; total: number }) {
   return (
-    <span className="mt-1.5 flex gap-1.5" aria-hidden="true" data-pips={`${done}/${total}`}>
+    <span className="flex gap-1.5" aria-hidden="true" data-pips={`${done}/${total}`}>
       {Array.from({ length: total }, (_, i) => (
         <span key={i} className="pixel-pip" data-done={i < done ? '' : undefined} />
       ))}
