@@ -44,6 +44,7 @@ interface Props {
   levelUp?: number | null; // 이번 판으로 오른 도전 단계 (1~3). 내려갈 때는 알리지 않는다
   chain?: LedgerBlock | null; // 방금 사슬 끝에 붙인 보물 상자
   canMake?: string | null; // 이번 재료로 새로 만들 수 있게 된 가구 이름 (공방 단추에 이름을 넣어 왜 가는지 알려 준다)
+  stickerElsewhere?: RegionId | null; // 이 마을 스티커를 다 모았을 때, 아직 스티커가 남은 열린 마을
   onWorkshop: () => void;
   onAgain: () => void;
   onMoreGames: () => void;
@@ -52,7 +53,7 @@ interface Props {
 }
 
 // 보상 화면: 받은 재료를 크게 보여주고, 발견한 원리를 다시 짚어 준다. (화려한 효과는 쓰지 않는다)
-export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, newOutfit, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, canMake, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next, friend }: Props) {
+export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, newOutfit, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, canMake, stickerElsewhere, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next, friend }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const bonusEntries = bundleEntries(bonus);
   const stickerDef = sticker ? getSticker(sticker) : undefined;
@@ -166,6 +167,12 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
 
         {/* 보물 상자 사슬은 받은 재료·새 스티커 다음에 (5~7세에게는 받은 것이 먼저 보이는 게 더 큰 기쁨) */}
         {chain ? <ChainAttach block={chain} /> : null}
+
+        {!stickerDef && stickerElsewhere && (
+          <p data-sticker-elsewhere className="w-full max-w-md text-center text-lg font-semibold text-wood">
+            {t('reward.stickerElsewhere', { region: tKey(getRegion(stickerElsewhere).nameKey) })}
+          </p>
+        )}
 
         {completedRegion && (
           <div role="status" className="flex w-full max-w-md animate-rise items-center gap-3 rounded-3xl bg-apricot p-3" style={{ animationDelay: '580ms' }}>

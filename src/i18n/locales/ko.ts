@@ -1177,6 +1177,7 @@ export const ko: Messages = {
     seeMap: '마을 지도',
     nextGame: '다음 놀이: {title}',
     regionComplete: '{region}의 놀이를 모두 끝냈어요!',
+    stickerElsewhere: '이 마을 스티커는 다 모았어요. {region}에 새 스티커가 있어요!',
     praise1: '혼자서 끝까지 생각했어요!',
     praise2: '하나하나 차근차근 잘 셌어요!',
     praise3: '포기하지 않고 계속 해 봤어요. 그렇게 배우는 거예요!',
