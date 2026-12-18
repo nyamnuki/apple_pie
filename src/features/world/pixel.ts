@@ -47,6 +47,9 @@ export const C = {
 // ===== 점 찍는 판 =====
 export class Canvas {
   data: Uint8ClampedArray;
+  // 큰 지도는 그림자를 한 장의 그림자 판에 모아 땅에 한 번에 칠한다 (겹쳐도 진해지지 않게).
+  // 이 값이 true 면 물건이 스스로 그리는 옅은 그림자(C.shadow 반투명)는 건너뛴다.
+  skipShadow = false;
   constructor(
     public w: number,
     public h: number,
@@ -54,6 +57,7 @@ export class Canvas {
     this.data = new Uint8ClampedArray(w * h * 4);
   }
   set(x: number, y: number, c: RGB, a = 1) {
+    if (this.skipShadow && c === C.shadow && a < 1) return;
     x = Math.round(x);
     y = Math.round(y);
     if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
