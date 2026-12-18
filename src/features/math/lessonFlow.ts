@@ -32,6 +32,18 @@ export const initialLessonState: LessonState = {
   assisted: false,
 };
 
+// ===== 다시 하는 놀이는 바로 문제부터 =====
+// 이미 끝낸 놀이를 두 판 연달아 한 번에 맞혀 도전 단계가 오른 아이는(= 가르치는 장면을 이미 아는 아이)
+// 살펴보기·만져 보기를 건너뛰고 예상하기부터 시작한다. 살펴보기는 '다시 보기' 버튼으로 언제든 볼 수 있다.
+// 도장 사슬은 살펴보기에서 사슬을 직접 바꿔 보는 것이 놀이의 핵심이라 늘 처음부터.
+export function quickStart(completed: boolean, stats: { boost?: number } | undefined, isChain: boolean): boolean {
+  return completed && !isChain && (stats?.boost ?? 0) >= 1;
+}
+
+// 판을 시작하는 상태 (바로 문제부터면 만져 보기까지 끝낸 것으로 본다)
+export const startState = (quick: boolean): LessonState =>
+  quick ? { ...initialLessonState, stage: 'predict', manipulated: true } : initialLessonState;
+
 export type LessonAction =
   | { type: 'next' }
   | { type: 'manipulated' }
@@ -41,7 +53,7 @@ export type LessonAction =
   // handsOn: 이 장면을 직접 눌러 볼 수 있는지 (도장 사슬처럼 해 보기에서 만질 것이 없으면 false)
   | { type: 'answer'; answer: MathAnswer; correct: MathAnswer; choices: number; handsOn?: boolean }
   | { type: 'helpDone' } // 힌트 2(직접 해 보기)나 힌트 3(같이 해 보기 시범)이 끝났다
-  | { type: 'restart' };
+  | { type: 'restart'; quick?: boolean };
 
 const NEXT: Record<Stage, Stage> = {
   observe: 'manipulate',
@@ -94,7 +106,7 @@ export function lessonReducer(state: LessonState, action: LessonAction): LessonS
     case 'helpDone':
       return state.stage === 'apply' ? answerReducer(state, action) : state;
     case 'restart':
-      return initialLessonState;
+      return startState(action.quick ?? false);
   }
 }
 

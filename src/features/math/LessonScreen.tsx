@@ -26,7 +26,7 @@ import { REGIONS } from '../../data/regions/regions';
 import { GUIDE_OF } from '../../data/regions/guides';
 import { isRegionOpen, regionProgress } from '../../utils/regions';
 import type { FieldMode } from './fields/useSequence';
-import { applyMode, canAnswer, hintLevel, initialLessonState, lessonReducer, type LessonState, type Stage } from './lessonFlow';
+import { applyMode, canAnswer, hintLevel, lessonReducer, quickStart, startState, type LessonState, type Stage } from './lessonFlow';
 import { equationOf, withoutPrefix } from './equation';
 import EquationLine from './components/EquationLine';
 import GuessCompare from './components/GuessCompare';
@@ -84,8 +84,12 @@ interface Props {
 
 export default function LessonScreen({ lessonId, onExit, onMoreGames, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
   const { t, tKey, formatNumber } = useI18n();
-  const [state, dispatch] = useReducer(lessonReducer, initialLessonState);
   const { game, dispatch: gameDispatch } = useGame();
+  // 이미 잘 아는 놀이를 다시 하면 바로 문제(예상하기)부터 (lessonFlow.ts quickStart)
+  const quick = quickStart(game.completedLessons.includes(lessonId), game.lessonStats[lessonId], getLesson(lessonId).explore.kind === 'chain');
+  const [state, dispatch] = useReducer(lessonReducer, quick, startState);
+  // 이 판을 바로 문제부터 시작했는지 (나가기 확인에 쓴다)
+  const [quickPlay, setQuickPlay] = useState(quick);
   // 몇 번째 판인지 (처음 = 0). 다시 하면 예상하기·해 보기의 수가 바뀐다 (variation.ts)
   const playsSoFar = game.lessonStats[lessonId]?.plays ?? 0;
   const [playNo, setPlayNo] = useState(playsSoFar);
@@ -231,7 +235,9 @@ export default function LessonScreen({ lessonId, onExit, onMoreGames, onWorkshop
     }
   })();
 
-  const requestExit = () => (state.stage === 'observe' || state.stage === 'complete' ? onExit() : setAskExit(true));
+  // 아직 아무것도 하지 않았으면(살펴보기, 또는 바로 문제부터 시작한 판의 예상하기) 묻지 않고 나간다
+  const untouched = state.stage === 'observe' || (quickPlay && state.stage === 'predict');
+  const requestExit = () => (untouched || state.stage === 'complete' ? onExit() : setAskExit(true));
 
   const speaker = GUIDE_OF[lesson.region];
   // 끝낸 뒤 권할 다음 놀이 (끝낸 기록이 반영된 뒤 계산된다)
@@ -322,7 +328,8 @@ export default function LessonScreen({ lessonId, onExit, onMoreGames, onWorkshop
             setPlayNo(playsSoFar);
             setBoost(boostNow);
             setRecent(recentNow);
-            dispatch({ type: 'restart' });
+            setQuickPlay(quick);
+            dispatch({ type: 'restart', quick });
           }}
           onMoreGames={onMoreGames ?? onExit}
           friend={{
