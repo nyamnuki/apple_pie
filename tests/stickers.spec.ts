@@ -155,3 +155,23 @@ test('도감: 아직 못 가는 마을에는 여는 법을 적어 둔다', async
   await expect(page.getByRole('region', { name: /Moonlight Forest/ }).locator('[data-locked-hint]')).toHaveText('Finish 2 games in Acorn Village to open it. (1/2)');
   await expect(page.getByRole('region', { name: /Acorn Village/ }).locator('[data-locked-hint]')).toHaveCount(0);
 });
+
+test('옷장에서 아직 못 본 새 옷도 도감 단추의 수에 더한다', async ({ page, context }) => {
+  // 스티커 4장(다 본 것): 도토리 모자가 열렸는데 옷장에서는 아직 못 봤다
+  await seed(context, { save: { ...makeSave(), game: { ...makeSave().game, stickers: ['apple', 'acorn', 'flower', 'moon'] } } });
+  await seedSeen(context, ['apple', 'acorn', 'flower', 'moon']);
+  await context.addInitScript(() => {
+    if (sessionStorage.getItem('__outfitsSeeded')) return;
+    sessionStorage.setItem('__outfitsSeeded', '1');
+    localStorage.setItem('mathTown.outfitsSeen', '[]');
+  });
+  await page.goto('/');
+  await startApp(page);
+  const book = page.getByRole('button', { name: /^Sticker Book/ });
+  await expect(book).toHaveAccessibleName('Sticker Book, 1 new to wear');
+  await expect(page.locator('[data-new-badge]')).toHaveText('1');
+  await book.click();
+  await expect(page.locator('[data-new-outfit-tag]')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Go back' }).click();
+  await expect(page.getByRole('button', { name: /^Sticker Book/ })).toHaveAccessibleName('Sticker Book');
+});

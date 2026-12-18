@@ -23,7 +23,8 @@ import { MATH_ITEMS } from '../../data/math/items';
 import { basketDoneToday, basketReady, isBasketDay } from '../basket/basket';
 import { streak } from '../daily/daily';
 import { dateKey } from '../../utils/dates';
-import { unseenStickers } from '../stickers/newStickers';
+import { unseenOutfits, unseenStickers } from '../stickers/newStickers';
+import { OUTFITS, isUnlocked } from '../outfits/outfits';
 
 interface Props {
   today?: TodayPick | null; // 오늘의 놀이 (끝낸 놀이가 있는 아이). 누르면 바로 첫 장면
@@ -48,10 +49,19 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   const tip = roomTip(game, layout);
   // 도감에서 아직 못 본 새 스티커 수 (도감 단추에 작은 수 표시)
   const freshStickers = useMemo(() => unseenStickers(game.stickers).length, [game.stickers]);
+  // 루루 옷장(도감 안)에서 아직 못 본 새 옷 수도 같은 단추에 더한다 (보상 화면에서 '새 옷'을 듣고 어디로 갈지 알게)
+  const freshOutfits = useMemo(() => unseenOutfits(OUTFITS.filter((o) => isUnlocked(o, game.stickers.length)).map((o) => o.id)).length, [game.stickers.length]);
   // 방 꾸미기: 가방에 있는데 안 놓은 가구 수, 공방: 재료가 모여 새로 만들 수 있는 가구 수
   const toPlace = unplacedCount(game, layout);
   const toMake = newCraftableCount(game);
   const badgeOf = (n: number, key: 'room.badge.place' | 'room.badge.make' | 'stickers.newCount') => (n > 0 ? { n: formatNumber(n), label: t(key, { n: formatNumber(n) }) } : undefined);
+  const bookBadge =
+    freshStickers + freshOutfits > 0
+      ? {
+          n: formatNumber(freshStickers + freshOutfits),
+          label: [freshStickers > 0 && t('stickers.newCount', { n: formatNumber(freshStickers) }), freshOutfits > 0 && t('outfits.newCount', { n: formatNumber(freshOutfits) })].filter(Boolean).join(', '),
+        }
+      : undefined;
   const { play } = useSound();
   // 루루의 질문 (방 속 수학). asked: 몇 번째 질문인지 (열 때마다 다음 종류)
   const [asked, setAsked] = useState(0);
@@ -244,7 +254,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
                 onClick={onStickers}
                 icon={<BookHeart size={32} aria-hidden />}
                 label={t('menu.stickers')}
-                badge={badgeOf(freshStickers, 'stickers.newCount')}
+                badge={bookBadge}
               />
             </nav>
           </div>
