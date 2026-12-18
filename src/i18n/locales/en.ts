@@ -1110,6 +1110,7 @@ export const en = {
     title: 'Sticker Book',
     intro: 'Finish a game to get a sticker from that place. You have {n} of {total}.',
     missing: 'Sticker not found yet',
+    nextSlot: 'Next sticker to get. Finish a game here to get it',
     got: 'New sticker: {name}!',
     petGoal: 'Collect {n} more and a new friend will visit your room!',
     stamps: 'Puzzle stamps: {n}',

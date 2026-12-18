@@ -4,7 +4,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import RegionIcon from '../../components/RegionIcon';
 import AssetIcon from '../../components/AssetIcon';
-import { STICKERS, stickerEmoji } from '../../data/stickers/stickers';
+import { STICKERS, nextSticker, stickerEmoji } from '../../data/stickers/stickers';
 import { REGIONS, getRegion } from '../../data/regions/regions';
 import { isRegionOpen, regionProgress } from '../../utils/regions';
 import { Lock } from '../../components/icons';
@@ -56,6 +56,8 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
             unlock.type === 'lessons' && !isRegionOpen(region.id, game.completedLessons, game.startRegion)
               ? `${t('map.locked', { count: formatNumber(unlock.count), region: tKey(getRegion(unlock.region).nameKey) })} (${formatNumber(Math.min(unlock.count, regionProgress(unlock.region, game.completedLessons).done))}/${formatNumber(unlock.count)})`
               : null;
+          // 열린 마을에서 다음에 받을 칸: 그림자와 '?' (마을 간판과 같이, 무엇이 기다리는지 미리 보인다)
+          const coming = lockLine ? null : nextSticker(region.id, game.stickers);
           return (
             <section
               key={region.id}
@@ -86,14 +88,16 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
                 {list.map((s) => {
                   const has = owned.has(s.id);
                   const isNew = has && fresh.has(s.id);
+                  const isNext = !has && coming?.id === s.id;
                   return (
                     <li
                       key={s.id}
                       data-sticker={s.id}
                       data-owned={has}
                       data-new-sticker={isNew || undefined}
-                      aria-label={has ? tKey(s.nameKey) : t('stickers.missing')}
-                      className={`relative flex aspect-square flex-col items-center justify-center gap-1 rounded-3xl p-1 text-center ${has ? 'rotate-[-2deg] bg-white shadow-pop-sm ring-4 ring-white' : 'border-4 border-dashed border-bark/25'}`}
+                      data-next-sticker={isNext || undefined}
+                      aria-label={has ? tKey(s.nameKey) : isNext ? t('stickers.nextSlot') : t('stickers.missing')}
+                      className={`relative flex aspect-square flex-col items-center justify-center gap-1 rounded-3xl p-1 text-center ${has ? 'rotate-[-2deg] bg-white shadow-pop-sm ring-4 ring-white' : isNext ? 'border-4 border-dashed border-[#E0A93B] bg-sun/25' : 'border-4 border-dashed border-bark/25'}`}
                     >
                       {has ? (
                         // 누르면 크게 보기
@@ -111,6 +115,13 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
                             </span>
                           )}
                         </button>
+                      ) : isNext ? (
+                        <span aria-hidden="true" className="relative flex items-center justify-center">
+                          <span className="opacity-30 brightness-0">
+                            <AssetIcon path={s.art} emoji={stickerEmoji(s.art)} size={56} />
+                          </span>
+                          <span className="absolute text-3xl font-bold text-bark/70">?</span>
+                        </span>
                       ) : (
                         <span aria-hidden="true" className="text-3xl font-bold text-bark/40">
                           ?
