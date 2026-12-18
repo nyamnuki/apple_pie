@@ -27,6 +27,7 @@ export const ko: Messages = {
     here: '여기!',
     startHere: '여기부터',
     basket: '오늘의 놀이 · 골고루 바구니',
+    goal: '오늘 {total}개 가운데 {n}개 했어요',
   },
   // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
   level: {
