@@ -124,7 +124,7 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
       )}
 
       {/* 종류 탭: 한 번에 한 종류만 펼쳐 휴대폰에서 목록이 너무 길어지지 않게 한다 */}
-      <div role="tablist" aria-label={t('workshop.kinds')} className="-mx-1 mb-2 flex min-w-0 gap-2 overflow-x-auto px-1 pb-2 pt-1">
+      <div role="tablist" aria-label={t('workshop.kinds')} className="-mx-1 mb-2 flex min-w-0 shrink-0 gap-2 overflow-x-auto px-1 pb-2 pt-1">
         {categories.map((c) => (
           <button
             key={c}

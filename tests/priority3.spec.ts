@@ -150,11 +150,11 @@ test('작은 휴대폰에서도 공방 손가락 그림과 종류 탭이 잘리�
   expect(hand).not.toBeNull();
   expect(hand!.y).toBeGreaterThanOrEqual(0);
   expect(hand!.y + hand!.height).toBeLessThanOrEqual(640);
-  // 종류 탭 테두리·그림자가 스크롤 띠에 잘리지 않을 만큼 띠 안에 여유가 있다
+  // 종류 탭 띠가 납작하게 눌려 탭이 잘리지 않는다 (전에는 '다음 목표' 아래에서 몇 픽셀만 보였다)
   const fits = await page.evaluate(() => {
     const list = document.querySelector('[role="tablist"]')!.getBoundingClientRect();
     const tab = document.querySelector('[role="tab"]')!.getBoundingClientRect();
-    return tab.top - list.top >= 2 && list.bottom - tab.bottom >= 2 && tab.left - list.left >= 2;
+    return list.height >= 52 && tab.top - list.top >= 2 && list.bottom - tab.bottom >= 2 && tab.left - list.left >= 2;
   });
   expect(fits).toBe(true);
 });
