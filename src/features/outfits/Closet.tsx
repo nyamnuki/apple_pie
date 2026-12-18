@@ -3,7 +3,9 @@ import { Lock } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
 import { useI18n, type TranslationKey } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
+import { useEffect, useState } from 'react';
 import OutfitArt, { OUTFIT_VIEWBOX } from './OutfitArt';
+import { markOutfitsSeen, unseenOutfits } from '../stickers/newStickers';
 import { OUTFITS, isUnlocked, nextOutfit, type OutfitSlot } from './outfits';
 
 const SLOT_TITLE: Record<OutfitSlot, TranslationKey> = { hat: 'outfits.hats', scarf: 'outfits.scarves' };
@@ -16,6 +18,11 @@ export default function Closet() {
   const { play } = useSound();
   const count = game.stickers.length;
   const next = nextOutfit(count);
+  // 새로 열린 옷: 처음 볼 때만 '새로' (도감 스티커와 같은 방식)
+  const openIds = OUTFITS.filter((o) => isUnlocked(o, count)).map((o) => o.id);
+  const openKey = openIds.join(',');
+  const [fresh] = useState(() => new Set(unseenOutfits(openIds)));
+  useEffect(() => markOutfitsSeen(openKey ? openKey.split(',') : []), [openKey]);
 
   return (
     <section aria-labelledby="closet-title" className="storybook-card mb-4 flex flex-col items-center gap-3 rounded-[2rem] p-5 sm:flex-row sm:items-start">
@@ -26,6 +33,9 @@ export default function Closet() {
         <Character expression="happy" size={120} />
       </div>
       <div className="flex w-full min-w-0 flex-1 flex-col gap-3">
+        <span id="closet-new" hidden>
+          {t('outfits.newOne')}
+        </span>
         <p className="text-base font-semibold">{next ? t('outfits.next', { n: formatNumber(next.stickers - count) }) : t('outfits.intro')}</p>
         {(['hat', 'scarf'] as const).map((slot) => {
           const worn = game.outfit[slot];
@@ -51,12 +61,14 @@ export default function Closet() {
                 {options.map((o) => {
                   const open = isUnlocked(o, count);
                   const name = tKey(`outfits.${o.id}`);
+                  const isNew = open && fresh.has(o.id);
                   return (
+                    <span key={o.id} className="relative" data-new-outfit-tag={isNew || undefined}>
                     <button
-                      key={o.id}
                       type="button"
                       role="radio"
                       data-outfit={o.id}
+                      aria-describedby={isNew ? 'closet-new' : undefined}
                       aria-checked={worn === o.id}
                       aria-disabled={!open}
                       aria-label={open ? name : t('outfits.lockedLabel', { name, n: formatNumber(o.stickers) })}
@@ -80,6 +92,12 @@ export default function Closet() {
                         </>
                       )}
                     </button>
+                    {isNew && (
+                      <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 rotate-6 rounded-full bg-coral px-2 py-0.5 text-sm font-bold text-bark shadow-pop-sm">
+                        {t('stickers.new')}
+                      </span>
+                    )}
+                    </span>
                   );
                 })}
               </div>

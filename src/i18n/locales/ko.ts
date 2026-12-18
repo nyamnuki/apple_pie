@@ -1095,6 +1095,7 @@ export const ko: Messages = {
     needs: '스티커 {n}장',
     lockedLabel: '{name}: 스티커 {n}장 모으면 열려요',
     next: '스티커 {n}장 더 모으면 새 옷이 생겨요!',
+    newOne: '새로 생긴 옷',
     acornCap: '도토리 모자',
     berryScarf: '산딸기 스카프',
     flowerCrown: '꽃 화관',
