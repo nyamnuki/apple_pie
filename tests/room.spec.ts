@@ -319,3 +319,14 @@ test('재료가 없으면 공방 탭에 점이 없다', async ({ page, context }
   await expect(page.getByRole('tablist')).toBeVisible();
   await expect(page.locator('[role="tab"][data-fresh-kind]')).toHaveCount(0);
 });
+
+test('내 가방: 방에 아직 안 놓은 가구가 맨 앞에 노란 테두리로', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 } }) });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'My Bag' }).click();
+  const items = page.getByRole('region', { name: 'Furniture' }).getByRole('listitem');
+  await expect(items.first()).toHaveAttribute('data-to-place', 'true');
+  await expect(items.first()).toContainText('Toy Chest');
+  await expect(page.locator('[data-to-place]')).toHaveCount(1);
+});

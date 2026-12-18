@@ -40,6 +40,10 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedg
   const inRoom = (id: string) =>
     id === layout.wallpaperId ? 1 : [...layout.placed, ...layout.wallItems].filter((p) => p.furnitureId === id).length;
 
+  // 방에 아직 안 놓은 가구를 앞에, 노란 테두리로 (방 메뉴의 '방에 놓을 가구 N개'와 같은 기준: 벽지는 빼고)
+  const leftOf = (f: (typeof owned)[number]) => (f.category === 'wallpaper' ? 0 : Math.max(0, (game.furniture[f.id] ?? 0) - inRoom(f.id)));
+  const toPlaceFirst = [...owned].sort((a, b) => Number(leftOf(b) > 0) - Number(leftOf(a) > 0));
+
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('inventory.title')} onBack={onBack} />
@@ -80,13 +84,15 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedg
           {t('inventory.furniture')}
         </h2>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {owned.map((f) => (
-            <li key={f.id}>
+          {toPlaceFirst.map((f) => (
+            <li key={f.id} data-to-place={leftOf(f) > 0 || undefined}>
               {/* 누르면 꾸미기 화면에서 이 가구를 고른 상태로 (놓을 자리 고르기 / 이미 놓았으면 그 가구 고르기) */}
               <button
                 type="button"
                 onClick={() => onPlace(f.id)}
-                className="flex h-full w-full flex-col items-center gap-1 rounded-2xl bg-wheat/60 p-3 text-center shadow-pop-sm transition-transform active:translate-y-0.5"
+                className={`flex h-full w-full flex-col items-center gap-1 rounded-2xl p-3 text-center shadow-pop-sm transition-transform active:translate-y-0.5 ${
+                  leftOf(f) > 0 ? 'bg-sun/50 ring-4 ring-sun' : 'bg-wheat/60'
+                }`}
               >
                 <AssetThumb def={f} size={56} />
                 <span className="text-base font-semibold leading-tight">{tKey(f.nameKey)}</span>
