@@ -126,6 +126,26 @@ test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많�
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+test('어른 화면 이번 주 한눈에: 힌트를 많이 본 놀이가 없어도 이번 주에 한 놀이로 집에서 해 볼 놀이', async ({ page, context }) => {
+  const now = new Date().toISOString();
+  await seed(context, {
+    save: makeSave({ completedLessons: ['counting1', 'addition1'], lessonStats: { addition1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: now } } }),
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.getByRole('button', { name: 'For grown-ups' }).click();
+  for (let i = 0; i < 2; i++) {
+    const q = await page.locator('[aria-live="polite"]').textContent();
+    const [a, b] = (q ?? '').match(/\d+/g)!.map(Number);
+    for (const d of String(a * b)) await page.locator('.grid-cols-3').getByRole('button', { name: d, exact: true }).click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+  }
+  const card = page.locator('[data-glance]');
+  await expect(card).toContainText('No game needed many hints this week.');
+  await expect(card.locator('[data-glance-played][data-glance-home="addition"]')).toContainText('Put out 2 toys, add 3 more');
+  expect((await new AxeBuilder({ page }).include('[data-glance]').analyze()).violations).toEqual([]);
+});
+
 test('공방은 처음 한 번만 손가락으로 누를 곳을 알려 준다 (진행 저장은 그대로)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ resources: { acorn: 9, apple: 9 }, completedLessons: ['counting1'] }) });
   await page.goto('/');

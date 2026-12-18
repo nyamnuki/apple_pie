@@ -49,7 +49,18 @@ export default function WeekGlance({ className }: { className: string }) {
           ))}
         </ul>
       ) : (
-        <p className="text-lg">{t('glance.hintNone')}</p>
+        <>
+          <p className="text-lg">{t('glance.hintNone')}</p>
+          {g.playedSkill && (
+            <div data-glance-home={g.playedSkill} data-glance-played className="mt-2 rounded-2xl border-2 border-dashed border-oak/60 bg-cream/80 px-4 py-2">
+              <p className="text-lg font-bold">{skillName(g.playedSkill)}</p>
+              <p className="text-base">
+                <span className="font-semibold">{t('glance.homeTitle')}: </span>
+                {t(`glance.home.${g.playedSkill}` as TranslationKey)}
+              </p>
+            </div>
+          )}
+        </>
       )}
     </section>
   );
