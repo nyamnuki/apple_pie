@@ -186,7 +186,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'snack':
         return [...map, { area: 'snack', labelKey: `snack.shops.${shopId}` as TranslationKey }];
       case 'daily':
-        return [...map, { area: 'daily', labelKey: 'daily.title' }];
+        return [...room, { area: 'daily', labelKey: 'daily.title' }];
       case 'lesson': {
         const play: Crumb = { area: 'lesson', labelKey: lessonKey(lessonId, 'title') };
         if (directStart && isNewChild(game.completedLessons)) return [...room, play];
@@ -268,6 +268,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
           <RoomScreen
             today={today}
             onToday={(pick) => openToday(pick, 'room')}
+            onDaily={() => setScreen('daily')}
+            onBasket={() => openBasket('room')}
             onPlay={() => setScreen('map')}
             onDecorate={() => setScreen('decorate')}
             onWorkshop={() => setScreen('workshop')}
@@ -300,8 +302,6 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             start={worldStart}
             goal={today && !basketDay ? getLesson(today.lessonId).region : null}
             basketGoal={basketDay}
-            onDaily={() => setScreen('daily')}
-            onBasket={() => openBasket('map')}
             onShop={(id) => {
               setShopId(id);
               setScreen('snack');
@@ -411,7 +411,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'workshop':
         return <WorkshopScreen onBack={() => setScreen('room')} onDecorate={() => setScreen('decorate')} />;
       case 'daily':
-        return <DailyScreen onBack={() => setScreen('map')} />;
+        return <DailyScreen onBack={() => setScreen('room')} />;
       case 'basket':
         return <BasketScreen onComplete={() => setFinished(true)} onBack={() => leaveLesson(() => setScreen(basketFrom))} />;
       case 'stickers':

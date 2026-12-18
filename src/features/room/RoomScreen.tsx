@@ -17,10 +17,17 @@ import { petsFor } from '../pets/pets';
 import { useI18n } from '../../i18n';
 import TodayButton from '../math/TodayButton';
 import type { TodayPick } from '../math/todayPick';
+import AssetIcon from '../../components/AssetIcon';
+import { MATH_ITEMS } from '../../data/math/items';
+import { basketDoneToday, basketReady, isBasketDay } from '../basket/basket';
+import { streak } from '../daily/daily';
+import { dateKey } from '../../utils/dates';
 
 interface Props {
   today?: TodayPick | null; // 오늘의 놀이 (끝낸 놀이가 있는 아이). 누르면 바로 첫 장면
   onToday?: (pick: TodayPick) => void;
+  onDaily?: () => void; // 오늘의 문제 (끝낸 놀이에서 한 문제, 하루 한 번 도장)
+  onBasket?: () => void; // 골고루 바구니 (끝낸 놀이를 섞어서 몇 문제)
   onPlay: () => void;
   onDecorate: () => void;
   onWorkshop: () => void;
@@ -32,7 +39,7 @@ interface Props {
 }
 
 // 내 방(홈) 화면: 지금 꾸며진 방을 보여주고, 놀이하기·방 꾸미기로 갈 수 있다.
-export default function RoomScreen({ today, onToday, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
+export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
   const { t, tKey, locale, formatNumber } = useI18n();
   const { layout } = useRoom();
   const { game } = useGame();
@@ -80,6 +87,14 @@ export default function RoomScreen({ today, onToday, onPlay, onDecorate, onWorks
     setNote(off ? 'room.lightOff' : 'room.lightOn');
     play.place();
   };
+  // 오늘의 문제·골고루 바구니: 큰 지도에서 옮겨 와 오늘의 놀이 아래 작은 단추 두 개로 (2026-12-18 의견, 지도를 크게)
+  const now = new Date();
+  const dailyDone = game.dailyDone.includes(dateKey(now));
+  const days = streak(game.dailyDone, now);
+  const showDaily = Boolean(onDaily) && game.completedLessons.length > 0;
+  // 바구니 날에는 오늘의 놀이 단추가 곧 바구니라서 따로 두지 않는다
+  const showBasket = Boolean(onBasket) && basketReady(game.completedLessons) && !(today && isBasketDay(today, game.completedLessons));
+  const basketDone = basketDoneToday();
   const counting = Boolean(quiz && (quiz.solved || quiz.tried.length > 0)); // 한 번 답하면 같이 세어 본다
   // 소리로 읽을 글: 가구·마을 이름이 들어가는 안내는 이름을 뺀 짧은 문장 (녹음된 목소리로 읽기 위해)
   const SAY_TIP: Record<string, string> = { 'room.tips.newRegion': 'say.room.newRegion', 'room.tips.place': 'say.room.place', 'room.tips.canCraft': 'say.room.canCraft' };
@@ -159,9 +174,46 @@ export default function RoomScreen({ today, onToday, onPlay, onDecorate, onWorks
             </BigButton>
           </div>
         ) : (
-          <div className="flex flex-col gap-3 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:justify-center">
-            {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1) */}
+          <div className="flex flex-col gap-3 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:500px)]:[justify-content:safe_center]">
+            {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
+                낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
+            {(showDaily || showBasket) && (
+              <div className="flex gap-3" data-room-extras="">
+                {showDaily && (
+                  <SmallButton
+                    onClick={onDaily!}
+                    data-daily=""
+                    label={t('daily.title')}
+                    aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : '', days >= 2 ? ` ${t('daily.streak', { n: formatNumber(days) })}` : ''].join('')}
+                    icon={
+                      <span className={`flex h-8 w-8 items-center justify-center rounded-full border-[3px] ${dailyDone ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark/60'}`}>
+                        {dailyDone ? <Check size={18} strokeWidth={3} /> : <span className="text-lg font-bold leading-none">?</span>}
+                      </span>
+                    }
+                    badge={days >= 2 ? formatNumber(days) : undefined}
+                  />
+                )}
+                {showBasket && (
+                  <SmallButton
+                    onClick={onBasket!}
+                    data-basket-open=""
+                    label={t('basket.title')}
+                    aria-label={`${t('basket.title')}: ${t(basketDone ? 'basket.doneToday' : 'basket.line')}`}
+                    icon={
+                      <span className="relative flex h-8 w-8 items-center justify-center">
+                        <AssetIcon path={MATH_ITEMS.apple.assetPath} emoji={MATH_ITEMS.apple.emoji} size={30} />
+                        {basketDone && (
+                          <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-wood text-cream">
+                            <Check size={12} strokeWidth={3} />
+                          </span>
+                        )}
+                      </span>
+                    }
+                  />
+                )}
+              </div>
+            )}
             {/* 버튼은 모두 64px 이상, 아이콘은 크게 글자는 조금 작게 (1-3, 1-4).
                 갈 곳마다 제 색과 그림: 들어가면 머리말 아래 길 표시 방울과 화면 바탕이 같은 색이다 (src/app/trail.tsx) */}
             <nav className="grid grid-cols-2 gap-3">
@@ -186,5 +238,27 @@ function NavButton({ variant, onClick, icon, label }: { variant: Variant; onClic
       {icon}
       {label}
     </BigButton>
+  );
+}
+
+// 오늘의 놀이 아래 작은 단추 (오늘의 문제·골고루 바구니): 그림 + 이름 한 줄. 자세한 상태는 소리·읽기 이름으로
+function SmallButton({ onClick, label, icon, badge, ...rest }: { onClick: () => void; label: string; icon: ReactNode; badge?: string; 'aria-label': string; 'data-daily'?: string; 'data-basket-open'?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="relative flex min-h-[52px] min-w-0 flex-1 items-center gap-2 rounded-2xl border-2 border-bark/15 bg-white/75 px-2.5 py-1 text-left text-base font-bold leading-tight shadow-pop-sm active:translate-y-0.5"
+      {...rest}
+    >
+      <span className="shrink-0" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="min-w-0">{label}</span>
+      {badge && (
+        <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-sun px-1 text-sm font-bold shadow-pop-sm">
+          {badge}
+        </span>
+      )}
+    </button>
   );
 }

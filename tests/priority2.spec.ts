@@ -113,15 +113,18 @@ test('지도: 마을 대문 옆에 끝낸 놀이 수(별), 대회 메달을 받�
   await expect(page.locator('[data-world]').getByRole('button', { name: /^Acorn Village/ })).toHaveAccessibleName(/Medal/i);
 });
 
-test('복습 바구니: 지도에서 열고, 끝낸 놀이를 섞어 풀면 바구니가 찬다 (진행 기록은 그대로)', async ({ page, context }) => {
+test('복습 바구니: 내 방에서 열고, 끝낸 놀이를 섞어 풀면 바구니가 찬다 (진행 기록은 그대로)', async ({ page, context }) => {
   await seed(context, { save: FOUR_SAVE, locale: 'en' });
   const problems = collectProblems(page);
   await page.goto('/');
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
+  await expect(page.locator('[data-basket-open]')).toHaveCount(0); // 지도에는 없다 (2026-12-18 내 방으로 옮김)
+  await page.locator('header button').first().click(); // 지도 → 내 방
   const saveBefore = await page.evaluate(() => localStorage.getItem('mathTown.save'));
   await page.locator('[data-basket-open]').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.basket.title);
+  await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>basket');
   const now = new Date();
   const stats = FOUR_SAVE.game.lessonStats as Parameters<typeof chooseBasket>[1];
   const lessons = basketLessons(chooseBasket(FOUR, stats, now), now);
@@ -136,10 +139,10 @@ test('복습 바구니: 지도에서 열고, 끝낸 놀이를 섞어 풀면 바�
   const serious = (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id);
   expect(serious).toEqual([]);
   await page.getByRole('button', { name: 'Finish' }).click();
-  // 바구니에 섞인 4개 놀이가 오늘 한 놀이로 적혀 마무리 장면이 먼저 나온다. 더 하기 → 지도
+  // 바구니에 섞인 4개 놀이가 오늘 한 놀이로 적혀 마무리 장면이 먼저 나온다. 더 하기 → 내 방
   await expect(page.locator('[data-wrap-games="4"]')).toBeVisible();
   await page.locator('[data-wrap-more]').click();
-  await expect(page.locator('[data-basket-open]')).toContainText(en.basket.doneToday);
+  await expect(page.locator('[data-basket-open]')).toHaveAccessibleName(new RegExp(en.basket.doneToday));
   expect(await page.evaluate(() => localStorage.getItem('mathTown.save'))).toBe(saveBefore);
   expect(problems).toEqual([]);
 });
@@ -159,7 +162,7 @@ test('모두 해 본 아이: 오늘의 놀이는 복습 바구니 (한 번 눌�
   await expect(page.getByRole('group', { name: 'Answer choices' })).toBeVisible();
 });
 
-test('바구니 날: 큰 지도 화살표도 바구니를 가리킨다 (마을 화살표 없음)', async ({ page, context }) => {
+test('바구니 날: 큰 지도에는 마을 화살표가 없고, 내 방에는 오늘의 놀이 단추 하나로 바구니', async ({ page, context }) => {
   const all = LESSONS.map((l) => l.id);
   await seed(context, {
     save: makeSave({ completedLessons: all, lessonStats: Object.fromEntries(all.map((id) => [id, { plays: 1, firstTry: 1, hints: 0, lastPlayed: '2026-12-01T09:00:00Z' }])) }),
@@ -167,7 +170,9 @@ test('바구니 날: 큰 지도 화살표도 바구니를 가리킨다 (마을 �
   });
   await page.goto('/');
   await startApp(page);
+  await expect(page.locator('[data-today-basket]')).toBeVisible();
+  await expect(page.locator('[data-basket-open]')).toHaveCount(0); // 같은 바구니를 두 번 보이지 않는다
   await page.getByRole('button', { name: 'Play' }).click();
-  await expect(page.locator('[data-basket-open][data-goal="basket"]')).toBeVisible();
   await expect(page.locator('[data-goal-bubble]')).toHaveCount(0);
+  await expect(page.locator('[data-goal]')).toHaveCount(0);
 });
