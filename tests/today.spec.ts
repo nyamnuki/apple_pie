@@ -42,6 +42,9 @@ test('오늘의 놀이로 들어간 놀이: 길 표시로 지금 있는 곳을 �
   const back = () => page.getByRole('button', { name: 'Go back' }).click();
   // 처음 화면에는 길 표시가 없다 (여기가 시작)
   await expect(trail).toHaveCount(0);
+  // 오늘의 놀이 버튼에 어느 마을 놀이인지 작은 마을 딱지 (눌렀을 때 그 마을 안으로 간다는 걸 미리)
+  await expect(today.locator('[data-today-region="acornVillage"]')).toHaveText(en.regions.acornVillage);
+  await expect(today.getByRole('button', { name: `Today's game: ${en.lessons.addition1.title}, in ${en.regions.acornVillage}` })).toBeVisible();
   // 처음 화면 → 오늘의 놀이: 길 표시에 처음 화면 → 내 방 → 지도 → 도토리 마을 → 놀이, 지금 있는 곳은 놀이
   await open();
   await expect(heading).toHaveText(en.lessons.addition1.title);

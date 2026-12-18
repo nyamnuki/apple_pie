@@ -121,6 +121,7 @@ export function PathBar({ compact = false, className = '' }: { compact?: boolean
           const last = i === trail.length - 1;
           const label = t(c.labelKey);
           return (
+            // 지금 있는 곳 동그라미는 새 화면에 올 때 톡 나타난다 (움직임 줄이기면 바로 보임)
             // 이름은 목록 칸에 (화면 읽기 프로그램이 '처음 화면, 내 방, …' 순서로 읽는다). 그림은 꾸밈이라 숨긴다
             <li key={`${c.area}-${i}`} className="flex items-center gap-1" data-crumb={c.area} aria-label={label} aria-current={last ? 'location' : undefined}>
               {i > 0 && <ChevronRight size={compact ? 12 : 16} strokeWidth={3} className="text-bark/45" aria-hidden />}
@@ -128,7 +129,7 @@ export function PathBar({ compact = false, className = '' }: { compact?: boolean
                 aria-hidden="true"
                 title={label}
                 className={`inline-flex items-center justify-center overflow-hidden rounded-full text-bark ${AREA_TONE[c.area]} ${shrinkIcon} ${
-                  last ? `${big} ring-[3px] ring-wood shadow-pop-sm` : `${small} ring-2 ring-bark/15`
+                  last ? `${big} animate-pop ring-[3px] ring-wood shadow-pop-sm` : `${small} ring-2 ring-bark/15`
                 }`}
               >
                 <AreaIcon crumb={c} size={last ? (compact ? 20 : 26) : compact ? 15 : 19} />
