@@ -58,8 +58,9 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   const [worldStart, setWorldStart] = useState<WorldStart>({});
   // 수학대회 광장: 무대 놀이에서 돌아올 때 설 무대, 메달 소식
   const [festivalStart, setFestivalStart] = useState<FestivalStart>({});
-  // 놀이를 어디서 골랐는지 (마을 놀이 목록 / 수학대회 무대)
-  const [lessonFrom, setLessonFrom] = useState<'math' | 'festival'>('math');
+  // 놀이를 어디서 골랐는지 (마을 놀이 목록 / 수학대회 무대 / 오늘의 놀이 버튼을 누른 처음 화면·내 방)
+  // 오늘의 놀이로 들어온 놀이는 ← 를 누르면 그 버튼이 있던 화면으로 바로 돌아간다 (중간 화면을 거꾸로 지나지 않게)
+  const [lessonFrom, setLessonFrom] = useState<'math' | 'festival' | 'title' | 'room'>('math');
   // 천하제일 수학대회: 지금 오른 무대(마을)와, 끝까지 했으면 메달 결과 (돌아가면 친구들이 응원)
   const [festivalRegion, setFestivalRegion] = useState<RegionId>('acornVillage');
   const [festivalResult, setFestivalResult] = useState<{ region: RegionId; isNew: boolean } | null>(null);
@@ -109,7 +110,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     }
     setDirectStart(false);
     setLessonId(pick.lessonId);
-    setLessonFrom('math');
+    setLessonFrom(from === 'title' ? 'title' : 'room');
     setScreen('lesson');
   };
   const openLedger = (from: Screen) => {
@@ -301,10 +302,26 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
                 setScreen('festival');
                 return;
               }
+              // 오늘의 놀이로 들어온 놀이는 그 버튼이 있던 화면으로 (처음 화면 또는 내 방)
+              if (lessonFrom === 'title' || lessonFrom === 'room') {
+                setScreen(lessonFrom);
+                return;
+              }
               // 마을 놀이 목록에서 들어온 놀이는 그 목록으로
               setRegionId(getLesson(lessonId).region);
               setScreen('math');
             })}
+            // 오늘의 놀이로 들어왔어도 '다른 놀이'는 이 마을 놀이 목록으로 (고르러 가는 것이므로)
+            onMoreGames={
+              lessonFrom === 'title' || lessonFrom === 'room'
+                ? () =>
+                    leaveLesson(() => {
+                      setDirectStart(false);
+                      setRegionId(getLesson(lessonId).region);
+                      setScreen('math');
+                    })
+                : undefined
+            }
             onSeeRoom={() => leaveLesson(() => setScreen('room'))}
             onSeeMap={() => leaveLesson(() => toWorld(`village-${getLesson(lessonId).region}`))}
             onCheck={() => leaveLesson(() => setScreen('check'))}

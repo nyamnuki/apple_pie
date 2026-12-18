@@ -39,7 +39,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const skills = skillMap(game.completedLessons, game.lessonStats);
   const week = weeklySuggestion(game.completedLessons, game.lessonStats, game.startRegion);
   const skillKey = (id: SkillId): TranslationKey => `parent.skills.${id}` as TranslationKey;
-  const card = 'rounded-[2rem] border-2 border-bark/10 bg-moss/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]';
+  const card = 'rounded-[2rem] border-2 border-bark/10 bg-wheat/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]';
   const heading = 'mb-2 flex items-center gap-2 text-2xl font-bold';
 
   return (

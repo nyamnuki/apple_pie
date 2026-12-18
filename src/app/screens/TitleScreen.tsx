@@ -30,7 +30,7 @@ export default function TitleScreen({ onStart, onSettings, notice, onCloseNotice
   // 쉬어 가기 상태 (어른이 바꾼다). 어디 있는지 찾지 않아도 되도록 타이틀에 그대로 보여 준다.
   const restState = breakMinutes ? t('breaks.every', { n: formatNumber(breakMinutes) }) : t('breaks.everyOff');
   return (
-    <AppShell background="bg-gradient-to-b from-mist via-cream to-moss">
+    <AppShell background="bg-gradient-to-b from-mist via-cream to-wheat">
       <TitleScene />
       {notice && <SaveNotice status={notice} onClose={onCloseNotice} />}
       <div className={`relative flex justify-end [@media(max-height:500px)]:absolute [@media(max-height:500px)]:right-0 [@media(max-height:500px)]:top-[max(env(safe-area-inset-top),0.25rem)] [@media(max-height:500px)]:z-10 ${crowded ? '[@media(max-height:740px)]:absolute [@media(max-height:740px)]:right-0 [@media(max-height:740px)]:top-1 [@media(max-height:740px)]:z-10' : ''}`}>

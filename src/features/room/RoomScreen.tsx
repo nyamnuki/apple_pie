@@ -86,7 +86,7 @@ export default function RoomScreen({ today, onToday, onPlay, onDecorate, onWorks
   const tipText = t(tip.key, { name: tip.nameKey ? tKey(tip.nameKey) : '', region: tip.regionKey ? tKey(tip.regionKey) : '' });
   const tipSay = SAY_TIP[tip.key] ? t(SAY_TIP[tip.key] as 'say.room.place') : tipText;
   return (
-    <AppShell background="bg-gradient-to-b from-cream to-moss">
+    <AppShell background="bg-gradient-to-b from-cream to-wheat">
       <ScreenHeader
         title={t('room.title')}
         onBack={onBack}

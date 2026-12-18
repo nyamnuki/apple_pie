@@ -44,7 +44,7 @@ export default function SnackShopScreen({ shopId, onBack }: { shopId: SnackShopI
   const say = mood === 'full' ? [plateLine, t('snack.full')] : [text];
 
   return (
-    <AppShell background="bg-gradient-to-b from-apricot/50 via-cream to-moss">
+    <AppShell background="bg-gradient-to-b from-apricot/50 via-cream to-wheat">
       <ScreenHeader title={t(`snack.shops.${shop.id}`)} onBack={onBack} />
       <div className="mb-4 shrink-0">
         <GuideBubble compact speaker={mood === 'eaten' ? 'lulu' : shop.host} expression={mood === 'eaten' ? 'happy' : mood === 'full' ? 'surprised' : 'default'} text={text} say={say} />

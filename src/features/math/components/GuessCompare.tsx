@@ -29,7 +29,7 @@ export default function GuessCompare({
       <p data-guess-compare={revealed ? (same ? 'same' : 'different') : 'waiting'} className="flex flex-wrap items-center justify-center gap-2 text-lg font-bold">
         <span className="rounded-full bg-lavender/80 px-3 py-1">{t('math.myGuess', { answer: labelOf(guess) })}</span>
         {friend && (
-          <span data-friend-guess={friend.id} className="inline-flex items-center gap-1 rounded-full bg-sage/60 py-0.5 pl-1 pr-3">
+          <span data-friend-guess={friend.id} className="inline-flex items-center gap-1 rounded-full bg-lavender py-0.5 pl-1 pr-3">
             <OpponentPortrait id={friend.id} size={28} />
             {t('friend.guess', { name: friend.name, answer: labelOf(friend.guess) })}
           </span>

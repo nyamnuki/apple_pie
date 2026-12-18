@@ -73,6 +73,7 @@ function fieldFor(lesson: MathLesson, s: LessonState): { scene: MathScene; mode:
 interface Props {
   lessonId: LessonId;
   onExit: () => void;
+  onMoreGames?: () => void; // 보상 화면의 '다른 놀이' (없으면 onExit 과 같다)
   onWorkshop: () => void;
   onNext?: (id: LessonId) => void; // 보상 화면에서 '다음 놀이'로 바로 가기
   onSeeRoom?: () => void; // 첫 놀이 보상에서 내 방
@@ -81,7 +82,7 @@ interface Props {
   onComplete?: () => void; // 끝까지 했을 때 (천하제일 수학대회 무대: 그 마을 메달)
 }
 
-export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
+export default function LessonScreen({ lessonId, onExit, onMoreGames, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const [state, dispatch] = useReducer(lessonReducer, initialLessonState);
   const { game, dispatch: gameDispatch } = useGame();
@@ -287,7 +288,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
   );
 
   const screen = (
-    <AppShell background="bg-gradient-to-b from-mist/60 via-cream to-moss" fit>
+    <AppShell background="bg-gradient-to-b from-mist/60 via-cream to-wheat" fit>
       <ScreenHeader title={t(k('title'))} onBack={requestExit} />
 
       {state.stage === 'complete' && earned ? (
@@ -323,7 +324,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
             setRecent(recentNow);
             dispatch({ type: 'restart' });
           }}
-          onMoreGames={onExit}
+          onMoreGames={onMoreGames ?? onExit}
           friend={{
             id: friendId,
             text: t(state.assisted || state.wrong.length > 0 ? 'friend.reward3' : playNo % 2 === 0 ? 'friend.reward1' : 'friend.reward2', { name: friendName }),

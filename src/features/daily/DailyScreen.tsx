@@ -87,7 +87,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
   const mode = applyMode(attempt);
 
   return (
-    <AppShell background="bg-gradient-to-b from-apricot/40 via-cream to-moss">
+    <AppShell background="bg-gradient-to-b from-apricot/40 via-cream to-wheat">
       <ScreenHeader title={t('daily.title')} onBack={onBack} />
       {/* 높이가 낮은 가로 화면: 장면을 왼쪽, 답 버튼을 오른쪽에 두어 답이 화면 아래로 숨지 않게 */}
       <div className="flex flex-1 flex-col gap-4 [@media(max-height:500px)]:grid [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls']">

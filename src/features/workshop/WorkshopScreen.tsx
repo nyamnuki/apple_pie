@@ -51,7 +51,7 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
   }, [made, reduceMotion]);
 
   return (
-    <AppShell background="bg-gradient-to-b from-apricot/50 via-cream to-moss">
+    <AppShell background="bg-gradient-to-b from-apricot/50 via-cream to-wheat">
       <ScreenHeader title={t('workshop.title')} onBack={onBack} />
 
       {/* 방금 만든 가구 안내 */}
