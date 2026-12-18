@@ -15,6 +15,7 @@ test('놀이를 끝내면 새 스티커를 받고 도감에 붙는다', async ({
   await goToRegion(page, /^Acorn Village/);
   await playCountingApples(page);
   await expect(page.getByText('New sticker: Apple!')).toBeVisible();
+  await expect(page.locator('[data-gift-left]')).toHaveText('Collect 2 more for the next present'); // 첫 친구(3장)까지
   await page.waitForTimeout(300);
   expect((await readSave(page)).game.stickers).toEqual(['apple']);
 

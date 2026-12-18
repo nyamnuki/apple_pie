@@ -24,6 +24,7 @@ import { useGame } from '../../app/GameProvider';
 import { rewardFor } from '../../app/gameState';
 import { REGIONS } from '../../data/regions/regions';
 import { STICKERS, nextSticker } from '../../data/stickers/stickers';
+import { giftProgress } from '../stickers/nextGift';
 import { GUIDE_OF } from '../../data/regions/guides';
 import { isRegionOpen, regionProgress } from '../../utils/regions';
 import type { FieldMode } from './fields/useSequence';
@@ -299,6 +300,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
   // 보상 화면의 공방 단추: 새로 만들 수 있는 가구가 생겼으면 그 이름을 넣는다 (방 메뉴의 수와 같은 기준)
   const canMakeDef = state.stage === 'complete' ? newCraftable(game)[0] : undefined;
   const canMakeName = canMakeDef ? tKey(canMakeDef.nameKey) : null;
+  // 새 스티커를 받았으면 다음 선물까지 남은 장수도 함께 (도감의 다음 선물 막대와 같은 계산)
+  const gift = state.stage === 'complete' ? giftProgress(game.stickers.length) : null;
   // 이 마을 스티커를 다 모아서 이번엔 스티커가 없으면, 아직 스티커가 남은 열린 마을을 알려 준다
   const stickerElsewhere =
     state.stage === 'complete' && earned && !earned.sticker && STICKERS.some((s) => s.region === lesson.region)
@@ -337,6 +340,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           chain={game.ledger.length > 0 && game.ledger[game.ledger.length - 1].lessonId === lesson.id ? game.ledger[game.ledger.length - 1] : null}
           canMake={canMakeName}
           stickerElsewhere={stickerElsewhere}
+          giftLeft={earned.sticker && gift ? gift.need - gift.have : null}
           onWorkshop={onWorkshop}
           onAgain={() => {
             rewarded.current = false; // 다시 하면 새 판 (새 수)
