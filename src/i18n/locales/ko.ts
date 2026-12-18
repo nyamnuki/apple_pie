@@ -1183,6 +1183,7 @@ export const ko: Messages = {
     youGot: '모은 재료:',
     firstTimeBonus: '처음 해낸 보너스!',
     goWorkshop: '공방에서 만들어 보기',
+    canMake: '공방에서 {name} 만들기!',
     levelUp: '도전 단계 {n}! 다음에는 더 큰 수로 해 봐요.',
     newRegion: '새로운 곳이 열렸어요: {region}!',
     newPet: '새 친구가 방에 왔어요: {name}!',
