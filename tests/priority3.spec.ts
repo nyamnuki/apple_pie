@@ -42,6 +42,8 @@ test('놀이 3개를 끝내면 보상 다음에 오늘의 모험 끝. 기본은 
   await expect(page.getByText('Games played today: 3.', { exact: false })).toBeVisible();
   await expect(page.locator('[data-wrap-games] li')).toHaveCount(3);
   expect(await page.locator('[data-wrap-stickers] li').count()).toBeGreaterThanOrEqual(2);
+  // 받은 스티커 아래 다음 선물까지 남은 장수
+  await expect(page.locator('[data-wrap-gift] [role="progressbar"]')).toHaveAttribute('aria-valuetext', /^Collect \d+ more for the next present$/);
   // 연속 일수·점수 같은 말은 없다
   await expect(page.locator('main')).not.toContainText(/streak|in a row|score|points/i);
   // 오늘은 여기까지가 앞(기본) 버튼
