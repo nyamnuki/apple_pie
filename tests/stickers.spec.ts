@@ -146,3 +146,12 @@ test('마을 스티커를 다 모았으면 보상 화면이 스티커가 남은 
   await expect(page.locator('[data-sticker-elsewhere]')).toHaveText('You have every sticker here. Moonlight Forest has new ones!');
   await expect(page.getByText(/^New sticker:/)).toHaveCount(0);
 });
+
+test('도감: 아직 못 가는 마을에는 여는 법을 적어 둔다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'] }) });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Sticker Book' }).click();
+  await expect(page.getByRole('region', { name: /Moonlight Forest/ }).locator('[data-locked-hint]')).toHaveText('Finish 2 games in Acorn Village to open it. (1/2)');
+  await expect(page.getByRole('region', { name: /Acorn Village/ }).locator('[data-locked-hint]')).toHaveCount(0);
+});

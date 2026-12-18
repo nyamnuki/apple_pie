@@ -5,7 +5,9 @@ import ScreenHeader from '../../components/ScreenHeader';
 import RegionIcon from '../../components/RegionIcon';
 import AssetIcon from '../../components/AssetIcon';
 import { STICKERS, stickerEmoji } from '../../data/stickers/stickers';
-import { REGIONS } from '../../data/regions/regions';
+import { REGIONS, getRegion } from '../../data/regions/regions';
+import { isRegionOpen, regionProgress } from '../../utils/regions';
+import { Lock } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
 import { useI18n } from '../../i18n';
 import { nextPetGoal } from '../pets/pets';
@@ -48,6 +50,12 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
         {REGIONS.map((region) => {
           const list = STICKERS.filter((s) => s.region === region.id);
           const complete = list.every((s) => owned.has(s.id)); // 그 마을 스티커를 다 모았으면 금테두리와 리본
+          // 아직 못 가는 마을: 지도와 같은 말로 여는 법을 알려 준다 (빈 칸만 보고 헤매지 않게)
+          const unlock = region.unlock;
+          const lockLine =
+            unlock.type === 'lessons' && !isRegionOpen(region.id, game.completedLessons, game.startRegion)
+              ? `${t('map.locked', { count: formatNumber(unlock.count), region: tKey(getRegion(unlock.region).nameKey) })} (${formatNumber(Math.min(unlock.count, regionProgress(unlock.region, game.completedLessons).done))}/${formatNumber(unlock.count)})`
+              : null;
           return (
             <section
               key={region.id}
@@ -62,6 +70,12 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
                   {formatNumber(list.filter((s) => owned.has(s.id)).length)}/{formatNumber(list.length)}
                 </span>
               </h2>
+              {lockLine && (
+                <p data-locked-hint className="-mt-1 mb-3 flex items-center gap-2 text-base font-semibold text-wood">
+                  <Lock size={20} aria-hidden className="shrink-0" />
+                  {lockLine}
+                </p>
+              )}
               {complete && (
                 <p className="-mt-1 mb-3 flex items-center gap-1 text-base font-bold">
                   <Rosette size={24} />
