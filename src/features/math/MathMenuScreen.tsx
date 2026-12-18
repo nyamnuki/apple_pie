@@ -50,10 +50,11 @@ interface Props {
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).
 // 상대 친구는 놀이 화면 안에서 나온다
 export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: Props) {
-  const { t, tKey } = useI18n();
+  const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const region = getRegion(regionId);
   const lessons = LESSONS.filter((l) => l.region === regionId);
+  const done = lessons.filter((l) => game.completedLessons.includes(l.id)).length;
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
@@ -64,6 +65,12 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
           <span className="block text-sm font-semibold leading-tight text-bark">{t('hall.caption')}</span>
           <span className="block text-lg font-bold leading-tight">
             <RegionIcon id={region.id} size={26} inline /> {tKey(region.nameKey)}
+          </span>
+          {/* 이 마을에서 해 본 놀이: 놀이 수만큼 동그라미, 해 본 놀이는 칠함 (글을 못 읽어도 얼마나 했는지 보인다) */}
+          <span role="img" aria-label={t('hall.progress', { done: formatNumber(done), total: formatNumber(lessons.length) })} data-hall-progress={`${done}/${lessons.length}`} className="mt-1 flex items-center gap-1">
+            {lessons.map((l) => (
+              <span key={l.id} className={`h-3.5 w-3.5 rounded-full border-2 ${game.completedLessons.includes(l.id) ? 'border-bark/70 bg-wood' : 'border-bark/35 bg-cream'}`} />
+            ))}
           </span>
         </span>
       </div>

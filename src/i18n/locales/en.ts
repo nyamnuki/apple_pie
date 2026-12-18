@@ -434,6 +434,7 @@ export const en = {
   },
   hall: {
     caption: 'Forest Learning Hall',
+    progress: 'Played {done} of {total} games here',
   },
   snack: {
     shops: {
