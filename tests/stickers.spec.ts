@@ -133,3 +133,15 @@ test('도감 위 칸 막대: 다음 선물까지 남은 스티커', async ({ pag
   await expect(bar).toHaveAttribute('data-gift', 'berryScarf');
   await expect(bar.locator('[data-filled]')).toHaveCount(1);
 });
+
+test('마을 스티커를 다 모았으면 보상 화면이 스티커가 남은 마을을 알려 준다', async ({ page, context }) => {
+  const save = makeSave({ completedLessons: ['counting1', 'comparing1'] }); // 달빛 숲이 열려 있다
+  await seed(context, { save: { ...save, game: { ...save.game, stickers: ['apple', 'acorn', 'flower', 'ladybug', 'butterfly', 'frog'] } } });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await goToRegion(page, /^Acorn Village/);
+  await playCountingApples(page);
+  await expect(page.locator('[data-sticker-elsewhere]')).toHaveText('You have every sticker here. Moonlight Forest has new ones!');
+  await expect(page.getByText(/^New sticker:/)).toHaveCount(0);
+});

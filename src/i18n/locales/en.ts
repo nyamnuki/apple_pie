@@ -1176,6 +1176,7 @@ export const en = {
     seeMap: 'See the map',
     nextGame: 'Next: {title}',
     regionComplete: 'You finished every game in {region}!',
+    stickerElsewhere: 'You have every sticker here. {region} has new ones!',
     praise1: 'You thought it through all by yourself!',
     praise2: 'Great counting, step by step!',
     praise3: 'You kept trying. That is how we learn!',
