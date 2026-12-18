@@ -35,6 +35,8 @@ export const en = {
     normalRange: 'up to 20',
     hardRange: 'up to 50',
     hint: 'Same games, bigger numbers. You can change this any time.',
+    suggestHarder: 'Lately almost every game is right on the first try. You could try Harder.',
+    suggestEasier: 'Lots of hints on Harder lately. You could switch back to Normal.',
   },
   room: {
     photoCaption: 'My Woodland Room · {date}',

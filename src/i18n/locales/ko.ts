@@ -36,6 +36,8 @@ export const ko: Messages = {
     normalRange: '20까지',
     hardRange: '50까지',
     hint: '같은 놀이에 더 큰 수가 나와요. 언제든 다시 바꿀 수 있어요.',
+    suggestHarder: '최근 거의 다 한 번에 맞히고 있어요. 어려움을 골라 봐도 좋아요.',
+    suggestEasier: '최근 어려움에서 힌트를 자주 봐요. 보통을 골라 봐도 좋아요.',
   },
   room: {
     photoCaption: '나만의 숲속 방 · {date}',
