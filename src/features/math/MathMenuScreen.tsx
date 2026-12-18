@@ -7,6 +7,7 @@ import { LESSONS, lessonKey } from '../../data/math/lessons';
 import { MATH_ITEMS } from '../../data/math/items';
 import { useI18n, type TranslationKey } from '../../i18n';
 import { getRegion } from '../../data/regions/regions';
+import { STICKERS, nextSticker, stickerEmoji } from '../../data/stickers/stickers';
 import RegionIcon from '../../components/RegionIcon';
 import GuideBubble from '../../components/GuideBubble';
 import SpeakButton from '../../components/SpeakButton';
@@ -55,6 +56,10 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
   const region = getRegion(regionId);
   const lessons = LESSONS.filter((l) => l.region === regionId);
   const done = lessons.filter((l) => game.completedLessons.includes(l.id)).length;
+  // 이 마을 스티커: 모은 장수와 다음에 받을 스티커 (그림자만)
+  const regionStickers = STICKERS.filter((s) => s.region === regionId);
+  const stickersHave = regionStickers.filter((s) => game.stickers.includes(s.id)).length;
+  const comingSticker = nextSticker(regionId, game.stickers);
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
@@ -71,6 +76,21 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
             {lessons.map((l) => (
               <span key={l.id} className={`h-3.5 w-3.5 rounded-full border-2 ${game.completedLessons.includes(l.id) ? 'border-bark/70 bg-wood' : 'border-bark/35 bg-cream'}`} />
             ))}
+          </span>
+          {/* 이 마을 스티커 몇 장 모았는지, 다음 스티커는 그림자로 (놀이를 끝내면 받는다는 걸 미리 보여 준다) */}
+          <span className="mt-1 flex items-center gap-1.5" data-hall-stickers={`${stickersHave}/${regionStickers.length}`}>
+            {comingSticker && (
+              <span aria-hidden="true" className="relative flex h-7 w-7 shrink-0 items-center justify-center" data-hall-next-sticker={comingSticker.id}>
+                <span className="opacity-30 brightness-0">
+                  <AssetIcon path={comingSticker.art} emoji={stickerEmoji(comingSticker.art)} size={26} />
+                </span>
+                <span className="absolute text-sm font-bold text-bark">?</span>
+              </span>
+            )}
+            <span aria-hidden="true" className="text-sm font-semibold text-bark">
+              {t('hall.stickers', { have: formatNumber(stickersHave), total: formatNumber(regionStickers.length) })}
+            </span>
+            <span className="sr-only">{t(comingSticker ? 'hall.stickersA11y' : 'hall.stickersAll', { have: formatNumber(stickersHave), total: formatNumber(regionStickers.length) })}</span>
           </span>
         </span>
       </div>

@@ -441,6 +441,9 @@ export const ko: Messages = {
   hall: {
     caption: '숲속 배움터',
     progress: '놀이 {total}개 중 {done}개 해 봤어요',
+    stickers: '스티커 {have}/{total}',
+    stickersA11y: '이 마을 스티커 {total}장 중 {have}장을 모았어요. 놀이를 끝내면 다음 스티커를 받아요.',
+    stickersAll: '이 마을 스티커 {total}장을 다 모았어요.',
   },
   snack: {
     shops: {
