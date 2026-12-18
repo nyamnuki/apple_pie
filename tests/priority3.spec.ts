@@ -93,6 +93,14 @@ test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많�
       },
     }),
   });
+  // 오늘 10분 논 기록 (따로 된 칸 mathTown.playTime, 진행 저장과 상관없다)
+  await context.addInitScript(() => {
+    if (sessionStorage.getItem('__playTimeSeeded')) return;
+    sessionStorage.setItem('__playTimeSeeded', '1');
+    const d = new Date();
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    localStorage.setItem('mathTown.playTime', JSON.stringify({ [key]: 600, '2000-01-01': 900 }));
+  });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.getByRole('button', { name: 'For grown-ups' }).click();
@@ -107,6 +115,8 @@ test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많�
   await expect(card).toBeVisible();
   await expect(card).toContainText('This week at a glance');
   await expect(card.locator('[data-glance-home="counting"]')).toBeVisible();
+  // 놀이 시간: 지난 7일과 오늘 (오래된 날은 빼고, 이 시험 동안 몇 초 더 셀 수 있다)
+  await expect(card.locator('[data-glance-time]')).toContainText(/Play time: about 1[01] min in the last 7 days, 1[01] min today/);
   // 어른 화면 내용 가운데 맨 위
   const first = await page.evaluate(() => {
     const g = document.querySelector('[data-glance]')!.getBoundingClientRect().top;

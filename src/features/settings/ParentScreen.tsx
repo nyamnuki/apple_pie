@@ -12,6 +12,7 @@ import BackupSection from './BackupSection';
 import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import WeekGlance from './WeekGlance';
+import { clearPlayTime } from './playTime';
 import { levelSuggestion, practiceSuggestions, skippedLessons } from './practice';
 import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
@@ -31,6 +32,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const eraseAll = () => {
     dispatch({ type: 'reset' });
     roomDispatch({ type: 'reset' });
+    clearPlayTime();
     setStep('done');
   };
 
