@@ -64,3 +64,58 @@ test('마을 스티커 6장을 다 모으면 금테두리와 "다 모았어요"'
   await expect(page.getByRole('region', { name: /Acorn Village/ })).toContainText('All found!');
   await expect(page.getByRole('region', { name: /Moonlight Forest/ })).not.toContainText('All found!');
 });
+
+// 새로 받은 스티커: 도감에서 아직 못 본 스티커는 내 방 도감 단추에 수, 도감 칸에 '새로'. 도감을 열면 사라진다
+async function seedSeen(context: import('@playwright/test').BrowserContext, seen: string[]) {
+  await context.addInitScript((ids) => {
+    if (sessionStorage.getItem('__seenSeeded')) return;
+    sessionStorage.setItem('__seenSeeded', '1');
+    localStorage.setItem('mathTown.stickersSeen', JSON.stringify(ids));
+  }, seen);
+}
+
+test('새로 받은 스티커는 도감 단추에 수, 도감 칸에 새로 표시가 붙고 열어 보면 사라진다', async ({ page, context }) => {
+  await seed(context, { save: { ...makeSave(), game: { ...makeSave().game, stickers: ['apple', 'acorn', 'moon'] } } });
+  await seedSeen(context, ['apple']);
+  await page.goto('/');
+  await startApp(page);
+  const book = page.getByRole('button', { name: /^Sticker Book/ });
+  await expect(book).toHaveAccessibleName('Sticker Book, 2 new');
+  await expect(page.locator('[data-new-badge]')).toHaveText('2');
+
+  await book.click();
+  await expect(page.locator('[data-new-sticker]')).toHaveCount(2);
+  await expect(page.locator('[data-sticker="apple"]')).not.toHaveAttribute('data-new-sticker');
+  await expect(page.getByRole('button', { name: 'Look closely: Acorn (new sticker)' })).toBeVisible();
+  await expect(page.locator('[data-sticker="moon"]').getByText('New')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Go back' }).click();
+  await expect(page.getByRole('button', { name: /^Sticker Book/ })).toHaveAccessibleName('Sticker Book');
+  await expect(page.locator('[data-new-badge]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Sticker Book' }).click();
+  await expect(page.locator('[data-sticker="acorn"]')).toHaveAttribute('data-owned', 'true');
+  await expect(page.locator('[data-new-sticker]')).toHaveCount(0);
+});
+
+test('이 기능 전부터 모은 스티커에는 새로 표시가 쏟아지지 않는다 (한국어 읽기 이름)', async ({ page, context }) => {
+  await seed(context, { save: { ...makeSave(), game: { ...makeSave().game, stickers: ['apple', 'moon'] } }, locale: 'ko' });
+  await page.goto('/');
+  await startApp(page);
+  await expect(page.getByRole('button', { name: /^스티커 도감/ })).toHaveAccessibleName('스티커 도감');
+  await expect(page.locator('[data-new-badge]')).toHaveCount(0);
+  // 그 뒤 하나를 더 받으면 그것만 새로. 앱이 닫힐 때 저장을 다시 쓰므로, 다시 열 때 앱이 뜨기 전에 저장을 바꾼다
+  await context.addInitScript(() => {
+    if (sessionStorage.getItem('__addGem') !== '1') return;
+    sessionStorage.setItem('__addGem', 'done');
+    const s = JSON.parse(localStorage.getItem('mathTown.save')!);
+    s.game.stickers.push('gem');
+    localStorage.setItem('mathTown.save', JSON.stringify(s));
+  });
+  await page.evaluate(() => sessionStorage.setItem('__addGem', '1'));
+  await page.reload();
+  await startApp(page);
+  await expect(page.getByRole('button', { name: /^스티커 도감/ })).toHaveAccessibleName('스티커 도감, 새 스티커 1장');
+  await page.getByRole('button', { name: /^스티커 도감/ }).click();
+  await expect(page.locator('[data-new-sticker]')).toHaveCount(1);
+  await expect(page.locator('[data-sticker="gem"]')).toHaveAttribute('data-new-sticker', 'true');
+});

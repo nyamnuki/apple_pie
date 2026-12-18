@@ -11,7 +11,7 @@ import { roomTip } from './roomTip';
 import { roomQuiz, type RoomQuiz } from './roomQuiz';
 import { saveRoomPhoto } from '../photo/roomPhoto';
 import ChoiceButtons from '../math/components/ChoiceButtons';
-import { useRef, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSound } from '../../services/audio/SoundProvider';
 import { petsFor } from '../pets/pets';
 import { useI18n } from '../../i18n';
@@ -23,6 +23,7 @@ import { MATH_ITEMS } from '../../data/math/items';
 import { basketDoneToday, basketReady, isBasketDay } from '../basket/basket';
 import { streak } from '../daily/daily';
 import { dateKey } from '../../utils/dates';
+import { unseenStickers } from '../stickers/newStickers';
 
 interface Props {
   today?: TodayPick | null; // 오늘의 놀이 (끝낸 놀이가 있는 아이). 누르면 바로 첫 장면
@@ -45,6 +46,8 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   const { layout } = useRoom();
   const { game } = useGame();
   const tip = roomTip(game, layout);
+  // 도감에서 아직 못 본 새 스티커 수 (도감 단추에 작은 수 표시)
+  const freshStickers = useMemo(() => unseenStickers(game.stickers).length, [game.stickers]);
   const { play } = useSound();
   // 루루의 질문 (방 속 수학). asked: 몇 번째 질문인지 (열 때마다 다음 종류)
   const [asked, setAsked] = useState(0);
@@ -232,7 +235,13 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
               <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} />
               <NavButton variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} />
               <NavButton variant="sky" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
-              <NavButton variant="lavender" onClick={onStickers} icon={<BookHeart size={32} aria-hidden />} label={t('menu.stickers')} />
+              <NavButton
+                variant="lavender"
+                onClick={onStickers}
+                icon={<BookHeart size={32} aria-hidden />}
+                label={t('menu.stickers')}
+                badge={freshStickers > 0 ? { n: formatNumber(freshStickers), label: t('stickers.newCount', { n: formatNumber(freshStickers) }) } : undefined}
+              />
             </nav>
           </div>
         )}
@@ -242,11 +251,22 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
 }
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
-function NavButton({ variant, onClick, icon, label }: { variant: Variant; onClick: () => void; icon: ReactNode; label: string }) {
+// badge: 새로 생긴 것의 수 (도감의 새 스티커). 읽기 이름에도 붙는다
+function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
   return (
-    <BigButton variant={variant} className="!min-h-[64px] flex-col !gap-1 !px-2 !py-2 !text-lg [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2" onClick={onClick}>
+    <BigButton
+      variant={variant}
+      className="relative !min-h-[64px] flex-col !gap-1 !px-2 !py-2 !text-lg [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2"
+      onClick={onClick}
+      aria-label={badge ? `${label}, ${badge.label}` : undefined}
+    >
       {icon}
       {label}
+      {badge && (
+        <span data-new-badge={badge.n} aria-hidden="true" className="absolute -right-1.5 -top-1.5 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-cream bg-coral px-1.5 text-base font-bold leading-none text-bark shadow-pop-sm">
+          {badge.n}
+        </span>
+      )}
     </BigButton>
   );
 }
