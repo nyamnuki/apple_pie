@@ -110,6 +110,10 @@ test('다음에 갈 곳: 지도에서 그 마을 대문에 화살표, 루루 위
   await expect(page.locator('[data-goal="acornVillage"]')).toBeVisible();
   await page.getByRole('button', { name: /^Acorn Village/ }).click();
   await expect(page.locator('[data-hall="acornVillage"]')).toBeVisible({ timeout: 15_000 });
+  // 마을 목록: 놀이 5개의 그림 칸 색이 모두 다르다 (같은 색만 줄줄이 있지 않게)
+  const tiles = await page.locator('[data-tile]').evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
+  expect(tiles).toHaveLength(5);
+  expect(new Set(tiles).size).toBe(5);
   const card = page.locator('li[data-start-here]');
   await expect(card).toHaveCount(1);
   await expect(card).toContainText(en.today.startHere);

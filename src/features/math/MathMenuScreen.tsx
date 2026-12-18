@@ -37,6 +37,9 @@ const AREA_KEY: Record<MathArea, TranslationKey> = {
   chain: 'math.areas.chain',
 };
 
+// 놀이마다 그림 칸 색을 돌려 가며 (모두 같은 색이면 아이가 놀이를 그림 말고 자리로만 구별해야 한다). 글자 대비는 모두 4.5 넘음
+const TILE_TONES = ['bg-sun', 'bg-sky', 'bg-petal', 'bg-lavender', 'bg-coral', 'bg-apricot'] as const;
+
 interface Props {
   regionId: RegionId;
   startHere?: LessonId | null; // 오늘의 놀이 (이 마을 놀이면 '여기부터' 표시)
@@ -70,7 +73,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
       </div>
 
       <ul className="grid gap-4 sm:grid-cols-2">
-        {lessons.map((lesson) => {
+        {lessons.map((lesson, i) => {
           const icon = MATH_ITEMS[lesson.icon];
           const here = lesson.id === startHere;
           return (
@@ -81,7 +84,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
                 className={`flex min-h-[96px] min-w-0 flex-1 items-center gap-4 rounded-3xl bg-cream py-3 pl-3 pr-4 text-left shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${here ? 'ring-4 ring-[#E0A93B] ring-offset-2 ring-offset-cream' : ''}`}
               >
                 {/* 그림을 크게, 글자는 조금 작게 (글을 아직 못 읽는 아이는 그림으로 고른다: 개선 프롬프트 1-3) */}
-                <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl bg-apricot">
+                <span data-tile="" className={`flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl ${TILE_TONES[i % TILE_TONES.length]}`}>
                   <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={54} />
                 </span>
                 <span className="min-w-0 flex-1">
