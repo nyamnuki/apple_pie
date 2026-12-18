@@ -1109,6 +1109,8 @@ export const en = {
     got: 'New sticker: {name}!',
     petGoal: 'Collect {n} more and a new friend will visit your room!',
     stamps: 'Puzzle stamps: {n}',
+    giftBar: 'Next present',
+    giftLeft: 'Collect {n} more for the next present',
     complete: 'All found!',
     look: 'Look closely: {name}',
     lookNew: 'Look closely: {name} (new sticker)',

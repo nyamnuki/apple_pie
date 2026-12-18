@@ -1110,6 +1110,8 @@ export const ko: Messages = {
     got: '새 스티커: {name}!',
     petGoal: '스티커를 {n}장 더 모으면 새 친구가 방에 놀러 와요!',
     stamps: '오늘의 문제 도장: {n}개',
+    giftBar: '다음 선물',
+    giftLeft: '다음 선물까지 스티커 {n}장 남았어요',
     complete: '다 모았어요!',
     look: '크게 보기: {name}',
     lookNew: '크게 보기: {name} (새로 받은 스티커)',
