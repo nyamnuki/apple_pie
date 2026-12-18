@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { startApp, seed, makeSave, guide, waitLastButtonEnabled, answersFor, collectProblems } from './helpers';
+import { startApp, seed, makeSave, guide, waitLastButtonEnabled, answersFor, collectProblems, goToRegion } from './helpers';
 import { sceneKey } from '../src/features/math/variation';
 
 // 다시 할 때 (물건까지 바뀌는 문제): 수만이 아니라 물건·많은 쪽도 바뀌고, 문장과 답 버튼 이름이 그 장면을 따른다
@@ -36,4 +36,25 @@ test('다시 하면 물건도 바뀌고 문장·답 버튼이 그 물건 이름�
 test('같은 놀이를 여러 번 해도 똑같은 문제가 다시 나오지 않는다 (앱과 같은 규칙으로 30판)', () => {
   const keys = Array.from({ length: 30 }, (_, p) => sceneKey(answersFor('subtraction1', p).lesson.apply));
   expect(new Set(keys).size).toBe(30);
+});
+
+test('잘 아는 놀이(도전 단계가 오른 끝낸 놀이)는 다시 할 때 바로 예상하기부터, 살펴보기는 다시 보기로', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'], lessonStats: { comparing1: { plays: 2, firstTry: 2, hints: 0, lastPlayed: '2026-10-26T09:00:00Z', boost: 1 } } }) });
+  const problems = collectProblems(page);
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await goToRegion(page, /^Acorn Village/);
+  await page.getByRole('button', { name: /Which Has More\?/ }).click();
+  await expect(page.getByRole('group', { name: 'Answer choices' })).toBeVisible(); // 첫 화면이 바로 예상하기
+  await expect(page.getByText(/^Step 3 of 6/)).toBeAttached();
+  await expect(page.getByRole('button', { name: 'Watch again' })).toBeVisible();
+  // 아직 아무것도 안 했으면 묻지 않고 놀이 목록으로
+  await page.getByRole('button', { name: 'Go back' }).click();
+  await expect(page.getByRole('button', { name: /Which Has More\?/ })).toBeVisible();
+  // 아직 잘 모르는 놀이(도전 단계 0)는 그대로 살펴보기부터
+  await page.getByRole('button', { name: /Counting Apples/ }).click();
+  await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Answer choices' })).toHaveCount(0);
+  expect(problems).toEqual([]);
 });

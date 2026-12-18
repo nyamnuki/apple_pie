@@ -54,16 +54,19 @@ for (const level of ['normal', 'hard'] as const)
       await page.getByRole('button', { name: new RegExp(`^${translate('en', getRegion(lesson.region).nameKey)}`) }).click();
       await page.getByRole('button', { name: translate('en', lessonKey(lesson.id, 'title')) }).first().click();
       const next = page.getByRole('button', { name: 'Next', exact: true });
-      await next.click();
-      // 만져 보기: 장면 안 버튼을 돌아가며 누른다 (도형 찾기처럼 눌러도 그대로인 버튼이 있다)
-      for (let k = 0; k < 150 && !(await next.isEnabled()); k++) {
-        const buttons = page.locator('main section button:not([disabled])');
-        const n = await buttons.count();
-        if (!n) break;
-        await buttons.nth(k % n).click();
+      // 도전 단계가 오른 끝낸 놀이는 바로 예상하기부터 (도장 사슬은 늘 처음부터)
+      if (boost === 0 || lesson.explore.kind === 'chain') {
+        await next.click();
+        // 만져 보기: 장면 안 버튼을 돌아가며 누른다 (도형 찾기처럼 눌러도 그대로인 버튼이 있다)
+        for (let k = 0; k < 150 && !(await next.isEnabled()); k++) {
+          const buttons = page.locator('main section button:not([disabled])');
+          const n = await buttons.count();
+          if (!n) break;
+          await buttons.nth(k % n).click();
+        }
+        await expect(next).toBeEnabled();
+        await next.click();
       }
-      await expect(next).toBeEnabled();
-      await next.click();
       await expect(page.getByRole('group', { name: 'Answer choices' })).toBeVisible();
       await page.waitForTimeout(300);
       const fit = await page.evaluate(() => {

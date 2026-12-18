@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyMode, canAnswer, hintLevel, initialLessonState, lessonReducer, type LessonAction, type LessonState } from './lessonFlow';
+import { applyMode, canAnswer, hintLevel, initialLessonState, lessonReducer, quickStart, startState, type LessonAction, type LessonState } from './lessonFlow';
 
 // 해 보기 단계에서 시작 (정답 7, 선택지 4개)
 const atApply: LessonState = { ...initialLessonState, stage: 'apply' };
@@ -72,5 +72,22 @@ describe('해 보기: 찍어서 맞히지 않게', () => {
 
   it('다시 하기는 처음부터', () => {
     expect(run(atApply, pick(6), pick(8), { type: 'restart' })).toEqual(initialLessonState);
+  });
+});
+
+describe('다시 하는 놀이는 바로 문제부터 (quickStart)', () => {
+  it('끝낸 놀이에서 도전 단계가 오른 아이만 건너뛴다', () => {
+    expect(quickStart(true, { boost: 1 }, false)).toBe(true);
+    expect(quickStart(true, { boost: 3 }, false)).toBe(true);
+    expect(quickStart(true, { boost: 0 }, false)).toBe(false); // 아직 도전 단계 0
+    expect(quickStart(true, undefined, false)).toBe(false);
+    expect(quickStart(false, { boost: 2 }, false)).toBe(false); // 끝낸 적 없는 놀이
+    expect(quickStart(true, { boost: 2 }, true)).toBe(false); // 도장 사슬은 늘 처음부터
+  });
+  it('바로 문제부터면 예상하기에서 시작하고, 다시 하기도 같다', () => {
+    expect(startState(true)).toMatchObject({ stage: 'predict', manipulated: true, guess: null, wrong: [] });
+    expect(startState(false)).toEqual(initialLessonState);
+    expect(lessonReducer({ ...initialLessonState, stage: 'complete' }, { type: 'restart', quick: true }).stage).toBe('predict');
+    expect(lessonReducer({ ...initialLessonState, stage: 'complete' }, { type: 'restart' }).stage).toBe('observe');
   });
 });
