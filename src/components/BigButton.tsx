@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-export type Variant = 'primary' | 'sage' | 'soft' | 'sun' | 'sky' | 'petal' | 'lavender' | 'apricot' | 'coral';
+export type Variant = 'primary' | 'sage' | 'soft' | 'sun' | 'sky' | 'petal' | 'lavender' | 'apricot' | 'coral' | 'pixel' | 'pixelCream';
 type Size = 'md' | 'lg' | 'icon';
 
 const VARIANTS: Record<Variant, string> = {
@@ -14,6 +14,9 @@ const VARIANTS: Record<Variant, string> = {
   lavender: 'bg-lavender text-bark',
   apricot: 'bg-apricot text-bark',
   coral: 'bg-coral text-bark',
+  // 도트 그림 화면(지도)용 게임 버튼: 진한 테두리 + 단단한 그림자 (src/styles/index.css .pixel-btn)
+  pixel: 'pixel-btn pixel-btn-gold',
+  pixelCream: 'pixel-btn pixel-btn-cream',
 };
 
 const SIZES: Record<Size, string> = {
@@ -41,7 +44,7 @@ export default function BigButton({ variant = 'primary', size = 'md', className 
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center gap-2 rounded-3xl text-center font-semibold leading-tight shadow-pop transition-transform duration-100 active:translate-y-1 active:shadow-pop-sm ${VARIANTS[variant]} ${DISABLED} ${SIZES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 text-center font-semibold leading-tight ${variant === 'pixel' || variant === 'pixelCream' ? '' : 'rounded-3xl shadow-pop transition-transform duration-100 active:translate-y-1 active:shadow-pop-sm'} ${VARIANTS[variant]} ${DISABLED} ${SIZES[size]} ${className}`}
       {...rest}
     >
       {children}
