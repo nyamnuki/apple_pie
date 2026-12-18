@@ -69,6 +69,8 @@ export function voiceLines(locale: Locale): string[] {
   for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done', 'basket.title']) add(t(key));
   // 하루 한 번 자동 안내 (useDailyRead: 녹음이 있어야 읽는다): 큰 지도, 스티커 도감, 가방
   for (const key of ['world.hint', 'stickers.title', 'inventory.title']) add(t(key));
+  // 내 방 작은 단추의 이름 듣기 (골고루 바구니는 위에)
+  add(t('daily.title'));
   // 성장 스티커 지도: 칸을 누르면 읽는 문장
   for (const g of SKILL_GROUPS)
     for (const status of ['done', 'practicing', 'later'] as const) add(t(`growth.${status}`, { skill: t(`parent.skills.${g.id}`) }));

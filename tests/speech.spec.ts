@@ -226,9 +226,8 @@ test('내 방 작은 단추 두 개(오늘의 문제·골고루 바구니): 키 
   await expect(hear).toHaveCount(2);
   await hear.last().click();
   await expect.poll(async () => (await clips(page)).at(-1)?.src ?? '').toContain(koFile('골고루 바구니'));
-  // 녹음이 없는 '오늘의 문제'는 기기 음성으로
   await hear.first().click();
-  await expect.poll(async () => (await spoken(page)).at(-1)?.text ?? '').toBe('오늘의 문제');
+  await expect.poll(async () => (await clips(page)).at(-1)?.src ?? '').toContain(koFile('오늘의 문제'));
   // 낮은 화면: 한 줄에 둘, 이름 듣기 없음 (자리 아끼기)
   await page.setViewportSize({ width: 360, height: 640 });
   await expect(extras.getByRole('button', { name: '이름 듣기' })).toHaveCount(0);
