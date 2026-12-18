@@ -115,6 +115,11 @@ test('다음에 갈 곳: 지도에서 그 마을 대문에 화살표, 루루 위
   await expect(page.locator('[data-goal="acornVillage"]')).toBeVisible();
   await page.getByRole('button', { name: /^Acorn Village/ }).click();
   await expect(page.locator('[data-hall="acornVillage"]')).toBeVisible({ timeout: 15_000 });
+  // 마을 간판: 놀이 수만큼 동그라미 (RETURNING 은 도토리 마을에서 2개 해 봤다)
+  const hallProgress = page.locator('[data-hall-progress]');
+  await expect(hallProgress.locator('span')).toHaveCount(5);
+  await expect(hallProgress).toHaveAttribute('aria-label', 'Played 2 of 5 games here');
+  await expect(hallProgress).toHaveAttribute('data-hall-progress', '2/5');
   // 마을 목록: 놀이 5개의 그림 칸 색이 모두 다르다 (같은 색만 줄줄이 있지 않게)
   const tiles = await page.locator('[data-tile]').evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
   expect(tiles).toHaveLength(5);

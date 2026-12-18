@@ -434,6 +434,7 @@ export const ko: Messages = {
   },
   hall: {
     caption: '숲속 배움터',
+    progress: '놀이 {total}개 중 {done}개 해 봤어요',
   },
   snack: {
     shops: {
