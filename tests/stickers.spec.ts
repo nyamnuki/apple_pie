@@ -103,12 +103,15 @@ test('이 기능 전부터 모은 스티커에는 새로 표시가 쏟아지지 
   await startApp(page);
   await expect(page.getByRole('button', { name: /^스티커 도감/ })).toHaveAccessibleName('스티커 도감');
   await expect(page.locator('[data-new-badge]')).toHaveCount(0);
-  // 그 뒤 하나를 더 받으면 (저장을 바꾸고 다시 열기) 그것만 새로
-  await page.evaluate(() => {
+  // 그 뒤 하나를 더 받으면 그것만 새로. 앱이 닫힐 때 저장을 다시 쓰므로, 다시 열 때 앱이 뜨기 전에 저장을 바꾼다
+  await context.addInitScript(() => {
+    if (sessionStorage.getItem('__addGem') !== '1') return;
+    sessionStorage.setItem('__addGem', 'done');
     const s = JSON.parse(localStorage.getItem('mathTown.save')!);
     s.game.stickers.push('gem');
     localStorage.setItem('mathTown.save', JSON.stringify(s));
   });
+  await page.evaluate(() => sessionStorage.setItem('__addGem', '1'));
   await page.reload();
   await startApp(page);
   await expect(page.getByRole('button', { name: /^스티커 도감/ })).toHaveAccessibleName('스티커 도감, 새 스티커 1장');
