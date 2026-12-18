@@ -174,8 +174,9 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             </BigButton>
           </div>
         ) : (
-          <div className="flex flex-col gap-3 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:justify-center">
-            {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1) */}
+          <div className="flex flex-col gap-3 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:500px)]:[justify-content:safe_center]">
+            {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
+                낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
             {(showDaily || showBasket) && (
               <div className="flex gap-3" data-room-extras="">
@@ -184,10 +185,10 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
                     onClick={onDaily!}
                     data-daily=""
                     label={t('daily.title')}
-                    aria-label={`${t('daily.title')}: ${t(dailyDone ? 'daily.doneToday' : 'daily.waiting')}${days >= 2 ? ` ${t('daily.streak', { n: formatNumber(days) })}` : ''}`}
+                    aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : '', days >= 2 ? ` ${t('daily.streak', { n: formatNumber(days) })}` : ''].join('')}
                     icon={
                       <span className={`flex h-8 w-8 items-center justify-center rounded-full border-[3px] ${dailyDone ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark/60'}`}>
-                        {dailyDone ? <Check size={18} strokeWidth={3} /> : <Question size={18} />}
+                        {dailyDone ? <Check size={18} strokeWidth={3} /> : <span className="text-lg font-bold leading-none">?</span>}
                       </span>
                     }
                     badge={days >= 2 ? formatNumber(days) : undefined}

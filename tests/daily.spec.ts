@@ -15,7 +15,7 @@ test('오늘의 문제를 풀면 도장을 받고, 내 방에 오늘 푼 것으�
   await page.goto('/');
   await startApp(page);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('My Woodland Room');
-  await expect(page.locator('[data-daily]')).toHaveAccessibleName(/A new one every day!/);
+  await expect(page.locator('[data-daily]')).toHaveAccessibleName("Today's puzzle");
   await page.getByRole('button', { name: /^Today's puzzle/ }).click();
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>daily');
   const choices = page.getByRole('group', { name: 'Answer choices' });
