@@ -183,6 +183,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
                 {showDaily && (
                   <SmallButton
                     onClick={onDaily!}
+                    tone="bg-sun/70"
                     data-daily=""
                     label={t('daily.title')}
                     aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : '', days >= 2 ? ` ${t('daily.streak', { n: formatNumber(days) })}` : ''].join('')}
@@ -197,6 +198,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
                 {showBasket && (
                   <SmallButton
                     onClick={onBasket!}
+                    tone="bg-petal/70"
                     data-basket-open=""
                     label={t('basket.title')}
                     aria-label={`${t('basket.title')}: ${t(basketDone ? 'basket.doneToday' : 'basket.line')}`}
@@ -241,13 +243,14 @@ function NavButton({ variant, onClick, icon, label }: { variant: Variant; onClic
   );
 }
 
-// 오늘의 놀이 아래 작은 단추 (오늘의 문제·골고루 바구니): 그림 + 이름 한 줄. 자세한 상태는 소리·읽기 이름으로
-function SmallButton({ onClick, label, icon, badge, ...rest }: { onClick: () => void; label: string; icon: ReactNode; badge?: string; 'aria-label': string; 'data-daily'?: string; 'data-basket-open'?: string }) {
+// 오늘의 놀이 아래 작은 단추 (오늘의 문제·골고루 바구니): 그림 + 이름 한 줄. 자세한 상태는 소리·읽기 이름으로.
+// 색은 들어가면 보이는 길 표시 방울과 같다 (오늘의 문제 해님색, 바구니 꽃잎색: src/app/trail.tsx)
+function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: () => void; label: string; tone: string; icon: ReactNode; badge?: string; 'aria-label': string; 'data-daily'?: string; 'data-basket-open'?: string }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="relative flex min-h-[52px] min-w-0 flex-1 items-center gap-2 rounded-2xl border-2 border-bark/15 bg-white/75 px-2.5 py-1 text-left text-base font-bold leading-tight shadow-pop-sm active:translate-y-0.5"
+      className={`relative flex min-h-[52px] min-w-0 flex-1 items-center gap-2 rounded-2xl border-2 border-bark/15 ${tone} px-2.5 py-1 text-left text-base font-bold leading-tight shadow-pop-sm active:translate-y-0.5`}
       {...rest}
     >
       <span className="shrink-0" aria-hidden="true">
@@ -255,7 +258,7 @@ function SmallButton({ onClick, label, icon, badge, ...rest }: { onClick: () => 
       </span>
       <span className="min-w-0">{label}</span>
       {badge && (
-        <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-sun px-1 text-sm font-bold shadow-pop-sm">
+        <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-bark/20 bg-cream px-1 text-sm font-bold shadow-pop-sm">
           {badge}
         </span>
       )}

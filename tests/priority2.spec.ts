@@ -122,6 +122,9 @@ test('복습 바구니: 내 방에서 열고, 끝낸 놀이를 섞어 풀면 바
   await expect(page.locator('[data-basket-open]')).toHaveCount(0); // 지도에는 없다 (2026-12-18 내 방으로 옮김)
   await page.locator('header button').first().click(); // 지도 → 내 방
   const saveBefore = await page.evaluate(() => localStorage.getItem('mathTown.save'));
+  // 두 작은 단추는 저마다 제 색 (들어가면 보이는 길 표시 방울 색)
+  const bg = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(await bg('[data-daily]')).not.toBe(await bg('[data-basket-open]'));
   await page.locator('[data-basket-open]').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.basket.title);
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>basket');
