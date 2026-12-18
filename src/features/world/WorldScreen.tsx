@@ -320,16 +320,16 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
   const mistBottom = fence ? (fence.r + 0.4) * TILE : 0;
 
   return (
-    <AppShell fit background="bg-gradient-to-b from-[#5c8a4a] via-[#6f9a52] to-[#4f7d40]">
-      <ScreenHeader title={t('map.title')} onBack={onHome} />
-      <div className="flex min-h-0 flex-1 flex-col gap-2 [@media(max-height:500px)]:flex-row">
+    <AppShell fit background="pixel-meadow">
+      <ScreenHeader title={t('map.title')} onBack={onHome} look="pixel" />
+      <div className="flex min-h-0 flex-1 flex-col gap-4 px-2 pb-2 pt-1 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:gap-5">
         {/* 지도 창: 세로로 스크롤 (루루가 걸으면 따라간다) */}
         <div
           ref={sceneRef}
           data-world=""
           role="group"
           aria-label={t('world.sceneLabel')}
-          className="relative min-h-[10rem] flex-1 touch-pan-y overflow-y-auto overflow-x-hidden rounded-[1.25rem] border-4 border-[#3b2a1e] bg-[#4f7d40] shadow-pop [@media(max-height:500px)]:min-h-0"
+          className="relative min-h-[10rem] flex-1 touch-pan-y overflow-y-auto overflow-x-hidden pixel-frame bg-[#4f7d40] [@media(max-height:500px)]:min-h-0"
         >
           <div className="relative mx-auto select-none" style={{ width: px(WIDTH), height: px(HEIGHT) }} onClick={onGround}>
             {worldUrl ? (
@@ -488,7 +488,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
         </div>
 
         {/* 아래 안내: 문 앞이면 들어가기, 아니면 걷는 법 (짧게 두어 지도를 크게) */}
-        <div className="shrink-0 rounded-[1.5rem] bg-cream/95 px-4 py-3 shadow-pop [@media(max-height:500px)]:w-64 [@media(max-height:500px)]:overflow-y-auto" aria-live="polite">
+        <div className="pixel-panel shrink-0 px-5 py-3 [@media(max-height:500px)]:w-64 [@media(max-height:500px)]:overflow-y-auto" aria-live="polite">
           {here ? (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="min-w-0">
@@ -497,11 +497,14 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
                 {lockedPlace(here) && <span className="block text-base">{lockLine(here)}</span>}
                 {here.kind === 'festival' && <span className="block text-base">{medalLine}</span>}
                 {here.kind === 'village' && !lockedPlace(here) && (
-                  <span className="block text-base font-bold">{gamesLine(regionProgress(here.region, game.completedLessons))}</span>
+                  <>
+                    <span className="block text-base font-bold">{gamesLine(regionProgress(here.region, game.completedLessons))}</span>
+                    <Pips {...regionProgress(here.region, game.completedLessons)} />
+                  </>
                 )}
               </span>
               {!lockedPlace(here) && (
-                <BigButton onClick={() => enter(here)} data-enter={here.id}>
+                <BigButton variant="pixel" onClick={() => enter(here)} data-enter={here.id}>
                   {here.kind === 'home' ? t('world.homeGo') : t('village.enter')}
                 </BigButton>
               )}
@@ -512,6 +515,17 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
         </div>
       </div>
     </AppShell>
+  );
+}
+
+// 마을 놀이 진행 칸: 끝낸 놀이만큼 노란 칸 (글자 줄 아래, 한눈에 보이게)
+function Pips({ done, total }: { done: number; total: number }) {
+  return (
+    <span className="mt-1.5 flex gap-1.5" aria-hidden="true" data-pips={`${done}/${total}`}>
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} className="pixel-pip" data-done={i < done ? '' : undefined} />
+      ))}
+    </span>
   );
 }
 
