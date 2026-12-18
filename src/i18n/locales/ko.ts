@@ -68,6 +68,11 @@ export const ko: Messages = {
       cozy3: '놀이를 끝낼 때마다 새 스티커를 받아요!',
     },
     title: '나만의 숲속 방',
+    // 방 메뉴 단추의 작은 수 (읽기 이름)
+    badge: {
+      place: '방에 놓을 가구 {n}개',
+      make: '새로 만들 수 있는 가구 {n}개',
+    },
     viewLabel: '내 방',
   },
   decorate: {

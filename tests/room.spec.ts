@@ -268,3 +268,31 @@ test('가방에서 이미 붙인 벽지를 눌러도 떼지 않는다', async ({
   await page.waitForTimeout(400);
   expect((await readSave(page)).room.wallpaperId).toBe('woodlandWallpaper');
 });
+
+test('방 메뉴의 작은 수: 놓을 가구 수는 꾸미기 단추에, 새로 만들 수 있는 가구 수는 공방 단추에', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 }, resources: { acorn: 4, apple: 2 } }) });
+  await page.goto('/');
+  await startApp(page);
+  await expect(page.getByRole('button', { name: /^Decorate/ })).toHaveAccessibleName('Decorate, 1 to put in your room');
+  await expect(page.getByRole('button', { name: /^Workshop/ })).toHaveAccessibleName(/^Workshop, \d+ new to make$/);
+  await expect(page.locator('[data-new-badge]')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: /^My Bag/ })).toHaveAccessibleName('My Bag');
+
+  // 놓고 나면 꾸미기 단추의 수가 사라진다
+  await page.getByRole('button', { name: 'My Bag' }).click();
+  await page.getByRole('button', { name: /Toy Chest/ }).click();
+  await page.getByRole('button', { name: 'Floor spot, row 5, column 4' }).click({ force: true });
+  await expect(guide(page)).toHaveText('Nice! It fits just right.');
+  await page.getByRole('button', { name: 'Go back' }).click();
+  await expect(page.getByRole('button', { name: /^Decorate/ })).toHaveAccessibleName('Decorate');
+  await expect(page.locator('[data-new-badge]')).toHaveCount(1);
+});
+
+test('재료가 없으면 방 메뉴에 수가 없다 (한국어)', async ({ page, context }) => {
+  await seed(context, { save: makeSave(), locale: 'ko' });
+  await page.goto('/');
+  await startApp(page);
+  await expect(page.getByRole('button', { name: /^공방/ })).toHaveAccessibleName('공방');
+  await expect(page.getByRole('button', { name: /^방 꾸미기/ })).toHaveAccessibleName('방 꾸미기');
+  await expect(page.locator('[data-new-badge]')).toHaveCount(0);
+});
