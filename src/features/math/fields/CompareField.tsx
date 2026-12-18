@@ -18,7 +18,7 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   const showLeftover = finished && mode !== 'static';
 
   const bowl = (item: MathItemId, count: number) => (
-    <div className={`relative flex flex-1 flex-wrap content-start justify-center gap-2 rounded-3xl bg-moss/70 p-3 ${compact ? 'min-h-[64px]' : 'min-h-[96px]'}`}>
+    <div className={`relative flex flex-1 flex-wrap content-start justify-center gap-2 rounded-3xl bg-wheat/70 p-3 ${compact ? 'min-h-[64px]' : 'min-h-[96px]'}`}>
       {range(count - pairs).map((i) => (
         <ItemToken compact={compact} key={i} item={item} onClick={makePair} label={t('math.a11y.pairItem')} />
       ))}

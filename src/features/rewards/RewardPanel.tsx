@@ -138,7 +138,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         )}
 
         {petDef && (
-          <div role="status" className="flex w-full max-w-md animate-rise items-center gap-3 rounded-3xl bg-moss p-3" style={{ animationDelay: '550ms' }}>
+          <div role="status" className="flex w-full max-w-md animate-rise items-center gap-3 rounded-3xl bg-wheat p-3" style={{ animationDelay: '550ms' }}>
             <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" className="shrink-0 overflow-visible">
               <PetArt id={petDef.id} />
             </svg>
@@ -169,7 +169,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             <RegionIcon id={newRegion} size={36} inline /> {t('reward.newRegion', { region: tKey(getRegion(newRegion).nameKey) })}
           </p>
         )}
-        <section className="w-full max-w-md rounded-3xl bg-moss/70 p-3">
+        <section className="w-full max-w-md rounded-3xl bg-wheat/70 p-3">
           <p className="text-lg font-semibold">{discovery}</p>
           {equation && (
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-reward-equation>
@@ -180,7 +180,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         </section>
       </div>
 
-      <div className="grid w-full shrink-0 gap-2 bg-gradient-to-t from-moss via-moss/95 to-transparent pt-1 [@media(max-height:500px)]:content-end">
+      <div className="grid w-full shrink-0 gap-2 bg-gradient-to-t from-wheat via-wheat/95 to-transparent pt-1 [@media(max-height:500px)]:content-end">
         {onCheck && (
           <BigButton size="lg" onClick={onCheck}>
             {t('check.yes')}

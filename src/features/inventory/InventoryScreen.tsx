@@ -41,7 +41,7 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedg
     id === layout.wallpaperId ? 1 : [...layout.placed, ...layout.wallItems].filter((p) => p.furnitureId === id).length;
 
   return (
-    <AppShell background="bg-gradient-to-b from-cream to-moss">
+    <AppShell background="bg-gradient-to-b from-cream to-wheat">
       <ScreenHeader title={t('inventory.title')} onBack={onBack} />
 
       <BigButton variant="sage" className="mb-4 w-full" onClick={onLedger}>
@@ -86,7 +86,7 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedg
               <button
                 type="button"
                 onClick={() => onPlace(f.id)}
-                className="flex h-full w-full flex-col items-center gap-1 rounded-2xl bg-moss/60 p-3 text-center shadow-pop-sm transition-transform active:translate-y-0.5"
+                className="flex h-full w-full flex-col items-center gap-1 rounded-2xl bg-wheat/60 p-3 text-center shadow-pop-sm transition-transform active:translate-y-0.5"
               >
                 <AssetThumb def={f} size={56} />
                 <span className="text-base font-semibold leading-tight">{tKey(f.nameKey)}</span>

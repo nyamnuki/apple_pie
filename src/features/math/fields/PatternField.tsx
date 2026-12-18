@@ -7,7 +7,7 @@ import type { MathScene } from '../../../types/math';
 type Scene = Extract<MathScene, { kind: 'pattern' }>;
 
 // 되풀이되는 묶음마다 번갈아 칠할 바탕색
-const CHUNK_BG = ['bg-moss', 'bg-lavender'];
+const CHUNK_BG = ['bg-apricot/70', 'bg-lavender'];
 
 // 규칙 찾기: 하나씩 누르며 이름을 말하면, 되풀이되는 묶음이 색으로 묶이고
 // 묶음 안의 순서(1, 2, …)가 붙는다. 다 누르면 '?' 자리에 다음 것이 나타난다.

@@ -64,7 +64,7 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
         ))}
       </ol>
       {mode === 'revealed' && tampered && (
-        <button type="button" data-demo-undo onClick={() => demo?.undo()} className="min-h-12 rounded-3xl bg-sage px-4 text-lg font-bold text-bark shadow-pop active:translate-y-0.5">
+        <button type="button" data-demo-undo onClick={() => demo?.undo()} className="min-h-12 rounded-3xl bg-apricot px-4 text-lg font-bold text-bark shadow-pop active:translate-y-0.5">
           {t('ledger.demo.undo')}
         </button>
       )}

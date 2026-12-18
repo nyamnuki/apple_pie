@@ -45,7 +45,7 @@ export default function FurnitureTray({ layout, owned, onPick }: Props) {
                 </span>
               ) : (
                 placed > 0 && (
-                  <span className="mt-auto flex items-center gap-0.5 rounded-full bg-sage px-2 text-sm">
+                  <span className="mt-auto flex items-center gap-0.5 rounded-full bg-apricot px-2 text-sm">
                     <Check size={14} strokeWidth={3} aria-hidden />
                     {t('decorate.inRoom')}
                   </span>

@@ -32,6 +32,29 @@ test('다시 온 아이: 타이틀에서 한 번 눌러 첫 문제 (2번 안에)
   expect(problems).toEqual([]);
 });
 
+test('오늘의 놀이로 들어간 놀이에서 뒤로: 버튼을 누른 처음 화면이나 내 방으로 바로 (중간 화면 없이)', async ({ page, context }) => {
+  await seed(context, { save: RETURNING, locale: 'en' });
+  await page.goto('/');
+  const today = page.locator('[data-today="addition1"]');
+  const open = () => today.getByRole('button', { name: `Today's game: ${en.lessons.addition1.title}` }).click();
+  const heading = page.getByRole('heading', { level: 1 });
+  // 처음 화면 → 오늘의 놀이 → ← : 처음 화면
+  await open();
+  await expect(heading).toHaveText(en.lessons.addition1.title);
+  await page.getByRole('button', { name: 'Go back' }).click();
+  await expect(today).toBeVisible();
+  await expect(page.getByRole('button', { name: /^(Play|놀이하기)$/ })).toHaveCount(0); // 내 방이 아니다
+  await expect(page.locator('[data-world]')).toHaveCount(0); // 큰 지도도 아니다
+  // 내 방 → 오늘의 놀이 → 휴대폰 뒤로 가기 : 내 방
+  await page.locator('main button:has(svg[data-icon="play"])').click(); // 시작하기 → 내 방
+  await expect(page.getByRole('button', { name: /^(Play|놀이하기)$/ })).toBeVisible();
+  await open();
+  await expect(heading).toHaveText(en.lessons.addition1.title);
+  await page.goBack();
+  await expect(page.getByRole('button', { name: /^(Play|놀이하기)$/ })).toBeVisible();
+  await expect(today).toBeVisible();
+});
+
 test('다음에 갈 곳: 지도에서 그 마을 대문에 화살표, 루루 위에 말풍선, 마을 목록에 여기부터', async ({ page, context }) => {
   await seed(context, { save: RETURNING, locale: 'en' });
   await toWorld(page);

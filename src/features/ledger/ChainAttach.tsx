@@ -49,7 +49,7 @@ export default function ChainAttach({ block }: { block: LedgerBlock }) {
             type="button"
             onClick={() => speak(line, locale)}
             aria-label={t('a11y.readAloud')}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sage/70 text-bark shadow-pop-sm active:translate-y-0.5"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5"
           >
             <Volume2 size={24} aria-hidden />
           </button>

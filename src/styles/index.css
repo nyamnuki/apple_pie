@@ -55,8 +55,11 @@
    색을 바꾸려면 여기 숫자만 고치면 된다. 값은 "R G B" 형식.
    (Tailwind 에서는 bg-sage, text-bark 처럼 이름으로 쓴다) */
 :root {
-  --color-sage: 168 195 160;     /* Forest Sage  #A8C3A0 */
-  --color-moss: 213 228 200;     /* Light Moss   #D5E4C8 */
+  /* 2026-12-18: 민트빛이 많다는 의견으로 초록을 잎사귀색 쪽으로 조금 따뜻하게 (글자 대비 4.5 이상 유지).
+     초록은 '놀이·이동 버튼, 맞힌 답, 놀이한 날'처럼 뜻이 있는 곳에만 쓴다 */
+  --color-sage: 179 197 140;     /* Leaf Green   #B3C58C (예전 #A8C3A0) */
+  --color-moss: 220 229 192;     /* Light Moss   #DCE5C0 (예전 #D5E4C8): 물가·풀밭처럼 땅을 뜻하는 곳에만 */
+  --color-wheat: 236 221 190;    /* Wheat Paper  #ECDDBE: 화면 바닥·카드·놀이 쟁반 (나무·수채화 종이 느낌) */
   --color-cream: 255 245 223;    /* Cream        #FFF5DF */
   --color-oak: 185 133 90;       /* Oak Wood     #B9855A */
   --color-petal: 243 198 210;    /* Petal Pink   #F3C6D2 */

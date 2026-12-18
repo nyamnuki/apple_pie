@@ -15,7 +15,7 @@ export default function SpeakButton({ text, className = '' }: { text: string; cl
       type="button"
       onClick={() => speak(text, locale)}
       aria-label={t('a11y.hear')}
-      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sage/70 text-bark shadow-pop-sm active:translate-y-0.5 ${className}`}
+      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5 ${className}`}
     >
       <Volume2 size={24} aria-hidden />
     </button>

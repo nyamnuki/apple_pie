@@ -70,7 +70,7 @@ export default function AddField({ scene, mode, onDone }: { scene: Scene; mode: 
         className={`flex w-full min-w-0 items-center justify-center gap-3 ${stacked ? 'flex-col' : 'flex-row flex-nowrap'}`}
       >
         {/* 처음 묶음 + 옮겨 온 물건. 세로로 쌓이면 놀이판 너비까지, 나란히면 칸의 절반까지. */}
-        <div className={`flex w-fit flex-wrap justify-center gap-2 rounded-3xl bg-moss/70 p-3 min-h-[88px] ${stacked ? 'max-w-full' : 'max-w-[min(20rem,45%)]'}`}>
+        <div className={`flex w-fit flex-wrap justify-center gap-2 rounded-3xl bg-wheat/70 p-3 min-h-[88px] ${stacked ? 'max-w-full' : 'max-w-[min(20rem,45%)]'}`}>
           {range(boxes).map((b) => (
             <TenBox key={`b${b}`} item={scene.item} badge={showNumbers ? formatNumber((b + 1) * 10) : undefined} />
           ))}

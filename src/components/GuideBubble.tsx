@@ -59,7 +59,7 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
             type="button"
             onClick={() => speak(spoken, locale)}
             aria-label={t('a11y.readAloud')}
-            className="absolute bottom-1.5 right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-sage/70 text-bark shadow-pop-sm active:translate-y-0.5"
+            className="absolute bottom-1.5 right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5"
           >
             <Volume2 size={26} aria-hidden />
           </button>
