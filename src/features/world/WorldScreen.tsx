@@ -320,7 +320,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
   const mistBottom = fence ? (fence.r + 0.4) * TILE : 0;
 
   return (
-    <AppShell fit background="pixel-meadow">
+    <AppShell fit art="pixel" background="pixel-meadow">
       <ScreenHeader title={t('map.title')} onBack={onHome} look="pixel" />
       <div className="flex min-h-0 flex-1 flex-col gap-4 px-2 pb-2 pt-1 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:gap-5">
         {/* 지도 창: 세로로 스크롤 (루루가 걸으면 따라간다) */}

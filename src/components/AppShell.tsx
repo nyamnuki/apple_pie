@@ -5,11 +5,13 @@ import type { ReactNode } from 'react';
 // (그래서 각 화면 안에서는 <main> 을 또 쓰지 않는다)
 // fit: 화면 높이에 딱 맞춘다 (놀이 화면). 안쪽에서 놀이판만 따로 스크롤해서 안내와 답 버튼이 늘 보이게 한다.
 //      내용이 그래도 넘치면(아주 낮은 화면) 바깥이 스크롤되므로 잘리지 않는다.
-export default function AppShell({ children, background = 'bg-cream', fit = false }: { children: ReactNode; background?: string; fit?: boolean }) {
+// art='pixel': 도트 그림 화면(지도). 수채화 종이 결과 귀퉁이 물감 장식을 빼고 바탕만 쓴다.
+export default function AppShell({ children, background = 'bg-cream', fit = false, art = 'watercolor' }: { children: ReactNode; background?: string; fit?: boolean; art?: 'watercolor' | 'pixel' }) {
   return (
     <div className={`fixed inset-0 flex justify-center overflow-y-auto ${background}`}>
       {/* 수채화 종이 결 (화면 전체에 아주 옅게, 누르기에는 영향 없음) */}
-      <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0" />
+      {art === 'watercolor' && <div aria-hidden="true" className="wc-decor pointer-events-none fixed inset-0" />}
+      {art === 'watercolor' && <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0" />}
       <main className={`safe-pad relative flex w-full min-w-0 max-w-3xl flex-col ${fit ? 'h-full' : 'min-h-full'}`}>{children}</main>
     </div>
   );
