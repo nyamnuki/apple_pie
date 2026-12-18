@@ -40,6 +40,7 @@ import { newPet, type PetId } from '../pets/pets';
 import { getLesson, lessonKey } from '../../data/math/lessons';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
+import { newCraftable } from '../room/roomTip';
 import type { LessonId, MathLesson, MathScene } from '../../types/math';
 import type { RegionId, ResourceBundle } from '../../types/resources';
 import type { Expression } from '../../data/characters/characters';
@@ -292,6 +293,10 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     </BigButton>
   );
 
+  // 보상 화면의 공방 단추: 새로 만들 수 있는 가구가 생겼으면 그 이름을 넣는다 (방 메뉴의 수와 같은 기준)
+  const canMakeDef = state.stage === 'complete' ? newCraftable(game)[0] : undefined;
+  const canMakeName = canMakeDef ? tKey(canMakeDef.nameKey) : null;
+
   const screen = (
     <AppShell background="bg-gradient-to-b from-lavender/50 via-cream to-wheat" fit>
       <ScreenHeader title={t(k('title'))} onBack={requestExit} />
@@ -321,6 +326,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           completedRegion={earned.regionComplete ? lesson.region : null}
           levelUp={earned.levelUp}
           chain={game.ledger.length > 0 && game.ledger[game.ledger.length - 1].lessonId === lesson.id ? game.ledger[game.ledger.length - 1] : null}
+          canMake={canMakeName}
           onWorkshop={onWorkshop}
           onAgain={() => {
             rewarded.current = false; // 다시 하면 새 판 (새 수)

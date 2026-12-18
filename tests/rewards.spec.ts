@@ -31,7 +31,11 @@ test('놀이 보상으로 재료를 모아 공방에서 가구를 만든다', as
   await expect(page.getByText('First-time bonus!')).toHaveCount(0);
   await expect(page.getByText(secondPraise)).toBeVisible();
 
-  await page.getByRole('button', { name: 'Make something in the Workshop' }).click();
+  // 새로 만들 수 있는 가구가 생기면 공방 단추가 그 이름을 말한다
+  const workshopButton = page.getByRole('button', { name: /^Make the .+ in the Workshop!$/ });
+  await expect(workshopButton).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Make something in the Workshop' })).toHaveCount(0);
+  await workshopButton.click();
   await page.getByRole('tab', { name: 'Shelves', exact: true }).click();
   await expect(bookshelf.getByRole('img', { name: 'Acorn: you have 6, need 4' })).toBeVisible();
   await bookshelf.getByRole('button', { name: 'Make it!' }).click();

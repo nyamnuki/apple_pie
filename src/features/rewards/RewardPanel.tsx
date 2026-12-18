@@ -40,6 +40,7 @@ interface Props {
   completedRegion?: RegionId | null; // 이번에 놀이를 모두 끝낸 마을 (처음일 때만)
   levelUp?: number | null; // 이번 판으로 오른 도전 단계 (1~3). 내려갈 때는 알리지 않는다
   chain?: LedgerBlock | null; // 방금 사슬 끝에 붙인 보물 상자
+  canMake?: string | null; // 이번 재료로 새로 만들 수 있게 된 가구 이름 (공방 단추에 이름을 넣어 왜 가는지 알려 준다)
   onWorkshop: () => void;
   onAgain: () => void;
   onMoreGames: () => void;
@@ -48,7 +49,7 @@ interface Props {
 }
 
 // 보상 화면: 받은 재료를 크게 보여주고, 발견한 원리를 다시 짚어 준다. (화려한 효과는 쓰지 않는다)
-export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next, friend }: Props) {
+export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, canMake, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next, friend }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const bonusEntries = bundleEntries(bonus);
   const stickerDef = sticker ? getSticker(sticker) : undefined;
@@ -200,7 +201,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         )}
         <BigButton size="lg" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={onWorkshop}>
           <Hammer size={28} aria-hidden />
-          {t('reward.goWorkshop')}
+          {canMake ? t('reward.canMake', { name: canMake }) : t('reward.goWorkshop')}
         </BigButton>
         {next && (
           <BigButton variant="sage" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={next.onClick}>

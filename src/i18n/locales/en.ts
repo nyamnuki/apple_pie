@@ -1182,6 +1182,7 @@ export const en = {
     youGot: 'You collected:',
     firstTimeBonus: 'First-time bonus!',
     goWorkshop: 'Make something in the Workshop',
+    canMake: 'Make the {name} in the Workshop!',
     levelUp: 'Challenge level {n}! Next time the numbers get bigger.',
     newRegion: 'A new place opened: {region}!',
     newPet: 'A new friend came to your room: {name}!',
