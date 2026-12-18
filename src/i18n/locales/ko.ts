@@ -1187,6 +1187,7 @@ export const ko: Messages = {
     levelUp: '도전 단계 {n}! 다음에는 더 큰 수로 해 봐요.',
     newRegion: '새로운 곳이 열렸어요: {region}!',
     newPet: '새 친구가 방에 왔어요: {name}!',
+    newOutfit: '루루 옷장에 새 옷: {name}! 스티커 도감에서 입혀 봐요.',
   },
   ledger: {
     title: '보물 상자',

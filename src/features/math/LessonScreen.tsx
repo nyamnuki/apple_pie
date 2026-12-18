@@ -37,6 +37,7 @@ import { spokenPart } from './speech';
 import { nextChallenge } from '../../app/gameState';
 import { nextLesson } from './nextLesson';
 import { newPet, type PetId } from '../pets/pets';
+import { newOutfit, type OutfitId } from '../outfits/outfits';
 import { getLesson, lessonKey } from '../../data/math/lessons';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -102,7 +103,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
   const { play, mathLevel, textSize, leftHand } = useSound();
   const lesson = useMemo(() => lessonForPlay(getLesson(lessonId), playNo, mathLevel, boost, recent), [lessonId, playNo, mathLevel, boost, recent]);
   // 이번에 받은 보상 (보상 화면에 보여준다)
-  const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; regionComplete: boolean; levelUp: number | null; firstTown: boolean } | null>(null);
+  const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; newOutfit: OutfitId | null; regionComplete: boolean; levelUp: number | null; firstTown: boolean } | null>(null);
   const boardRef = useRef<HTMLElement>(null);
 
   // 한 판에 보상은 한 번만 (끝내기 버튼을 빠르게 두 번 눌러도 두 번 지급하지 않는다)
@@ -124,11 +125,12 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     const newRegion = REGIONS.find((r) => !isRegionOpen(r.id, game.completedLessons, game.startRegion) && isRegionOpen(r.id, after, game.startRegion))?.id ?? null;
     const reward = rewardFor(lesson, game);
     const pet = newPet(game.stickers.length, game.stickers.length + (reward.sticker ? 1 : 0));
+    const outfit = newOutfit(game.stickers.length, game.stickers.length + (reward.sticker ? 1 : 0));
     // 이 놀이로 그 마을 놀이를 처음 모두 끝냈는지
     const progress = regionProgress(lesson.region, after);
     const regionComplete = !game.completedLessons.includes(lesson.id) && progress.done === progress.total;
     const boostAfter = nextChallenge({ boost, streak: game.lessonStats[lesson.id]?.streak }, state.wrong.length).boost;
-    setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, regionComplete, levelUp: boostAfter > boost ? boostAfter : null, firstTown: game.completedLessons.length === 0 });
+    setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, newOutfit: outfit?.id ?? null, regionComplete, levelUp: boostAfter > boost ? boostAfter : null, firstTown: game.completedLessons.length === 0 });
     play.reward();
     // 보상과 마을 열림이 겹치지 않게 마을 열림은 0.5초 뒤에
     if (newRegion || regionComplete) later.current.push(window.setTimeout(() => playRef.current.unlock(), 500));
@@ -323,6 +325,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           onSeeMap={onSeeMap}
           onCheck={earned.firstTown && onCheck && !isRegionOpen('moonlightForest', game.completedLessons, game.startRegion) ? onCheck : undefined}
           newPet={earned.newPet}
+          newOutfit={earned.newOutfit}
           completedRegion={earned.regionComplete ? lesson.region : null}
           levelUp={earned.levelUp}
           chain={game.ledger.length > 0 && game.ledger[game.ledger.length - 1].lessonId === lesson.id ? game.ledger[game.ledger.length - 1] : null}

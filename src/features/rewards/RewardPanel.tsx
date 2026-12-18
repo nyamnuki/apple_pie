@@ -16,6 +16,8 @@ import PetArt from '../pets/PetArt';
 import StickerCloseUp from '../stickers/StickerCloseUp';
 import Rosette from '../../components/art/Rosette';
 import { PETS, type PetId } from '../pets/pets';
+import OutfitArt, { OUTFIT_VIEWBOX } from '../outfits/OutfitArt';
+import type { OutfitId } from '../outfits/outfits';
 import type { RegionId, ResourceBundle } from '../../types/resources';
 import ChainAttach from '../ledger/ChainAttach';
 import type { LedgerBlock } from '../ledger/necklace';
@@ -37,6 +39,7 @@ interface Props {
   onSeeMap?: () => void;
   onCheck?: () => void; // 첫 놀이 뒤 짧은 확인
   newPet?: PetId | null; // 이번에 방에 찾아온 친구
+  newOutfit?: OutfitId | null; // 이번 스티커로 루루 옷장에 새로 열린 옷
   completedRegion?: RegionId | null; // 이번에 놀이를 모두 끝낸 마을 (처음일 때만)
   levelUp?: number | null; // 이번 판으로 오른 도전 단계 (1~3). 내려갈 때는 알리지 않는다
   chain?: LedgerBlock | null; // 방금 사슬 끝에 붙인 보물 상자
@@ -49,7 +52,7 @@ interface Props {
 }
 
 // 보상 화면: 받은 재료를 크게 보여주고, 발견한 원리를 다시 짚어 준다. (화려한 효과는 쓰지 않는다)
-export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, canMake, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next, friend }: Props) {
+export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, newOutfit, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, canMake, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next, friend }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const bonusEntries = bundleEntries(bonus);
   const stickerDef = sticker ? getSticker(sticker) : undefined;
@@ -144,6 +147,20 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
               <PetArt id={petDef.id} />
             </svg>
             <span className="text-left text-xl font-bold">{t('reward.newPet', { name: tKey(petDef.nameKey) })}</span>
+          </div>
+        )}
+
+        {/* 새 옷: 루루 옷장에 열린 모자·스카프 (스티커 도감에서 입힌다) */}
+        {newOutfit && (
+          <div role="status" data-new-outfit={newOutfit} className="flex w-full max-w-md animate-rise items-center gap-3 rounded-3xl bg-petal/70 p-3" style={{ animationDelay: '570ms' }}>
+            <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl bg-white shadow-pop-sm">
+              <svg viewBox={OUTFIT_VIEWBOX[newOutfit]} width="58" height="52" aria-hidden="true" className="overflow-visible">
+                <g filter="url(#wc-small)">
+                  <OutfitArt id={newOutfit} />
+                </g>
+              </svg>
+            </span>
+            <span className="text-left text-xl font-bold">{t('reward.newOutfit', { name: tKey(`outfits.${newOutfit}`) })}</span>
           </div>
         )}
 
