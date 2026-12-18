@@ -571,33 +571,490 @@ function cottage(cv: Canvas, x0: number, y0: number, roof: RGB[], lit: boolean) 
   cv.rect(L + 1, y0 + 33, R - 1, y0 + 33, roof[0]);
 }
 
-// 도토리 집 (3×3칸)
+// ===== 큰 건물을 비스듬히(앞 + 위가 조금 보이게) 그리는 도구 =====
+const clamp1 = (v: number) => Math.max(-1, Math.min(1, v));
+
+// 모양 하나를 칠한다: 안쪽이면 color, 바깥과 맞닿은 가장자리면 짙은 테두리
+function shape(cv: Canvas, xa: number, ya: number, xb: number, yb: number, inside: (x: number, y: number) => boolean, color: (x: number, y: number) => RGB | null, outline: RGB | null = C.ink) {
+  for (let y = Math.floor(ya); y <= Math.ceil(yb); y++)
+    for (let x = Math.floor(xa); x <= Math.ceil(xb); x++) {
+      if (!inside(x, y)) continue;
+      if (outline && (!inside(x + 1, y) || !inside(x - 1, y) || !inside(x, y + 1) || !inside(x, y - 1))) {
+        cv.set(x, y, outline);
+        continue;
+      }
+      const c = color(x, y);
+      if (c) cv.set(x, y, c);
+    }
+}
+
+// 밝기(0~n-1, 소수)를 색으로. 경계는 점을 살짝 섞어 부드럽게
+const tone = (shades: RGB[], b: number, x: number, y: number, mix = 0.7) => shades[Math.max(0, Math.min(shades.length - 1, Math.floor(b + (bayer(x, y) - 0.375) * mix)))];
+
+// 원기둥 빛: u 는 왼쪽 끝 -1 ~ 오른쪽 끝 1. 해가 왼쪽 위라 왼쪽 1/3 이 가장 밝고, 오른쪽 끝이 가장 어둡다.
+// 맨 왼쪽 가장자리는 둥글게 돌아가서 한 단계 어둡다.
+function cylLight(u: number, n: number) {
+  const b = (n - 0.2) - (u + 0.45) * (n - 1) * 0.72;
+  return u < -0.82 ? Math.min(b, n - 1.6) : b;
+}
+
+// 도토리 집 (3×3칸): 둥근 몸통 위에 비늘 무늬 모자. 모자 밑 그늘, 오목한 문, 창틀과 창턱
 function acornHouse(cv: Canvas, x0: number, y0: number) {
   const cx = x0 + 48;
-  cv.ellipse(cx + 6, y0 + 92, 38, 6, C.shadow, 0.32);
-  cv.ball(cx, y0 + 60, 36, 32, P('#5A3A22', '#7A5232', '#9C6E44', '#C49060'));
-  // 모자
-  cv.ball(cx, y0 + 34, 42, 22, P('#3E2716', '#5A3A22', '#7A5232', '#9C6E44'));
-  for (let y = y0 + 16; y <= y0 + 52; y++)
-    for (let x = cx - 40; x <= cx + 40; x++) {
-      const dx = (x + 0.5 - cx) / 42;
-      const dy = (y + 0.5 - (y0 + 34)) / 22;
-      if (dx * dx + dy * dy > 0.86) continue;
-      if ((x + y) % 7 === 0 || (x - y + 700) % 7 === 0) cv.set(x, y, C.wood[0]);
+  const body = P('#4A2E1A', '#6A4428', '#8E5E38', '#B07A4C', '#CC9866');
+  const capC = P('#2E1C10', '#4A2E1A', '#6A4426', '#8C6036', '#B0804C', '#CCA068');
+  // 몸통: 공 빛 + 둥글기를 따라 휘는 세로 결
+  const bcy = y0 + 64;
+  const brx = 34;
+  const bry = 26.5;
+  const inBody = (x: number, y: number) => {
+    const dx = (x + 0.5 - cx) / brx;
+    const dy = (y + 0.5 - bcy) / bry;
+    return dx * dx + dy * dy <= 1 && y <= y0 + 90;
+  };
+  shape(cv, cx - brx - 1, bcy - bry - 1, cx + brx + 1, y0 + 91, inBody, (x, y) => {
+    const dx = (x + 0.5 - cx) / brx;
+    const dy = (y + 0.5 - bcy) / bry;
+    const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
+    let b = 1.3 + (-dx * 0.55 - dy * 0.5 + nz * 0.55) * 2.4;
+    const g = (Math.asin(clamp1(dx / Math.sqrt(Math.max(0.05, 1 - dy * dy)))) * 10) / Math.PI;
+    if (Math.abs(g - Math.round(g)) < 0.07) b -= 0.9;
+    if (dy > 0.82) b -= 0.6; // 땅에 닿는 쪽
+    return tone(body, b, x, y);
+  });
+  // 모자 밑 그늘(몸통 위쪽에 고리 모양)
+  const capBot = (x: number) => y0 + 45 + 8 * Math.sqrt(Math.max(0, 1 - ((x + 0.5 - cx) / 44) ** 2));
+  for (let x = cx - brx; x <= cx + brx; x++)
+    for (let k = 0; k < 7; k++) {
+      const y = Math.round(capBot(x)) + k;
+      if (inBody(x, y) && inBody(x + 1, y) && inBody(x - 1, y)) darken(cv, x, y, 0.5 * (1 - k / 7));
     }
-  cv.rect(cx - 2, y0 + 4, cx + 2, y0 + 13, C.wood[1]);
-  cv.rect(cx - 3, y0 + 4, cx - 3, y0 + 13, C.ink);
-  cv.rect(cx + 3, y0 + 4, cx + 3, y0 + 13, C.ink);
-  // 둥근 문과 창
-  cv.ball(cx, y0 + 74, 10, 11, P('#2E1E12', '#3E2716', '#5A3A22', '#7A5232'));
-  cv.rect(cx - 10, y0 + 74, cx + 10, y0 + 88, C.wood[1]);
-  cv.rect(cx - 10, y0 + 74, cx - 10, y0 + 88, C.ink);
-  cv.rect(cx + 10, y0 + 74, cx + 10, y0 + 88, C.ink);
-  cv.set(cx + 6, y0 + 80, C.gold);
-  for (const wx of [cx - 24, cx + 24]) {
-    cv.ball(wx, y0 + 66, 6, 6, P('#C8A040', '#FFE08A', '#FFE08A', '#FFF4C8'));
-    cv.rect(wx - 5, y0 + 66, wx + 5, y0 + 66, C.wood[1]);
-    cv.rect(wx, y0 + 61, wx, y0 + 71, C.wood[1]);
+  // 모자: 위는 둥근 지붕, 아래는 납작한 테(위에서 보여 타원). 테 두께는 짙은 띠
+  const inDome = (x: number, y: number) => {
+    const dx = (x + 0.5 - cx) / 44;
+    const dy = (y + 0.5 - (y0 + 42)) / (y < y0 + 42 ? 27 : 8);
+    return dx * dx + dy * dy <= 1;
+  };
+  const inLip = (x: number, y: number) => {
+    const dx = (x + 0.5 - cx) / 44;
+    const dy = (y + 0.5 - (y0 + 45)) / 8;
+    return dx * dx + dy * dy <= 1;
+  };
+  shape(cv, cx - 45, y0 + 14, cx + 45, y0 + 54, (x, y) => inDome(x, y) || inLip(x, y), (x, y) => {
+    const dx = (x + 0.5 - cx) / 44;
+    if (!inDome(x, y)) return tone(capC, 1.3 - dx * 1.1, x, y, 0); // 테 두께
+    const dy = y < y0 + 42 ? (y + 0.5 - (y0 + 42)) / 27 : 0;
+    const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
+    let b = 1.6 + (-dx * 0.7 - dy * 0.6 + nz * 0.35) * 2.4;
+    if (!inDome(x, y + 1) || !inDome(x, y + 2)) return tone(capC, b + 0.6, x, y, 0); // 테 윗가장자리가 빛을 받음
+    // 비늘: 비스듬한 마름모 격자(9점). 칸마다 아래 오른쪽 선은 어둡고, 왼쪽 위는 반짝
+    const a = ((x - cx) * 0.85 + (y - y0) * 1.5 + 900) % 9;
+    const c = ((cx - x) * 0.85 + (y - y0) * 1.5 + 900) % 9;
+    if (a < 1.2 || c < 1.2) b -= 1.1;
+    else if (a < 2.6 && c < 3.2) b += 0.8;
+    return tone(capC, b, x, y, 0);
+  });
+  // 꼭지: 짧은 원기둥, 윗면이 보임
+  const stemX = (y: number) => cx + 1 + (y0 + 20 - y) * 0.18;
+  shape(cv, cx - 4, y0 + 3, cx + 6, y0 + 21, (x, y) => y >= y0 + 4 && y <= y0 + 20 && Math.abs(x + 0.5 - stemX(y)) <= 3, (x, y) => (y <= y0 + 5 ? C.wood[4] : tone(C.wood, cylLight((x + 0.5 - stemX(y)) / 3, 5), x, y)));
+  // 문: 밝은 문틀 → 오목하게 들어간 문(틀 그늘이 왼쪽 위에 진다) → 돌 디딤판
+  const inArch = (hw: number, top: number) => (x: number, y: number) => {
+    if (y > y0 + 89 || Math.abs(x + 0.5 - cx) > hw) return false;
+    const r = top + hw;
+    return y >= r || (x + 0.5 - cx) ** 2 + (y + 0.5 - r) ** 2 <= hw * hw;
+  };
+  shape(cv, cx - 12, y0 + 64, cx + 12, y0 + 89, inArch(11.5, y0 + 64), (x, y) => tone(C.wood, x < cx - 4 ? 4 : x < cx + 6 ? 3.3 : 2.4, x, y));
+  const door = inArch(8, y0 + 68);
+  shape(cv, cx - 9, y0 + 67, cx + 9, y0 + 89, door, (x, y) => {
+    let c = (x - cx + 9) % 4 === 0 ? C.wood[0] : x < cx ? C.wood[2] : C.wood[1];
+    if (!door(x - 2, y) || !door(x, y - 2)) c = shade(c, 0.62);
+    return c;
+  });
+  cv.rect(cx + 4, y0 + 80, cx + 5, y0 + 81, C.gold);
+  shape(cv, cx - 14, y0 + 86, cx + 14, y0 + 92, (x, y) => ((x + 0.5 - cx) / 14) ** 2 + ((y + 0.5 - (y0 + 89)) / 3) ** 2 <= 1, (x, y) => (y >= y0 + 90 ? C.stone[1] : x < cx - 4 ? C.stone[4] : C.stone[3]));
+  // 둥근 창: 둥근 몸통이라 양옆은 살짝 좁게. 창 안쪽 왼쪽 위에 틀 그늘, 아래에 창턱과 꽃
+  for (const s of [-1, 1]) {
+    const wx = cx + s * 22;
+    const wy = y0 + 62;
+    const rx = 5;
+    shape(cv, wx - rx - 3, wy - 9, wx + rx + 3, wy + 9, (x, y) => ((x + 0.5 - wx) / (rx + 2.2)) ** 2 + ((y + 0.5 - wy) / 8.2) ** 2 <= 1, (x) => (x < wx ? C.wood[4] : C.wood[3]));
+    const glass = (x: number, y: number) => ((x + 0.5 - wx) / rx) ** 2 + ((y + 0.5 - wy) / 6) ** 2 <= 1;
+    shape(cv, wx - rx, wy - 6, wx + rx, wy + 6, glass, (x, y) => {
+      if (x === wx || y === wy) return C.wood[1];
+      if (!glass(x - 1, y - 1) || !glass(x - 2, y)) return rgb('#C89A3A');
+      return y < wy && x < wx ? rgb('#FFF4C8') : rgb('#FFE08A');
+    }, C.wood[0]);
+    cv.rect(wx - 7, wy + 9, wx + 7, wy + 9, C.wood[4]);
+    cv.rect(wx - 7, wy + 10, wx + 7, wy + 10, C.wood[2]);
+    cv.rect(wx - 7, wy + 11, wx + 7, wy + 11, C.ink);
+    for (const [fx, fc] of [
+      [-4, C.flowers[0]],
+      [0, C.flowers[1]],
+      [4, C.flowers[3]],
+    ] as [number, RGB][]) {
+      cv.set(wx + fx, wy + 8, fc);
+      cv.set(wx + fx + 1, wy + 7, shade(fc, 1.15));
+    }
+  }
+}
+
+// 수정 동굴 입구 (3×3칸): 이끼 덮인 바위 언덕(윗면이 보임), 나무 틀 갱도. 굴 안은 벽·천장·바닥이 안쪽으로 좁아진다
+function caveMouth(cv: Canvas, x0: number, y0: number) {
+  const cx = x0 + 48;
+  const stone = P('#34343C', '#4A4A54', '#66666F', '#86868E', '#A8A8AE', '#C8C8CC');
+  const moss = P('#24482A', '#2E5E32', '#3E7A3C', '#58984A', '#7CB45E');
+  const mcy = y0 + 56;
+  const wob = (x: number) => (smooth(x, 0, 7, 41) - 0.5) * 0.14;
+  const inMound = (x: number, y: number) => {
+    if (y > y0 + 90) return false;
+    const dx = (x + 0.5 - cx) / 46;
+    const dy = (y + 0.5 - mcy) / 37;
+    return dx * dx + dy * dy <= 1 + wob(x);
+  };
+  const mossEdge = (x: number) => mcy - 37 * (0.48 - (smooth(x, 3, 6, 9) - 0.5) * 0.3);
+  shape(cv, cx - 48, y0 + 16, cx + 48, y0 + 90, inMound, (x, y) => {
+    const dx = (x + 0.5 - cx) / 46;
+    const dy = (y + 0.5 - mcy) / 37;
+    const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
+    const l = -dx * 0.55 - dy * 0.55 + nz * 0.45;
+    const me = mossEdge(x);
+    const drip = rnd(x, 1, 77) > 0.8 ? 2 + (hash(x, 2, 77) % 4) : 0;
+    if (y < me + drip && (y < me || x % 2 === 0 || drip > 3)) {
+      // 이끼 윗면 (해를 많이 받음)
+      let b = 2.2 + l * 1.8;
+      if (y >= me - 1) b = 0.6; // 이끼 끝 그늘
+      if (rnd(x, y, 13) > 0.9) b += 1;
+      return tone(moss, b, x, y);
+    }
+    let b = 1.6 + l * 2.6;
+    // 바위 켜: 앞으로 볼록하게 휘는 줄
+    const ys = y - y0 - 4 * Math.sqrt(Math.max(0, 1 - dx * dx));
+    if (ys % 7 < 1 && rnd(Math.floor(x / 5), Math.floor(ys / 7), 31) > 0.2) b -= 1.3;
+    else if (ys % 7 < 2) b += 0.5;
+    if (y >= me && y < me + 3) b -= 1 - (y - me) * 0.3; // 이끼 밑 그늘
+    if (y > y0 + 86) b -= 0.7;
+    return tone(stone, b, x, y);
+  });
+  // 언덕 밑 돌덩이
+  cv.ball(cx - 41, y0 + 86, 7, 5, stone.slice(1, 5));
+  cv.ball(cx + 42, y0 + 85, 6, 6, stone.slice(1, 5));
+  cv.ball(cx + 34, y0 + 89, 4, 3, stone.slice(1, 5));
+  // 갱도: 바깥 틀 L~R, T~B, 안쪽(먼) 구멍 L2~R2, T2~B2
+  const L = cx - 15;
+  const R = cx + 15;
+  const T = y0 + 57;
+  const B = y0 + 90;
+  const L2 = cx - 5;
+  const R2 = cx + 7;
+  const T2 = y0 + 64;
+  const B2 = y0 + 78;
+  const wallC = { l: P('#1E1824', '#2A2232', '#362C40'), r: P('#2E2838', '#463E56', '#5E5470'), t: P('#141018', '#1C1622', '#241C2C'), b: P('#241E22', '#3A322E', '#544638') };
+  for (let y = T; y <= B; y++)
+    for (let x = L; x <= R; x++) {
+      if (x >= L2 && x <= R2 && y >= T2 && y <= B2) {
+        cv.set(x, y, rgb('#0C0812'));
+        continue;
+      }
+      const tL = x < L2 ? (x - L) / (L2 - L) : 9;
+      const tR = x > R2 ? (R - x) / (R - R2) : 9;
+      const tT = y < T2 ? (y - T) / (T2 - T) : 9;
+      const tB = y > B2 ? (B - y) / (B - B2) : 9;
+      const t = Math.min(tL, tR, tT, tB);
+      const face = t === tL ? wallC.l : t === tR ? wallC.r : t === tT ? wallC.t : wallC.b;
+      let c = tone(face, 2.4 - t * 2.6, x, y);
+      // 안쪽 버팀목 한 겹 (t ≈ 0.45 에서 고리)
+      if (Math.abs(t - 0.45) < 0.06 && face !== wallC.b) c = C.wood[1];
+      cv.set(x, y, c);
+    }
+  // 굴 안 수정 빛과 레일
+  cv.ellipse(cx + 1, y0 + 73, 6, 4, rgb('#7AC0E8'), 0.22);
+  crystal(cv, cx + 1, y0 + 78, 0.6);
+  for (let y = B2 + 1; y <= B; y++) {
+    const t = (B - y) / (B - B2);
+    const half = 8 - t * 5;
+    const mid = cx + t * 1;
+    if (Math.round((1 - t) ** 2 * 12) % 3 === 0) cv.rect(mid - half - 1, y, mid + half + 1, y, C.wood[1]);
+    cv.set(mid - half, y, C.stone[3]);
+    cv.set(mid + half, y, C.stone[3]);
+  }
+  // 나무 틀: 기둥(앞면 + 왼쪽 빛), 들보(앞면 + 위에서 보이는 윗면)
+  for (const px of [L - 4, R + 1]) {
+    shape(cv, px - 1, T - 1, px + 4, B, (x, y) => x >= px - 1 && x <= px + 4 && y >= T - 1 && y <= B, (x, y) => (x === px ? C.wood[4] : (y + x * 3) % 9 === 0 ? C.wood[1] : C.wood[2]));
+  }
+  shape(cv, L - 8, T - 10, R + 8, T, (x, y) => x >= L - 8 && x <= R + 8 && y >= T - 10 && y <= T, (x, y) => {
+    if (y <= T - 7) return x < cx ? C.wood[4] : C.wood[3]; // 윗면
+    if (y === T - 6) return C.wood[4];
+    return (x * 5 + y) % 11 === 0 ? C.wood[1] : C.wood[2];
+  });
+  cv.rect(L - 7, T - 6, R + 7, T - 6, C.wood[1]);
+  for (const nx of [L - 2, R + 2]) cv.set(nx, T - 3, C.stone[4]);
+  // 들보 밑 그늘(굴 위쪽)
+  for (let x = L; x <= R; x++) for (let k = 0; k < 3; k++) darken(cv, x, T + k, 0.4 - k * 0.12);
+  // 등불
+  cv.rect(L - 1, T + 1, L - 1, T + 3, C.ink);
+  cv.ellipse(L - 1, T + 7, 6, 6, rgb('#FFE08A'), 0.28);
+  cv.ball(L - 1, T + 7, 2.5, 3, P('#C8A040', '#FFE08A', '#FFE08A', '#FFF8D8'));
+  // 수정 무리
+  crystal(cv, cx - 33, y0 + 89, 1.2);
+  crystal(cv, cx + 32, y0 + 87, 1.1);
+  crystal(cv, cx + 12, y0 + 30, 1.1);
+}
+
+// 큰 벌집 (3×3칸): 짚을 감아 올린 층층 벌집. 위층마다 아래층에 그늘, 착륙판이 있는 문
+function beehive(cv: Canvas, x0: number, y0: number) {
+  const cx = x0 + 48;
+  const gold = P('#6E4A0E', '#9A6A14', '#C08A20', '#E0AE34', '#F4CE5E', '#FCE69A');
+  const tiers: [number, number, number][] = [
+    [79, 33, 11],
+    [62, 30, 10],
+    [46, 25, 9.5],
+    [32, 19.5, 8.5],
+    [20, 13.5, 7],
+    [11, 7.5, 5],
+  ];
+  tiers.forEach(([ty, rx, ry], k) => {
+    const cy = y0 + ty;
+    // 이 층이 놓이며 아래층에 지는 그늘
+    if (k > 0)
+      for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+        const bot = cy + ry * Math.sqrt(Math.max(0, 1 - ((x + 0.5 - cx) / rx) ** 2));
+        for (let j = 0; j < 4; j++) darken(cv, x + 1, Math.round(bot) + j, 0.5 - j * 0.12);
+      }
+    const inT = (x: number, y: number) => ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1;
+    shape(cv, cx - rx - 1, cy - ry - 1, cx + rx + 1, cy + ry + 1, inT, (x, y) => {
+      const dx = (x + 0.5 - cx) / rx;
+      const dy = (y + 0.5 - cy) / ry;
+      const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
+      let b = 2.1 + (-dx * 0.95 - dy * 0.7 + nz * 0.2) * 2.5;
+      // 짚 감은 줄: 앞쪽이 아래로 처지는 곡선 두 줄
+      const yc = (y + 0.5 - cy) - ry * 0.25 * Math.sqrt(Math.max(0, 1 - dx * dx));
+      if (Math.abs(yc + ry * 0.25) < 0.6 || Math.abs(yc - ry * 0.45) < 0.6) b -= 1.3;
+      if (Math.abs(yc - ry * 0.1) < 0.6 && (x + Math.round(cy)) % 5 === 0) b -= 1; // 묶은 끈
+      return tone(gold, b, x, y, 0.4);
+    });
+  });
+  // 꼭지 손잡이
+  cv.rect(cx - 1, y0 + 2, cx + 1, y0 + 6, C.wood[2]);
+  cv.rect(cx - 1, y0 + 2, cx - 1, y0 + 6, C.wood[4]);
+  // 문: 어두운 구멍(안쪽 오른벽이 빛을 받음) + 착륙판(윗면이 보임)
+  const doorIn = (x: number, y: number) => {
+    if (y > y0 + 87 || Math.abs(x + 0.5 - cx) > 7) return false;
+    return y >= y0 + 82 || (x + 0.5 - cx) ** 2 + (y + 0.5 - (y0 + 82)) ** 2 <= 49;
+  };
+  shape(cv, cx - 8, y0 + 74, cx + 8, y0 + 88, doorIn, (x, y) => (doorIn(x + 3, y) ? (doorIn(x, y - 3) ? rgb('#1E1208') : rgb('#140C06')) : rgb('#4A3214')), C.wood[0]);
+  shape(cv, cx - 12, y0 + 87, cx + 12, y0 + 91, (x, y) => Math.abs(x + 0.5 - cx) <= 12 && y >= y0 + 87 && y <= y0 + 91, (x, y) => (y <= y0 + 88 ? (x < cx ? C.wood[4] : C.wood[3]) : C.wood[2]));
+  // 벌: 몸 아래 땅(벌집 위)에 작은 그림자
+  for (const [bx, by] of [
+    [cx + 30, y0 + 18],
+    [cx - 35, y0 + 38],
+    [cx + 14, y0 + 84],
+  ]) {
+    darken(cv, bx + 2, by + 7, 0.4);
+    darken(cv, bx + 3, by + 7, 0.4);
+    cv.ellipse(bx - 2, by - 2, 2, 1.5, rgb('#EAF6FD'));
+    cv.ellipse(bx + 2, by - 2, 2, 1.5, rgb('#EAF6FD'));
+    cv.ball(bx, by, 2.6, 2, P('#4E3A22', '#F2C030', '#F2C030', '#FFF0A4'));
+  }
+  for (const sx of [x0 + 6, x0 + 88]) sunflower(cv, sx, y0 + 86);
+}
+
+// 풍차 (3×3칸): 둥근 탑(왼쪽 밝고 오른쪽 어두운 원기둥), 돌 받침, 고깔 지붕, 탑 위로 그림자를 드리우는 날개
+function windmill(cv: Canvas, x0: number, y0: number) {
+  const cx = x0 + 48;
+  const wall = P('#9C8E7A', '#B9AA94', '#D8CCB8', '#EDE4D4', '#FAF5EA');
+  const roofC = P('#5E1C16', '#7E2820', '#B13E30', '#D85A48', '#F08A76');
+  const stone = [C.stone[0], C.stone[1], C.stone[2], C.stone[3], C.stone[4]];
+  const hwAt = (y: number) => 12 + (y - (y0 + 34)) * 0.13;
+  const towerBot = (x: number) => y0 + 84 + 2.5 * Math.sqrt(Math.max(0, 1 - ((x + 0.5 - cx) / 18.5) ** 2));
+  const inTower = (x: number, y: number) => y >= y0 + 30 && Math.abs(x + 0.5 - cx) <= hwAt(y) && y <= towerBot(x);
+  // 돌 받침: 윗면(타원) + 옆면 띠
+  const inPlTop = (x: number, y: number) => ((x + 0.5 - cx) / 22) ** 2 + ((y + 0.5 - (y0 + 84)) / 4) ** 2 <= 1;
+  const inPl = (x: number, y: number) => inPlTop(x, y) || (Math.abs(x + 0.5 - cx) <= 22 && y >= y0 + 84 && y <= Math.min(y0 + 90, y0 + 87 + 4 * Math.sqrt(Math.max(0, 1 - ((x + 0.5 - cx) / 22) ** 2))));
+  shape(cv, cx - 23, y0 + 79, cx + 23, y0 + 91, inPl, (x, y) => {
+    const u = (x + 0.5 - cx) / 22;
+    if (inPlTop(x, y)) return tone(stone, 3.6 - u * 1.2, x, y);
+    const row = Math.floor((y - y0) / 3);
+    if ((y - y0) % 3 === 0 || (x + row * 4) % 8 === 0) return stone[0];
+    return tone(stone, 2.6 - (u + 0.4) * 1.4, x, y);
+  });
+  // 탑
+  shape(cv, cx - 20, y0 + 30, cx + 20, y0 + 88, inTower, (x, y) => {
+    const u = (x + 0.5 - cx) / hwAt(y);
+    let b = cylLight(u, 5);
+    const yc = y - y0 - 2.5 * Math.sqrt(Math.max(0, 1 - u * u));
+    if (Math.floor(yc) % 9 === 0 && x % 2 === 0) b -= 0.8; // 회벽 줄
+    if (rnd(x, y, 19) > 0.93) b -= 0.7;
+    return tone(wall, b, x, y);
+  });
+  // 처마 밑 그늘
+  for (let x = cx - 18; x <= cx + 18; x++) {
+    const eave = y0 + 34 + 5 * Math.sqrt(Math.max(0, 1 - ((x + 0.5 - cx) / 18) ** 2));
+    for (let k = 1; k <= 6; k++) if (inTower(x, Math.round(eave) + k)) darken(cv, x, Math.round(eave) + k, 0.55 - k * 0.08);
+  }
+  // 문(아치, 오목) + 디딤돌
+  const door = (x: number, y: number) => Math.abs(x + 0.5 - cx) <= 6 && y <= towerBot(x) - 1 && (y >= y0 + 75 || (x + 0.5 - cx) ** 2 + (y + 0.5 - (y0 + 75)) ** 2 <= 36);
+  const frame = (x: number, y: number) => Math.abs(x + 0.5 - cx) <= 8 && y <= towerBot(x) - 1 && (y >= y0 + 75 || (x + 0.5 - cx) ** 2 + (y + 0.5 - (y0 + 75)) ** 2 <= 64);
+  shape(cv, cx - 9, y0 + 66, cx + 9, y0 + 87, frame, (x) => (x < cx ? C.wood[3] : C.wood[2]));
+  shape(cv, cx - 7, y0 + 68, cx + 7, y0 + 87, door, (x, y) => {
+    let c = (x - cx + 7) % 4 === 0 ? C.wood[0] : C.wood[1];
+    if (!door(x - 2, y) || !door(x, y - 2)) c = shade(c, 0.62);
+    return c;
+  });
+  cv.set(cx + 3, y0 + 80, C.gold);
+  shape(cv, cx - 10, y0 + 86, cx + 10, y0 + 91, (x, y) => ((x + 0.5 - cx) / 10) ** 2 + ((y + 0.5 - (y0 + 88.5)) / 2.6) ** 2 <= 1, (_x, y) => (y >= y0 + 90 ? C.stone[1] : C.stone[4]));
+  // 창: 아치 창 + 창턱(윗면)
+  const win = (x: number, y: number) => Math.abs(x + 0.5 - (cx - 3)) <= 3.5 && y <= y0 + 62 && (y >= y0 + 55 || (x + 0.5 - (cx - 3)) ** 2 + (y + 0.5 - (y0 + 55)) ** 2 <= 12.25);
+  shape(cv, cx - 8, y0 + 50, cx + 2, y0 + 63, win, (x, y) => (!win(x - 1, y) || !win(x, y - 1) ? rgb('#4E7890') : (x + y) % 5 === 0 ? rgb('#E8F6FF') : rgb('#9ED0E8')));
+  cv.rect(cx - 8, y0 + 63, cx + 2, y0 + 63, C.wood[4]);
+  cv.rect(cx - 8, y0 + 64, cx + 2, y0 + 64, C.wood[1]);
+  // 고깔 지붕: 위 끝(apex)에서 처마 타원까지. 처마 두께는 짙은 띠
+  const ax = cx + 1;
+  const ay = y0 + 6;
+  const ey = y0 + 33;
+  const inCone = (x: number, y: number) => {
+    const dx = x + 0.5 - cx;
+    if (y >= ay && y <= ey && Math.abs(x + 0.5 - (ax + (cx - ax) * ((y - ay) / (ey - ay)))) <= 19 * ((y - ay) / (ey - ay))) return true;
+    return (dx / 19) ** 2 + ((y + 0.5 - ey) / 5) ** 2 <= 1;
+  };
+  const inRim = (x: number, y: number) => ((x + 0.5 - cx) / 19) ** 2 + ((y + 0.5 - (ey + 2)) / 5) ** 2 <= 1;
+  shape(cv, cx - 20, ay - 1, cx + 20, ey + 8, (x, y) => inCone(x, y) || inRim(x, y), (x, y) => {
+    if (!inCone(x, y)) return tone(roofC, 1.2 - (x + 0.5 - cx) / 19, x, y);
+    const hw = y <= ey ? Math.max(1, 19 * ((y - ay) / (ey - ay))) : 19;
+    const u = clamp1((x + 0.5 - cx) / hw);
+    let b = cylLight(u, 5);
+    const yy = y - ay + 5 * Math.sqrt(Math.max(0, 1 - u * u)) * Math.min(1, (y - ay) / (ey - ay));
+    if (Math.floor(yy) % 4 === 0) b -= 1; // 기와 줄
+    return tone(roofC, b, x, y);
+  });
+  cv.ball(ax, ay - 1, 2.5, 2.5, [C.goldDark, C.goldDark, C.gold, rgb('#FFF4C8')]);
+  // 날개: 탑과 지붕 위로 그림자를 먼저 드리우고, 그 위에 날개
+  const hub = { x: cx, y: y0 + 42 };
+  const blade: [number, number, RGB][] = [];
+  for (let q = 0; q < 4; q++) {
+    const ang = ((30 + q * 90) * Math.PI) / 180;
+    const d = [Math.cos(ang), Math.sin(ang)];
+    const n = [-d[1], d[0]];
+    for (let k = 4; k <= 40; k += 0.5) {
+      const sx = hub.x + d[0] * k;
+      const sy = hub.y + d[1] * k;
+      blade.push([sx, sy, C.wood[1]]);
+      if (k >= 11)
+        for (let s = 1; s <= 7; s += 0.5) {
+          const edge = s >= 6.5 || k >= 39.5 || Math.abs(k - 11) < 0.5;
+          const lat = Math.abs((k % 5) - 2.5) < 0.4 || Math.abs(s - 3.5) < 0.3;
+          blade.push([sx + n[0] * s, sy + n[1] * s, edge ? C.wood[1] : lat ? C.wood[3] : s < 3.5 ? C.plaster[3] : C.plaster[2]]);
+        }
+    }
+  }
+  const seen = new Set<number>();
+  for (const [x, y] of blade) {
+    const sx = Math.round(x) + 3;
+    const sy = Math.round(y) + 4;
+    const key = sy * 4096 + sx;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (inTower(sx, sy) || inCone(sx, sy)) darken(cv, sx, sy, 0.5);
+  }
+  for (const [x, y, c] of blade) cv.set(x, y, c);
+  // 날개 축 상자 (앞으로 튀어나옴: 윗면 밝음)
+  cv.rect(hub.x - 3, hub.y - 4, hub.x + 3, hub.y + 3, C.wood[2]);
+  cv.rect(hub.x - 3, hub.y - 4, hub.x + 3, hub.y - 3, C.wood[4]);
+  cv.rect(hub.x - 4, hub.y - 5, hub.x + 4, hub.y - 5, C.ink);
+  cv.rect(hub.x - 4, hub.y + 4, hub.x + 4, hub.y + 4, C.ink);
+  cv.rect(hub.x - 4, hub.y - 4, hub.x - 4, hub.y + 3, C.ink);
+  cv.rect(hub.x + 4, hub.y - 4, hub.x + 4, hub.y + 3, C.ink);
+  cv.ball(hub.x, hub.y, 2.2, 2.2, [C.goldDark, C.goldDark, C.gold, rgb('#FFF4C8')]);
+}
+
+// 빨간 헛간 (3×3칸): 꺾인 지붕(감브렐)의 앞 박공 + 뒤로 이어지는 지붕 윗면. 왼쪽 비탈은 밝고 오른쪽은 어둡다
+function barn(cv: Canvas, x0: number, y0: number) {
+  const cx = x0 + 48;
+  const D = 22; // 지붕이 뒤로 이어지는 깊이 (화면에서는 위로)
+  const slate = P('#3A3A44', '#52525C', '#6E6E78', '#8E8E96', '#B0B0B6', '#D0D0D4');
+  // 앞 박공 지붕선: 용마루 y0+30, 꺾임 (±26, y0+38), 처마 (±37, y0+54)
+  const front = (x: number) => {
+    const a = Math.abs(x + 0.5 - cx);
+    return a <= 26 ? y0 + 30 + (8 * a) / 26 : y0 + 38 + (16 * (a - 26)) / 11;
+  };
+  const inRoof = (x: number, y: number) => Math.abs(x + 0.5 - cx) <= 37 && y <= front(x) + 2 && y >= front(x) - D;
+  shape(cv, cx - 38, y0 + 6, cx + 38, y0 + 57, inRoof, (x, y) => {
+    const dx = x + 0.5 - cx;
+    const a = Math.abs(dx);
+    if (y >= front(x)) return C.cream; // 앞 박공 흰 테
+    // 면마다 밝기: 왼쪽 가파른 면 > 왼쪽 완만한 면 > 오른쪽 완만한 면 > 오른쪽 가파른 면
+    let b = dx < 0 ? (a > 26 ? 3.3 : 3.9) : a > 26 ? 1.2 : 2.5;
+    if (a < 1) b = 4.6; // 용마루
+    if (Math.abs(a - 26) < 0.8) b = dx < 0 ? 4.4 : 1.4; // 꺾인 곳
+    // 너와: 용마루와 나란한 세로 줄 + 엇갈린 끊김
+    const col = Math.floor(a / 4);
+    if (a % 4 < 1 && a > 2) b -= 0.9;
+    else if ((y + col * 3) % 6 === 0) b -= 0.6;
+    // 뒤쪽 끝은 살짝 어둡게 (멀리)
+    if (y < front(x) - D + 2) b -= 0.6;
+    return tone(slate, b, x, y, 0);
+  });
+  // 벽 (앞 박공 포함): 붉은 세로 널, 왼쪽 밝게
+  const inWall = (x: number, y: number) => Math.abs(x + 0.5 - cx) <= 34 && y > front(x) + 2 && y <= y0 + 90;
+  shape(cv, cx - 35, y0 + 30, cx + 35, y0 + 90, inWall, (x, y) => {
+    const u = (x + 0.5 - cx) / 34;
+    if (y >= y0 + 87) return (x + Math.floor((y - y0) / 2) * 3) % 6 === 0 ? C.stone[0] : C.stone[2]; // 돌 밑단
+    if ((x - cx + 34) % 5 === 0) return C.red[0];
+    return u < -0.55 ? C.red[3] : u < 0.45 ? C.red[2] : C.red[1];
+  });
+  // 처마 밑 그늘
+  for (let x = cx - 34; x <= cx + 34; x++) for (let k = 0; k < 3; k++) if (inWall(x, Math.round(front(x)) + 3 + k)) darken(cv, x, Math.round(front(x)) + 3 + k, 0.45 - k * 0.13);
+  // 건초 올리는 들보 (앞으로 튀어나옴) + 줄
+  cv.rect(cx - 2, y0 + 33, cx + 2, y0 + 37, C.wood[2]);
+  cv.rect(cx - 2, y0 + 33, cx + 2, y0 + 33, C.wood[4]);
+  cv.rect(cx - 3, y0 + 32, cx + 3, y0 + 32, C.ink);
+  cv.rect(cx - 3, y0 + 38, cx + 3, y0 + 38, C.ink);
+  // 다락 문: 흰 틀, 오목한 안(왼쪽 위 그늘), 건초
+  cv.rect(cx - 8, y0 + 40, cx + 8, y0 + 53, C.cream);
+  cv.rect(cx - 9, y0 + 39, cx + 9, y0 + 39, C.ink);
+  cv.rect(cx - 9, y0 + 54, cx + 9, y0 + 54, C.ink);
+  cv.rect(cx - 9, y0 + 40, cx - 9, y0 + 53, C.ink);
+  cv.rect(cx + 9, y0 + 40, cx + 9, y0 + 53, C.ink);
+  cv.rect(cx - 6, y0 + 42, cx + 6, y0 + 51, C.straw[3]);
+  cv.rect(cx - 6, y0 + 42, cx + 6, y0 + 43, C.straw[1]);
+  cv.rect(cx - 6, y0 + 42, cx - 5, y0 + 51, C.straw[1]);
+  for (let k = 0; k < 13; k++) {
+    cv.set(cx - 6 + k, y0 + 51 - (k % 3), C.straw[5]);
+    cv.set(cx - 6 + k, y0 + 47 - ((k * 2) % 3), C.straw[4]);
+  }
+  cv.rect(cx, y0 + 38, cx, y0 + 41, C.wood[0]);
+  // 큰 문 두 짝 (X 무늬), 문 안쪽 위·왼쪽 그늘, 밑으로 삐져나온 건초
+  cv.rect(cx - 17, y0 + 60, cx + 17, y0 + 89, C.cream);
+  cv.rect(cx - 18, y0 + 59, cx + 18, y0 + 59, C.ink);
+  cv.rect(cx - 18, y0 + 60, cx - 18, y0 + 89, C.ink);
+  cv.rect(cx + 18, y0 + 60, cx + 18, y0 + 89, C.ink);
+  for (const s of [-1, 1]) {
+    const xa = s < 0 ? cx - 15 : cx + 2;
+    const xb = s < 0 ? cx - 2 : cx + 15;
+    for (let y = y0 + 62; y <= y0 + 88; y++)
+      for (let x = xa; x <= xb; x++) {
+        const fx = (x - xa) / (xb - xa);
+        const fy = (y - y0 - 62) / 26;
+        const onX = Math.abs(fx - fy) < 0.06 || Math.abs(fx - (1 - fy)) < 0.06;
+        let c = onX ? C.cream : (x - xa) % 4 === 0 ? C.red[0] : s < 0 ? C.red[2] : C.red[1];
+        if (y < y0 + 64 || (s < 0 && x < xa + 2)) c = shade(c, 0.66);
+        cv.set(x, y, c);
+      }
+  }
+  cv.rect(cx - 1, y0 + 60, cx + 1, y0 + 89, C.cream);
+  cv.set(cx - 3, y0 + 76, C.stone[1]);
+  cv.set(cx + 3, y0 + 76, C.stone[1]);
+  for (let k = 0; k < 16; k++) if (k % 3 !== 1) cv.set(cx - 12 + k * 1.6, y0 + 89 - (k % 2), C.straw[4]);
+  // 사과 바구니: 위에서 보이는 둥근 테 안에 사과, 옆면은 엮은 짚
+  for (const bx of [cx - 42, cx + 41]) {
+    shape(cv, bx - 7, y0 + 80, bx + 7, y0 + 91, (x, y) => Math.abs(x + 0.5 - bx) <= 6.5 && y >= y0 + 83 && y <= y0 + 90 + (Math.abs(x + 0.5 - bx) < 5 ? 1 : 0), (x, y) => ((x + y) % 3 === 0 ? C.straw[1] : x < bx ? C.straw[3] : C.straw[2]));
+    cv.ellipse(bx, y0 + 83, 6.5, 2.5, C.straw[4]);
+    cv.ellipse(bx, y0 + 83, 5, 1.6, C.wood[0]);
+    for (const [ax, ay] of [
+      [-3, 81.5],
+      [1, 81],
+      [4, 82],
+      [-1, 79.5],
+    ]) cv.ball(bx + ax, y0 + ay, 2.2, 2.2, [C.red[0], C.red[1], C.red[2], C.red[3]], C.ink);
   }
 }
 
@@ -636,116 +1093,8 @@ function mushroomHouse(cv: Canvas, x0: number, y0: number) {
   cv.ball(cx, y0 + 62, 4, 4, P('#C8A040', '#FFE08A', '#FFE08A', '#FFF8D8'));
 }
 
-// 수정 동굴 입구 (3×3칸): 바위 언덕, 검은 굴, 수정 무리
-function caveMouth(cv: Canvas, x0: number, y0: number) {
-  const cx = x0 + 48;
-  cv.ellipse(cx + 4, y0 + 92, 46, 6, C.shadow, 0.35);
-  const hills: [number, number, number, number][] = [
-    [cx - 18, y0 + 56, 30, 34],
-    [cx + 18, y0 + 52, 32, 38],
-    [cx, y0 + 40, 30, 30],
-  ];
-  // 테두리는 바깥에만: 먼저 테두리 있는 공, 그 위에 한 점 작은 테두리 없는 공
-  for (const [x, y, rx, ry] of hills) cv.ball(x, y, rx, ry, C.stone.slice(1));
-  for (const [x, y, rx, ry] of hills) cv.ball(x, y, rx - 1, ry - 1, C.stone.slice(1), null);
-  // 바위 결
-  for (let k = 0; k < 40; k++) {
-    const x = x0 + 14 + (hash(k, 3, 5) % 70);
-    const y = y0 + 16 + (hash(k, 4, 5) % 70);
-    cv.rect(x, y, x + 3, y, C.stone[1]);
-  }
-  // 굴
-  for (let y = y0 + 52; y <= y0 + 90; y++) {
-    const t = (y - y0 - 52) / 38;
-    const hw = Math.round(16 * Math.sqrt(Math.min(1, t * 2.4)) + 4);
-    for (let x = cx - hw; x <= cx + hw; x++) cv.set(x, y, x === cx - hw || x === cx + hw ? C.ink : rgb(t < 0.3 ? '#1E1A28' : '#140E1A'));
-  }
-  // 굴 안 수정 빛
-  cv.ellipse(cx, y0 + 82, 10, 5, rgb('#9AD8F0'), 0.35);
-  crystal(cv, cx - 30, y0 + 90, 1.6);
-  crystal(cv, cx + 32, y0 + 88, 1.4);
-  crystal(cv, cx + 10, y0 + 30, 1.2);
-  // 나무 기둥 받침
-  cv.rect(cx - 22, y0 + 52, cx - 19, y0 + 90, C.wood[2]);
-  cv.rect(cx + 19, y0 + 52, cx + 22, y0 + 90, C.wood[2]);
-  cv.rect(cx - 22, y0 + 50, cx + 22, y0 + 53, C.wood[3]);
-  cv.rect(cx - 22, y0 + 50, cx + 22, y0 + 50, C.ink);
-  // 등불
-  cv.ellipse(cx - 20, y0 + 58, 6, 6, rgb('#FFE08A'), 0.3);
-  cv.ball(cx - 20, y0 + 58, 2.5, 3, P('#C8A040', '#FFE08A', '#FFE08A', '#FFF8D8'));
-}
 
-// 큰 벌집 (3×3칸): 층층이 쌓인 둥근 집, 해바라기
-function beehive(cv: Canvas, x0: number, y0: number) {
-  const cx = x0 + 48;
-  cv.ellipse(cx + 6, y0 + 92, 34, 5, C.shadow, 0.32);
-  const gold = P('#9A6A12', '#C8901E', '#E8B436', '#F8D468');
-  const tiers = [
-    [76, 32, 15],
-    [56, 30, 13],
-    [37, 25, 12],
-    [20, 17, 10],
-  ];
-  for (const [y, rx, ry] of tiers) cv.ball(cx, y0 + y, rx, ry, gold);
-  cv.rect(cx - 2, y0 + 4, cx + 1, y0 + 10, C.wood[1]);
-  // 문과 작은 벌
-  cv.ball(cx, y0 + 80, 8, 9, P('#2E1E12', '#3E2716', '#5A3A22', '#5A3A22'));
-  cv.rect(cx - 8, y0 + 80, cx + 8, y0 + 90, rgb('#3E2716'));
-  for (const [bx, by] of [
-    [cx + 30, y0 + 20],
-    [cx - 34, y0 + 36],
-  ]) {
-    cv.ellipse(bx - 2, by - 2, 2, 1.5, rgb('#EAF6FD'));
-    cv.ellipse(bx + 2, by - 2, 2, 1.5, rgb('#EAF6FD'));
-    cv.ball(bx, by, 2.6, 2, P('#4E3A22', '#F2C030', '#F2C030', '#FFF0A4'));
-  }
-  for (const sx of [x0 + 6, x0 + 88]) sunflower(cv, sx, y0 + 86);
-}
 
-// 풍차 (3×3칸)
-function windmill(cv: Canvas, x0: number, y0: number) {
-  const cx = x0 + 48;
-  cv.ellipse(cx + 6, y0 + 92, 26, 5, C.shadow, 0.32);
-  for (let y = y0 + 30; y <= y0 + 90; y++) {
-    const hw = 12 + Math.round((y - y0 - 30) * 0.13);
-    for (let x = cx - hw; x <= cx + hw; x++) {
-      const edgePx = x === cx - hw || x === cx + hw;
-      cv.set(x, y, edgePx ? C.ink : x < cx - hw / 3 ? C.plaster[3] : x > cx + hw / 3 ? C.plaster[1] : C.plaster[2]);
-    }
-  }
-  cv.rect(cx - 20, y0 + 90, cx + 20, y0 + 90, C.ink);
-  // 지붕
-  for (let y = y0 + 16; y <= y0 + 31; y++) {
-    const hw = Math.round((y - y0 - 16) * 0.95) + 2;
-    for (let x = cx - hw; x <= cx + hw; x++) cv.set(x, y, x === cx - hw || x === cx + hw || y === y0 + 31 ? C.ink : x < cx ? C.red[2] : C.red[1]);
-  }
-  // 문, 창
-  cv.rect(cx - 5, y0 + 74, cx + 5, y0 + 89, C.wood[1]);
-  cv.rect(cx - 6, y0 + 74, cx - 6, y0 + 89, C.ink);
-  cv.rect(cx + 6, y0 + 74, cx + 6, y0 + 89, C.ink);
-  cv.rect(cx - 4, y0 + 48, cx + 3, y0 + 56, C.ink);
-  cv.rect(cx - 3, y0 + 49, cx + 2, y0 + 55, rgb('#9ED0E8'));
-  // 날개 (X 모양 네 장)
-  const hub = { x: cx, y: y0 + 34 };
-  for (const [dx, dy] of [
-    [1, 1],
-    [-1, 1],
-    [1, -1],
-    [-1, -1],
-  ]) {
-    for (let k = 4; k < 42; k++) {
-      const x = hub.x + dx * k * 0.72;
-      const y = hub.y + dy * k * 0.72;
-      cv.set(x, y, C.wood[1]);
-      cv.set(x + 1, y, C.wood[1]);
-      if (k > 10) {
-        // 돛천
-        for (let s = 1; s <= 6; s++) cv.set(x - dy * s * 0.7, y + dx * s * 0.7, s === 6 || k === 41 ? C.wood[1] : (k + s) % 4 === 0 ? C.paper[0] : C.plaster[3]);
-      }
-    }
-  }
-  cv.ball(hub.x, hub.y, 3, 3, C.wood.slice(1, 5));
-}
 
 // 연못과 무지개 다리 (3×3칸)
 function pond(cv: Canvas, x0: number, y0: number) {
@@ -794,44 +1143,10 @@ function pond(cv: Canvas, x0: number, y0: number) {
   }
 }
 
-// 빨간 헛간 (3×3칸)
-function barn(cv: Canvas, x0: number, y0: number) {
-  const cx = x0 + 48;
-  cv.ellipse(cx + 6, y0 + 92, 40, 5, C.shadow, 0.32);
-  for (let y = y0 + 36; y <= y0 + 90; y++)
-    for (let x = cx - 36; x <= cx + 36; x++) {
-      const edgePx = x === cx - 36 || x === cx + 36 || y === y0 + 90;
-      cv.set(x, y, edgePx ? C.ink : (x - cx + 36) % 6 === 0 ? C.red[0] : x < cx - 20 ? C.red[2] : C.red[1]);
-    }
-  // 지붕 (꺾인 지붕)
-  for (let y = y0 + 8; y <= y0 + 37; y++) {
-    const t = (y - y0 - 8) / 29;
-    const hw = Math.round(t < 0.5 ? 14 + t * 2 * 22 : 36 + (t - 0.5) * 2 * 4);
-    for (let x = cx - hw; x <= cx + hw; x++) cv.set(x, y, x === cx - hw || x === cx + hw || y === y0 + 8 ? C.ink : (y - y0) % 4 === 0 ? C.stone[1] : x < cx ? C.stone[3] : C.stone[2]);
-  }
-  // 큰 문 (X 무늬)
-  cv.rect(cx - 16, y0 + 58, cx + 16, y0 + 89, C.cream);
-  cv.rect(cx - 13, y0 + 61, cx + 13, y0 + 86, C.red[1]);
-  for (let k = 0; k <= 25; k++) {
-    cv.rect(cx - 13 + k, y0 + 61 + k, cx - 12 + k, y0 + 61 + k, C.cream);
-    cv.rect(cx + 12 - k, y0 + 61 + k, cx + 13 - k, y0 + 61 + k, C.cream);
-  }
-  cv.rect(cx - 1, y0 + 58, cx, y0 + 89, C.cream);
-  // 다락 창과 건초
-  cv.rect(cx - 7, y0 + 40, cx + 6, y0 + 50, C.ink);
-  cv.rect(cx - 6, y0 + 41, cx + 5, y0 + 49, C.straw[4]);
-  for (let k = 0; k < 10; k++) cv.set(cx - 6 + k, y0 + 49 - (k % 3), C.straw[5]);
-  // 사과 바구니
-  for (const bx of [cx - 42, cx + 42]) {
-    cv.rect(bx - 6, y0 + 84, bx + 6, y0 + 90, C.wood[3]);
-    cv.rect(bx - 6, y0 + 84, bx + 6, y0 + 84, C.ink);
-    for (let k = -1; k <= 1; k++) cv.ball(bx + k * 4, y0 + 82, 2.2, 2.2, [C.red[0], C.red[1], C.red[2], C.red[3]], C.ink);
-  }
-}
 
 const LANDMARKS = [acornHouse, mushroomHouse, caveMouth, beehive, windmill, pond, barn];
 // 큰 건물 그림자: 가운데에서 왼쪽 끝, 오른쪽 끝, 높이 (연못은 땅에 붙어 그림자 없음)
-const LANDMARK_SHADOW: ([number, number, number] | null)[] = [[-36, 36, 72], [-44, 44, 62], [-46, 48, 62], [-32, 32, 82], [-20, 20, 74], null, [-36, 36, 84]];
+const LANDMARK_SHADOW: ([number, number, number] | null)[] = [[-36, 36, 76], [-44, 44, 62], [-46, 46, 66], [-33, 33, 84], [-20, 20, 80], null, [-37, 37, 80]];
 const isPine = (pal: Biome, seed: number) => pal.deco === 'crystal' || (pal.deco === 'breeze' && seed % 3 === 0);
 
 // 간식 가판대 (2×2칸): 줄무늬 차양, 간식 진열대, 간판
