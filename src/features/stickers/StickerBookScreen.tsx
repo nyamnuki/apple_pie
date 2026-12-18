@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDailyRead } from '../../services/speech/useDailyRead';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
@@ -13,6 +13,7 @@ import Closet from '../outfits/Closet';
 import Rosette from '../../components/art/Rosette';
 import StickerCloseUp from './StickerCloseUp';
 import GrowthMap from './GrowthMap';
+import { markStickersSeen, unseenStickers } from './newStickers';
 
 // 스티커 도감: 마을마다 6칸. 모은 스티커는 그림과 이름, 아직 없는 칸은 점선 테두리와 '?' (색만으로 구분하지 않음)
 export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
@@ -20,6 +21,9 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
   const { game } = useGame();
   const owned = new Set(game.stickers);
   const goal = nextPetGoal(owned.size);
+  // 새로 받은 스티커: 이번에 도감을 보는 동안은 '새로'를 붙여 두고, 연 순간 다 본 것으로 적는다 (다음에 열면 사라진다)
+  const [fresh] = useState(() => new Set(unseenStickers(game.stickers)));
+  useEffect(() => markStickersSeen(game.stickers), [game.stickers]);
   useDailyRead('stickers', [t('stickers.title')]);
   // 크게 보기: 모은 스티커(도감 순서) 중 몇 번째인지. 닫으면 그 스티커 버튼으로 초점을 돌린다
   const ownedList = STICKERS.filter((s) => owned.has(s.id));
@@ -65,24 +69,31 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
               <ul className="grid grid-cols-3 gap-3">
                 {list.map((s) => {
                   const has = owned.has(s.id);
+                  const isNew = has && fresh.has(s.id);
                   return (
                     <li
                       key={s.id}
                       data-sticker={s.id}
                       data-owned={has}
+                      data-new-sticker={isNew || undefined}
                       aria-label={has ? tKey(s.nameKey) : t('stickers.missing')}
-                      className={`flex aspect-square flex-col items-center justify-center gap-1 rounded-3xl p-1 text-center ${has ? 'rotate-[-2deg] bg-white shadow-pop-sm ring-4 ring-white' : 'border-4 border-dashed border-bark/25'}`}
+                      className={`relative flex aspect-square flex-col items-center justify-center gap-1 rounded-3xl p-1 text-center ${has ? 'rotate-[-2deg] bg-white shadow-pop-sm ring-4 ring-white' : 'border-4 border-dashed border-bark/25'}`}
                     >
                       {has ? (
                         // 누르면 크게 보기
                         <button
                           type="button"
-                          aria-label={t('stickers.look', { name: tKey(s.nameKey) })}
+                          aria-label={t(isNew ? 'stickers.lookNew' : 'stickers.look', { name: tKey(s.nameKey) })}
                           onClick={() => setOpen(ownedList.findIndex((o) => o.id === s.id))}
                           className="flex h-full w-full flex-col items-center justify-center gap-1 rounded-3xl"
                         >
                           <AssetIcon path={s.art} emoji={stickerEmoji(s.art)} size={56} />
                           <span className="text-sm font-semibold leading-tight">{tKey(s.nameKey)}</span>
+                          {isNew && (
+                            <span aria-hidden="true" className="absolute -right-2 -top-2 rotate-6 rounded-full border-2 border-cream bg-coral px-2 py-0.5 text-sm font-bold leading-none text-bark shadow-pop-sm">
+                              {t('stickers.new')}
+                            </span>
+                          )}
                         </button>
                       ) : (
                         <span aria-hidden="true" className="text-3xl font-bold text-bark/40">
