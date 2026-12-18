@@ -25,3 +25,19 @@ export function skippedLessons(completed: readonly LessonId[]): MathLesson[] {
     .sort((a, b) => order.indexOf(a.region) - order.indexOf(b.region))
     .slice(0, 3);
 }
+
+// 어른 설정 '수의 크기' 아래 한 줄 제안: 최근 2주에 끝낸 놀이로 본다 (여러 놀이를 고루, 6판 이상일 때만).
+// 보통에서 열에 여덟 판 넘게 한 번에 맞히고 힌트를 거의 안 보면 '어려움'을, 어려움에서 힌트가 많거나 한 번에 맞히는 판이 드물면 '보통'을.
+// 놀이 안에서도 판마다 수가 조금씩 커지고 작아지지만(도전 단계), 놀이 전체의 수 크기는 어른이 고른다. 바꾸지 않고 알려만 준다.
+export type LevelSuggestion = 'harder' | 'easier' | null;
+export function levelSuggestion(stats: Partial<Record<LessonId, LessonStats>>, level: 'normal' | 'hard', now: Date = new Date()): LevelSuggestion {
+  const since = now.getTime() - 14 * 24 * 60 * 60 * 1000;
+  const recent = Object.values(stats).filter((s): s is LessonStats => !!s && s.plays > 0 && Date.parse(s.lastPlayed) >= since);
+  const plays = recent.reduce((a, s) => a + s.plays, 0);
+  if (recent.length < 3 || plays < 6) return null;
+  const firstRate = recent.reduce((a, s) => a + s.firstTry, 0) / plays;
+  const hintRate = recent.reduce((a, s) => a + s.hints, 0) / plays;
+  if (level === 'normal' && firstRate >= 0.8 && hintRate <= 0.5) return 'harder';
+  if (level === 'hard' && (firstRate <= 0.3 || hintRate >= 1.5)) return 'easier';
+  return null;
+}

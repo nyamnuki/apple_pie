@@ -217,3 +217,28 @@ test('진행 상황 지키기: 놀이를 끝낸 적이 있으면 조용히 요�
   await page.getByRole('button', { name: 'Ask the browser to keep it' }).click();
   await expect(page.locator('[data-persisted="true"]')).toContainText('This browser keeps the progress safe on this device.');
 });
+
+test('수의 크기 제안: 최근에 거의 다 한 번에 맞히면 어려움을 권하고, 고르면 사라진다', async ({ page, context }) => {
+  const recent = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
+  await seed(context, {
+    save: makeSave({
+      completedLessons: ['counting1', 'addition1', 'comparing1'],
+      lessonStats: {
+        counting1: { plays: 3, firstTry: 3, hints: 0, lastPlayed: recent },
+        addition1: { plays: 2, firstTry: 2, hints: 1, lastPlayed: recent },
+        comparing1: { plays: 2, firstTry: 2, hints: 0, lastPlayed: recent },
+      },
+    }),
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.getByRole('button', { name: 'For grown-ups' }).click();
+  await answer(page, true, 'Check answer');
+  await answer(page, true, 'Check answer');
+  const tip = page.locator('[data-level-suggest]');
+  await expect(tip).toHaveAttribute('data-level-suggest', 'harder');
+  await expect(tip).toContainText('You could try Harder');
+  // 바꾸는 건 어른이: 어려움을 고르면 제안은 사라진다
+  await page.getByRole('radio', { name: /Harder/ }).click();
+  await expect(tip).toHaveCount(0);
+});

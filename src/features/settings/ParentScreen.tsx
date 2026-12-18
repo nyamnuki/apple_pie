@@ -12,7 +12,7 @@ import BackupSection from './BackupSection';
 import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import WeekGlance from './WeekGlance';
-import { practiceSuggestions, skippedLessons } from './practice';
+import { levelSuggestion, practiceSuggestions, skippedLessons } from './practice';
 import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -23,7 +23,7 @@ import type { SkillId } from './skills';
 export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const { t, tKey, formatNumber, formatDateTime } = useI18n();
   const { game, dispatch } = useGame();
-  const { breakMinutes, setBreakMinutes, easyRead, setEasyRead } = useSound();
+  const { breakMinutes, setBreakMinutes, easyRead, setEasyRead, mathLevel } = useSound();
   const { dispatch: roomDispatch } = useRoom();
   const [step, setStep] = useState<'idle' | 'confirm' | 'done'>('idle');
   const furnitureCount = Object.values(game.furniture).reduce((a, b) => a + b, 0);
@@ -36,6 +36,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
 
   const practice = practiceSuggestions(game.lessonStats);
   const skipped = skippedLessons(game.completedLessons);
+  const levelHint = levelSuggestion(game.lessonStats, mathLevel);
   const skills = skillMap(game.completedLessons, game.lessonStats);
   const week = weeklySuggestion(game.completedLessons, game.lessonStats, game.startRegion);
   const skillKey = (id: SkillId): TranslationKey => `parent.skills.${id}` as TranslationKey;
@@ -103,6 +104,12 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
             {t('level.label')}
           </h2>
           <p className="mb-3 text-lg">{t('level.hint')}</p>
+          {/* 최근 기록으로 본 한 줄 제안 (바꾸는 건 어른이) */}
+          {levelHint && (
+            <p data-level-suggest={levelHint} className="mb-3 rounded-2xl bg-sun/70 px-4 py-2 text-lg font-semibold">
+              {t(levelHint === 'harder' ? 'level.suggestHarder' : 'level.suggestEasier')}
+            </p>
+          )}
           <LevelPicker />
         </section>
 
