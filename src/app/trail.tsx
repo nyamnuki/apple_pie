@@ -110,8 +110,10 @@ export function PathBar({ compact = false, className = '' }: { compact?: boolean
   const trail = useContext(TrailContext);
   const { t } = useI18n();
   if (trail.length < 2) return null;
-  const big = compact ? 'h-8 w-8' : 'h-10 w-10';
-  const small = compact ? 'h-6 w-6' : 'h-8 w-8';
+  // 작은 세로 폰(높이 700 이하)에서는 방울을 조금 작게: 아래 버튼이 화면 밖으로 밀리지 않게
+  const big = compact ? 'h-8 w-8' : 'h-10 w-10 [@media(max-height:700px)]:h-7 [@media(max-height:700px)]:w-7';
+  const small = compact ? 'h-6 w-6' : 'h-8 w-8 [@media(max-height:700px)]:h-6 [@media(max-height:700px)]:w-6';
+  const shrinkIcon = compact ? '' : '[&_svg]:[@media(max-height:700px)]:h-5 [&_svg]:[@media(max-height:700px)]:w-5';
   return (
     <nav aria-label={t('trail.label')} data-trail={trail.map((c) => c.area).join('>')} className={`min-w-0 shrink-0 ${className}`}>
       <ol className="flex items-center gap-1">
@@ -125,7 +127,7 @@ export function PathBar({ compact = false, className = '' }: { compact?: boolean
               <span
                 aria-hidden="true"
                 title={label}
-                className={`inline-flex items-center justify-center rounded-full text-bark ${AREA_TONE[c.area]} ${
+                className={`inline-flex items-center justify-center overflow-hidden rounded-full text-bark ${AREA_TONE[c.area]} ${shrinkIcon} ${
                   last ? `${big} ring-[3px] ring-wood shadow-pop-sm` : `${small} ring-2 ring-bark/15`
                 }`}
               >

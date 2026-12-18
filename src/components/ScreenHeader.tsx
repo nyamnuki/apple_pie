@@ -17,7 +17,7 @@ export default function ScreenHeader({ title, onBack, right }: { title: string; 
     titleRef.current?.focus({ preventScroll: true });
   }, []);
   return (
-    <div className="shrink-0 pb-3 [@media(max-height:500px)]:pb-2">
+    <div className="shrink-0 pb-3 [@media(max-height:700px)]:pb-2">
       <header className="flex items-center gap-3">
         {onBack && (
           <BigButton variant="soft" size="icon" onClick={onBack} aria-label={t('a11y.goBack')}>
@@ -30,7 +30,7 @@ export default function ScreenHeader({ title, onBack, right }: { title: string; 
         </h1>
         {right}
       </header>
-      <PathBar className="mt-2 [@media(max-height:500px)]:hidden" />
+      <PathBar className="mt-2 [@media(max-height:700px)]:mt-1 [@media(max-height:500px)]:hidden" />
     </div>
   );
 }
