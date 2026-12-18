@@ -255,7 +255,8 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
 }
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
-// badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다
+// badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
+// 단추 안쪽 귀퉁이에 둔다 (밖으로 삐져나오면 좁은 화면에서 단추 글자가 잘린 것처럼 넘친다)
 function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
   return (
     <BigButton
@@ -267,7 +268,7 @@ function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant;
       {icon}
       {label}
       {badge && (
-        <span data-new-badge={badge.n} aria-hidden="true" className="absolute -right-1.5 -top-1.5 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-bark/30 bg-cream px-1.5 text-base font-bold leading-none text-bark shadow-pop-sm">
+        <span data-new-badge={badge.n} aria-hidden="true" className="absolute right-1 top-1 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-bark/30 bg-cream px-1.5 text-base font-bold leading-none text-bark shadow-pop-sm">
           {badge.n}
         </span>
       )}
