@@ -3,12 +3,10 @@ import type { Screen } from './screens';
 import TitleScreen from './screens/TitleScreen';
 import RoomScreen from '../features/room/RoomScreen';
 import MathMenuScreen from '../features/math/MathMenuScreen';
-import LessonScreen from '../features/math/LessonScreen';
 import BreakReminder from '../features/breaks/BreakReminder';
-import DailyScreen from '../features/daily/DailyScreen';
 import WorldScreen, { type WorldStart } from '../features/world/WorldScreen';
 import { prewarmWorld } from '../features/world/WorldArt';
-import FestivalScreen, { type FestivalStart } from '../features/village/FestivalScreen';
+import type { FestivalStart } from '../features/village/FestivalScreen';
 import { getLesson, lessonKey } from '../data/math/lessons';
 import { getRegion } from '../data/regions/regions';
 import type { TranslationKey } from '../i18n/types';
@@ -24,7 +22,6 @@ import { FIRST_LESSON, isNewChild } from '../features/math/firstPlay';
 import { rememberedToday, type TodayPick } from '../features/math/todayPick';
 import { isBasketDay } from '../features/basket/basket';
 import type { SnackShopId } from '../data/map/route';
-import WrapUpScreen from '../features/wrapUp/WrapUpScreen';
 import { markStoppedToday, markWrapUpShown, readDayLog, stoppedToday, wrapUpDue } from '../features/wrapUp/dayLog';
 
 // 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
@@ -39,6 +36,21 @@ const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
 const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
 const SnackShopScreen = lazy(() => import('../features/snack/SnackShopScreen'));
 const BasketScreen = lazy(() => import('../features/basket/BasketScreen'));
+// 놀이 화면들: 첫 화면에는 필요 없어 따로 불러오고, 첫 화면이 뜬 뒤 한가할 때 미리 받아 둔다
+// (아이가 놀이를 누를 때 빈 화면이 보이지 않게. 같은 import 는 한 번만 받는다)
+const loadLesson = () => import('../features/math/LessonScreen');
+const loadDaily = () => import('../features/daily/DailyScreen');
+const loadFestival = () => import('../features/village/FestivalScreen');
+const loadWrapUp = () => import('../features/wrapUp/WrapUpScreen');
+const LessonScreen = lazy(loadLesson);
+const DailyScreen = lazy(loadDaily);
+const FestivalScreen = lazy(loadFestival);
+const WrapUpScreen = lazy(loadWrapUp);
+function preloadPlayScreens() {
+  const go = () => [loadLesson, loadDaily, loadFestival, loadWrapUp].forEach((load) => load().catch(() => {}));
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(go, { timeout: 2000 });
+  else setTimeout(go, 800);
+}
 
 // 화면 전환. 설정에서 '뒤로'를 누르면 설정을 열기 전 화면으로 돌아간다.
 export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
@@ -92,6 +104,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   // 큰 지도 그림은 처음 그릴 때 조금 걸려서, 앱이 한가할 때 미리 그려 둔다
   useEffect(() => {
     prewarmWorld();
+    preloadPlayScreens();
   }, []);
   // 오늘의 놀이: 하루 동안 같은 놀이 (끝낸 새 놀이는 다음 놀이로). 저장 형식은 그대로, 기억은 따로 된 칸에
   const today = useMemo(
