@@ -7,7 +7,7 @@ import ZoomableRoom from './decorate/ZoomableRoom';
 import { useRoom } from './RoomProvider';
 import GuideBubble from '../../components/GuideBubble';
 import { useGame } from '../../app/GameProvider';
-import { roomTip } from './roomTip';
+import { newCraftableCount, roomTip, unplacedCount } from './roomTip';
 import { roomQuiz, type RoomQuiz } from './roomQuiz';
 import { saveRoomPhoto } from '../photo/roomPhoto';
 import ChoiceButtons from '../math/components/ChoiceButtons';
@@ -48,6 +48,10 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   const tip = roomTip(game, layout);
   // 도감에서 아직 못 본 새 스티커 수 (도감 단추에 작은 수 표시)
   const freshStickers = useMemo(() => unseenStickers(game.stickers).length, [game.stickers]);
+  // 방 꾸미기: 가방에 있는데 안 놓은 가구 수, 공방: 재료가 모여 새로 만들 수 있는 가구 수
+  const toPlace = unplacedCount(game, layout);
+  const toMake = newCraftableCount(game);
+  const badgeOf = (n: number, key: 'room.badge.place' | 'room.badge.make' | 'stickers.newCount') => (n > 0 ? { n: formatNumber(n), label: t(key, { n: formatNumber(n) }) } : undefined);
   const { play } = useSound();
   // 루루의 질문 (방 속 수학). asked: 몇 번째 질문인지 (열 때마다 다음 종류)
   const [asked, setAsked] = useState(0);
@@ -232,15 +236,15 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             <nav className="grid grid-cols-2 gap-3">
               <NavButton variant="sage" onClick={onPlay} icon={<MapFold size={32} aria-hidden />} label={t('menu.play')} />
               <NavButton variant="sun" onClick={onLedger} icon={<Chest size={32} aria-hidden />} label={t('menu.ledger')} />
-              <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} />
-              <NavButton variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} />
+              <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} badge={badgeOf(toPlace, 'room.badge.place')} />
+              <NavButton variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} badge={badgeOf(toMake, 'room.badge.make')} />
               <NavButton variant="sky" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
               <NavButton
                 variant="lavender"
                 onClick={onStickers}
                 icon={<BookHeart size={32} aria-hidden />}
                 label={t('menu.stickers')}
-                badge={freshStickers > 0 ? { n: formatNumber(freshStickers), label: t('stickers.newCount', { n: formatNumber(freshStickers) }) } : undefined}
+                badge={badgeOf(freshStickers, 'stickers.newCount')}
               />
             </nav>
           </div>
@@ -251,7 +255,8 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
 }
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
-// badge: 새로 생긴 것의 수 (도감의 새 스티커). 읽기 이름에도 붙는다
+// badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
+// 단추 안쪽 귀퉁이에 둔다 (밖으로 삐져나오면 좁은 화면에서 단추 글자가 잘린 것처럼 넘친다)
 function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
   return (
     <BigButton
@@ -263,7 +268,7 @@ function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant;
       {icon}
       {label}
       {badge && (
-        <span data-new-badge={badge.n} aria-hidden="true" className="absolute -right-1.5 -top-1.5 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-cream bg-coral px-1.5 text-base font-bold leading-none text-bark shadow-pop-sm">
+        <span data-new-badge={badge.n} aria-hidden="true" className="absolute right-1 top-1 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-bark/30 bg-cream px-1.5 text-base font-bold leading-none text-bark shadow-pop-sm">
           {badge.n}
         </span>
       )}

@@ -67,6 +67,11 @@ export const en = {
       cozy3: 'Every game you finish gives you a new sticker!',
     },
     title: 'My Woodland Room',
+    // small counts on the room menu buttons (accessible names)
+    badge: {
+      place: '{n} to put in your room',
+      make: '{n} new to make',
+    },
     viewLabel: 'Your room',
   },
   decorate: {

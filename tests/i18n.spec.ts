@@ -41,7 +41,8 @@ test.describe('언어', () => {
     await startApp(page);
     expect(await englishWords(page)).toBeNull();
     for (const menu of ['방 꾸미기', '공방', '내 가방']) {
-      await page.getByRole('button', { name: menu, exact: true }).click();
+      // 단추 이름 뒤에 '새로 만들 수 있는 가구 2개' 같은 수가 붙을 수 있다
+      await page.getByRole('button', { name: new RegExp(`^${menu}`) }).click();
       expect(await englishWords(page), menu).toBeNull();
       await page.getByRole('button', { name: '뒤로 가기' }).click();
     }

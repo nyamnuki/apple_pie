@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { roomTip } from './roomTip';
+import { newCraftableCount, roomTip, unplacedCount } from './roomTip';
 import { createInitialGameState, type GameState } from '../../app/gameState';
 import { DEFAULT_LAYOUT } from './roomState';
 
@@ -35,5 +35,21 @@ describe('roomTip', () => {
   it('그 밖에는 다정한 말이 놀이 횟수에 따라 돌아간다', () => {
     const keys = [0, 1, 2, 3].map((n) => roomTip(game({ completedLessons: ['counting1'], lessonStats: stats(n) }), DEFAULT_LAYOUT).key);
     expect(keys).toEqual(['room.tips.cozy1', 'room.tips.cozy2', 'room.tips.cozy3', 'room.tips.cozy1']);
+  });
+
+  it('방 메뉴 수: 놓지 않은 가구 수와, 재료로 새로 만들 수 있는 가구 수', () => {
+    expect(unplacedCount(createInitialGameState(), DEFAULT_LAYOUT)).toBe(0);
+    const g = game({ completedLessons: ['counting1'], furniture: { ...createInitialGameState().furniture, toyChest: 2 } });
+    expect(unplacedCount(g, DEFAULT_LAYOUT)).toBe(2);
+    expect(newCraftableCount(createInitialGameState())).toBe(0);
+    const rich = game({ completedLessons: ['counting1'], resources: { acorn: 4, apple: 2 } });
+    const n = newCraftableCount(rich);
+    expect(n).toBeGreaterThan(0);
+    // 이미 가진 가구는 세지 않는다
+    const tip = roomTip(rich, DEFAULT_LAYOUT);
+    const id = tip.nameKey!.split('.')[1];
+    expect(newCraftableCount({ ...rich, furniture: { ...rich.furniture, [id]: 1 } })).toBe(n - 1);
+    // 잠긴 마을 재료만 있으면 0
+    expect(newCraftableCount(game({ completedLessons: ['counting1'], resources: { moonDew: 9, glowBranch: 9 } }))).toBe(0);
   });
 });
