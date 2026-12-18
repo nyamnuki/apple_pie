@@ -24,6 +24,7 @@ test('오늘의 문제를 풀면 도장을 받고, 내 방에 오늘 푼 것으�
   await choices.getByRole('button', { name: right, exact: true }).click();
   await expect(page.getByText('Puzzle stamps: 1')).toBeVisible();
   await expect(page.getByText('2 more stamps for a golden acorn!')).toBeVisible();
+  await expect(page.locator('[data-stamp-card] [data-stamped]')).toHaveCount(1); // 도장 판: 3칸 중 1칸
   await page.getByRole('button', { name: 'Back to my room' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('My Woodland Room');
   await expect(page.locator('[data-daily]')).toHaveAccessibleName(/Solved today\./);
