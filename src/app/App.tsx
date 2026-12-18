@@ -4,6 +4,7 @@ import TitleScreen from './screens/TitleScreen';
 import RoomScreen from '../features/room/RoomScreen';
 import MathMenuScreen from '../features/math/MathMenuScreen';
 import BreakReminder from '../features/breaks/BreakReminder';
+import PlayTimeTracker from '../features/settings/PlayTimeTracker';
 import WorldScreen, { type WorldStart } from '../features/world/WorldScreen';
 import { prewarmWorld } from '../features/world/WorldArt';
 import type { FestivalStart } from '../features/village/FestivalScreen';
@@ -163,6 +164,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         <Suspense fallback={<Loading onBack={loadingBack()} />}>{renderScreen()}</Suspense>
       </TrailProvider>
       <BreakReminder />
+      <PlayTimeTracker />
     </>
   );
 
