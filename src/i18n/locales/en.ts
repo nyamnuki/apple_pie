@@ -1094,6 +1094,7 @@ export const en = {
     needs: '{n} stickers',
     lockedLabel: '{name}: opens with {n} stickers',
     next: '{n} more stickers for something new to wear!',
+    newOne: 'New to wear',
     acornCap: 'Acorn Cap',
     berryScarf: 'Berry Scarf',
     flowerCrown: 'Flower Crown',
