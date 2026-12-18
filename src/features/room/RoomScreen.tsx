@@ -21,7 +21,6 @@ import type { TodayPick } from '../math/todayPick';
 import AssetIcon from '../../components/AssetIcon';
 import { MATH_ITEMS } from '../../data/math/items';
 import { basketDoneToday, basketReady, isBasketDay } from '../basket/basket';
-import { streak } from '../daily/daily';
 import { dateKey } from '../../utils/dates';
 import { unseenOutfits, unseenStickers } from '../stickers/newStickers';
 import { OUTFITS, isUnlocked } from '../outfits/outfits';
@@ -108,7 +107,6 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   // 오늘의 문제·골고루 바구니: 큰 지도에서 옮겨 와 오늘의 놀이 아래 작은 단추 두 개로 (2026-12-18 의견, 지도를 크게)
   const now = new Date();
   const dailyDone = game.dailyDone.includes(dateKey(now));
-  const days = streak(game.dailyDone, now);
   const showDaily = Boolean(onDaily) && game.completedLessons.length > 0;
   // 바구니 날에는 오늘의 놀이 단추가 곧 바구니라서 따로 두지 않는다
   const showBasket = Boolean(onBasket) && basketReady(game.completedLessons) && !(today && isBasketDay(today, game.completedLessons));
@@ -206,13 +204,12 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
                       tone="bg-sun/70"
                       data-daily=""
                       label={t('daily.title')}
-                      aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : '', days >= 2 ? ` ${t('daily.streak', { n: formatNumber(days) })}` : ''].join('')}
+                      aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : ''].join('')}
                       icon={
                         <span className={`flex h-8 w-8 items-center justify-center rounded-full border-[3px] ${dailyDone ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark/60'}`}>
                           {dailyDone ? <Check size={18} strokeWidth={3} /> : <span className="text-lg font-bold leading-none">?</span>}
                         </span>
                       }
-                      badge={days >= 2 ? formatNumber(days) : undefined}
                     />
                     <SpeakButton text={t('daily.title')} className={EXTRA_SPEAK} />
                   </div>
