@@ -9,7 +9,10 @@ import DailyScreen from '../features/daily/DailyScreen';
 import WorldScreen, { type WorldStart } from '../features/world/WorldScreen';
 import { prewarmWorld } from '../features/world/WorldArt';
 import FestivalScreen, { type FestivalStart } from '../features/village/FestivalScreen';
-import { getLesson } from '../data/math/lessons';
+import { getLesson, lessonKey } from '../data/math/lessons';
+import { getRegion } from '../data/regions/regions';
+import type { TranslationKey } from '../i18n/types';
+import { TrailProvider, type Crumb } from './trail';
 import type { RegionId } from '../types/resources';
 import MusicManager from '../services/audio/MusicManager';
 import { trackFor, type TrackId } from '../services/audio/music';
@@ -58,9 +61,10 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   const [worldStart, setWorldStart] = useState<WorldStart>({});
   // 수학대회 광장: 무대 놀이에서 돌아올 때 설 무대, 메달 소식
   const [festivalStart, setFestivalStart] = useState<FestivalStart>({});
-  // 놀이를 어디서 골랐는지 (마을 놀이 목록 / 수학대회 무대 / 오늘의 놀이 버튼을 누른 처음 화면·내 방)
-  // 오늘의 놀이로 들어온 놀이는 ← 를 누르면 그 버튼이 있던 화면으로 바로 돌아간다 (중간 화면을 거꾸로 지나지 않게)
-  const [lessonFrom, setLessonFrom] = useState<'math' | 'festival' | 'title' | 'room'>('math');
+  // 놀이를 어디서 골랐는지 (마을 놀이 목록 / 수학대회 무대).
+  // 오늘의 놀이 버튼으로 들어온 놀이도 그 마을 놀이 목록에서 고른 것으로 친다: ← 는 한 칸씩 마을 → 지도 → 내 방 → 처음 화면.
+  // (2026-12-18 의견: 바로 처음 화면으로 가면 중간이 무엇인지 몰라 헷갈린다. 대신 머리말 아래 길 표시로 지금 있는 곳을 보여 준다)
+  const [lessonFrom, setLessonFrom] = useState<'math' | 'festival'>('math');
   // 천하제일 수학대회: 지금 오른 무대(마을)와, 끝까지 했으면 메달 결과 (돌아가면 친구들이 응원)
   const [festivalRegion, setFestivalRegion] = useState<RegionId>('acornVillage');
   const [festivalResult, setFestivalResult] = useState<{ region: RegionId; isNew: boolean } | null>(null);
@@ -110,7 +114,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     }
     setDirectStart(false);
     setLessonId(pick.lessonId);
-    setLessonFrom(from === 'title' ? 'title' : 'room');
+    setLessonFrom('math');
+    setRegionId(getLesson(pick.lessonId).region);
     setScreen('lesson');
   };
   const openLedger = (from: Screen) => {
@@ -141,10 +146,66 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     <>
       <MusicManager track={track} />
       {/* 나중에 불러오는 화면을 받는 동안은 빈 배경 (보통 눈에 띄지 않을 만큼 짧다) */}
-      <Suspense fallback={<Loading onBack={loadingBack()} />}>{renderScreen()}</Suspense>
+      <TrailProvider value={trailFor(screen)}>
+        <Suspense fallback={<Loading onBack={loadingBack()} />}>{renderScreen()}</Suspense>
+      </TrailProvider>
       <BreakReminder />
     </>
   );
+
+  // 지금 있는 곳 (길 표시): ← 를 누를 때 거꾸로 지나갈 화면들. 각 화면의 ← 가 가는 곳과 꼭 맞춘다.
+  function trailFor(s: Screen, depth = 0): Crumb[] {
+    const start: Crumb = { area: 'title', labelKey: 'trail.start' };
+    const room: Crumb[] = [start, { area: 'room', labelKey: 'trail.room' }];
+    const map: Crumb[] = [...room, { area: 'map', labelKey: 'map.title' }];
+    const village = (id: RegionId): Crumb => ({ area: 'village', labelKey: getRegion(id).nameKey as TranslationKey, region: id });
+    const festival: Crumb = { area: 'festival', labelKey: 'festival.title' };
+    // 여러 곳에서 여는 화면(설정·보물 상자·바구니): 연 화면의 길 뒤에 붙인다
+    const after = (from: Screen, c: Crumb): Crumb[] => (depth > 3 || from === s ? [start, c] : [...trailFor(from, depth + 1), c]);
+    switch (s) {
+      case 'title':
+        return [start];
+      case 'room':
+        return room;
+      case 'decorate':
+        return [...room, { area: 'decorate', labelKey: 'decorate.title' }];
+      case 'workshop':
+        return [...room, { area: 'workshop', labelKey: 'workshop.title' }];
+      case 'inventory':
+        return [...room, { area: 'inventory', labelKey: 'inventory.title' }];
+      case 'stickers':
+        return [...room, { area: 'stickers', labelKey: 'stickers.title' }];
+      case 'check':
+        return [...room, { area: 'check', labelKey: 'check.title' }];
+      case 'map':
+        return map;
+      case 'math':
+        return [...map, village(regionId)];
+      case 'festival':
+        return [...map, festival];
+      case 'snack':
+        return [...map, { area: 'snack', labelKey: `snack.shops.${shopId}` as TranslationKey }];
+      case 'daily':
+        return [...map, { area: 'daily', labelKey: 'daily.title' }];
+      case 'lesson': {
+        const play: Crumb = { area: 'lesson', labelKey: lessonKey(lessonId, 'title') };
+        if (directStart && isNewChild(game.completedLessons)) return [...room, play];
+        if (lessonFrom === 'festival') return [...map, festival, play];
+        return [...map, village(getLesson(lessonId).region), play];
+      }
+      case 'basket':
+        return after(basketFrom, { area: 'basket', labelKey: 'basket.title' });
+      case 'ledger':
+        return after(ledgerFrom, { area: 'ledger', labelKey: 'ledger.title' });
+      case 'settings':
+        return after(settingsFrom, { area: 'settings', labelKey: 'settings.title' });
+      case 'parentGate':
+      case 'parent':
+        return after(parentFrom, { area: 'parent', labelKey: 'parent.title' });
+      case 'wrapUp':
+        return [start, { area: 'wrapUp', labelKey: 'wrapUp.title' }];
+    }
+  }
 
   // 나중에 불러오는 화면을 받는 동안 뒤로 가기가 오면: 그 화면의 ← 와 같은 곳으로 간다
   // (받을 화면이 없으면 뒤로 가기가 브라우저로 넘어가 앱을 나가 버린다)
@@ -302,26 +363,10 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
                 setScreen('festival');
                 return;
               }
-              // 오늘의 놀이로 들어온 놀이는 그 버튼이 있던 화면으로 (처음 화면 또는 내 방)
-              if (lessonFrom === 'title' || lessonFrom === 'room') {
-                setScreen(lessonFrom);
-                return;
-              }
-              // 마을 놀이 목록에서 들어온 놀이는 그 목록으로
+              // 마을 놀이 목록(또는 오늘의 놀이)에서 들어온 놀이는 그 마을 놀이 목록으로
               setRegionId(getLesson(lessonId).region);
               setScreen('math');
             })}
-            // 오늘의 놀이로 들어왔어도 '다른 놀이'는 이 마을 놀이 목록으로 (고르러 가는 것이므로)
-            onMoreGames={
-              lessonFrom === 'title' || lessonFrom === 'room'
-                ? () =>
-                    leaveLesson(() => {
-                      setDirectStart(false);
-                      setRegionId(getLesson(lessonId).region);
-                      setScreen('math');
-                    })
-                : undefined
-            }
             onSeeRoom={() => leaveLesson(() => setScreen('room'))}
             onSeeMap={() => leaveLesson(() => toWorld(`village-${getLesson(lessonId).region}`))}
             onCheck={() => leaveLesson(() => setScreen('check'))}

@@ -41,7 +41,7 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedg
     id === layout.wallpaperId ? 1 : [...layout.placed, ...layout.wallItems].filter((p) => p.furnitureId === id).length;
 
   return (
-    <AppShell background="bg-gradient-to-b from-cream to-wheat">
+    <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('inventory.title')} onBack={onBack} />
 
       <BigButton variant="sage" className="mb-4 w-full" onClick={onLedger}>

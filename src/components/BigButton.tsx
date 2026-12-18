@@ -1,12 +1,19 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-type Variant = 'primary' | 'sage' | 'soft';
+export type Variant = 'primary' | 'sage' | 'soft' | 'sun' | 'sky' | 'petal' | 'lavender' | 'apricot' | 'coral';
 type Size = 'md' | 'lg' | 'icon';
 
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-wood text-cream',
   sage: 'bg-sage text-bark',
   soft: 'bg-cream text-bark ring-2 ring-bark/10',
+  // 구역 색 (길 표시 방울과 같은 색): 내 방 메뉴처럼 갈 곳마다 다른 색으로 구분할 때
+  sun: 'bg-sun text-bark',
+  sky: 'bg-sky text-bark',
+  petal: 'bg-petal text-bark',
+  lavender: 'bg-lavender text-bark',
+  apricot: 'bg-apricot text-bark',
+  coral: 'bg-coral text-bark',
 };
 
 const SIZES: Record<Size, string> = {
@@ -29,6 +36,7 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 // 아이가 누르기 쉬운 큰 버튼 (높이 최소 64px, 개선 프롬프트 1-4). 누르면 살짝 내려간다.
 // 쓰임: primary(진한 나무색) = 그 화면에서 가장 중요한 한 가지 / sage(초록) = 놀이·이동 / soft(크림) = 그만두기·뒤로 같은 보조 동작
+// sun·sky·petal·lavender·apricot·coral = 그 버튼이 가는 구역의 색 (src/app/trail.tsx 의 AREA_TONE)
 export default function BigButton({ variant = 'primary', size = 'md', className = '', children, ...rest }: Props) {
   return (
     <button

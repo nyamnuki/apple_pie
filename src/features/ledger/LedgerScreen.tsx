@@ -35,7 +35,7 @@ export default function LedgerScreen({ onBack }: { onBack: () => void }) {
   const groups = groupsOf(blocks);
 
   return (
-    <AppShell background="bg-gradient-to-b from-cream to-apricot/50">
+    <AppShell background="bg-gradient-to-b from-sun/50 via-cream to-wheat">
       <ScreenHeader title={t('ledger.title')} onBack={onBack} />
       {blocks.length === 0 ? (
         <div data-ledger-empty className="flex flex-col items-center gap-4">

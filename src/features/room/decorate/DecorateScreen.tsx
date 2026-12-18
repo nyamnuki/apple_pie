@@ -284,7 +284,7 @@ export default function DecorateScreen({ onBack, initialPick = null }: { onBack:
   const wallGhost: WallGhostSpot | null = pickingDef && suggest && 'wall' in suggest ? { def: pickingDef, ...suggest, suggested: true } : null;
 
   return (
-    <AppShell background="bg-gradient-to-b from-cream to-wheat">
+    <AppShell background="bg-gradient-to-b from-petal/50 via-cream to-wheat">
       <ScreenHeader title={t('decorate.title')} onBack={onBack} />
 
       {/* 안내 문구: 화면 읽기 프로그램도 바뀔 때마다 읽어 준다 */}
