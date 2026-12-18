@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useReducer, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ResourceChip from '../../components/ResourceChip';
+import AssetIcon from '../../components/AssetIcon';
+import { getResource } from '../../data/resources/resources';
 import { STAMPS_PER_GOLDEN, goldenForStamp } from '../../app/gameState';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
@@ -123,7 +125,10 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
                 <ResourceChip id="goldenAcorn" amount={1} prefix="+" size="lg" withName />
               </div>
             ) : (
-              <p className="text-lg font-semibold">{t('daily.nextGolden', { n: formatNumber(STAMPS_PER_GOLDEN - (game.dailyDone.length % STAMPS_PER_GOLDEN)) })}</p>
+              <div className="flex flex-col items-center gap-2">
+                <p className="text-lg font-semibold">{t('daily.nextGolden', { n: formatNumber(STAMPS_PER_GOLDEN - (game.dailyDone.length % STAMPS_PER_GOLDEN)) })}</p>
+                <StampCard filled={game.dailyDone.length % STAMPS_PER_GOLDEN} />
+              </div>
             )}
             <BigButton size="lg" className="w-full" onClick={onBack}>
               {t('daily.back')}
@@ -135,5 +140,26 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
         </div>
       </div>
     </AppShell>
+  );
+}
+
+// 도장 판: 황금 도토리까지 칸 3개. 찍은 칸은 도장, 남은 칸은 점선, 마지막 칸 옆에 황금 도토리 (글을 못 읽어도 보이게)
+function StampCard({ filled }: { filled: number }) {
+  const acorn = getResource('goldenAcorn');
+  return (
+    <div aria-hidden="true" data-stamp-card className="flex items-center gap-2 [@media(max-height:500px)]:hidden">
+      {Array.from({ length: STAMPS_PER_GOLDEN }, (_, i) => (
+        <span
+          key={i}
+          data-stamped={i < filled || undefined}
+          className={`flex h-10 w-10 items-center justify-center rounded-full ${i < filled ? 'rotate-[-8deg] border-4 border-wood text-wood' : 'border-4 border-dashed border-bark/30'}`}
+        >
+          {i < filled && <Check size={20} strokeWidth={3} aria-hidden />}
+        </span>
+      ))}
+      <span className="ml-1 opacity-60">
+        <AssetIcon path={acorn.assetPath} emoji={acorn.placeholder.emoji} size={32} />
+      </span>
+    </div>
   );
 }
