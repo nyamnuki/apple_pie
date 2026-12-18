@@ -16,6 +16,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { petsFor } from '../pets/pets';
 import { useI18n } from '../../i18n';
 import TodayButton from '../math/TodayButton';
+import SpeakButton from '../../components/SpeakButton';
 import type { TodayPick } from '../math/todayPick';
 import AssetIcon from '../../components/AssetIcon';
 import { MATH_ITEMS } from '../../data/math/items';
@@ -178,41 +179,48 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
+            {/* 키 큰 세로 화면: 단추마다 한 줄, 옆에 이름 듣기 (글을 아직 못 읽는 아이). 낮은 화면은 자리가 없어 한 줄에 둘, 이름 듣기 없이 */}
             {(showDaily || showBasket) && (
-              <div className="flex gap-3" data-room-extras="">
+              <div className="flex flex-col gap-2 [@media(max-height:739px)]:flex-row [@media(max-height:739px)]:gap-3" data-room-extras="">
                 {showDaily && (
-                  <SmallButton
-                    onClick={onDaily!}
-                    tone="bg-sun/70"
-                    data-daily=""
-                    label={t('daily.title')}
-                    aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : '', days >= 2 ? ` ${t('daily.streak', { n: formatNumber(days) })}` : ''].join('')}
-                    icon={
-                      <span className={`flex h-8 w-8 items-center justify-center rounded-full border-[3px] ${dailyDone ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark/60'}`}>
-                        {dailyDone ? <Check size={18} strokeWidth={3} /> : <span className="text-lg font-bold leading-none">?</span>}
-                      </span>
-                    }
-                    badge={days >= 2 ? formatNumber(days) : undefined}
-                  />
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                    <SmallButton
+                      onClick={onDaily!}
+                      tone="bg-sun/70"
+                      data-daily=""
+                      label={t('daily.title')}
+                      aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : '', days >= 2 ? ` ${t('daily.streak', { n: formatNumber(days) })}` : ''].join('')}
+                      icon={
+                        <span className={`flex h-8 w-8 items-center justify-center rounded-full border-[3px] ${dailyDone ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark/60'}`}>
+                          {dailyDone ? <Check size={18} strokeWidth={3} /> : <span className="text-lg font-bold leading-none">?</span>}
+                        </span>
+                      }
+                      badge={days >= 2 ? formatNumber(days) : undefined}
+                    />
+                    <SpeakButton text={t('daily.title')} className={EXTRA_SPEAK} />
+                  </div>
                 )}
                 {showBasket && (
-                  <SmallButton
-                    onClick={onBasket!}
-                    tone="bg-petal/70"
-                    data-basket-open=""
-                    label={t('basket.title')}
-                    aria-label={`${t('basket.title')}: ${t(basketDone ? 'basket.doneToday' : 'basket.line')}`}
-                    icon={
-                      <span className="relative flex h-8 w-8 items-center justify-center">
-                        <AssetIcon path={MATH_ITEMS.apple.assetPath} emoji={MATH_ITEMS.apple.emoji} size={30} />
-                        {basketDone && (
-                          <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-wood text-cream">
-                            <Check size={12} strokeWidth={3} />
-                          </span>
-                        )}
-                      </span>
-                    }
-                  />
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                    <SmallButton
+                      onClick={onBasket!}
+                      tone="bg-petal/70"
+                      data-basket-open=""
+                      label={t('basket.title')}
+                      aria-label={`${t('basket.title')}: ${t(basketDone ? 'basket.doneToday' : 'basket.line')}`}
+                      icon={
+                        <span className="relative flex h-8 w-8 items-center justify-center">
+                          <AssetIcon path={MATH_ITEMS.apple.assetPath} emoji={MATH_ITEMS.apple.emoji} size={30} />
+                          {basketDone && (
+                            <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-wood text-cream">
+                              <Check size={12} strokeWidth={3} />
+                            </span>
+                          )}
+                        </span>
+                      }
+                    />
+                    <SpeakButton text={t('basket.title')} className={EXTRA_SPEAK} />
+                  </div>
                 )}
               </div>
             )}
@@ -242,6 +250,9 @@ function NavButton({ variant, onClick, icon, label }: { variant: Variant; onClic
     </BigButton>
   );
 }
+
+// 작은 단추 옆 이름 듣기: 낮은 화면에서는 자리가 없어 숨김
+const EXTRA_SPEAK = 'bg-cream/90 [@media(max-height:739px)]:hidden';
 
 // 오늘의 놀이 아래 작은 단추 (오늘의 문제·골고루 바구니): 그림 + 이름 한 줄. 자세한 상태는 소리·읽기 이름으로.
 // 색은 들어가면 보이는 길 표시 방울과 같다 (오늘의 문제 해님색, 바구니 꽃잎색: src/app/trail.tsx)
