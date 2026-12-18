@@ -38,3 +38,6 @@ export function canWear(slot: OutfitSlot, id: unknown, stickerCount: number): id
 
 // 다음에 열릴 옷 (다 열렸으면 없음)
 export const nextOutfit = (stickerCount: number) => OUTFITS.find((o) => !isUnlocked(o, stickerCount));
+
+// 이번 판 스티커로 새로 열린 옷 (보상 화면에서 알려 준다. 반려 친구 newPet 과 같은 방식)
+export const newOutfit = (before: number, after: number) => OUTFITS.find((o) => before < o.stickers && after >= o.stickers) ?? null;

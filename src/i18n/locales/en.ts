@@ -1186,6 +1186,7 @@ export const en = {
     levelUp: 'Challenge level {n}! Next time the numbers get bigger.',
     newRegion: 'A new place opened: {region}!',
     newPet: 'A new friend came to your room: {name}!',
+    newOutfit: "New in Lulu's closet: {name}! Try it on in the Sticker Book.",
   },
   ledger: {
     title: 'Treasure Boxes',
