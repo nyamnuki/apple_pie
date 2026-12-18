@@ -26,6 +26,7 @@ export const en = {
     here: 'Here!',
     startHere: 'Start here',
     basket: "Today's game · Mix-up basket",
+    goal: 'Done today: {n} of {total}',
   },
   // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
   level: {
