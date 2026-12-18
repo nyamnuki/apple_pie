@@ -204,3 +204,35 @@ test('읽어 주는 빠르기: 천천히로 바꾸면 바로 천천히 들려주
   expect((await clips(page)).at(-1)?.rate).toBeCloseTo(0.85); // 녹음은 0.85배로 천천히
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('mathTown.settings')!).slowVoice)).toBe(true);
 });
+
+test('내 방 작은 단추 두 개(오늘의 문제·골고루 바구니): 키 큰 화면은 한 줄씩 이름 듣기, 낮은 화면은 한 줄에 둘', async ({ page, context }) => {
+  await mockSpeech(context);
+  await mockClips(context);
+  const four = ['counting1', 'addition1', 'subtraction1', 'difference1'];
+  await seed(context, {
+    save: makeSave({ completedLessons: four, lessonStats: Object.fromEntries(four.map((id, i) => [id, { plays: 1, firstTry: 1, hints: 0, lastPlayed: `2026-12-1${i}T09:00:00Z` }])) }),
+    locale: 'ko',
+  });
+  await page.goto('/');
+  await startApp(page);
+  const extras = page.locator('[data-room-extras]');
+  await expect(extras.locator('[data-daily]')).toBeVisible();
+  await expect(extras.locator('[data-basket-open]')).toBeVisible();
+  // 키 큰 세로 화면 (Pixel 7): 단추가 위아래로, 저마다 옆에 이름 듣기
+  const dailyBox = (await extras.locator('[data-daily]').boundingBox())!;
+  const basketBox = (await extras.locator('[data-basket-open]').boundingBox())!;
+  expect(basketBox.y).toBeGreaterThan(dailyBox.y + dailyBox.height - 1);
+  const hear = extras.getByRole('button', { name: '이름 듣기' });
+  await expect(hear).toHaveCount(2);
+  await hear.last().click();
+  await expect.poll(async () => (await clips(page)).at(-1)?.src ?? '').toContain(koFile('골고루 바구니'));
+  // 녹음이 없는 '오늘의 문제'는 기기 음성으로
+  await hear.first().click();
+  await expect.poll(async () => (await spoken(page)).at(-1)?.text ?? '').toBe('오늘의 문제');
+  // 낮은 화면: 한 줄에 둘, 이름 듣기 없음 (자리 아끼기)
+  await page.setViewportSize({ width: 360, height: 640 });
+  await expect(extras.getByRole('button', { name: '이름 듣기' })).toHaveCount(0);
+  const d2 = (await extras.locator('[data-daily]').boundingBox())!;
+  const b2 = (await extras.locator('[data-basket-open]').boundingBox())!;
+  expect(Math.abs(d2.y - b2.y)).toBeLessThan(2);
+});
