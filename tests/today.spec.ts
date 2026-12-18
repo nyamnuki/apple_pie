@@ -50,6 +50,11 @@ test('오늘의 놀이로 들어간 놀이: 길 표시로 지금 있는 곳을 �
   await expect(heading).toHaveText(en.lessons.addition1.title);
   await expect(trail).toHaveAttribute('data-trail', 'title>room>map>village>lesson');
   await expect(trail.locator('li')).toHaveCount(5);
+  // 놀이 단계 잎 6개: 단계마다 다른 색, 지금 단계(첫 단계)는 크게
+  const leafColors = await page.locator('[data-stage-leaf] path:first-child').evaluateAll((els) => els.map((el) => getComputedStyle(el).fill));
+  expect(leafColors).toHaveLength(6);
+  expect(new Set(leafColors).size).toBe(6);
+  await expect(page.locator('[data-leaf-state="now"]')).toHaveCount(1);
   await expect(trail.locator('li').first()).toHaveAttribute('aria-label', en.trail.start);
   await expect(trail.locator('li').nth(3)).toHaveAttribute('aria-label', en.regions.acornVillage);
   await expect(trail.locator('li[aria-current="location"]')).toHaveAttribute('aria-label', en.lessons.addition1.title);

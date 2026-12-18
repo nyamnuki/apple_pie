@@ -10,14 +10,25 @@ const STAGE_KEY: Record<(typeof STAGES)[number], TranslationKey> = {
   apply: 'math.stages.apply',
 };
 
-// 잎사귀 하나 (지난 단계: 초록으로 칠함 / 지금: 크게 칠하고 테두리 / 남은 단계: 빈 잎 테두리만)
-function LeafStep({ state }: { state: 'done' | 'now' | 'todo' }) {
+// 단계마다 잎 색을 다르게 (모두 초록이면 아이가 지금 몇 번째인지 색으로는 못 가른다). 크기·칠한 정도로도 구분해서 색만으로 알리지 않는다
+const STAGE_TONE: Record<(typeof STAGES)[number], string> = {
+  observe: 'sky',
+  manipulate: 'sun',
+  predict: 'petal',
+  verify: 'lavender',
+  discover: 'coral',
+  apply: 'sage',
+};
+
+// 잎사귀 하나 (지난 단계: 제 색으로 칠함 / 지금: 크게 진하게 칠하고 굵은 테두리 / 남은 단계: 제 색을 옅게, 흐린 테두리)
+function LeafStep({ state, tone }: { state: 'done' | 'now' | 'todo'; tone: string }) {
   const size = state === 'now' ? 26 : 18;
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} className="transition-all">
+    <svg viewBox="0 0 24 24" width={size} height={size} className="transition-all" data-stage-leaf={tone} data-leaf-state={state}>
       <path
         d="M3 21 C3 10 10 3 21 3 C21 14 14 21 3 21 Z"
-        fill={state === 'todo' ? 'none' : state === 'now' ? '#7FA077' : '#A8C3A0'}
+        fill={`rgb(var(--color-${tone}))`}
+        fillOpacity={state === 'todo' ? 0.3 : state === 'done' ? 0.75 : 1}
         stroke={state === 'todo' ? 'rgb(89 72 60 / 0.35)' : '#6B5444'}
         strokeWidth={state === 'now' ? 2 : 1.6}
         strokeLinejoin="round"
@@ -40,7 +51,7 @@ export default function StageProgress({ stage }: { stage: Stage }) {
       <ol className="flex shrink-0 items-center gap-0.5 min-[400px]:gap-1" aria-hidden="true">
         {STAGES.map((s, i) => (
           <li key={s} className="flex">
-            <LeafStep state={i < index ? 'done' : i === index ? 'now' : 'todo'} />
+            <LeafStep state={i < index ? 'done' : i === index ? 'now' : 'todo'} tone={STAGE_TONE[s]} />
           </li>
         ))}
       </ol>
