@@ -213,3 +213,17 @@ for (const locale of ['en', 'ko'] as const) {
     await axe('menu');
   });
 }
+
+test('마을 간판에 이 마을 스티커 몇 장 모았는지와 다음 스티커 그림자', async ({ page, context }) => {
+  const save = makeSave({ completedLessons: ['counting1'] });
+  await seed(context, { save: { ...save, game: { ...save.game, stickers: ['apple'] } }, locale: 'en' });
+  const problems = collectProblems(page);
+  await toWorld(page);
+  await page.getByRole('button', { name: 'Go in' }).click();
+  const row = page.locator('[data-hall="acornVillage"] [data-hall-stickers]');
+  await expect(row).toHaveAttribute('data-hall-stickers', '1/6');
+  await expect(row).toContainText('Stickers 1/6');
+  await expect(row.locator('[data-hall-next-sticker]')).toHaveAttribute('data-hall-next-sticker', 'acorn');
+  await expect(row.locator('.sr-only')).toHaveText('You have 1 of 6 stickers from here. Finish a game to get the next one.');
+  expect(problems).toEqual([]);
+});

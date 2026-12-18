@@ -441,6 +441,9 @@ export const en = {
   hall: {
     caption: 'Forest Learning Hall',
     progress: 'Played {done} of {total} games here',
+    stickers: 'Stickers {have}/{total}',
+    stickersA11y: 'You have {have} of {total} stickers from here. Finish a game to get the next one.',
+    stickersAll: 'You have all {total} stickers from here.',
   },
   snack: {
     shops: {
