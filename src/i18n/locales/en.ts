@@ -1207,6 +1207,7 @@ export const en = {
     needs: 'Materials needed',
     make: 'Make it!',
     needMore: 'Need more materials',
+    freshKind: 'something new to make',
     youHave: 'You have {n}',
     made: 'Ta-da! The {name} is ready!',
     placeIt: 'Put it in my room',

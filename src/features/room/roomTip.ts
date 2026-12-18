@@ -57,5 +57,10 @@ export function unplacedCount(game: GameState, layout: RoomLayout): number {
 
 // 공방: 지금 재료로 만들 수 있는데 아직 하나도 없는 가구 수 (이미 있는 가구를 또 만들 수 있는 것은 세지 않는다: 늘 떠 있지 않게)
 export function newCraftableCount(game: GameState): number {
-  return craftableNow(game).filter((f) => (game.furniture[f.id] ?? 0) === 0).length;
+  return newCraftable(game).length;
+}
+
+// 공방 종류 탭의 점: 새로 만들 수 있는 가구 목록 (위 수와 같은 기준)
+export function newCraftable(game: GameState) {
+  return craftableNow(game).filter((f) => (game.furniture[f.id] ?? 0) === 0);
 }

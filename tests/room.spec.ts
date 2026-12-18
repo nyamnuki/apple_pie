@@ -296,3 +296,26 @@ test('재료가 없으면 방 메뉴에 수가 없다 (한국어)', async ({ pag
   await expect(page.getByRole('button', { name: /^방 꾸미기/ })).toHaveAccessibleName('방 꾸미기');
   await expect(page.locator('[data-new-badge]')).toHaveCount(0);
 });
+
+test('공방 종류 탭: 새로 만들 수 있는 가구가 있는 탭에 점, 탭 이름은 그대로', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ resources: { acorn: 4, apple: 2 } }) });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: /^Workshop/ }).click();
+  const fresh = page.locator('[role="tab"][data-fresh-kind]');
+  await expect(fresh.first()).toBeVisible();
+  // 점이 있는 탭은 설명으로 알려 준다
+  await expect(fresh.first()).toHaveAccessibleDescription('something new to make');
+  // 그 탭을 열면 바로 만들 수 있는 가구가 있다
+  await fresh.first().click();
+  await expect(page.getByRole('button', { name: /Make it!/ }).first()).toBeEnabled();
+});
+
+test('재료가 없으면 공방 탭에 점이 없다', async ({ page, context }) => {
+  await seed(context, { save: makeSave() });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: /^Workshop/ }).click();
+  await expect(page.getByRole('tablist')).toBeVisible();
+  await expect(page.locator('[role="tab"][data-fresh-kind]')).toHaveCount(0);
+});

@@ -1208,6 +1208,7 @@ export const ko: Messages = {
     needs: '필요한 재료',
     make: '만들기!',
     needMore: '재료가 더 필요해요',
+    freshKind: '새로 만들 수 있는 가구가 있어요',
     youHave: '{n}개 가지고 있어요',
     made: '{name} 완성!',
     placeIt: '내 방에 놓기',
