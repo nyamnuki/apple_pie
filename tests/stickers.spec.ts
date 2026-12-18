@@ -119,3 +119,17 @@ test('이 기능 전부터 모은 스티커에는 새로 표시가 쏟아지지 
   await expect(page.locator('[data-new-sticker]')).toHaveCount(1);
   await expect(page.locator('[data-sticker="gem"]')).toHaveAttribute('data-new-sticker', 'true');
 });
+
+test('도감 위 칸 막대: 다음 선물까지 남은 스티커', async ({ page, context }) => {
+  // 스티커 5장: 4장 도토리 모자 뒤로 1장, 7장 산딸기 스카프까지 3칸
+  await seed(context, { save: { ...makeSave(), game: { ...makeSave().game, stickers: ['apple', 'acorn', 'flower', 'ladybug', 'moon'] } } });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Sticker Book' }).click();
+  const bar = page.getByRole('progressbar', { name: 'Next present' });
+  await expect(bar).toHaveAttribute('aria-valuenow', '1');
+  await expect(bar).toHaveAttribute('aria-valuemax', '3');
+  await expect(bar).toHaveAttribute('aria-valuetext', 'Collect 2 more for the next present');
+  await expect(bar).toHaveAttribute('data-gift', 'berryScarf');
+  await expect(bar.locator('[data-filled]')).toHaveCount(1);
+});
