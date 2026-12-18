@@ -95,7 +95,9 @@ export default function FirstVisitHint({ id, target, text, known = false }: Prop
   // 가리킬 곳이 화면 아래쪽이면 손가락과 말풍선을 위에, 아니면 아래에
   const above = box.y + box.h / 2 > vh * 0.55;
   const handX = Math.min(Math.max(box.x + box.w / 2 - HAND / 2, 4), vw - HAND - 4);
-  const handY = above ? Math.max(box.y - HAND + 6, 4) : Math.min(box.y + box.h - 6, vh - HAND - 4);
+  // 가리킬 곳이 화면 밖(휴대폰에서 아래로 밀린 버튼)이어도 손가락은 화면 안 가장자리에 남아 그쪽을 가리킨다.
+  // (전에는 손가락이 화면 밖에 그려져 잘리고 말풍선만 보였다)
+  const handY = Math.min(Math.max(above ? box.y - HAND + 6 : box.y + box.h - 6, 4), vh - HAND - 8);
   const bubbleW = Math.min(320, vw - 24);
   const bubbleX = Math.min(Math.max(box.x + box.w / 2 - bubbleW / 2, 12), vw - bubbleW - 12);
 

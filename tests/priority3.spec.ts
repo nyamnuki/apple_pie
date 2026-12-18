@@ -137,6 +137,28 @@ test('공방은 처음 한 번만 손가락으로 누를 곳을 알려 준다 (�
   await expect(hint).toHaveCount(0); // 두 번째부터는 안 나온다
 });
 
+test('작은 휴대폰에서도 공방 손가락 그림과 종류 탭이 잘리지 않는다', async ({ page, context }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await seed(context, { save: makeSave({ resources: { acorn: 3, apple: 1 }, completedLessons: ['counting1', 'addition1'] }), locale: 'ko' });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '공방' }).click();
+  const hint = page.locator('[data-first-visit="workshop"]');
+  await expect(hint).toBeVisible();
+  // 만들기 버튼이 화면 아래로 밀려 있어도 손가락은 화면 안에 다 보인다
+  const hand = await hint.locator('svg').first().boundingBox();
+  expect(hand).not.toBeNull();
+  expect(hand!.y).toBeGreaterThanOrEqual(0);
+  expect(hand!.y + hand!.height).toBeLessThanOrEqual(640);
+  // 종류 탭 띠가 납작하게 눌려 탭이 잘리지 않는다 (전에는 '다음 목표' 아래에서 몇 픽셀만 보였다)
+  const fits = await page.evaluate(() => {
+    const list = document.querySelector('[role="tablist"]')!.getBoundingClientRect();
+    const tab = document.querySelector('[role="tab"]')!.getBoundingClientRect();
+    return list.height >= 52 && tab.top - list.top >= 2 && list.bottom - tab.bottom >= 2 && tab.left - list.left >= 2;
+  });
+  expect(fits).toBe(true);
+});
+
 test('방 꾸미기 처음 안내는 가구 칸을 가리키고, 한국어로도 나온다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1'] }), locale: 'ko' });
   await page.goto('/');
