@@ -27,7 +27,11 @@ test('놀이를 끝내면 새 스티커를 받고 도감에 붙는다', async ({
   await expect(page.getByText('You have 1 of 42.')).toBeVisible();
   await expect(page.locator('[data-sticker="apple"]')).toHaveAttribute('data-owned', 'true');
   await expect(page.locator('[data-sticker="apple"]')).toHaveAccessibleName('Apple');
-  await expect(page.locator('[data-sticker="acorn"]')).toHaveAccessibleName('Sticker not found yet');
+  // 다음에 받을 칸은 그림자와 '?', 그 뒤 칸은 그냥 '?'
+  await expect(page.locator('[data-sticker="acorn"]')).toHaveAttribute('data-next-sticker', 'true');
+  await expect(page.locator('[data-sticker="acorn"]')).toHaveAccessibleName('Next sticker to get. Finish a game here to get it');
+  await expect(page.locator('[data-sticker="flower"]')).toHaveAccessibleName('Sticker not found yet');
+  await expect(page.locator('[data-next-sticker]')).toHaveCount(1); // 아직 못 가는 마을에는 없다
 });
 
 test('한국어 도감: 마을별 개수와 이름', async ({ page, context }) => {

@@ -1111,6 +1111,7 @@ export const ko: Messages = {
     title: '스티커 도감',
     intro: '놀이를 끝내면 그 마을의 스티커를 받아요. 지금 {total}장 중 {n}장 모았어요.',
     missing: '아직 못 찾은 스티커',
+    nextSlot: '다음에 받을 스티커. 이 마을 놀이를 끝내면 받아요',
     got: '새 스티커: {name}!',
     petGoal: '스티커를 {n}장 더 모으면 새 친구가 방에 놀러 와요!',
     stamps: '오늘의 문제 도장: {n}개',
