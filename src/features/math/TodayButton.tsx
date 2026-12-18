@@ -6,6 +6,9 @@ import { useI18n } from '../../i18n';
 import type { TodayPick } from './todayPick';
 import { useGame } from '../../app/GameProvider';
 import { isBasketDay } from '../basket/basket';
+import RegionIcon from '../../components/RegionIcon';
+import { getRegion } from '../../data/regions/regions';
+import type { TranslationKey } from '../../i18n';
 
 // 오늘의 놀이 버튼: 놀이 그림 + 이름. 누르면 바로 그 놀이의 첫 장면(살펴보기)으로.
 // 글을 아직 못 읽는 아이를 위해 옆에 이름 듣기 (녹음된 놀이 이름).
@@ -17,19 +20,30 @@ export default function TodayButton({ pick, onPlay, className = '' }: { pick: To
   const basket = isBasketDay(pick, game.completedLessons);
   const icon = MATH_ITEMS[basket ? 'apple' : lesson.icon];
   const title = basket ? t('basket.title') : t(lessonKey(lesson.id, 'title'));
+  // 어느 마을의 놀이인지 작은 마을 딱지로 (누르면 그 마을 안의 놀이로 바로 간다는 걸 미리 보여 줌). 바구니는 여러 마을이 섞여서 없음
+  const region = basket ? null : getRegion(lesson.region);
+  const regionName = region ? t(region.nameKey as TranslationKey) : '';
   return (
     <div className={`flex w-full items-center gap-2 ${className}`} data-today={pick.lessonId} data-today-kind={pick.kind} data-today-basket={basket ? '' : undefined}>
       <button
         type="button"
         onClick={onPlay}
-        aria-label={t('today.aria', { title })}
+        aria-label={region ? t('today.ariaWhere', { title, region: regionName }) : t('today.aria', { title })}
         className="flex min-h-[76px] min-w-0 flex-1 items-center gap-3 rounded-3xl bg-sage py-2 pl-3 pr-4 text-left text-bark shadow-pop transition-transform duration-100 active:translate-y-1 active:shadow-pop-sm"
       >
         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
           <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={42} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold leading-tight">{basket ? t('today.basket') : pick.kind === 'review' ? t('today.again') : t('today.label')}</span>
+          <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-semibold leading-tight">
+            <span>{basket ? t('today.basket') : pick.kind === 'review' ? t('today.again') : t('today.label')}</span>
+            {region && (
+              <span data-today-region={region.id} className="inline-flex items-center gap-1 rounded-full bg-sky px-1.5 py-px text-xs font-semibold">
+                <RegionIcon id={region.id} size={14} />
+                {regionName}
+              </span>
+            )}
+          </span>
           <span className="block text-xl font-bold leading-tight">{title}</span>
         </span>
       </button>

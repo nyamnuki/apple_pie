@@ -153,6 +153,7 @@ test('모두 해 본 아이: 오늘의 놀이는 복습 바구니 (한 번 눌�
   await page.goto('/');
   const today = page.locator('[data-today-basket]');
   await expect(today).toHaveAttribute('data-today-kind', 'review');
+  await expect(today.locator('[data-today-region]')).toHaveCount(0); // 바구니는 여러 마을이 섞여서 마을 딱지 없음
   await today.getByRole('button', { name: `Today's game: ${en.basket.title}` }).click();
   await expect(page.locator('[data-basket-progress="1"]')).toBeVisible();
   await expect(page.getByRole('group', { name: 'Answer choices' })).toBeVisible();

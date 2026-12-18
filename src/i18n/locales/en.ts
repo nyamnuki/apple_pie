@@ -22,6 +22,7 @@ export const en = {
     label: "Today's game",
     again: "Today's game · Play again",
     aria: "Today's game: {title}",
+    ariaWhere: "Today's game: {title}, in {region}",
     here: 'Here!',
     startHere: 'Start here',
     basket: "Today's game · Mix-up basket",

@@ -23,6 +23,7 @@ export const ko: Messages = {
     label: '오늘의 놀이',
     again: '오늘의 놀이 · 다시 해 보기',
     aria: '오늘의 놀이: {title}',
+    ariaWhere: '오늘의 놀이: {title}, {region}',
     here: '여기!',
     startHere: '여기부터',
     basket: '오늘의 놀이 · 골고루 바구니',
