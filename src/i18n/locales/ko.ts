@@ -1361,6 +1361,12 @@ export const ko: Messages = {
       submit: '답 확인',
     },
   },
+  // 지금 있는 곳 (머리말 아래 길 표시 방울의 이름)
+  trail: {
+    label: '지금 있는 곳',
+    start: '처음 화면',
+    room: '내 방',
+  },
   a11y: {
     readAloud: '소리 내어 읽기',
     hear: '이름 듣기',

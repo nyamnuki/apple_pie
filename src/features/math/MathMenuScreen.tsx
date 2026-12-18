@@ -52,7 +52,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
   const region = getRegion(regionId);
   const lessons = LESSONS.filter((l) => l.region === regionId);
   return (
-    <AppShell background="bg-gradient-to-b from-mist/60 via-cream to-wheat">
+    <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
       {/* 마을 이름 간판 (배움터) */}
       <div className="mb-3 inline-flex items-center gap-2 rounded-xl border-2 border-[#8C6B52]/60 bg-[#F6E3C4]/95 px-3 py-1.5 shadow-[0_3px_0_#B9855A]" data-hall={region.id}>

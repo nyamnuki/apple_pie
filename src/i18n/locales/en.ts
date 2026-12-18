@@ -1360,6 +1360,12 @@ export const en = {
       submit: 'Check answer',
     },
   },
+  // 지금 있는 곳 (머리말 아래 길 표시 방울의 이름)
+  trail: {
+    label: 'Where you are',
+    start: 'Start',
+    room: 'My room',
+  },
   a11y: {
     readAloud: 'Read it aloud',
     hear: 'Hear the name',

@@ -1,6 +1,6 @@
-import { Puzzle, Sofa, Settings, Hammer, Backpack, BookHeart, Check, Question, Camera, Chest } from '../../components/icons';
+import { MapFold, Sofa, Settings, Hammer, Backpack, BookHeart, Check, Question, Camera, Chest } from '../../components/icons';
 import AppShell from '../../components/AppShell';
-import BigButton from '../../components/BigButton';
+import BigButton, { type Variant } from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
 import RoomView from './RoomView';
 import ZoomableRoom from './decorate/ZoomableRoom';
@@ -86,7 +86,7 @@ export default function RoomScreen({ today, onToday, onPlay, onDecorate, onWorks
   const tipText = t(tip.key, { name: tip.nameKey ? tKey(tip.nameKey) : '', region: tip.regionKey ? tKey(tip.regionKey) : '' });
   const tipSay = SAY_TIP[tip.key] ? t(SAY_TIP[tip.key] as 'say.room.place') : tipText;
   return (
-    <AppShell background="bg-gradient-to-b from-cream to-wheat">
+    <AppShell background="bg-gradient-to-b from-apricot/50 via-cream to-wheat">
       <ScreenHeader
         title={t('room.title')}
         onBack={onBack}
@@ -162,14 +162,15 @@ export default function RoomScreen({ today, onToday, onPlay, onDecorate, onWorks
           <div className="flex flex-col gap-3 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:justify-center">
             {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
-            {/* 버튼은 모두 64px 이상, 아이콘은 크게 글자는 조금 작게 (1-3, 1-4). 수학 놀이(초록) · 꾸미기·만들기(나무색) · 보기(크림) */}
+            {/* 버튼은 모두 64px 이상, 아이콘은 크게 글자는 조금 작게 (1-3, 1-4).
+                갈 곳마다 제 색과 그림: 들어가면 머리말 아래 길 표시 방울과 화면 바탕이 같은 색이다 (src/app/trail.tsx) */}
             <nav className="grid grid-cols-2 gap-3">
-              <NavButton variant="sage" onClick={onPlay} icon={<Puzzle size={32} aria-hidden />} label={t('menu.play')} />
-              <NavButton variant="sage" onClick={onLedger} icon={<Chest size={32} aria-hidden />} label={t('menu.ledger')} />
-              <NavButton variant="primary" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} />
-              <NavButton variant="primary" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} />
-              <NavButton variant="soft" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
-              <NavButton variant="soft" onClick={onStickers} icon={<BookHeart size={32} aria-hidden />} label={t('menu.stickers')} />
+              <NavButton variant="sage" onClick={onPlay} icon={<MapFold size={32} aria-hidden />} label={t('menu.play')} />
+              <NavButton variant="sun" onClick={onLedger} icon={<Chest size={32} aria-hidden />} label={t('menu.ledger')} />
+              <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} />
+              <NavButton variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} />
+              <NavButton variant="sky" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
+              <NavButton variant="lavender" onClick={onStickers} icon={<BookHeart size={32} aria-hidden />} label={t('menu.stickers')} />
             </nav>
           </div>
         )}
@@ -179,7 +180,7 @@ export default function RoomScreen({ today, onToday, onPlay, onDecorate, onWorks
 }
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
-function NavButton({ variant, onClick, icon, label }: { variant: 'sage' | 'primary' | 'soft'; onClick: () => void; icon: ReactNode; label: string }) {
+function NavButton({ variant, onClick, icon, label }: { variant: Variant; onClick: () => void; icon: ReactNode; label: string }) {
   return (
     <BigButton variant={variant} className="!min-h-[64px] flex-col !gap-1 !px-2 !py-2 !text-lg [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2" onClick={onClick}>
       {icon}

@@ -32,27 +32,68 @@ test('다시 온 아이: 타이틀에서 한 번 눌러 첫 문제 (2번 안에)
   expect(problems).toEqual([]);
 });
 
-test('오늘의 놀이로 들어간 놀이에서 뒤로: 버튼을 누른 처음 화면이나 내 방으로 바로 (중간 화면 없이)', async ({ page, context }) => {
+test('오늘의 놀이로 들어간 놀이: 길 표시로 지금 있는 곳을 보여 주고, ← 는 한 칸씩 마을 → 지도 → 내 방 → 처음 화면', async ({ page, context }) => {
   await seed(context, { save: RETURNING, locale: 'en' });
   await page.goto('/');
   const today = page.locator('[data-today="addition1"]');
   const open = () => today.getByRole('button', { name: `Today's game: ${en.lessons.addition1.title}` }).click();
   const heading = page.getByRole('heading', { level: 1 });
-  // 처음 화면 → 오늘의 놀이 → ← : 처음 화면
+  const trail = page.locator('[data-trail]:visible');
+  const back = () => page.getByRole('button', { name: 'Go back' }).click();
+  // 처음 화면에는 길 표시가 없다 (여기가 시작)
+  await expect(trail).toHaveCount(0);
+  // 처음 화면 → 오늘의 놀이: 길 표시에 처음 화면 → 내 방 → 지도 → 도토리 마을 → 놀이, 지금 있는 곳은 놀이
   await open();
   await expect(heading).toHaveText(en.lessons.addition1.title);
-  await page.getByRole('button', { name: 'Go back' }).click();
+  await expect(trail).toHaveAttribute('data-trail', 'title>room>map>village>lesson');
+  await expect(trail.locator('li')).toHaveCount(5);
+  await expect(trail.locator('li').first()).toHaveAttribute('aria-label', en.trail.start);
+  await expect(trail.locator('li').nth(3)).toHaveAttribute('aria-label', en.regions.acornVillage);
+  await expect(trail.locator('li[aria-current="location"]')).toHaveAttribute('aria-label', en.lessons.addition1.title);
+  // ← 한 칸: 도토리 마을 놀이 목록
+  await back();
+  await expect(page.locator('[data-hall="acornVillage"]')).toBeVisible({ timeout: 15_000 });
+  await expect(trail).toHaveAttribute('data-trail', 'title>room>map>village');
+  // ← 한 칸: 큰 지도
+  await back();
+  await expect(page.locator('[data-world]')).toBeVisible();
+  await expect(trail).toHaveAttribute('data-trail', 'title>room>map');
+  // ← 한 칸: 내 방
+  await back();
+  await expect(page.getByRole('button', { name: /^(Play|놀이하기)$/ })).toBeVisible();
+  await expect(trail).toHaveAttribute('data-trail', 'title>room');
+  // ← 한 칸: 처음 화면
+  await back();
   await expect(today).toBeVisible();
-  await expect(page.getByRole('button', { name: /^(Play|놀이하기)$/ })).toHaveCount(0); // 내 방이 아니다
-  await expect(page.locator('[data-world]')).toHaveCount(0); // 큰 지도도 아니다
-  // 내 방 → 오늘의 놀이 → 휴대폰 뒤로 가기 : 내 방
+  await expect(trail).toHaveCount(0);
+  // 내 방 → 오늘의 놀이 → 휴대폰 뒤로 가기 : 같은 길로 한 칸 (도토리 마을 놀이 목록)
   await page.locator('main button:has(svg[data-icon="play"])').click(); // 시작하기 → 내 방
   await expect(page.getByRole('button', { name: /^(Play|놀이하기)$/ })).toBeVisible();
   await open();
   await expect(heading).toHaveText(en.lessons.addition1.title);
   await page.goBack();
-  await expect(page.getByRole('button', { name: /^(Play|놀이하기)$/ })).toBeVisible();
-  await expect(today).toBeVisible();
+  await expect(page.locator('[data-hall="acornVillage"]')).toBeVisible({ timeout: 15_000 });
+});
+
+test('길 표시: 낮은 가로 화면에서는 머리말 줄 안에 작게, 방 메뉴는 갈 곳마다 다른 색', async ({ browser }) => {
+  for (const vp of [{ width: 360, height: 740 }, { width: 844, height: 390 }]) {
+    const context = await browser.newContext({ viewport: vp });
+    await seed(context, { save: RETURNING, locale: 'ko' });
+    const page = await context.newPage();
+    await page.goto('/');
+    await startApp(page);
+    const trail = page.locator('[data-trail]:visible');
+    await expect(trail).toHaveCount(1);
+    await expect(trail).toHaveAttribute('data-trail', 'title>room');
+    // 낮은 가로 화면: 길 표시가 머리말(header) 안에. 세로 화면: 머리말 아래 따로 한 줄
+    expect(await trail.evaluate((el) => Boolean(el.closest('header')))).toBe(vp.height < 500);
+    // 방 메뉴 버튼 6개의 바탕색이 모두 다르다
+    const colors = await page.locator('nav button').evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
+    expect(colors).toHaveLength(6);
+    expect(new Set(colors).size).toBe(6);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await context.close();
+  }
 });
 
 test('다음에 갈 곳: 지도에서 그 마을 대문에 화살표, 루루 위에 말풍선, 마을 목록에 여기부터', async ({ page, context }) => {
@@ -151,7 +192,7 @@ test('화면 안내는 하루에 한 번만 저절로: 같은 날 방에 다시 
   await page.getByRole('button', { name: /^Play$/ }).click();
   await expect(page.locator('[data-world]')).toBeVisible();
   await page.getByRole('button', { name: 'Go back' }).click(); // 지도 → 방
-  await expect(page.locator('nav')).toBeVisible();
+  await expect(page.locator('nav:has(button)')).toBeVisible();
   const before = await clips();
   await page.waitForTimeout(600);
   expect(await clips()).toBe(before); // 같은 날 다시 온 방: 조용히 (스피커 버튼은 그대로)

@@ -37,7 +37,7 @@ export default function CheckScreen({ onRoom, onMap }: { onRoom: () => void; onM
 
   if (step === 'intro') {
     return (
-      <AppShell background="bg-gradient-to-b from-apricot/40 via-cream to-wheat">
+      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat">
         <ScreenHeader title={t('check.title')} onBack={onRoom} />
         <GuideBubble speaker="lulu" expression="thinking" text={`${t('check.ask')} ${t('check.intro')}`} say={[t('check.ask'), t('check.intro')]} />
         <div className="mt-auto grid gap-2">
@@ -54,7 +54,7 @@ export default function CheckScreen({ onRoom, onMap }: { onRoom: () => void; onM
 
   if (step === 'result') {
     return (
-      <AppShell background="bg-gradient-to-b from-apricot/40 via-cream to-wheat">
+      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat">
         <ScreenHeader title={t('check.title')} onBack={onRoom} />
         <GuideBubble
           speaker="lulu"
@@ -128,7 +128,7 @@ function Question({
     act({ type: 'answer', answer: c, correct: answer, choices: lesson.applyChoices.length, handsOn: lesson.apply.kind !== 'chain' });
   };
   return (
-    <AppShell background="bg-gradient-to-b from-apricot/40 via-cream to-wheat" fit>
+    <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit>
       <ScreenHeader title={t('check.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls']">
         <p className="text-lg font-semibold text-wood [grid-area:from]">{t('check.progress', { n: formatNumber(index + 1), total: formatNumber(total) })}</p>

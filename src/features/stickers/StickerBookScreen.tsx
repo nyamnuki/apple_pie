@@ -31,7 +31,7 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
   };
 
   return (
-    <AppShell background="bg-gradient-to-b from-apricot/40 via-cream to-wheat">
+    <AppShell background="bg-gradient-to-b from-lavender/60 via-cream to-wheat">
       <ScreenHeader title={t('stickers.title')} onBack={onBack} />
       <p className="mb-1 text-lg">{t('stickers.intro', { n: formatNumber(owned.size), total: formatNumber(STICKERS.length) })}</p>
       {game.dailyDone.length > 0 && <p className="mb-1 text-base font-semibold">{t('stickers.stamps', { n: formatNumber(game.dailyDone.length) })}</p>}
