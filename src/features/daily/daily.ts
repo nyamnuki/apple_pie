@@ -1,6 +1,5 @@
 import { LESSONS } from '../../data/math/lessons';
 import { lessonForSeed } from '../math/variation';
-import { dateKey } from '../../utils/dates';
 import type { Level } from '../../data/math/sceneRules';
 import type { LessonId, MathLesson } from '../../types/math';
 
@@ -52,17 +51,4 @@ export function dailyLesson(
   const top = scored.filter((s) => s.score === best).map((s) => s.l);
   const lesson = kept ?? top[n % top.length];
   return lessonForSeed(lesson, n, level, boostOf(lesson.id));
-}
-
-// 며칠 연속으로 풀었는지: 오늘(아직 안 풀었으면 어제)부터 거꾸로 하루씩. 끊기면 0 (혼내지 않고 그냥 안 보여 준다)
-export function streak(done: readonly string[], today: Date): number {
-  const days = new Set(done);
-  const d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  if (!days.has(dateKey(d))) d.setDate(d.getDate() - 1);
-  let n = 0;
-  while (days.has(dateKey(d))) {
-    n++;
-    d.setDate(d.getDate() - 1);
-  }
-  return n;
 }

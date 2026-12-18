@@ -15,7 +15,7 @@ import { spokenPart } from '../math/speech';
 import { lessonKey } from '../../data/math/lessons';
 import { answerReducer, applyMode, canAnswer, type LessonAction, type LessonState } from '../math/lessonFlow';
 import { withoutPrefix } from '../math/equation';
-import { streak, dailyLesson } from './daily';
+import { dailyLesson } from './daily';
 import { dateKey } from '../../utils/dates';
 import { readString, writeString } from '../../services/storage/localStore';
 
@@ -79,7 +79,6 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
       ? [sayPart('apply')]
       : [t('math.tryAgain'), sayPart(`hint${level}` as 'hint1')];
 
-  const days = streak(game.dailyDone, today); // 연속으로 푼 날
 
   const choose = (c: MathAnswer) => {
     if (!canAnswer(attempt)) return;
@@ -116,7 +115,6 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
               </span>
               <span className="text-xl font-bold">
                 {t('daily.stamps', { n: formatNumber(game.dailyDone.length) })}
-                {days >= 2 && <span className="block text-lg">{t('daily.streak', { n: formatNumber(days) })}</span>}
               </span>
             </div>
             {justSolved && goldenForStamp(game.dailyDone.length) ? (
