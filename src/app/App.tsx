@@ -164,7 +164,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         <Suspense fallback={<Loading onBack={loadingBack()} />}>{renderScreen()}</Suspense>
       </TrailProvider>
       <BreakReminder />
-      <PlayTimeTracker />
+      {/* 어른 화면(설정·어른 확인·어른 설정)을 보는 시간은 아이 놀이 시간이 아니다 */}
+      <PlayTimeTracker paused={screen === 'settings' || screen === 'parentGate' || screen === 'parent'} />
     </>
   );
 
