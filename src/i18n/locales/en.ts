@@ -23,7 +23,8 @@ export const en = {
     again: "Today's game · Play again",
     aria: "Today's game: {title}",
     ariaWhere: "Today's game: {title}, in {region}",
-    here: 'Here!',
+    // speech bubble above Lulu on the map: the village to go to next (not where Lulu is)
+    goTo: "Let's go to {region}!",
     startHere: 'Start here',
     basket: "Today's game · Mix-up basket",
     goal: 'Done today: {n} of {total}',

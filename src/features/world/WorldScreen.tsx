@@ -472,16 +472,16 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
                 {placeName(here)}
               </span>
             )}
-            {/* 문 앞이 아니면 루루가 다음에 갈 마을을 그림으로 알려 준다 ('여기!') */}
+            {/* 문 앞이 아니면 루루가 다음에 갈 마을을 그림과 이름으로 알려 준다 ('도토리 마을에 가요!') */}
             {!here && !moving && goalPlace && (
               <span
                 data-goal-bubble={goalRegion}
                 aria-hidden="true"
-                className="pointer-events-none absolute z-[7] flex w-max items-center gap-1 rounded-2xl border-2 border-[#3b2a1e] bg-[#fff8ea] px-3 py-1 text-base font-bold leading-tight text-[#3b2a1e] shadow-pop"
+                className="pointer-events-none absolute z-[7] flex w-max max-w-[75%] items-center gap-1 rounded-2xl border-2 border-[#3b2a1e] bg-[#fff8ea] px-3 py-1 text-base font-bold leading-tight text-[#3b2a1e] shadow-pop"
                 style={{ left: Math.min(px(WIDTH) * 0.8, Math.max(px(WIDTH) * 0.2, lx)), top: ly - px(LULU_H) - 8, transform: 'translate(-50%, -100%)' }}
               >
                 <RegionIcon id={goalRegion} size={24} />
-                {t('today.here')}
+                <span>{t('today.goTo', { region: tKey(getRegion(goalRegion).nameKey) })}</span>
               </span>
             )}
           </div>
