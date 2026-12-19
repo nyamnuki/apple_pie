@@ -342,3 +342,25 @@ test.describe('한국 새벽에 찍은 사진', () => {
     expect(download.suggestedFilename()).toBe('my-room-2026-12-20.png');
   });
 });
+
+test('며칠 만에 돌아오면 내 방에서 루루가 반갑게 맞는다', async ({ page, context }) => {
+  const day = new Date(2026, 11, 20, 10, 0);
+  await page.clock.setFixedTime(day);
+  const old = new Date(2026, 11, 14, 10, 0).toISOString();
+  const save = makeSave({ completedLessons: ['counting1'], lessonStats: { counting1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: old } } });
+  await seed(context, { save });
+  await page.goto('/');
+  await startApp(page);
+  await expect(guide(page)).toHaveText('So nice to see you again! Which game shall we play today?');
+});
+
+test('어제 오늘의 문제만 풀었으면 반갑게 맞는 말은 나오지 않는다', async ({ page, context }) => {
+  const day = new Date(2026, 11, 20, 10, 0);
+  await page.clock.setFixedTime(day);
+  const old = new Date(2026, 11, 14, 10, 0).toISOString();
+  const save = makeSave({ completedLessons: ['counting1'], lessonStats: { counting1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: old } } });
+  await seed(context, { save: { ...save, game: { ...save.game, dailyDone: ['2026-12-19'] } } });
+  await page.goto('/');
+  await startApp(page);
+  await expect(guide(page)).not.toHaveText(/see you again/);
+});
