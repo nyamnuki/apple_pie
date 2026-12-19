@@ -111,6 +111,9 @@ export function collectEnglishDraft(): EnglishLine[] {
       const line = t(`growth.${status}`, { skill: t(`parent.skills.${g.id}`) });
       add(`growth.${status}:${g.id}`, line, line);
     }
+  // 나중에 더한 문장은 끝에 둔다 (앞 번호가 바뀌지 않게)
+  add('room.tips.welcomeBack', t('room.tips.welcomeBack'), t('room.tips.welcomeBack'));
+  for (let n = 1; n <= 12; n++) add(`wrapUp.bubbleDay:${n}`, t('wrapUp.bubbleDay', { n: fmt(n) }), t('wrapUp.bubbleDay', { n: fmt(n) }));
 
   const merged = new Map<string, Draft>();
   const aloudOrder: string[] = [];

@@ -6022,5 +6022,122 @@
   ],
   "display": "Bead necklace: Coming soon.",
   "text": "Bead necklace: Coming soon."
+ },
+ {
+  "no": 669,
+  "file": "669.mp3",
+  "keys": [
+   "room.tips.welcomeBack"
+  ],
+  "display": "So nice to see you again! Which game shall we play today?",
+  "text": "So nice to see you again! Which game shall we play today?"
+ },
+ {
+  "no": 670,
+  "file": "670.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:1"
+  ],
+  "display": "Games played today: 1. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: one. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 671,
+  "file": "671.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:2"
+  ],
+  "display": "Games played today: 2. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: two. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 672,
+  "file": "672.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:3"
+  ],
+  "display": "Games played today: 3. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: three. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 673,
+  "file": "673.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:4"
+  ],
+  "display": "Games played today: 4. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: four. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 674,
+  "file": "674.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:5"
+  ],
+  "display": "Games played today: 5. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: five. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 675,
+  "file": "675.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:6"
+  ],
+  "display": "Games played today: 6. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: six. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 676,
+  "file": "676.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:7"
+  ],
+  "display": "Games played today: 7. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: seven. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 677,
+  "file": "677.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:8"
+  ],
+  "display": "Games played today: 8. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: eight. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 678,
+  "file": "678.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:9"
+  ],
+  "display": "Games played today: 9. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: nine. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 679,
+  "file": "679.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:10"
+  ],
+  "display": "Games played today: 10. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: ten. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 680,
+  "file": "680.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:11"
+  ],
+  "display": "Games played today: 11. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: eleven. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 681,
+  "file": "681.mp3",
+  "keys": [
+   "wrapUp.bubbleDay:12"
+  ],
+  "display": "Games played today: 12. Lulu is going to have a snack and a little rest. See you soon!",
+  "text": "Games played today: twelve. Lulu is going to have a snack and a little rest. See you soon!"
  }
 ]
