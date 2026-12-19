@@ -2,6 +2,7 @@ import { dateKey } from '../../utils/dates';
 import { readString, writeString } from '../../services/storage/localStore';
 import { LESSONS } from '../../data/math/lessons';
 import type { LessonId } from '../../types/math';
+import { timeOfDay } from '../room/timeOfDay';
 
 // ===== 오늘의 모험 끝: 마무리 장면 (개선 프롬프트 3-1) =====
 // 오늘 끝낸 놀이와 받은 스티커를 따로 된 칸(mathTown.dayLog)에 적어 둔다. 진행 저장 형식은 그대로다.
@@ -83,3 +84,9 @@ export function markWrapUpShown(now = new Date()): DayLog {
 
 // 장면에 보여 줄 놀이: 같은 놀이는 한 번만, 끝낸 순서대로
 export const uniqueLessons = (log: DayLog): LessonId[] => [...new Set(log.lessons)];
+
+// 마무리 장면에서 루루가 하는 말: 낮에는 간식 먹고 쉬러 가고, 저녁·밤에만 잘 시간이라고 한다
+// (아침에 '이제 잘 시간'이라고 하면 아이가 헷갈린다)
+export function wrapUpLine(now: Date): { key: 'wrapUp.bubble' | 'wrapUp.bubbleDay'; sleepy: boolean } {
+  return timeOfDay(now) === 'day' ? { key: 'wrapUp.bubbleDay', sleepy: false } : { key: 'wrapUp.bubble', sleepy: true };
+}

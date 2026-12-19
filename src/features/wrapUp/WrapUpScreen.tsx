@@ -10,7 +10,7 @@ import { getLesson, lessonKey } from '../../data/math/lessons';
 import { MATH_ITEMS } from '../../data/math/items';
 import { getSticker } from '../../data/stickers/stickers';
 import { useI18n } from '../../i18n';
-import { readDayLog, uniqueLessons } from './dayLog';
+import { readDayLog, uniqueLessons, wrapUpLine } from './dayLog';
 import { useGame } from '../../app/GameProvider';
 import GiftBar from '../stickers/GiftBar';
 import { giftProgress } from '../stickers/nextGift';
@@ -25,7 +25,8 @@ export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; o
   const lessons = uniqueLessons(log);
   const stickers = log.stickers.map((id) => getSticker(id)).filter((s): s is NonNullable<typeof s> => !!s);
   // 루루가 말하는 수 = 아래 그림 수 (같은 놀이를 다시 해도 한 번만 센다)
-  const line = t('wrapUp.bubble', { n: formatNumber(lessons.length) });
+  const [mood] = useState(() => wrapUpLine(new Date()));
+  const line = t(mood.key, { n: formatNumber(lessons.length) });
 
   return (
     <AppShell background="bg-gradient-to-b from-lavender/60 via-cream to-apricot/50">
@@ -34,10 +35,10 @@ export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; o
       <div data-wrap-up className="flex min-h-0 flex-1 flex-col gap-3">
         <div className="relative">
           <GuideBubble speaker="lulu" expression="happy" text={line} />
-          {/* 하품: 작은 Z 와 달 (움직임 줄이기면 가만히) */}
-          <span aria-hidden="true" className="pointer-events-none absolute left-14 top-0 animate-bob text-lg font-bold text-wood/80">
+          {/* 하품: 작은 Z (저녁·밤에만. 움직임 줄이기면 가만히) */}
+          {mood.sleepy && <span data-wrap-sleepy aria-hidden="true" className="pointer-events-none absolute left-14 top-0 animate-bob text-lg font-bold text-wood/80">
             z<span className="text-sm">z</span>
-          </span>
+          </span>}
         </div>
 
         <section aria-labelledby="wrap-games" className="storybook-card rounded-3xl px-5 py-4">
