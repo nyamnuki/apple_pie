@@ -334,6 +334,7 @@ export const en = {
     hint: 'Tap a village, shop or tent and Lulu will walk there. Arrow keys work too.',
     home: "Lulu's house",
     homeGo: 'Go home',
+    goal: 'next place to go',
   },
   // 마을마다 기다리는 상대 친구 (도트 그림). 이름
   opponents: {

@@ -335,6 +335,7 @@ export const ko: Messages = {
     hint: '마을·가게·천막을 누르면 루루가 걸어가요. 화살표 키로도 움직여요.',
     home: '루루네 집',
     homeGo: '집에 가기',
+    goal: '다음에 갈 곳',
   },
   opponents: {
     tanu: { name: '너굴이' },
