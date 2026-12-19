@@ -24,7 +24,8 @@ export const ko: Messages = {
     again: '오늘의 놀이 · 다시 해 보기',
     aria: '오늘의 놀이: {title}',
     ariaWhere: '오늘의 놀이: {title}, {region}',
-    here: '여기!',
+    // 지도에서 루루 머리 위 말풍선: 다음에 갈 마을 (루루가 있는 곳이 아니다)
+    goTo: '{region}에 가요!',
     startHere: '여기부터',
     basket: '오늘의 놀이 · 골고루 바구니',
     goal: '오늘 {total}개 가운데 {n}개 했어요',
