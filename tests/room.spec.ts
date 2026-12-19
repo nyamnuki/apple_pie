@@ -330,3 +330,15 @@ test('내 가방: 방에 아직 안 놓은 가구가 맨 앞에 노란 테두리
   await expect(items.first()).toContainText('Toy Chest');
   await expect(page.locator('[data-to-place]')).toHaveCount(1);
 });
+
+test.describe('한국 새벽에 찍은 사진', () => {
+  test.use({ timezoneId: 'Asia/Seoul' });
+  test('파일 이름 날짜가 기기 날짜와 같다 (세계 표준시 날짜가 아니라)', async ({ page, context }) => {
+    await seed(context, { save: makeSave() });
+    await page.clock.setFixedTime(new Date('2026-12-19T16:30:00Z')); // 서울 12월 20일 01:30
+    await page.goto('/');
+    await startApp(page);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Take a photo of my room' }).click()]);
+    expect(download.suggestedFilename()).toBe('my-room-2026-12-20.png');
+  });
+});
