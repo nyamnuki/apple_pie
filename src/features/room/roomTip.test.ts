@@ -77,4 +77,12 @@ describe('며칠 만에 돌아왔을 때', () => {
     const back = game({ completedLessons: ['counting1', 'comparing1'], lessonStats: at(new Date(2026, 11, 20, 8).toISOString()) });
     expect(roomTip(back, DEFAULT_LAYOUT, now).key).toBe('room.tips.newRegion');
   });
+
+  it('오늘의 문제만 푼 날도 왔던 날로 친다', () => {
+    const old = at(new Date(2026, 11, 10, 10).toISOString());
+    expect(daysAway(game({ lessonStats: old, dailyDone: ['2026-12-19'] }), now)).toBe(1);
+    expect(daysAway(game({ lessonStats: old, playDays: { '2026-12-18': 2 } }), now)).toBe(2);
+    expect(daysAway(game({ lessonStats: old, dailyDone: ['2026-12-20'] }), now)).toBe(0);
+    expect(daysAway(game({ lessonStats: old }), now)).toBe(10);
+  });
 });
