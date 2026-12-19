@@ -113,6 +113,9 @@ test('다음에 갈 곳: 지도에서 그 마을 대문에 화살표, 루루 위
   await expect(page.locator('[data-start-here]')).toHaveCount(0); // 오늘의 놀이는 이 마을 놀이가 아니다
   await page.getByRole('button', { name: 'Go back' }).click();
   await expect(page.locator('[data-goal="acornVillage"]')).toBeVisible();
+  // 화살표는 그림이라 읽지 않으므로, 마을 단추 이름에 '다음에 갈 곳'
+  await expect(page.getByRole('button', { name: /^Acorn Village/ })).toHaveAccessibleName(/, next place to go$/);
+  await expect(page.getByRole('button', { name: /^Moonlight Forest/ })).not.toHaveAccessibleName(/next place to go/);
   await page.getByRole('button', { name: /^Acorn Village/ }).click();
   await expect(page.locator('[data-hall="acornVillage"]')).toBeVisible({ timeout: 15_000 });
   // 마을 간판: 놀이 수만큼 동그라미 (RETURNING 은 도토리 마을에서 2개 해 봤다)

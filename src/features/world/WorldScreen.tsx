@@ -366,7 +366,9 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
               const locked = lockedPlace(p);
               const name = placeName(p);
               const prog = p.kind === 'village' ? regionProgress(p.region, game.completedLessons) : null;
-              const label = p.kind === 'festival' ? `${name}, ${medalLine}` : locked ? `${name}, ${t('village.locked')}. ${lockLine(p) ?? ''}`.trim() : prog ? `${name}, ${gamesLine(prog)}${p.kind === 'village' && game.festivalMedals.includes(p.region) ? `, ${t('festival.medal')}` : ''}` : name;
+              const base = p.kind === 'festival' ? `${name}, ${medalLine}` : locked ? `${name}, ${t('village.locked')}. ${lockLine(p) ?? ''}`.trim() : prog ? `${name}, ${gamesLine(prog)}${p.kind === 'village' && game.festivalMedals.includes(p.region) ? `, ${t('festival.medal')}` : ''}` : name;
+              // 화살표가 가리키는 다음에 갈 마을은 화면 읽기에서도 알 수 있게 (화살표·말풍선은 그림이라 읽지 않는다)
+              const label = goalPlace && p.id === goalPlace.id && here?.id !== goalPlace.id ? `${base}, ${t('world.goal')}` : base;
               return (
                 <button
                   key={p.id}
