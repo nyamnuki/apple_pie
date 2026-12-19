@@ -5,9 +5,14 @@ const IDLE_SECONDS = 120; // 이만큼 아무것도 누르지 않으면 세지 �
 const FLUSH_SECONDS = 15; // 이만큼 모이면 적는다
 
 // 화면이 보이고 아이가 노는 동안만 1초씩 센다. 화면에는 아무것도 그리지 않는다.
-export default function PlayTimeTracker() {
+// paused: 어른 화면을 보는 동안은 세지 않는다.
+export default function PlayTimeTracker({ paused = false }: { paused?: boolean }) {
   const pending = useRef(0);
   const lastInput = useRef(Date.now());
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     const flush = () => {
@@ -22,7 +27,7 @@ export default function PlayTimeTracker() {
       else lastInput.current = Date.now();
     };
     const timer = window.setInterval(() => {
-      if (document.visibilityState === 'hidden') return;
+      if (document.visibilityState === 'hidden' || pausedRef.current) return;
       if (Date.now() - lastInput.current > IDLE_SECONDS * 1000) return;
       pending.current += 1;
       if (pending.current >= FLUSH_SECONDS) flush();
