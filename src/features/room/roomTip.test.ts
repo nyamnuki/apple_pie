@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newCraftable, newCraftableCount, roomTip, unplacedCount } from './roomTip';
+import { daysAway, newCraftable, newCraftableCount, roomTip, unplacedCount } from './roomTip';
 import { createInitialGameState, type GameState } from '../../app/gameState';
 import { DEFAULT_LAYOUT } from './roomState';
 
@@ -33,7 +33,7 @@ describe('roomTip', () => {
   });
 
   it('그 밖에는 다정한 말이 놀이 횟수에 따라 돌아간다', () => {
-    const keys = [0, 1, 2, 3].map((n) => roomTip(game({ completedLessons: ['counting1'], lessonStats: stats(n) }), DEFAULT_LAYOUT).key);
+    const keys = [0, 1, 2, 3].map((n) => roomTip(game({ completedLessons: ['counting1'], lessonStats: stats(n) }), DEFAULT_LAYOUT, new Date('2026-10-26T12:00:00Z')).key);
     expect(keys).toEqual(['room.tips.cozy1', 'room.tips.cozy2', 'room.tips.cozy3', 'room.tips.cozy1']);
   });
 
@@ -59,5 +59,22 @@ describe('newCraftable', () => {
     const rich = game({ completedLessons: ['counting1'], resources: { acorn: 4, apple: 2 } });
     expect(newCraftable(rich)).toHaveLength(newCraftableCount(rich));
     expect(newCraftable(createInitialGameState())).toEqual([]);
+  });
+});
+
+describe('며칠 만에 돌아왔을 때', () => {
+  const at = (d: string) => ({ counting1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: d } });
+  const now = new Date(2026, 11, 20, 9);
+  it('마지막 놀이부터 며칠인지 (기록이 없으면 0)', () => {
+    expect(daysAway(game({}), now)).toBe(0);
+    expect(daysAway(game({ lessonStats: at(new Date(2026, 11, 17, 21).toISOString()) }), now)).toBe(3);
+    expect(daysAway(game({ lessonStats: at(new Date(2026, 11, 19, 23).toISOString()) }), now)).toBe(1);
+  });
+
+  it('3일 넘게 쉬었으면 반갑게 맞고, 놀이를 하면 다음 말로', () => {
+    const away = game({ completedLessons: ['counting1', 'comparing1'], lessonStats: at(new Date(2026, 11, 16, 10).toISOString()) });
+    expect(roomTip(away, DEFAULT_LAYOUT, now)).toEqual({ key: 'room.tips.welcomeBack' });
+    const back = game({ completedLessons: ['counting1', 'comparing1'], lessonStats: at(new Date(2026, 11, 20, 8).toISOString()) });
+    expect(roomTip(back, DEFAULT_LAYOUT, now).key).toBe('room.tips.newRegion');
   });
 });

@@ -60,6 +60,7 @@ export const en = {
     },
     tips: {
       firstGame: "Let's play a math game and collect materials!",
+      welcomeBack: 'So nice to see you again! Which game shall we play today?',
       newRegion: '{region} is open now! Shall we explore?',
       place: 'Your {name} is waiting in your bag. Let’s put it in the room!',
       canCraft: 'You have enough materials for the {name}! Let’s visit the Workshop.',
