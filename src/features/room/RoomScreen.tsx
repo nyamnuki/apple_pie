@@ -143,7 +143,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             daily="room"
             text={note ? t(note) : tipText}
             say={[note ? t(note) : tipSay]}
-            expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key.startsWith('room.tips.cozy') ? 'happy' : 'cheer'}
+            expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key === 'room.tips.welcomeBack' || tip.key.startsWith('room.tips.cozy') ? 'happy' : 'cheer'}
           />
         )}
       </div>

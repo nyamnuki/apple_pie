@@ -61,6 +61,7 @@ export const ko: Messages = {
     },
     tips: {
       firstGame: '수학 놀이를 하고 재료를 모아 볼까요?',
+      welcomeBack: '다시 만나서 반가워요! 오늘은 어떤 놀이를 해 볼까요?',
       newRegion: '{region}, 이제 갈 수 있어요! 가 볼까요?',
       place: '{name}, 아직 가방에 있어요. 방에 놓아 볼까요?',
       canCraft: '재료가 모였어요! 공방에서 {name}, 만들 수 있어요.',

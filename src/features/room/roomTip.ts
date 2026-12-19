@@ -12,9 +12,12 @@ export type RoomTip = { key: TranslationKey; nameKey?: TranslationKey; regionKey
 
 const COZY: TranslationKey[] = ['room.tips.cozy1', 'room.tips.cozy2', 'room.tips.cozy3'];
 
-export function roomTip(game: GameState, layout: RoomLayout): RoomTip {
+export function roomTip(game: GameState, layout: RoomLayout, now = new Date()): RoomTip {
   // 1) 아직 놀이를 하나도 안 했다
   if (game.completedLessons.length === 0) return { key: 'room.tips.firstGame' };
+
+  // 1-1) 며칠 만에 돌아왔다: 반갑게 맞는다 (오래 쉬었다고 탓하지 않는다. 놀이를 하나 하면 다음 말로 넘어간다)
+  if (daysAway(game, now) >= AWAY_DAYS) return { key: 'room.tips.welcomeBack' };
 
   // 2) 새로 열렸는데 아직 안 가 본 마을
   const fresh = REGIONS.find((r) => r.unlock.type !== 'always' && isRegionOpen(r.id, game.completedLessons, game.startRegion) && regionProgress(r.id, game.completedLessons).done === 0);
@@ -31,6 +34,18 @@ export function roomTip(game: GameState, layout: RoomLayout): RoomTip {
   // 5) 그 밖에: 놀이 횟수에 따라 돌아가며 다정한 말
   const plays = Object.values(game.lessonStats).reduce((n, s) => n + (s?.plays ?? 0), 0);
   return { key: COZY[plays % COZY.length] };
+}
+
+// 마지막으로 놀이를 한 날부터 오늘까지 며칠 (기록이 없으면 0)
+export const AWAY_DAYS = 3;
+export function daysAway(game: Pick<GameState, 'lessonStats'>, now: Date): number {
+  const last = Object.values(game.lessonStats).reduce<number>((max, s) => {
+    const t = s ? Date.parse(s.lastPlayed) : NaN;
+    return Number.isFinite(t) && t > max ? t : max;
+  }, -Infinity);
+  if (!Number.isFinite(last)) return 0;
+  const day = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.max(0, Math.round((day(now) - day(new Date(last))) / 86_400_000));
 }
 
 // 가방에 있는데 방에 안 놓은 그 가구 수 (벽지 제외)
