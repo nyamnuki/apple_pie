@@ -93,7 +93,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
     setFlash((n) => n + 1);
     play.place();
     const now = new Date();
-    const ok = await saveRoomPhoto(el, `my-room-${now.toISOString().slice(0, 10)}.png`, t('room.photoCaption', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(now) }));
+    const ok = await saveRoomPhoto(el, `my-room-${dateKey(now)}.png`, t('room.photoCaption', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(now) }));
     setNote(ok ? null : 'room.photoFailed');
   };
   const toggleLight = (uid: string) => {

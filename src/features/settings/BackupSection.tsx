@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Save, Download, Upload } from '../../components/icons';
 import BigButton from '../../components/BigButton';
+import { dateKey } from '../../utils/dates';
 import { useGame } from '../../app/GameProvider';
 import { useRoom } from '../room/RoomProvider';
 import { backupText, parseSave } from '../../services/storage/gameSave';
@@ -27,7 +28,7 @@ export default function BackupSection({ className }: { className: string }) {
   }, []);
 
   const download = () => {
-    downloadBlob(new Blob([backupText(game, layout)], { type: 'application/json' }), `math-town-backup-${new Date().toISOString().slice(0, 10)}.json`);
+    downloadBlob(new Blob([backupText(game, layout)], { type: 'application/json' }), `math-town-backup-${dateKey(new Date())}.json`);
     setStep({ kind: 'saved' });
   };
 
