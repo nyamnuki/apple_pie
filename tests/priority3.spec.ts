@@ -35,6 +35,22 @@ async function toWrapUp(page: Page, context: BrowserContext) {
   return title;
 }
 
+test('오늘의 모험 끝: 낮에는 간식 먹고 쉬고, 밤에만 잘 시간 (z 표시도 밤에만)', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await page.clock.setFixedTime(new Date(2026, 11, 20, 10, 0));
+  await toWrapUp(page, context);
+  await expect(page.getByText('Lulu is going to have a snack and a little rest.', { exact: false })).toBeVisible();
+  await expect(page.locator('[data-wrap-sleepy]')).toHaveCount(0);
+});
+
+test('오늘의 모험 끝: 저녁·밤에는 잘 시간', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await page.clock.setFixedTime(new Date(2026, 11, 20, 20, 30));
+  await toWrapUp(page, context);
+  await expect(page.getByText('Lulu is getting sleepy.', { exact: false })).toBeVisible();
+  await expect(page.locator('[data-wrap-sleepy]')).toHaveCount(1);
+});
+
 test('놀이 3개를 끝내면 보상 다음에 오늘의 모험 끝. 기본은 오늘은 여기까지 (처음 화면으로)', async ({ page, context }) => {
   const problems = collectProblems(page);
   await toWrapUp(page, context);
