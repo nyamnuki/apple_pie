@@ -117,6 +117,9 @@ test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많�
   await expect(card.locator('[data-glance-home="counting"]')).toBeVisible();
   // 놀이 시간: 지난 7일과 오늘 (오래된 날은 빼고, 이 시험 동안 몇 초 더 셀 수 있다)
   await expect(card.locator('[data-glance-time]')).toContainText(/Play time: about 1[01] min in the last 7 days, 1[01] min today/);
+  // 이번 주 막대: 오늘 칸에 그날 놀이 시간
+  const todayBar = page.getByRole('region', { name: 'This week', exact: true }).getByRole('listitem').last();
+  await expect(todayBar).toHaveAccessibleName(/^Today: 0, 1[01] min$/);
   // 어른 화면 내용 가운데 맨 위
   const first = await page.evaluate(() => {
     const g = document.querySelector('[data-glance]')!.getBoundingClientRect().top;
