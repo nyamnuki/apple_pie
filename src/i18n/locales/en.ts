@@ -1336,6 +1336,7 @@ export const en = {
     weekTitle: 'This week',
     weekTotal: 'Games finished in the last 7 days: {n}',
     weekDay: '{day}: {n}',
+    weekMinutes: '{n} min',
     today: 'Today',
     practiceTitle: 'Nice to play together',
     practiceTip: 'Your child saw a lot of hints in these games. Try playing one together and talk about what you see.',

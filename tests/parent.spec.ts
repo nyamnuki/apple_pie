@@ -172,7 +172,8 @@ test('이번 주 놀이: 놀이를 끝내면 오늘 막대가 1 늘어난다', a
   const week = page.getByRole('region', { name: 'This week', exact: true });
   await expect(week).toContainText('Games finished in the last 7 days: 1');
   await expect(week.getByRole('listitem')).toHaveCount(7);
-  await expect(week.getByRole('listitem').last()).toHaveAccessibleName('Today: 1');
+  // 놀이 시간도 세었으면 ', N min' 이 붙는다
+  await expect(week.getByRole('listitem').last()).toHaveAccessibleName(/^Today: 1(, \d+ min)?$/);
 });
 
 test('함께 해 보면 좋은 놀이: 힌트를 많이 본 놀이만', async ({ page, context }) => {
