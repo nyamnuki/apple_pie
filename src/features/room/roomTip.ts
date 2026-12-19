@@ -36,16 +36,22 @@ export function roomTip(game: GameState, layout: RoomLayout, now = new Date()): 
   return { key: COZY[plays % COZY.length] };
 }
 
-// 마지막으로 놀이를 한 날부터 오늘까지 며칠 (기록이 없으면 0)
+// 마지막으로 놀이를 한 날부터 오늘까지 며칠 (기록이 없으면 0).
+// 놀이 기록, 오늘의 문제 도장, 날마다 끝낸 놀이 수 가운데 가장 늦은 날 (오늘의 문제만 푼 날도 왔던 날이다)
 export const AWAY_DAYS = 3;
-export function daysAway(game: Pick<GameState, 'lessonStats'>, now: Date): number {
-  const last = Object.values(game.lessonStats).reduce<number>((max, s) => {
-    const t = s ? Date.parse(s.lastPlayed) : NaN;
-    return Number.isFinite(t) && t > max ? t : max;
-  }, -Infinity);
-  if (!Number.isFinite(last)) return 0;
+export function daysAway(game: Pick<GameState, 'lessonStats'> & Partial<Pick<GameState, 'dailyDone' | 'playDays'>>, now: Date): number {
   const day = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
-  return Math.max(0, Math.round((day(now) - day(new Date(last))) / 86_400_000));
+  const fromKey = (k: string) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k);
+    return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : NaN;
+  };
+  const days = [
+    ...Object.values(game.lessonStats).map((s) => (s ? Date.parse(s.lastPlayed) : NaN)).filter(Number.isFinite).map((t) => day(new Date(t))),
+    ...(game.dailyDone ?? []).map(fromKey),
+    ...Object.entries(game.playDays ?? {}).filter(([, n]) => n > 0).map(([k]) => fromKey(k)),
+  ].filter(Number.isFinite);
+  if (days.length === 0) return 0;
+  return Math.max(0, Math.round((day(now) - Math.max(...days)) / 86_400_000));
 }
 
 // 가방에 있는데 방에 안 놓은 그 가구 수 (벽지 제외)
