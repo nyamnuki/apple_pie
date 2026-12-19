@@ -38,6 +38,20 @@ export function addPlayTime(log: PlayTimeLog, seconds: number, now = new Date())
 
 export function savePlayTime(seconds: number, now = new Date()): void {
   writeString(PLAY_TIME_KEY, JSON.stringify(addPlayTime(readPlayTime(), seconds, now)));
+  if (!DATE_KEY.test(readString(PLAY_TIME_SINCE_KEY) ?? '')) writeString(PLAY_TIME_SINCE_KEY, dateKey(now));
+}
+
+// 이 기기에서 놀이 시간을 처음 센 날 (날짜가 지나도 지우지 않는다). 없으면 null
+export const PLAY_TIME_SINCE_KEY = 'mathTown.playTimeSince';
+export function playTimeSince(): string | null {
+  const v = readString(PLAY_TIME_SINCE_KEY);
+  return v && DATE_KEY.test(v) ? v : null;
+}
+
+// 센 지 아직 일주일이 안 됐는지 ('지난 7일' 합계가 다 차지 않았다고 알려 줄 때)
+export function countingIsNew(since: string | null, now = new Date()): boolean {
+  if (!since) return true;
+  return since > lastDays(now, 7)[6]; // 지난 7일의 첫날보다 늦게 시작했으면 아직 덜 찼다
 }
 
 // 오늘부터 거꾸로 n일의 날짜
@@ -61,4 +75,7 @@ export function playMinutes(log: PlayTimeLog, now = new Date()): { today: number
 }
 
 // 어른 화면에서 진행을 모두 지울 때 함께 지운다
-export const clearPlayTime = () => writeString(PLAY_TIME_KEY, '{}');
+export const clearPlayTime = () => {
+  writeString(PLAY_TIME_KEY, '{}');
+  writeString(PLAY_TIME_SINCE_KEY, '');
+};

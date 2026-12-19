@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { addPlayTime, playMinutes, readPlayTime, PLAY_TIME_KEY, KEEP_DAYS } from './playTime';
+import { addPlayTime, countingIsNew, playMinutes, playTimeSince, readPlayTime, savePlayTime, PLAY_TIME_KEY, PLAY_TIME_SINCE_KEY, KEEP_DAYS } from './playTime';
 
 describe('놀이 시간', () => {
   const now = new Date(2026, 11, 18, 20);
@@ -34,5 +34,19 @@ describe('놀이 시간', () => {
     expect(readPlayTime()).toEqual({});
     localStorage.setItem(PLAY_TIME_KEY, '{');
     expect(readPlayTime()).toEqual({});
+  });
+});
+
+describe('놀이 시간을 처음 센 날', () => {
+  const now = new Date(2026, 11, 20, 9);
+  it('처음 적을 때 한 번만 남고, 일주일이 지나면 새로 센 것이 아니다', () => {
+    localStorage.removeItem(PLAY_TIME_SINCE_KEY);
+    savePlayTime(30, new Date(2026, 11, 18, 9));
+    savePlayTime(30, now);
+    expect(playTimeSince()).toBe('2026-12-18');
+    expect(countingIsNew('2026-12-18', now)).toBe(true);
+    expect(countingIsNew('2026-12-14', now)).toBe(false); // 지난 7일의 첫날
+    expect(countingIsNew('2026-12-15', now)).toBe(true);
+    expect(countingIsNew(null, now)).toBe(true);
   });
 });
