@@ -23,7 +23,7 @@ const skillOf = (id: LessonId): SkillId | undefined => {
   return area ? SKILL_GROUPS.find((g) => (g.areas as readonly MathArea[]).includes(area))?.id : undefined;
 };
 
-export function weekGlance(game: Pick<GameState, 'playDays' | 'completedLessons' | 'lessonStats' | 'ledger'>, today: Date): WeekGlance {
+export function weekGlance(game: Pick<GameState, 'playDays' | 'completedLessons' | 'lessonStats' | 'ledger'> & Partial<Pick<GameState, 'dailyDone'>>, today: Date): WeekGlance {
   const week = lastWeek(game.playDays, today);
   const from = dateKey(week[0].date); // 지난 7일의 첫날
   const inWeek = (d: string) => d >= from;
@@ -55,5 +55,7 @@ export function weekGlance(game: Pick<GameState, 'playDays' | 'completedLessons'
     .map(([id]) => skillOf(id as LessonId))
     .find((s): s is SkillId => !!s);
 
-  return { days: week.filter((d) => d.n > 0).length, games: week.reduce((sum, d) => sum + d.n, 0), newSkills, hintSkills, playedSkill: latest ?? null };
+  // 놀이한 날: 놀이를 끝냈거나 오늘의 문제를 푼 날 (오늘의 문제만 푼 날도 논 날이다)
+  const daily = new Set(game.dailyDone ?? []);
+  return { days: week.filter((d) => d.n > 0 || daily.has(dateKey(d.date))).length, games: week.reduce((sum, d) => sum + d.n, 0), newSkills, hintSkills, playedSkill: latest ?? null };
 }
