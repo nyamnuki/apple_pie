@@ -376,6 +376,7 @@ export const ko: Messages = {
   wrapUp: {
     title: '오늘의 모험 끝',
     bubble: '오늘 놀이 {n}개를 했어요. 아함, 루루는 이제 잘 시간이에요. 또 만나요!',
+    bubbleDay: '오늘 놀이 {n}개를 했어요. 루루는 간식 먹고 잠깐 쉬어요. 또 만나요!',
     games: '오늘 한 놀이',
     stickers: '오늘 받은 스티커',
     stop: '오늘은 여기까지',

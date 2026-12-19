@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { DAY_LOG_KEY, markStoppedToday, markWrapUpShown, noteBasket, noteFinished, noteRest, readDayLog, stoppedToday, uniqueLessons, wrapUpDue } from './dayLog';
+import { DAY_LOG_KEY, markStoppedToday, markWrapUpShown, noteBasket, noteFinished, noteRest, readDayLog, stoppedToday, uniqueLessons, wrapUpDue, wrapUpLine } from './dayLog';
 import { SAVE_KEY } from '../../services/storage/gameSave';
 import { LESSONS } from '../../data/math/lessons';
 
@@ -90,5 +90,13 @@ describe('오늘의 모험 끝 (마무리 장면)', () => {
     markStoppedToday(day);
     expect(stoppedToday(day)).toBe(true);
     expect(stoppedToday(nextDay)).toBe(false);
+  });
+});
+
+describe('마무리 장면 루루의 말', () => {
+  it('낮에는 간식 먹고 쉬러 가고, 저녁·밤에만 잘 시간', () => {
+    expect(wrapUpLine(new Date(2026, 11, 20, 10))).toEqual({ key: 'wrapUp.bubbleDay', sleepy: false });
+    expect(wrapUpLine(new Date(2026, 11, 20, 18))).toEqual({ key: 'wrapUp.bubble', sleepy: true });
+    expect(wrapUpLine(new Date(2026, 11, 20, 22))).toEqual({ key: 'wrapUp.bubble', sleepy: true });
   });
 });

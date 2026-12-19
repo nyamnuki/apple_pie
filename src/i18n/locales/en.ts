@@ -376,6 +376,7 @@ export const en = {
   wrapUp: {
     title: "Today's adventure is done",
     bubble: 'Games played today: {n}. Yawn... Lulu is getting sleepy. See you soon!',
+    bubbleDay: 'Games played today: {n}. Lulu is going to have a snack and a little rest. See you soon!',
     games: "Today's games",
     stickers: 'Stickers from today',
     stop: "That's all for today",
