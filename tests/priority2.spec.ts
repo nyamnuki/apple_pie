@@ -6,6 +6,7 @@ import { answerOf } from '../src/features/math/answers';
 import { basketLessons, chooseBasket } from '../src/features/basket/basket';
 import { LESSONS } from '../src/data/math/lessons';
 import { en } from '../src/i18n/locales/en';
+import enClips from '../src/data/voice/en.json';
 import type { LessonId } from '../src/types/math';
 
 // 개선 프롬프트 2순위: 상대 친구가 같이 예상하기, 내가 할 수 있게 된 것 지도, 복습 바구니
@@ -95,7 +96,10 @@ test('내가 할 수 있게 된 것: 스티커 도감 맨 위, 해 본 것은 �
   const before = (await said(page)).length;
   const line = en.growth.done.replace('{skill}', en.parent.skills.subtraction);
   await map.getByRole('button', { name: line }).click();
-  await expect.poll(async () => (await said(page)).slice(before).some((x) => x.startsWith('tts:') && x.includes(en.parent.skills.subtraction))).toBe(true);
+  // 녹음이 있으면 녹음 파일로, 없으면 기기 음성으로 읽는다 (2026-12-20 영어 녹음 추가)
+  const clip = (enClips as Record<string, string>)[line];
+  expect(clip).toBeTruthy();
+  await expect.poll(async () => (await said(page)).slice(before).some((x) => x.endsWith(`/voice/en/${clip}`))).toBe(true);
   const serious = (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id);
   expect(serious).toEqual([]);
 });
