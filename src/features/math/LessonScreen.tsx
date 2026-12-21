@@ -133,7 +133,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     const progress = regionProgress(lesson.region, after);
     const regionComplete = !game.completedLessons.includes(lesson.id) && progress.done === progress.total;
     const boostAfter = nextChallenge({ boost, streak: game.lessonStats[lesson.id]?.streak }, missCount(state)).boost;
-    setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, newOutfit: outfit?.id ?? null, regionComplete, levelUp: boostAfter > boost ? boostAfter : null, firstTown: game.completedLessons.length === 0 });
+    setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, newOutfit: outfit?.id ?? null, regionComplete, levelUp: boostAfter > boost && boostAfter >= 1 ? boostAfter : null, firstTown: game.completedLessons.length === 0 });
     play.reward();
     // 보상과 마을 열림이 겹치지 않게 마을 열림은 0.5초 뒤에
     if (newRegion || regionComplete) later.current.push(window.setTimeout(() => playRef.current.unlock(), 500));

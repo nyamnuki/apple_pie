@@ -1351,6 +1351,7 @@ export const ko: Messages = {
     lessonsTitle: '놀이별 기록',
     lessonsIntro: '힌트도 배우는 과정이에요. 아이가 아직 연습 중인 부분을 알려 줘요.',
     stats: '{plays}번 함 · 한 번에 맞힘 {firstTry}번 · 본 힌트 {hints}개 · 도전 단계 {boost}',
+    gentleLevel: '0 아래 (작은 수로 연습 중)',
     lastPlayed: '마지막으로 한 때: {time}',
     notPlayed: '아직 안 했어요',
     keptSafe: '이 브라우저는 진행 상황을 이 기기에 안전하게 지키고 있어요.',

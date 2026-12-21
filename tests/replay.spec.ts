@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { startApp, seed, makeSave, guide, waitLastButtonEnabled, answersFor, collectProblems, goToRegion } from './helpers';
+import { startApp, seed, makeSave, guide, waitLastButtonEnabled, answersFor, collectProblems, goToRegion, playCountingApples, readSave, savedStats } from './helpers';
 import { sceneKey } from '../src/features/math/variation';
 
 // 다시 할 때 (물건까지 바뀌는 문제): 수만이 아니라 물건·많은 쪽도 바뀌고, 문장과 답 버튼 이름이 그 장면을 따른다
@@ -56,5 +56,22 @@ test('잘 아는 놀이(도전 단계가 오른 끝낸 놀이)는 다시 할 때
   await page.getByRole('button', { name: /Counting Apples/ }).click();
   await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Answer choices' })).toHaveCount(0);
+  expect(problems).toEqual([]);
+});
+
+test('자주 못 맞힌 놀이(천천히 단계)는 작은 수로 내고, 한 번에 맞혀도 도전 단계를 알리지 않는다', async ({ page, context }) => {
+  const { lesson } = answersFor('counting1', 2, -1);
+  expect(lesson.apply.kind === 'count' && lesson.apply.total <= 13).toBe(true);
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'], lessonStats: { counting1: { plays: 2, firstTry: 0, hints: 4, lastPlayed: '2026-10-26T09:00:00Z', boost: -1 } } }) });
+  const problems = collectProblems(page);
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await goToRegion(page, /^Acorn Village/);
+  await playCountingApples(page, true, 2);
+  await expect(page.getByText(/Challenge level/i)).toHaveCount(0);
+  await savedStats(page, 'counting1', 3); // 이번 판 기록이 저장될 때까지
+  const save = await readSave(page);
+  expect(save.game.lessonStats.counting1).toMatchObject({ plays: 3, boost: -1, streak: 1 });
   expect(problems).toEqual([]);
 });

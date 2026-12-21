@@ -5,7 +5,7 @@ import { FURNITURE } from '../furniture/furniture';
 import { STICKERS } from '../stickers/stickers';
 import { PETS } from '../../features/pets/pets';
 import { sceneVars } from '../../features/math/answers';
-import { lessonForPlay, MAX_BOOST } from '../../features/math/variation';
+import { lessonForPlay, MAX_BOOST, MIN_BOOST } from '../../features/math/variation';
 import { spokenPart } from '../../features/math/speech';
 import { withoutPrefix } from '../../features/math/equation';
 import { countWord } from '../../services/speech/speech';
@@ -39,7 +39,7 @@ export function voiceLines(locale: Locale): string[] {
     for (const part of ['observe', 'manipulate', 'manipulateDone'] as LessonTextPart[]) add(t(lessonKey(lesson.id, part), vars(lesson.explore)));
     add(t(lessonKey(lesson.id, 'discover')));
     for (const level of ['normal', 'hard'] as const)
-      for (let boost = 0; boost <= MAX_BOOST; boost++)
+      for (let boost = MIN_BOOST; boost <= MAX_BOOST; boost++)
         for (let p = 0; p < PLAYS; p++) {
           const v = lessonForPlay(lesson, p, level, boost);
           for (const part of ['predict', 'verify'] as LessonTextPart[]) add(spokenPart(lesson.id, part, vars(v.predict), t));
