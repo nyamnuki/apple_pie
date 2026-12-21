@@ -11,7 +11,8 @@ import { spokenPart } from '../math/speech';
 import { withoutPrefix } from '../math/equation';
 import { lessonKey } from '../../data/math/lessons';
 import { MATH_ITEMS } from '../../data/math/items';
-import { answerReducer, applyMode, canAnswer, type LessonAction, type LessonState } from '../math/lessonFlow';
+import { answerReducer, applyMode, canAnswer, canHint, freshTry, type LessonAction, type TryState } from '../math/lessonFlow';
+import HintButton from '../math/components/HintButton';
 import { basketLessons, markBasketDone, rememberedBasket } from './basket';
 import { useGame } from '../../app/GameProvider';
 import { noteBasket } from '../wrapUp/dayLog';
@@ -19,7 +20,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n, type TranslationKey } from '../../i18n';
 import type { MathAnswer, MathLesson } from '../../types/math';
 
-type Try = Pick<LessonState, 'wrong' | 'level' | 'helpDone' | 'solved' | 'assisted'>;
+type Try = TryState;
 const tryReducer = (s: Try, a: LessonAction): Try => answerReducer(s, a);
 
 // 복습 바구니: 끝낸 놀이에서 섞은 3~5문제. 문제마다 해 보기와 같은 규칙 (틀리면 힌트, 같이 해 보기).
@@ -87,21 +88,23 @@ function Fruits({ filled, total, big = false }: { filled: number; total: number;
 function Question({ lesson, index, total, onBack, onNext }: { lesson: MathLesson; index: number; total: number; onBack: () => void; onNext: () => void }) {
   const { t, tKey, formatNumber } = useI18n();
   const { play } = useSound();
-  const [attempt, act] = useReducer(tryReducer, { wrong: [], level: 0, helpDone: false, solved: false, assisted: false } as Try);
+  const [attempt, act] = useReducer(tryReducer, freshTry());
   const answer = answerOf(lesson.apply);
   const vars = sceneVars(lesson.apply, formatNumber, tKey);
   const tr = (key: string, v?: Record<string, string | number>) => t(key as TranslationKey, v);
   const sayPart = (part: 'apply' | 'correct' | 'hint1' | 'hint2' | 'hint3') => spokenPart(lesson.id, part, vars, tr);
   const shown = (part: 'apply' | 'correct' | 'hint1' | 'hint2' | 'hint3') => t(lessonKey(lesson.id, part), vars);
   const right = (text: string) => (attempt.assisted ? `${t('math.foundTogether')} ${withoutPrefix(text, t('math.rightPrefix'))}` : text);
-  const text = attempt.solved ? right(shown('correct')) : attempt.level === 0 ? shown('apply') : `${t('math.tryAgain')} ${shown(`hint${attempt.level}` as 'hint1')}`;
+  const text = attempt.solved ? right(shown('correct')) : attempt.level === 0 ? shown('apply') : attempt.wrong.length === 0 ? shown(`hint${attempt.level}` as 'hint1') : `${t('math.tryAgain')} ${shown(`hint${attempt.level}` as 'hint1')}`;
   const say = attempt.solved
     ? attempt.assisted
       ? [t('math.foundTogether'), withoutPrefix(sayPart('correct'), t('math.rightPrefix'))]
       : [sayPart('correct')]
     : attempt.level === 0
       ? [sayPart('apply')]
-      : [t('math.tryAgain'), sayPart(`hint${attempt.level}` as 'hint1')];
+      : attempt.wrong.length === 0
+        ? [sayPart(`hint${attempt.level}` as 'hint1')]
+        : [t('math.tryAgain'), sayPart(`hint${attempt.level}` as 'hint1')];
   const choose = (c: MathAnswer) => {
     if (!canAnswer(attempt)) return;
     if (c !== answer) play.tryAgain();
@@ -117,6 +120,11 @@ function Question({ lesson, index, total, onBack, onNext }: { lesson: MathLesson
             {t('basket.progress', { n: formatNumber(index + 1), total: formatNumber(total) })}
           </p>
           <Fruits filled={index + (attempt.solved ? 1 : 0)} total={total} />
+          {canHint(attempt) && (
+            <span className="ml-auto">
+              <HintButton onHint={() => act({ type: 'hint', handsOn: lesson.apply.kind !== 'chain' })} />
+            </span>
+          )}
         </div>
         <div className="[grid-area:guide]">
           <GuideBubble compact speaker="lulu" expression={attempt.solved ? 'happy' : attempt.level > 0 ? 'cheer' : 'thinking'} text={text} say={say} />

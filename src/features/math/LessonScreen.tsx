@@ -28,7 +28,8 @@ import { giftProgress } from '../stickers/nextGift';
 import { GUIDE_OF } from '../../data/regions/guides';
 import { isRegionOpen, regionProgress } from '../../utils/regions';
 import type { FieldMode } from './fields/useSequence';
-import { applyMode, canAnswer, hintLevel, lessonReducer, quickStart, startState, type LessonState, type Stage } from './lessonFlow';
+import { applyMode, canAnswer, canHint, hintLevel, lessonReducer, missCount, quickStart, startState, type LessonState, type Stage } from './lessonFlow';
+import HintButton from './components/HintButton';
 import { equationOf, withoutPrefix } from './equation';
 import EquationLine from './components/EquationLine';
 import GuessCompare from './components/GuessCompare';
@@ -131,12 +132,12 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     // 이 놀이로 그 마을 놀이를 처음 모두 끝냈는지
     const progress = regionProgress(lesson.region, after);
     const regionComplete = !game.completedLessons.includes(lesson.id) && progress.done === progress.total;
-    const boostAfter = nextChallenge({ boost, streak: game.lessonStats[lesson.id]?.streak }, state.wrong.length).boost;
+    const boostAfter = nextChallenge({ boost, streak: game.lessonStats[lesson.id]?.streak }, missCount(state)).boost;
     setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, newOutfit: outfit?.id ?? null, regionComplete, levelUp: boostAfter > boost ? boostAfter : null, firstTown: game.completedLessons.length === 0 });
     play.reward();
     // 보상과 마을 열림이 겹치지 않게 마을 열림은 0.5초 뒤에
     if (newRegion || regionComplete) later.current.push(window.setTimeout(() => playRef.current.unlock(), 500));
-    gameDispatch({ type: 'completeLesson', lesson, wrongTries: state.wrong.length, at: new Date().toISOString() });
+    gameDispatch({ type: 'completeLesson', lesson, wrongTries: missCount(state), at: new Date().toISOString() });
     noteFinished(lesson.id, reward.sticker); // 오늘의 모험 끝 장면에 보여 줄 오늘 기록 (따로 된 칸)
     onComplete?.();
     dispatch({ type: 'next' });
@@ -192,6 +193,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
         if (state.solved && state.assisted) return `${t('math.foundTogether')} ${withoutPrefix(t(k('correct'), vars(lesson.apply)), t('math.rightPrefix'))}`;
         if (state.solved) return t(k('correct'), vars(lesson.apply));
         if (level === 0) return t(k('apply'), vars(lesson.apply));
+        // 힌트 단추로만 본 힌트는 '다른 방법으로 해 볼까요?' 없이 (아직 틀리지 않았다)
+        if (state.wrong.length === 0) return t(k(`hint${level}`), vars(lesson.apply));
         return `${t('math.tryAgain')} ${t(k(`hint${level}`), vars(lesson.apply))}`;
       case 'complete':
         return t('math.completeTitle');
@@ -216,6 +219,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
         if (state.solved && state.assisted) return [t('math.foundTogether'), withoutPrefix(say('correct', lesson.apply), t('math.rightPrefix'))];
         if (state.solved) return [say('correct', lesson.apply)];
         if (level === 0) return [say('apply', lesson.apply)];
+        if (state.wrong.length === 0) return [say(`hint${level}` as 'hint1', lesson.apply)];
         return [t('math.tryAgain'), say(`hint${level}` as 'hint1', lesson.apply)];
     }
   })();
@@ -322,7 +326,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           sticker={earned.sticker}
           guide={speaker}
           praise={praiseFor({
-            wrongTries: state.wrong.length,
+            wrongTries: missCount(state),
             assisted: state.assisted,
             guessRight: state.guess !== null && state.guess === predictAnswer,
             counting: COUNTING_KINDS.includes(lesson.apply.kind),
@@ -353,7 +357,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           onMoreGames={onExit}
           friend={{
             id: friendId,
-            text: t(state.assisted || state.wrong.length > 0 ? 'friend.reward3' : playNo % 2 === 0 ? 'friend.reward1' : 'friend.reward2', { name: friendName }),
+            text: t(state.assisted || missCount(state) > 0 ? 'friend.reward3' : playNo % 2 === 0 ? 'friend.reward1' : 'friend.reward2', { name: friendName }),
           }}
           next={
             onNext && upNext
@@ -382,6 +386,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
             <div className="min-w-0 flex-1">
               <StageProgress stage={state.stage} />
             </div>
+            {/* 힌트: 해 보기에서 틀리기 전에도 다음 힌트를 스스로 (lessonFlow.ts 'hint') */}
+            {state.stage === 'apply' && canHint(state) && <HintButton onHint={() => dispatch({ type: 'hint', handsOn: !isChain })} />}
             {/* 다시 보기: 만져 본 뒤(예상하기부터) 언제든 살펴보기 시범을 다시 */}
             {WATCH_STAGES.includes(state.stage) && (
               // 좁은 화면에서는 아이콘만 (이름은 화면 읽기용으로 그대로)

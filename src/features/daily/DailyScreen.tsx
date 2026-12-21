@@ -13,7 +13,8 @@ import { GUIDE_OF } from '../../data/regions/guides';
 import { answerOf, sceneVars } from '../math/answers';
 import { spokenPart } from '../math/speech';
 import { lessonKey } from '../../data/math/lessons';
-import { answerReducer, applyMode, canAnswer, type LessonAction, type LessonState } from '../math/lessonFlow';
+import { answerReducer, applyMode, canAnswer, canHint, freshTry, type LessonAction, type TryState } from '../math/lessonFlow';
+import HintButton from '../math/components/HintButton';
 import { withoutPrefix } from '../math/equation';
 import { dailyLesson } from './daily';
 import { dateKey } from '../../utils/dates';
@@ -29,7 +30,7 @@ import type { LessonId, MathAnswer } from '../../types/math';
 
 // 오늘의 문제: 끝낸 놀이에서 하루 한 문제. 틀리면 그 놀이의 힌트, 두 번 틀리면 직접 만져 보기(끝내야 다시 고름),
 // 세 번이면(남은 답이 하나면) 같이 해 보기 → 답을 '같이 찾았어요'로 보여 준다. 놀이 화면의 해 보기와 같은 규칙 (math/lessonFlow.ts).
-type Try = Pick<LessonState, 'wrong' | 'level' | 'helpDone' | 'solved' | 'assisted'>;
+type Try = TryState;
 const tryReducer = (s: Try, a: LessonAction): Try => answerReducer(s, a);
 export default function DailyScreen({ onBack }: { onBack: () => void }) {
   const { t, tKey, formatNumber } = useI18n();
@@ -52,7 +53,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
   useEffect(() => {
     if (lesson) writeString(PICK_KEY, JSON.stringify({ date: key, lessonId: lesson.id }));
   }, [lesson, key]);
-  const [attempt, act] = useReducer(tryReducer, undefined, () => ({ wrong: [], level: 0, helpDone: false, solved: game.dailyDone.includes(key), assisted: false }) as Try);
+  const [attempt, act] = useReducer(tryReducer, undefined, () => freshTry(game.dailyDone.includes(key)));
   const { wrong, level, solved, assisted } = attempt;
   const [justSolved, setJustSolved] = useState(false); // 이 화면에서 방금 풀었는지 (선물은 그때만 보여 준다)
   // 방금 답이 나오면 (스스로 맞혔거나 같이 찾았거나) 도장. 틀려도 벌칙은 없다.
@@ -69,7 +70,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
   const k = (part: Parameters<typeof lessonKey>[1]) => t(lessonKey(lesson.id, part), vars);
   // 같이 찾았으면 '맞아요!' 대신 '같이 찾았어요!'
   const right = (text: string) => (assisted ? `${t('math.foundTogether')} ${withoutPrefix(text, t('math.rightPrefix'))}` : text);
-  const text = solved ? `${right(k('correct'))} ${t('daily.stamp')}` : level === 0 ? k('apply') : `${t('math.tryAgain')} ${k(`hint${level}` as 'hint1')}`;
+  const text = solved ? `${right(k('correct'))} ${t('daily.stamp')}` : level === 0 ? k('apply') : wrong.length === 0 ? k(`hint${level}` as 'hint1') : `${t('math.tryAgain')} ${k(`hint${level}` as 'hint1')}`;
   // 소리로 읽을 글 (수·물건이 바뀌는 문장은 짧은 듣기용 문장: math/speech.ts)
   const tr = t as (key: string, v?: Record<string, string | number>) => string;
   const sayPart = (part: 'apply' | 'correct' | 'hint1' | 'hint2' | 'hint3') => spokenPart(lesson.id, part, vars, tr);
@@ -77,7 +78,9 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
     ? [...(assisted ? [t('math.foundTogether'), withoutPrefix(sayPart('correct'), t('math.rightPrefix'))] : [sayPart('correct')]), t('daily.stamp')]
     : level === 0
       ? [sayPart('apply')]
-      : [t('math.tryAgain'), sayPart(`hint${level}` as 'hint1')];
+      : wrong.length === 0
+        ? [sayPart(`hint${level}` as 'hint1')]
+        : [t('math.tryAgain'), sayPart(`hint${level}` as 'hint1')];
 
 
   const choose = (c: MathAnswer) => {
@@ -92,7 +95,10 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
       <ScreenHeader title={t('daily.title')} onBack={onBack} />
       {/* 높이가 낮은 가로 화면: 장면을 왼쪽, 답 버튼을 오른쪽에 두어 답이 화면 아래로 숨지 않게 */}
       <div className="flex flex-1 flex-col gap-4 [@media(max-height:500px)]:grid [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls']">
-        <p className="text-lg font-semibold text-wood [@media(max-height:500px)]:text-base [grid-area:from]">{t('daily.from', { lesson: t(lessonKey(lesson.id, 'title')) })}</p>
+        <div className="flex items-center justify-between gap-2 [grid-area:from]">
+          <p className="min-w-0 text-lg font-semibold text-wood [@media(max-height:500px)]:text-base">{t('daily.from', { lesson: t(lessonKey(lesson.id, 'title')) })}</p>
+          {canHint(attempt) && <HintButton onHint={() => act({ type: 'hint', handsOn: lesson.apply.kind !== 'chain' })} />}
+        </div>
         <div className="[grid-area:guide]">
           <GuideBubble compact text={text} say={say} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
         </div>
