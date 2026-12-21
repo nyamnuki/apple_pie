@@ -25,7 +25,8 @@ test('놀이 해 보기에서 힌트 단추: 다른 방법 말 없이 힌트 1, 
   await page.getByRole('button', { name: 'Next' }).click(); // 해 보기
 
   await page.getByRole('button', { name: 'Show a hint' }).click();
-  await expect(guide(page)).toHaveText('Look carefully. Did you count each one just once?');
+  // 힌트 1 (물건 이름은 판마다 다르다), 앞에 '다른 방법으로' 말이 붙지 않는다
+  await expect(guide(page)).toHaveText(/^Look carefully\. Did you count .+ just once\?$/);
   await expect(choices.getByRole('button', { disabled: true })).toHaveCount(0); // 틀린 답으로 지워진 것이 없다
   await choices.getByRole('button', { name: apply, exact: true }).click();
   await expect(page.getByRole('button', { name: 'Show a hint' })).toHaveCount(0); // 맞힌 뒤에는 없다
