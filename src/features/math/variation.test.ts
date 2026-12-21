@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { itemsOf, lessonForPlay, sameKey, sceneKey, sceneMark, sceneSize, varyScene } from './variation';
+import { clampBoost, itemsOf, lessonForPlay, MIN_BOOST, sameKey, sceneKey, sceneMark, sceneSize, varyScene } from './variation';
 import { answerOf, sceneVars } from './answers';
 import { LESSONS, lessonKey } from '../../data/math/lessons';
 import { sizeOk } from '../../data/math/sceneRules';
@@ -373,5 +373,49 @@ describe('도장 사슬은 판마다 상자 수가 바뀐다', () => {
     });
     expect(answers).toEqual([5, 4, 5, 4]);
     expect(lessonForPlay(chain, 0)).toBe(chain); // 0 판은 원래 놀이 그대로
+  });
+});
+
+describe('천천히 단계 (도전 단계 -1: 자주 못 맞히는 아이에게 작은 수)', () => {
+  for (const level of ['normal', 'hard'] as const)
+    it(`${level} 천천히: 범위 안, 정답이 선택지에 딱 한 번, 가르치는 점 그대로`, () => {
+      for (const lesson of LESSONS)
+        for (let p = 1; p <= 25; p++) {
+          const v = lessonForPlay(lesson, p, level, -1);
+          for (const [orig, scene, choices] of [[lesson.predict, v.predict, v.predictChoices], [lesson.apply, v.apply, v.applyChoices]] as const) {
+            expect(sizeOk(scene, 'normal'), `${lesson.id} ${JSON.stringify(scene)}`).toBe(true);
+            expect(scene.kind).toBe(orig.kind);
+            expect(choices.filter((c) => c === answerOf(scene))).toHaveLength(1);
+            expect(new Set(choices).size).toBe(choices.length);
+            if (scene.kind === 'add') expect(scene.start + scene.add).toBeGreaterThan(10);
+            if (scene.kind === 'subtract') expect(scene.start - scene.remove).toBeLessThan(10);
+            if (orig.kind === 'compare') expect(answerOf(scene) === 'same').toBe(answerOf(orig) === 'same');
+          }
+        }
+    });
+
+  it('보통: 천천히 단계는 다시 하는 판의 보통 범위보다 작은 수', () => {
+    const avg = (lesson: (typeof LESSONS)[number], boost: number) => {
+      const sizes = Array.from({ length: 30 }, (_, p) => sceneSize(lessonForPlay(lesson, p + 1, 'normal', boost).apply));
+      return sizes.reduce((a, b) => a + b, 0) / sizes.length;
+    };
+    const scaled = ['count', 'compare', 'add', 'subtract', 'groups', 'hops', 'pairs', 'share', 'double', 'difference', 'equalGroups', 'array', 'times', 'shapes', 'measure'];
+    for (const lesson of LESSONS.filter((l) => scaled.includes(l.apply.kind))) expect(avg(lesson, -1), lesson.id).toBeLessThan(avg(lesson, 0));
+    const count = LESSONS.find((l) => l.id === 'counting1')!;
+    for (let p = 1; p <= 20; p++) {
+      const s = lessonForPlay(count, p, 'normal', -1).apply;
+      expect(s.kind === 'count' && s.total <= 13).toBe(true);
+    }
+  });
+
+  it('어려움: 천천히 단계는 보통 범위(20) 안', () => {
+    for (const lesson of LESSONS)
+      for (let p = 1; p <= 10; p++) expect(sizeOk(lessonForPlay(lesson, p, 'hard', -1).apply, 'normal'), lesson.id).toBe(true);
+  });
+
+  it('도전 단계 값은 -1~3 으로 맞춘다 (이상한 값은 0)', () => {
+    expect(clampBoost(-5)).toBe(MIN_BOOST);
+    expect(clampBoost(9)).toBe(3);
+    expect(clampBoost(Number.NaN)).toBe(0);
   });
 });

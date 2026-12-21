@@ -3,7 +3,7 @@ import type { MathScene } from '../../types/math';
 // ===== 어려움 단계 =====
 // '보통'은 20 까지의 수 (5~7세 기준), '어려움'은 50 까지의 수를 쓴다. 어른 설정에서 고른다.
 // 가르치는 내용과 화면 모양은 같고, 수만 커진다.
-// 놀이마다 '도전 단계'(0~3)가 있어 한 번에 맞힐수록 수가 커진다. 어려움의 도전 단계는 100 가까이까지 (variation.ts)
+// 놀이마다 '도전 단계'(-1~3)가 있어 한 번에 맞힐수록 수가 커지고, 자주 못 맞히면 작아진다(-1: 천천히 단계). 어려움의 도전 단계는 100 가까이까지 (variation.ts)
 export type Level = 'normal' | 'hard';
 export const LEVELS = ['normal', 'hard'] as const;
 

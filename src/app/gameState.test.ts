@@ -95,7 +95,7 @@ describe('놀이 기록 (부모 화면)', () => {
     expect(s.lessonStats.counting1).toMatchObject({ plays: 1, firstTry: 1, hints: 0, lastPlayed: AT, boost: 0, streak: 1 });
     expect(s.lessonStats.counting1?.recent).toEqual([sceneMark('p', counting.predict), sceneMark('a', counting.apply)]);
     s = gameReducer(s, finish(counting, 2, '2026-10-26T10:00:00.000Z'));
-    expect(s.lessonStats.counting1).toMatchObject({ plays: 2, firstTry: 1, hints: 2, lastPlayed: '2026-10-26T10:00:00.000Z', boost: 0 });
+    expect(s.lessonStats.counting1).toMatchObject({ plays: 2, firstTry: 1, hints: 2, lastPlayed: '2026-10-26T10:00:00.000Z', boost: -1 });
     expect(s.lessonStats.counting1?.streak).toBeUndefined();
     // 힌트는 3단계까지만 있으므로 한 판에 3개까지만 센다
     s = gameReducer(s, finish(counting, 5));
@@ -103,11 +103,11 @@ describe('놀이 기록 (부모 화면)', () => {
     expect(s.lessonStats.addition1).toBeUndefined();
   });
 
-  it('도전 단계: 두 판 연달아 한 번에 맞히면 +1 (3까지), 한 번 틀리면 그대로, 두 번 이상 틀리면 -1 (0까지)', () => {
+  it('도전 단계: 두 판 연달아 한 번에 맞히면 +1 (3까지), 한 번 틀리면 그대로, 두 번 이상 틀리면 -1 (천천히 단계 -1 까지)', () => {
     let s = createInitialGameState();
     const boost = () => s.lessonStats.counting1?.boost;
     // [틀린 횟수, 그 판 뒤의 도전 단계]
-    for (const [wrong, want] of [[0, 0], [0, 1], [0, 1], [0, 2], [0, 2], [0, 3], [0, 3], [0, 3], [1, 3], [0, 3], [2, 2], [3, 1], [5, 0], [2, 0]] as const) {
+    for (const [wrong, want] of [[0, 0], [0, 1], [0, 1], [0, 2], [0, 2], [0, 3], [0, 3], [0, 3], [1, 3], [0, 3], [2, 2], [3, 1], [5, 0], [2, -1], [2, -1], [0, -1], [0, 0]] as const) {
       s = gameReducer(s, finish(counting, wrong, AT));
       expect(boost()).toBe(want);
     }
@@ -121,6 +121,10 @@ describe('놀이 기록 (부모 화면)', () => {
     expect(nextChallenge({ boost: 1, streak: 1 }, 1)).toEqual({ boost: 1, streak: 0 });
     expect(nextChallenge({ boost: 1, streak: 1 }, 2)).toEqual({ boost: 0, streak: 0 });
     expect(nextChallenge({ boost: 3, streak: 1 }, 0)).toEqual({ boost: 3, streak: 2 });
+    // 0 에서 두 번 이상 못 맞히면 (틀린 답 + 힌트 단추) 천천히 단계로, 거기서 두 판 연달아 맞히면 다시 0
+    expect(nextChallenge({ boost: 0 }, 2)).toEqual({ boost: -1, streak: 0 });
+    expect(nextChallenge({ boost: -1 }, 3)).toEqual({ boost: -1, streak: 0 });
+    expect(nextChallenge({ boost: -1, streak: 1 }, 0)).toEqual({ boost: 0, streak: 0 });
     // 맞힘 → 틀림 → 맞힘 은 오르지 않는다
     let c = nextChallenge({}, 0);
     c = nextChallenge(c, 1);

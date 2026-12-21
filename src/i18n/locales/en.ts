@@ -1350,6 +1350,7 @@ export const en = {
     lessonsTitle: 'Game by game',
     lessonsIntro: 'Hints are part of learning. They show which ideas your child is still practicing.',
     stats: 'Played {plays} times · right on the first try {firstTry} times · hints seen: {hints} · challenge level: {boost}',
+    gentleLevel: 'below 0 (practising with smaller numbers)',
     lastPlayed: 'Last played: {time}',
     notPlayed: 'Not played yet',
     keptSafe: 'This browser keeps the progress safe on this device.',
