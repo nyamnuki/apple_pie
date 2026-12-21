@@ -8,7 +8,8 @@ import SceneField from '../math/fields/SceneField';
 import { answerOf, sceneVars } from '../math/answers';
 import { spokenPart } from '../math/speech';
 import { lessonKey, getLesson } from '../../data/math/lessons';
-import { answerReducer, applyMode, canAnswer, type LessonAction, type LessonState } from '../math/lessonFlow';
+import { answerReducer, applyMode, canAnswer, canHint, freshTry, missCount, type LessonAction, type TryState } from '../math/lessonFlow';
+import HintButton from '../math/components/HintButton';
 import { CHECK_LESSONS, checkPassed } from './check';
 import { raisedStart } from '../../utils/regions';
 import { useGame } from '../../app/GameProvider';
@@ -16,7 +17,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n, type TranslationKey } from '../../i18n';
 import type { MathAnswer } from '../../types/math';
 
-type Try = Pick<LessonState, 'wrong' | 'level' | 'helpDone' | 'solved' | 'assisted'>;
+type Try = TryState;
 const tryReducer = (s: Try, a: LessonAction): Try => answerReducer(s, a);
 
 // 첫 놀이를 끝낸 뒤, 루루가 네 문제만 물어본다. 잘하면 달빛 숲이 열리고, 아니면 도토리 마을에 남는다.
@@ -113,14 +114,14 @@ function Question({
   const { t, tKey, formatNumber } = useI18n();
   const { play } = useSound();
   const lesson = getLesson(lessonId);
-  const [attempt, act] = useReducer(tryReducer, { wrong: [], level: 0, helpDone: false, solved: false, assisted: false } as Try);
+  const [attempt, act] = useReducer(tryReducer, freshTry());
   const answer = answerOf(lesson.apply);
   const vars = sceneVars(lesson.apply, formatNumber, tKey);
   const tr = (key: string, v?: Record<string, string | number>) => t(key as TranslationKey, v);
   const sayPart = (part: 'apply' | 'correct' | 'hint1' | 'hint2' | 'hint3') => spokenPart(lesson.id, part, vars, tr);
   const shown = (part: 'apply' | 'correct' | 'hint1' | 'hint2' | 'hint3') => t(lessonKey(lesson.id, part), vars);
-  const text = attempt.solved ? shown('correct') : attempt.level === 0 ? shown('apply') : `${t('math.tryAgain')} ${shown(`hint${attempt.level}` as 'hint1')}`;
-  const say = attempt.solved ? [sayPart('correct')] : attempt.level === 0 ? [sayPart('apply')] : [t('math.tryAgain'), sayPart(`hint${attempt.level}` as 'hint1')];
+  const text = attempt.solved ? shown('correct') : attempt.level === 0 ? shown('apply') : attempt.wrong.length === 0 ? shown(`hint${attempt.level}` as 'hint1') : `${t('math.tryAgain')} ${shown(`hint${attempt.level}` as 'hint1')}`;
+  const say = attempt.solved ? [sayPart('correct')] : attempt.level === 0 ? [sayPart('apply')] : attempt.wrong.length === 0 ? [sayPart(`hint${attempt.level}` as 'hint1')] : [t('math.tryAgain'), sayPart(`hint${attempt.level}` as 'hint1')];
   const choose = (c: MathAnswer) => {
     if (!canAnswer(attempt)) return;
     if (c !== answer) play.tryAgain();
@@ -131,7 +132,10 @@ function Question({
     <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit>
       <ScreenHeader title={t('check.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls']">
-        <p className="text-lg font-semibold text-wood [grid-area:from]">{t('check.progress', { n: formatNumber(index + 1), total: formatNumber(total) })}</p>
+        <div className="flex items-center justify-between gap-2 [grid-area:from]">
+          <p className="min-w-0 text-lg font-semibold text-wood">{t('check.progress', { n: formatNumber(index + 1), total: formatNumber(total) })}</p>
+          {canHint(attempt) && <HintButton onHint={() => act({ type: 'hint', handsOn: lesson.apply.kind !== 'chain' })} />}
+        </div>
         <div className="[grid-area:guide]">
           <GuideBubble compact speaker="lulu" expression={attempt.solved ? 'happy' : 'thinking'} text={text} say={say} />
         </div>
@@ -140,7 +144,7 @@ function Question({
         </section>
         <div className="min-w-0 [grid-area:controls]">
           {attempt.solved ? (
-            <BigButton size="lg" className="w-full" onClick={() => onNext(!attempt.assisted && attempt.wrong.length === 0)}>
+            <BigButton size="lg" className="w-full" onClick={() => onNext(!attempt.assisted && missCount(attempt) === 0)}>
               {index + 1 >= total ? t('check.finish') : t('math.next')}
             </BigButton>
           ) : (

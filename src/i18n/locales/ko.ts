@@ -197,6 +197,7 @@ export const ko: Messages = {
     played: '해 봤어요',
     firstTryStar: '한 번에 맞힘',
     watchAgain: '다시 보기',
+    hint: '힌트',
     watchTitle: '어떻게 하는지 다시 볼게요',
     close: '닫기',
     front: '맨 앞',
@@ -261,6 +262,7 @@ export const ko: Messages = {
       chain: '구슬 목걸이',
     },
     a11y: {
+      hint: '힌트 보기',
       guide: '{name}의 말',
       counter: '센 수: {n}',
       equationAdd: '{a} 더하기 {b} 하면 {c}',

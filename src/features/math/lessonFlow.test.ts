@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyMode, canAnswer, hintLevel, initialLessonState, lessonReducer, quickStart, startState, type LessonAction, type LessonState } from './lessonFlow';
+import { applyMode, canAnswer, canHint, hintLevel, initialLessonState, missCount, lessonReducer, quickStart, startState, type LessonAction, type LessonState } from './lessonFlow';
 
 // 해 보기 단계에서 시작 (정답 7, 선택지 4개)
 const atApply: LessonState = { ...initialLessonState, stage: 'apply' };
@@ -72,6 +72,44 @@ describe('해 보기: 찍어서 맞히지 않게', () => {
 
   it('다시 하기는 처음부터', () => {
     expect(run(atApply, pick(6), pick(8), { type: 'restart' })).toEqual(initialLessonState);
+  });
+});
+
+describe('힌트 단추: 틀리기 전에 스스로 다음 힌트', () => {
+  const hint = (handsOn = true): LessonAction => ({ type: 'hint', handsOn });
+
+  it('누르면 틀린 답 없이 한 단계씩 오르고, 한 번에 맞힌 것으로 세지 않는다', () => {
+    let s = run(atApply, hint());
+    expect(s).toMatchObject({ level: 1, wrong: [], hints: 1 });
+    expect(canAnswer(s)).toBe(true);
+    expect(missCount(s)).toBe(1);
+    s = run(s, hint());
+    expect(applyMode(s)).toBe('interactive');
+    // 직접 해 보기 중에는 힌트 단추도 답도 잠긴다
+    expect(canHint(s)).toBe(false);
+    expect(run(s, hint())).toBe(s);
+    s = run(s, { type: 'helpDone' }, pick(7));
+    expect(s).toMatchObject({ solved: true, assisted: false, hints: 2 });
+  });
+
+  it('힌트 단추로 오른 뒤에 틀리면 그다음 힌트로 (같은 힌트를 또 보지 않게)', () => {
+    const s = run(atApply, hint(), pick(6));
+    expect(hintLevel(s)).toBe(2);
+    expect(missCount(s)).toBe(2);
+  });
+
+  it('직접 해 보기를 끝낸 뒤 또 누르면 같이 해 보기, 그 뒤로는 단추가 없다', () => {
+    const s = run(atApply, hint(), hint(), { type: 'helpDone' }, hint());
+    expect(applyMode(s)).toBe('demo');
+    expect(canHint(s)).toBe(false);
+    expect(run(s, { type: 'helpDone' })).toMatchObject({ solved: true, assisted: true });
+  });
+
+  it('만질 것이 없는 장면은 힌트 2를 한 것으로, 답을 맞힌 뒤와 해 보기 밖에서는 아무 일도 없다', () => {
+    expect(canAnswer(run(atApply, hint(false), hint(false)))).toBe(true);
+    const solved = run(atApply, pick(7));
+    expect(run(solved, hint())).toBe(solved);
+    expect(run(initialLessonState, hint())).toBe(initialLessonState);
   });
 });
 

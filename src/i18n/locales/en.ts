@@ -196,6 +196,7 @@ export const en = {
     played: 'Played',
     firstTryStar: 'First-try star',
     watchAgain: 'Watch again',
+    hint: 'Hint',
     watchTitle: "Let's watch how it works",
     close: 'Close',
     front: 'Front',
@@ -260,6 +261,7 @@ export const en = {
       chain: 'Bead necklace',
     },
     a11y: {
+      hint: 'Show a hint',
       guide: '{name} says',
       counter: 'Count: {n}',
       equationAdd: '{a} plus {b} equals {c}',
