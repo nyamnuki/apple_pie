@@ -37,6 +37,7 @@ const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
 const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
 const SnackShopScreen = lazy(() => import('../features/snack/SnackShopScreen'));
 const BasketScreen = lazy(() => import('../features/basket/BasketScreen'));
+const QuickLookScreen = lazy(() => import('../features/quick/QuickLookScreen'));
 // 놀이 화면들: 첫 화면에는 필요 없어 따로 불러오고, 첫 화면이 뜬 뒤 한가할 때 미리 받아 둔다
 // (아이가 놀이를 누를 때 빈 화면이 보이지 않게. 같은 import 는 한 번만 받는다)
 const loadLesson = () => import('../features/math/LessonScreen');
@@ -211,6 +212,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       }
       case 'basket':
         return after(basketFrom, { area: 'basket', labelKey: 'basket.title' });
+      case 'quick':
+        return [...map, village(regionId), { area: 'quick', labelKey: 'quick.title' }];
       case 'ledger':
         return after(ledgerFrom, { area: 'ledger', labelKey: 'ledger.title' });
       case 'settings':
@@ -245,6 +248,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return () => setScreen(ledgerFrom);
       case 'basket':
         return () => setScreen(basketFrom);
+      case 'quick':
+        return () => setScreen('math');
       case 'snack':
         return () => toWorld(`shop-${shopId}`);
       case 'festival':
@@ -357,6 +362,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
               setLessonFrom('math');
               setScreen('lesson');
             }}
+            onQuick={() => setScreen('quick')}
             onBack={() => toWorld(`village-${regionId}`)}
           />
         );
@@ -430,6 +436,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <DailyScreen onBack={() => setScreen('room')} />;
       case 'basket':
         return <BasketScreen onComplete={() => setFinished(true)} onBack={() => leaveLesson(() => setScreen(basketFrom))} />;
+      case 'quick':
+        return <QuickLookScreen onBack={() => setScreen('math')} />;
       case 'stickers':
         return <StickerBookScreen onBack={() => setScreen('room')} />;
       case 'inventory':
