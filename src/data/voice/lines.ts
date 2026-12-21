@@ -72,6 +72,8 @@ export function voiceLines(locale: Locale): string[] {
   for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done', 'basket.title']) add(t(key));
   // 하루 한 번 자동 안내 (useDailyRead: 녹음이 있어야 읽는다): 큰 지도, 스티커 도감, 가방
   for (const key of ['world.hint', 'stickers.title', 'inventory.title']) add(t(key));
+  // 반짝 세기: 루루의 말 (수가 들어간 화면 글은 소리로 읽지 않고 '맞아요!' 등 짧은 말만)
+  for (const key of ['quick.title', 'quick.intro', 'quick.ready', 'quick.watch', 'quick.ask', 'quick.lookAgain', 'quick.whySay', 'quick.done', 'quick.moreNext', 'math.rightPrefix']) add(t(key));
   // 내 방 작은 단추의 이름 듣기 (골고루 바구니는 위에)
   add(t('daily.title'));
   // 성장 스티커 지도: 칸을 누르면 읽는 문장

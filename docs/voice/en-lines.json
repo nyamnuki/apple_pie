@@ -6139,5 +6139,95 @@
   ],
   "display": "Games played today: 12. Lulu is going to have a snack and a little rest. See you soon!",
   "text": "Games played today: twelve. Lulu is going to have a snack and a little rest. See you soon!"
+ },
+ {
+  "no": 682,
+  "file": "682.mp3",
+  "keys": [
+   "quick.title"
+  ],
+  "display": "Quick Look",
+  "text": "Quick Look…"
+ },
+ {
+  "no": 683,
+  "file": "683.mp3",
+  "keys": [
+   "quick.intro"
+  ],
+  "display": "The dots will pop up and hide. Don’t count one by one. Look at the shape!",
+  "text": "The dots will pop up and hide. Don’t count one by one. Look at the shape!"
+ },
+ {
+  "no": 684,
+  "file": "684.mp3",
+  "keys": [
+   "quick.ready"
+  ],
+  "display": "Tap Look when you’re ready.",
+  "text": "Tap Look when you’re ready."
+ },
+ {
+  "no": 685,
+  "file": "685.mp3",
+  "keys": [
+   "quick.watch"
+  ],
+  "display": "Watch closely!",
+  "text": "Watch closely!"
+ },
+ {
+  "no": 686,
+  "file": "686.mp3",
+  "keys": [
+   "quick.ask"
+  ],
+  "display": "How many were there?",
+  "text": "How many were there?"
+ },
+ {
+  "no": 687,
+  "file": "687.mp3",
+  "keys": [
+   "quick.lookAgain"
+  ],
+  "display": "Almost! Tap Look again to see them once more.",
+  "text": "Almost! Tap Look again to see them once more."
+ },
+ {
+  "no": 688,
+  "file": "688.mp3",
+  "keys": [
+   "quick.whySay"
+  ],
+  "display": "Looking at the shape helps you count fast.",
+  "text": "Looking at the shape helps you count fast."
+ },
+ {
+  "no": 689,
+  "file": "689.mp3",
+  "keys": [
+   "quick.done"
+  ],
+  "display": "You finished Quick Look! Your eyes are so fast.",
+  "text": "You finished Quick Look! Your eyes are so fast."
+ },
+ {
+  "no": 690,
+  "file": "690.mp3",
+  "keys": [
+   "quick.moreNext"
+  ],
+  "display": "Next time there will be a few more dots.",
+  "text": "Next time there will be a few more dots."
+ },
+ {
+  "no": 691,
+  "file": "691.mp3",
+  "keys": [
+   "math.rightPrefix"
+  ],
+  "display": "Yes!",
+  "text": "Yes!"
  }
 ]
