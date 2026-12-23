@@ -7,6 +7,7 @@ import { LESSONS, lessonKey } from '../../data/math/lessons';
 import { MATH_ITEMS } from '../../data/math/items';
 import { useI18n, type TranslationKey } from '../../i18n';
 import { getRegion } from '../../data/regions/regions';
+import { STICKERS, nextSticker, stickerEmoji } from '../../data/stickers/stickers';
 import RegionIcon from '../../components/RegionIcon';
 import GuideBubble from '../../components/GuideBubble';
 import SpeakButton from '../../components/SpeakButton';
@@ -44,17 +45,25 @@ interface Props {
   regionId: RegionId;
   startHere?: LessonId | null; // 오늘의 놀이 (이 마을 놀이면 '여기부터' 표시)
   onPick: (id: LessonId) => void;
+  onQuick?: () => void; // 반짝 세기 (도토리 마을의 덤 놀이)
   onBack: () => void;
 }
 
+// 반짝 세기가 있는 마을 (처음 마을: 세기를 배우는 곳)
+export const QUICK_REGION: RegionId = 'acornVillage';
+
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).
 // 상대 친구는 놀이 화면 안에서 나온다
-export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: Props) {
+export default function MathMenuScreen({ regionId, startHere, onPick, onQuick, onBack }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const region = getRegion(regionId);
   const lessons = LESSONS.filter((l) => l.region === regionId);
   const done = lessons.filter((l) => game.completedLessons.includes(l.id)).length;
+  // 이 마을 스티커: 모은 장수와 다음에 받을 스티커 (그림자만)
+  const regionStickers = STICKERS.filter((s) => s.region === regionId);
+  const stickersHave = regionStickers.filter((s) => game.stickers.includes(s.id)).length;
+  const comingSticker = nextSticker(regionId, game.stickers);
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
@@ -71,6 +80,21 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
             {lessons.map((l) => (
               <span key={l.id} className={`h-3.5 w-3.5 rounded-full border-2 ${game.completedLessons.includes(l.id) ? 'border-bark/70 bg-wood' : 'border-bark/35 bg-cream'}`} />
             ))}
+          </span>
+          {/* 이 마을 스티커 몇 장 모았는지, 다음 스티커는 그림자로 (놀이를 끝내면 받는다는 걸 미리 보여 준다) */}
+          <span className="mt-1 flex items-center gap-1.5" data-hall-stickers={`${stickersHave}/${regionStickers.length}`}>
+            {comingSticker && (
+              <span aria-hidden="true" className="relative flex h-7 w-7 shrink-0 items-center justify-center" data-hall-next-sticker={comingSticker.id}>
+                <span className="opacity-30 brightness-0">
+                  <AssetIcon path={comingSticker.art} emoji={stickerEmoji(comingSticker.art)} size={26} />
+                </span>
+                <span className="absolute text-sm font-bold text-bark">?</span>
+              </span>
+            )}
+            <span aria-hidden="true" className="text-sm font-semibold text-bark">
+              {t('hall.stickers', { have: formatNumber(stickersHave), total: formatNumber(regionStickers.length) })}
+            </span>
+            <span className="sr-only">{t(comingSticker ? 'hall.stickersA11y' : 'hall.stickersAll', { have: formatNumber(stickersHave), total: formatNumber(regionStickers.length) })}</span>
           </span>
         </span>
       </div>
@@ -132,7 +156,44 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBack }: 
           );
         })}
       </ul>
+      {/* 덤 놀이: 반짝 세기 (점을 잠깐 보고 몇 개인지). 놀이 수·스티커·마을 열림과는 관계없다 */}
+      {onQuick && regionId === QUICK_REGION && (
+        <div className="mt-4 flex items-center gap-2" data-quick-open="">
+          <button
+            type="button"
+            onClick={onQuick}
+            className="flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 bg-sky/60 py-2 pl-3 pr-4 text-left shadow-pop-sm transition-transform active:translate-y-1"
+          >
+            <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
+              <QuickDots />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-wood">{t('quick.extra')}</span>
+              <span className="block text-xl font-bold leading-tight">{t('quick.title')}</span>
+              <span className="block text-sm font-semibold">{t('quick.line')}</span>
+            </span>
+          </button>
+          <SpeakButton text={t('quick.title')} className="!h-14 !w-14" />
+        </div>
+      )}
     </AppShell>
+  );
+}
+
+// 반짝 세기 그림: 주사위 다섯 눈
+function QuickDots() {
+  return (
+    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      {[
+        [10, 10],
+        [30, 10],
+        [20, 20],
+        [10, 30],
+        [30, 30],
+      ].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="5.5" fill="#E0796B" stroke="#8C6B52" strokeWidth="1.5" />
+      ))}
+    </svg>
   );
 }
 

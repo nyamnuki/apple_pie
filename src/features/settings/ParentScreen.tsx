@@ -12,6 +12,7 @@ import BackupSection from './BackupSection';
 import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import WeekGlance from './WeekGlance';
+import { clearPlayTime } from './playTime';
 import { levelSuggestion, practiceSuggestions, skippedLessons } from './practice';
 import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
@@ -31,6 +32,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const eraseAll = () => {
     dispatch({ type: 'reset' });
     roomDispatch({ type: 'reset' });
+    clearPlayTime();
     setStep('done');
   };
 
@@ -190,7 +192,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
                       <p className="text-lg font-bold">{t(lessonKey(lesson.id, 'title'))}</p>
                       {s ? (
                         <p className="text-base">
-                          {t('parent.stats', { plays: formatNumber(s.plays), firstTry: formatNumber(s.firstTry), hints: formatNumber(s.hints), boost: formatNumber(s.boost ?? 0) })}
+                          {t('parent.stats', { plays: formatNumber(s.plays), firstTry: formatNumber(s.firstTry), hints: formatNumber(s.hints), boost: (s.boost ?? 0) < 0 ? t('parent.gentleLevel') : formatNumber(s.boost ?? 0) })}
                           <br />
                           {t('parent.lastPlayed', { time: formatDateTime(new Date(s.lastPlayed)) })}
                         </p>

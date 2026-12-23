@@ -15,6 +15,7 @@ export interface WeekGlance {
   games: number; // 끝낸 놀이 수 (같은 놀이를 다시 한 것도 센다)
   newSkills: SkillId[]; // 이번 주에 처음 모두 익힌 기능
   hintSkills: SkillId[]; // 이번 주에 한 놀이 가운데 힌트를 많이 본 기능 (많이 본 순서, 3개까지)
+  playedSkill: SkillId | null; // 이번 주에 가장 최근에 한 기능 (힌트를 많이 본 것이 없을 때 집에서 해 볼 놀이를 고른다)
 }
 
 const skillOf = (id: LessonId): SkillId | undefined => {
@@ -22,7 +23,7 @@ const skillOf = (id: LessonId): SkillId | undefined => {
   return area ? SKILL_GROUPS.find((g) => (g.areas as readonly MathArea[]).includes(area))?.id : undefined;
 };
 
-export function weekGlance(game: Pick<GameState, 'playDays' | 'completedLessons' | 'lessonStats' | 'ledger'>, today: Date): WeekGlance {
+export function weekGlance(game: Pick<GameState, 'playDays' | 'completedLessons' | 'lessonStats' | 'ledger'> & Partial<Pick<GameState, 'dailyDone'>>, today: Date): WeekGlance {
   const week = lastWeek(game.playDays, today);
   const from = dateKey(week[0].date); // 지난 7일의 첫날
   const inWeek = (d: string) => d >= from;
@@ -48,5 +49,13 @@ export function weekGlance(game: Pick<GameState, 'playDays' | 'completedLessons'
   ) as GameState['lessonStats'];
   const hintSkills = [...new Set(practiceSuggestions(recent).map((l) => skillOf(l.id)).filter((s): s is SkillId => !!s))];
 
-  return { days: week.filter((d) => d.n > 0).length, games: week.reduce((sum, d) => sum + d.n, 0), newSkills, hintSkills };
+  const latest = Object.entries(recent)
+    .filter(([, s]) => !!s)
+    .sort(([, a], [, b]) => (b!.lastPlayed > a!.lastPlayed ? 1 : b!.lastPlayed < a!.lastPlayed ? -1 : 0))
+    .map(([id]) => skillOf(id as LessonId))
+    .find((s): s is SkillId => !!s);
+
+  // 놀이한 날: 놀이를 끝냈거나 오늘의 문제를 푼 날 (오늘의 문제만 푼 날도 논 날이다)
+  const daily = new Set(game.dailyDone ?? []);
+  return { days: week.filter((d) => d.n > 0 || daily.has(dateKey(d.date))).length, games: week.reduce((sum, d) => sum + d.n, 0), newSkills, hintSkills, playedSkill: latest ?? null };
 }

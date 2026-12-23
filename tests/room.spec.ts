@@ -268,3 +268,99 @@ test('가방에서 이미 붙인 벽지를 눌러도 떼지 않는다', async ({
   await page.waitForTimeout(400);
   expect((await readSave(page)).room.wallpaperId).toBe('woodlandWallpaper');
 });
+
+test('방 메뉴의 작은 수: 놓을 가구 수는 꾸미기 단추에, 새로 만들 수 있는 가구 수는 공방 단추에', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 }, resources: { acorn: 4, apple: 2 } }) });
+  await page.goto('/');
+  await startApp(page);
+  await expect(page.getByRole('button', { name: /^Decorate/ })).toHaveAccessibleName('Decorate, 1 to put in your room');
+  await expect(page.getByRole('button', { name: /^Workshop/ })).toHaveAccessibleName(/^Workshop, \d+ new to make$/);
+  await expect(page.locator('[data-new-badge]')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: /^My Bag/ })).toHaveAccessibleName('My Bag');
+
+  // 놓고 나면 꾸미기 단추의 수가 사라진다
+  await page.getByRole('button', { name: 'My Bag' }).click();
+  await page.getByRole('button', { name: /Toy Chest/ }).click();
+  await page.getByRole('button', { name: 'Floor spot, row 5, column 4' }).click({ force: true });
+  await expect(guide(page)).toHaveText('Nice! It fits just right.');
+  await page.getByRole('button', { name: 'Go back' }).click();
+  await expect(page.getByRole('button', { name: /^Decorate/ })).toHaveAccessibleName('Decorate');
+  await expect(page.locator('[data-new-badge]')).toHaveCount(1);
+});
+
+test('재료가 없으면 방 메뉴에 수가 없다 (한국어)', async ({ page, context }) => {
+  await seed(context, { save: makeSave(), locale: 'ko' });
+  await page.goto('/');
+  await startApp(page);
+  await expect(page.getByRole('button', { name: /^공방/ })).toHaveAccessibleName('공방');
+  await expect(page.getByRole('button', { name: /^방 꾸미기/ })).toHaveAccessibleName('방 꾸미기');
+  await expect(page.locator('[data-new-badge]')).toHaveCount(0);
+});
+
+test('공방 종류 탭: 새로 만들 수 있는 가구가 있는 탭에 점, 탭 이름은 그대로', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ resources: { acorn: 4, apple: 2 } }) });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: /^Workshop/ }).click();
+  const fresh = page.locator('[role="tab"][data-fresh-kind]');
+  await expect(fresh.first()).toBeVisible();
+  // 점이 있는 탭은 설명으로 알려 준다
+  await expect(fresh.first()).toHaveAccessibleDescription('something new to make');
+  // 그 탭을 열면 바로 만들 수 있는 가구가 있다
+  await fresh.first().click();
+  await expect(page.getByRole('button', { name: /Make it!/ }).first()).toBeEnabled();
+});
+
+test('재료가 없으면 공방 탭에 점이 없다', async ({ page, context }) => {
+  await seed(context, { save: makeSave() });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: /^Workshop/ }).click();
+  await expect(page.getByRole('tablist')).toBeVisible();
+  await expect(page.locator('[role="tab"][data-fresh-kind]')).toHaveCount(0);
+});
+
+test('내 가방: 방에 아직 안 놓은 가구가 맨 앞에 노란 테두리로', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 } }) });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'My Bag' }).click();
+  const items = page.getByRole('region', { name: 'Furniture' }).getByRole('listitem');
+  await expect(items.first()).toHaveAttribute('data-to-place', 'true');
+  await expect(items.first()).toContainText('Toy Chest');
+  await expect(page.locator('[data-to-place]')).toHaveCount(1);
+});
+
+test.describe('한국 새벽에 찍은 사진', () => {
+  test.use({ timezoneId: 'Asia/Seoul' });
+  test('파일 이름 날짜가 기기 날짜와 같다 (세계 표준시 날짜가 아니라)', async ({ page, context }) => {
+    await seed(context, { save: makeSave() });
+    await page.clock.setFixedTime(new Date('2026-12-19T16:30:00Z')); // 서울 12월 20일 01:30
+    await page.goto('/');
+    await startApp(page);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Take a photo of my room' }).click()]);
+    expect(download.suggestedFilename()).toBe('my-room-2026-12-20.png');
+  });
+});
+
+test('며칠 만에 돌아오면 내 방에서 루루가 반갑게 맞는다', async ({ page, context }) => {
+  const day = new Date(2026, 11, 20, 10, 0);
+  await page.clock.setFixedTime(day);
+  const old = new Date(2026, 11, 14, 10, 0).toISOString();
+  const save = makeSave({ completedLessons: ['counting1'], lessonStats: { counting1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: old } } });
+  await seed(context, { save });
+  await page.goto('/');
+  await startApp(page);
+  await expect(guide(page)).toHaveText('So nice to see you again! Which game shall we play today?');
+});
+
+test('어제 오늘의 문제만 풀었으면 반갑게 맞는 말은 나오지 않는다', async ({ page, context }) => {
+  const day = new Date(2026, 11, 20, 10, 0);
+  await page.clock.setFixedTime(day);
+  const old = new Date(2026, 11, 14, 10, 0).toISOString();
+  const save = makeSave({ completedLessons: ['counting1'], lessonStats: { counting1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: old } } });
+  await seed(context, { save: { ...save, game: { ...save.game, dailyDone: ['2026-12-19'] } } });
+  await page.goto('/');
+  await startApp(page);
+  await expect(guide(page)).not.toHaveText(/see you again/);
+});

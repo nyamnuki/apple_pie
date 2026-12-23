@@ -7,11 +7,11 @@ import ZoomableRoom from './decorate/ZoomableRoom';
 import { useRoom } from './RoomProvider';
 import GuideBubble from '../../components/GuideBubble';
 import { useGame } from '../../app/GameProvider';
-import { roomTip } from './roomTip';
+import { newCraftableCount, roomTip, unplacedCount } from './roomTip';
 import { roomQuiz, type RoomQuiz } from './roomQuiz';
 import { saveRoomPhoto } from '../photo/roomPhoto';
 import ChoiceButtons from '../math/components/ChoiceButtons';
-import { useRef, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSound } from '../../services/audio/SoundProvider';
 import { petsFor } from '../pets/pets';
 import { useI18n } from '../../i18n';
@@ -21,8 +21,9 @@ import type { TodayPick } from '../math/todayPick';
 import AssetIcon from '../../components/AssetIcon';
 import { MATH_ITEMS } from '../../data/math/items';
 import { basketDoneToday, basketReady, isBasketDay } from '../basket/basket';
-import { streak } from '../daily/daily';
 import { dateKey } from '../../utils/dates';
+import { unseenOutfits, unseenStickers } from '../stickers/newStickers';
+import { OUTFITS, isUnlocked } from '../outfits/outfits';
 
 interface Props {
   today?: TodayPick | null; // 오늘의 놀이 (끝낸 놀이가 있는 아이). 누르면 바로 첫 장면
@@ -45,6 +46,21 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   const { layout } = useRoom();
   const { game } = useGame();
   const tip = roomTip(game, layout);
+  // 도감에서 아직 못 본 새 스티커 수 (도감 단추에 작은 수 표시)
+  const freshStickers = useMemo(() => unseenStickers(game.stickers).length, [game.stickers]);
+  // 루루 옷장(도감 안)에서 아직 못 본 새 옷 수도 같은 단추에 더한다 (보상 화면에서 '새 옷'을 듣고 어디로 갈지 알게)
+  const freshOutfits = useMemo(() => unseenOutfits(OUTFITS.filter((o) => isUnlocked(o, game.stickers.length)).map((o) => o.id)).length, [game.stickers.length]);
+  // 방 꾸미기: 가방에 있는데 안 놓은 가구 수, 공방: 재료가 모여 새로 만들 수 있는 가구 수
+  const toPlace = unplacedCount(game, layout);
+  const toMake = newCraftableCount(game);
+  const badgeOf = (n: number, key: 'room.badge.place' | 'room.badge.make' | 'stickers.newCount') => (n > 0 ? { n: formatNumber(n), label: t(key, { n: formatNumber(n) }) } : undefined);
+  const bookBadge =
+    freshStickers + freshOutfits > 0
+      ? {
+          n: formatNumber(freshStickers + freshOutfits),
+          label: [freshStickers > 0 && t('stickers.newCount', { n: formatNumber(freshStickers) }), freshOutfits > 0 && t('outfits.newCount', { n: formatNumber(freshOutfits) })].filter(Boolean).join(', '),
+        }
+      : undefined;
   const { play } = useSound();
   // 루루의 질문 (방 속 수학). asked: 몇 번째 질문인지 (열 때마다 다음 종류)
   const [asked, setAsked] = useState(0);
@@ -77,7 +93,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
     setFlash((n) => n + 1);
     play.place();
     const now = new Date();
-    const ok = await saveRoomPhoto(el, `my-room-${now.toISOString().slice(0, 10)}.png`, t('room.photoCaption', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(now) }));
+    const ok = await saveRoomPhoto(el, `my-room-${dateKey(now)}.png`, t('room.photoCaption', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(now) }));
     setNote(ok ? null : 'room.photoFailed');
   };
   const toggleLight = (uid: string) => {
@@ -91,7 +107,6 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   // 오늘의 문제·골고루 바구니: 큰 지도에서 옮겨 와 오늘의 놀이 아래 작은 단추 두 개로 (2026-12-18 의견, 지도를 크게)
   const now = new Date();
   const dailyDone = game.dailyDone.includes(dateKey(now));
-  const days = streak(game.dailyDone, now);
   const showDaily = Boolean(onDaily) && game.completedLessons.length > 0;
   // 바구니 날에는 오늘의 놀이 단추가 곧 바구니라서 따로 두지 않는다
   const showBasket = Boolean(onBasket) && basketReady(game.completedLessons) && !(today && isBasketDay(today, game.completedLessons));
@@ -128,7 +143,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             daily="room"
             text={note ? t(note) : tipText}
             say={[note ? t(note) : tipSay]}
-            expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key.startsWith('room.tips.cozy') ? 'happy' : 'cheer'}
+            expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key === 'room.tips.welcomeBack' || tip.key.startsWith('room.tips.cozy') ? 'happy' : 'cheer'}
           />
         )}
       </div>
@@ -189,13 +204,12 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
                       tone="bg-sun/70"
                       data-daily=""
                       label={t('daily.title')}
-                      aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : '', days >= 2 ? ` ${t('daily.streak', { n: formatNumber(days) })}` : ''].join('')}
+                      aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : ''].join('')}
                       icon={
                         <span className={`flex h-8 w-8 items-center justify-center rounded-full border-[3px] ${dailyDone ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark/60'}`}>
                           {dailyDone ? <Check size={18} strokeWidth={3} /> : <span className="text-lg font-bold leading-none">?</span>}
                         </span>
                       }
-                      badge={days >= 2 ? formatNumber(days) : undefined}
                     />
                     <SpeakButton text={t('daily.title')} className={EXTRA_SPEAK} />
                   </div>
@@ -229,10 +243,16 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             <nav className="grid grid-cols-2 gap-3">
               <NavButton variant="sage" onClick={onPlay} icon={<MapFold size={32} aria-hidden />} label={t('menu.play')} />
               <NavButton variant="sun" onClick={onLedger} icon={<Chest size={32} aria-hidden />} label={t('menu.ledger')} />
-              <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} />
-              <NavButton variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} />
+              <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} badge={badgeOf(toPlace, 'room.badge.place')} />
+              <NavButton variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} badge={badgeOf(toMake, 'room.badge.make')} />
               <NavButton variant="sky" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
-              <NavButton variant="lavender" onClick={onStickers} icon={<BookHeart size={32} aria-hidden />} label={t('menu.stickers')} />
+              <NavButton
+                variant="lavender"
+                onClick={onStickers}
+                icon={<BookHeart size={32} aria-hidden />}
+                label={t('menu.stickers')}
+                badge={bookBadge}
+              />
             </nav>
           </div>
         )}
@@ -242,11 +262,23 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
 }
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
-function NavButton({ variant, onClick, icon, label }: { variant: Variant; onClick: () => void; icon: ReactNode; label: string }) {
+// badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
+// 단추 안쪽 귀퉁이에 둔다 (밖으로 삐져나오면 좁은 화면에서 단추 글자가 잘린 것처럼 넘친다)
+function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
   return (
-    <BigButton variant={variant} className="!min-h-[64px] flex-col !gap-1 !px-2 !py-2 !text-lg [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2" onClick={onClick}>
+    <BigButton
+      variant={variant}
+      className="relative !min-h-[64px] flex-col !gap-1 !px-2 !py-2 !text-lg [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2"
+      onClick={onClick}
+      aria-label={badge ? `${label}, ${badge.label}` : undefined}
+    >
       {icon}
       {label}
+      {badge && (
+        <span data-new-badge={badge.n} aria-hidden="true" className="absolute right-1 top-1 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-bark/30 bg-cream px-1.5 text-base font-bold leading-none text-bark shadow-pop-sm">
+          {badge.n}
+        </span>
+      )}
     </BigButton>
   );
 }

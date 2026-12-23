@@ -105,8 +105,12 @@ const SHAPES: ShapeId[] = ['circle', 'square', 'triangle'];
 const THINGS: MeasureThing[] = ['twig', 'ribbon', 'caterpillar'];
 
 // ===== 도전 단계 (아이 실력에 맞춰 저절로) =====
-// 놀이마다 '해 보기'를 한 번에 맞히면 다음 판이 한 단계 어려워지고, 두 번 넘게 틀리면 한 단계 쉬워진다 (0~3, src/app/gameState.ts).
+// 놀이마다 '해 보기'를 한 번에 맞히면 다음 판이 한 단계 어려워지고, 두 번 넘게 틀리면 한 단계 쉬워진다 (-1~3, src/app/gameState.ts).
+// -1 은 '천천히 단계': 다시 하는 판의 보통 범위(세기 14~20 …)도 버거운 아이에게 작은 수로 (첫 판과 비슷하거나 작게).
+//    가르치는 점은 그대로 (더하기는 10 을 넘고, 빼기는 10 아래로). 어려움에서는 보통 범위로 내려간다.
 export const MAX_BOOST = 3;
+export const MIN_BOOST = -1;
+export const clampBoost = (boost: number) => Math.max(MIN_BOOST, Math.min(MAX_BOOST, Math.floor(boost) || 0));
 // 도전 단계를 올리려면 연속으로 한 번에 맞혀야 하는 판 수 (한 판만으로는 찍어서 맞힐 수 있다: app/gameState.ts nextChallenge)
 export const STREAK_TO_LEVEL_UP = 2;
 
@@ -222,9 +226,93 @@ function boostedHard(scene: MathScene, rng: Rng, boost: number): MathScene | nul
   }
 }
 
+// 천천히 단계(-1), 보통: 작은 수로. null 이면 보통과 같게 (시계·규칙·도장 사슬: 수 크기가 어려움의 핵심이 아니다)
+function gentleScene(scene: MathScene, rng: Rng): MathScene | null {
+  switch (scene.kind) {
+    case 'count':
+      return { ...scene, total: int(rng, 8, 13) };
+    case 'compare': {
+      if (scene.a === scene.b) {
+        const n = int(rng, 5, 10);
+        return { ...scene, a: n, b: n };
+      }
+      // 차이를 2~3 으로 (짝을 지어 보면 금방 보이게)
+      const small = int(rng, 5, 10);
+      const big = small + int(rng, 2, 3);
+      return rng() < 0.5 ? { ...scene, a: big, b: small } : { ...scene, a: small, b: big };
+    }
+    case 'add': {
+      // 10 을 조금만 넘는 덧셈: 모두 11~14, 더하는 수 3 이상
+      const start = int(rng, 7, 9);
+      const add = int(rng, Math.max(3, 11 - start), 14 - start);
+      return { ...scene, start, add };
+    }
+    case 'subtract': {
+      // 11~14 에서 빼서 10 아래로 (빼는 수 3~6)
+      const start = int(rng, 11, 14);
+      const atLeast = Math.max(3, start - 9);
+      return { ...scene, start, remove: int(rng, atLeast, Math.max(atLeast, Math.min(6, start - 2))) };
+    }
+    case 'groups':
+      if (scene.size === 10) {
+        // 10 묶음 3 개 (문장이 '10, 20, 30…' 하고 센다), 낱개는 적게. 낱개를 묶음 수와 다르게
+        let ones = int(rng, 1, 5);
+        if (ones === 3) ones = int(rng, 0, 1) ? 2 : 4;
+        return { ...scene, groups: 3, ones };
+      }
+      if (scene.size === 5) return { ...scene, groups: int(rng, 3, 5) };
+      return { ...scene, groups: int(rng, 4, 6) };
+    case 'shapes': {
+      const base = varyScene(scene, rng, 'normal');
+      if (base.kind !== 'shapes') return null;
+      // 찾는 도형 3~5 개 + 다른 도형 3~5 개 (찾을 것이 적고 한눈에 보이게)
+      const targets = base.shapes.filter((s) => s.shape === base.target).slice(0, int(rng, 3, 5));
+      const others = base.shapes.filter((s) => s.shape !== base.target).slice(0, int(rng, 3, 5));
+      return { ...base, shapes: shuffle(rng, [...targets, ...others]) };
+    }
+    case 'measure':
+      return { ...scene, thing: pick(rng, THINGS), length: int(rng, 3, 6) };
+    case 'hops': {
+      // 12 안에서 2~4 칸
+      const n = int(rng, 2, 4);
+      return scene.hop > 0 ? { ...scene, start: int(rng, 1, 12 - n), hop: n } : { ...scene, start: int(rng, n + 1, 12), hop: -n };
+    }
+    case 'pairs':
+      return { ...scene, total: int(rng, 5, 11) };
+    case 'share':
+      return { ...scene, total: int(rng, 2, 5) * 2 };
+    case 'double':
+      return { ...scene, n: int(rng, 2, 6) };
+    case 'makeTen':
+      // 빈칸이 적게 (2~5 칸)
+      return { ...scene, have: int(rng, 5, 8) };
+    case 'ordinal':
+      // 앞쪽 (두 번째·세 번째)
+      return { ...scene, position: int(rng, 2, Math.min(3, scene.items.length)) };
+    case 'difference': {
+      const b = int(rng, 3, 6);
+      return { ...scene, b, a: b + int(rng, 2, 3) };
+    }
+    case 'equalGroups':
+    case 'times':
+    case 'array': {
+      const groups = int(rng, 2, 3);
+      const size = int(rng, 2, 4);
+      return scene.kind === 'array' ? { ...scene, rows: groups, cols: size } : { ...scene, groups, size };
+    }
+    default:
+      return null;
+  }
+}
+
 // 장면 하나를 같은 종류·같은 가르치는 점으로 새로 만든다 (단계에 따라 수의 크기만 달라진다)
 export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', boost = 0): MathScene {
   const hard = level === 'hard';
+  if (boost < 0) {
+    // 천천히 단계: 어려움은 보통 범위로, 보통은 작은 수로
+    if (hard) return varyScene(scene, rng, 'normal');
+    return gentleScene(scene, rng) ?? varyScene(scene, rng, 'normal');
+  }
   if (boost > 0) {
     // 도전 단계(boost): 어려움은 더 큰 수로 (100 가까이), 보통은 보통 범위의 큰 쪽으로
     if (hard) {
@@ -505,7 +593,7 @@ export function lessonForPlay(lesson: MathLesson, play: number, level: Level = '
   const want = Math.max(play, 0);
   if (level === 'normal' && want === 0) return lesson;
   if (recent.length > 0) return avoidingRecent(lesson, want, level, boost, new Set(recent));
-  boost = Math.max(0, Math.min(MAX_BOOST, Math.floor(boost)));
+  boost = clampBoost(boost);
   const key = `${level}:${boost}:${lesson.id}`;
   let entry = cache.get(key);
   if (!entry || entry.base !== lesson) cache.set(key, (entry = { base: lesson, plays: [], seen: { predict: new Set(), apply: new Set() } }));
@@ -555,7 +643,8 @@ export const RECENT_KEPT = 80;
 // 최근에 낸 문제를 피해 play 번째 판을 만든다 (앞 판들의 기록은 그대로 쓰고, 이번 판만 새로)
 function avoidingRecent(lesson: MathLesson, want: number, level: Level, boost: number, recent: Set<string>): MathLesson {
   if (want > 0) lessonForPlay(lesson, want - 1, level, boost); // 앞 판까지의 기록을 만들어 둔다
-  const plays = cache.get(`${level}:${Math.max(0, Math.min(MAX_BOOST, Math.floor(boost)))}:${lesson.id}`)?.plays ?? [];
+  boost = clampBoost(boost);
+  const plays = cache.get(`${level}:${boost}:${lesson.id}`)?.plays ?? [];
   const before = plays.slice(0, want);
   const seenP = new Set(before.map((v) => sceneKey(v.predict)));
   const seenA = new Set(before.map((v) => sceneKey(v.apply)));
@@ -568,5 +657,5 @@ function avoidingRecent(lesson: MathLesson, want: number, level: Level, boost: n
 
 // 판 번호와 상관없는 한 번짜리 문제 (오늘의 문제: 날짜로 seed 를 정한다)
 export function lessonForSeed(lesson: MathLesson, seed: number, level: Level = 'normal', boost = 0): MathLesson {
-  return makeVariant(lesson, makeRng(hash(lesson.id) + seed * 104729 + levelSeed(level)), level, Math.max(0, Math.min(MAX_BOOST, boost)));
+  return makeVariant(lesson, makeRng(hash(lesson.id) + seed * 104729 + levelSeed(level)), level, clampBoost(boost));
 }

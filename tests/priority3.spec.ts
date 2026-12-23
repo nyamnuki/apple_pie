@@ -35,6 +35,22 @@ async function toWrapUp(page: Page, context: BrowserContext) {
   return title;
 }
 
+test('오늘의 모험 끝: 낮에는 간식 먹고 쉬고, 밤에만 잘 시간 (z 표시도 밤에만)', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await page.clock.setFixedTime(new Date(2026, 11, 20, 10, 0));
+  await toWrapUp(page, context);
+  await expect(page.getByText('Lulu is going to have a snack and a little rest.', { exact: false })).toBeVisible();
+  await expect(page.locator('[data-wrap-sleepy]')).toHaveCount(0);
+});
+
+test('오늘의 모험 끝: 저녁·밤에는 잘 시간', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await page.clock.setFixedTime(new Date(2026, 11, 20, 20, 30));
+  await toWrapUp(page, context);
+  await expect(page.getByText('Lulu is getting sleepy.', { exact: false })).toBeVisible();
+  await expect(page.locator('[data-wrap-sleepy]')).toHaveCount(1);
+});
+
 test('놀이 3개를 끝내면 보상 다음에 오늘의 모험 끝. 기본은 오늘은 여기까지 (처음 화면으로)', async ({ page, context }) => {
   const problems = collectProblems(page);
   await toWrapUp(page, context);
@@ -42,6 +58,8 @@ test('놀이 3개를 끝내면 보상 다음에 오늘의 모험 끝. 기본은 
   await expect(page.getByText('Games played today: 3.', { exact: false })).toBeVisible();
   await expect(page.locator('[data-wrap-games] li')).toHaveCount(3);
   expect(await page.locator('[data-wrap-stickers] li').count()).toBeGreaterThanOrEqual(2);
+  // 받은 스티커 아래 다음 선물까지 남은 장수
+  await expect(page.locator('[data-wrap-gift] [role="progressbar"]')).toHaveAttribute('aria-valuetext', /^Collect \d+ more for the next present$/);
   // 연속 일수·점수 같은 말은 없다
   await expect(page.locator('main')).not.toContainText(/streak|in a row|score|points/i);
   // 오늘은 여기까지가 앞(기본) 버튼
@@ -91,6 +109,14 @@ test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많�
       },
     }),
   });
+  // 오늘 10분 논 기록 (따로 된 칸 mathTown.playTime, 진행 저장과 상관없다)
+  await context.addInitScript(() => {
+    if (sessionStorage.getItem('__playTimeSeeded')) return;
+    sessionStorage.setItem('__playTimeSeeded', '1');
+    const d = new Date();
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    localStorage.setItem('mathTown.playTime', JSON.stringify({ [key]: 600, '2000-01-01': 900 }));
+  });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.getByRole('button', { name: 'For grown-ups' }).click();
@@ -105,6 +131,11 @@ test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많�
   await expect(card).toBeVisible();
   await expect(card).toContainText('This week at a glance');
   await expect(card.locator('[data-glance-home="counting"]')).toBeVisible();
+  // 놀이 시간: 지난 7일과 오늘 (오래된 날은 빼고, 이 시험 동안 몇 초 더 셀 수 있다)
+  await expect(card.locator('[data-glance-time]')).toContainText(/Play time: about 1[01] min in the last 7 days, 1[01] min today/);
+  // 이번 주 막대: 오늘 칸에 그날 놀이 시간
+  const todayBar = page.getByRole('region', { name: 'This week', exact: true }).getByRole('listitem').last();
+  await expect(todayBar).toHaveAccessibleName(/^Today: 0, 1[01] min$/);
   // 어른 화면 내용 가운데 맨 위
   const first = await page.evaluate(() => {
     const g = document.querySelector('[data-glance]')!.getBoundingClientRect().top;
@@ -112,6 +143,26 @@ test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많�
   });
   expect(first).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('어른 화면 이번 주 한눈에: 힌트를 많이 본 놀이가 없어도 이번 주에 한 놀이로 집에서 해 볼 놀이', async ({ page, context }) => {
+  const now = new Date().toISOString();
+  await seed(context, {
+    save: makeSave({ completedLessons: ['counting1', 'addition1'], lessonStats: { addition1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: now } } }),
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.getByRole('button', { name: 'For grown-ups' }).click();
+  for (let i = 0; i < 2; i++) {
+    const q = await page.locator('[aria-live="polite"]').textContent();
+    const [a, b] = (q ?? '').match(/\d+/g)!.map(Number);
+    for (const d of String(a * b)) await page.locator('.grid-cols-3').getByRole('button', { name: d, exact: true }).click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+  }
+  const card = page.locator('[data-glance]');
+  await expect(card).toContainText('No game needed many hints this week.');
+  await expect(card.locator('[data-glance-played][data-glance-home="addition"]')).toContainText('Put out 2 toys, add 3 more');
+  expect((await new AxeBuilder({ page }).include('[data-glance]').analyze()).violations).toEqual([]);
 });
 
 test('공방은 처음 한 번만 손가락으로 누를 곳을 알려 준다 (진행 저장은 그대로)', async ({ page, context }) => {

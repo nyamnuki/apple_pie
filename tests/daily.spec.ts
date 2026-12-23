@@ -24,6 +24,7 @@ test('오늘의 문제를 풀면 도장을 받고, 내 방에 오늘 푼 것으�
   await choices.getByRole('button', { name: right, exact: true }).click();
   await expect(page.getByText('Puzzle stamps: 1')).toBeVisible();
   await expect(page.getByText('2 more stamps for a golden acorn!')).toBeVisible();
+  await expect(page.locator('[data-stamp-card] [data-stamped]')).toHaveCount(1); // 도장 판: 3칸 중 1칸
   await page.getByRole('button', { name: 'Back to my room' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('My Woodland Room');
   await expect(page.locator('[data-daily]')).toHaveAccessibleName(/Solved today\./);
@@ -57,16 +58,18 @@ test('도장 3개째에 황금 도토리 선물', async ({ page, context }) => {
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('mathTown.save')!).game.resources.goldenAcorn)).toBe(1);
 });
 
-test('연속 기록: 이틀 이상 이어서 풀면 내 방 단추와 도장에 며칠째인지', async ({ page, context }) => {
+test('연속 기록은 보이지 않는다: 며칠째인지 대신 모은 도장 수만 (끊겨도 잃는 것이 없게)', async ({ page, context }) => {
   const day = new Date(2026, 9, 26, 10, 0);
   await page.clock.setFixedTime(day);
   const save = makeSave({ completedLessons: ['counting1'] });
   await seed(context, { save: { ...save, game: { ...save.game, dailyDone: ['2026-10-24', '2026-10-25'] } } });
   await page.goto('/');
   await startApp(page);
-  await expect(page.locator('[data-daily]')).toHaveAccessibleName(/2 days in a row!/);
+  await expect(page.locator('[data-daily]')).toHaveAccessibleName("Today's puzzle");
+  await expect(page.locator('main')).not.toContainText(/in a row/i);
   await page.getByRole('button', { name: /^Today's puzzle/ }).click();
   const lesson = dailyLesson(day, ['counting1'])!;
   await page.getByRole('group', { name: 'Answer choices' }).getByRole('button', { name: String(answerOf(lesson.apply)), exact: true }).click();
-  await expect(page.getByText('3 days in a row!')).toBeVisible();
+  await expect(page.getByText('Puzzle stamps: 3')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/in a row|streak/i);
 });

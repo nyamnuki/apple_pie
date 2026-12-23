@@ -23,10 +23,13 @@ import { cheerKey } from '../rewards/cheerLine';
 import { useGame } from '../../app/GameProvider';
 import { rewardFor } from '../../app/gameState';
 import { REGIONS } from '../../data/regions/regions';
+import { STICKERS, nextSticker } from '../../data/stickers/stickers';
+import { giftProgress } from '../stickers/nextGift';
 import { GUIDE_OF } from '../../data/regions/guides';
 import { isRegionOpen, regionProgress } from '../../utils/regions';
 import type { FieldMode } from './fields/useSequence';
-import { applyMode, canAnswer, hintLevel, lessonReducer, quickStart, startState, type LessonState, type Stage } from './lessonFlow';
+import { applyMode, canAnswer, canHint, hintLevel, lessonReducer, missCount, quickStart, startState, type LessonState, type Stage } from './lessonFlow';
+import HintButton from './components/HintButton';
 import { equationOf, withoutPrefix } from './equation';
 import EquationLine from './components/EquationLine';
 import GuessCompare from './components/GuessCompare';
@@ -37,9 +40,11 @@ import { spokenPart } from './speech';
 import { nextChallenge } from '../../app/gameState';
 import { nextLesson } from './nextLesson';
 import { newPet, type PetId } from '../pets/pets';
+import { newOutfit, type OutfitId } from '../outfits/outfits';
 import { getLesson, lessonKey } from '../../data/math/lessons';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
+import { newCraftable } from '../room/roomTip';
 import type { LessonId, MathLesson, MathScene } from '../../types/math';
 import type { RegionId, ResourceBundle } from '../../types/resources';
 import type { Expression } from '../../data/characters/characters';
@@ -101,7 +106,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
   const { play, mathLevel, textSize, leftHand } = useSound();
   const lesson = useMemo(() => lessonForPlay(getLesson(lessonId), playNo, mathLevel, boost, recent), [lessonId, playNo, mathLevel, boost, recent]);
   // 이번에 받은 보상 (보상 화면에 보여준다)
-  const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; regionComplete: boolean; levelUp: number | null; firstTown: boolean } | null>(null);
+  const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; newOutfit: OutfitId | null; regionComplete: boolean; levelUp: number | null; firstTown: boolean } | null>(null);
   const boardRef = useRef<HTMLElement>(null);
 
   // 한 판에 보상은 한 번만 (끝내기 버튼을 빠르게 두 번 눌러도 두 번 지급하지 않는다)
@@ -123,15 +128,16 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     const newRegion = REGIONS.find((r) => !isRegionOpen(r.id, game.completedLessons, game.startRegion) && isRegionOpen(r.id, after, game.startRegion))?.id ?? null;
     const reward = rewardFor(lesson, game);
     const pet = newPet(game.stickers.length, game.stickers.length + (reward.sticker ? 1 : 0));
+    const outfit = newOutfit(game.stickers.length, game.stickers.length + (reward.sticker ? 1 : 0));
     // 이 놀이로 그 마을 놀이를 처음 모두 끝냈는지
     const progress = regionProgress(lesson.region, after);
     const regionComplete = !game.completedLessons.includes(lesson.id) && progress.done === progress.total;
-    const boostAfter = nextChallenge({ boost, streak: game.lessonStats[lesson.id]?.streak }, state.wrong.length).boost;
-    setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, regionComplete, levelUp: boostAfter > boost ? boostAfter : null, firstTown: game.completedLessons.length === 0 });
+    const boostAfter = nextChallenge({ boost, streak: game.lessonStats[lesson.id]?.streak }, missCount(state)).boost;
+    setEarned({ ...reward, newRegion, newPet: pet?.id ?? null, newOutfit: outfit?.id ?? null, regionComplete, levelUp: boostAfter > boost && boostAfter >= 1 ? boostAfter : null, firstTown: game.completedLessons.length === 0 });
     play.reward();
     // 보상과 마을 열림이 겹치지 않게 마을 열림은 0.5초 뒤에
     if (newRegion || regionComplete) later.current.push(window.setTimeout(() => playRef.current.unlock(), 500));
-    gameDispatch({ type: 'completeLesson', lesson, wrongTries: state.wrong.length, at: new Date().toISOString() });
+    gameDispatch({ type: 'completeLesson', lesson, wrongTries: missCount(state), at: new Date().toISOString() });
     noteFinished(lesson.id, reward.sticker); // 오늘의 모험 끝 장면에 보여 줄 오늘 기록 (따로 된 칸)
     onComplete?.();
     dispatch({ type: 'next' });
@@ -187,6 +193,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
         if (state.solved && state.assisted) return `${t('math.foundTogether')} ${withoutPrefix(t(k('correct'), vars(lesson.apply)), t('math.rightPrefix'))}`;
         if (state.solved) return t(k('correct'), vars(lesson.apply));
         if (level === 0) return t(k('apply'), vars(lesson.apply));
+        // 힌트 단추로만 본 힌트는 '다른 방법으로 해 볼까요?' 없이 (아직 틀리지 않았다)
+        if (state.wrong.length === 0) return t(k(`hint${level}`), vars(lesson.apply));
         return `${t('math.tryAgain')} ${t(k(`hint${level}`), vars(lesson.apply))}`;
       case 'complete':
         return t('math.completeTitle');
@@ -211,6 +219,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
         if (state.solved && state.assisted) return [t('math.foundTogether'), withoutPrefix(say('correct', lesson.apply), t('math.rightPrefix'))];
         if (state.solved) return [say('correct', lesson.apply)];
         if (level === 0) return [say('apply', lesson.apply)];
+        if (state.wrong.length === 0) return [say(`hint${level}` as 'hint1', lesson.apply)];
         return [t('math.tryAgain'), say(`hint${level}` as 'hint1', lesson.apply)];
     }
   })();
@@ -292,6 +301,17 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     </BigButton>
   );
 
+  // 보상 화면의 공방 단추: 새로 만들 수 있는 가구가 생겼으면 그 이름을 넣는다 (방 메뉴의 수와 같은 기준)
+  const canMakeDef = state.stage === 'complete' ? newCraftable(game)[0] : undefined;
+  const canMakeName = canMakeDef ? tKey(canMakeDef.nameKey) : null;
+  // 새 스티커를 받았으면 다음 선물까지 남은 장수도 함께 (도감의 다음 선물 막대와 같은 계산)
+  const gift = state.stage === 'complete' ? giftProgress(game.stickers.length) : null;
+  // 이 마을 스티커를 다 모아서 이번엔 스티커가 없으면, 아직 스티커가 남은 열린 마을을 알려 준다
+  const stickerElsewhere =
+    state.stage === 'complete' && earned && !earned.sticker && STICKERS.some((s) => s.region === lesson.region)
+      ? (REGIONS.find((r) => r.id !== lesson.region && isRegionOpen(r.id, game.completedLessons, game.startRegion) && nextSticker(r.id, game.stickers))?.id ?? null)
+      : null;
+
   const screen = (
     <AppShell background="bg-gradient-to-b from-lavender/50 via-cream to-wheat" fit>
       <ScreenHeader title={t(k('title'))} onBack={requestExit} />
@@ -306,7 +326,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           sticker={earned.sticker}
           guide={speaker}
           praise={praiseFor({
-            wrongTries: state.wrong.length,
+            wrongTries: missCount(state),
             assisted: state.assisted,
             guessRight: state.guess !== null && state.guess === predictAnswer,
             counting: COUNTING_KINDS.includes(lesson.apply.kind),
@@ -318,9 +338,13 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           onSeeMap={onSeeMap}
           onCheck={earned.firstTown && onCheck && !isRegionOpen('moonlightForest', game.completedLessons, game.startRegion) ? onCheck : undefined}
           newPet={earned.newPet}
+          newOutfit={earned.newOutfit}
           completedRegion={earned.regionComplete ? lesson.region : null}
           levelUp={earned.levelUp}
           chain={game.ledger.length > 0 && game.ledger[game.ledger.length - 1].lessonId === lesson.id ? game.ledger[game.ledger.length - 1] : null}
+          canMake={canMakeName}
+          stickerElsewhere={stickerElsewhere}
+          giftLeft={earned.sticker && gift ? gift.need - gift.have : null}
           onWorkshop={onWorkshop}
           onAgain={() => {
             rewarded.current = false; // 다시 하면 새 판 (새 수)
@@ -333,7 +357,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           onMoreGames={onExit}
           friend={{
             id: friendId,
-            text: t(state.assisted || state.wrong.length > 0 ? 'friend.reward3' : playNo % 2 === 0 ? 'friend.reward1' : 'friend.reward2', { name: friendName }),
+            text: t(state.assisted || missCount(state) > 0 ? 'friend.reward3' : playNo % 2 === 0 ? 'friend.reward1' : 'friend.reward2', { name: friendName }),
           }}
           next={
             onNext && upNext
@@ -362,6 +386,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
             <div className="min-w-0 flex-1">
               <StageProgress stage={state.stage} />
             </div>
+            {/* 힌트: 해 보기에서 틀리기 전에도 다음 힌트를 스스로 (lessonFlow.ts 'hint') */}
+            {state.stage === 'apply' && canHint(state) && <HintButton onHint={() => dispatch({ type: 'hint', handsOn: !isChain })} />}
             {/* 다시 보기: 만져 본 뒤(예상하기부터) 언제든 살펴보기 시범을 다시 */}
             {WATCH_STAGES.includes(state.stage) && (
               // 좁은 화면에서는 아이콘만 (이름은 화면 읽기용으로 그대로)

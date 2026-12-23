@@ -16,6 +16,8 @@ import PetArt from '../pets/PetArt';
 import StickerCloseUp from '../stickers/StickerCloseUp';
 import Rosette from '../../components/art/Rosette';
 import { PETS, type PetId } from '../pets/pets';
+import OutfitArt, { OUTFIT_VIEWBOX } from '../outfits/OutfitArt';
+import type { OutfitId } from '../outfits/outfits';
 import type { RegionId, ResourceBundle } from '../../types/resources';
 import ChainAttach from '../ledger/ChainAttach';
 import type { LedgerBlock } from '../ledger/necklace';
@@ -37,9 +39,13 @@ interface Props {
   onSeeMap?: () => void;
   onCheck?: () => void; // 첫 놀이 뒤 짧은 확인
   newPet?: PetId | null; // 이번에 방에 찾아온 친구
+  newOutfit?: OutfitId | null; // 이번 스티커로 루루 옷장에 새로 열린 옷
   completedRegion?: RegionId | null; // 이번에 놀이를 모두 끝낸 마을 (처음일 때만)
   levelUp?: number | null; // 이번 판으로 오른 도전 단계 (1~3). 내려갈 때는 알리지 않는다
   chain?: LedgerBlock | null; // 방금 사슬 끝에 붙인 보물 상자
+  canMake?: string | null; // 이번 재료로 새로 만들 수 있게 된 가구 이름 (공방 단추에 이름을 넣어 왜 가는지 알려 준다)
+  giftLeft?: number | null; // 새 스티커를 받은 뒤 다음 선물(반려 친구·루루 옷)까지 남은 장수
+  stickerElsewhere?: RegionId | null; // 이 마을 스티커를 다 모았을 때, 아직 스티커가 남은 열린 마을
   onWorkshop: () => void;
   onAgain: () => void;
   onMoreGames: () => void;
@@ -48,7 +54,7 @@ interface Props {
 }
 
 // 보상 화면: 받은 재료를 크게 보여주고, 발견한 원리를 다시 짚어 준다. (화려한 효과는 쓰지 않는다)
-export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next, friend }: Props) {
+export default function RewardPanel({ rewards, bonus, discovery, equation, newRegion, sticker, newPet, newOutfit, completedRegion, levelUp, chain, guide = 'lulu', praise = 'reward.praise1', cheer = 'reward.cheer1', firstTown = false, canMake, stickerElsewhere, giftLeft, onSeeRoom, onSeeMap, onCheck, onWorkshop, onAgain, onMoreGames, next, friend }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const bonusEntries = bundleEntries(bonus);
   const stickerDef = sticker ? getSticker(sticker) : undefined;
@@ -122,7 +128,14 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             >
               <ItemArt path={stickerDef.art} size={60} />
             </button>
-            <span className="text-left text-xl font-bold">{t('stickers.got', { name: tKey(stickerDef.nameKey) })}</span>
+            <span className="text-left">
+              <span className="block text-xl font-bold">{t('stickers.got', { name: tKey(stickerDef.nameKey) })}</span>
+              {giftLeft ? (
+                <span data-gift-left className="block text-base font-semibold text-wood">
+                  {t('stickers.giftLeft', { n: formatNumber(giftLeft) })}
+                </span>
+              ) : null}
+            </span>
           </div>
         )}
         {closeUp && stickerDef && (
@@ -146,8 +159,28 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
           </div>
         )}
 
+        {/* 새 옷: 루루 옷장에 열린 모자·스카프 (스티커 도감에서 입힌다) */}
+        {newOutfit && (
+          <div role="status" data-new-outfit={newOutfit} className="flex w-full max-w-md animate-rise items-center gap-3 rounded-3xl bg-petal/70 p-3" style={{ animationDelay: '570ms' }}>
+            <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl bg-white shadow-pop-sm">
+              <svg viewBox={OUTFIT_VIEWBOX[newOutfit]} width="58" height="52" aria-hidden="true" className="overflow-visible">
+                <g filter="url(#wc-small)">
+                  <OutfitArt id={newOutfit} />
+                </g>
+              </svg>
+            </span>
+            <span className="text-left text-xl font-bold">{t('reward.newOutfit', { name: tKey(`outfits.${newOutfit}`) })}</span>
+          </div>
+        )}
+
         {/* 보물 상자 사슬은 받은 재료·새 스티커 다음에 (5~7세에게는 받은 것이 먼저 보이는 게 더 큰 기쁨) */}
         {chain ? <ChainAttach block={chain} /> : null}
+
+        {!stickerDef && stickerElsewhere && (
+          <p data-sticker-elsewhere className="w-full max-w-md text-center text-lg font-semibold text-wood">
+            {t('reward.stickerElsewhere', { region: tKey(getRegion(stickerElsewhere).nameKey) })}
+          </p>
+        )}
 
         {completedRegion && (
           <div role="status" className="flex w-full max-w-md animate-rise items-center gap-3 rounded-3xl bg-apricot p-3" style={{ animationDelay: '580ms' }}>
@@ -200,7 +233,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         )}
         <BigButton size="lg" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={onWorkshop}>
           <Hammer size={28} aria-hidden />
-          {t('reward.goWorkshop')}
+          {canMake ? t('reward.canMake', { name: canMake }) : t('reward.goWorkshop')}
         </BigButton>
         {next && (
           <BigButton variant="sage" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={next.onClick}>

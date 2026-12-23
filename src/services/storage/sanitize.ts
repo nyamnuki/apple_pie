@@ -13,7 +13,7 @@ import type { PlacedFurniture, RoomLayout, WallItem } from '../../types/furnitur
 import { REGIONS } from '../../data/regions/regions';
 import type { RegionId, ResourceBundle } from '../../types/resources';
 import type { LessonId } from '../../types/math';
-import { MAX_BOOST, RECENT_KEPT, STREAK_TO_LEVEL_UP } from '../../features/math/variation';
+import { MAX_BOOST, MIN_BOOST, RECENT_KEPT, STREAK_TO_LEVEL_UP } from '../../features/math/variation';
 
 // ===== 저장 데이터 검사 =====
 // 저장본의 일부가 이상해도(없는 가구, 음수, 방 밖 위치 등) 그 부분만 버리고 나머지는 살린다.
@@ -54,8 +54,8 @@ export function sanitizeGame(raw: unknown): GameState {
     if (!isObject(s) || typeof s.lastPlayed !== 'string' || Number.isNaN(Date.parse(s.lastPlayed))) continue;
     const plays = toCount(s.plays);
     if (plays === 0) continue;
-    // 도전 단계는 예전 저장본에 없다 (없으면 0)
-    const boost = Math.min(toCount(s.boost), MAX_BOOST);
+    // 도전 단계는 예전 저장본에 없다 (없으면 0). 천천히 단계는 -1
+    const boost = s.boost === MIN_BOOST ? MIN_BOOST : Math.min(toCount(s.boost), MAX_BOOST);
     // 연달아 한 번에 맞힌 판 수 (예전 저장본에는 없다)
     const streak = Math.min(toCount(s.streak), STREAK_TO_LEVEL_UP);
     // 최근에 낸 문제 표시 ('p:…' / 'a:…' 짧은 글자만, 최근 것만)

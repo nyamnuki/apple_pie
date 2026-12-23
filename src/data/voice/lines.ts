@@ -5,7 +5,7 @@ import { FURNITURE } from '../furniture/furniture';
 import { STICKERS } from '../stickers/stickers';
 import { PETS } from '../../features/pets/pets';
 import { sceneVars } from '../../features/math/answers';
-import { lessonForPlay, MAX_BOOST } from '../../features/math/variation';
+import { lessonForPlay, MAX_BOOST, MIN_BOOST } from '../../features/math/variation';
 import { spokenPart } from '../../features/math/speech';
 import { withoutPrefix } from '../../features/math/equation';
 import { countWord } from '../../services/speech/speech';
@@ -39,7 +39,7 @@ export function voiceLines(locale: Locale): string[] {
     for (const part of ['observe', 'manipulate', 'manipulateDone'] as LessonTextPart[]) add(t(lessonKey(lesson.id, part), vars(lesson.explore)));
     add(t(lessonKey(lesson.id, 'discover')));
     for (const level of ['normal', 'hard'] as const)
-      for (let boost = 0; boost <= MAX_BOOST; boost++)
+      for (let boost = MIN_BOOST; boost <= MAX_BOOST; boost++)
         for (let p = 0; p < PLAYS; p++) {
           const v = lessonForPlay(lesson, p, level, boost);
           for (const part of ['predict', 'verify'] as LessonTextPart[]) add(spokenPart(lesson.id, part, vars(v.predict), t));
@@ -57,18 +57,23 @@ export function voiceLines(locale: Locale): string[] {
   for (let n = 2; n <= PLATE_MAX; n++) add(t('snack.plateMany', { n: fmt(n) }));
   // 방: 루루의 질문, 안내 (이름이 들어가는 안내는 짧은 문장으로)
   for (const q of ['floor', 'lights', 'wall', 'seats', 'all', 'countTogether']) add(t(`room.quiz.${q}`));
-  for (const tip of ['firstGame', 'cozy1', 'cozy2', 'cozy3']) add(t(`room.tips.${tip}`));
+  for (const tip of ['firstGame', 'welcomeBack', 'cozy1', 'cozy2', 'cozy3']) add(t(`room.tips.${tip}`));
   for (const s of ['newRegion', 'place', 'canCraft', 'quizRight']) add(t(`say.room.${s}`));
   // 이름 (읽기 버튼, 스티커 크게 보기, 친구 인사)
   for (const f of FURNITURE) add(t(f.nameKey));
   for (const s of STICKERS) add(t(s.nameKey));
   for (const pet of PETS) add(t('pets.hello', { name: t(pet.nameKey) }));
   // 오늘의 모험 끝: 루루의 인사 (오늘 한 놀이 수마다, 12개까지 녹음. 더 많으면 기기 목소리)
-  for (let n = 1; n <= 12; n++) add(t('wrapUp.bubble', { n: fmt(n) }));
+  for (let n = 1; n <= 12; n++) {
+    add(t('wrapUp.bubble', { n: fmt(n) }));
+    add(t('wrapUp.bubbleDay', { n: fmt(n) })); // 낮의 마무리 인사
+  }
   // 처음 화면 안내, 섞어 풀기 바구니 (오늘의 놀이 버튼의 이름 듣기도 '골고루 바구니')
   for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done', 'basket.title']) add(t(key));
   // 하루 한 번 자동 안내 (useDailyRead: 녹음이 있어야 읽는다): 큰 지도, 스티커 도감, 가방
   for (const key of ['world.hint', 'stickers.title', 'inventory.title']) add(t(key));
+  // 반짝 세기: 루루의 말 (수가 들어간 화면 글은 소리로 읽지 않고 '맞아요!' 등 짧은 말만)
+  for (const key of ['quick.title', 'quick.intro', 'quick.ready', 'quick.watch', 'quick.ask', 'quick.lookAgain', 'quick.whySay', 'quick.done', 'quick.moreNext', 'math.rightPrefix']) add(t(key));
   // 내 방 작은 단추의 이름 듣기 (골고루 바구니는 위에)
   add(t('daily.title'));
   // 성장 스티커 지도: 칸을 누르면 읽는 문장

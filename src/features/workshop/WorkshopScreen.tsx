@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Hammer, Lock, Sofa } from '../../components/icons';
 import { lessonKey } from '../../data/math/lessons';
 import { nextGoal } from './nextGoal';
+import { newCraftable } from '../room/roomTip';
 import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
@@ -43,6 +44,8 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
   const active =
     (picked && categories.includes(picked) ? picked : goal && categories.includes(goal.def.category) ? goal.def.category : categories[0]) ?? 'seat';
   const shown = recipes.filter((f) => f.category === active);
+  // 방의 '새로 만들 수 있는 가구 N개' 수가 어느 종류 탭에 있는지 점으로 알려 준다
+  const freshKinds = new Set(newCraftable(game).map((f) => f.category));
   // 아래쪽 레시피를 만들었어도 완성 안내가 보이게 화면 위로 데려간다
   const madeRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -124,6 +127,10 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
       )}
 
       {/* 종류 탭: 한 번에 한 종류만 펼쳐 휴대폰에서 목록이 너무 길어지지 않게 한다 */}
+      {/* 점이 있는 탭의 설명 (탭 이름은 그대로 두고 설명으로 덧붙인다) */}
+      <span id="workshop-fresh-kind" hidden>
+        {t('workshop.freshKind')}
+      </span>
       <div role="tablist" aria-label={t('workshop.kinds')} className="-mx-1 mb-2 flex min-w-0 shrink-0 gap-2 overflow-x-auto px-1 pb-2 pt-1">
         {categories.map((c) => (
           <button
@@ -134,9 +141,13 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
             aria-selected={c === active}
             aria-controls="workshop-recipes"
             onClick={() => setPicked(c)}
-            className={`min-h-12 shrink-0 whitespace-nowrap rounded-full px-4 text-base ${c === active ? 'bg-wood text-cream shadow-pop-sm' : 'bg-cream text-bark shadow-pop-sm ring-2 ring-bark/15'}`}
+            aria-describedby={freshKinds.has(c) ? 'workshop-fresh-kind' : undefined}
+            data-fresh-kind={freshKinds.has(c) || undefined}
+            className={`flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-base ${c === active ? 'bg-wood text-cream shadow-pop-sm' : 'bg-cream text-bark shadow-pop-sm ring-2 ring-bark/15'}`}
           >
             {t(`workshop.categories.${c}`)}
+            {/* 단추 안쪽에 둔다 (밖으로 튀어나오면 글자 잘림 검사에 걸린다) */}
+            {freshKinds.has(c) && <span aria-hidden className="h-3 w-3 shrink-0 rounded-full bg-coral ring-2 ring-cream" />}
           </button>
         ))}
       </div>

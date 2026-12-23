@@ -13,13 +13,19 @@ const empty = { playDays: {}, completedLessons: [] as LessonId[], lessonStats: {
 
 describe('어른 화면 이번 주 한눈에', () => {
   it('기록이 없으면 모두 0', () => {
-    expect(weekGlance(empty, today)).toEqual({ days: 0, games: 0, newSkills: [], hintSkills: [] });
+    expect(weekGlance(empty, today)).toEqual({ days: 0, games: 0, newSkills: [], hintSkills: [], playedSkill: null });
   });
 
   it('지난 7일의 놀이한 날과 끝낸 놀이 수 (8일 전은 빼고)', () => {
     const g = weekGlance({ ...empty, playDays: { '2026-12-17': 2, '2026-12-15': 3, '2026-12-11': 1, '2026-12-10': 4 } }, today);
     expect(g.days).toBe(3);
     expect(g.games).toBe(6);
+  });
+
+  it('오늘의 문제만 푼 날도 놀이한 날 (놀이 수는 그대로)', () => {
+    const g = weekGlance({ ...empty, playDays: { '2026-12-17': 2 }, dailyDone: ['2026-12-16', '2026-12-17', '2026-12-01'] }, today);
+    expect(g.days).toBe(2);
+    expect(g.games).toBe(2);
   });
 
   it('그 기능의 놀이를 이번 주에 모두 처음 끝냈으면 새로 익힌 것', () => {
@@ -42,5 +48,15 @@ describe('어른 화면 이번 주 한눈에', () => {
       subtraction1: { plays: 3, firstTry: 3, hints: 0, lastPlayed: at(2026, 11, 17) }, // 힌트 없음
     };
     expect(weekGlance({ ...empty, lessonStats }, today).hintSkills).toEqual(['counting', 'comparing']);
+  });
+
+  it('이번 주에 가장 최근에 한 기능 (지난 일은 빼고)', () => {
+    const lessonStats: Partial<Record<LessonId, LessonStats>> = {
+      counting1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: at(2026, 11, 14) },
+      subtraction1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: at(2026, 11, 16) },
+      addition1: { plays: 1, firstTry: 1, hints: 0, lastPlayed: at(2026, 11, 1) }, // 지난달
+    };
+    expect(weekGlance({ ...empty, lessonStats }, today).playedSkill).toBe('subtraction');
+    expect(weekGlance({ ...empty, lessonStats: { addition1: lessonStats.addition1 } }, today).playedSkill).toBeNull();
   });
 });

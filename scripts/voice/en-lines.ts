@@ -111,6 +111,11 @@ export function collectEnglishDraft(): EnglishLine[] {
       const line = t(`growth.${status}`, { skill: t(`parent.skills.${g.id}`) });
       add(`growth.${status}:${g.id}`, line, line);
     }
+  // 나중에 더한 문장은 끝에 둔다 (앞 번호가 바뀌지 않게)
+  add('room.tips.welcomeBack', t('room.tips.welcomeBack'), t('room.tips.welcomeBack'));
+  for (let n = 1; n <= 12; n++) add(`wrapUp.bubbleDay:${n}`, t('wrapUp.bubbleDay', { n: fmt(n) }), t('wrapUp.bubbleDay', { n: fmt(n) }));
+  // 반짝 세기 (2026-12-21)
+  for (const key of ['quick.title', 'quick.intro', 'quick.ready', 'quick.watch', 'quick.ask', 'quick.lookAgain', 'quick.whySay', 'quick.done', 'quick.moreNext', 'math.rightPrefix']) add(key, t(key), t(key));
 
   const merged = new Map<string, Draft>();
   const aloudOrder: string[] = [];

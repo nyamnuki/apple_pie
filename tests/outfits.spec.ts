@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { startApp, seed, makeSave, readSave } from './helpers';
+import { startApp, seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
 
 // 루루 옷장: 스티커 수만큼 모자·스카프가 열리고, 고른 옷은 저장되어 다른 화면의 루루도 입는다
 const STICKERS = 'apple acorn flower ladybug butterfly frog moon star'.split(' '); // 8장: 도토리 모자(4), 산딸기 스카프(7)
@@ -45,4 +45,31 @@ test('한국어: 옷장 이름과 잠긴 옷 안내', async ({ page, context }) 
   await expect(page.getByRole('heading', { name: '루루 옷장' })).toBeVisible();
   await expect(page.getByRole('radio', { name: '도토리 모자: 스티커 4장 모으면 열려요' })).toBeVisible();
   await expect(page.getByText('스티커 4장 더 모으면 새 옷이 생겨요!')).toBeVisible();
+});
+
+test('놀이로 새 옷이 열리면 옷장에서 그 옷에 새로 표시, 한 번 보면 사라진다', async ({ page, context }) => {
+  const save = makeSave();
+  await seed(context, { save: { ...save, game: { ...save.game, stickers: ['moon', 'gem', 'star'] } } });
+  await page.goto('/');
+  await startApp(page);
+  // 먼저 옷장을 한 번 본다 (그때 열린 옷은 없음)
+  await page.getByRole('button', { name: /^Sticker Book/ }).click();
+  await expect(page.locator('[data-new-outfit-tag]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Go back' }).click();
+
+  await page.getByRole('button', { name: 'Play' }).click();
+  await goToRegion(page, /^Acorn Village/);
+  await playCountingApples(page);
+  await expect(page.locator('[data-new-outfit="acornCap"]')).toBeVisible();
+  await page.goto('/');
+  await startApp(page);
+
+  await page.getByRole('button', { name: /^Sticker Book/ }).click();
+  await expect(page.locator('[data-new-outfit-tag]')).toHaveCount(1);
+  await expect(page.getByRole('radio', { name: 'Acorn Cap' })).toHaveAccessibleDescription('New to wear');
+  // 다시 열면 사라진다
+  await page.getByRole('button', { name: 'Go back' }).click();
+  await page.getByRole('button', { name: /^Sticker Book/ }).click();
+  await expect(page.getByRole('heading', { name: "Lulu's Closet" })).toBeVisible();
+  await expect(page.locator('[data-new-outfit-tag]')).toHaveCount(0);
 });

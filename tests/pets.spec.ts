@@ -61,3 +61,16 @@ test('방 친구는 손가락으로 누르기 쉬운 크기 (44px 이상)', asyn
   const box = (await pet.boundingBox())!;
   expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
 });
+
+test('놀이로 4번째 스티커를 받으면 루루 옷장에 새 옷이 생겼다고 알려 준다', async ({ page, context }) => {
+  await seed(context, { save: withStickers(['moon', 'gem', 'star']) });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await goToRegion(page, /^Acorn Village/);
+  await playCountingApples(page);
+  await expect(page.getByText("New in Lulu's closet: Acorn Cap! Try it on in the Sticker Book.")).toBeVisible();
+  await expect(page.locator('[data-new-outfit="acornCap"]')).toBeVisible();
+  // 3번째 스티커가 아니니 새 친구 알림은 없다
+  await expect(page.getByText(/A new friend came to your room/)).toHaveCount(0);
+});
