@@ -2,6 +2,7 @@ import { useState } from 'react';
 import ItemToken from './ItemToken';
 import TenBox, { BOX_FROM } from './TenBox';
 import CountBubble from './CountBubble';
+import { useTight } from './PlayScale';
 import { range, useSequence, type FieldMode } from './useSequence';
 import { useI18n } from '../../../i18n';
 import { itemNameKey } from '../../../data/math/items';
@@ -46,16 +47,17 @@ export default function SubtractField({
   const looseLeft = remaining.filter((i) => i >= boxes * 10);
   // 물건이 다섯 개 넘으면 작은 칸 (한 줄에 5개씩이 좁은 화면에도 들어가게)
   const compact = scene.start > 5;
+  const tight = useTight(); // 낮은 놀이판: 덜어 낼 물건이 아래로 숨지 않게
   const item = t(itemNameKey(scene.item));
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div className="flex max-w-full flex-wrap items-start justify-center gap-3 rounded-3xl bg-wheat/70 p-3">
+    <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
+      <div className={`flex max-w-full flex-wrap items-start justify-center rounded-3xl bg-wheat/70 ${tight ? 'gap-1.5 p-2' : 'gap-3 p-3'}`}>
         {range(boxes).map((b) => (
           <TenBox key={`b${b}`} item={scene.item} badge={finished && mode !== 'static' ? formatNumber((b + 1) * 10) : undefined} />
         ))}
         {tenFrames(loose).map((frame) => (
-          <div key={frame[0]} data-ten-frame="" className="grid grid-cols-5 gap-2">
+          <div key={frame[0]} data-ten-frame="" className={`grid grid-cols-5 ${tight ? 'gap-1.5' : 'gap-2'}`}>
             {frame.map((i) => {
               const removed = gone.includes(i);
               const leftIndex = looseLeft.indexOf(i);
@@ -63,6 +65,7 @@ export default function SubtractField({
               return (
                 <ItemToken
                   compact={compact}
+                  tight={tight}
                   key={i}
                   item={scene.item}
                   removed={removed}

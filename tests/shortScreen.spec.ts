@@ -44,14 +44,20 @@ for (const [width, height, board] of [[390, 664, 230], [375, 553, 150]] as const
   });
 
 // 만져 보기: 눌러야 할 물건이 놀이판 아래로 숨으면 아이가 밀어 볼 줄 몰라 막힌다
-for (const [id, title, label] of [['addition1', '더하기', '이것 더하기'], ['comparing1', '어느 쪽이 더 많을까?', '짝 짓기']] as const)
+// 390×664 는 아이폰 14, 375×629 는 아이폰 13 미니의 사파리
+for (const [id, title, label, region, width, height] of [
+  ['addition1', '더하기', '이것 더하기', /^도토리 마을/, 390, 664],
+  ['comparing1', '어느 쪽이 더 많을까?', '짝 짓기', /^도토리 마을/, 390, 664],
+  ['subtraction1', '빼기', /^이것 덜어 내기/, /^도토리 마을/, 375, 629],
+  ['clock2', '30분', '긴바늘 돌리기', /^바람 언덕/, 375, 629],
+] as const)
   test(`아이폰 사파리 크기에서 누를 물건이 모두 놀이판 안에 보인다: ${title}`, async ({ page, context }) => {
-    await page.setViewportSize({ width: 390, height: 664 });
+    await page.setViewportSize({ width, height });
     await seed(context, { save: makeSave({ completedLessons: ALL.filter((x) => x !== id) }), locale: 'ko' });
     await page.goto('/');
     await startApp(page);
     await page.getByRole('button', { name: '놀이하기', exact: true }).click();
-    await goToRegion(page, /^도토리 마을/);
+    await goToRegion(page, region);
     await page.getByRole('button', { name: title }).first().click();
     await page.getByRole('button', { name: '다음', exact: true }).click();
     const items = page.getByRole('button', { name: label });
