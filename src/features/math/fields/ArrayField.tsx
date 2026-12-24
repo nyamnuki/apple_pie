@@ -3,7 +3,7 @@ import CountBubble from './CountBubble';
 import { MATH_ITEMS } from '../../../data/math/items';
 import { range, useSequence, type FieldMode } from './useSequence';
 import { useI18n } from '../../../i18n';
-import { scaledPx, usePlayScale } from './PlayScale';
+import { scaledPx, usePlayScale, useTight } from './PlayScale';
 import type { MathScene } from '../../../types/math';
 
 type Scene = Extract<MathScene, { kind: 'array' }>;
@@ -16,11 +16,13 @@ export default function ArrayField({ scene, mode, onDone }: { scene: Scene; mode
   const counted = picked.length * scene.cols;
   const { emoji, assetPath } = MATH_ITEMS[scene.item];
   const many = scene.rows * scene.cols > 12;
+  // 낮은 놀이판에서 보기만 하는 그림은 줄을 얇게 붙인다: 다섯 줄도 물건을 줄이지 않고 한눈에 (누르는 줄은 56px 그대로)
+  const thin = useTight() && mode !== 'interactive';
   const icon = scaledPx(many ? 22 : 32, usePlayScale());
 
   return (
-    <div className="flex w-full max-w-full flex-col items-center gap-3">
-      <div className="flex w-full max-w-full flex-col items-stretch gap-2">
+    <div className={`flex w-full max-w-full flex-col items-center ${thin ? 'gap-1.5' : 'gap-3'}`}>
+      <div className={`flex w-full max-w-full flex-col items-stretch ${thin ? 'gap-1' : 'gap-2'}`}>
         {order.map((row) => {
           const n = picked.indexOf(row);
           const body = (
@@ -37,7 +39,7 @@ export default function ArrayField({ scene, mode, onDone }: { scene: Scene; mode
               )}
             </>
           );
-          const frame = `flex min-h-14 items-center gap-2 rounded-2xl border-4 px-2 py-1 ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
+          const frame = `flex items-center gap-2 rounded-2xl px-2 ${thin ? 'border-2' : 'min-h-14 border-4 py-1'} ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
           return mode === 'interactive' && n < 0 ? (
             <button key={row} type="button" onClick={() => pick(row)} aria-label={t('math.a11y.countRow', { n: formatNumber(scene.cols) })} className={`${frame} shadow-pop-sm transition-transform active:scale-[0.98]`}>
               {body}

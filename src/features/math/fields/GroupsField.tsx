@@ -25,6 +25,7 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
   const tight = useTight(); // 낮은 놀이판: 장면이 한눈에 들어오게
   const ten = scene.size >= 10;
   const five = scene.size === 5;
+  const dice = tight && window.innerHeight <= 600 ? 20 : 24; // 가장 낮은 화면(아이폰 SE)에서는 5묶음이 한 줄에 넷씩 들어가게
 
   return (
     <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
@@ -37,7 +38,7 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
               {five ? (
                 <span className="grid grid-cols-3 gap-0.5">
                   {range(9).map((k) =>
-                    k % 2 === 0 ? <AssetIcon key={k} path={assetPath} emoji={emoji} size={scaledPx(24, scale)} /> : <span key={k} className="h-6 w-6" />,
+                    k % 2 === 0 ? <AssetIcon key={k} path={assetPath} emoji={emoji} size={scaledPx(dice, scale)} /> : <span key={k} style={{ width: dice, height: dice }} />,
                   )}
                 </span>
               ) : (
@@ -78,6 +79,8 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
             <ItemToken
               key={i}
               tight={tight}
+              tiny={scene.ones > 4}
+              compact={tight && scene.ones > 4}
               item={scene.item}
               badge={n >= 0 ? formatNumber(runningTotal(n)) : undefined}
               onClick={mode === 'interactive' && n < 0 ? () => pick(i) : undefined}
