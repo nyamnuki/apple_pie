@@ -19,15 +19,14 @@ describe('숫자판 빈칸', () => {
         expect(new Set(rounds.map((r) => r.cells[r.target])).size).toBe(ROUNDS);
         for (const r of rounds) {
           expect(r.cells).toHaveLength(COLS * ROWS);
-          r.cells.forEach((n, i) => {
-            expect(n).toBeGreaterThanOrEqual(1);
-            expect(n).toBeLessThanOrEqual(max);
-            if (i % COLS > 0) {
-              expect(n - r.cells[i - 1]).toBe(1);
-              expect(Math.floor((n - 1) / 10)).toBe(Math.floor((r.cells[i - 1] - 1) / 10)); // 한 줄은 같은 십의 묶음
-            }
-            if (i >= COLS) expect(n - r.cells[i - COLS]).toBe(10);
+          // 칸이 많아 칸마다 expect 를 부르면 5초(시험 하나의 한도)에 가까워진다. 어긋난 칸만 모아 한 번에 본다
+          const wrong = r.cells.filter((n, i) => {
+            const left = r.cells[i - 1];
+            const inRow = i % COLS === 0 || (n - left === 1 && Math.floor((n - 1) / 10) === Math.floor((left - 1) / 10)); // 한 줄은 같은 십의 묶음
+            const inColumn = i < COLS || n - r.cells[i - COLS] === 10;
+            return !(n >= 1 && n <= max && inRow && inColumn);
           });
+          expect(wrong).toEqual([]);
           const n = r.cells[r.target];
           expect(r.shown[r.target]).toBe(false);
           expect(r.shown.filter(Boolean)).toHaveLength(sparse ? 5 : COLS * ROWS - 1);
