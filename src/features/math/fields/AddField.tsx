@@ -68,10 +68,10 @@ export default function AddField({ scene, mode, onDone }: { scene: Scene; mode: 
       <div
         ref={rowRef}
         data-add-layout={stacked ? 'stack' : 'row'}
-        className={`flex w-full min-w-0 items-center justify-center ${tight ? 'gap-1' : 'gap-3'} ${stacked ? 'flex-col' : 'flex-row flex-nowrap'}`}
+        className={`flex w-full min-w-0 items-center justify-center ${tight ? 'gap-0.5' : 'gap-3'} ${stacked ? 'flex-col' : 'flex-row flex-nowrap'}`}
       >
         {/* 처음 묶음 + 옮겨 온 물건. 세로로 쌓이면 놀이판 너비까지, 나란히면 칸의 절반까지. */}
-        <div className={`flex w-fit flex-wrap justify-center gap-2 rounded-3xl bg-wheat/70 ${tight ? 'p-1.5' : 'min-h-[88px] p-3'} ${stacked ? 'max-w-full' : 'max-w-[min(20rem,45%)]'}`}>
+        <div className={`flex w-fit flex-wrap justify-center gap-2 rounded-3xl bg-wheat/70 ${tight ? 'p-1' : 'min-h-[88px] p-3'} ${stacked ? 'max-w-full' : 'max-w-[min(20rem,45%)]'}`}>
           {range(boxes).map((b) => (
             <TenBox key={`b${b}`} item={scene.item} badge={showNumbers ? formatNumber((b + 1) * 10) : undefined} />
           ))}
