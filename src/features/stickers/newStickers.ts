@@ -1,4 +1,4 @@
-import { readString, writeString } from '../../services/storage/localStore';
+import { readString, removeKey, writeString } from '../../services/storage/localStore';
 
 // ===== 새로 받은 스티커 표시 =====
 // 아이 게임에서 흔한 '새로' 표시: 받은 스티커를 도감에서 아직 안 봤으면 내 방 도감 단추에 수를, 도감 칸에 '새로'를 붙인다.
@@ -50,3 +50,6 @@ export const markStickersSeen = (owned: readonly string[]) => stickers.mark(owne
 // 루루 옷장: 열린 옷 중 아직 옷장에서 못 본 것 (보상 화면 '루루 옷장에 새 옷' 뒤에 옷장에서 '새로')
 export const unseenOutfits = (open: readonly string[]) => outfits.unseen(open);
 export const markOutfitsSeen = (open: readonly string[]) => outfits.mark(open);
+
+// 백업 파일에서 되살렸을 때: 본 목록을 비워, 되살린 것은 다 본 것으로 시작한다 (모은 스티커와 옷에 '새로'가 한꺼번에 붙지 않게)
+export const forgetSeen = () => [SEEN_KEY, OUTFITS_SEEN_KEY].forEach(removeKey);

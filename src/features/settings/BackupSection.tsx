@@ -6,6 +6,7 @@ import { useGame } from '../../app/GameProvider';
 import { useRoom } from '../room/RoomProvider';
 import { backupText, parseSave } from '../../services/storage/gameSave';
 import { bonusFromBackup, bonusStages, restoreBonus, type BonusStages } from '../bonus/bonus';
+import { forgetSeen } from '../stickers/newStickers';
 import { LESSONS } from '../../data/math/lessons';
 import { useI18n } from '../../i18n';
 import { downloadBlob } from '../../utils/download';
@@ -52,6 +53,7 @@ export default function BackupSection({ className }: { className: string }) {
     dispatch({ type: 'load', state: step.data.game });
     roomDispatch({ type: 'load', layout: step.data.room });
     restoreBonus(step.bonus);
+    forgetSeen();
     setStep({ kind: 'restored' });
   };
 

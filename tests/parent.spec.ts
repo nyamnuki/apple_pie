@@ -105,7 +105,10 @@ test('어른 설정: 놀이별 기록 (횟수·한 번에 맞힘·힌트·마지
 
 test('어른 설정: 파일로 저장하고, 파일에서 되살린다 (이상한 파일은 거절)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ resources: { acorn: 7 }, completedLessons: ['counting1'] }) });
-  await context.addInitScript(() => localStorage.setItem('mathTown.quickLook', JSON.stringify({ stage: 2 })));
+  await context.addInitScript(() => {
+    localStorage.setItem('mathTown.quickLook', JSON.stringify({ stage: 2 }));
+    localStorage.setItem('mathTown.stickersSeen', '[]');
+  });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.getByRole('button', { name: 'For grown-ups' }).click();
@@ -134,6 +137,8 @@ test('어른 설정: 파일로 저장하고, 파일에서 되살린다 (이상�
   expect((await readSave(page)).game).toMatchObject({ resources: { apple: 5 }, stickers: ['apple', 'acorn'] });
   // 보너스 놀이의 단계도 파일의 것으로
   expect(await page.evaluate(() => [localStorage.getItem('mathTown.quickLook'), localStorage.getItem('mathTown.balance')])).toEqual(['{"stage":1}', '{"stage":0}']);
+  // 되살린 스티커에 '새로' 가 한꺼번에 붙지 않게 본 목록은 비운다
+  expect(await page.evaluate(() => localStorage.getItem('mathTown.stickersSeen'))).toBeNull();
 });
 
 test('홈 화면에 추가하기: 기기에 맞는 안내가 먼저, 다른 기기도 골라 볼 수 있다', async ({ browser }) => {
