@@ -4,6 +4,7 @@ import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
 import ChoiceButtons from '../math/components/ChoiceButtons';
+import PlayBoard from '../math/components/PlayBoard';
 import SceneField from '../math/fields/SceneField';
 import { answerOf, sceneVars } from '../math/answers';
 import { spokenPart } from '../math/speech';
@@ -134,7 +135,7 @@ function Question({
   return (
     <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit>
       <ScreenHeader title={t('check.title')} onBack={onBack} />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split">
         <div className="flex items-center justify-between gap-2 [grid-area:from]">
           <p className="min-w-0 text-lg font-semibold text-wood">{t('check.progress', { n: formatNumber(index + 1), total: formatNumber(total) })}</p>
           {canHint(attempt) && <HintButton onHint={() => act({ type: 'hint', handsOn: lesson.apply.kind !== 'chain' })} />}
@@ -142,9 +143,9 @@ function Question({
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="lulu" expression={attempt.solved ? 'happy' : 'thinking'} text={text} say={say} soon={attempt.solved ? [] : [sayPart('correct'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} />
         </div>
-        <section className="flex min-h-[160px] items-center justify-center overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
+        <PlayBoard scene={lesson.apply}>
           <SceneField scene={lesson.apply} mode={applyMode(attempt)} selfCount={!attempt.solved && attempt.level < 2} onDone={!attempt.solved && attempt.level >= 2 ? () => act({ type: 'helpDone' }) : undefined} />
-        </section>
+        </PlayBoard>
         <div className="min-w-0 [grid-area:controls]">
           {attempt.solved ? (
             <BigButton size="lg" className="w-full" onClick={() => onNext(!attempt.assisted && missCount(attempt) === 0)}>

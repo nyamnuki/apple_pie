@@ -5,6 +5,7 @@ import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
 import AssetIcon from '../../components/AssetIcon';
 import ChoiceButtons from '../math/components/ChoiceButtons';
+import PlayBoard from '../math/components/PlayBoard';
 import SceneField from '../math/fields/SceneField';
 import { answerOf, sceneVars } from '../math/answers';
 import { spokenPart } from '../math/speech';
@@ -122,7 +123,7 @@ function Question({ lesson, index, total, onBack, onNext }: { lesson: MathLesson
   return (
     <AppShell background="bg-gradient-to-b from-petal/50 via-cream to-wheat" fit>
       <ScreenHeader title={t('basket.title')} onBack={onBack} />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split">
         <div className="flex flex-wrap items-center gap-2 [grid-area:from]">
           <p data-basket-progress={index + 1} className="text-lg font-semibold text-wood">
             {t('basket.progress', { n: formatNumber(index + 1), total: formatNumber(total) })}
@@ -137,9 +138,9 @@ function Question({ lesson, index, total, onBack, onNext }: { lesson: MathLesson
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="lulu" expression={attempt.solved ? 'happy' : attempt.level > 0 ? 'cheer' : 'thinking'} text={text} say={say} soon={attempt.solved ? [] : [sayPart('correct'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} />
         </div>
-        <section className="flex min-h-[160px] items-center justify-center overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
+        <PlayBoard scene={lesson.apply}>
           <SceneField scene={lesson.apply} mode={applyMode(attempt)} selfCount={!attempt.solved && attempt.level < 2} onDone={!attempt.solved && attempt.level >= 2 ? () => act({ type: 'helpDone' }) : undefined} />
-        </section>
+        </PlayBoard>
         <div className="min-w-0 [grid-area:controls]">
           {attempt.solved ? (
             <BigButton size="lg" className="w-full" onClick={onNext}>

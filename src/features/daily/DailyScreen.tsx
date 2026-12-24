@@ -8,6 +8,7 @@ import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
 import ChoiceButtons from '../math/components/ChoiceButtons';
+import PlayBoard from '../math/components/PlayBoard';
 import SceneField from '../math/fields/SceneField';
 import { GUIDE_OF } from '../../data/regions/guides';
 import { answerOf, sceneVars } from '../math/answers';
@@ -95,10 +96,10 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
   const mode = applyMode(attempt);
 
   return (
-    <AppShell background="bg-gradient-to-b from-sun/50 via-cream to-wheat">
+    <AppShell background="bg-gradient-to-b from-sun/50 via-cream to-wheat" fit>
       <ScreenHeader title={t('daily.title')} onBack={onBack} />
       {/* 높이가 낮은 가로 화면: 장면을 왼쪽, 답 버튼을 오른쪽에 두어 답이 화면 아래로 숨지 않게 */}
-      <div className="flex flex-1 flex-col gap-4 [@media(max-height:500px)]:grid [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-2 play-split">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-2 play-split">
         <div className="flex items-center justify-between gap-2 [grid-area:from]">
           <p className="min-w-0 text-lg font-semibold text-wood [@media(max-height:500px)]:text-base">{t('daily.from', { lesson: t(lessonKey(lesson.id, 'title')) })}</p>
           {canHint(attempt) && <HintButton onHint={() => act({ type: 'hint', handsOn: lesson.apply.kind !== 'chain' })} />}
@@ -106,7 +107,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact text={text} say={say} soon={solved ? [] : [sayPart('correct'), t('daily.stamp'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
         </div>
-        <section className="flex min-h-[200px] items-center justify-center overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 [@media(max-height:500px)]:!min-h-0 [grid-area:field]">
+        <PlayBoard scene={lesson.apply}>
           <SceneField
             key={`${level >= 2 ? level : 0}-${solved}`}
             scene={lesson.apply}
@@ -114,7 +115,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
             selfCount={!solved && level < 2}
             onDone={!solved && level >= 2 ? () => act({ type: 'helpDone' }) : undefined}
           />
-        </section>
+        </PlayBoard>
         <div className="min-w-0 [grid-area:controls]">
         {solved ? (
           <div className="flex flex-col items-center gap-3">
@@ -155,7 +156,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
 function StampCard({ filled }: { filled: number }) {
   const acorn = getResource('goldenAcorn');
   return (
-    <div aria-hidden="true" data-stamp-card className="flex items-center gap-2 [@media(max-height:500px)]:hidden">
+    <div aria-hidden="true" data-stamp-card className="flex items-center gap-2 [@media(max-height:600px)]:hidden">
       {Array.from({ length: STAMPS_PER_GOLDEN }, (_, i) => (
         <span
           key={i}

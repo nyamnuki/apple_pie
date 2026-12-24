@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardScale, isTight, pieceCount, scaleCap } from './playScale';
+import { boardScale, isTight, pieceCount, scaleCap, shrinkToFit } from './playScale';
 import type { MathScene } from '../../../types/math';
 
 describe('놀이판에 맞춘 물건 크기', () => {
@@ -31,5 +31,16 @@ describe('놀이판에 맞춘 물건 크기', () => {
   it('세기 장면의 물건 수를 센다', () => {
     const scene: MathScene = { kind: 'add', item: 'frog', start: 8, add: 7 };
     expect(pieceCount(scene)).toBe(15);
+  });
+});
+
+describe('놀이판보다 긴 장면 줄이기', () => {
+  it('들어가면 그대로, 넘치면 딱 맞게, 너무 작아지지는 않게', () => {
+    expect(shrinkToFit(200, 200)).toBe(1);
+    expect(shrinkToFit(0, 200)).toBe(1);
+    expect(shrinkToFit(250, 200)).toBe(0.8);
+    expect(300 * shrinkToFit(300, 200)).toBeLessThanOrEqual(200);
+    expect(shrinkToFit(1000, 200)).toBe(0.65);
+    expect(shrinkToFit(300, 0)).toBe(1); // 아직 재지 못했을 때
   });
 });
