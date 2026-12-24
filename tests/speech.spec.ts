@@ -143,6 +143,29 @@ test('답을 누르기 전에 맞았을 때와 다시 해 볼 때 할 말의 녹
   expect(new Set(asked).size).toBe(asked.length); // 같은 파일을 두 번 받지 않는다
 });
 
+test('진짜 재생기로도 하나만 만들어 문장을 끝까지 읽고, 다음 말도 같은 재생기로 읽는다', async ({ page, context }) => {
+  await context.addInitScript(() => {
+    const w = window as unknown as { __players: number; __ended: string[] };
+    w.__players = 0;
+    w.__ended = [];
+    const Real = window.Audio;
+    window.Audio = function () {
+      const a = new Real();
+      w.__players += 1;
+      a.addEventListener('ended', () => w.__ended.push(a.currentSrc));
+      return a;
+    } as unknown as typeof Audio;
+  });
+  await seed(context, { save: makeSave() });
+  await openLesson(page);
+  const ended = () => page.evaluate(() => (window as unknown as { __ended: string[] }).__ended);
+  const intro = enFile("Look at the apples. Let's count them together!");
+  await expect.poll(async () => (await ended()).filter((x) => x.endsWith(intro)).length, { timeout: 20_000 }).toBe(1);
+  await page.getByRole('button', { name: 'Read it aloud' }).click();
+  await expect.poll(async () => (await ended()).filter((x) => x.endsWith(intro)).length, { timeout: 20_000 }).toBe(2);
+  expect(await page.evaluate(() => (window as unknown as { __players: number }).__players)).toBe(1);
+});
+
 test('스티커 크게 보기: 이름을 읽어 주고, 화살표로 넘기고, Esc 로 닫으면 그 스티커로 돌아간다', async ({ page, context }) => {
   await mockSpeech(context);
   await mockClips(context);

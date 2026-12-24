@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { SOUNDS, audio } from './sound';
 import { readString, writeString } from '../storage/localStore';
+import { wakePlayer } from '../speech/clips';
 import { setSlowSpeech } from '../speech/speech';
 import type { Level } from '../../data/math/sceneRules';
 import { parseSettings, type Settings, type TextSize } from './settings';
@@ -87,6 +88,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     const events = ['pointerup', 'touchend', 'click', 'keydown'] as const;
     const mark = () => {
       audio();
+      wakePlayer();
       setInteracted(true);
     };
     events.forEach((e) => window.addEventListener(e, mark));
