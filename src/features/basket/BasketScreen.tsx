@@ -13,7 +13,7 @@ import { lessonKey } from '../../data/math/lessons';
 import { MATH_ITEMS } from '../../data/math/items';
 import { answerReducer, applyMode, canAnswer, canHint, freshTry, type LessonAction, type TryState } from '../math/lessonFlow';
 import HintButton from '../math/components/HintButton';
-import { basketLessons, markBasketDone, rememberedBasket } from './basket';
+import { basketLessons, markBasketDone, readBasketAt, rememberedBasket, writeBasketAt } from './basket';
 import { useGame } from '../../app/GameProvider';
 import { noteBasket } from '../wrapUp/dayLog';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -30,13 +30,18 @@ export default function BasketScreen({ onBack, onComplete }: { onBack: () => voi
   const { game } = useGame();
   const { mathLevel } = useSound();
   const [today] = useState(() => new Date());
+  const [ids] = useState(() => rememberedBasket(game.completedLessons, game.lessonStats, today));
   const lessons = useMemo(
-    () => basketLessons(rememberedBasket(game.completedLessons, game.lessonStats, today), today, mathLevel, (id) => game.lessonStats[id]?.boost ?? 0),
+    () => basketLessons(ids, today, mathLevel, (id) => game.lessonStats[id]?.boost ?? 0),
     // 바구니는 화면을 열 때 정한다 (푸는 동안 바뀌지 않게)
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [today, mathLevel],
   );
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => readBasketAt(ids, today)); // 풀던 문제부터
+  const next = () => {
+    writeBasketAt(ids, index + 1, today);
+    setIndex(index + 1);
+  };
   const finished = index >= lessons.length && lessons.length > 0;
   const marked = useRef(false);
   useEffect(() => {
@@ -65,7 +70,7 @@ export default function BasketScreen({ onBack, onComplete }: { onBack: () => voi
     );
   }
 
-  return <Question key={`${index}-${lessons[index].id}`} lesson={lessons[index]} index={index} total={lessons.length} onBack={onBack} onNext={() => setIndex(index + 1)} />;
+  return <Question key={`${index}-${lessons[index].id}`} lesson={lessons[index]} index={index} total={lessons.length} onBack={onBack} onNext={next} />;
 }
 
 // 바구니에 담긴 사과 (맞힌 만큼 채워지고, 남은 칸은 점선)

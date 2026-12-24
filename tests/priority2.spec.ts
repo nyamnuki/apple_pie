@@ -128,7 +128,9 @@ test('복습 바구니: 내 방에서 열고, 끝낸 놀이를 섞어 풀면 바
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.locator('[data-basket-open]')).toHaveCount(0); // 지도에는 없다 (2026-12-18 내 방으로 옮김)
   await page.locator('header button').first().click(); // 지도 → 내 방
-  const saveBefore = await page.evaluate(() => localStorage.getItem('mathTown.save'));
+  // 저장한 때(savedAt)는 앱을 다시 열 때 바뀌므로 빼고 견준다
+  const saved = () => page.evaluate(() => JSON.stringify({ ...JSON.parse(localStorage.getItem('mathTown.save')!), savedAt: null }));
+  const saveBefore = await saved();
   // 두 작은 단추는 저마다 제 색 (들어가면 보이는 길 표시 방울 색)
   const bg = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(await bg('[data-daily]')).not.toBe(await bg('[data-basket-open]'));
@@ -143,6 +145,14 @@ test('복습 바구니: 내 방에서 열고, 끝낸 놀이를 섞어 풀면 바
     await expect(page.locator(`[data-basket-progress="${i + 1}"]`)).toBeVisible();
     await page.getByRole('group', { name: 'Answer choices' }).getByRole('button', { name: String(answerOf(lessons[i].apply)), exact: true }).click();
     await page.getByRole('button', { name: i + 1 === lessons.length ? 'Finish' : 'Next' }).click();
+    if (i !== 1) continue;
+    // 두 문제를 풀고 나갔다 와도 셋째 문제부터 (앱을 다시 열어도)
+    await expect(page.locator('[data-basket-progress="3"]')).toBeVisible();
+    await page.getByRole('button', { name: 'Go back' }).click();
+    await page.reload();
+    await startApp(page);
+    await page.locator('[data-basket-open]').click();
+    await expect(page.locator('[data-basket-fruits="2"]')).toBeVisible();
   }
   await expect(page.getByText(en.basket.done)).toBeVisible();
   await expect(page.locator('[data-basket-fruits="4"]')).toBeVisible();
@@ -153,7 +163,7 @@ test('복습 바구니: 내 방에서 열고, 끝낸 놀이를 섞어 풀면 바
   await expect(page.locator('[data-wrap-games="4"]')).toBeVisible();
   await page.locator('[data-wrap-more]').click();
   await expect(page.locator('[data-basket-open]')).toHaveAccessibleName(new RegExp(en.basket.doneToday));
-  expect(await page.evaluate(() => localStorage.getItem('mathTown.save'))).toBe(saveBefore);
+  expect(await saved()).toBe(saveBefore);
   expect(problems).toEqual([]);
 });
 

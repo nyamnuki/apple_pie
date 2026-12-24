@@ -166,6 +166,26 @@ test('진짜 재생기로도 하나만 만들어 문장을 끝까지 읽고, 다
   expect(await page.evaluate(() => (window as unknown as { __players: number }).__players)).toBe(1);
 });
 
+test('화면을 끄거나 다른 앱으로 가면 읽던 말이 멈춘다', async ({ page, context }) => {
+  await context.addInitScript(() => {
+    const w = window as unknown as { __voice?: HTMLAudioElement };
+    const Real = window.Audio;
+    window.Audio = function () {
+      return (w.__voice = new Real());
+    } as unknown as typeof Audio;
+  });
+  await seed(context, { save: makeSave() });
+  await openLesson(page);
+  const paused = () => page.evaluate(() => (window as unknown as { __voice?: HTMLAudioElement }).__voice?.paused);
+  await page.getByRole('button', { name: 'Read it aloud' }).click();
+  await expect.poll(paused).toBe(false);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  expect(await paused()).toBe(true);
+});
+
 test('스티커 크게 보기: 이름을 읽어 주고, 화살표로 넘기고, Esc 로 닫으면 그 스티커로 돌아간다', async ({ page, context }) => {
   await mockSpeech(context);
   await mockClips(context);

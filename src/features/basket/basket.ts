@@ -79,6 +79,21 @@ export function rememberedBasket(completed: readonly LessonId[], stats: Partial<
   return ids;
 }
 
+// 푸는 중에 나갔다가 같은 날 다시 열면 풀던 문제부터: 몇 문제를 풀었는지 같은 칸에 적어 둔다.
+// 기억한 바구니와 문제가 다르거나 망가졌으면 처음(0)부터
+export function readBasketAt(ids: readonly LessonId[], today: Date = new Date()): number {
+  try {
+    const memo = JSON.parse(readString(BASKET_KEY) ?? 'null') as { date?: unknown; ids?: unknown; at?: unknown } | null;
+    if (memo?.date !== dateKey(today) || JSON.stringify(memo.ids) !== JSON.stringify(ids)) return 0;
+    return typeof memo.at === 'number' && Number.isInteger(memo.at) && memo.at > 0 && memo.at < ids.length ? memo.at : 0;
+  } catch {
+    return 0;
+  }
+}
+// 다 풀면(at 이 문제 수와 같으면) 0 으로: 다시 열면 처음부터 한 번 더 할 수 있다
+export const writeBasketAt = (ids: readonly LessonId[], at: number, today: Date = new Date()) =>
+  writeString(BASKET_KEY, JSON.stringify({ date: dateKey(today), ids, at: at < ids.length ? at : 0 }));
+
 export const basketReady = (completed: readonly LessonId[]) => reviewable(completed).length >= BASKET_MIN;
 export const basketDoneToday = (today: Date = new Date()) => readString(BASKET_DONE_KEY) === dateKey(today);
 export const markBasketDone = (today: Date = new Date()) => writeString(BASKET_DONE_KEY, dateKey(today));
