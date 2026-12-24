@@ -15,8 +15,10 @@ import WeekGlance from './WeekGlance';
 import { clearPlayTime } from './playTime';
 import type { RegionId } from '../../types/resources';
 import { BONUS_OF, bonusStage, clearBonus } from '../bonus/bonus';
+import { clearBonusDays } from '../bonus/bonusDays';
+import { clearDayLog } from '../wrapUp/dayLog';
 import { levelSuggestion, practiceSuggestions, skippedLessons } from './practice';
-import { skillMap, homeTipOf, weeklySuggestion } from './skills';
+import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n, type TranslationKey } from '../../i18n';
@@ -36,6 +38,8 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
     roomDispatch({ type: 'reset' });
     clearPlayTime();
     clearBonus();
+    clearBonusDays();
+    clearDayLog();
     setStep('done');
   };
 
@@ -44,7 +48,6 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const levelHint = levelSuggestion(game.lessonStats, mathLevel);
   const skills = skillMap(game.completedLessons, game.lessonStats);
   const week = weeklySuggestion(game.completedLessons, game.lessonStats, game.startRegion);
-  const homeTip = week.lessonId ? homeTipOf(week.lessonId) : null;
   const skillKey = (id: SkillId): TranslationKey => `parent.skills.${id}` as TranslationKey;
   const card = 'rounded-[2rem] border-2 border-bark/10 bg-wheat/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]';
   const heading = 'mb-2 flex items-center gap-2 text-2xl font-bold';
@@ -72,13 +75,6 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
           <h3 className="mb-1 mt-3 text-xl font-bold">{t('parent.weekSuggestTitle')}</h3>
           <p data-week-suggest className="text-lg font-bold">{week.lessonId ? t(lessonKey(week.lessonId, 'title')) : t('parent.weekSuggestEnjoy')}</p>
           {week.reason !== 'enjoy' && <p className="text-lg">{t(week.reason === 'hints' ? 'parent.weekSuggestHints' : 'parent.weekSuggestNext')}</p>}
-          {/* 화면 밖에서 같이 해 볼 것 한 가지 */}
-          {homeTip && (
-            <p data-home-tip={homeTip} className="mt-3 rounded-2xl border-2 border-dashed border-oak/60 bg-cream/80 px-4 py-3 text-lg">
-              <span className="block font-bold">{t('parent.homeTitle')}</span>
-              {t(`parent.home.${homeTip}`)}
-            </p>
-          )}
         </section>
 
         <section aria-labelledby="start-h" className={card}>

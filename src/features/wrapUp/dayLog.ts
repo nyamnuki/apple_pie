@@ -1,10 +1,11 @@
 import { dateKey } from '../../utils/dates';
-import { readString, writeString } from '../../services/storage/localStore';
+import { readString, removeKey, writeString } from '../../services/storage/localStore';
 import { LESSONS } from '../../data/math/lessons';
 import type { LessonId } from '../../types/math';
 import { timeOfDay } from '../room/timeOfDay';
 import type { BonusScreen } from '../../app/screens';
 import { BONUS_OF } from '../bonus/bonus';
+import { addBonusDay } from '../bonus/bonusDays';
 
 // ===== 오늘의 모험 끝: 마무리 장면 (개선 프롬프트 3-1) =====
 // 오늘 끝낸 놀이와 받은 스티커를 따로 된 칸(mathTown.dayLog)에 적어 둔다. 진행 저장 형식은 그대로다.
@@ -46,6 +47,8 @@ export function readDayLog(now = new Date()): DayLog {
 }
 
 const write = (log: DayLog) => writeString(DAY_LOG_KEY, JSON.stringify(log));
+// 어른 설정의 '진행 상황 지우기': 지운 놀이가 오늘의 마무리 장면에 남지 않게
+export const clearDayLog = () => removeKey(DAY_LOG_KEY);
 
 // 놀이를 끝냈을 때 (보상 화면이 뜰 때)
 export function noteFinished(lessonId: LessonId, sticker: string | null, now = new Date()): DayLog {
@@ -67,6 +70,7 @@ export function noteBasket(lessonIds: readonly LessonId[], now = new Date()): Da
 export function noteBonus(screen: BonusScreen, now = new Date()): void {
   const log = readDayLog(now);
   write({ ...log, bonus: log.bonus.includes(screen) ? log.bonus : [...log.bonus, screen], restBonus: log.restAt !== null });
+  addBonusDay(now); // 어른 화면 '이번 주 놀이'
 }
 
 // '오늘은 여기까지'를 고른 날: 처음 화면의 오늘의 놀이 버튼을 그날은 숨긴다 (따로 된 칸)

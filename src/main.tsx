@@ -5,6 +5,7 @@ import { I18nProvider } from './i18n';
 import { RoomProvider } from './features/room/RoomProvider';
 import { GameProvider } from './app/GameProvider';
 import SaveManager from './app/SaveManager';
+import ScreenAwake from './app/ScreenAwake';
 import ErrorBoundary from './app/ErrorBoundary';
 import { SoundProvider } from './services/audio/SoundProvider';
 import { loadGame } from './services/storage/gameSave';
@@ -38,6 +39,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <GameProvider initial={save.game}>
             <RoomProvider initial={save.room}>
               <SaveManager />
+              <ScreenAwake />
               {location.hash === '#gallery' ? <ArtGallery /> : <App loadStatus={save.status} />}
             </RoomProvider>
           </GameProvider>
