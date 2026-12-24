@@ -71,7 +71,7 @@ export default function AddField({ scene, mode, onDone }: { scene: Scene; mode: 
         className={`flex w-full min-w-0 items-center justify-center ${tight ? 'gap-1' : 'gap-3'} ${stacked ? 'flex-col' : 'flex-row flex-nowrap'}`}
       >
         {/* 처음 묶음 + 옮겨 온 물건. 세로로 쌓이면 놀이판 너비까지, 나란히면 칸의 절반까지. */}
-        <div className={`flex w-fit flex-wrap justify-center gap-2 rounded-3xl bg-wheat/70 ${tight ? 'p-2' : 'min-h-[88px] p-3'} ${stacked ? 'max-w-full' : 'max-w-[min(20rem,45%)]'}`}>
+        <div className={`flex w-fit flex-wrap justify-center gap-2 rounded-3xl bg-wheat/70 ${tight ? 'p-1.5' : 'min-h-[88px] p-3'} ${stacked ? 'max-w-full' : 'max-w-[min(20rem,45%)]'}`}>
           {range(boxes).map((b) => (
             <TenBox key={`b${b}`} item={scene.item} badge={showNumbers ? formatNumber((b + 1) * 10) : undefined} />
           ))}
@@ -86,7 +86,7 @@ export default function AddField({ scene, mode, onDone }: { scene: Scene; mode: 
         {waiting && (
           <>
             <span className="shrink-0">
-              <Plus size={tight ? 26 : scaledPx(36, scale)} strokeWidth={3} aria-hidden />
+              <Plus size={tight ? 20 : scaledPx(36, scale)} strokeWidth={3} aria-hidden />
             </span>
             {/* 기다리는 물건. 칸보다 넓으면 안에서 줄바꿈한다. */}
             <div className={`flex w-fit flex-wrap justify-center gap-2 rounded-3xl border-4 border-dashed border-oak/40 ${tight ? 'p-1' : 'min-h-[88px] p-2'} ${stacked ? 'max-w-full' : 'max-w-[min(20rem,45%)]'}`}>

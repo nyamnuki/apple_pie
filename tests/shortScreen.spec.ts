@@ -50,8 +50,12 @@ for (const [id, title, label, region, width, height] of [
   ['comparing1', '어느 쪽이 더 많을까?', '짝 짓기', /^도토리 마을/, 390, 664],
   ['subtraction1', '빼기', /^이것 덜어 내기/, /^도토리 마을/, 375, 629],
   ['clock2', '30분', '긴바늘 돌리기', /^바람 언덕/, 375, 629],
+  // 아이폰 SE 의 사파리
+  ['addition1', '더하기', '이것 더하기', /^도토리 마을/, 375, 553],
+  ['subtraction1', '빼기', /^이것 덜어 내기/, /^도토리 마을/, 375, 553],
+  ['shapes1', '도형 찾기', /^(동그라미|네모|세모)$/, /^달빛 숲/, 375, 553],
 ] as const)
-  test(`아이폰 사파리 크기에서 누를 물건이 모두 놀이판 안에 보인다: ${title}`, async ({ page, context }) => {
+  test(`아이폰 사파리 크기에서 누를 물건이 모두 놀이판 안에 보인다: ${title} ${width}×${height}`, async ({ page, context }) => {
     await page.setViewportSize({ width, height });
     await seed(context, { save: makeSave({ completedLessons: ALL.filter((x) => x !== id) }), locale: 'ko' });
     await page.goto('/');
@@ -62,12 +66,15 @@ for (const [id, title, label, region, width, height] of [
     await page.getByRole('button', { name: '다음', exact: true }).click();
     const items = page.getByRole('button', { name: label });
     await expect(items.first()).toBeVisible();
-    const board = (await page.locator('[data-play-board]').boundingBox())!;
-    for (const box of await items.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))) {
-      expect(box.top).toBeGreaterThanOrEqual(board.y - 1);
-      expect(box.bottom).toBeLessThanOrEqual(board.y + board.height + 1);
-    }
+    await expect(async () => {
+      const board = (await page.locator('[data-play-board]').boundingBox())!;
+      for (const box of await items.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))) {
+        expect(box.top).toBeGreaterThanOrEqual(board.y - 1);
+        expect(box.bottom).toBeLessThanOrEqual(board.y + board.height + 1);
+      }
+    }).toPass({ timeout: 5000 });
     // 끝까지 옮기면 다음으로 갈 수 있다
+    if (id === 'shapes1') return; // 다른 도형은 눌러도 그대로 남는다
     while (await items.count()) await items.first().click();
     await expect(page.getByRole('button', { name: '다음', exact: true })).toBeEnabled();
   });
