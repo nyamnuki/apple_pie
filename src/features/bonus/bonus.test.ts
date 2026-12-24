@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { BONUS_OF, bonusPlayed, clearBonus, freshBonusRegions } from './bonus';
+import { BONUS_OF, bonusPlayed, bonusStage, clearBonus, freshBonusRegions } from './bonus';
 import { QUICK_KEY, writeStage as writeQuick } from '../quick/quick';
 import { TEN_PAIRS_KEY, writeStage as writeTen } from '../tenPairs/tenPairs';
 import { BALANCE_KEY, writeStage as writeBalance } from '../balance/balance';
@@ -22,6 +22,17 @@ describe('보너스 놀이', () => {
     expect(BONUS_OF.sunnyMeadow?.key).toBe(TEN_PAIRS_KEY);
     expect(BONUS_OF.moonlightForest?.key).toBe(STAR_LINE_KEY);
     expect(BONUS_OF.crystalCave?.key).toBe(BALANCE_KEY);
+  });
+
+  it('어른 화면의 단계는 1부터, 안 해 봤거나 망가진 값은 없음', () => {
+    expect(bonusStage('crystalCave')).toBeNull();
+    writeBalance(0);
+    expect(bonusStage('crystalCave')).toBe(1);
+    writeBalance(2);
+    expect(bonusStage('crystalCave')).toBe(3);
+    localStorage.setItem(BALANCE_KEY, 'oops');
+    expect(bonusStage('crystalCave')).toBeNull();
+    expect(bonusStage('windyHill')).toBeNull();
   });
 
   it('끝까지 한 번 하면 해 본 놀이가 되고, 지우면 다시 처음으로', () => {
