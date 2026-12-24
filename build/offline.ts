@@ -61,20 +61,65 @@ function serviceWorker(files: string[], version: string): string {
   return `// 자동으로 만든 파일 (build/offline.ts). 직접 고치지 마세요.
 const CACHE = 'math-town-' + ${JSON.stringify(hash(version))};
 const FILES = ${JSON.stringify([...new Set(files)])};
+// 녹음한 목소리는 버전과 상관없는 칸에: 파일 이름이 내용마다 달라서 새로 배포해도 그대로 쓸 수 있다
+const VOICE = 'math-voice';
+const isVoice = (url) => /\\/voice\\/[^/]+\\/[^/]+\\.mp3$/.test(new URL(url).pathname);
 
 // 설치: 이번 버전의 파일을 모두 내려받아 둔다
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 
-// 새 버전이 켜지면 옛 버전 파일은 지운다
+// 새 버전이 켜지면 옛 버전 파일은 지운다 (그 안에 받아 둔 목소리는 옮겨 두고)
+async function dropOld(name) {
+  try {
+    const old = await caches.open(name);
+    const voice = await caches.open(VOICE);
+    for (const req of await old.keys()) {
+      if (!isVoice(req.url)) continue;
+      const res = await old.match(req);
+      if (res && res.status === 200) await voice.put(req.url, res);
+    }
+  } catch {
+    // 옮기지 못하면 다음에 들을 때 다시 받는다
+  }
+  await caches.delete(name);
+}
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('math-town-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('math-town-') && k !== CACHE).map(dropOld)))
       .then(() => self.clients.claim()),
   );
 });
+
+// 목소리: 저장해 둔 것이 있으면 바로, 없으면 파일을 통째로 받아서 저장.
+// 소리 재생기는 파일의 한 부분만 달라고 하고(Range), 아이폰 사파리는 그때 부분 답(206)이 아니면 소리를 내지 않는다.
+async function voiceFile(req) {
+  const box = await caches.open(VOICE);
+  let res = await box.match(req.url);
+  if (!res) {
+    res = await fetch(req.url);
+    if (res.status !== 200) return res;
+    await box.put(req.url, res.clone()).catch(() => {}); // 저장할 자리가 없어도 소리는 난다
+  }
+  const range = /^bytes=(\\d*)-(\\d*)$/.exec(req.headers.get('range') || '');
+  if (!range || (!range[1] && !range[2])) return res;
+  const all = await res.arrayBuffer();
+  const size = all.byteLength;
+  const from = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const to = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  if (from > to) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  return new Response(all.slice(from, to + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': 'bytes ' + from + '-' + to + '/' + size,
+      'Content-Length': String(to - from + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -98,6 +143,10 @@ self.addEventListener('fetch', (event) => {
   // 같은 사이트의 파일: 저장해 둔 것이 있으면 바로, 없으면 받아서 저장
   // 배경 음악은 위 FILES 에 없다. 처음 재생할 때 여기서 받아 둔다.
   if (url.origin === self.location.origin) {
+    if (isVoice(req.url)) {
+      event.respondWith(voiceFile(req));
+      return;
+    }
     event.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }

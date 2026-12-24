@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { test, expect, type Page } from '@playwright/test';
 import { startApp, seed } from './helpers';
 
 // 홈 화면 설치 정보와 인터넷 없이 실행 (서비스 워커는 이 파일에서만 켠다)
@@ -44,5 +45,69 @@ test('한 번 열고 나면 인터넷이 끊겨도 앱이 열리고 놀 수 있�
   await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
   // 글꼴도 앱 안에 있어 인터넷 없이 같은 글꼴로 보인다 (예전에는 Google 에서 받아 끊기면 기기 글꼴로 바뀌었다)
   await expect.poll(() => page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Nunito' && f.status === 'loaded'); })).toBe(true);
+  await context.setOffline(false);
+});
+
+// ===== 녹음한 목소리 =====
+const clips = Object.values(JSON.parse(readFileSync(new URL('../src/data/voice/ko.json', import.meta.url), 'utf8')) as Record<string, string>);
+const controlled = async (page: Page) => {
+  await page.goto('/');
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+};
+const get = (page: Page, file: string, range?: string) =>
+  page.evaluate(
+    async ([url, r]) => {
+      const res = await fetch(url, r ? { headers: { Range: r } } : undefined);
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      return { status: res.status, size: bytes.length, head: [...bytes.slice(0, 4)], range: res.headers.get('content-range'), type: res.headers.get('content-type') };
+    },
+    [`./voice/ko/${file}`, range ?? ''] as const,
+  );
+
+test('목소리 파일의 한 부분만 달라고 하면 그 부분만 준다 (아이폰 사파리의 소리 재생기)', async ({ page }) => {
+  await controlled(page);
+  // 처음 받는 파일도, 받아 둔 파일도 같다
+  for (let i = 0; i < 2; i++) {
+    const probe = await get(page, clips[0], 'bytes=0-1');
+    expect(probe).toMatchObject({ status: 206, size: 2 });
+    expect(probe.type).toContain('audio/');
+    const total = Number(probe.range!.split('/')[1]);
+    expect(probe.range).toBe(`bytes 0-1/${total}`);
+    const whole = await get(page, clips[0]);
+    expect(whole).toMatchObject({ status: 200, size: total });
+    expect(await get(page, clips[0], 'bytes=0-')).toMatchObject({ status: 206, size: total, head: whole.head });
+    expect(await get(page, clips[0], `bytes=${total - 5}-${total + 100}`)).toMatchObject({ status: 206, size: 5, range: `bytes ${total - 5}-${total - 1}/${total}` });
+  }
+});
+
+test('한 번 들은 목소리는 인터넷이 끊겨도, 새 버전이 나와도 남아 있다', async ({ page, context }) => {
+  // 옛 버전이 받아 둔 목소리와 다른 파일이 있는 휴대폰
+  await page.goto('/manifest.webmanifest');
+  await page.evaluate(async (file) => {
+    const old = await caches.open('math-town-old');
+    await old.add(`/voice/ko/${file}`);
+    await old.add('/manifest.webmanifest');
+  }, clips[1]);
+  await controlled(page);
+  await expect.poll(() => page.evaluate(() => caches.has('math-town-old'))).toBe(false);
+  await get(page, clips[2], 'bytes=0-1');
+
+  await context.setOffline(true);
+  expect(await get(page, clips[1])).toMatchObject({ status: 200 }); // 옛 버전에서 옮겨 온 것
+  expect(await get(page, clips[2], 'bytes=0-')).toMatchObject({ status: 206 }); // 부분만 달라고 해도 통째로 받아 두었다
+  // 재생기로도 끝까지 소리가 난다
+  const played = await page.evaluate(
+    (url) =>
+      new Promise<string>((ok) => {
+        const a = new Audio(url);
+        a.muted = true;
+        a.onended = () => ok('ended');
+        a.onerror = () => ok(`error ${a.error?.code}`);
+        a.play().catch((e: Error) => ok(e.name));
+      }),
+    `./voice/ko/${clips[2]}`,
+  );
+  expect(played).toBe('ended');
   await context.setOffline(false);
 });

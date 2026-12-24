@@ -8,6 +8,7 @@ import { readAloud } from './readAloud';
 // src/data/voice/<언어>.json 이 '문장 → 파일 이름' 목록이다 (scripts/voice/ 가 만든다).
 // 문장에 맞는 녹음이 없으면 speech.ts 가 기기 음성으로 읽는다.
 // 파일은 처음 들을 때 내려받아 저장해 둔다 (서비스 워커). 앱을 처음 설치할 때 모두 받지는 않는다.
+// 저장한 목소리는 새 버전을 배포해도 지우지 않는다 (build/offline.ts 의 math-voice 칸).
 
 const MANIFEST: Partial<Record<Locale, Record<string, string>>> = {
   ko: koClips as Record<string, string>,
