@@ -120,11 +120,11 @@ function Round({ n, line, index, onBack, onNext }: { n: number; line: StarStage;
     <AppShell background={SKY} fit>
       <ScreenHeader title={t('starLine.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
-        <div className="flex items-center justify-between gap-2 [grid-area:from]">
+        <div className="flex min-h-[32px] items-center justify-between gap-2 [grid-area:from]">
           <p data-star-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
             {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(ROUNDS) })}
           </p>
-          {!done && !hinted && tries === 0 && <HintButton onHint={() => setHinted(true)} />}
+          {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />

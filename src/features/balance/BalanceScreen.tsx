@@ -119,11 +119,11 @@ function Round({ round, index, onBack, onNext }: { round: BalanceRound; index: n
     <AppShell background={CAVE} fit>
       <ScreenHeader title={t('balance.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
-        <div className="flex items-center justify-between gap-2 [grid-area:from]">
+        <div className="flex min-h-[32px] items-center justify-between gap-2 [grid-area:from]">
           <p data-balance-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
             {t('quick.progress', { n: num(index + 1), total: num(ROUNDS) })}
           </p>
-          {!done && !hinted && wrong.length === 0 && <HintButton onHint={() => setHinted(true)} />}
+          {!done && !hinted && wrong.length === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="doto" expression={done ? 'happy' : placed !== null ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />

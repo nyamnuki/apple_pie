@@ -120,12 +120,12 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
     <AppShell background="bg-gradient-to-b from-apricot/60 via-cream to-wheat" fit>
       <ScreenHeader title={t('tenPairs.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
-        <div className="flex items-center justify-between gap-2 [grid-area:from]">
+        <div className="flex min-h-[32px] items-center justify-between gap-2 [grid-area:from]">
           <p data-ten-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
             {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(BOARDS) })}
           </p>
           {/* 카드를 고르기 전과 고른 뒤에 저마다 청할 수 있다. 별이 있는 동안은 숨긴다 */}
-          {!done && hint === null && <HintButton onHint={() => setState(askHint(state, board))} />}
+          {!done && hint === null && <HintButton slim onHint={() => setState(askHint(state, board))} />}
         </div>
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
