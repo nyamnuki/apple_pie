@@ -6,6 +6,7 @@ import BigButton from '../../components/BigButton';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
+import { noteBonus } from '../wrapUp/dayLog';
 import { withMissed } from '../bonus/missed';
 import { COLS, ROUNDS, boardRounds, neighbours, nextStage, readStage, writeStage, type BoardRound } from './numberBoard';
 
@@ -35,6 +36,7 @@ export default function NumberBoardScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current, mathLevel);
     writeStage(next);
+    noteBonus('numberBoard');
     setResult({ up: next > stage, next });
   };
 

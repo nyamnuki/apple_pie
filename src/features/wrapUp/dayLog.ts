@@ -3,6 +3,8 @@ import { readString, writeString } from '../../services/storage/localStore';
 import { LESSONS } from '../../data/math/lessons';
 import type { LessonId } from '../../types/math';
 import { timeOfDay } from '../room/timeOfDay';
+import type { BonusScreen } from '../../app/screens';
+import { BONUS_OF } from '../bonus/bonus';
 
 // ===== 오늘의 모험 끝: 마무리 장면 (개선 프롬프트 3-1) =====
 // 오늘 끝낸 놀이와 받은 스티커를 따로 된 칸(mathTown.dayLog)에 적어 둔다. 진행 저장 형식은 그대로다.
@@ -16,12 +18,14 @@ export interface DayLog {
   date: string; // 기기 날짜 '2026-12-17'
   lessons: LessonId[]; // 오늘 끝낸 놀이 (끝낸 순서, 같은 놀이를 다시 하면 또 적힌다)
   stickers: string[]; // 오늘 받은 스티커
+  bonus: BonusScreen[]; // 오늘 끝까지 한 덤 놀이 (한 번씩만). 마무리 장면을 언제 띄울지에는 세지 않는다
   shownAt: number; // 마무리 장면을 마지막으로 보여 줬을 때 끝낸 놀이 수
   restAt: number | null; // 쉬어 가기 알림이 떴을 때 끝낸 놀이 수 (마지막 마무리 장면 뒤에 뜬 것만, 없으면 null)
 }
 
 const LESSON_IDS = new Set<string>(LESSONS.map((l) => l.id));
-const empty = (date: string): DayLog => ({ date, lessons: [], stickers: [], shownAt: 0, restAt: null });
+const BONUS_IDS = new Set<string>(Object.values(BONUS_OF).map((b) => b.screen));
+const empty = (date: string): DayLog => ({ date, lessons: [], stickers: [], bonus: [], shownAt: 0, restAt: null });
 
 // 오늘 기록 읽기. 다른 날 기록이거나 망가졌으면 빈 기록.
 export function readDayLog(now = new Date()): DayLog {
@@ -31,9 +35,10 @@ export function readDayLog(now = new Date()): DayLog {
     if (!v || typeof v !== 'object' || v.date !== today) return empty(today);
     const lessons = Array.isArray(v.lessons) ? v.lessons.filter((id): id is LessonId => typeof id === 'string' && LESSON_IDS.has(id)).slice(-60) : [];
     const stickers = Array.isArray(v.stickers) ? v.stickers.filter((s): s is string => typeof s === 'string').slice(-60) : [];
+    const bonus = Array.isArray(v.bonus) ? [...new Set(v.bonus.filter((b): b is BonusScreen => typeof b === 'string' && BONUS_IDS.has(b)))] : [];
     const shownAt = typeof v.shownAt === 'number' && Number.isInteger(v.shownAt) && v.shownAt >= 0 ? Math.min(v.shownAt, lessons.length) : 0;
     const restAt = typeof v.restAt === 'number' && Number.isInteger(v.restAt) && v.restAt >= 0 ? Math.min(v.restAt, lessons.length) : null;
-    return { date: today, lessons, stickers, shownAt, restAt };
+    return { date: today, lessons, stickers, bonus, shownAt, restAt };
   } catch {
     return empty(today);
   }
@@ -55,6 +60,12 @@ export function noteBasket(lessonIds: readonly LessonId[], now = new Date()): Da
   const next = { ...log, lessons: [...log.lessons, ...lessonIds].slice(-60) };
   write(next);
   return next;
+}
+
+// 덤 놀이를 끝까지 했을 때
+export function noteBonus(screen: BonusScreen, now = new Date()): void {
+  const log = readDayLog(now);
+  if (!log.bonus.includes(screen)) write({ ...log, bonus: [...log.bonus, screen] });
 }
 
 // '오늘은 여기까지'를 고른 날: 처음 화면의 오늘의 놀이 버튼을 그날은 숨긴다 (따로 된 칸)

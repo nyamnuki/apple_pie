@@ -1,26 +1,27 @@
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { seed, makeSave, readSave, startApp, goToRegion, playCountingApples, collectProblems } from './helpers';
+import { en } from '../src/i18n/locales/en';
 
 // 개선 프롬프트 3순위: 오늘의 모험 끝(마무리 장면), 어른 화면 '이번 주 한눈에', 처음 보는 화면 한 번만 안내
 
 // 오늘 이미 놀이 2개를 끝낸 아이 (따로 된 칸 mathTown.dayLog, 진행 저장과 상관없다)
-async function seedDayLog(context: BrowserContext, lessons: string[], stickers: string[]) {
+async function seedDayLog(context: BrowserContext, lessons: string[], stickers: string[], bonus?: string[]) {
   await context.addInitScript(
-    ([ls, ss]) => {
+    ([ls, ss, bs]) => {
       if (sessionStorage.getItem('__dayLogSeeded')) return;
       sessionStorage.setItem('__dayLogSeeded', '1');
       const d = new Date();
       const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      localStorage.setItem('mathTown.dayLog', JSON.stringify({ date, lessons: ls, stickers: ss, shownAt: 0, restAt: null }));
+      localStorage.setItem('mathTown.dayLog', JSON.stringify({ date, lessons: ls, stickers: ss, shownAt: 0, restAt: null, ...(bs ? { bonus: bs } : {}) }));
     },
-    [lessons, stickers] as const,
+    [lessons, stickers, bonus] as const,
   );
 }
 
-async function toWrapUp(page: Page, context: BrowserContext) {
+async function toWrapUp(page: Page, context: BrowserContext, bonus?: string[]) {
   await seed(context, { save: makeSave({ completedLessons: ['addition1', 'subtraction1'] }) });
-  await seedDayLog(context, ['addition1', 'subtraction1'], ['acorn', 'flower']);
+  await seedDayLog(context, ['addition1', 'subtraction1'], ['acorn', 'flower'], bonus);
   await page.goto('/');
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
@@ -41,6 +42,24 @@ test('오늘의 모험 끝: 낮에는 간식 먹고 쉬고, 밤에만 잘 시간
   await toWrapUp(page, context);
   await expect(page.getByText('Lulu is going to have a snack and a little rest.', { exact: false })).toBeVisible();
   await expect(page.locator('[data-wrap-sleepy]')).toHaveCount(0);
+});
+
+test('오늘의 모험 끝: 오늘 한 보너스 놀이도 그림과 이름으로 함께 보인다', async ({ page, context }, info) => {
+  test.setTimeout(120_000);
+  await toWrapUp(page, context, ['balance', 'quick', 'starLine', 'numberBoard', 'tenPairs']);
+  await expect(page.getByText('Games played today: 8.', { exact: false })).toBeVisible();
+  await expect(page.locator('[data-wrap-games] li')).toHaveCount(8);
+  await expect(page.locator('[data-wrap-bonus]')).toHaveCount(5);
+  await expect(page.locator('[data-wrap-bonus="balance"]')).toContainText(en.balance.title);
+  await expect(page.locator('[data-wrap-bonus] svg')).toHaveCount(5);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  for (const [w, h] of [[320, 640], [844, 390], [412, 839]]) {
+    await page.setViewportSize({ width: w, height: h });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    // 이름이 칸 밖으로 나가지 않는다
+    expect(await page.locator('[data-wrap-bonus]').evaluateAll((els) => els.every((e) => e.scrollWidth <= e.clientWidth))).toBe(true);
+  }
+  await page.screenshot({ path: info.outputPath('wrap-bonus.png'), fullPage: true });
 });
 
 test('오늘의 모험 끝: 저녁·밤에는 잘 시간', async ({ page, context }) => {

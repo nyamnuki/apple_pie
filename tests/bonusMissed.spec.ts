@@ -40,6 +40,8 @@ test('저울 맞추기: 틀린 식이 한 번 더 할 때 다시 나온다', asy
     return seen;
   };
   const first = await play([2, 4]); // 3판은 한 번에: 같은 단계에 머문다
+  // 끝까지 한 보너스 놀이는 하루 마무리 화면에 쓰려고 오늘 기록에 적힌다
+  expect(await page.evaluate(() => (JSON.parse(localStorage.getItem('mathTown.dayLog')!) as { bonus: string[] }).bonus)).toEqual(['balance']);
   await page.getByRole('button', { name: '한 번 더' }).click();
   const second = await play([]);
   for (const id of [first[1], first[3]]) expect(second).toContain(id);
