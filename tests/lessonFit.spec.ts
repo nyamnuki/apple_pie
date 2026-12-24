@@ -1,0 +1,44 @@
+import { test, expect, type Page } from '@playwright/test';
+import { goToRegion, makeSave, seed, startApp } from './helpers';
+import { LESSONS } from '../src/data/math/lessons';
+import { getRegion } from '../src/data/regions/regions';
+import { lessonKey } from '../src/data/math/lessons';
+import { translate } from '../src/i18n/translate';
+
+// 수업의 예상하기·해 보기: 작은 아이폰에서도 셀 물건이 놀이판 아래에 숨지 않는다 (숨으면 아이가 틀리게 센다)
+const ALL = LESSONS.map((l) => l.id);
+const QUIET = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true };
+
+const hidden = (page: Page) =>
+  page.evaluate(() => {
+    const el = document.querySelector('[data-play-board]')!;
+    return { under: el.scrollHeight - el.clientHeight, board: Math.round(el.getBoundingClientRect().height), shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '' };
+  });
+
+for (const [width, height] of [[375, 553], [390, 664], [750, 340]] as const)
+  for (const lesson of LESSONS.filter((l) => l.area !== 'chain'))
+    test(`수업 문제가 한눈에: ${lesson.id} ${width}×${height}`, async ({ page, context }) => {
+      await page.setViewportSize({ width, height });
+      // 도전 단계가 있는 끝낸 놀이는 바로 예상하기부터
+      await seed(context, { save: makeSave({ completedLessons: ALL, lessonStats: { [lesson.id]: { plays: 2, firstTry: 2, hints: 0, lastPlayed: '2026-11-01T00:00:00Z', boost: 1 } } }), locale: 'ko' });
+      await context.addInitScript((s) => localStorage.setItem('mathTown.settings', JSON.stringify(s)), QUIET);
+      await page.goto('/');
+      await startApp(page);
+      await page.getByRole('button', { name: '놀이하기', exact: true }).click();
+      await goToRegion(page, new RegExp(`^${translate('ko', getRegion(lesson.region).nameKey)}`));
+      await page.getByRole('button', { name: translate('ko', lessonKey(lesson.id, 'title')) }).first().click();
+      const choices = page.locator('[role=group] button');
+      await expect(choices.first()).toBeVisible();
+      await page.waitForTimeout(250);
+      const predict = await hidden(page);
+      await choices.first().click();
+      const next = page.getByRole('button', { name: '다음', exact: true });
+      await expect(next).toBeEnabled({ timeout: 25_000 });
+      await next.click();
+      await next.click();
+      await expect(choices.first()).toBeVisible();
+      await page.waitForTimeout(250);
+      const apply = await hidden(page);
+      const found = [predict.under > 24 && `예상하기 ${predict.under}/${predict.board} ${predict.shrink}`, apply.under > 24 && `해 보기 ${apply.under}/${apply.board} ${apply.shrink}`].filter(Boolean);
+      expect(found).toEqual([]);
+    });
