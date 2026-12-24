@@ -1,0 +1,67 @@
+import { test, expect } from '@playwright/test';
+import { makeSave, seed, startApp } from './helpers';
+import { LESSONS } from '../src/data/math/lessons';
+
+// 오늘의 문제와 골고루 바구니: 작은 폰에서 어떤 놀이가 나와도 답 단추가 밀지 않아도 보이고, 놀이판이 넉넉하다
+const ALL = LESSONS.map((l) => l.id);
+const QUIET = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true };
+const half = Math.ceil(ALL.length / 2);
+
+for (const [width, height, board] of [[375, 553, 118], [390, 664, 158], [750, 340, 158]] as const)
+  for (const [part, ids] of [['앞', ALL.slice(0, half)], ['뒤', ALL.slice(half)]] as const)
+    test(`오늘의 문제: 답 단추가 다 보인다 ${width}×${height} (${part} 놀이들)`, async ({ page, context }) => {
+      await page.setViewportSize({ width, height });
+      await seed(context, { save: makeSave({ completedLessons: ALL }), locale: 'ko' });
+      await context.addInitScript((s) => localStorage.setItem('mathTown.settings', JSON.stringify(s)), QUIET);
+      await page.goto('/');
+      const problems: string[] = [];
+      const hidden: string[] = []; // 놀이판 안에서 밀어야 보이는 장면 (알려만 준다)
+      for (const id of ids) {
+        // 오늘 문제로 고른 놀이를 바꿔 다시 연다
+        await page.evaluate((lessonId) => {
+          const d = new Date();
+          const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          localStorage.setItem('mathTown.dailyPick', JSON.stringify({ date, lessonId }));
+        }, id);
+        await page.reload();
+        await startApp(page);
+        await page.locator('[data-daily]').click();
+        await expect(page.locator('[data-play-board]')).toBeVisible();
+        await page.waitForTimeout(150);
+        const m = await page.evaluate(() => {
+          const el = document.querySelector('[data-play-board]')!;
+          const sec = el.getBoundingClientRect();
+          const buttons = [...document.querySelectorAll('[role=group] button')].map((b) => b.getBoundingClientRect());
+          return {
+            count: buttons.length,
+            bottom: Math.round(Math.max(...buttons.map((b) => b.bottom))),
+            small: Math.round(Math.min(...buttons.map((b) => Math.min(b.width, b.height)))),
+            board: Math.round(sec.height),
+            wide: el.scrollWidth > el.clientWidth + 1,
+            under: el.scrollHeight - el.clientHeight,
+          };
+        });
+        if (m.count < 2) problems.push(`${id}: 답 단추 ${m.count}`);
+        if (m.bottom > height) problems.push(`${id}: 답 단추 아래 끝 ${m.bottom}/${height}`);
+        if (m.small < 47.5) problems.push(`${id}: 작은 답 단추 ${m.small}`);
+        if (m.board < board) problems.push(`${id}: 놀이판 높이 ${m.board}`);
+        if (m.wide) problems.push(`${id}: 놀이판 가로 넘침`);
+        if (m.under > 1) hidden.push(`${id} ${m.under}/${m.board}`);
+      }
+      console.info(`${width}x${height} 놀이판 안에서 밀어야 하는 장면: ${hidden.join(', ') || '없음'}`);
+      expect(problems).toEqual([]);
+    });
+
+test('골고루 바구니도 아이폰 SE 에서 답 단추가 다 보인다', async ({ page, context }) => {
+  await page.setViewportSize({ width: 375, height: 553 });
+  await seed(context, { save: makeSave({ completedLessons: ALL.slice(0, 8) }), locale: 'ko' });
+  await context.addInitScript((s) => localStorage.setItem('mathTown.settings', JSON.stringify(s)), QUIET);
+  await page.goto('/');
+  await startApp(page);
+  await page.locator('[data-basket-open]').click();
+  const board = page.locator('[data-play-board]');
+  await expect(board).toBeVisible();
+  const last = (await page.locator('[role=group] button').last().boundingBox())!;
+  expect(last.y + last.height).toBeLessThanOrEqual(553);
+  expect((await board.boundingBox())!.height).toBeGreaterThanOrEqual(118);
+});
