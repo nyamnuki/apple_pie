@@ -65,3 +65,16 @@ for (const [id, title, label] of [['addition1', '더하기', '이것 더하기']
     while (await items.count()) await items.first().click();
     await expect(page.getByRole('button', { name: '다음', exact: true })).toBeEnabled();
   });
+
+// 반대로 넓은 화면: 첫 단계부터 물건이 커진다 (예전에는 물건 수가 바뀐 뒤에야 놀이판을 재서, 첫 두 단계는 작게 나왔다)
+test('태블릿에서는 살펴보기부터 물건이 크다', async ({ page, context }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'] }), locale: 'ko' });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '놀이하기', exact: true }).click();
+  await goToRegion(page, /^도토리 마을/);
+  await page.getByRole('button', { name: '더하기' }).first().click();
+  await expect(page.locator('[data-play-scale]')).not.toHaveAttribute('data-play-scale', '1.00');
+  expect((await page.locator('[data-token]').first().boundingBox())!.width).toBeGreaterThan(80);
+});

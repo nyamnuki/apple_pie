@@ -107,7 +107,6 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
   const lesson = useMemo(() => lessonForPlay(getLesson(lessonId), playNo, mathLevel, boost, recent), [lessonId, playNo, mathLevel, boost, recent]);
   // 이번에 받은 보상 (보상 화면에 보여준다)
   const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; newOutfit: OutfitId | null; regionComplete: boolean; levelUp: number | null; firstTown: boolean } | null>(null);
-  const boardRef = useRef<HTMLElement>(null);
 
   // 한 판에 보상은 한 번만 (끝내기 버튼을 빠르게 두 번 눌러도 두 번 지급하지 않는다)
   const rewarded = useRef(false);
@@ -427,8 +426,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
-          <section ref={boardRef} data-play-board="" className="min-h-0 min-w-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field] max-[380px]:px-1 [@media(min-height:501px)_and_(max-height:700px)]:py-2">
-            <PlayScale boardRef={boardRef} pieces={pieceCount(field.scene)}>
+          <section data-play-board="" className="min-h-0 min-w-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field] max-[380px]:px-1 [@media(min-height:501px)_and_(max-height:700px)]:py-2">
+            <PlayScale pieces={pieceCount(field.scene)}>
               {/* 도장 사슬은 맞힌 뒤에도 '다시 맞추기' 버튼이 장면에 남아 있어야 한다 */}
               {celebrate && field.scene.kind !== 'chain' ? (
                 <CheerBurst scene={field.scene} label={cheerLabel} />
