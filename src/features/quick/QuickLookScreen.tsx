@@ -6,6 +6,7 @@ import BigButton from '../../components/BigButton';
 import { RotateCcw, Star } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
+import { withMissed } from '../bonus/missed';
 import { DICE_PIPS, RESHOW_MS, ROUNDS, SHOW_MS, frameFill, nextStage, quickRounds, readStage, writeStage, type QuickRound } from './quick';
 
 // 반짝 세기: 점 묶음을 잠깐 보고 몇 개였는지 고르기 (quick.ts). 도토리 마을 놀이 목록 아래에서 연다.
@@ -18,14 +19,17 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
   const { t } = useI18n();
   const [stage, setStage] = useState(readStage);
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
+  const missed = useRef<QuickRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
+  const back = useRef<QuickRound[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const rounds = useMemo(() => quickRounds(stage), [stage, game]);
+  const rounds = useMemo(() => withMissed(quickRounds(stage), back.current, (r) => r.n), [stage, game]);
   const [index, setIndex] = useState(0);
   const firstTries = useRef(0);
   const [result, setResult] = useState<{ up: boolean; next: number } | null>(null);
 
   const finishRound = (first: boolean) => {
     if (first) firstTries.current += 1;
+    else missed.current.push(rounds[index]);
     if (index + 1 < ROUNDS) {
       setIndex(index + 1);
       return;
@@ -48,6 +52,8 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
             onClick={() => {
               // 새 5판은 방금 정한 다음 단계로
               firstTries.current = 0;
+              back.current = result.next >= stage ? missed.current : [];
+              missed.current = [];
               setStage(result.next);
               setIndex(0);
               setResult(null);

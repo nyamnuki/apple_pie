@@ -6,6 +6,7 @@ import BigButton from '../../components/BigButton';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
+import { withMissed } from '../bonus/missed';
 import { COLS, ROUNDS, boardRounds, neighbours, nextStage, readStage, writeStage, type BoardRound } from './numberBoard';
 
 // 숫자판 빈칸 (numberBoard.ts). 바람 언덕 놀이 목록 아래에서 연다.
@@ -17,14 +18,17 @@ export default function NumberBoardScreen({ onBack }: { onBack: () => void }) {
   const { mathLevel } = useSound();
   const [stage, setStage] = useState(() => readStage(mathLevel));
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
+  const missed = useRef<BoardRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
+  const back = useRef<BoardRound[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const rounds = useMemo(() => boardRounds(stage, mathLevel), [stage, game]);
+  const rounds = useMemo(() => withMissed(boardRounds(stage, mathLevel), back.current, (r) => r.cells[r.target]), [stage, game]);
   const [index, setIndex] = useState(0);
   const firstTries = useRef(0);
   const [result, setResult] = useState<{ up: boolean; next: number } | null>(null);
 
   const finishRound = (first: boolean) => {
     if (first) firstTries.current += 1;
+    else missed.current.push(rounds[index]);
     if (index + 1 < ROUNDS) {
       setIndex(index + 1);
       return;
@@ -54,6 +58,8 @@ export default function NumberBoardScreen({ onBack }: { onBack: () => void }) {
             onClick={() => {
               // 새 5판은 방금 정한 다음 단계로
               firstTries.current = 0;
+              back.current = result.next >= stage ? missed.current : [];
+              missed.current = [];
               setStage(result.next);
               setIndex(0);
               setResult(null);
