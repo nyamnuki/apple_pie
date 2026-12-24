@@ -62,3 +62,10 @@ export function boardScale(boardW: number, boardH: number, pieces = 0): number {
   const scale = Math.min(scaleCap(pieces), Math.max(1, raw));
   return Math.round(scale * 100) / 100;
 }
+
+// 장면(높이 natural)을 놀이판의 남는 높이에 맞추는 배율. 물건이 알아보기 어려울 만큼은 줄이지 않는다 (그때는 판 안에서 민다)
+const SMALLEST = 0.65;
+export function shrinkToFit(natural: number, room: number): number {
+  if (room < 8 || natural <= room + 1) return 1;
+  return Math.max(SMALLEST, Math.floor((room / natural) * 100) / 100);
+}

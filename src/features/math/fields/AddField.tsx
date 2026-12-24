@@ -50,7 +50,7 @@ export default function AddField({ scene, mode, onDone }: { scene: Scene; mode: 
     const measure = () => {
       const kids = [...el.children] as HTMLElement[];
       const next = groupsNeedStack(
-        kids.map((kid) => kid.getBoundingClientRect().width),
+        kids.map((kid) => kid.offsetWidth), // 놀이판이 장면을 줄여도(PlayScale shrink) 바뀌지 않는 너비
         gapPx(el),
         el.clientWidth,
       );
