@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { basketLessons, chooseBasket, mixKinds, parseBasket } from './basket';
+
+const store = new Map<string, string>();
+(globalThis as unknown as { localStorage: Pick<Storage, 'getItem' | 'setItem' | 'clear' | 'removeItem'> }).localStorage = {
+  getItem: (k) => store.get(k) ?? null,
+  setItem: (k, v) => void store.set(k, String(v)),
+  removeItem: (k) => void store.delete(k),
+  clear: () => store.clear(),
+};
+
+import { BASKET_KEY, basketLessons, chooseBasket, mixKinds, parseBasket, readBasketAt, rememberedBasket, writeBasketAt } from './basket';
 import { LESSONS, getLesson } from '../../data/math/lessons';
 import type { LessonId } from '../../types/math';
 
@@ -66,5 +75,27 @@ describe('복습 바구니 고르기', () => {
     expect(parseBasket('{망가짐', '2026-12-17', ids)).toBeNull();
     expect(parseBasket(null, '2026-12-17', ids)).toBeNull();
     expect(parseBasket(JSON.stringify({ date: '2026-12-17', ids: ['nope', ...pick] }), '2026-12-17', ids)).toBeNull();
+  });
+});
+
+describe('풀던 바구니 이어 하기', () => {
+  it('같은 날 같은 바구니면 풀던 문제부터, 다 풀거나 날이 바뀌면 처음부터', () => {
+    store.clear();
+    const done = ids.slice(0, 5);
+    const basket = rememberedBasket(done, {}, today);
+    expect(readBasketAt(basket, today)).toBe(0);
+    writeBasketAt(basket, 2, today);
+    expect(readBasketAt(basket, today)).toBe(2);
+    expect(rememberedBasket(done, {}, today)).toEqual(basket); // 바구니 기억은 그대로
+    expect(readBasketAt(basket, new Date(2026, 11, 18, 10))).toBe(0);
+    expect(readBasketAt([...basket].reverse(), today)).toBe(0); // 다른 바구니
+    writeBasketAt(basket, basket.length, today);
+    expect(readBasketAt(basket, today)).toBe(0);
+    for (const at of [99, -1, 1.5, '2', null]) {
+      store.set(BASKET_KEY, JSON.stringify({ date: '2026-12-17', ids: basket, at }));
+      expect(readBasketAt(basket, today)).toBe(0);
+    }
+    store.set(BASKET_KEY, '{oops');
+    expect(readBasketAt(basket, today)).toBe(0);
   });
 });

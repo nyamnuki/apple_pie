@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { SOUNDS, audio } from './sound';
 import { readString, writeString } from '../storage/localStore';
 import { wakePlayer } from '../speech/clips';
-import { setSlowSpeech } from '../speech/speech';
+import { setSlowSpeech, stopSpeaking } from '../speech/speech';
 import type { Level } from '../../data/math/sceneRules';
 import { parseSettings, type Settings, type TextSize } from './settings';
 
@@ -94,6 +94,13 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     events.forEach((e) => window.addEventListener(e, mark));
     return () => events.forEach((e) => window.removeEventListener(e, mark));
   }, [interacted]);
+
+  // 화면을 끄거나 다른 앱으로 넘어가면 읽던 말도 멈춘다 (배경 음악은 MusicManager 가 멈춘다)
+  useEffect(() => {
+    const onHidden = () => document.visibilityState === 'hidden' && stopSpeaking();
+    document.addEventListener('visibilitychange', onHidden);
+    return () => document.removeEventListener('visibilitychange', onHidden);
+  }, []);
 
   const play = useMemo(() => {
     const silent = Object.fromEntries(Object.keys(SOUNDS).map((k) => [k, () => {}])) as unknown as typeof SOUNDS;

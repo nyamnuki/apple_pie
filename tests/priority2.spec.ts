@@ -143,6 +143,14 @@ test('복습 바구니: 내 방에서 열고, 끝낸 놀이를 섞어 풀면 바
     await expect(page.locator(`[data-basket-progress="${i + 1}"]`)).toBeVisible();
     await page.getByRole('group', { name: 'Answer choices' }).getByRole('button', { name: String(answerOf(lessons[i].apply)), exact: true }).click();
     await page.getByRole('button', { name: i + 1 === lessons.length ? 'Finish' : 'Next' }).click();
+    if (i !== 1) continue;
+    // 두 문제를 풀고 나갔다 와도 셋째 문제부터 (앱을 다시 열어도)
+    await expect(page.locator('[data-basket-progress="3"]')).toBeVisible();
+    await page.getByRole('button', { name: 'Go back' }).click();
+    await page.reload();
+    await startApp(page);
+    await page.locator('[data-basket-open]').click();
+    await expect(page.locator('[data-basket-fruits="2"]')).toBeVisible();
   }
   await expect(page.getByText(en.basket.done)).toBeVisible();
   await expect(page.locator('[data-basket-fruits="4"]')).toBeVisible();
