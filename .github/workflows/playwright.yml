@@ -23,8 +23,38 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # 규칙 테스트도 합치기 전에 (배포 때 처음 실패하지 않게)
+      - run: npm run test:unit
+        if: matrix.shard == 1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --project=chromium --shard=${{ matrix.shard }}/4
+      # 실패하거나 다시 돌린 테스트의 기록(trace)을 내려받을 수 있게 남긴다 (없으면 건너뜀)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-traces-${{ matrix.shard }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # 아이폰 사파리와 같은 엔진(WebKit)과 화면 크기로 같은 테스트를 한 번 더
+  iphone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # 크롬보다 두세 배 느려서 여덟으로 나눈다
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
       - run: npx playwright install --with-deps webkit
-      - run: npm run test:e2e -- --project=iphone tests/offline.spec.ts
+      - run: npm run test:e2e -- --project=iphone --shard=${{ matrix.shard }}/8
       - uses: actions/upload-artifact@v4
         if: always()
         with:
