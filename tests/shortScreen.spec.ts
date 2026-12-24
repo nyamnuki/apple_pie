@@ -24,6 +24,18 @@ for (const [locale, width, height] of [['ko', 390, 664], ['en', 390, 664], ['ko'
     }
     // 방도 너무 작아지지 않는다
     expect((await page.locator('main section').first().boundingBox())!.height).toBeGreaterThanOrEqual(height === 553 ? 109 : 149);
+    // 읽어 주기를 꺼도(QUIET) 루루의 안내가 보인다: 낮은 화면에서는 방 그림 위에 겹치고, 누르면 치운다
+    const tip = page.locator('[data-room-tip]');
+    await expect(tip).toBeVisible();
+    if (height <= 600) {
+      const room = (await page.locator('main section').first().boundingBox())!;
+      const b = (await tip.boundingBox())!;
+      expect(b.y + b.height).toBeLessThanOrEqual(room.y + room.height + 1);
+      expect(b.x + b.width).toBeLessThanOrEqual(room.x + room.width + 1);
+      expect(b.y).toBeGreaterThanOrEqual(room.y - 1);
+      await tip.click({ position: { x: 20, y: 20 } });
+      await expect(tip).toBeHidden();
+    }
   });
 
 // 빼기는 안내가 길어 놀이판이 가장 좁다
