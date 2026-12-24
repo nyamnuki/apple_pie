@@ -173,19 +173,17 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
             onClick={() => onBonus(bonus.screen)}
             className={`flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 py-2 pl-3 pr-4 text-left shadow-pop-sm transition-transform active:translate-y-1 ${bonus.tone}`}
           >
-            <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
+            <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
               <bonus.Art />
+              {/* 아직 끝까지 안 해 본 놀이: 그림 칸 위에 '새로' (스티커 도감과 같은 말). 글 옆에 두면 아주 큰 글씨에서 넘친다 */}
+              {!bonus.played && (
+                <span data-bonus-new="" className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-bark bg-sun px-1.5 text-sm font-bold leading-tight text-bark">
+                  {t('stickers.new')}
+                </span>
+              )}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="flex flex-wrap items-center gap-x-2 text-sm font-semibold text-bark">
-                {t('quick.extra')}
-                {/* 아직 끝까지 안 해 본 놀이: '새로' (스티커 도감과 같은 말). 해 보면 체크 */}
-                {!bonus.played && (
-                  <span data-bonus-new="" className="rounded-full border-2 border-bark bg-cream px-2 leading-tight">
-                    {t('stickers.new')}
-                  </span>
-                )}
-              </span>
+              <span className="block text-sm font-semibold text-bark">{t('quick.extra')}</span>
               <span className="block text-xl font-bold leading-tight">{t(bonus.title)}</span>
               <span className="block text-sm font-semibold">{t(bonus.line)}</span>
               {bonus.played && (
