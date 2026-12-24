@@ -6,6 +6,7 @@ import BigButton from '../../components/BigButton';
 import { RotateCcw, Star } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
+import { noteBonus } from '../wrapUp/dayLog';
 import { withMissed } from '../bonus/missed';
 import { DICE_PIPS, RESHOW_MS, ROUNDS, SHOW_MS, frameFill, nextStage, quickRounds, readStage, writeStage, type QuickRound } from './quick';
 
@@ -36,6 +37,7 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
+    noteBonus('quick');
     setResult({ up: next > stage, next });
   };
 

@@ -7,6 +7,7 @@ import HintButton from '../math/components/HintButton';
 import { Check } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
+import { noteBonus } from '../wrapUp/dayLog';
 import { BOARDS, TEN, askHint, boardDone, boxHidden, cardDots, freshBoard, hintCard, nextStage, readStage, tapCard, tenBoards, writeStage, type TenCard } from './tenPairs';
 
 // 짝 찾아 10 만들기 (tenPairs.ts). 햇살 들판 놀이 목록 아래에서 연다 (수업 '10 만들기'가 있는 마을).
@@ -30,6 +31,7 @@ export default function TenPairsScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, misses.current);
     writeStage(next);
+    noteBonus('tenPairs');
     setResult({ up: next > stage, next });
   };
 

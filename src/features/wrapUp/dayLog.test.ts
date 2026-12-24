@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { DAY_LOG_KEY, markStoppedToday, markWrapUpShown, noteBasket, noteFinished, noteRest, readDayLog, stoppedToday, uniqueLessons, wrapUpDue, wrapUpLine } from './dayLog';
+import { DAY_LOG_KEY, markStoppedToday, markWrapUpShown, noteBasket, noteBonus, noteFinished, noteRest, readDayLog, stoppedToday, uniqueLessons, wrapUpDue, wrapUpLine } from './dayLog';
 import { SAVE_KEY } from '../../services/storage/gameSave';
 import { LESSONS } from '../../data/math/lessons';
 
@@ -51,6 +51,21 @@ describe('오늘의 모험 끝 (마무리 장면)', () => {
     const log = noteFinished('counting1', 'acorn', day);
     expect(uniqueLessons(log)).toEqual(['counting1', 'comparing1']);
     expect(log.stickers).toEqual(['apple', 'acorn']);
+  });
+
+  it('덤 놀이는 한 번씩만 적고, 마무리 장면을 띄우는 수에는 세지 않는다', () => {
+    noteFinished('counting1', null, day);
+    noteBonus('balance', day);
+    noteBonus('quick', day);
+    noteBonus('balance', day);
+    const log = noteFinished('comparing1', null, day);
+    expect(log.bonus).toEqual(['balance', 'quick']);
+    expect(wrapUpDue(log)).toBe(false);
+    expect(readDayLog(nextDay).bonus).toEqual([]);
+    localStorage.setItem(DAY_LOG_KEY, JSON.stringify({ date: '2026-12-17', lessons: ['counting1'], stickers: [], shownAt: 0, restAt: null })); // 옛 기록
+    expect(readDayLog(day)).toMatchObject({ lessons: ['counting1'], bonus: [] });
+    localStorage.setItem(DAY_LOG_KEY, JSON.stringify({ date: '2026-12-17', lessons: [], stickers: [], bonus: ['nope', 'quick', 'quick', 3] }));
+    expect(readDayLog(day).bonus).toEqual(['quick']);
   });
 
   it('날이 바뀌면 새 기록', () => {

@@ -6,6 +6,7 @@ import BigButton from '../../components/BigButton';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
+import { noteBonus } from '../wrapUp/dayLog';
 import { withMissed } from '../bonus/missed';
 import { ROUNDS, balanceRounds, nextStage, readStage, sum, tilt, writeStage, type BalanceRound } from './balance';
 
@@ -35,6 +36,7 @@ export default function BalanceScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
+    noteBonus('balance');
     setResult({ up: next > stage, next });
   };
 

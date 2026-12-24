@@ -14,6 +14,7 @@ import { readDayLog, uniqueLessons, wrapUpLine } from './dayLog';
 import { useGame } from '../../app/GameProvider';
 import GiftBar from '../stickers/GiftBar';
 import { giftProgress } from '../stickers/nextGift';
+import BonusArt from '../bonus/BonusArt';
 
 // 오늘의 모험 끝 (개선 프롬프트 3-1): 보상 화면 다음에 나오는 마무리 장면 (수채화 톤).
 // 오늘 한 놀이와 받은 스티커를 그림으로 보여 주고, 루루가 하품하며 인사한다.
@@ -26,7 +27,7 @@ export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; o
   const stickers = log.stickers.map((id) => getSticker(id)).filter((s): s is NonNullable<typeof s> => !!s);
   // 루루가 말하는 수 = 아래 그림 수 (같은 놀이를 다시 해도 한 번만 센다)
   const [mood] = useState(() => wrapUpLine(new Date()));
-  const line = t(mood.key, { n: formatNumber(lessons.length) });
+  const line = t(mood.key, { n: formatNumber(lessons.length + log.bonus.length) });
 
   return (
     <AppShell background="bg-gradient-to-b from-lavender/60 via-cream to-apricot/50">
@@ -46,7 +47,7 @@ export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; o
             <Play size={22} aria-hidden />
             {t('wrapUp.games')}
           </h2>
-          <ul className="flex flex-wrap gap-2" data-wrap-games={lessons.length}>
+          <ul className="flex flex-wrap gap-2" data-wrap-games={lessons.length + log.bonus.length}>
             {lessons.map((id) => {
               const icon = MATH_ITEMS[getLesson(id).icon];
               const title = t(lessonKey(id, 'title'));
@@ -57,6 +58,13 @@ export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; o
                 </li>
               );
             })}
+            {/* 덤 놀이도 오늘 한 놀이 */}
+            {log.bonus.map((b) => (
+              <li key={b} data-wrap-bonus={b} className="flex w-[5.5rem] flex-col items-center gap-1 rounded-2xl bg-cream/90 p-2 text-center">
+                <BonusArt screen={b} />
+                <span className="text-sm font-semibold leading-tight">{t(`${b}.title`)}</span>
+              </li>
+            ))}
           </ul>
         </section>
 
