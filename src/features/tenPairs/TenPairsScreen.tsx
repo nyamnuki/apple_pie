@@ -3,10 +3,11 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import HintButton from '../math/components/HintButton';
 import { Check } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
-import { BOARDS, TEN, boardDone, boxHidden, cardDots, freshBoard, hintCard, nextStage, readStage, tapCard, tenBoards, writeStage, type TenCard } from './tenPairs';
+import { BOARDS, TEN, askHint, boardDone, boxHidden, cardDots, freshBoard, hintCard, nextStage, readStage, tapCard, tenBoards, writeStage, type TenCard } from './tenPairs';
 
 // 짝 찾아 10 만들기 (tenPairs.ts). 햇살 들판 놀이 목록 아래에서 연다 (수업 '10 만들기'가 있는 마을).
 // 위: 10칸 상자와 식(7 + ? = 10), 아래: 수 카드. 카드 두 장을 차례로 누른다.
@@ -99,7 +100,7 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
   const askKey = boxHidden(stage) ? 'tenPairs.think' : 'tenPairs.empty';
   const lines =
     hint !== null
-      ? [t(result?.kind === 'few' ? 'tenPairs.few' : 'tenPairs.many'), t('tenPairs.star')]
+      ? [...(result ? [t(result.kind === 'few' ? 'tenPairs.few' : 'tenPairs.many')] : []), t('tenPairs.star')]
       : result && result.kind !== 'ten'
         ? [t(result.kind === 'few' ? 'tenPairs.few' : 'tenPairs.many')]
         : result
@@ -119,9 +120,13 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
     <AppShell background="bg-gradient-to-b from-apricot/60 via-cream to-wheat" fit>
       <ScreenHeader title={t('tenPairs.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
-        <p data-ten-progress={index + 1} className="text-lg font-semibold leading-tight text-bark [grid-area:from]">
-          {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(BOARDS) })}
-        </p>
+        <div className="flex min-h-[32px] items-center justify-between gap-2 [grid-area:from]">
+          <p data-ten-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
+            {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(BOARDS) })}
+          </p>
+          {/* 카드를 고르기 전과 고른 뒤에 저마다 청할 수 있다. 별이 있는 동안은 숨긴다 */}
+          {!done && hint === null && <HintButton slim onHint={() => setState(askHint(state, board))} />}
+        </div>
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
         </div>

@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { COLS, ROUNDS, boardRounds, neighbours, nextStage, readStage, writeStage, type BoardRound } from './numberBoard';
@@ -76,6 +77,7 @@ function Round({ round, index, onBack, onNext }: { round: BoardRound; index: num
   const { t, formatNumber } = useI18n();
   const { play } = useSound();
   const [wrong, setWrong] = useState<number[]>([]);
+  const [hinted, setHinted] = useState(false); // 틀리기 전에 스스로 본 힌트: 규칙을 말해 주고 옆과 위아래 수를 짚어 준다
   const [done, setDone] = useState<'found' | 'together' | null>(null);
   const n = round.cells[round.target];
 
@@ -95,11 +97,13 @@ function Round({ round, index, onBack, onNext }: { round: BoardRound; index: num
     ? [t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix'), ...(index === 0 || done === 'together' ? [t('numberBoard.rule')] : [t('numberBoard.filled')])]
     : wrong.length > 0
       ? [t('numberBoard.hint')]
-      : [t(index === 0 ? 'numberBoard.intro' : 'numberBoard.ask')];
+      : hinted
+        ? [t('numberBoard.rule')]
+        : [t(index === 0 ? 'numberBoard.intro' : 'numberBoard.ask')];
 
-  // 틀린 뒤: 빈칸 바로 옆과 위아래 수에 굵은 테두리
+  // 틀렸거나 힌트를 본 뒤: 빈칸 바로 옆과 위아래 수에 굵은 테두리
   const { side, vertical } = neighbours(round.target);
-  const lit = wrong.length > 0 && !done ? new Set([...side, ...vertical]) : new Set<number>();
+  const lit = (wrong.length > 0 || hinted) && !done ? new Set([...side, ...vertical]) : new Set<number>();
   const spoken = Array.from({ length: round.cells.length / COLS }, (_, r) =>
     round.cells
       .slice(r * COLS, (r + 1) * COLS)
@@ -114,13 +118,16 @@ function Round({ round, index, onBack, onNext }: { round: BoardRound; index: num
     <AppShell background={HILL} fit>
       <ScreenHeader title={t('numberBoard.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
-        <p data-board-progress={index + 1} className="text-lg font-semibold leading-tight text-bark [grid-area:from]">
-          {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(ROUNDS) })}
-        </p>
+        <div className="flex min-h-[32px] items-center justify-between gap-2 [grid-area:from]">
+          <p data-board-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
+            {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(ROUNDS) })}
+          </p>
+          {!done && !hinted && wrong.length === 0 && <HintButton slim onHint={() => setHinted(true)} />}
+        </div>
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
         </div>
-        <section className="flex min-h-[176px] flex-1 items-center justify-center overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
+        <section className="flex min-h-[176px] flex-1 [@media(max-height:700px)]:min-h-[150px] items-center justify-center overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={`${t('numberBoard.a11y.board')} ${spoken}`} data-board-grid={done ?? 'open'} className="grid h-full max-h-[250px] w-full max-w-[420px] grid-cols-5 grid-rows-3 gap-1">
             {round.cells.map((x, i) => {
               const blank = i === round.target;
@@ -138,7 +145,7 @@ function Round({ round, index, onBack, onNext }: { round: BoardRound; index: num
         </section>
         <div className="min-w-0 [grid-area:controls]">
           {done ? (
-            <BigButton size="lg" className="w-full" onClick={() => onNext(done === 'found' && wrong.length === 0)}>
+            <BigButton size="lg" className="w-full" onClick={() => onNext(done === 'found' && wrong.length === 0 && !hinted)}>
               {index + 1 >= ROUNDS ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
