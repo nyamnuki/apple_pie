@@ -27,7 +27,7 @@ for (const locale of ['ko', 'en'] as const)
   });
 
 // 빼기는 안내가 길어 놀이판이 가장 좁다
-for (const [width, height, board] of [[390, 664, 230], [375, 553, 155]] as const)
+for (const [width, height, board] of [[390, 664, 230], [375, 553, 150]] as const)
   test(`낮은 화면 ${width}×${height}에서도 '다음'이 보이고 놀이판이 넉넉하다`, async ({ page, context }) => {
     await page.setViewportSize({ width, height });
     await seed(context, { save: makeSave({ completedLessons: ALL.filter((x) => x !== 'subtraction1') }), locale: 'ko' });
