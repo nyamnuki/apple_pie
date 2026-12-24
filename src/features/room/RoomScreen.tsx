@@ -273,7 +273,7 @@ function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant;
   return (
     <BigButton
       variant={variant}
-      className="relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2"
+      className="relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2"
       onClick={onClick}
       aria-label={badge ? `${label}, ${badge.label}` : undefined}
     >
