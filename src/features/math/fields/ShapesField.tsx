@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ShapeIcon from './ShapeIcon';
 import CountBubble from './CountBubble';
+import { useTight } from './PlayScale';
 import { range, useSequence, type FieldMode } from './useSequence';
 import { useI18n, type TranslationKey } from '../../../i18n';
 import { useSound } from '../../../services/audio/SoundProvider';
@@ -22,6 +23,7 @@ export default function ShapesField({ scene, mode, onDone }: { scene: Scene; mod
   const { picked, pick } = useSequence({ steps: targets.length, mode, demoOrder: targets, onDone });
   const [shaking, setShaking] = useState<number | null>(null);
   const { play } = useSound();
+  const tight = useTight(); // 낮은 놀이판: 도형이 아래로 숨지 않게 한 줄에 다섯 개
 
   // 흔들림은 잠깐만
   useEffect(() => {
@@ -37,14 +39,14 @@ export default function ShapesField({ scene, mode, onDone }: { scene: Scene; mod
   };
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
       <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
         {scene.shapes.map((spec, i) => {
           const n = picked.indexOf(i);
           const counted = n >= 0;
           const body = (
             <>
-              <ShapeIcon spec={spec} />
+              <ShapeIcon spec={spec} box={tight ? 50 : undefined} />
               {counted && (
                 <span className="absolute -right-1 -top-1 flex h-7 min-w-7 animate-pop items-center justify-center rounded-full bg-wood px-1 text-base font-bold text-cream">
                   {formatNumber(n + 1)}
@@ -52,7 +54,7 @@ export default function ShapesField({ scene, mode, onDone }: { scene: Scene; mod
               )}
             </>
           );
-          const frame = `relative flex h-16 w-16 items-center justify-center rounded-2xl ${shaking === i ? 'animate-shake' : ''}`;
+          const frame = `relative flex ${tight ? 'h-14 w-14' : 'h-16 w-16'} items-center justify-center rounded-2xl ${shaking === i ? 'animate-shake' : ''}`;
           return mode === 'interactive' && !counted ? (
             <button key={i} type="button" onClick={() => tap(i)} aria-label={t(SHAPE_NAME[spec.shape])} className={`${frame} bg-cream/70 shadow-pop-sm active:scale-90`}>
               {body}
