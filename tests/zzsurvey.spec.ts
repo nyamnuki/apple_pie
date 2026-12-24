@@ -54,7 +54,7 @@ const look = (page: Page) =>
   });
 const say = (where: string, f: string[]) => console.log(`SURVEY ${where} | ${f.join(' ; ')}`);
 const S = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true };
-for (const [width, height] of [[750, 340], [667, 331], [844, 390]] as const) {
+for (const [width, height] of [[750, 340], [667, 331], [390, 664]] as const) {
   const vp = `${width}x${height}`;
   test.describe(vp, () => {
     test.use({ viewport: { width, height } });
