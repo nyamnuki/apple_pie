@@ -96,7 +96,7 @@ export function sceneVars(scene: MathScene, formatNumber: (n: number) => string,
       return { ...vars, ...itemWords('item', scene.item, tr), start: formatNumber(scene.start), remove: formatNumber(scene.remove), left: formatNumber(scene.start - scene.remove) };
     case 'pattern':
       // units: 되풀이되는 묶음 ('star, star, moon, moon'), next: 답 (버튼과 같은 이름)
-      return { ...vars, ...word('units', scene.unit.map((id) => tr(itemOneKey(id))).join(', ')), next: tr(itemNameKey(answer as MathItemId)) };
+      return { ...vars, ...word('units', scene.unit.map((id) => tr(itemOneKey(id))).join(', ')), next: tr(itemNameKey(answer as MathItemId)), patternHint: tr(`patternHints.${new Set(scene.unit).size === 4 && scene.unit.length === 4 ? 'four' : 'any'}`) };
     case 'shapes':
       return { ...vars, ...word('shape', tr(`shapesMany.${scene.target}`)), shapeHint: tr(`shapeHints.${scene.target}`), total: formatNumber(scene.shapes.length) };
     case 'groups':

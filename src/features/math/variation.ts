@@ -11,10 +11,10 @@ import type { MathAnswer, MathItemId, MathLesson, MathScene, MeasureThing, Shape
 // - 정확히 같은 문제(장면 전체가 같은 것)는 그 놀이에서 나올 수 있는 문제를 한 번씩 다 낼 때까지 다시 나오지 않는다
 // - 같은 판 번호면 언제나 같은 문제 (판 번호 + 놀이 id + 단계로 정해지는 난수)
 // - 가르치는 점은 그대로: 비교의 '똑같다'는 계속 똑같게, 더하기는 십의 자리를 넘게, 빼기는 십의 자리 아래로 내려가게
-// - 살펴보기·만져 보기(가르치는 장면)와 규칙 찾기는 바꾸지 않는다 (문장이 그 장면을 설명하기 때문)
+// - 살펴보기·만져 보기(가르치는 장면)는 바꾸지 않는다 (문장이 그 장면을 설명하기 때문)
 //
 // 어려움 단계('hard')는 같은 놀이를 50 까지의 수로 낸다. 첫 판부터 바꾼다 (어려운 문제를 고른 것이므로).
-// 도형 찾기·시계·몇 번째·10 만들기·규칙 찾기는 수 크기가 어려움의 핵심이 아니라서 두 단계가 같다.
+// 도형 찾기·시계·몇 번째·10 만들기는 수 크기가 어려움의 핵심이 아니라서 두 단계가 같다. 규칙 찾기는 되풀이 묶음의 짜임새가 어려워진다.
 
 type Rng = () => number;
 
@@ -222,11 +222,11 @@ function boostedHard(scene: MathScene, rng: Rng, boost: number): MathScene | nul
       return { ...base, shapes: shuffle(rng, [...base.shapes, ...extra.shapes.slice(0, 2 + t * 2)]) };
     }
     default:
-      return null; // 시계·몇 번째·10 만들기·규칙·길이: 수 크기가 어려움의 핵심이 아니다
+      return null; // 시계·몇 번째·10 만들기·길이: 수 크기가 어려움의 핵심이 아니다
   }
 }
 
-// 천천히 단계(-1), 보통: 작은 수로. null 이면 보통과 같게 (시계·규칙·도장 사슬: 수 크기가 어려움의 핵심이 아니다)
+// 천천히 단계(-1), 보통: 작은 수로. null 이면 보통과 같게 (시계·도장 사슬: 수 크기가 어려움의 핵심이 아니다)
 function gentleScene(scene: MathScene, rng: Rng): MathScene | null {
   switch (scene.kind) {
     case 'count':
@@ -305,8 +305,32 @@ function gentleScene(scene: MathScene, rng: Rng): MathScene | null {
   }
 }
 
+// 규칙 찾기의 되풀이 묶음 짜임새 (같은 글자는 같은 물건). 판마다 달라져서 '늘 넷이 되풀이된다'고 외울 수 없다.
+// 예상하기는 짧고 쉬운 것, 해 보기는 조금 더 긴 것. 단계가 오르면 같은 물건이 떨어져 나오는 것(ABAC)까지
+type PatternStep = 'gentle' | 'normal' | 'hard';
+export const PATTERN_SHAPES: Record<PatternStep, { predict: readonly string[]; apply: readonly string[] }> = {
+  gentle: { predict: ['AB', 'AAB', 'ABB'], apply: ['AAB', 'ABB', 'AABB'] },
+  normal: { predict: ['AAB', 'ABB', 'AABB', 'ABC'], apply: ['ABC', 'AABB', 'AABC', 'ABBC', 'ABCC', 'ABCD'] },
+  hard: { predict: ['ABC', 'AABB', 'AABC', 'ABBC'], apply: ['ABAC', 'ABCB', 'AABC', 'ABBC', 'ABCC', 'ABCD'] },
+};
+// 자리만 채워 두는 물건 (놀이에서는 swapItems 가 밤 숲 물건으로 바꾼다)
+const PATTERN_ITEMS: readonly MathItemId[] = ['moon', 'star', 'leaf', 'owl'];
+
+function varyPattern(scene: Extract<MathScene, { kind: 'pattern' }>, rng: Rng, level: Level, boost: number): MathScene {
+  // 단계: 어려움은 천천히(-1)면 보통으로, 보통은 도전 단계 2부터 어려운 짜임새로
+  const step: PatternStep = level === 'hard' ? (boost < 0 ? 'normal' : 'hard') : boost < 0 ? 'gentle' : boost >= 2 ? 'hard' : 'normal';
+  // lessons.ts 의 해 보기는 넷이 모두 다른 묶음, 예상하기는 두 가지 물건
+  const part = new Set(scene.unit).size === 4 ? 'apply' : 'predict';
+  const shape = pick(rng, PATTERN_SHAPES[step][part]);
+  const unit = [...shape].map((c) => PATTERN_ITEMS[c.charCodeAt(0) - 65]);
+  // 묶음이 두 번 넘게(짧은 묶음은 세 번쯤) 보이게, 멈추는 자리는 판마다 다르게
+  const from = Math.max(6, unit.length * 2);
+  return { ...scene, unit, shown: int(rng, from, from + unit.length - 1) };
+}
+
 // 장면 하나를 같은 종류·같은 가르치는 점으로 새로 만든다 (단계에 따라 수의 크기만 달라진다)
 export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', boost = 0): MathScene {
+  if (scene.kind === 'pattern') return varyPattern(scene, rng, level, boost); // 수 크기가 아니라 짜임새로 어려워진다
   const hard = level === 'hard';
   if (boost < 0) {
     // 천천히 단계: 어려움은 보통 범위로, 보통은 작은 수로
@@ -425,9 +449,6 @@ export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', b
       const b = hard ? int(rng, 10, 13) : int(rng, 5, 9);
       return { ...scene, b, a: b + (hard ? int(rng, 3, 7) : int(rng, 2, 5)) };
     }
-    case 'pattern':
-      // 되풀이 묶음은 그대로 두고 멈추는 자리만 바꾼다 (묶음이 두 번 넘게 보이게) → 다음에 올 것이 판마다 달라진다
-      return { ...scene, shown: int(rng, scene.unit.length * 2, scene.unit.length * 3 - 1) };
     case 'equalGroups':
     case 'array': {
       // 보통: 두 인수 모두 2~5 (곱 25 안). 어려움: 줄·바구니는 8까지, 한 줄은 5까지, 곱 40까지
@@ -504,15 +525,15 @@ export function ordinalChoices(scene: Extract<MathScene, { kind: 'ordinal' }>): 
   return [...picks].sort((a, b) => a - b).map((i) => scene.items[i]);
 }
 
-// 규칙 문제 선택지: 원래 선택지를 바뀐 물건으로 옮긴다 (묶음에 없던 '함정' 물건은 묶음 밖의 다른 물건으로)
-function patternChoices(orig: Extract<MathScene, { kind: 'pattern' }>, scene: Extract<MathScene, { kind: 'pattern' }>, original: MathAnswer[], pool: MathItemId[], rng: Rng): MathAnswer[] {
-  const swap = new Map(orig.unit.map((id, i) => [id, scene.unit[i]] as const));
-  const spare = pickItems(rng, pool.filter((id) => !scene.unit.includes(id)), original.length);
-  return original.map((c) => swap.get(c as MathItemId) ?? spare.shift() ?? c);
+// 규칙 문제 선택지: 묶음에 나온 물건 모두 + 묶음 밖의 '함정' 물건 (원래 선택지 수만큼)
+function patternChoices(scene: Extract<MathScene, { kind: 'pattern' }>, size: number, pool: MathItemId[], rng: Rng): MathAnswer[] {
+  const kinds = [...new Set(scene.unit)];
+  const spare = pickItems(rng, pool.filter((id) => !kinds.includes(id)), Math.max(0, size - kinds.length));
+  return shuffle(rng, [...kinds, ...spare]);
 }
 
-function choicesFor(orig: MathScene, scene: MathScene, original: MathAnswer[], rng: Rng, pool?: MathItemId[]): MathAnswer[] {
-  if (scene.kind === 'pattern' && orig.kind === 'pattern') return pool ? patternChoices(orig, scene, original, pool, rng) : original;
+function choicesFor(scene: MathScene, original: MathAnswer[], rng: Rng, pool?: MathItemId[]): MathAnswer[] {
+  if (scene.kind === 'pattern') return pool ? patternChoices(scene, original.length, pool, rng) : original;
   if (scene.kind === 'compare' || scene.kind === 'pairs') return original; // 'a/b/같다', '짝수/홀수'는 그대로
   if (scene.kind === 'clock') return clockChoices(scene, rng);
   if (scene.kind === 'ordinal') return ordinalChoices(scene);
@@ -536,9 +557,9 @@ function withScenes(lesson: MathLesson, predict: MathScene, apply: MathScene, rn
   return {
     ...lesson,
     predict,
-    predictChoices: choicesFor(lesson.predict, predict, lesson.predictChoices, rng, lesson.pools?.predict),
+    predictChoices: choicesFor(predict, lesson.predictChoices, rng, lesson.pools?.predict),
     apply,
-    applyChoices: choicesFor(lesson.apply, apply, lesson.applyChoices, rng, lesson.pools?.apply),
+    applyChoices: choicesFor(apply, lesson.applyChoices, rng, lesson.pools?.apply),
   };
 }
 
