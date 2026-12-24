@@ -14,6 +14,8 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   const tight = useTight(); // 낮은 놀이판: 두 그릇이 한눈에 들어오게
   // 가장 낮은 세로 화면 (아이폰 SE 의 사파리): 9개까지는 두 그릇을 나란히, 셋씩 세 줄로. 위아래로 놓으면 마지막 줄이 가려진다
   const beside = tight && compact && Math.max(scene.a, scene.b) <= 9;
+  // 그보다 많으면 (16개와 16개) 보기만 하는 그림은 더 작게, 한 줄에 일곱씩
+  const tiny = Math.max(scene.a, scene.b) > 9;
   const pairsNeeded = Math.min(scene.a, scene.b);
   const { picked, pick, finished } = useSequence({ steps: pairsNeeded, mode, demoOrder: range(pairsNeeded), onDone });
   const pairs = picked.length;
@@ -24,7 +26,7 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   const bowl = (item: MathItemId, count: number) => (
     <div className={`relative flex flex-1 flex-wrap content-start justify-center rounded-3xl bg-wheat/70 ${tight ? 'gap-1.5 p-2' : 'gap-2 p-3'} ${compact ? 'min-h-[64px]' : 'min-h-[96px]'} ${beside ? '[@media(min-height:501px)_and_(max-height:600px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:600px)]:!p-1' : ''}`}>
       {range(count - pairs).map((i) => (
-        <ItemToken compact={compact} tight={tight} key={i} item={item} onClick={makePair} label={t('math.a11y.pairItem')} />
+        <ItemToken compact={compact} tight={tight} tiny={tiny} key={i} item={item} onClick={makePair} label={t('math.a11y.pairItem')} />
       ))}
       {showLeftover && count > pairs && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-wood px-3 py-0.5 text-sm font-bold text-cream">{t('math.leftOver')}</span>

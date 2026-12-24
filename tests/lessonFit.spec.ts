@@ -9,13 +9,23 @@ import { translate } from '../src/i18n/translate';
 const ALL = LESSONS.map((l) => l.id);
 const QUIET = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true };
 
-const hidden = (page: Page) =>
+const measure = (page: Page) =>
   page.evaluate(() => {
     const el = document.querySelector('[data-play-board]')!;
     const sec = el.getBoundingClientRect();
     const under = Math.round(Math.max(el.scrollHeight - el.clientHeight, el.querySelector('[data-scene]')!.getBoundingClientRect().bottom - sec.bottom));
     return { under, board: Math.round(sec.height), shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '' };
   });
+
+// 느린 기계에서는 놀이판을 재고 줄이는 데 몇 프레임이 걸린다: 다 보일 때까지 잠깐 기다리고, 그래도 숨으면 그 값을
+async function hidden(page: Page) {
+  let m = await measure(page);
+  for (let i = 0; i < 10 && m.under > 24; i++) {
+    await page.waitForTimeout(200);
+    m = await measure(page);
+  }
+  return m;
+}
 
 for (const [width, height] of [[375, 553], [390, 664], [750, 340]] as const)
   for (const lesson of LESSONS.filter((l) => l.area !== 'chain'))
