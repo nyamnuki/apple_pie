@@ -12,7 +12,9 @@ const QUIET = { voice: false, music: false, sound: false, breakMinutes: 0, reduc
 const hidden = (page: Page) =>
   page.evaluate(() => {
     const el = document.querySelector('[data-play-board]')!;
-    return { under: el.scrollHeight - el.clientHeight, board: Math.round(el.getBoundingClientRect().height), shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '' };
+    const sec = el.getBoundingClientRect();
+    const under = Math.round(Math.max(el.scrollHeight - el.clientHeight, el.querySelector('[data-scene]')!.getBoundingClientRect().bottom - sec.bottom));
+    return { under, board: Math.round(sec.height), shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '' };
   });
 
 for (const [width, height] of [[375, 553], [390, 664], [750, 340]] as const)
