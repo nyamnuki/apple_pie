@@ -5,7 +5,8 @@ import Character from './characters/Character';
 import { CHARACTERS, type CharacterId, type Expression } from '../data/characters/characters';
 import { useI18n } from '../i18n';
 import { useSound } from '../services/audio/SoundProvider';
-import { forgetLine, preloadLines, speak, stopSpeaking } from '../services/speech/speech';
+import { forgetLine, preloadLines, repeatLine, speak, stopSpeaking } from '../services/speech/speech';
+import { useStill } from './useStill';
 import { useCanSpeak } from '../services/speech/useCanSpeak';
 
 interface Props {
@@ -18,13 +19,14 @@ interface Props {
   bounce?: 'cheer'; // 맞혔을 때 한 번 폴짝 (약 1초). 움직임 줄이기에서는 움직이지 않는다.
   summary?: boolean; // 아주 큰 글씨: 놀이판 위 한 줄만. 긴 말은 스피커가 읽는다
   inPlay?: boolean; // 문제를 푸는 화면의 말풍선: 아주 큰 글씨 설정이면 저절로 summary (놀이판과 보기가 화면 밖으로 밀리지 않게)
+  waiting?: boolean; // 아이가 할 차례: 한동안 가만히 있으면 이 말을 한 번 더 읽는다 (useStill.ts)
   daily?: string; // 화면 이름: 들어올 때의 첫 안내는 그날 한 번만 저절로 읽는다 (그 뒤 바뀌는 말은 그대로 읽는다)
 }
 
 // 캐릭터의 말풍선. 상황에 맞는 표정을 함께 보여준다.
 // 화면 읽기 프로그램이 바뀐 말을 읽어 주도록 aria-live 를 쓴다.
 // 스피커 버튼을 누르면 소리 내어 읽어 주고, 설정의 '읽어 주기'가 켜져 있으면 말이 바뀔 때마다 자동으로 읽는다.
-export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, soon, bounce, summary: short = false, inPlay = false, daily }: Props) {
+export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, soon, bounce, summary: short = false, inPlay = false, waiting = false, daily }: Props) {
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted, textSize } = useSound();
   const summary = short || (inPlay && textSize === 'xlarge');
@@ -48,6 +50,9 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   useEffect(() => {
     if (speakable && voiceOn && soonKey) preloadLines(soonKey.split('\n'), locale);
   }, [soonKey, locale, voiceOn, speakable]);
+  useStill(() => {
+    if (speakable && voiceOn) repeatLine(locale);
+  }, waiting);
   // 화면을 떠나면 읽던 것을 멈춘다
   useEffect(
     () => () => {
