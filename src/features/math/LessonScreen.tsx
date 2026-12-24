@@ -86,6 +86,9 @@ interface Props {
   onComplete?: () => void; // 끝까지 했을 때 (천하제일 수학대회 무대: 그 마을 메달)
 }
 
+// 가장 작은 아이폰의 사파리 (375×553): '다음'만 있는 단계에서는 식을 단추 옆에 두어 놀이판을 한 줄 더 크게
+const EQUATION_BESIDE = '[@media(min-height:501px)_and_(max-height:600px)]:flex-row [@media(min-height:501px)_and_(max-height:600px)]:items-center [@media(min-height:501px)_and_(max-height:600px)]:[&>p]:shrink-0';
+
 export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game, dispatch: gameDispatch } = useGame();
@@ -426,7 +429,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
-          <section data-play-board="" className="min-h-0 min-w-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field] max-[380px]:px-1 [@media(min-height:501px)_and_(max-height:700px)]:py-2">
+          <section data-play-board="" className="min-h-0 min-w-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field] max-[380px]:px-1 [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:600px)]:!py-1">
             <PlayScale pieces={pieceCount(field.scene)}>
               {/* 도장 사슬은 맞힌 뒤에도 '다시 맞추기' 버튼이 장면에 남아 있어야 한다 */}
               {celebrate && field.scene.kind !== 'chain' ? (
@@ -441,7 +444,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           </section>
 
           {/* 아래 버튼: 단계마다 다르다 */}
-          <div className="flex flex-col gap-3 [grid-area:controls] [@media(max-height:500px)]:gap-2">
+          <div className={`flex flex-col gap-3 [grid-area:controls] [@media(max-height:500px)]:gap-2 ${state.stage === 'observe' || state.stage === 'manipulate' ? EQUATION_BESIDE : ''}`}>
             {equation && <EquationLine eq={equation} />}
             {state.stage === 'observe' && nextButton(true)}
             {state.stage === 'manipulate' && nextButton(state.manipulated)}
