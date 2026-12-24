@@ -6337,5 +6337,95 @@
   ],
   "display": "Next time the cards will be a little trickier.",
   "text": "Next time the cards will be a little trickier."
+ },
+ {
+  "no": 704,
+  "file": "704.mp3",
+  "keys": [
+   "starLine.title"
+  ],
+  "display": "Hang the Star",
+  "text": "Hang the Star"
+ },
+ {
+  "no": 705,
+  "file": "705.mp3",
+  "keys": [
+   "starLine.intro"
+  ],
+  "display": "Where does this number belong? Tap the line to place the star, then tap Hang it here!",
+  "text": "Where does this number belong? Tap the line to place the star, then tap Hang it here!"
+ },
+ {
+  "no": 706,
+  "file": "706.mp3",
+  "keys": [
+   "starLine.ask"
+  ],
+  "display": "Where does this number belong on the line?",
+  "text": "Where does this number belong on the line?"
+ },
+ {
+  "no": 707,
+  "file": "707.mp3",
+  "keys": [
+   "starLine.exact"
+  ],
+  "display": "That is the exact spot!",
+  "text": "That is the exact spot!"
+ },
+ {
+  "no": 708,
+  "file": "708.mp3",
+  "keys": [
+   "starLine.near"
+  ],
+  "display": "So close!",
+  "text": "So close!"
+ },
+ {
+  "no": 709,
+  "file": "709.mp3",
+  "keys": [
+   "starLine.moreRight"
+  ],
+  "display": "A little more to the right. Look at the middle number and try again.",
+  "text": "A little more to the right. Look at the middle number and try again."
+ },
+ {
+  "no": 710,
+  "file": "710.mp3",
+  "keys": [
+   "starLine.moreLeft"
+  ],
+  "display": "A little more to the left. Look at the middle number and try again.",
+  "text": "A little more to the left. Look at the middle number and try again."
+ },
+ {
+  "no": 711,
+  "file": "711.mp3",
+  "keys": [
+   "starLine.here"
+  ],
+  "display": "It belongs right here.",
+  "text": "It belongs right here."
+ },
+ {
+  "no": 712,
+  "file": "712.mp3",
+  "keys": [
+   "starLine.done"
+  ],
+  "display": "You hung every star! The night sky is so bright.",
+  "text": "You hung every star! The night sky is so bright."
+ },
+ {
+  "no": 713,
+  "file": "713.mp3",
+  "keys": [
+   "starLine.moreNext"
+  ],
+  "display": "Next time the line will be a little trickier.",
+  "text": "Next time the line will be a little trickier."
  }
 ]

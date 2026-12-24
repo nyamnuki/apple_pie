@@ -14,6 +14,7 @@ import SpeakButton from '../../components/SpeakButton';
 import { GUIDE_OF } from '../../data/regions/guides';
 import type { LessonId, MathArea } from '../../types/math';
 import type { RegionId } from '../../types/resources';
+import type { BonusScreen } from '../../app/screens';
 
 const AREA_KEY: Record<MathArea, TranslationKey> = {
   counting: 'math.areas.counting',
@@ -45,13 +46,15 @@ interface Props {
   regionId: RegionId;
   startHere?: LessonId | null; // 오늘의 놀이 (이 마을 놀이면 '여기부터' 표시)
   onPick: (id: LessonId) => void;
-  onBonus: (screen: 'quick' | 'tenPairs') => void; // 놀이 목록 아래 덤 놀이 (있는 마을만)
+  onBonus: (screen: BonusScreen) => void; // 놀이 목록 아래 덤 놀이 (있는 마을만)
   onBack: () => void;
 }
 
-// 덤 놀이가 있는 마을: 반짝 세기는 세기를 배우는 처음 마을, 짝 찾아 10 만들기는 수업 '10 만들기'가 있는 햇살 들판
-const BONUS: Partial<Record<RegionId, { screen: 'quick' | 'tenPairs'; mark: string; title: TranslationKey; line: TranslationKey; tone: string; Art: () => JSX.Element }>> = {
+// 덤 놀이가 있는 마을: 반짝 세기는 세기를 배우는 처음 마을, 별 걸기는 밤하늘과 길이 재기의 달빛 숲,
+// 짝 찾아 10 만들기는 수업 '10 만들기'가 있는 햇살 들판
+const BONUS: Partial<Record<RegionId, { screen: BonusScreen; mark: string; title: TranslationKey; line: TranslationKey; tone: string; Art: () => JSX.Element }>> = {
   acornVillage: { screen: 'quick', mark: 'data-quick-open', title: 'quick.title', line: 'quick.line', tone: 'bg-sky/60', Art: QuickDots },
+  moonlightForest: { screen: 'starLine', mark: 'data-star-open', title: 'starLine.title', line: 'starLine.line', tone: 'bg-lavender/70', Art: StarOnLine },
   sunnyMeadow: { screen: 'tenPairs', mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70', Art: TenCards },
 };
 
@@ -213,6 +216,16 @@ function TenCards() {
         <rect x="18" y="9" width="18" height="24" rx="4" fill="#AAD2EA" stroke="#8C6B52" strokeWidth="1.6" />
         <text x="27" y="26.5">3</text>
       </g>
+    </svg>
+  );
+}
+
+// 별 걸기 그림: 줄에 걸린 별
+function StarOnLine() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
+      <path d="M3 32 H37 M4 27 V37 M36 27 V37 M25 32 V22" stroke="#8C6B52" strokeWidth="2" strokeLinecap="round" />
+      <path d="M25 3 l2.9 6 l6.6 .9 l-4.8 4.5 l1.2 6.5 l-5.9 -3.2 l-5.9 3.2 l1.2 -6.5 l-4.8 -4.5 l6.6 -.9 z" fill="#F2C84B" stroke="#6B5444" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
   );
 }
