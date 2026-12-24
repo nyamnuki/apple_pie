@@ -191,7 +191,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             </BigButton>
           </div>
         ) : (
-          <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:500px)]:[justify-content:safe_center]">
+          <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:!p-0.5 [@media(max-height:500px)]:[justify-content:safe_center]">
             {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
@@ -263,8 +263,8 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
 }
 
 // 아주 크지 않은 세로 화면에서는 여섯 단추를 셋씩 두 줄로: 둘씩 세 줄이면 아래 단추가 화면 밖으로 밀리고 방도 작아진다
-// (주소창이 있는 아이폰 사파리는 390×664). 아주 큰 글씨나 아주 좁은 화면은 이름이 안 들어가서 그대로 둘씩
-const MENU_IN_THREES = '[@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:grid-cols-3 [@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:gap-2';
+// (주소창이 있는 아이폰 사파리는 390×664). 옆으로 돌린 폰(높이 340 안팎)도 셋씩. 아주 큰 글씨나 아주 좁은 화면은 이름이 안 들어가서 그대로 둘씩
+const MENU_IN_THREES = '[@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:grid-cols-3 [@media(max-height:400px)]:grid-cols-3 [@media(max-height:400px)]:!gap-1 [@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:gap-2';
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
 // badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
@@ -273,7 +273,7 @@ function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant;
   return (
     <BigButton
       variant={variant}
-      className="relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2"
+      className="relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2 [@media(max-height:400px)]:!flex-col [@media(max-height:400px)]:!gap-0.5 [@media(max-height:400px)]:!py-1 [@media(max-height:400px)]:!text-sm [@media(max-height:400px)]:[&>svg]:h-6 [@media(max-height:400px)]:[&>svg]:w-6"
       onClick={onClick}
       aria-label={badge ? `${label}, ${badge.label}` : undefined}
     >
@@ -298,7 +298,7 @@ function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: 
     <button
       type="button"
       onClick={onClick}
-      className={`relative flex min-h-[52px] min-w-0 flex-1 items-center gap-2 rounded-2xl border-2 border-bark/15 ${tone} px-2.5 py-1 text-left text-base font-bold leading-tight shadow-pop-sm active:translate-y-0.5`}
+      className={`relative flex min-h-[52px] [@media(max-height:400px)]:min-h-[48px] [@media(max-height:400px)]:py-0 min-w-0 flex-1 items-center gap-2 rounded-2xl border-2 border-bark/15 ${tone} px-2.5 py-1 text-left text-base font-bold leading-tight shadow-pop-sm active:translate-y-0.5`}
       {...rest}
     >
       <span className="shrink-0" aria-hidden="true">
