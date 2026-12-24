@@ -55,6 +55,7 @@ interface Props {
 const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; line: TranslationKey; tone: string; Art: () => JSX.Element }> = {
   quick: { mark: 'data-quick-open', title: 'quick.title', line: 'quick.line', tone: 'bg-sky/60', Art: QuickDots },
   starLine: { mark: 'data-star-open', title: 'starLine.title', line: 'starLine.line', tone: 'bg-lavender/70', Art: StarOnLine },
+  balance: { mark: 'data-balance-open', title: 'balance.title', line: 'balance.line', tone: 'bg-coral/50', Art: LittleScale },
   tenPairs: { mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70', Art: TenCards },
 };
 
@@ -239,6 +240,19 @@ function StarOnLine() {
     <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
       <path d="M3 32 H37 M4 27 V37 M36 27 V37 M25 32 V22" stroke="#8C6B52" strokeWidth="2" strokeLinecap="round" />
       <path d="M25 3 l2.9 6 l6.6 .9 l-4.8 4.5 l1.2 6.5 l-5.9 -3.2 l-5.9 3.2 l1.2 -6.5 l-4.8 -4.5 l6.6 -.9 z" fill="#F2C84B" stroke="#6B5444" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// 저울 맞추기 그림: 반듯한 저울
+function LittleScale() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#8C6B52" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M20 8 V34 M12 35 H28 M5 10 H35 M9 10 L4 23 M9 10 L14 23 M31 10 L26 23 M31 10 L36 23" fill="none" />
+      <path d="M3 23 H15 C14 28 4 28 3 23 Z M25 23 H37 C36 28 26 28 25 23 Z" fill="#E3B98C" />
+      <circle cx="20" cy="9" r="3.4" fill="#F2C84B" />
+      <rect x="6" y="17" width="6" height="6" rx="1.5" fill="#AAD2EA" />
+      <rect x="28" y="17" width="6" height="6" rx="1.5" fill="#F8DD8A" />
     </svg>
   );
 }

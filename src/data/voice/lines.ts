@@ -78,6 +78,8 @@ export function voiceLines(locale: Locale): string[] {
   for (const key of ['tenPairs.title', 'tenPairs.intro', 'tenPairs.pick', 'tenPairs.empty', 'tenPairs.think', 'tenPairs.few', 'tenPairs.many', 'tenPairs.star', 'tenPairs.nextPair', 'tenPairs.boardDone', 'tenPairs.done', 'tenPairs.moreNext']) add(t(key));
   // 방: 새 보너스 놀이 알려 주기
   add(t('say.room.bonus'));
+  // 저울 맞추기: 도토의 말 (수와 식은 화면에만)
+  for (const key of ['balance.title', 'balance.intro', 'balance.ask', 'balance.heavy', 'balance.light', 'balance.same', 'balance.meaning', 'balance.done', 'balance.moreNext']) add(t(key));
   // 별 걸기: 말하는 친구의 말 (수는 화면에만)
   for (const key of ['starLine.title', 'starLine.intro', 'starLine.ask', 'starLine.exact', 'starLine.near', 'starLine.moreRight', 'starLine.moreLeft', 'starLine.here', 'starLine.done', 'starLine.moreNext']) add(t(key));
   // 내 방 작은 단추의 이름 듣기 (골고루 바구니는 위에)

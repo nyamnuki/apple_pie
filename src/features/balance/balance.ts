@@ -1,0 +1,90 @@
+import { readString, writeString } from '../../services/storage/localStore';
+
+// ===== 저울 맞추기 (= 의 뜻) =====
+// 저울 양쪽이 똑같아지게 빈 곳에 올릴 수를 고른다. '='를 '답을 쓰는 표시'가 아니라 '양쪽이 같다'로 만나게
+// 답 자리가 끝이 아닌 식(6 = 4 + ?, 3 + 4 = 5 + ?)만 낸다.
+//  - 한 번에 5판. 점수·시간 제한·벌칙 없음. 고른 수를 바로 올려 보고, 저울이 기우는 쪽이 곧 힌트다
+//  - 두 번 틀리면 맞는 수를 올려 보여 주며 같이 찾는다
+//  - 단계 0~2 는 따로 된 칸(mathTown.balance)에만 둔다: 게임 저장(mathTown.save) 형식은 바꾸지 않는다
+
+export const ROUNDS = 5;
+export const MAX_STAGE = 2;
+export const BALANCE_KEY = 'mathTown.balance';
+
+export interface BalanceRound {
+  left: number[]; // 왼쪽 접시 (한 수 또는 두 수)
+  known: number; // 오른쪽 접시에 이미 있는 수
+  answer: number;
+  choices: number[]; // 작은 수부터 4개
+}
+
+const clampStage = (s: number) => Math.max(0, Math.min(MAX_STAGE, Math.round(s)));
+const between = (rand: () => number, min: number, max: number) => min + Math.floor(rand() * (max - min + 1));
+export const sum = (list: readonly number[]) => list.reduce((a, b) => a + b, 0);
+
+// 단계 0: 6 = 4 + ? (10까지) / 1: 3 + 4 = 5 + ? (10까지) / 2: 8 + 6 = 9 + ? (18까지)
+const TOTALS = [
+  [4, 10],
+  [5, 10],
+  [11, 18],
+] as const;
+
+// 보기 4개: 정답, 양쪽을 다 더한 실수나 왼쪽 수를 그대로 쓴 실수(왼쪽의 합), 정답 가까운 수 둘
+export function balanceChoices(total: number, answer: number, rand: () => number = Math.random): number[] {
+  const out = [answer, total];
+  const near = [answer - 2, answer - 1, answer + 1, answer + 2, answer + 3].filter((n) => n >= 1 && !out.includes(n));
+  while (out.length < 4) out.push(near.splice(Math.floor(rand() * near.length), 1)[0]);
+  return out.sort((a, b) => a - b);
+}
+
+export function balanceRounds(stage: number, rand: () => number = Math.random): BalanceRound[] {
+  const st = clampStage(stage);
+  const [min, max] = TOTALS[st];
+  const rounds: BalanceRound[] = [];
+  const seen = new Set<string>();
+  while (rounds.length < ROUNDS) {
+    const total = between(rand, min, max);
+    // 한 접시의 한 수는 10까지 (10칸 점으로 보이게)
+    const lo = Math.max(1, total - 10);
+    const hi = Math.min(10, total - 1);
+    const known = between(rand, lo, hi);
+    const answer = total - known;
+    let left = [total];
+    if (st > 0) {
+      const a = between(rand, lo, hi);
+      // 양쪽에 같은 수가 있으면 보고 베낄 수 있다
+      if (a === known || a === answer) continue;
+      left = [a, total - a];
+    }
+    const id = `${left.join('+')}=${known}`;
+    if (seen.has(id) || rounds[rounds.length - 1]?.answer === answer) continue;
+    seen.add(id);
+    rounds.push({ left, known, answer, choices: balanceChoices(total, answer, rand) });
+  }
+  return rounds;
+}
+
+// 저울이 기우는 정도 (-1 왼쪽이 아래 ~ 1 오른쪽이 아래). 조금만 달라도 눈에 보이게
+export function tilt(left: number, right: number): number {
+  const d = right - left;
+  if (d === 0) return 0;
+  return Math.sign(d) * Math.min(1, 0.35 + Math.abs(d) * 0.1);
+}
+
+export function nextStage(stage: number, firstTries: number): number {
+  if (firstTries >= ROUNDS - 1) return clampStage(stage + 1);
+  if (firstTries <= 1) return clampStage(stage - 1);
+  return clampStage(stage);
+}
+
+export function parseStage(text: string | null): number {
+  if (!text) return 0;
+  try {
+    const s = (JSON.parse(text) as { stage?: unknown } | null)?.stage;
+    return typeof s === 'number' && Number.isFinite(s) ? clampStage(s) : 0;
+  } catch {
+    return 0;
+  }
+}
+export const readStage = () => parseStage(readString(BALANCE_KEY));
+export const writeStage = (stage: number) => writeString(BALANCE_KEY, JSON.stringify({ stage: clampStage(stage) }));

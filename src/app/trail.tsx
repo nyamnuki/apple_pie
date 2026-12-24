@@ -42,6 +42,7 @@ export type Area =
   | 'quick'
   | 'tenPairs'
   | 'starLine'
+  | 'balance'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -72,6 +73,7 @@ export const AREA_TONE: Record<Area, string> = {
   quick: 'bg-sky',
   tenPairs: 'bg-apricot',
   starLine: 'bg-lavender',
+  balance: 'bg-coral',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -95,6 +97,7 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   quick: (p) => <Star {...p} />,
   tenPairs: (p) => <Puzzle {...p} />,
   starLine: (p) => <Star {...p} />,
+  balance: (p) => <Puzzle {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,
