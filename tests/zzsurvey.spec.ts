@@ -54,10 +54,15 @@ const look = (page: Page) =>
   });
 const say = (where: string, f: string[]) => console.log(`SURVEY ${where} | ${f.join(' ; ')}`);
 const S = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true };
-for (const [width, height] of [[820, 1180], [1024, 768], [390, 844], [844, 390]] as const) {
+for (const [width, height] of [[750, 340], [667, 331], [844, 390]] as const) {
   const vp = `${width}x${height}`;
   test.describe(vp, () => {
     test.use({ viewport: { width, height } });
+    for (const game of GAMES) test(`b ${game.id}`, async ({ page, context }) => {
+      await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+      await open(page, game, {});
+      say(`${vp} 보너스 ${game.id}`, await look(page));
+    });
     for (const lesson of LESSONS) test(`l ${lesson.id}`, async ({ page, context }) => {
       await seed(context, { save: makeSave({ completedLessons: LESSONS.map((l) => l.id).filter((x) => x !== lesson.id) }), locale: 'ko' });
       await context.addInitScript((v) => localStorage.setItem('mathTown.settings', JSON.stringify(v)), S);
@@ -68,11 +73,21 @@ for (const [width, height] of [[820, 1180], [1024, 768], [390, 844], [844, 390]]
       await page.getByRole('button', { name: translate('ko', lessonKey(lesson.id, 'title')) }).first().click();
       const next = page.getByRole('button', { name: '다음', exact: true });
       await expect(next).toBeVisible();
+      await page.waitForTimeout(400);
       say(`${vp} 수업 ${lesson.id} 0`, await look(page));
       await next.click();
       await page.waitForTimeout(400);
       say(`${vp} 수업 ${lesson.id} 1`, await look(page));
+      for (let k = 0; k < 150 && !(await next.isEnabled()); k++) {
+        const b = page.locator('main section button:not([disabled])');
+        const n = await b.count();
+        if (!n) break;
+        await b.nth(k % n).click({ timeout: 5000 }).catch(() => undefined);
+      }
+      if (!(await next.isEnabled())) return;
+      await next.click();
+      await page.waitForTimeout(400);
+      say(`${vp} 수업 ${lesson.id} 2`, await look(page));
     });
   });
 }
-void GAMES; void open;
