@@ -44,6 +44,8 @@ export type Area =
   | 'starLine'
   | 'balance'
   | 'numberBoard'
+  | 'evenPonds'
+  | 'fillBaskets'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -76,6 +78,8 @@ export const AREA_TONE: Record<Area, string> = {
   starLine: 'bg-lavender',
   balance: 'bg-coral',
   numberBoard: 'bg-petal',
+  evenPonds: 'bg-mist',
+  fillBaskets: 'bg-sun',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -101,6 +105,8 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   starLine: (p) => <Star {...p} />,
   balance: (p) => <Puzzle {...p} />,
   numberBoard: (p) => <Puzzle {...p} />,
+  evenPonds: (p) => <Puzzle {...p} />,
+  fillBaskets: (p) => <Basket {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,

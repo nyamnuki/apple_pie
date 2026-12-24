@@ -16,7 +16,7 @@ export default function HintButton({ onHint, slim = false, wide = false }: Props
     <BigButton
       variant="sun"
       data-hint-button=""
-      className={`shrink-0 !min-h-[48px] !px-3 !py-1 !text-base ${slim ? '-my-2' : ''}`}
+      className={`shrink-0 !min-h-[48px] min-w-[48px] !px-3 !py-1 !text-base ${slim ? '-my-2' : ''}`}
       aria-label={t('math.a11y.hint')}
       onClick={onHint}
     >

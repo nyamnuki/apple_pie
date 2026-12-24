@@ -12,7 +12,10 @@ import { BONUS_OF, bonusPlayed, bonusStage, clearBonus, freshBonusRegions } from
 import { QUICK_KEY, writeStage as writeQuick } from '../quick/quick';
 import { TEN_PAIRS_KEY, writeStage as writeTen } from '../tenPairs/tenPairs';
 import { NUMBER_BOARD_KEY, writeStage as writeBoard } from '../numberBoard/numberBoard';
+import { EVEN_PONDS_KEY, writeStage as writePonds } from '../evenPonds/evenPonds';
+import { FILL_BASKETS_KEY, writeStage as writeFill } from '../fillBaskets/fillBaskets';
 import { BALANCE_KEY, writeStage as writeBalance } from '../balance/balance';
+import { REGIONS } from '../../data/regions/regions';
 import { STAR_LINE_KEY, writeStage as writeStar } from '../starLine/starLine';
 
 describe('보너스 놀이', () => {
@@ -24,6 +27,9 @@ describe('보너스 놀이', () => {
     expect(BONUS_OF.moonlightForest?.key).toBe(STAR_LINE_KEY);
     expect(BONUS_OF.crystalCave?.key).toBe(BALANCE_KEY);
     expect(BONUS_OF.windyHill?.key).toBe(NUMBER_BOARD_KEY);
+    expect(BONUS_OF.rainbowLake?.key).toBe(EVEN_PONDS_KEY);
+    expect(BONUS_OF.appleOrchard?.key).toBe(FILL_BASKETS_KEY);
+    expect(Object.keys(BONUS_OF)).toHaveLength(REGIONS.length); // 마을마다 하나씩
   });
 
   it('어른 화면의 단계는 1부터, 안 해 봤거나 망가진 값은 없음', () => {
@@ -38,18 +44,20 @@ describe('보너스 놀이', () => {
   });
 
   it('끝까지 한 번 하면 해 본 놀이가 되고, 지우면 다시 처음으로', () => {
-    expect(freshBonusRegions()).toEqual(['acornVillage', 'moonlightForest', 'crystalCave', 'sunnyMeadow', 'windyHill']);
+    expect(freshBonusRegions()).toEqual(['acornVillage', 'moonlightForest', 'crystalCave', 'sunnyMeadow', 'windyHill', 'rainbowLake', 'appleOrchard']);
     writeStar(0);
     expect(bonusPlayed('moonlightForest')).toBe(true);
-    expect(bonusPlayed('rainbowLake')).toBe(false); // 보너스가 없는 마을
+    expect(bonusPlayed('rainbowLake')).toBe(false);
     writeQuick(1);
     writeTen(2);
     writeBalance(1);
     writeBoard(0);
+    writePonds(0);
+    writeFill(0);
     expect(freshBonusRegions()).toEqual([]);
     localStorage.setItem('mathTown.save', 'keep');
     clearBonus();
-    expect(freshBonusRegions()).toHaveLength(5);
+    expect(freshBonusRegions()).toHaveLength(7);
     expect(localStorage.getItem('mathTown.save')).toBe('keep');
   });
 });

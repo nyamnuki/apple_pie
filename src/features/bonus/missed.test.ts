@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { MAX_BACK, withMissed } from './missed';
 import { balanceRounds } from '../balance/balance';
 import { boardRounds } from '../numberBoard/numberBoard';
+import { pondRounds } from '../evenPonds/evenPonds';
+import { basketRounds } from '../fillBaskets/fillBaskets';
 import { quickRounds } from '../quick/quick';
 import { starTargets } from '../starLine/starLine';
 
@@ -35,10 +37,12 @@ describe('틀린 문제 다시', () => {
     const out = withMissed([1, 3, 6, 8, 9], [4, 7, 2], (x) => x, seeded(7));
     expect([...out].sort()).toEqual([1, 4, 7, 8, 9]);
   });
-  it('네 놀이 모두: 5판 그대로이고, 겹치지 않고, 첫 판에는 나오지 않는다', () => {
+  it('다섯 놀이 모두: 5판 그대로이고, 겹치지 않고, 첫 판에는 나오지 않는다', () => {
     check((r) => starTargets(1, 'normal', r), (n) => n);
     check((r) => balanceRounds(1, r), (x) => x.answer);
     check((r) => boardRounds(1, 'normal', r), (x) => x.cells[x.target]);
+    check((r) => pondRounds(1, r), (x) => x.left + x.right);
+    check((r) => basketRounds(1, r), (x) => x.groups * x.size);
   });
   it('반짝 세기는 새 문제끼리 같을 수 있어, 틀린 문제가 들어 있고 5판인지만 본다', () => {
     for (let seed = 1; seed <= 300; seed++) {

@@ -82,6 +82,9 @@ export function voiceLines(locale: Locale): string[] {
   for (const key of ['balance.title', 'balance.intro', 'balance.ask', 'balance.heavy', 'balance.light', 'balance.same', 'balance.meaning', 'balance.done', 'balance.moreNext']) add(t(key));
   // 숫자판 빈칸: 모모의 말 (수는 화면에만)
   for (const key of ['numberBoard.title', 'numberBoard.intro', 'numberBoard.ask', 'numberBoard.hint', 'numberBoard.filled', 'numberBoard.rule', 'numberBoard.done', 'numberBoard.moreNext']) add(t(key));
+  // 오리 연못 맞추기(도토), 사과 똑같이 넣기(루루): 수와 식은 화면에만
+  for (const key of ['evenPonds.title', 'evenPonds.intro', 'evenPonds.ask', 'evenPonds.more', 'evenPonds.hint', 'evenPonds.same', 'evenPonds.halves', 'evenPonds.done', 'evenPonds.moreNext']) add(t(key));
+  for (const key of ['fillBaskets.title', 'fillBaskets.intro', 'fillBaskets.ask', 'fillBaskets.askShare', 'fillBaskets.groups', 'fillBaskets.size', 'fillBaskets.hint', 'fillBaskets.hintShare', 'fillBaskets.same', 'fillBaskets.meaning', 'fillBaskets.done', 'fillBaskets.moreNext']) add(t(key));
   // 별 걸기: 말하는 친구의 말 (수는 화면에만)
   for (const key of ['starLine.title', 'starLine.intro', 'starLine.ask', 'starLine.exact', 'starLine.near', 'starLine.moreRight', 'starLine.moreLeft', 'starLine.here', 'starLine.done', 'starLine.moreNext']) add(t(key));
   // 내 방 작은 단추의 이름 듣기 (골고루 바구니는 위에)
