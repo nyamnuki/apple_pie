@@ -84,7 +84,7 @@ test('멀면 어느 쪽인지 알려 주고 가운데 수를 보여 주며, 두 
   await tapLine(page, 0.5 + (n < 5 ? 0.25 : -0.25));
   await hang(page);
   await expect(page.locator('[aria-live="polite"]').first()).toHaveText(`${en.math.foundTogether} ${en.starLine.here}`);
-  await expect(page.locator('[data-star="ghost"]')).toBeVisible();
+  await expect(page.locator('[data-star="ghost"] svg')).toBeVisible();
   const on = Number(await page.locator('[data-star="on"]').getAttribute('data-star-pos'));
   expect(on).toBeCloseTo(n / 10, 2);
   await page.screenshot({ path: info.outputPath('star-together.png') });
