@@ -94,13 +94,13 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
     <AppShell background="bg-gradient-to-b from-sun/50 via-cream to-wheat">
       <ScreenHeader title={t('daily.title')} onBack={onBack} />
       {/* 높이가 낮은 가로 화면: 장면을 왼쪽, 답 버튼을 오른쪽에 두어 답이 화면 아래로 숨지 않게 */}
-      <div className="flex flex-1 flex-col gap-4 [@media(max-height:500px)]:grid [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls']">
+      <div className="flex flex-1 flex-col gap-4 [@media(max-height:500px)]:grid [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-2 play-split">
         <div className="flex items-center justify-between gap-2 [grid-area:from]">
           <p className="min-w-0 text-lg font-semibold text-wood [@media(max-height:500px)]:text-base">{t('daily.from', { lesson: t(lessonKey(lesson.id, 'title')) })}</p>
           {canHint(attempt) && <HintButton onHint={() => act({ type: 'hint', handsOn: lesson.apply.kind !== 'chain' })} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble compact text={text} say={say} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
+          <GuideBubble inPlay compact text={text} say={say} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
         </div>
         <section className="flex min-h-[200px] items-center justify-center overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 [@media(max-height:500px)]:!min-h-0 [grid-area:field]">
           <SceneField

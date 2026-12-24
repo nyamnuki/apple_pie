@@ -133,7 +133,7 @@ function Round({ round, index, onBack, onNext }: { round: QuickRound; index: num
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat" fit>
       <ScreenHeader title={t('quick.title')} onBack={onBack} />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls']">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split">
         <div className="flex flex-wrap items-center gap-2 [grid-area:from]">
           <p data-quick-progress={index + 1} className="text-lg font-semibold text-wood">
             {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(ROUNDS) })}
@@ -141,7 +141,7 @@ function Round({ round, index, onBack, onNext }: { round: QuickRound; index: num
           <Sparkles filled={index + (phase === 'done' ? 1 : 0)} />
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble compact speaker="lulu" expression={phase === 'done' ? 'happy' : mustLook ? 'cheer' : 'thinking'} text={text} say={say} />
+          <GuideBubble inPlay compact speaker="lulu" expression={phase === 'done' ? 'happy' : mustLook ? 'cheer' : 'thinking'} text={text} say={say} />
         </div>
         <section
           data-quick-phase={phase}

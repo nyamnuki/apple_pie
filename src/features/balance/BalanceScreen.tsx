@@ -114,18 +114,18 @@ function Round({ round, index, onBack, onNext }: { round: BalanceRound; index: n
   return (
     <AppShell background={CAVE} fit>
       <ScreenHeader title={t('balance.title')} onBack={onBack} />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls'] [@media(max-height:700px)]:gap-2">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
         <p data-balance-progress={index + 1} className="text-lg font-semibold leading-tight text-bark [grid-area:from]">
           {t('quick.progress', { n: num(index + 1), total: num(ROUNDS) })}
         </p>
         <div className="[grid-area:guide]">
-          <GuideBubble compact speaker="doto" expression={done ? 'happy' : placed !== null ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
+          <GuideBubble inPlay compact speaker="doto" expression={done ? 'happy' : placed !== null ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
         </div>
         <section className="flex min-h-[170px] flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={label} data-balance-state={right === total ? 'even' : right > total ? 'right' : 'left'} data-balance-placed={placed ?? undefined} className="flex min-h-0 w-full flex-1 items-center justify-center">
             <Scale left={round.left} known={round.known} placed={placed} lean={tilt(total, right)} />
           </div>
-          <p data-balance-equation="" className="shrink-0 text-3xl font-bold leading-tight [@media(max-height:700px)]:text-2xl">
+          <p data-balance-equation="" className="shrink-0 text-[min(1.875rem,8vw)] font-bold leading-tight [@media(max-height:700px)]:text-[min(1.5rem,7.5vw)]">
             {`${round.left.map(num).join(' + ')} = ${num(round.known)} + ${done ? num(round.answer) : '?'}`}
           </p>
         </section>
@@ -137,7 +137,7 @@ function Round({ round, index, onBack, onNext }: { round: BalanceRound; index: n
           ) : (
             <div role="group" aria-label={t('math.a11y.choicesLabel')} className="grid grid-cols-4 gap-2">
               {round.choices.map((c) => (
-                <BigButton key={c} size="lg" variant="soft" className={`!px-1 !text-3xl ${wrong.includes(c) ? 'line-through' : ''}`} disabled={wrong.includes(c)} aria-label={num(c)} data-balance-choice={c} onClick={() => choose(c)}>
+                <BigButton key={c} size="lg" variant="soft" className={`!px-1 !text-[min(1.875rem,8.5vw,32px)] ${wrong.includes(c) ? 'line-through' : ''}`} disabled={wrong.includes(c)} aria-label={num(c)} data-balance-choice={c} onClick={() => choose(c)}>
                   {num(c)}
                 </BigButton>
               ))}

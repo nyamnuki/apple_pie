@@ -118,12 +118,12 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
   return (
     <AppShell background="bg-gradient-to-b from-apricot/60 via-cream to-wheat" fit>
       <ScreenHeader title={t('tenPairs.title')} onBack={onBack} />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls'] [@media(max-height:700px)]:gap-2">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
         <p data-ten-progress={index + 1} className="text-lg font-semibold leading-tight text-bark [grid-area:from]">
           {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(BOARDS) })}
         </p>
         <div className="[grid-area:guide]">
-          <GuideBubble compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
+          <GuideBubble inPlay compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
         </div>
         <section className="flex min-h-[130px] flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={boxLabel} data-ten-box={covered ? 'covered' : `${a}+${b}`} className="flex min-h-0 w-full flex-1 items-center justify-center">
@@ -131,7 +131,7 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
               <Box a={covered ? 0 : a} b={b} covered={covered} />
             </svg>
           </div>
-          <p data-ten-equation="" className="shrink-0 text-3xl font-bold leading-tight [@media(max-height:700px)]:text-2xl">
+          <p data-ten-equation="" className="shrink-0 text-[min(1.875rem,8vw)] font-bold leading-tight [@media(max-height:700px)]:text-[min(1.5rem,7.5vw)]">
             {equation}
           </p>
         </section>
