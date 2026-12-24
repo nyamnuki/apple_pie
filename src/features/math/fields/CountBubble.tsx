@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useI18n } from '../../../i18n';
-import { scaledPx, usePlayScale } from './PlayScale';
+import { scaledPx, usePlayScale, useTight } from './PlayScale';
 import { useSound } from '../../../services/audio/SoundProvider';
 import { preloadNumbers, speakNumber } from '../../../services/speech/speech';
 import { useCanSpeak } from '../../../services/speech/useCanSpeak';
@@ -22,7 +22,8 @@ export default function CountBubble({
   const { voiceOn, interacted } = useSound();
   const speakable = useCanSpeak(locale);
   const heard = useRef(sayOnShow ? Number.NaN : value);
-  const px = scaledPx(64, usePlayScale());
+  const scale = usePlayScale();
+  const px = useTight() ? 52 : scaledPx(64, scale);
   useEffect(() => {
     const changed = Number.isNaN(heard.current) || (sayAnyChange ? value !== heard.current : value > heard.current);
     if (changed && speakable && voiceOn && interacted) speakNumber(value, locale);
