@@ -25,6 +25,13 @@ function voiceFor(locale: Locale): SpeechSynthesisVoice | undefined {
   return voices.find((v) => v.lang.replace('_', '-').toLowerCase() === lang) ?? voices.find((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
 }
 
+// 녹음 파일을 받지 못했을 때 대신 읽을 기기 음성. 그 언어의 목소리가 없는 기기면 null (다른 나라 말투로 읽지 않게)
+function backupVoice(locale: Locale): SpeechSynthesis | null {
+  const s = synth();
+  if (!s || typeof SpeechSynthesisUtterance === 'undefined') return null;
+  return s.getVoices().length === 0 || voiceFor(locale) ? s : null;
+}
+
 // 천천히 읽기 (설정). 처음 읽기를 배우는 아이가 따라오기 쉽게
 let slow = false;
 export const setSlowSpeech = (on: boolean) => {
@@ -44,7 +51,18 @@ export function speak(text: string | string[], locale: Locale) {
   if (urls.every((u): u is string => u !== null)) {
     synth()?.cancel();
     lineActive = true;
-    playClips(urls, { rate: slow ? 0.85 : 1, onDone: () => (lineActive = false) });
+    playClips(urls, {
+      rate: slow ? 0.85 : 1,
+      onDone: () => (lineActive = false),
+      // 처음 듣는 녹음은 인터넷이 있어야 받는다. 못 받으면 조용히 넘기지 않고 남은 글을 기기 음성으로 읽는다
+      onFail: (i) => {
+        const s = backupVoice(locale);
+        if (!s) return false;
+        stopClips();
+        say(s, parts.slice(i).join(' '), locale, 'line');
+        return true;
+      },
+    });
     return;
   }
   const s = synth();
@@ -78,7 +96,15 @@ export function speakNumber(n: number, locale: Locale) {
   const clip = clipUrl(countWord(n, locale), locale);
   if (clip) {
     // 안내 문장을 읽는 중이면 그 뒤에, 아니면 앞의 수를 끊고 바로
-    playClips([clip], { append: lineActive && isPlayingClip(), rate: 1, onDone: () => (lineActive = false) });
+    const onFail = () => {
+      const s = backupVoice(locale);
+      if (!s) return false;
+      stopClips();
+      lineActive = false;
+      say(s, countWord(n, locale), locale, 'number');
+      return true;
+    };
+    playClips([clip], { append: lineActive && isPlayingClip(), rate: 1, onDone: () => (lineActive = false), onFail });
     return;
   }
   const s = synth();

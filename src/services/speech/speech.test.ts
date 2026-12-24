@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { countWord } from './speech';
+import { afterEach, describe, expect, it } from 'vitest';
+import { countWord, speak, speakNumber } from './speech';
 
 describe('세는 말', () => {
   it('한국어는 하나·둘·셋 (1~99), 영어는 녹음과 같은 단어', () => {
@@ -47,5 +47,67 @@ describe('세는 수와 안내 문장', () => {
     expect(log.slice(-2)).toEqual(['cancel', '103']); // 이제는 앞의 수를 끊고 바로
     delete g.window;
     delete g.SpeechSynthesisUtterance;
+  });
+});
+
+describe('녹음을 받지 못했을 때', () => {
+  const g = globalThis as unknown as Record<string, unknown>;
+  const setup = (voices: { lang: string }[], broken: (nth: number) => string | null) => {
+    const said: string[] = [];
+    const played: string[] = [];
+    g.window = { speechSynthesis: { speaking: false, cancel: () => {}, speak: (u: { text: string }) => said.push(u.text), getVoices: () => voices } };
+    g.SpeechSynthesisUtterance = class {
+      constructor(public text: string) {}
+    };
+    g.Audio = class {
+      onended?: () => void;
+      onerror?: () => void;
+      constructor(private url: string) {}
+      play() {
+        const nth = played.push(this.url);
+        const name = broken(nth);
+        if (name === null) {
+          queueMicrotask(() => this.onended?.());
+          return Promise.resolve();
+        }
+        if (name !== 'NotAllowedError') this.onerror?.(); // 진짜 브라우저처럼 onerror 와 거절이 함께 온다
+        return Promise.reject(Object.assign(new Error(name), { name }));
+      }
+      pause() {}
+    };
+    return { said, played };
+  };
+  const settle = () => new Promise((r) => setTimeout(r, 0));
+  afterEach(() => {
+    delete g.window;
+    delete g.SpeechSynthesisUtterance;
+    delete g.Audio;
+  });
+
+  it('못 받은 조각부터 기기 음성으로 한 번만 읽는다', async () => {
+    const { said, played } = setup([{ lang: 'ko-KR' }], (nth) => (nth === 2 ? 'NotSupportedError' : null));
+    speak(['맞아요!', '빈칸을 채웠어요!', '별 걸기'], 'ko');
+    await settle();
+    expect(played).toHaveLength(2);
+    expect(said).toEqual(['빈칸을 채웠어요! 별 걸기']);
+  });
+
+  it('세는 수도 기기 음성으로 읽는다', async () => {
+    const { said } = setup([], () => 'NotSupportedError');
+    speakNumber(3, 'ko');
+    await settle();
+    expect(said).toEqual(['셋']);
+  });
+
+  it('그 언어의 기기 음성이 없거나 자동 재생이 막힌 것이면 전처럼 넘어간다', async () => {
+    const none = setup([{ lang: 'fr-FR' }], () => 'NotSupportedError');
+    speak(['맞아요!', '별 걸기'], 'ko');
+    await settle();
+    expect(none.said).toEqual([]);
+    expect(none.played).toHaveLength(2);
+    const blocked = setup([{ lang: 'ko-KR' }], () => 'NotAllowedError');
+    speak(['맞아요!', '별 걸기'], 'ko');
+    await settle();
+    expect(blocked.said).toEqual([]);
   });
 });

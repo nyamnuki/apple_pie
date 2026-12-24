@@ -117,6 +117,16 @@ test('기기 음성이 없어도 녹음이 있으면 스피커 버튼으로 녹�
   await expect.poll(async () => (await clips(page)).length).toBe(before + 1);
 });
 
+test('녹음 파일을 받지 못하면 (인터넷이 끊겼을 때) 기기 음성으로 읽는다', async ({ page, context }) => {
+  await mockSpeech(context);
+  await page.route('**/voice/**', (route) => route.abort());
+  await seed(context, { locale: 'ko', save: makeSave() });
+  await context.addInitScript(() => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false })));
+  await openLesson(page);
+  await page.getByRole('button', { name: '소리 내어 읽기' }).click();
+  await expect.poll(() => spoken(page)).toEqual([{ text: '사과를 살펴봐요. 같이 세어 볼까요?', lang: 'ko-KR' }]);
+});
+
 test('스티커 크게 보기: 이름을 읽어 주고, 화살표로 넘기고, Esc 로 닫으면 그 스티커로 돌아간다', async ({ page, context }) => {
   await mockSpeech(context);
   await mockClips(context);
