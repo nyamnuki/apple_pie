@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1]
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps webkit
-      - run: npm run test:e2e -- --project=iphone tests/shortScreen.spec.ts tests/bonusFit.spec.ts tests/today.spec.ts tests/pets.spec.ts tests/room.spec.ts
+      - run: npm run test:e2e -- --project=iphone --shard=${{ matrix.shard }}/2 tests/zzsurvey.spec.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:

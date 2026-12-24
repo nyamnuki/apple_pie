@@ -47,20 +47,17 @@ const look = (page: Page) =>
       if (r.width < 43.5 || r.height < 43.5) found.push(`작음 ${name} ${Math.round(r.width)}x${Math.round(r.height)}`);
       if (el instanceof HTMLButtonElement && el.scrollWidth > el.clientWidth + 1) found.push(`글자 잘림 ${name}`);
     }
+    const bd = document.querySelector('[data-play-board]');
+    if (bd) { const b = bd.getBoundingClientRect(); const all = [...bd.querySelectorAll('button')]; const hid = all.filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > b.bottom + 1 || r.top < b.top - 1; }); if (hid.length) found.push(`숨은 단추 ${hid.length}/${all.length} 최대 ${Math.round(Math.max(...hid.map((e) => e.getBoundingClientRect().bottom - b.bottom)))}px`); if (document.querySelector('[data-tight]')) found.push('조임'); }
     for (const sel of ['[data-play-board]', 'main section']) { const b = document.querySelector(sel)?.getBoundingClientRect(); if (b) { found.push(`(판 ${Math.round(b.width)}x${Math.round(b.height)})`); break; } }
     return found;
   });
 const say = (where: string, f: string[]) => console.log(`SURVEY ${where} | ${f.join(' ; ')}`);
 const S = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true };
-for (const [width, height] of [[390, 664], [375, 553]] as const) {
+for (const [width, height] of [[390, 664], [375, 629], [375, 553]] as const) {
   const vp = `${width}x${height}`;
   test.describe(vp, () => {
     test.use({ viewport: { width, height } });
-    for (const game of GAMES) test(`b ${game.id}`, async ({ page, context }) => {
-      await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
-      await open(page, game, {});
-      say(`${vp} 보너스 ${game.id}`, await look(page));
-    });
     for (const lesson of LESSONS) test(`l ${lesson.id}`, async ({ page, context }) => {
       await seed(context, { save: makeSave({ completedLessons: LESSONS.map((l) => l.id).filter((x) => x !== lesson.id) }), locale: 'ko' });
       await context.addInitScript((v) => localStorage.setItem('mathTown.settings', JSON.stringify(v)), S);
@@ -75,36 +72,7 @@ for (const [width, height] of [[390, 664], [375, 553]] as const) {
       await next.click();
       await page.waitForTimeout(400);
       say(`${vp} 수업 ${lesson.id} 1`, await look(page));
-      for (let k = 0; k < 150 && !(await next.isEnabled()); k++) {
-        const b = page.locator('main section button:not([disabled])');
-        const n = await b.count();
-        if (!n) break;
-        await b.nth(k % n).click();
-      }
-      await next.click();
-      const g = page.getByRole('group', { name: translate('ko', 'a11y.answerChoices' as never) });
-      void g;
-      await page.waitForTimeout(400);
-      say(`${vp} 수업 ${lesson.id} 2`, await look(page));
-    });
-    test('rooms', async ({ page, context }) => {
-      await seed(context, { save: { ...makeSave({ completedLessons: LESSONS.map((l) => l.id), resources: { apple: 9, acorn: 9 } }) }, locale: 'ko' });
-      await context.addInitScript((v) => localStorage.setItem('mathTown.settings', JSON.stringify(v)), S);
-      await page.goto('/');
-      say(`${vp} 처음`, await look(page));
-      await startApp(page);
-      say(`${vp} 내 방`, await look(page));
-      const names = await page.locator('main button').evaluateAll((els) => els.map((e) => (e.getAttribute('aria-label') || (e as HTMLElement).innerText).trim()));
-      console.log('SURVEY names', JSON.stringify(names));
-      for (const n of names) {
-        await page.goto('/');
-        await startApp(page);
-        try {
-          await page.getByRole('button', { name: n, exact: true }).first().click({ timeout: 4000 });
-          await page.waitForTimeout(900);
-          say(`${vp} 내 방 > ${n}`, await look(page));
-        } catch (e) { say(`${vp} 내 방 > ${n}`, ['못 엶']); }
-      }
     });
   });
 }
+void GAMES; void open;
