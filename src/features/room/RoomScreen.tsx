@@ -85,6 +85,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   // 저녁·밤 조명 켜고 끄기 (이 화면에 있는 동안만 기억한다). 사진 저장 실패도 같은 말풍선에 보여 준다.
   const [lightsOff, setLightsOff] = useState<ReadonlySet<string>>(() => new Set());
   const [note, setNote] = useState<'room.lightOn' | 'room.lightOff' | 'room.photoFailed' | null>(null);
+  const [tipClosed, setTipClosed] = useState(false); // 낮은 화면에서 방 위에 뜬 안내를 치웠는지 (이 화면에 있는 동안만)
   const takePhoto = async () => {
     const el = roomRef.current?.firstElementChild as HTMLElement | null;
     if (!el) {
@@ -129,55 +130,65 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
         }
       />
 
-      {/* 루루가 지금 하면 좋은 것을 알려 준다 (높이가 낮은 가로 화면에서는 자리가 없어 숨김).
-          주소창이 있는 아이폰 SE(375×553)처럼 아주 낮은 세로 화면에서는 메뉴 여섯 개가 다 보이는 게 먼저라, 질문·사진 알림 때와 오늘의 놀이 단추가 없을 때만 보인다 (말은 그대로 들린다) */}
-      <div className={`mb-2 ${quiz || note || !(today && onToday) ? '[@media(max-height:500px)]:hidden' : '[@media(max-height:600px)]:hidden'}`}>
-        {quiz ? (
-          <GuideBubble
-            compact
-            text={quiz.solved ? t('room.quiz.right', { n: formatNumber(quiz.q.answer) }) : quiz.tried.length > 0 ? `${t('room.quiz.countTogether')} ${t(quiz.q.question)}` : t(quiz.q.question)}
-            say={quiz.solved ? [t('say.room.quizRight')] : quiz.tried.length > 0 ? [t('room.quiz.countTogether'), t(quiz.q.question)] : [t(quiz.q.question)]}
-            expression={quiz.solved ? 'happy' : quiz.tried.length > 0 ? 'cheer' : 'thinking'}
-          />
-        ) : (
-          <GuideBubble
-            compact
-            daily="room"
-            text={note ? t(note) : tipText}
-            say={[note ? t(note) : tipSay]}
-            expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key === 'room.tips.welcomeBack' || tip.key.startsWith('room.tips.cozy') || tip.key === 'room.tips.bonus' ? 'happy' : 'cheer'}
-          />
-        )}
-      </div>
-
       <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row">
-        <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
-          {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
-          <ZoomableRoom className="min-h-0 w-full flex-1">
-            <div ref={roomRef} className="h-full w-full">
-              <RoomView
-                layout={layout}
-                pets={petsFor(game.stickers.length)}
-                marks={counting ? quiz!.q.counted : undefined}
-                lightsOff={lightsOff}
-                onLightClick={quiz ? undefined : toggleLight}
+        <div className="relative flex flex-1 flex-col [@media(max-height:500px)]:min-h-0">
+          {/* 루루가 지금 하면 좋은 것을 알려 준다. 낮은 화면(아이폰 SE, 옆으로 돌린 폰)은 메뉴 여섯 개가 다 보이는 게 먼저라
+              방 그림 아래쪽에 겹쳐 띄우고, 누르면 치운다. 읽어 주기를 꺼도 안내를 볼 수 있게 (숨기지 않는다).
+              질문할 때는 세는 물건을 가리지 않게 겹치지 않는다 (낮은 가로 화면은 답 단추 위에 질문이 있다) */}
+          <div
+            data-room-tip=""
+            className={quiz ? 'mb-2 [@media(max-height:500px)]:hidden' : `mb-2 ${tipClosed && note !== 'room.photoFailed' ? '[@media(max-height:600px)]:hidden' : ''} [@media(max-height:600px)]:absolute [@media(max-height:600px)]:inset-x-0 [@media(max-height:600px)]:bottom-0 [@media(max-height:600px)]:z-10 [@media(max-height:600px)]:mb-0`}
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest('button')) return; // 스피커는 듣기만
+              setTipClosed(true);
+              if (note === 'room.photoFailed') setNote(null);
+            }}
+          >
+            {quiz ? (
+              <GuideBubble
+                compact
+                text={quiz.solved ? t('room.quiz.right', { n: formatNumber(quiz.q.answer) }) : quiz.tried.length > 0 ? `${t('room.quiz.countTogether')} ${t(quiz.q.question)}` : t(quiz.q.question)}
+                say={quiz.solved ? [t('say.room.quizRight')] : quiz.tried.length > 0 ? [t('room.quiz.countTogether'), t(quiz.q.question)] : [t(quiz.q.question)]}
+                expression={quiz.solved ? 'happy' : quiz.tried.length > 0 ? 'cheer' : 'thinking'}
               />
-            </div>
-          </ZoomableRoom>
-          {flash > 0 && <div key={flash} aria-hidden="true" className="pointer-events-none absolute inset-0 animate-flash rounded-3xl bg-white" />}
-          {/* 방 사진 찍기 (그림 파일로 기기에 저장) */}
-          {!quiz && (
-            <BigButton variant="soft" size="icon" className="absolute right-0 top-0" aria-label={t('room.photo')} onClick={takePhoto}>
-              <Camera size={28} aria-hidden />
-            </BigButton>
-          )}
-          {/* 루루의 질문 열기 (방에 셀 물건이 있을 때) */}
-          {!quiz && roomQuiz(layout, asked) && (
-            <BigButton variant="soft" size="icon" className="absolute left-0 top-0" aria-label={t('room.quiz.button')} onClick={openQuiz}>
-              <Question size={28} aria-hidden />
-            </BigButton>
-          )}
-        </section>
+            ) : (
+              <GuideBubble
+                compact
+                daily="room"
+                text={note ? t(note) : tipText}
+                say={[note ? t(note) : tipSay]}
+                expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key === 'room.tips.welcomeBack' || tip.key.startsWith('room.tips.cozy') || tip.key === 'room.tips.bonus' ? 'happy' : 'cheer'}
+              />
+            )}
+          </div>
+          <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
+            {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
+            <ZoomableRoom className="min-h-0 w-full flex-1">
+              <div ref={roomRef} className="h-full w-full">
+                <RoomView
+                  layout={layout}
+                  pets={petsFor(game.stickers.length)}
+                  marks={counting ? quiz!.q.counted : undefined}
+                  lightsOff={lightsOff}
+                  onLightClick={quiz ? undefined : toggleLight}
+                />
+              </div>
+            </ZoomableRoom>
+            {flash > 0 && <div key={flash} aria-hidden="true" className="pointer-events-none absolute inset-0 animate-flash rounded-3xl bg-white" />}
+            {/* 방 사진 찍기 (그림 파일로 기기에 저장) */}
+            {!quiz && (
+              <BigButton variant="soft" size="icon" className="absolute right-0 top-0" aria-label={t('room.photo')} onClick={takePhoto}>
+                <Camera size={28} aria-hidden />
+              </BigButton>
+            )}
+            {/* 루루의 질문 열기 (방에 셀 물건이 있을 때) */}
+            {!quiz && roomQuiz(layout, asked) && (
+              <BigButton variant="soft" size="icon" className="absolute left-0 top-0" aria-label={t('room.quiz.button')} onClick={openQuiz}>
+                <Question size={28} aria-hidden />
+              </BigButton>
+            )}
+          </section>
+        </div>
 
         {/* 아래 메뉴: 수학 놀이(초록)와 꾸미기·만들기(나무색)를 색과 아이콘으로 구분.
             아이콘을 글자 위에 두어 좁은 폰에서도 글자가 한 줄에 들어가게 한다 */}
