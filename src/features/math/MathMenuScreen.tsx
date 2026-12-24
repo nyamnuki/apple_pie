@@ -56,6 +56,7 @@ const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; lin
   quick: { mark: 'data-quick-open', title: 'quick.title', line: 'quick.line', tone: 'bg-sky/60', Art: QuickDots },
   starLine: { mark: 'data-star-open', title: 'starLine.title', line: 'starLine.line', tone: 'bg-lavender/70', Art: StarOnLine },
   balance: { mark: 'data-balance-open', title: 'balance.title', line: 'balance.line', tone: 'bg-coral/50', Art: LittleScale },
+  numberBoard: { mark: 'data-board-open', title: 'numberBoard.title', line: 'numberBoard.line', tone: 'bg-petal/60', Art: LittleBoard },
   tenPairs: { mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70', Art: TenCards },
 };
 
@@ -253,6 +254,20 @@ function LittleScale() {
       <circle cx="20" cy="9" r="3.4" fill="#F2C84B" />
       <rect x="6" y="17" width="6" height="6" rx="1.5" fill="#AAD2EA" />
       <rect x="28" y="17" width="6" height="6" rx="1.5" fill="#F8DD8A" />
+    </svg>
+  );
+}
+
+// 숫자판 빈칸 그림: 한 칸이 빈 3×3 판
+function LittleBoard() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#8C6B52" strokeWidth="1.4">
+      {Array.from({ length: 9 }, (_, i) => (
+        <rect key={i} x={3 + (i % 3) * 12} y={3 + Math.floor(i / 3) * 12} width="10" height="10" rx="2.5" fill={i === 4 ? '#FFF5DF' : ['#F3C6D2', '#D9D0EC', '#F8DD8A'][Math.floor(i / 3)]} strokeDasharray={i === 4 ? '2.5 2' : undefined} />
+      ))}
+      <text x="20" y="23.4" textAnchor="middle" fontSize="10" fontWeight="700" fill="#59483C" stroke="none">
+        ?
+      </text>
     </svg>
   );
 }

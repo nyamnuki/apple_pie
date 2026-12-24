@@ -6517,5 +6517,77 @@
   ],
   "display": "Next time the scales will be a little trickier.",
   "text": "Next time the scales will be a little trickier."
+ },
+ {
+  "no": 724,
+  "file": "724.mp3",
+  "keys": [
+   "numberBoard.title"
+  ],
+  "display": "Number Board",
+  "text": "Number Board"
+ },
+ {
+  "no": 725,
+  "file": "725.mp3",
+  "keys": [
+   "numberBoard.intro"
+  ],
+  "display": "One number is missing from the board. Which number goes in the question mark spot?",
+  "text": "One number is missing from the board. Which number goes in the question mark spot?"
+ },
+ {
+  "no": 726,
+  "file": "726.mp3",
+  "keys": [
+   "numberBoard.ask"
+  ],
+  "display": "Which number goes in the question mark spot?",
+  "text": "Which number goes in the question mark spot?"
+ },
+ {
+  "no": 727,
+  "file": "727.mp3",
+  "keys": [
+   "numberBoard.hint"
+  ],
+  "display": "Almost! Look at the numbers right next to it, and just above or below.",
+  "text": "Almost! Look at the numbers right next to it, and just above or below."
+ },
+ {
+  "no": 728,
+  "file": "728.mp3",
+  "keys": [
+   "numberBoard.filled"
+  ],
+  "display": "You filled the empty spot!",
+  "text": "You filled the empty spot!"
+ },
+ {
+  "no": 729,
+  "file": "729.mp3",
+  "keys": [
+   "numberBoard.rule"
+  ],
+  "display": "One step to the side is one more. One step down is ten more.",
+  "text": "One step to the side is one more. One step down is ten more."
+ },
+ {
+  "no": 730,
+  "file": "730.mp3",
+  "keys": [
+   "numberBoard.done"
+  ],
+  "display": "You filled every empty spot! Great thinking.",
+  "text": "You filled every empty spot! Great thinking."
+ },
+ {
+  "no": 731,
+  "file": "731.mp3",
+  "keys": [
+   "numberBoard.moreNext"
+  ],
+  "display": "Next time the board will be a little trickier.",
+  "text": "Next time the board will be a little trickier."
  }
 ]
