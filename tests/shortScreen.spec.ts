@@ -88,6 +88,36 @@ for (const [id, title, label, region, width, height] of [
     await expect(page.getByRole('button', { name: '다음', exact: true })).toBeEnabled();
   });
 
+test('옆으로 돌린 아이폰에서도 구슬 목걸이 상자 여섯 개가 밀지 않아도 다 보인다', async ({ page, context }) => {
+  await page.setViewportSize({ width: 750, height: 340 });
+  await seed(context, { save: makeSave({ completedLessons: ALL.filter((x) => x !== 'chain1') }), locale: 'en' });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await goToRegion(page, /^Windy Hill/);
+  await page.getByRole('button', { name: /Bead Necklace/ }).click();
+  const boxes = page.locator('[data-demo-box]');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  const allFit = () =>
+    expect(async () => {
+      await expect(boxes).toHaveCount(6);
+      const board = (await page.locator('[data-play-board]').boundingBox())!;
+      const rows = await boxes.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect));
+      expect(rows[0].top).toBeGreaterThanOrEqual(board.y - 1);
+      expect(rows[5].bottom).toBeLessThanOrEqual(board.y + board.height + 1);
+      const b = (await next.boundingBox())!;
+      expect(b.y + b.height).toBeLessThanOrEqual(340);
+    }).toPass({ timeout: 5000 });
+  await allFit();
+  await next.click();
+  await allFit();
+  // 누르는 상자는 손가락 크기 그대로
+  const tap = page.getByRole('button', { name: 'Box 2', exact: true });
+  expect((await tap.boundingBox())!.height).toBeGreaterThanOrEqual(47.5);
+  await tap.click();
+  await expect(next).toBeEnabled();
+});
+
 // 반대로 넓은 화면: 첫 단계부터 물건이 커진다 (예전에는 물건 수가 바뀐 뒤에야 놀이판을 재서, 첫 두 단계는 작게 나왔다)
 test('태블릿에서는 살펴보기부터 물건이 크다', async ({ page, context }) => {
   await page.setViewportSize({ width: 820, height: 1180 });

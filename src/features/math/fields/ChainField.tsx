@@ -47,8 +47,8 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
   };
 
   return (
-    <div className="flex w-full max-w-full flex-col gap-2" data-chain-demo data-restored={demo?.restored ? '1' : '0'}>
-      <ol className="flex flex-col gap-2">
+    <div className="flex w-full max-w-full flex-col gap-2 [@media(max-height:600px)]:gap-1" data-chain-demo data-restored={demo?.restored ? '1' : '0'}>
+      <ol className="flex flex-col gap-2 [@media(max-height:600px)]:gap-0.5">
         {blocks.map((block, i) => (
           <BoxRow
             key={block.index}
@@ -94,7 +94,9 @@ function BoxRow({
   const { t, tKey, formatNumber } = useI18n();
   // '3번 상자' 테두리는 살펴보기(아직 안 바꾼 때)에만. 되돌린 뒤에는 모두 보통 모습.
   const look = mode === 'static' && !mismatch && block.index === scene.look;
-  const frame = `flex min-h-12 w-full items-center gap-2 rounded-2xl border-[3px] px-2 py-1 ${
+  // 낮은 화면(가로로 돌린 휴대폰)에서는 상자 여섯 줄이 한눈에 보이게 줄을 낮춘다. 누르는 상자는 손가락 크기 그대로.
+  const low = canSwap ? '' : '[@media(max-height:600px)]:min-h-[34px]';
+  const frame = `flex min-h-12 ${low} w-full items-center gap-2 rounded-2xl border-[3px] px-2 py-1 [@media(max-height:600px)]:py-0 ${
     mismatch ? 'border-dashed border-[#E0796B] bg-cream' : look ? 'border-solid border-wood bg-cream' : 'border-transparent bg-moss/50'
   }`;
   const body = (
