@@ -106,12 +106,16 @@ test('목소리 파일의 한 부분만 달라고 하면 그 부분만 준다 (�
 
 test('한 번 들은 목소리는 인터넷이 끊겨도, 새 버전이 나와도 남아 있다', async ({ page }) => {
   const site = await ownSite();
-  // 옛 버전이 받아 둔 목소리와 다른 파일이 있는 휴대폰
-  await page.goto(`${site.url}/manifest.webmanifest`);
-  await page.evaluate(async (file) => {
+  // 옛 버전이 받아 둔 목소리와 다른 파일이 있는 휴대폰.
+  // 테스트 브라우저는 저장한 것을 메모리에만 두고, WebKit 은 그 칸을 연 화면이 하나도 없으면 비워 버린다.
+  // 진짜 휴대폰은 디스크에 남으므로, 여기서는 칸을 연 화면을 하나 켜 둔다
+  const holder = await page.context().newPage();
+  await holder.goto(`${site.url}/manifest.webmanifest`);
+  await holder.evaluate(async (file) => {
     const old = await caches.open('math-town-old');
     await old.add(`/voice/ko/${file}`);
     await old.add('/manifest.webmanifest');
+    (window as unknown as { keep: Cache }).keep = old;
   }, clips[1]);
   await controlled(page, site.url);
   await expect.poll(() => page.evaluate(() => caches.has('math-town-old'))).toBe(false);
