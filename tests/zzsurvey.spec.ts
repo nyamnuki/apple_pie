@@ -54,40 +54,60 @@ const look = (page: Page) =>
   });
 const say = (where: string, f: string[]) => console.log(`SURVEY ${where} | ${f.join(' ; ')}`);
 const S = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true };
-for (const [width, height] of [[750, 340], [667, 331], [390, 664]] as const) {
+for (const [width, height] of [[750, 340], [390, 664]] as const) {
   const vp = `${width}x${height}`;
   test.describe(vp, () => {
     test.use({ viewport: { width, height } });
-    for (const game of GAMES) test(`b ${game.id}`, async ({ page, context }) => {
-      await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
-      await open(page, game, {});
-      say(`${vp} 보너스 ${game.id}`, await look(page));
-    });
-    for (const lesson of LESSONS) test(`l ${lesson.id}`, async ({ page, context }) => {
-      await seed(context, { save: makeSave({ completedLessons: LESSONS.map((l) => l.id).filter((x) => x !== lesson.id) }), locale: 'ko' });
+    test('play', async ({ page, context }) => {
+      await seed(context, { save: makeSave({ completedLessons: LESSONS.map((l) => l.id) }), locale: 'ko' });
       await context.addInitScript((v) => localStorage.setItem('mathTown.settings', JSON.stringify(v)), S);
+      for (const r of ['도토리 마을', '달빛 숲', '무지개 호수']) {
+        await page.goto('/');
+        await startApp(page);
+        await page.getByRole('button', { name: '놀이하기', exact: true }).click();
+        await goToRegion(page, new RegExp(`^${r}`));
+        await page.waitForTimeout(400);
+        say(`${vp} 마을 ${r}`, await look(page));
+      }
       await page.goto('/');
       await startApp(page);
       await page.getByRole('button', { name: '놀이하기', exact: true }).click();
-      await goToRegion(page, new RegExp(`^${translate('ko', getRegion(lesson.region).nameKey)}`));
-      await page.getByRole('button', { name: translate('ko', lessonKey(lesson.id, 'title')) }).first().click();
-      const next = page.getByRole('button', { name: '다음', exact: true });
-      await expect(next).toBeVisible();
-      await page.waitForTimeout(400);
-      say(`${vp} 수업 ${lesson.id} 0`, await look(page));
-      await next.click();
-      await page.waitForTimeout(400);
-      say(`${vp} 수업 ${lesson.id} 1`, await look(page));
-      for (let k = 0; k < 150 && !(await next.isEnabled()); k++) {
-        const b = page.locator('main section button:not([disabled])');
-        const n = await b.count();
-        if (!n) break;
-        await b.nth(k % n).click({ timeout: 5000 }).catch(() => undefined);
+      await goToRegion(page, /^도토리 마을/);
+      await page.getByRole('button', { name: '사과 세기' }).first().click();
+      const main = page.locator('main button:not([disabled])');
+      for (let k = 0; k < 120; k++) {
+        if (await page.locator('[data-stage-leaf]').count() === 0 && k > 3) break;
+        const n = page.getByRole('button', { name: /^(다음|끝내기)$/ });
+        if (await n.count() && await n.first().isEnabled()) { await n.first().click(); await page.waitForTimeout(150); continue; }
+        const g = page.locator('main section button:not([disabled])');
+        if (await g.count()) { await g.first().click(); continue; }
+        const c = page.locator('[role=group] button:not([disabled])');
+        const cc = await c.count();
+        if (cc) { await c.nth(k % cc).click({ timeout: 3000 }).catch(() => undefined); await page.waitForTimeout(500); } else await page.waitForTimeout(500);
       }
-      if (!(await next.isEnabled())) return;
-      await next.click();
-      await page.waitForTimeout(400);
-      say(`${vp} 수업 ${lesson.id} 2`, await look(page));
+      void main;
+      await page.waitForTimeout(1500);
+      say(`${vp} 보상`, await look(page));
+    });
+    test('rooms', async ({ page, context }) => {
+      await seed(context, { save: { ...makeSave({ completedLessons: LESSONS.map((l) => l.id), resources: { apple: 9, acorn: 9 } }) }, locale: 'ko' });
+      await context.addInitScript((v) => localStorage.setItem('mathTown.settings', JSON.stringify(v)), S);
+      await page.goto('/');
+      say(`${vp} 처음`, await look(page));
+      await startApp(page);
+      say(`${vp} 내 방`, await look(page));
+      const names = await page.locator('main button').evaluateAll((els) => els.map((e) => (e.getAttribute('aria-label') || (e as HTMLElement).innerText).trim()));
+      console.log('SURVEY names', JSON.stringify(names));
+      for (const n of names) {
+        await page.goto('/');
+        await startApp(page);
+        try {
+          await page.getByRole('button', { name: n, exact: true }).first().click({ timeout: 4000 });
+          await page.waitForTimeout(900);
+          say(`${vp} 내 방 > ${n}`, await look(page));
+        } catch (e) { say(`${vp} 내 방 > ${n}`, ['못 엶']); }
+      }
     });
   });
 }
+void GAMES; void open; void getRegion; void translate; void lessonKey;
