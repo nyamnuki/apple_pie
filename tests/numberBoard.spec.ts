@@ -108,7 +108,7 @@ for (const [width, height, stage, locale, big] of [
         for (const el of document.querySelectorAll<HTMLElement>('[data-board-grid] > span')) {
           const r = el.getBoundingClientRect();
           if (r.left < field.left || r.right > field.right || r.top < field.top - 1 || r.bottom > field.bottom + 1) found.push(`칸이 판 밖 ${el.innerText}`);
-          if (r.height < 30) found.push(`낮은 칸 ${Math.round(r.height)}`);
+          if (el.offsetHeight < 30) found.push(`낮은 칸 ${el.offsetHeight}`); // 톡 커지는 효과 도중에도 원래 높이로
           if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) found.push(`칸 글자 잘림 ${el.innerText}`);
         }
         for (const el of document.querySelectorAll<HTMLElement>('[data-board-choice]')) {
