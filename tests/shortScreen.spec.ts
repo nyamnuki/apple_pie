@@ -26,7 +26,7 @@ for (const locale of ['ko', 'en'] as const)
     expect((await page.locator('main section').first().boundingBox())!.height).toBeGreaterThanOrEqual(160);
   });
 
-// 덜어 내기는 안내가 길어 놀이판이 가장 좁다
+// 빼기는 안내가 길어 놀이판이 가장 좁다
 for (const [width, height, board] of [[390, 664, 230], [375, 553, 170]] as const)
   test(`낮은 화면 ${width}×${height}에서도 '다음'이 보이고 놀이판이 넉넉하다`, async ({ page, context }) => {
     await page.setViewportSize({ width, height });
@@ -35,7 +35,7 @@ for (const [width, height, board] of [[390, 664, 230], [375, 553, 170]] as const
     await startApp(page);
     await page.getByRole('button', { name: '놀이하기', exact: true }).click();
     await goToRegion(page, /^도토리 마을/);
-    await page.getByRole('button', { name: '덜어 내기' }).first().click();
+    await page.getByRole('button', { name: '빼기' }).first().click();
     const next = page.getByRole('button', { name: '다음', exact: true });
     await expect(next).toBeVisible();
     const box = (await next.boundingBox())!;
