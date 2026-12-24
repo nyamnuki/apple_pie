@@ -207,6 +207,9 @@ test('놀이: 줄을 선 친구들 (맨 앞부터 차례로 세기, 몇 번째)'
   await expect(page.locator('[data-target]')).toHaveAttribute('data-line', '3'); // 4번째 친구에 테두리
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
+  // 뒤에서 센 친구를 고르면 어른 화면에 쓸 '반대쪽에서 셈'으로 적힌다 (settings/mistakes.ts)
+  await choices.getByRole('button', { name: 'Ladybug' }).click();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('mathTown.mistakes') ?? '[]'))).toMatchObject([{ kind: 'otherEnd', lesson: 'ordinal1' }]);
   await choices.getByRole('button', { name: 'Butterfly' }).click();
   await expect(guide(page)).toHaveText('Yes! You found number 2 in line.');
 });

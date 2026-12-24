@@ -16,6 +16,7 @@ import { clearPlayTime } from './playTime';
 import type { RegionId } from '../../types/resources';
 import { BONUS_OF, bonusStage, clearBonus } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
+import { clearMistakes, oftenMistakes, readMistakes } from './mistakes';
 import { clearDayLog } from '../wrapUp/dayLog';
 import { clearBasket } from '../basket/basket';
 import { levelSuggestion, practiceSuggestions, skippedLessons } from './practice';
@@ -40,11 +41,13 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
     clearPlayTime();
     clearBonus();
     clearBonusDays();
+    clearMistakes();
     clearDayLog();
     clearBasket();
     setStep('done');
   };
 
+  const mistakes = oftenMistakes(readMistakes());
   const practice = practiceSuggestions(game.lessonStats);
   const skipped = skippedLessons(game.completedLessons);
   const levelHint = levelSuggestion(game.lessonStats, mathLevel);
@@ -174,6 +177,21 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
                 ))}
               </ul>
               <p className="mt-1 text-base">{t('parent.practiceTip')}</p>
+            </div>
+          )}
+          {/* 같은 실수가 여러 번 나왔을 때만: 어떤 실수인지와 도와줄 말 (mistakes.ts) */}
+          {mistakes.length > 0 && (
+            <div data-mistakes className="mb-3 rounded-2xl border-2 border-dashed border-oak/60 bg-cream/80 px-4 py-3">
+              <p className="text-lg font-bold">{t('parent.mistakesTitle')}</p>
+              <ul className="flex flex-col gap-2 text-base">
+                {mistakes.map((m) => (
+                  <li key={m.kind} data-mistake={m.kind}>
+                    <p className="font-bold">{t(`parent.mistakes.${m.kind}.what`)}</p>
+                    <p>{t(`parent.mistakes.${m.kind}.tip`)}</p>
+                    <p>{t('parent.mistakesFrom', { lessons: m.lessons.map((id) => t(lessonKey(id, 'title'))).join(', ') })}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
           {/* 뒤 마을로 먼저 간 경우: 앞 마을에서 아직 안 한 놀이 */}

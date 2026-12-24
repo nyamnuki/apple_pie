@@ -16,6 +16,7 @@ import HintButton from '../math/components/HintButton';
 import { basketLessons, markBasketDone, readBasketAt, rememberedBasket, writeBasketAt } from './basket';
 import { useGame } from '../../app/GameProvider';
 import { noteBasket } from '../wrapUp/dayLog';
+import { noteMistake } from '../settings/mistakes';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n, type TranslationKey } from '../../i18n';
 import type { MathAnswer, MathLesson } from '../../types/math';
@@ -112,8 +113,10 @@ function Question({ lesson, index, total, onBack, onNext }: { lesson: MathLesson
         : [t('math.tryAgain'), sayPart(`hint${attempt.level}` as 'hint1')];
   const choose = (c: MathAnswer) => {
     if (!canAnswer(attempt)) return;
-    if (c !== answer) play.tryAgain();
-    else play.correct();
+    if (c !== answer) {
+      play.tryAgain();
+      noteMistake(lesson.id, lesson.apply, c, attempt.wrong.length);
+    } else play.correct();
     act({ type: 'answer', answer: c, correct: answer, choices: lesson.applyChoices.length, handsOn: lesson.apply.kind !== 'chain' });
   };
   return (

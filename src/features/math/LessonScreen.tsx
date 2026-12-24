@@ -43,6 +43,7 @@ import { newPet, type PetId } from '../pets/pets';
 import { newOutfit, type OutfitId } from '../outfits/outfits';
 import { getLesson, lessonKey } from '../../data/math/lessons';
 import { useI18n } from '../../i18n';
+import { noteMistake } from '../settings/mistakes';
 import { useSound } from '../../services/audio/SoundProvider';
 import { newCraftable } from '../room/roomTip';
 import type { LessonId, MathLesson, MathScene } from '../../types/math';
@@ -466,7 +467,10 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
                     if (!canAnswer(state)) return;
                     // 맞히면 밝은 소리, 아니면 부드러운 '다시 해 볼까' 소리
                     if (answer === applyAnswer) play.correct();
-                    else play.tryAgain();
+                    else {
+                      play.tryAgain();
+                      noteMistake(lesson.id, lesson.apply, answer, state.wrong.length);
+                    }
                     // 도장 사슬은 해 보기에서 만질 것이 없다 (힌트 2를 이미 한 것으로)
                     dispatch({ type: 'answer', answer, correct: applyAnswer, choices: lesson.applyChoices.length, handsOn: !isChain });
                   }}
