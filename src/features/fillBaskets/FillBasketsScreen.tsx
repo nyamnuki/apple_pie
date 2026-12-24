@@ -129,15 +129,16 @@ function Round({ round, index, onBack, onNext }: { round: BasketRound; index: nu
   const clue = round.share ? t('fillBaskets.clue', { n: num(round.groups * round.size), g: num(round.groups) }) : sumText(round, num);
   const now = `${sumText(packed, num)} = ${num(packed.groups * packed.size)}`;
   const stepper = (part: 'groups' | 'size') => (
-    <div role="group" aria-label={t(`fillBaskets.a11y.${part}`)} className="flex min-w-0 flex-1 items-center justify-between gap-1 rounded-3xl bg-cream/80 p-1 ring-2 ring-bark/10">
-      <BigButton variant="soft" className="!min-h-[48px] !w-12 !px-0 !py-0 text-3xl" aria-label={t(`fillBaskets.a11y.${part}Less`)} data-fill-less={part} disabled={packed[part] <= 1} onClick={() => change(part, -1)}>
+    <div role="group" aria-label={t(`fillBaskets.a11y.${part}`)} className="flex min-w-0 flex-1 items-center justify-between rounded-3xl bg-cream/80 p-[2px] ring-2 ring-bark/10">
+      <BigButton variant="soft" className="!min-h-[48px] !w-[48px] shrink-0 !px-0 !py-0" aria-label={t(`fillBaskets.a11y.${part}Less`)} data-fill-less={part} disabled={packed[part] <= 1} onClick={() => change(part, -1)}>
         <Sign />
       </BigButton>
-      <span className="flex min-w-0 items-center gap-1 text-2xl font-bold leading-none" aria-live="polite">
+      {/* 좁은 화면·큰 글씨에서도 두 묶음이 나란히 들어가게 그림 아래에 수 (크기는 화면 점으로) */}
+      <span className="flex min-w-0 flex-col items-center text-[22px] font-bold leading-none min-[420px]:flex-row min-[420px]:gap-1" aria-live="polite">
         {part === 'groups' ? <AssetIcon path={getResource('basket').assetPath} emoji={getResource('basket').placeholder.emoji} size={24} /> : <AssetIcon path={MATH_ITEMS.apple.assetPath} emoji={MATH_ITEMS.apple.emoji} size={24} />}
         <span data-fill-count={part}>{num(packed[part])}</span>
       </span>
-      <BigButton variant="soft" className="!min-h-[48px] !w-12 !px-0 !py-0 text-3xl" aria-label={t(`fillBaskets.a11y.${part}More`)} data-fill-more={part} disabled={packed[part] >= MAX_COUNT} onClick={() => change(part, 1)}>
+      <BigButton variant="soft" className="!min-h-[48px] !w-[48px] shrink-0 !px-0 !py-0" aria-label={t(`fillBaskets.a11y.${part}More`)} data-fill-more={part} disabled={packed[part] >= MAX_COUNT} onClick={() => change(part, 1)}>
         <Sign plus />
       </BigButton>
     </div>

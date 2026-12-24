@@ -135,7 +135,7 @@ function Round({ round, counts, index, onBack, onNext }: { round: PondRound; cou
         disabled={done !== null || n === 0}
         aria-label={t(`evenPonds.a11y.${side}`, { n: formatNumber(n) })}
         onClick={() => move(side)}
-        className="relative flex min-h-[110px] min-w-0 flex-1 flex-col items-center overflow-hidden rounded-[2rem] border-[3px] border-bark/25 bg-sky/70 p-1 transition-transform enabled:active:translate-y-0.5 [@media(max-height:500px)]:min-h-0"
+        className="relative flex min-h-[100px] min-w-0 flex-1 flex-col items-center overflow-hidden rounded-[2rem] border-[3px] border-bark/25 bg-sky/70 p-1 transition-transform enabled:active:translate-y-0.5 [@media(max-height:500px)]:min-h-0"
       >
         <Ducks n={n} lonely={helped && !done ? pairs : null} />
         {(counts || helped || done) && (
@@ -160,7 +160,7 @@ function Round({ round, counts, index, onBack, onNext }: { round: PondRound; cou
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="doto" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t('math.rightPrefix'), t('evenPonds.same'), t('evenPonds.halves'), t('evenPonds.more'), t('evenPonds.hint'), t('math.foundTogether'), t('evenPonds.ask')]} />
         </div>
-        <section data-pond-board={done ?? 'open'} className="flex min-h-[160px] flex-1 items-stretch gap-2 rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
+        <section data-pond-board={done ?? 'open'} className="flex min-h-[160px] flex-1 items-stretch [@media(max-height:700px)]:min-h-[128px] gap-2 rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           {pond('left')}
           {pond('right')}
         </section>
