@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { clearMistakes, mistakeOf, MISTAKES, MISTAKES_KEY, noteMistake, oftenMistakes, readMistakes, type MistakeNote } from './mistakes';
+import { clearMistakes, missedLately, mistakeOf, MISTAKES, MISTAKES_KEY, noteMistake, oftenMistakes, readMistakes, type MistakeNote } from './mistakes';
 import { LESSONS } from '../../data/math/lessons';
 import { lessonForPlay } from '../math/variation';
 import { answerOf } from '../math/answers';
@@ -75,5 +75,16 @@ describe('적어 두기와 보여 주기', () => {
     const list = [...note('offByOne', 'measure1', 2), ...note('offByOne', 'counting1', 1), ...note('opposite', 'subtraction1', 5), ...note('digits', 'tens1', 4)];
     expect(oftenMistakes(list, day)).toEqual([{ kind: 'opposite', lessons: ['subtraction1'] }, { kind: 'digits', lessons: ['tens1'] }]);
     expect(oftenMistakes(list.slice(0, 3), day)).toEqual([{ kind: 'offByOne', lessons: ['counting1', 'measure1'] }]);
+  });
+});
+
+describe('며칠 안에 틀린 놀이', () => {
+  const note = (lesson: MistakeNote['lesson'], day: string): MistakeNote => ({ kind: 'offByOne', lesson, day });
+  it('어제부터 사흘 전까지, 최근 것부터, 놀이마다 한 번', () => {
+    const notes = [note('counting1', '2026-12-20'), note('addition1', '2026-12-22'), note('counting1', '2026-12-23'), note('subtraction1', '2026-12-24'), note('addition1', '2026-12-24'), note('comparing1', '2026-12-25')];
+    // 나흘 넘은 것과 오늘 것은 빠진다
+    expect(missedLately(notes, new Date(2026, 11, 25, 9))).toEqual(['subtraction1', 'addition1', 'counting1']);
+    expect(missedLately(notes, new Date(2027, 0, 5))).toEqual([]);
+    expect(missedLately([], new Date(2026, 11, 25))).toEqual([]);
   });
 });

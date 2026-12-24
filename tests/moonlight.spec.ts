@@ -261,3 +261,27 @@ test('줄을 선 친구들, 어려움: 맨 뒤부터 차례로 세는 문제', a
   await choices.getByRole('button', { name: right, exact: true }).click();
   await expect(guide(page)).toHaveText(`Yes! You found number ${apply.position} in line.`);
 });
+
+test('줄을 선 친구들: 좁은 폰에서는 친구 바로 옆 틈을 눌러도 세어진다', async ({ page, context }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'] }) });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await goToRegion(page, /^Moonlight Forest/);
+  await page.getByRole('button', { name: /Who Is in Line\?/ }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  const next = page.getByRole('button', { name: 'Count the next one from the front' });
+  await expect(next).toHaveAttribute('data-line', '0');
+  // 보이는 칸은 44px 이고, 사방 4px 까지 눌린다 (52px)
+  const reach = () =>
+    next.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      return [r.left - 3, r.right + 3].map((x) => document.elementFromPoint(x, y) === el);
+    });
+  await expect.poll(reach).toEqual([true, true]);
+  const box = (await next.boundingBox())!;
+  await page.mouse.click(box.x + box.width + 3, box.y + box.height / 2);
+  await expect(next).toHaveAttribute('data-line', '1');
+});

@@ -50,6 +50,28 @@ describe('복습 바구니 고르기', () => {
     for (let i = 1; i < got.length; i++) expect(got[i]).not.toBe(got[i - 1]);
   });
 
+  it('요 며칠 틀린 놀이를 먼저 담되 둘까지만', () => {
+    const done = ids.slice(0, 12);
+    const plain = chooseBasket(done, {}, today);
+    const out = done.filter((id) => !plain.includes(id)); // 그냥은 안 담기는 놀이
+    const got = chooseBasket(done, {}, today, out.slice(0, 3));
+    expect(got).toHaveLength(5);
+    expect(got).toContain(out[0]);
+    expect(got).toContain(out[1]);
+    expect(got).not.toContain(out[2]);
+    // 아직 안 끝낸 놀이는 틀린 적이 있어도 담지 않는다
+    expect(chooseBasket(done, {}, today, [ids[13]])).toEqual(plain);
+  });
+
+  it('적어 둔 틀린 답을 읽어 다음 날 바구니에 담는다', () => {
+    store.clear();
+    const done = ids.slice(0, 12);
+    const out = done.find((id) => !chooseBasket(done, {}, today).includes(id))!;
+    store.set('mathTown.mistakes', JSON.stringify([{ kind: 'offByOne', lesson: out, day: '2026-12-16' }]));
+    expect(rememberedBasket(done, {}, today)).toContain(out);
+    store.clear();
+  });
+
   it('섞기: 피할 수 없을 때만 잇단다', () => {
     const list = [{ area: 'a' }, { area: 'a' }, { area: 'b' }, { area: 'a' }];
     expect(mixKinds(list).map((x) => x.area)).toEqual(['a', 'b', 'a', 'a']);

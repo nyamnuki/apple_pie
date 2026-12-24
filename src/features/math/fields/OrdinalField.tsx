@@ -35,8 +35,9 @@ export default function OrdinalField({ scene, mode, onDone }: { scene: Scene; mo
             </>
           );
           const frame = `relative flex h-11 w-11 min-[400px]:h-14 min-[400px]:w-14 items-center justify-center rounded-2xl ${target ? 'ring-4 ring-wood' : ''} ${counted ? 'bg-apricot/60' : ''}`;
+          // 좁은 폰에서는 친구가 44px 라서, 사이 틈까지(4px) 눌리게 넓힌다
           return next ? (
-            <button key={item} type="button" onClick={() => pick(step)} aria-label={t(back ? 'math.a11y.lineItemBack' : 'math.a11y.lineItem')} className={`${frame} bg-cream shadow-pop-sm transition-transform active:scale-95`} data-line={i}>
+            <button key={item} type="button" onClick={() => pick(step)} aria-label={t(back ? 'math.a11y.lineItemBack' : 'math.a11y.lineItem')} className={`${frame} bg-cream shadow-pop-sm transition-transform before:absolute before:-inset-1 before:content-[''] active:scale-95`} data-line={i}>
               {body}
             </button>
           ) : (
