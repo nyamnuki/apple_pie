@@ -17,6 +17,7 @@ import type { RegionId } from '../../types/resources';
 import { BONUS_OF, bonusStage, clearBonus } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
 import { clearDayLog } from '../wrapUp/dayLog';
+import { clearBasket } from '../basket/basket';
 import { levelSuggestion, practiceSuggestions, skippedLessons } from './practice';
 import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
@@ -40,6 +41,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
     clearBonus();
     clearBonusDays();
     clearDayLog();
+    clearBasket();
     setStep('done');
   };
 
