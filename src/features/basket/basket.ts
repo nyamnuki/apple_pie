@@ -1,5 +1,6 @@
 import { LESSONS, getLesson } from '../../data/math/lessons';
 import { reviewScore, type DailyStat } from '../daily/daily';
+import { missedLately, readMistakes } from '../settings/mistakes';
 import { lessonForSeed } from '../math/variation';
 import { dateKey } from '../../utils/dates';
 import { readString, removeKey, writeString } from '../../services/storage/localStore';
@@ -9,6 +10,7 @@ import type { LessonId, MathLesson } from '../../types/math';
 // ===== 복습 바구니 =====
 // 끝낸 놀이에서 '해 보기' 문제를 3~5개 섞어 푼다 (개선 프롬프트 2-3).
 //  - 하루 넘게 안 한 놀이, 힌트를 많이 본 놀이를 먼저 (오늘의 문제와 같은 점수: daily.ts reviewScore)
+//  - 요 며칠 처음 답을 틀린 놀이는 그보다도 먼저, 둘까지만 (어려운 것만 모이지 않게: settings/mistakes.ts missedLately)
 //  - 같은 종류(영역)가 잇달아 나오지 않게 섞는다 (피할 수 없을 때만 잇단다)
 //  - 하루 동안은 같은 바구니 (따로 된 칸 mathTown.basket 에 기억. 저장 형식은 바꾸지 않는다)
 // 점수·시간 제한·벌칙은 없다. 끝내면 '바구니를 다 채웠어요'만.
@@ -17,6 +19,7 @@ export const BASKET_KEY = 'mathTown.basket';
 export const BASKET_DONE_KEY = 'mathTown.basketDone';
 export const BASKET_MIN = 3;
 export const BASKET_MAX = 5;
+const MISSED_MAX = 2;
 
 // 도장 사슬(장부) 놀이는 장부 화면과 이어져 있어 바구니에 넣지 않는다
 const reviewable = (completed: readonly LessonId[]) => LESSONS.filter((l) => completed.includes(l.id) && l.area !== 'chain');
@@ -24,14 +27,15 @@ const reviewable = (completed: readonly LessonId[]) => LESSONS.filter((l) => com
 const dayNumber = (d: Date) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000);
 
 // 끝낸 놀이가 3개보다 적으면 바구니는 없다 (빈 배열)
-export function chooseBasket(completed: readonly LessonId[], stats: Partial<Record<LessonId, DailyStat>>, today: Date): LessonId[] {
+export function chooseBasket(completed: readonly LessonId[], stats: Partial<Record<LessonId, DailyStat>>, today: Date, missed: readonly LessonId[] = []): LessonId[] {
   const done = reviewable(completed);
   if (done.length < BASKET_MIN) return [];
   const n = dayNumber(today);
-  // 점수가 높은 것부터. 같은 점수면 날짜마다 돌아가며 (매일 같은 놀이만 나오지 않게)
+  const again = missed.filter((id) => done.some((l) => l.id === id)).slice(0, MISSED_MAX);
+  // 다시 만날 놀이, 그다음은 점수가 높은 것부터. 같은 점수면 날짜마다 돌아가며 (매일 같은 놀이만 나오지 않게)
   const ranked = done
     .map((l, i) => ({ l, score: reviewScore(stats[l.id], today), turn: (i + n) % done.length }))
-    .sort((a, b) => b.score - a.score || a.turn - b.turn)
+    .sort((a, b) => Number(again.includes(b.l.id)) - Number(again.includes(a.l.id)) || b.score - a.score || a.turn - b.turn)
     .map((x) => x.l)
     .slice(0, Math.min(BASKET_MAX, done.length));
   return mixKinds(ranked).map((l) => l.id);
@@ -74,7 +78,7 @@ export function rememberedBasket(completed: readonly LessonId[], stats: Partial<
   const date = dateKey(today);
   const kept = parseBasket(readString(BASKET_KEY), date, completed);
   if (kept) return kept;
-  const ids = chooseBasket(completed, stats, today);
+  const ids = chooseBasket(completed, stats, today, missedLately(readMistakes(), today));
   if (ids.length > 0) writeString(BASKET_KEY, JSON.stringify({ date, ids }));
   return ids;
 }
