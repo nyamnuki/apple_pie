@@ -6436,5 +6436,86 @@
   ],
   "display": "There is a new bonus game. Look at the bottom of the game list!",
   "text": "There is a new bonus game. Look at the bottom of the game list!"
+ },
+ {
+  "no": 715,
+  "file": "715.mp3",
+  "keys": [
+   "balance.title"
+  ],
+  "display": "Balance the Scale",
+  "text": "Balance the Scale"
+ },
+ {
+  "no": 716,
+  "file": "716.mp3",
+  "keys": [
+   "balance.intro"
+  ],
+  "display": "Make both sides of the scale the same. Which number goes in the empty spot?",
+  "text": "Make both sides of the scale the same. Which number goes in the empty spot?"
+ },
+ {
+  "no": 717,
+  "file": "717.mp3",
+  "keys": [
+   "balance.ask"
+  ],
+  "display": "Which number makes both sides the same?",
+  "text": "Which number makes both sides the same?"
+ },
+ {
+  "no": 718,
+  "file": "718.mp3",
+  "keys": [
+   "balance.heavy"
+  ],
+  "display": "The right side is heavier. Try a smaller number.",
+  "text": "The right side is heavier. Try a smaller number."
+ },
+ {
+  "no": 719,
+  "file": "719.mp3",
+  "keys": [
+   "balance.light"
+  ],
+  "display": "The left side is heavier. Try a bigger number.",
+  "text": "The left side is heavier. Try a bigger number."
+ },
+ {
+  "no": 720,
+  "file": "720.mp3",
+  "keys": [
+   "balance.same"
+  ],
+  "display": "Both sides are the same!",
+  "text": "Both sides are the same!"
+ },
+ {
+  "no": 721,
+  "file": "721.mp3",
+  "keys": [
+   "balance.meaning"
+  ],
+  "display": "The equal sign means both sides are the same.",
+  "text": "The equal sign means both sides are the same."
+ },
+ {
+  "no": 722,
+  "file": "722.mp3",
+  "keys": [
+   "balance.done"
+  ],
+  "display": "You balanced all five scales! Great thinking.",
+  "text": "You balanced all five scales! Great thinking."
+ },
+ {
+  "no": 723,
+  "file": "723.mp3",
+  "keys": [
+   "balance.moreNext"
+  ],
+  "display": "Next time the scales will be a little trickier.",
+  "text": "Next time the scales will be a little trickier."
  }
 ]

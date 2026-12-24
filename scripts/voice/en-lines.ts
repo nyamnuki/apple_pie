@@ -122,6 +122,8 @@ export function collectEnglishDraft(): EnglishLine[] {
   for (const key of ['starLine.title', 'starLine.intro', 'starLine.ask', 'starLine.exact', 'starLine.near', 'starLine.moreRight', 'starLine.moreLeft', 'starLine.here', 'starLine.done', 'starLine.moreNext']) add(key, t(key), t(key));
   // 방: 새 보너스 놀이 알려 주기
   add('say.room.bonus', t('say.room.bonus'), t('say.room.bonus'));
+  // 저울 맞추기: 도토의 말 (수와 식은 화면에만)
+  for (const key of ['balance.title', 'balance.intro', 'balance.ask', 'balance.heavy', 'balance.light', 'balance.same', 'balance.meaning', 'balance.done', 'balance.moreNext']) add(key, t(key), t(key));
 
   const merged = new Map<string, Draft>();
   const aloudOrder: string[] = [];

@@ -1,5 +1,5 @@
 // 화면 이름 목록. 라우터 라이브러리 없이 이 값으로 화면을 바꾼다.
-export type Screen = 'title' | 'room' | 'decorate' | 'settings' | 'math' | 'lesson' | 'workshop' | 'inventory' | 'parentGate' | 'parent' | 'map' | 'stickers' | 'daily' | 'ledger' | 'check' | 'snack' | 'festival' | 'basket' | 'wrapUp' | 'quick' | 'tenPairs' | 'starLine';
+export type Screen = 'title' | 'room' | 'decorate' | 'settings' | 'math' | 'lesson' | 'workshop' | 'inventory' | 'parentGate' | 'parent' | 'map' | 'stickers' | 'daily' | 'ledger' | 'check' | 'snack' | 'festival' | 'basket' | 'wrapUp' | 'quick' | 'tenPairs' | 'starLine' | 'balance';
 
 // 마을 놀이 목록 아래의 덤 놀이 화면
-export type BonusScreen = 'quick' | 'tenPairs' | 'starLine';
+export type BonusScreen = 'quick' | 'tenPairs' | 'starLine' | 'balance';
