@@ -1,19 +1,20 @@
 import { test, expect, type Page } from '@playwright/test';
 import { startApp, seed, makeSave, goToRegion } from './helpers';
+import { translate } from '../src/i18n/translate';
 
 // 보너스 놀이 일곱 개가 편의 설정(아주 큰 글씨·왼손 모드)에서도 수업 화면과 같게 맞는지
 const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2', 'share1', 'double1'];
 const GAMES = [
-  { id: 'quick', region: /^도토리 마을/, open: '[data-quick-open]', key: 'mathTown.quickLook', stage: 2, field: '[data-quick-phase]' },
-  { id: 'starLine', region: /^달빛 숲/, open: '[data-star-open]', key: 'mathTown.starLine', stage: 4, field: '[data-star-track]' },
-  { id: 'balance', region: /^수정 동굴/, open: '[data-balance-open]', key: 'mathTown.balance', stage: 2, field: '[data-balance-state]' },
-  { id: 'tenPairs', region: /^햇살 들판/, open: '[data-ten-open]', key: 'mathTown.tenPairs', stage: 2, field: '[data-ten-box]' },
-  { id: 'numberBoard', region: /^바람 언덕/, open: '[data-board-open]', key: 'mathTown.numberBoard', stage: 3, field: '[data-board-grid]' },
-  { id: 'evenPonds', region: /^무지개 호수/, open: '[data-pond-open]', key: 'mathTown.evenPonds', stage: 2, field: '[data-pond-board]' },
-  { id: 'fillBaskets', region: /^사과 과수원/, open: '[data-fill-open]', key: 'mathTown.fillBaskets', stage: 1, field: '[data-fill-board]' },
+  { id: 'quick', region: 'acornVillage', open: '[data-quick-open]', key: 'mathTown.quickLook', stage: 2, field: '[data-quick-phase]' },
+  { id: 'starLine', region: 'moonlightForest', open: '[data-star-open]', key: 'mathTown.starLine', stage: 4, field: '[data-star-track]' },
+  { id: 'balance', region: 'crystalCave', open: '[data-balance-open]', key: 'mathTown.balance', stage: 2, field: '[data-balance-state]' },
+  { id: 'tenPairs', region: 'sunnyMeadow', open: '[data-ten-open]', key: 'mathTown.tenPairs', stage: 2, field: '[data-ten-box]' },
+  { id: 'numberBoard', region: 'windyHill', open: '[data-board-open]', key: 'mathTown.numberBoard', stage: 3, field: '[data-board-grid]' },
+  { id: 'evenPonds', region: 'rainbowLake', open: '[data-pond-open]', key: 'mathTown.evenPonds', stage: 2, field: '[data-pond-board]' },
+  { id: 'fillBaskets', region: 'appleOrchard', open: '[data-fill-open]', key: 'mathTown.fillBaskets', stage: 1, field: '[data-fill-board]' },
 ] as const;
 
-async function open(page: Page, game: (typeof GAMES)[number], settings: object) {
+async function open(page: Page, game: (typeof GAMES)[number], settings: object, locale: 'ko' | 'en' = 'ko') {
   await page.context().addInitScript(
     ([s, key, stage]) => {
       localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, mathLevel: 'hard', ...(s as object) }));
@@ -23,8 +24,8 @@ async function open(page: Page, game: (typeof GAMES)[number], settings: object) 
   );
   await page.goto('/');
   await startApp(page);
-  await page.getByRole('button', { name: '놀이하기' }).click();
-  await goToRegion(page, game.region);
+  await page.getByRole('button', { name: translate(locale, 'menu.play'), exact: true }).click();
+  await goToRegion(page, new RegExp(`^${translate(locale, `regions.${game.region}`)}`));
   await page.locator(`${game.open} button`).first().click();
   await expect(page.locator(game.field)).toBeVisible();
 }
@@ -56,6 +57,15 @@ for (const game of GAMES) {
       await page.setViewportSize({ width, height });
       await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
       await open(page, game, { textSize: 'xlarge' });
+      expect(await issues(page, game.field)).toEqual([]);
+    });
+
+  // 세로로 든 아이폰 SE 의 사파리 (주소창이 있을 때)
+  for (const locale of ['ko', 'en'] as const)
+    test(`가장 낮은 세로 화면 375x553: ${game.id} ${locale}`, async ({ page, context }) => {
+      await page.setViewportSize({ width: 375, height: 553 });
+      await seed(context, { save: makeSave({ completedLessons: OPEN }), locale });
+      await open(page, game, {}, locale);
       expect(await issues(page, game.field)).toEqual([]);
     });
 
