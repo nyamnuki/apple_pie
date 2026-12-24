@@ -53,6 +53,10 @@ for (const [id, title, label, region, width, height] of [
   // 아이폰 SE 의 사파리
   ['addition1', '더하기', '이것 더하기', /^도토리 마을/, 375, 553],
   ['subtraction1', '빼기', /^이것 덜어 내기/, /^도토리 마을/, 375, 553],
+  // 옆으로 돌린 아이폰 14 의 사파리는 높이가 340
+  ['addition1', '더하기', '이것 더하기', /^도토리 마을/, 750, 340],
+  ['subtraction1', '빼기', /^이것 덜어 내기/, /^도토리 마을/, 750, 340],
+  ['clock2', '30분', '긴바늘 돌리기', /^바람 언덕/, 750, 340],
   ['shapes1', '도형 찾기', /^(동그라미|네모|세모)$/, /^달빛 숲/, 375, 553],
 ] as const)
   test(`아이폰 사파리 크기에서 누를 물건이 모두 놀이판 안에 보인다: ${title} ${width}×${height}`, async ({ page, context }) => {
@@ -63,7 +67,12 @@ for (const [id, title, label, region, width, height] of [
     await page.getByRole('button', { name: '놀이하기', exact: true }).click();
     await goToRegion(page, region);
     await page.getByRole('button', { name: title }).first().click();
-    await page.getByRole('button', { name: '다음', exact: true }).click();
+    // 살펴보기와 만져 보기 모두 '다음'이 밀지 않아도 보인다
+    const next = page.getByRole('button', { name: '다음', exact: true });
+    const nextFits = () => expect(async () => { const b = (await next.boundingBox())!; expect(b.y + b.height).toBeLessThanOrEqual(height); }).toPass({ timeout: 5000 });
+    await nextFits();
+    await next.click();
+    await nextFits();
     const items = page.getByRole('button', { name: label });
     await expect(items.first()).toBeVisible();
     await expect(async () => {
