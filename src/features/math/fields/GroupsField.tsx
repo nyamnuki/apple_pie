@@ -25,7 +25,7 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
   const tight = useTight(); // 낮은 놀이판: 장면이 한눈에 들어오게
   const ten = scene.size >= 10;
   const five = scene.size === 5;
-  const dice = tight ? 20 : 24; // 낮은 놀이판에서는 5묶음이 한 줄에 넷씩 들어가게
+  const dice = tight && window.innerHeight <= 600 ? 20 : 24; // 가장 낮은 화면(아이폰 SE)에서는 5묶음이 한 줄에 넷씩 들어가게
 
   return (
     <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
