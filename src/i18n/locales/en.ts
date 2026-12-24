@@ -1416,6 +1416,13 @@ export const en = {
       multiplying: 'Multiplying',
       chain: 'Bead necklace',
     },
+    bonus: {
+      stage: 'Now at stage {n}',
+      quick: 'Knowing how many at a glance, without counting one by one.',
+      starLine: 'Judging how big a number is by its place on a line.',
+      balance: 'Learning that = means both sides are the same.',
+      tenPairs: 'Remembering pairs that make 10.',
+    },
     easyRead: 'Easy-to-read letters',
     easyReadHint: 'English screens can use a font made to be easier to read. Korean screens keep the Korean font. This starts off.',
     easyReadOn: 'English screens use the easy-to-read font',

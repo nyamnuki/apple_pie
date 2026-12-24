@@ -13,7 +13,8 @@ import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import WeekGlance from './WeekGlance';
 import { clearPlayTime } from './playTime';
-import { clearBonus } from '../bonus/bonus';
+import type { RegionId } from '../../types/resources';
+import { BONUS_OF, bonusStage, clearBonus } from '../bonus/bonus';
 import { levelSuggestion, practiceSuggestions, skippedLessons } from './practice';
 import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
@@ -204,6 +205,8 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
                     </li>
                   );
                 })}
+                {/* 보너스 놀이: 무엇을 기르는 놀이인지와 지금 단계 */}
+                <BonusRow region={region.id} />
               </ul>
             </div>
           ))}
@@ -289,5 +292,24 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
         </section>
       </div>
     </AppShell>
+  );
+}
+
+function BonusRow({ region }: { region: RegionId }) {
+  const { t, formatNumber } = useI18n();
+  const bonus = BONUS_OF[region];
+  if (!bonus) return null;
+  const stage = bonusStage(region);
+  return (
+    <li data-bonus-row={bonus.screen} data-bonus-stage={stage ?? undefined} className="rounded-2xl border-2 border-dashed border-oak/60 bg-cream/80 px-4 py-2">
+      <p className="text-lg font-bold">
+        {t('quick.extra')}: {t(`${bonus.screen}.title`)}
+      </p>
+      <p className="text-base">
+        {t(`parent.bonus.${bonus.screen}`)}
+        <br />
+        {stage === null ? t('parent.notPlayed') : t('parent.bonus.stage', { n: formatNumber(stage) })}
+      </p>
+    </li>
   );
 }

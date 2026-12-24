@@ -245,3 +245,16 @@ test('수의 크기 제안: 최근에 거의 다 한 번에 맞히면 어려움�
   await page.getByRole('radio', { name: /Harder/ }).click();
   await expect(tip).toHaveCount(0);
 });
+
+test('보너스 놀이: 무엇을 기르는지와 지금 단계가 마을마다 보인다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'] }), locale: 'ko' });
+  await context.addInitScript(() => localStorage.setItem('mathTown.quickLook', '{"stage":1}'));
+  await page.goto('/');
+  await page.getByRole('button', { name: '설정 열기' }).click();
+  await page.getByRole('button', { name: '어른 전용' }).click();
+  await answer(page, true, '답 확인');
+  await answer(page, true, '답 확인');
+  await expect(page.locator('[data-bonus-row]')).toHaveCount(4);
+  await expect(page.locator('[data-bonus-row="quick"]')).toContainText('지금 2단계');
+  await expect(page.locator('[data-bonus-row="balance"]')).toContainText('아직 안 했어요');
+});

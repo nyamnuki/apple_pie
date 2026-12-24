@@ -1421,6 +1421,14 @@ export const ko: Messages = {
       multiplying: '곱하기',
       chain: '구슬 목걸이',
     },
+    // 보너스 놀이: 무엇을 기르는 놀이인지 한 줄
+    bonus: {
+      stage: '지금 {n}단계',
+      quick: '하나씩 세지 않고 모양으로 수를 알아봐요.',
+      starLine: '수가 얼마나 큰지 줄 위의 자리로 어림해요.',
+      balance: '= 표시가 양쪽이 같다는 뜻임을 알아요.',
+      tenPairs: '더해서 10이 되는 짝을 세지 않고도 알아요.',
+    },
     easyRead: '읽기 쉬운 글씨',
     easyReadHint: '영어 화면만 읽기 쉬운 글씨로 바꿀 수 있어요. 한국어 화면은 그대로예요. 처음에는 꺼져 있어요.',
     easyReadOn: '영어 화면이 읽기 쉬운 글씨예요',

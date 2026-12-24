@@ -19,6 +19,18 @@ export function bonusPlayed(region: RegionId): boolean {
   return bonus !== undefined && readString(bonus.key) !== null;
 }
 
+// 어른 화면에 보여 줄 지금 단계 (1부터). 안 해 봤거나 읽을 수 없으면 null
+export function bonusStage(region: RegionId): number | null {
+  const text = BONUS_OF[region] && readString(BONUS_OF[region].key);
+  if (!text) return null;
+  try {
+    const s = (JSON.parse(text) as { stage?: unknown } | null)?.stage;
+    return typeof s === 'number' && Number.isInteger(s) && s >= 0 ? s + 1 : null;
+  } catch {
+    return null;
+  }
+}
+
 // 아직 한 번도 끝까지 안 해 본 보너스 놀이가 있는 마을
 export const freshBonusRegions = (): RegionId[] => (Object.keys(BONUS_OF) as RegionId[]).filter((r) => !bonusPlayed(r));
 
