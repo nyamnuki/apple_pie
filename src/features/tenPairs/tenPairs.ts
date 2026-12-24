@@ -63,30 +63,40 @@ export interface TenState {
   matched: readonly number[]; // 짝을 찾은 카드 (id)
   result: TenResult | null; // 방금 더해 본 두 수 (다음 카드를 고를 때까지 상자에 보여 준다)
   tries: number; // 지금 첫 카드로 틀린 횟수
-  misses: number; // 이 판에서 틀린 횟수
+  misses: number; // 이 판에서 틀린 횟수 (짝 카드 힌트도 하나로 센다)
+  help: number | null; // 힌트 단추로 별을 붙인 카드 (id)
 }
 
-export const freshBoard: TenState = { first: null, matched: [], result: null, tries: 0, misses: 0 };
+export const freshBoard: TenState = { first: null, matched: [], result: null, tries: 0, misses: 0, help: null };
 
 export function tapCard(state: TenState, board: readonly TenCard[], id: number): TenState {
   const card = board.find((c) => c.id === id);
   if (!card || state.matched.includes(id)) return state;
-  if (state.first === null) return { ...state, first: id, result: null, tries: 0 };
+  if (state.first === null) return { ...state, first: id, result: null, tries: 0, help: null };
   // 고른 카드를 한 번 더 누르면 내려놓는다 (다른 카드부터 하고 싶을 때)
-  if (state.first === id) return { ...state, first: null, result: null, tries: 0 };
+  if (state.first === id) return { ...state, first: null, result: null, tries: 0, help: null };
   const a = board.find((c) => c.id === state.first)!.n;
   const sum = a + card.n;
-  if (sum === TEN) return { ...state, first: null, matched: [...state.matched, state.first, id], result: { a, b: card.n, kind: 'ten' }, tries: 0 };
+  if (sum === TEN) return { ...state, first: null, matched: [...state.matched, state.first, id], result: { a, b: card.n, kind: 'ten' }, tries: 0, help: null };
   return { ...state, result: { a, b: card.n, kind: sum < TEN ? 'few' : 'many' }, tries: state.tries + 1, misses: state.misses + 1 };
 }
 
 export const boardDone = (state: TenState, board: readonly TenCard[]) => state.matched.length === board.length;
 
-// 같은 카드로 두 번 틀리면 별을 붙여 줄 짝 카드
-export function hintCard(state: TenState, board: readonly TenCard[]): number | null {
-  if (state.first === null || state.tries < 2) return null;
+function partnerOf(state: TenState, board: readonly TenCard[]): number | null {
+  if (state.first === null) return null;
   const a = board.find((c) => c.id === state.first)!.n;
   return board.find((c) => c.id !== state.first && !state.matched.includes(c.id) && c.n === TEN - a)?.id ?? null;
+}
+
+// 별을 붙여 줄 카드: 힌트 단추로 청한 카드, 또는 같은 카드로 두 번 틀렸을 때의 짝 카드
+export const hintCard = (state: TenState, board: readonly TenCard[]): number | null => state.help ?? (state.tries >= 2 ? partnerOf(state, board) : null);
+
+// 힌트 단추: 아직 안 골랐으면 먼저 눌러 볼 카드 하나, 골랐으면 그 짝 카드에 별
+export function askHint(state: TenState, board: readonly TenCard[]): TenState {
+  if (boardDone(state, board) || hintCard(state, board) !== null) return state;
+  if (state.first === null) return { ...state, result: null, help: board.find((c) => !state.matched.includes(c.id))!.id };
+  return { ...state, help: partnerOf(state, board), misses: state.misses + 1 };
 }
 
 // ----- 단계 -----

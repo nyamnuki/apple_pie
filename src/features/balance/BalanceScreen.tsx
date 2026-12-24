@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { ROUNDS, balanceRounds, nextStage, readStage, sum, tilt, writeStage, type BalanceRound } from './balance';
@@ -75,6 +76,7 @@ function Round({ round, index, onBack, onNext }: { round: BalanceRound; index: n
   const { play } = useSound();
   const [wrong, setWrong] = useState<number[]>([]);
   const [placed, setPlaced] = useState<number | null>(null); // 지금 빈 곳에 올라가 있는 수
+  const [hinted, setHinted] = useState(false); // 틀리기 전에 스스로 본 힌트: = 의 뜻을 말해 주고 왼쪽을 더한 수를 보여 준다
   const [done, setDone] = useState<'found' | 'together' | null>(null);
 
   const choose = (c: number) => {
@@ -103,10 +105,12 @@ function Round({ round, index, onBack, onNext }: { round: BalanceRound; index: n
     ? [t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix'), t('balance.same'), ...(index === 0 || done === 'together' ? [t('balance.meaning')] : [])]
     : placed !== null
       ? [t(right > total ? 'balance.heavy' : 'balance.light')]
-      : [t(index === 0 ? 'balance.intro' : 'balance.ask')];
+      : hinted
+        ? [t('balance.meaning')]
+        : [t(index === 0 ? 'balance.intro' : 'balance.ask')];
   const num = formatNumber;
   const label = t('balance.a11y.scale', {
-    a: round.left.map(num).join(' + '),
+    a: `${round.left.map(num).join(' + ')}${hinted ? ` = ${num(total)}` : ''}`,
     b: `${num(round.known)}${placed !== null ? ` + ${num(placed)}` : ''}`,
     state: t(right === total ? 'balance.a11y.even' : right > total ? 'balance.a11y.right' : 'balance.a11y.left'),
   });
@@ -115,15 +119,18 @@ function Round({ round, index, onBack, onNext }: { round: BalanceRound; index: n
     <AppShell background={CAVE} fit>
       <ScreenHeader title={t('balance.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
-        <p data-balance-progress={index + 1} className="text-lg font-semibold leading-tight text-bark [grid-area:from]">
-          {t('quick.progress', { n: num(index + 1), total: num(ROUNDS) })}
-        </p>
+        <div className="flex items-center justify-between gap-2 [grid-area:from]">
+          <p data-balance-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
+            {t('quick.progress', { n: num(index + 1), total: num(ROUNDS) })}
+          </p>
+          {!done && !hinted && wrong.length === 0 && <HintButton onHint={() => setHinted(true)} />}
+        </div>
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="doto" expression={done ? 'happy' : placed !== null ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
         </div>
         <section className="flex min-h-[170px] flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={label} data-balance-state={right === total ? 'even' : right > total ? 'right' : 'left'} data-balance-placed={placed ?? undefined} className="flex min-h-0 w-full flex-1 items-center justify-center">
-            <Scale left={round.left} known={round.known} placed={placed} lean={tilt(total, right)} />
+            <Scale left={round.left} known={round.known} placed={placed} lean={tilt(total, right)} total={hinted ? total : null} />
           </div>
           <p data-balance-equation="" className="shrink-0 text-[min(1.875rem,8vw)] font-bold leading-tight [@media(max-height:700px)]:text-[min(1.5rem,7.5vw)]">
             {`${round.left.map(num).join(' + ')} = ${num(round.known)} + ${done ? num(round.answer) : '?'}`}
@@ -131,7 +138,7 @@ function Round({ round, index, onBack, onNext }: { round: BalanceRound; index: n
         </section>
         <div className="min-w-0 [grid-area:controls]">
           {done ? (
-            <BigButton size="lg" className="w-full" onClick={() => onNext(done === 'found' && wrong.length === 0)}>
+            <BigButton size="lg" className="w-full" onClick={() => onNext(done === 'found' && wrong.length === 0 && !hinted)}>
               {index + 1 >= ROUNDS ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
@@ -154,7 +161,7 @@ const ARM = 90; // 가운데에서 접시까지
 const MOVE = { transition: 'transform 0.6s ease-in-out' } as const; // 움직임 줄이기면 index.css 가 멈춘다
 
 // 저울: 막대가 기울고 접시는 늘 반듯하게 오르내린다
-function Scale({ left, known, placed, lean }: { left: number[]; known: number; placed: number | null; lean: number }) {
+function Scale({ left, known, placed, lean, total }: { left: number[]; known: number; placed: number | null; lean: number; total: number | null }) {
   const angle = lean * 11; // 도
   const drop = Math.sin((angle * Math.PI) / 180) * ARM;
   return (
@@ -165,13 +172,14 @@ function Scale({ left, known, placed, lean }: { left: number[]; known: number; p
         <rect x="62" y="29" width="196" height="10" rx="5" fill="#E3B98C" stroke={EDGE} strokeWidth="2.5" />
       </g>
       <circle cx="160" cy="34" r="9" fill="#F2C84B" stroke={EDGE} strokeWidth="2.5" />
-      <Pan x={160 - ARM} drop={-drop} blocks={left.map((n) => ({ n, fill: '#AAD2EA' }))} />
+      <Pan x={160 - ARM} drop={-drop} blocks={left.map((n) => ({ n, fill: '#AAD2EA' }))} total={total} />
       <Pan x={160 + ARM} drop={drop} blocks={[{ n: known, fill: '#F5D0AD' }, placed === null ? null : { n: placed, fill: '#F8DD8A' }]} />
     </svg>
   );
 }
 
-function Pan({ x, drop, blocks }: { x: number; drop: number; blocks: ({ n: number; fill: string } | null)[] }) {
+// total: 힌트를 보면 접시 위에 모두 더한 수
+function Pan({ x, drop, blocks, total = null }: { x: number; drop: number; blocks: ({ n: number; fill: string } | null)[]; total?: number | null }) {
   const width = blocks.length * 50 + (blocks.length - 1) * 12;
   return (
     <g style={{ ...MOVE, transform: `translate(${x}px, ${34 + drop}px)` }}>
@@ -190,6 +198,14 @@ function Pan({ x, drop, blocks }: { x: number; drop: number; blocks: ({ n: numbe
           </g>
         );
       })}
+      {total !== null && (
+        <g data-balance-total={total} className="animate-pop" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+          <rect x="-24" y="8" width="48" height="32" rx="16" fill="#FFF5DF" stroke={EDGE} strokeWidth="2.5" />
+          <text x="0" y="32" textAnchor="middle" fontSize="23" fontWeight="700" fill="#59483C">
+            {total}
+          </text>
+        </g>
+      )}
     </g>
   );
 }

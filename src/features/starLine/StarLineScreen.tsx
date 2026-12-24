@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import HintButton from '../math/components/HintButton';
 import { ArrowLeft, ArrowRight } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -84,6 +85,7 @@ function Round({ n, line, index, onBack, onNext }: { n: number; line: StarStage;
   const [pos, setPos] = useState<number | null>(null); // 별을 놓은 자리 0~1 (아직 안 놓았으면 null)
   const [tries, setTries] = useState(0);
   const [said, setSaid] = useState<Verdict | null>(null); // 방금 건 별이 어땠는지 (별을 다시 옮겨도 말은 그대로)
+  const [hinted, setHinted] = useState(false); // 걸기 전에 스스로 본 힌트: 가운데 수, 가운데가 이미 있으면 눈금을 모두
   const [done, setDone] = useState<'found' | 'together' | null>(null);
 
   const place = (p: number) => {
@@ -108,15 +110,22 @@ function Round({ n, line, index, onBack, onNext }: { n: number; line: StarStage;
   const lines = done === 'together' ? [t('math.foundTogether'), t('starLine.here')] : done ? [t('math.rightPrefix'), t(said === 'exact' ? 'starLine.exact' : 'starLine.near')] : said ? [t(said === 'moreRight' ? 'starLine.moreRight' : 'starLine.moreLeft')] : [t(index === 0 ? 'starLine.intro' : 'starLine.ask')];
   const all = ticks(max);
   // 처음에는 양 끝만 (쉬운 단계는 가운데도). 한 번 멀면 가운데, 끝나면 모두
-  const shown = done ? all : [0, ...(line.middle || tries > 0 ? [max / 2] : []), max].map((x) => ({ n: x, label: true }));
+  const shown = done
+    ? all
+    : hinted && line.middle
+      ? all.map((x) => ({ n: x.n, label: x.n === 0 || x.n === max / 2 || x.n === max }))
+      : [0, ...(line.middle || hinted || tries > 0 ? [max / 2] : []), max].map((x) => ({ n: x, label: true }));
 
   return (
     <AppShell background={SKY} fit>
       <ScreenHeader title={t('starLine.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
-        <p data-star-progress={index + 1} className="text-lg font-semibold leading-tight text-bark [grid-area:from]">
-          {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(ROUNDS) })}
-        </p>
+        <div className="flex items-center justify-between gap-2 [grid-area:from]">
+          <p data-star-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
+            {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(ROUNDS) })}
+          </p>
+          {!done && !hinted && tries === 0 && <HintButton onHint={() => setHinted(true)} />}
+        </div>
         <div className="[grid-area:guide]">
           <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
         </div>
@@ -135,7 +144,7 @@ function Round({ n, line, index, onBack, onNext }: { n: number; line: StarStage;
         </section>
         <div className="min-w-0 [grid-area:controls]">
           {done ? (
-            <BigButton size="lg" className="w-full" onClick={() => onNext(done === 'found' && tries === 0)}>
+            <BigButton size="lg" className="w-full" onClick={() => onNext(done === 'found' && tries === 0 && !hinted)}>
               {index + 1 >= ROUNDS ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
