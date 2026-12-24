@@ -6229,5 +6229,113 @@
   ],
   "display": "Yes!",
   "text": "Yes!"
+ },
+ {
+  "no": 692,
+  "file": "692.mp3",
+  "keys": [
+   "tenPairs.title"
+  ],
+  "display": "Pairs of Ten",
+  "text": "Pairs of Ten"
+ },
+ {
+  "no": 693,
+  "file": "693.mp3",
+  "keys": [
+   "tenPairs.intro"
+  ],
+  "display": "Find pairs that add up to ten. First, tap one card!",
+  "text": "Find pairs that add up to ten. First, tap one card!"
+ },
+ {
+  "no": 694,
+  "file": "694.mp3",
+  "keys": [
+   "tenPairs.pick"
+  ],
+  "display": "Tap one card.",
+  "text": "Tap one card."
+ },
+ {
+  "no": 695,
+  "file": "695.mp3",
+  "keys": [
+   "tenPairs.empty"
+  ],
+  "display": "How many empty spots? Find the card with that many.",
+  "text": "How many empty spots? Find the card with that many."
+ },
+ {
+  "no": 696,
+  "file": "696.mp3",
+  "keys": [
+   "tenPairs.think"
+  ],
+  "display": "How many more make ten? Try it in your head.",
+  "text": "How many more make ten? Try it in your head."
+ },
+ {
+  "no": 697,
+  "file": "697.mp3",
+  "keys": [
+   "tenPairs.few"
+  ],
+  "display": "Not enough yet. Look for a bigger number.",
+  "text": "Not enough yet. Look for a bigger number."
+ },
+ {
+  "no": 698,
+  "file": "698.mp3",
+  "keys": [
+   "tenPairs.many"
+  ],
+  "display": "That is more than ten. Look for a smaller number.",
+  "text": "That is more than ten. Look for a smaller number."
+ },
+ {
+  "no": 699,
+  "file": "699.mp3",
+  "keys": [
+   "tenPairs.star"
+  ],
+  "display": "Try the card with the star.",
+  "text": "Try the card with the star."
+ },
+ {
+  "no": 700,
+  "file": "700.mp3",
+  "keys": [
+   "tenPairs.nextPair"
+  ],
+  "display": "Find the next pair.",
+  "text": "Find the next pair."
+ },
+ {
+  "no": 701,
+  "file": "701.mp3",
+  "keys": [
+   "tenPairs.boardDone"
+  ],
+  "display": "You matched every card!",
+  "text": "You matched every card!"
+ },
+ {
+  "no": 702,
+  "file": "702.mp3",
+  "keys": [
+   "tenPairs.done"
+  ],
+  "display": "You found all the pairs of ten! Great thinking.",
+  "text": "You found all the pairs of ten! Great thinking."
+ },
+ {
+  "no": 703,
+  "file": "703.mp3",
+  "keys": [
+   "tenPairs.moreNext"
+  ],
+  "display": "Next time the cards will be a little trickier.",
+  "text": "Next time the cards will be a little trickier."
  }
 ]

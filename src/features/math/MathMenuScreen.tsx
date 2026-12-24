@@ -45,19 +45,23 @@ interface Props {
   regionId: RegionId;
   startHere?: LessonId | null; // 오늘의 놀이 (이 마을 놀이면 '여기부터' 표시)
   onPick: (id: LessonId) => void;
-  onQuick?: () => void; // 반짝 세기 (도토리 마을의 덤 놀이)
+  onBonus: (screen: 'quick' | 'tenPairs') => void; // 놀이 목록 아래 덤 놀이 (있는 마을만)
   onBack: () => void;
 }
 
-// 반짝 세기가 있는 마을 (처음 마을: 세기를 배우는 곳)
-export const QUICK_REGION: RegionId = 'acornVillage';
+// 덤 놀이가 있는 마을: 반짝 세기는 세기를 배우는 처음 마을, 짝 찾아 10 만들기는 수업 '10 만들기'가 있는 햇살 들판
+const BONUS: Partial<Record<RegionId, { screen: 'quick' | 'tenPairs'; mark: string; title: TranslationKey; line: TranslationKey; tone: string; Art: () => JSX.Element }>> = {
+  acornVillage: { screen: 'quick', mark: 'data-quick-open', title: 'quick.title', line: 'quick.line', tone: 'bg-sky/60', Art: QuickDots },
+  sunnyMeadow: { screen: 'tenPairs', mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70', Art: TenCards },
+};
 
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).
 // 상대 친구는 놀이 화면 안에서 나온다
-export default function MathMenuScreen({ regionId, startHere, onPick, onQuick, onBack }: Props) {
+export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, onBack }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const region = getRegion(regionId);
+  const bonus = BONUS[regionId];
   const lessons = LESSONS.filter((l) => l.region === regionId);
   const done = lessons.filter((l) => game.completedLessons.includes(l.id)).length;
   // 이 마을 스티커: 모은 장수와 다음에 받을 스티커 (그림자만)
@@ -156,24 +160,24 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onQuick, o
           );
         })}
       </ul>
-      {/* 덤 놀이: 반짝 세기 (점을 잠깐 보고 몇 개인지). 놀이 수·스티커·마을 열림과는 관계없다 */}
-      {onQuick && regionId === QUICK_REGION && (
-        <div className="mt-4 flex items-center gap-2" data-quick-open="">
+      {/* 덤 놀이 (반짝 세기, 짝 찾아 10 만들기). 놀이 수·스티커·마을 열림과는 관계없다 */}
+      {bonus && (
+        <div className="mt-4 flex items-center gap-2" {...{ [bonus.mark]: '' }}>
           <button
             type="button"
-            onClick={onQuick}
-            className="flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 bg-sky/60 py-2 pl-3 pr-4 text-left shadow-pop-sm transition-transform active:translate-y-1"
+            onClick={() => onBonus(bonus.screen)}
+            className={`flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 py-2 pl-3 pr-4 text-left shadow-pop-sm transition-transform active:translate-y-1 ${bonus.tone}`}
           >
             <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
-              <QuickDots />
+              <bonus.Art />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-wood">{t('quick.extra')}</span>
-              <span className="block text-xl font-bold leading-tight">{t('quick.title')}</span>
-              <span className="block text-sm font-semibold">{t('quick.line')}</span>
+              <span className="block text-sm font-semibold text-bark">{t('quick.extra')}</span>
+              <span className="block text-xl font-bold leading-tight">{t(bonus.title)}</span>
+              <span className="block text-sm font-semibold">{t(bonus.line)}</span>
             </span>
           </button>
-          <SpeakButton text={t('quick.title')} className="!h-14 !w-14" />
+          <SpeakButton text={t(bonus.title)} className="!h-14 !w-14" />
         </div>
       )}
     </AppShell>
@@ -193,6 +197,22 @@ function QuickDots() {
       ].map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r="5.5" fill="#E0796B" stroke="#8C6B52" strokeWidth="1.5" />
       ))}
+    </svg>
+  );
+}
+
+// 짝 찾아 10 만들기 그림: 겹친 수 카드 두 장 (7과 3)
+function TenCards() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" fontWeight="700" fontSize="15" textAnchor="middle" fill="#59483C">
+      <g transform="rotate(-8 13 20)">
+        <rect x="4" y="8" width="18" height="24" rx="4" fill="#F8DD8A" stroke="#8C6B52" strokeWidth="1.6" />
+        <text x="13" y="25.5">7</text>
+      </g>
+      <g transform="rotate(8 27 21)">
+        <rect x="18" y="9" width="18" height="24" rx="4" fill="#AAD2EA" stroke="#8C6B52" strokeWidth="1.6" />
+        <text x="27" y="26.5">3</text>
+      </g>
     </svg>
   );
 }
