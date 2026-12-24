@@ -1,0 +1,63 @@
+import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { startApp, seed, makeSave, goToRegion } from './helpers';
+import { ko } from '../src/i18n/locales/ko';
+
+// 문제 앞에서 한동안 가만히 있으면: 안내를 한 번만 더 말해 주고 힌트 단추를 알려 준다
+async function openBalance(page: Page, context: BrowserContext, voice: boolean) {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1'] }), locale: 'ko' });
+  await context.addInitScript((on) => {
+    localStorage.setItem('mathTown.settings', JSON.stringify({ voice: on, music: false, sound: false, breakMinutes: 0 }));
+    localStorage.setItem('mathTown.balance', JSON.stringify({ stage: 1 }));
+    const w = window as unknown as { __clips: string[] };
+    w.__clips = [];
+    (window as unknown as { Audio: unknown }).Audio = class {
+      src = '';
+      onended: (() => void) | null = null;
+      play() {
+        w.__clips.push(this.src);
+        queueMicrotask(() => this.onended?.());
+        return Promise.resolve();
+      }
+      pause() {}
+    };
+  }, voice);
+  await page.clock.install();
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '놀이하기' }).click();
+  await goToRegion(page, /^수정 동굴/);
+  await page.locator('[data-balance-open] button').first().click();
+  await expect(page.locator('[data-balance-progress="1"]')).toBeVisible();
+}
+const clips = (page: Page) => page.evaluate(() => (window as unknown as { __clips: string[] }).__clips);
+const hint = (page: Page) => page.getByRole('button', { name: ko.math.a11y.hint });
+
+test('20초 동안 가만히 있으면 안내를 한 번 더 말하고 힌트 단추가 알려 준다. 누르면 그친다', async ({ page, context }, info) => {
+  await openBalance(page, context, true);
+  await expect.poll(async () => (await clips(page)).length).toBeGreaterThan(0);
+  const before = (await clips(page)).length;
+  const line = (await clips(page)).at(-1);
+  await page.clock.runFor(12_000);
+  await expect(hint(page)).toHaveAttribute('data-hint-button', '');
+  expect(await clips(page)).toHaveLength(before);
+  await page.clock.runFor(12_000);
+  await expect(hint(page)).toHaveAttribute('data-hint-button', 'still');
+  const after = await clips(page);
+  expect(after.length).toBeGreaterThan(before);
+  expect(after.at(-1)).toBe(line);
+  await page.screenshot({ path: info.outputPath('still.png') });
+
+  // 화면을 누르면 그치고, 또 가만히 있어도 같은 말은 되풀이하지 않는다
+  await page.locator('[data-balance-progress="1"]').click();
+  await expect(hint(page)).toHaveAttribute('data-hint-button', '');
+  await page.clock.runFor(23_000);
+  await expect(hint(page)).toHaveAttribute('data-hint-button', 'still');
+  expect(await clips(page)).toHaveLength(after.length);
+});
+
+test('읽어 주기를 꺼 두면 말없이 힌트 단추만 알려 준다', async ({ page, context }) => {
+  await openBalance(page, context, false);
+  await page.clock.runFor(23_000);
+  await expect(hint(page)).toHaveAttribute('data-hint-button', 'still');
+  expect(await clips(page)).toHaveLength(0);
+});

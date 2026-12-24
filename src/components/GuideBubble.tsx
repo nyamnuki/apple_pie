@@ -5,7 +5,7 @@ import Character from './characters/Character';
 import { CHARACTERS, type CharacterId, type Expression } from '../data/characters/characters';
 import { useI18n } from '../i18n';
 import { useSound } from '../services/audio/SoundProvider';
-import { preloadLines, speak, stopSpeaking } from '../services/speech/speech';
+import { forgetLine, preloadLines, speak, stopSpeaking } from '../services/speech/speech';
 import { useCanSpeak } from '../services/speech/useCanSpeak';
 
 interface Props {
@@ -49,7 +49,13 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
     if (speakable && voiceOn && soonKey) preloadLines(soonKey.split('\n'), locale);
   }, [soonKey, locale, voiceOn, speakable]);
   // 화면을 떠나면 읽던 것을 멈춘다
-  useEffect(() => () => stopSpeaking(), []);
+  useEffect(
+    () => () => {
+      stopSpeaking();
+      forgetLine();
+    },
+    [],
+  );
 
   return (
     <div className="flex items-start gap-3">

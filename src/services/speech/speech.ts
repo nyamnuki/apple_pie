@@ -41,12 +41,29 @@ export const setSlowSpeech = (on: boolean) => {
 // 안내 문장을 읽는 중인지 (또는 아직 차례를 기다리는지). 세는 수는 이 문장을 끊지 않는다.
 let lineActive = false;
 
+// 지금 화면에서 마지막으로 읽은 안내와, 그것을 저절로 한 번 더 읽었는지
+let lastLine: string[] | null = null;
+let repeated = false;
+
+// 마지막 안내를 한 번만 더 읽는다 (아이가 한동안 가만히 있을 때). 같은 말을 자꾸 되풀이하지 않는다
+export function repeatLine(locale: Locale) {
+  if (!lastLine || repeated) return;
+  repeated = true;
+  speak(lastLine, locale);
+}
+// 화면을 떠날 때: 앞 화면의 말을 다음 화면에서 되풀이하지 않게
+export const forgetLine = () => {
+  lastLine = null;
+};
+
 // 읽기 (앞에 읽던 것은 멈춘다). 아이가 따라오기 쉽게 조금 천천히, 조금 높게.
 // 글 조각마다 녹음된 목소리가 모두 있으면 그것을 차례로 틀고 (clips.ts), 하나라도 없으면 기기 음성으로 전부 읽는다
 // (한 문장 안에서 목소리가 바뀌지 않게)
 export function speak(text: string | string[], locale: Locale) {
   const parts = (Array.isArray(text) ? text : [text]).map((p) => p.trim()).filter(Boolean);
   if (parts.length === 0) return;
+  if (parts.join('\n') !== lastLine?.join('\n')) repeated = false;
+  lastLine = parts;
   const urls = parts.map((p) => clipUrl(p, locale));
   if (urls.every((u): u is string => u !== null)) {
     synth()?.cancel();
