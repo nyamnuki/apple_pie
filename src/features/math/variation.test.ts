@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { clampBoost, itemsOf, lessonForPlay, MIN_BOOST, sameKey, sceneKey, sceneMark, sceneSize, varyScene } from './variation';
+import { clampBoost, itemsOf, lessonForPlay, MIN_BOOST, PATTERN_SHAPES, sameKey, sceneKey, sceneMark, sceneSize, varyScene } from './variation';
 import { answerOf, sceneVars } from './answers';
 import { LESSONS, lessonKey } from '../../data/math/lessons';
 import { sizeOk } from '../../data/math/sceneRules';
 import { en } from '../../i18n/locales/en';
-import type { LessonTextPart, MathScene } from '../../types/math';
+import type { LessonTextPart, MathItemId, MathScene } from '../../types/math';
 
 // 다시 할 때마다 바뀌는 문제: 여러 판을 만들어 보고 규칙이 지켜지는지 확인한다
 const PLAYS = Array.from({ length: 200 }, (_, i) => i + 1);
@@ -75,9 +75,9 @@ describe('다시 할 때 바뀌는 문제', () => {
       it('여러 판을 하면 실제로 다른 문제가 나온다', () => {
         if (lesson.explore.kind === 'chain') return;
         // 비교는 '어느 쪽이 많은지'는 그대로 두고 수만 바꾸므로 장면 자체를 비교한다
-        // 규칙 찾기는 멈추는 자리만 바뀐다 (묶음 하나 길이만큼, 예상하기 × 해 보기)
+        // 규칙 찾기도 짜임새·물건·멈추는 자리가 바뀐다
         const scenes = new Set(variants.map((v) => JSON.stringify([v.predict, v.apply])));
-        expect(scenes.size).toBeGreaterThan(lesson.area === 'patterns' ? 8 : 10);
+        expect(scenes.size).toBeGreaterThan(10);
       });
     });
   }
@@ -218,17 +218,33 @@ describe('물건과 모양도 바뀐다', () => {
     expect([...answers].sort()).toEqual(['a', 'b']);
   });
 
-  it('규칙 찾기: 물건이 바뀌어도 짜임새(별 별 달 달 / 넷이 다른 것)와 선택지가 맞다', () => {
-    for (const v of plays('patterns1').slice(1)) {
-      const [p, a] = [v.predict, v.apply] as Extract<MathScene, { kind: 'pattern' }>[];
-      expect(p.unit[0]).toBe(p.unit[1]);
-      expect(p.unit[2]).toBe(p.unit[3]);
-      expect(p.unit[0]).not.toBe(p.unit[2]);
-      expect(new Set(a.unit).size).toBe(4);
-      expect(new Set(v.predictChoices).size).toBe(3);
-      for (const id of new Set(p.unit)) expect(v.predictChoices).toContain(id);
-      expect([...v.applyChoices].sort()).toEqual([...a.unit].sort());
+  it('규칙 찾기: 되풀이 묶음의 짜임새가 판마다 바뀌고, 단계에 맞는 짜임새와 선택지만 나온다', () => {
+    // 물건을 처음 나온 차례대로 A, B, C… 로 적는다
+    const shapeOf = (unit: string[]) => unit.map((id) => 'ABCD'[[...new Set(unit)].indexOf(id)]).join('');
+    const lesson = LESSONS.find((l) => l.id === 'patterns1')!;
+    for (const [level, boost, step] of [['normal', -1, 'gentle'], ['normal', 0, 'normal'], ['normal', 1, 'normal'], ['normal', 3, 'hard'], ['hard', -1, 'normal'], ['hard', 0, 'hard'], ['hard', 3, 'hard']] as const) {
+      const used = { predict: new Set<string>(), apply: new Set<string>() };
+      for (let play = 1; play <= 60; play++) {
+        const v = lessonForPlay(lesson, play, level, boost);
+        for (const part of ['predict', 'apply'] as const) {
+          const scene = v[part] as Extract<MathScene, { kind: 'pattern' }>;
+          const choices = part === 'predict' ? v.predictChoices : v.applyChoices;
+          used[part].add(shapeOf(scene.unit));
+          expect(scene.shown).toBeGreaterThanOrEqual(scene.unit.length * 2);
+          expect(scene.shown).toBeLessThanOrEqual(11);
+          expect(new Set(choices).size).toBe(part === 'predict' ? 3 : 4);
+          for (const id of scene.unit) expect(choices).toContain(id);
+        }
+      }
+      for (const part of ['predict', 'apply'] as const) expect([...used[part]].sort(), `${level} ${boost} ${part}`).toEqual([...PATTERN_SHAPES[step][part]].sort());
     }
+  });
+
+  it('규칙 찾기 힌트: 넷이 모두 다를 때만 \'네 가지\'라고 말한다', () => {
+    const hint = (unit: MathItemId[]) => sceneVars({ kind: 'pattern', unit, shown: unit.length * 2 }, String).patternHint;
+    expect(hint(['leaf', 'mushroom', 'acorn', 'owl'])).toBe('patternHints.four');
+    expect(hint(['moon', 'star', 'star'])).toBe('patternHints.any');
+    expect(hint(['moon', 'star', 'moon', 'leaf'])).toBe('patternHints.any');
   });
 
   it('도형 찾기는 찾는 도형이, 길이 재기는 재는 물건이 바뀐다', () => {

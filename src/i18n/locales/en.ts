@@ -743,6 +743,11 @@ export const en = {
     square: 'squares',
     triangle: 'triangles',
   },
+  // Pattern hint 1: a part of four different things (four), any other repeating part (any)
+  patternHints: {
+    four: 'Look carefully. Which four things keep repeating?',
+    any: 'A pattern repeats the same part again and again. Find the part that repeats, and you know what comes next.',
+  },
   shapeHints: {
     circle: 'A circle is round and has no corners.',
     square: 'A square has 4 straight sides that are all the same length.',
@@ -1002,7 +1007,7 @@ export const en = {
       verify: 'The repeating part is {units}. Say it again from the start… next comes: {next}!',
       discover: 'A pattern repeats the same part again and again. Find the part that repeats, and you know what comes next.',
       apply: 'Look at this pattern: {units}… Which one comes next?',
-      hint1: 'Look carefully. Which four things keep repeating?',
+      hint1: '{patternHint}',
       hint2: 'Tap each one and say its name. Where does the pattern start again?',
       hint3: "Let's say the pattern together.",
       correct: 'Yes! The pattern starts again, so next comes: {next}!',

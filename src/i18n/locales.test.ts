@@ -85,6 +85,8 @@ describe('코드와 데이터에서 쓰는 키가 모두 있다', () => {
       ...Object.values(CHARACTERS).flatMap((c) => [c.nameKey, c.descriptionKey]),
       ...(Object.keys(MATH_ITEMS) as (keyof typeof MATH_ITEMS)[]).flatMap((id) => [itemNameKey(id), itemManyKey(id), itemOneKey(id), itemCounterKey(id)]),
       ...['twig', 'ribbon', 'caterpillar'].map((t) => `measureThings.${t}`),
+      'patternHints.four',
+      'patternHints.any',
       ...['circle', 'square', 'triangle'].flatMap((s) => [`shapesMany.${s}`, `shapeHints.${s}`]),
     ];
     for (const k of keys) expect(EN[k] !== undefined && KO[k] !== undefined, k).toBe(true);
