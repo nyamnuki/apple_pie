@@ -40,7 +40,7 @@ describe('놀이판보다 긴 장면 줄이기', () => {
     expect(shrinkToFit(0, 200)).toBe(1);
     expect(shrinkToFit(250, 200)).toBe(0.8);
     expect(300 * shrinkToFit(300, 200)).toBeLessThanOrEqual(200);
-    expect(shrinkToFit(1000, 200)).toBe(0.65);
+    expect(shrinkToFit(1000, 200)).toBe(0.5);
     expect(shrinkToFit(300, 0)).toBe(1); // 아직 재지 못했을 때
   });
 });

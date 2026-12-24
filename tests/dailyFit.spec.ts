@@ -28,7 +28,7 @@ for (const [width, height, board] of [[375, 553, 118], [390, 664, 158], [750, 34
         await page.locator('[data-daily]').click();
         await expect(page.locator('[data-play-board]')).toBeVisible();
         await page.waitForTimeout(250);
-        const m = await page.evaluate(() => {
+        const measure = () => page.evaluate(() => {
           const el = document.querySelector('[data-play-board]')!;
           const sec = el.getBoundingClientRect();
           const buttons = [...document.querySelectorAll('[role=group] button')].map((b) => b.getBoundingClientRect());
@@ -43,6 +43,11 @@ for (const [width, height, board] of [[375, 553, 118], [390, 664, 158], [750, 34
             shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '',
           };
         });
+        let m = await measure();
+        for (let i = 0; i < 10 && m.under > 24; i++) {
+          await page.waitForTimeout(200); // 느린 기계에서는 재고 줄이는 데 몇 프레임이 걸린다
+          m = await measure();
+        }
         if (m.count < 2) problems.push(`${id}: 답 단추 ${m.count}`);
         if (m.bottom > height) problems.push(`${id}: 답 단추 아래 끝 ${m.bottom}/${height}`);
         if (m.small < 47.5) problems.push(`${id}: 작은 답 단추 ${m.small}`);

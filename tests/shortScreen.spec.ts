@@ -153,8 +153,11 @@ for (const [width, height] of [[390, 664], [750, 340]] as const)
     await page.getByRole('button', { name: 'Decorate' }).click();
     const taps = page.locator('rect[data-tap]');
     await expect(taps.first()).toBeAttached();
-    for (const box of await taps.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect)))
-      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(43.5);
+    // 방 크기를 잰 뒤에 누를 자리가 커진다 (useTapSize): 붙자마자 재면 아직 0 일 수 있다
+    await expect(async () => {
+      for (const box of await taps.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect)))
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(43.5);
+    }).toPass({ timeout: 5000 });
 
     // 화분 그림 바로 바깥의 넉넉한 자리를 눌러도 화분이 골라진다
     const spot = await page.locator('rect[data-tap^="flowerPot"]').evaluate((el) => {
