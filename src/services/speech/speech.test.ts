@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { countWord, speak, speakNumber } from './speech';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { countWord, preloadLines, speak, speakNumber } from './speech';
+import { clipUrl } from './clips';
 
 describe('세는 말', () => {
   it('한국어는 하나·둘·셋 (1~99), 영어는 녹음과 같은 단어', () => {
@@ -109,5 +110,19 @@ describe('녹음을 받지 못했을 때', () => {
     speak(['맞아요!', '별 걸기'], 'ko');
     await settle();
     expect(blocked.said).toEqual([]);
+  });
+});
+
+describe('곧 할 말 미리 받기', () => {
+  it('녹음이 있는 문장만, 한 번씩만 받는다', () => {
+    const got: string[] = [];
+    vi.stubGlobal('fetch', (url: string) => {
+      got.push(url);
+      return Promise.resolve();
+    });
+    preloadLines(['저울 맞추기', '녹음에 없는 문장', '저울 맞추기'], 'ko');
+    preloadLines(['저울 맞추기'], 'ko');
+    expect(got).toEqual([clipUrl('저울 맞추기', 'ko')]);
+    vi.unstubAllGlobals();
   });
 });
