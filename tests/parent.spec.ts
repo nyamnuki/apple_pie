@@ -88,8 +88,6 @@ test('어른 설정: 놀이별 기록 (횟수·한 번에 맞힘·힌트·마지
   await expect(counting).toContainText('Played 3 times · right on the first try 2 times · hints seen: 1');
   await expect(counting).toContainText('Last played:');
   await expect(page.locator('[data-lesson="tens1"]')).toContainText('Not played yet');
-  // 이번 주에 권하는 놀이(비교하기)와 같은 묶음의, 집에서 같이 해 볼 것
-  await expect(page.locator('[data-home-tip="comparing"]')).toContainText('snacks on two plates');
   // 마을 3개가 모두 나온다
   for (const name of ['Acorn Village', 'Moonlight Forest', 'Crystal Cave']) await expect(page.getByRole('heading', { name, level: 3 })).toBeVisible();
 

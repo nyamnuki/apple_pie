@@ -135,6 +135,7 @@ test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많�
     const d = new Date();
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     localStorage.setItem('mathTown.playTime', JSON.stringify({ [key]: 600, '2000-01-01': 900 }));
+    localStorage.setItem('mathTown.bonusDays', JSON.stringify({ [key]: 2 }));
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open settings' }).click();
@@ -154,7 +155,10 @@ test('어른 화면 맨 위 이번 주 한눈에: 끝낸 놀이, 힌트를 많�
   await expect(card.locator('[data-glance-time]')).toContainText(/Play time: about 1[01] min in the last 7 days, 1[01] min today/);
   // 이번 주 막대: 오늘 칸에 그날 놀이 시간
   const todayBar = page.getByRole('region', { name: 'This week', exact: true }).getByRole('listitem').last();
-  await expect(todayBar).toHaveAccessibleName(/^Today: 0, 1[01] min$/);
+  await expect(todayBar).toHaveAccessibleName(/^Today: 0, bonus games: 2, 1[01] min$/);
+  // 보너스 놀이만 한 날도 막대가 보인다 (다른 색, 무슨 색인지 위에 적힌다)
+  await expect(todayBar.locator('[data-bonus-count="2"]')).toBeVisible();
+  await expect(page.locator('[data-week-bonus="2"]')).toContainText('Bonus games: 2');
   // 어른 화면 내용 가운데 맨 위
   const first = await page.evaluate(() => {
     const g = document.querySelector('[data-glance]')!.getBoundingClientRect().top;
