@@ -100,3 +100,28 @@ test('태블릿에서는 살펴보기부터 물건이 크다', async ({ page, co
   await expect(page.locator('[data-play-scale]')).not.toHaveAttribute('data-play-scale', '1.00');
   expect((await page.locator('[data-token]').first().boundingBox())!.width).toBeGreaterThan(80);
 });
+
+for (const [width, height] of [[390, 664], [750, 340]] as const)
+  test(`방 꾸미기에서 작은 가구도 손가락 크기로 누를 수 있다 ${width}×${height}`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height });
+    await seed(context, { save: makeSave({ completedLessons: ALL }), locale: 'en' });
+    await page.goto('/');
+    await startApp(page);
+    await page.getByRole('button', { name: 'Decorate' }).click();
+    const taps = page.locator('rect[data-tap]');
+    await expect(taps.first()).toBeAttached();
+    for (const box of await taps.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect)))
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(43.5);
+
+    // 화분 그림 바로 바깥의 넉넉한 자리를 눌러도 화분이 골라진다
+    const spot = await page.locator('rect[data-tap^="flowerPot"]').evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      for (let y = b.top + 2; y < b.bottom; y += 3)
+        for (let x = b.left + 2; x < b.right; x += 3) if (document.elementFromPoint(x, y) === el) return { x, y };
+      return null;
+    });
+    expect(spot).not.toBeNull();
+    await page.mouse.click(spot!.x, spot!.y);
+    await expect(page.getByRole('button', { name: 'Put away' })).toBeVisible();
+    await expect(page.locator('g[aria-pressed="true"]')).toHaveAttribute('aria-label', /Flower Pot/);
+  });

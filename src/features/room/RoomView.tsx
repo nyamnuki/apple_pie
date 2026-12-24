@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import RoomBackground from './RoomBackground';
 import FurnitureSprite, { FurnitureGhost } from './FurnitureSprite';
 import WallItemSprite, { WallGhost } from './WallItemSprite';
@@ -7,6 +7,7 @@ import { footprintSize, sortForDrawing } from './placement';
 import { getFurniture } from '../../data/furniture/furniture';
 import PetLayer from '../pets/PetLayer';
 import { seasonOf, useTimeOfDay, type TimeOfDay } from './timeOfDay';
+import { useTapSize } from './useTapSize';
 import type { PetDef } from '../pets/pets';
 import { useI18n } from '../../i18n';
 import type { FurnitureDef, RoomLayout, WallSide } from '../../types/furniture';
@@ -59,6 +60,8 @@ const ROOM_OUTLINE = [
 
 export default function RoomView({ layout, selectedUid, validSpots, onTileClick, onFurnitureClick, validWallSpots, wallBand = 'middle', onWallClick, onTileHover, ghost, wallGhost, shake, celebrate, pets, marks, lightsOff, onLightClick }: Props) {
   const { t, tKey, formatNumber } = useI18n();
+  const boxRef = useRef<HTMLDivElement>(null);
+  const tap = useTapSize(boxRef);
   const time = useTimeOfDay();
   const [season] = useState(() => seasonOf(new Date()));
   const shade = SHADE_OF[time];
@@ -91,7 +94,7 @@ export default function RoomView({ layout, selectedUid, validSpots, onTileClick,
   return (
     // 바닥·벽은 뒤쪽 그림(SVG)에 따로 그린다: 수채화 효과가 무거워서, 가구를 고르거나 옮길 때마다
     // 배경까지 다시 그리지 않게 한다. 두 그림은 같은 좌표·같은 크기로 정확히 겹친다.
-    <div className="relative h-full w-full">
+    <div ref={boxRef} className="relative h-full w-full">
       {/* 바닥·벽은 따로 한 층(will-change)에 그려 둔다: 가구를 고를 때 화살표·빛이 움직여도 이 무거운 수채화 그림은 다시 그리지 않는다 */}
       <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full will-change-transform" aria-hidden="true">
         <RoomBackground wallpaperId={layout.wallpaperId} time={time} season={season} />
@@ -188,6 +191,19 @@ export default function RoomView({ layout, selectedUid, validSpots, onTileClick,
           );
         })}
 
+        {/* 작은 가구의 누르는 자리: 휴대폰에서 손가락 크기가 되게 넉넉히. 가구 그림보다 먼저 깔아서, 옆 가구를 누를 때는 그 가구가 눌린다 */}
+        {tap !== null &&
+          items.map((item) => {
+            const def = getFurniture(item.furnitureId);
+            const onTap = def && (lightToggle && def.category === 'light' ? () => lightToggle(item.uid) : onFurnitureClick && !picking ? () => onFurnitureClick(item.uid) : undefined);
+            if (!def || !onTap || (def.width >= tap && def.height >= tap)) return null;
+            const [w, d] = footprintSize(def, item.rotation);
+            const { bottom } = footprintCorners(item.gx, item.gy, w, d);
+            const width = Math.max(def.width, tap);
+            const height = Math.max(def.height, tap);
+            return <rect key={item.uid} data-tap={item.uid} x={bottom.x - width / 2} y={bottom.y - def.height / 2 - height / 2} width={width} height={height} rx={tap / 4} fill="transparent" aria-hidden="true" style={{ cursor: 'pointer' }} onClick={onTap} />;
+          })}
+
         {items.map((item) => {
           const def = getFurniture(item.furnitureId);
           if (!def) return null;
@@ -260,7 +276,7 @@ export default function RoomView({ layout, selectedUid, validSpots, onTileClick,
         )}
 
         {/* 반려 친구 (가구 위에 그린다) */}
-        {pets && pets.length > 0 && <PetLayer pets={pets} layout={layout} />}
+        {pets && pets.length > 0 && <PetLayer pets={pets} layout={layout} tap={tap} />}
 
         {/* 미리 보기 (반투명 가구) */}
         {ghost && <FurnitureGhost def={ghost.def} spot={ghost} suggested={ghost.suggested} />}

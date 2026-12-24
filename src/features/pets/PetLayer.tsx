@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import PetArt from './PetArt';
 import { startSpots, step, type PetDef, type Spot } from './pets';
-import { footprintCorners, TILE_H, VIEW_H, VIEW_W } from '../room/iso';
+import { footprintCorners, TILE_H, VIEW_W } from '../room/iso';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useReduceMotion } from '../../services/audio/reduceMotion';
@@ -13,38 +13,23 @@ const SIZE = 64; // 방 좌표에서 친구 그림 크기
 // 누르는 자리 크기 (방 그림 좌표). 방은 휴대폰에서 줄어 보이므로 그림보다 크게.
 // 방 그림판이 넓을수록 더 많이 줄어 보이므로 그만큼 키운다 (6×6 방(760)일 때 100)
 const HIT = Math.round((100 * VIEW_W) / 760);
-// 주소창이 있는 아이폰 사파리처럼 화면이 낮으면 방이 더 작아진다: 그때는 화면에서 46px 이 되게 더 키운다 (한 칸 반 남짓까지만)
-const HIT_PX = 46;
-const HIT_MAX = 230;
 const WALK_MS = 3200; // 몇 초마다 한 친구가 한 칸 걷는지
 
 // 방의 반려 친구들: 빈 칸을 천천히 돌아다니고, 누르면 폴짝 뛰며 하트를 보여준다.
 // 움직임 줄이기 설정이면 돌아다니지 않는다. 앱이 보이지 않을 때도 멈춘다.
-export default function PetLayer({ pets, layout }: { pets: PetDef[]; layout: RoomLayout }) {
+export default function PetLayer({ pets, layout, tap }: { pets: PetDef[]; layout: RoomLayout; tap?: number | null }) {
   const { t, tKey, locale } = useI18n();
   const { play, voiceOn } = useSound();
   const speakable = useCanSpeak(locale);
   const [spots, setSpots] = useState<Spot[]>(() => startSpots(layout, pets.length));
   const [hop, setHop] = useState<{ i: number; n: number } | null>(null);
-  const [hit, setHit] = useState(HIT);
-  const rootRef = useRef<SVGGElement>(null);
+  // 화면이 낮아 방이 더 작아지면 누르는 자리도 그만큼 키운다
+  const hit = Math.max(HIT, tap ?? 0);
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
 
   // 친구 수가 바뀌면(새 친구) 자리를 다시 정한다
   useEffect(() => setSpots(startSpots(layoutRef.current, pets.length)), [pets.length]);
-
-  // 방이 화면에서 얼마나 작아졌는지 보고 누르는 자리를 정한다
-  useEffect(() => {
-    const box = rootRef.current?.ownerSVGElement?.parentElement;
-    if (!box || typeof ResizeObserver === 'undefined') return;
-    const watch = new ResizeObserver(() => {
-      const scale = Math.min(box.clientWidth / VIEW_W, box.clientHeight / VIEW_H);
-      if (scale > 0) setHit(Math.min(HIT_MAX, Math.max(HIT, Math.ceil(HIT_PX / scale))));
-    });
-    watch.observe(box);
-    return () => watch.disconnect();
-  }, []);
 
   // 걷기
   const still = useReduceMotion();
@@ -72,7 +57,7 @@ export default function PetLayer({ pets, layout }: { pets: PetDef[]; layout: Roo
   };
 
   return (
-    <g ref={rootRef}>
+    <g>
       {pets.map((pet, i) => {
         const spot = spots[i];
         if (!spot) return null;
