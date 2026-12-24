@@ -15,6 +15,7 @@ import { GUIDE_OF } from '../../data/regions/guides';
 import type { LessonId, MathArea } from '../../types/math';
 import type { RegionId } from '../../types/resources';
 import type { BonusScreen } from '../../app/screens';
+import { BONUS_OF, bonusPlayed } from '../bonus/bonus';
 
 const AREA_KEY: Record<MathArea, TranslationKey> = {
   counting: 'math.areas.counting',
@@ -50,12 +51,11 @@ interface Props {
   onBack: () => void;
 }
 
-// 덤 놀이가 있는 마을: 반짝 세기는 세기를 배우는 처음 마을, 별 걸기는 밤하늘과 길이 재기의 달빛 숲,
-// 짝 찾아 10 만들기는 수업 '10 만들기'가 있는 햇살 들판
-const BONUS: Partial<Record<RegionId, { screen: BonusScreen; mark: string; title: TranslationKey; line: TranslationKey; tone: string; Art: () => JSX.Element }>> = {
-  acornVillage: { screen: 'quick', mark: 'data-quick-open', title: 'quick.title', line: 'quick.line', tone: 'bg-sky/60', Art: QuickDots },
-  moonlightForest: { screen: 'starLine', mark: 'data-star-open', title: 'starLine.title', line: 'starLine.line', tone: 'bg-lavender/70', Art: StarOnLine },
-  sunnyMeadow: { screen: 'tenPairs', mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70', Art: TenCards },
+// 덤 놀이 카드의 글과 그림 (어느 마을에 있는지와 기억 칸은 bonus.ts)
+const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; line: TranslationKey; tone: string; Art: () => JSX.Element }> = {
+  quick: { mark: 'data-quick-open', title: 'quick.title', line: 'quick.line', tone: 'bg-sky/60', Art: QuickDots },
+  starLine: { mark: 'data-star-open', title: 'starLine.title', line: 'starLine.line', tone: 'bg-lavender/70', Art: StarOnLine },
+  tenPairs: { mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70', Art: TenCards },
 };
 
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).
@@ -64,7 +64,8 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const region = getRegion(regionId);
-  const bonus = BONUS[regionId];
+  const bonusHere = BONUS_OF[regionId];
+  const bonus = bonusHere && { ...BONUS_CARD[bonusHere.screen], screen: bonusHere.screen, played: bonusPlayed(regionId) };
   const lessons = LESSONS.filter((l) => l.region === regionId);
   const done = lessons.filter((l) => game.completedLessons.includes(l.id)).length;
   // 이 마을 스티커: 모은 장수와 다음에 받을 스티커 (그림자만)
@@ -171,13 +172,25 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
             onClick={() => onBonus(bonus.screen)}
             className={`flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 py-2 pl-3 pr-4 text-left shadow-pop-sm transition-transform active:translate-y-1 ${bonus.tone}`}
           >
-            <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
+            <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
               <bonus.Art />
+              {/* 아직 끝까지 안 해 본 놀이: 그림 칸 위에 '새로' (스티커 도감과 같은 말). 글 옆에 두면 아주 큰 글씨에서 넘친다 */}
+              {!bonus.played && (
+                <span data-bonus-new="" className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-bark bg-sun px-1.5 text-sm font-bold leading-tight text-bark">
+                  {t('stickers.new')}
+                </span>
+              )}
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-semibold text-bark">{t('quick.extra')}</span>
               <span className="block text-xl font-bold leading-tight">{t(bonus.title)}</span>
               <span className="block text-sm font-semibold">{t(bonus.line)}</span>
+              {bonus.played && (
+                <span data-bonus-played="" className="mt-1 flex items-center gap-1 text-sm font-semibold">
+                  <Check size={16} strokeWidth={3} aria-hidden />
+                  {t('math.played')}
+                </span>
+              )}
             </span>
           </button>
           <SpeakButton text={t(bonus.title)} className="!h-14 !w-14" />

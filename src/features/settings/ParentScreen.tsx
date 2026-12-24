@@ -13,6 +13,7 @@ import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import WeekGlance from './WeekGlance';
 import { clearPlayTime } from './playTime';
+import { clearBonus } from '../bonus/bonus';
 import { levelSuggestion, practiceSuggestions, skippedLessons } from './practice';
 import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
@@ -33,6 +34,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
     dispatch({ type: 'reset' });
     roomDispatch({ type: 'reset' });
     clearPlayTime();
+    clearBonus();
     setStep('done');
   };
 

@@ -120,6 +120,8 @@ export function collectEnglishDraft(): EnglishLine[] {
   for (const key of ['tenPairs.title', 'tenPairs.intro', 'tenPairs.pick', 'tenPairs.empty', 'tenPairs.think', 'tenPairs.few', 'tenPairs.many', 'tenPairs.star', 'tenPairs.nextPair', 'tenPairs.boardDone', 'tenPairs.done', 'tenPairs.moreNext']) add(key, t(key), t(key));
   // 별 걸기: 말하는 친구의 말 (수는 화면에만)
   for (const key of ['starLine.title', 'starLine.intro', 'starLine.ask', 'starLine.exact', 'starLine.near', 'starLine.moreRight', 'starLine.moreLeft', 'starLine.here', 'starLine.done', 'starLine.moreNext']) add(key, t(key), t(key));
+  // 방: 새 보너스 놀이 알려 주기
+  add('say.room.bonus', t('say.room.bonus'), t('say.room.bonus'));
 
   const merged = new Map<string, Draft>();
   const aloudOrder: string[] = [];

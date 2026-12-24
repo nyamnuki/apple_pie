@@ -20,6 +20,14 @@ export function writeString(key: string, value: string): boolean {
   }
 }
 
+export function removeKey(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // 막힌 환경에서는 지울 것도 없다
+  }
+}
+
 // 이 브라우저에서 저장할 수 있는지 확인 (시험 삼아 썼다 지워 본다)
 export function isStorageAvailable(): boolean {
   const key = 'mathTown.__test__';
