@@ -53,9 +53,15 @@ describe('세는 수와 안내 문장', () => {
 
 describe('녹음을 받지 못했을 때', () => {
   const g = globalThis as unknown as Record<string, unknown>;
+  // 재생기는 하나만 만들어 계속 쓰므로 (clips.ts), 가짜 재생기도 한 번 만든 것이 그때그때의 기록에 적는다
+  let made = 0;
+  let played: string[] = [];
+  let fail: (nth: number) => string | null = () => null;
   const setup = (voices: { lang: string }[], broken: (nth: number) => string | null) => {
     const said: string[] = [];
-    const played: string[] = [];
+    const mine: string[] = [];
+    played = mine;
+    fail = broken;
     g.window = { speechSynthesis: { speaking: false, cancel: () => {}, speak: (u: { text: string }) => said.push(u.text), getVoices: () => voices } };
     g.SpeechSynthesisUtterance = class {
       constructor(public text: string) {}
@@ -63,10 +69,13 @@ describe('녹음을 받지 못했을 때', () => {
     g.Audio = class {
       onended?: () => void;
       onerror?: () => void;
-      constructor(private url: string) {}
+      src = '';
+      constructor() {
+        made++;
+      }
       play() {
-        const nth = played.push(this.url);
-        const name = broken(nth);
+        const nth = played.push(this.src);
+        const name = fail(nth);
         if (name === null) {
           queueMicrotask(() => this.onended?.());
           return Promise.resolve();
@@ -76,7 +85,7 @@ describe('녹음을 받지 못했을 때', () => {
       }
       pause() {}
     };
-    return { said, played };
+    return { said, played: mine };
   };
   const settle = () => new Promise((r) => setTimeout(r, 0));
   afterEach(() => {
@@ -110,6 +119,16 @@ describe('녹음을 받지 못했을 때', () => {
     speak(['맞아요!', '별 걸기'], 'ko');
     await settle();
     expect(blocked.said).toEqual([]);
+  });
+
+  it('여러 문장도 재생기 하나로 차례로 튼다 (아이폰은 새로 만든 재생기의 소리를 막는다)', async () => {
+    const { played: urls } = setup([], () => null);
+    speak(['맞아요!', '별 걸기'], 'ko');
+    await settle();
+    speak('저울 맞추기', 'ko');
+    await settle();
+    expect(urls).toEqual(['맞아요!', '별 걸기', '저울 맞추기'].map((x) => clipUrl(x, 'ko')));
+    expect(made).toBe(1);
   });
 });
 

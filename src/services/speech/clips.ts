@@ -40,6 +40,15 @@ export const hasClips = (locale: Locale) => Object.keys(MANIFEST[locale] ?? {}).
 // onFail: 파일을 받지 못했을 때 (인터넷이 끊겼거나). 대신 읽었으면 true (남은 줄은 비운다), 아니면 다음 녹음으로 넘어간다
 type Queued = { url: string; rate: number; onFail?: () => boolean };
 let current: HTMLAudioElement | null = null;
+// 재생기는 하나만 만들어 계속 쓴다: 아이폰 사파리는 손가락으로 누른 순간에 튼 재생기만 그 뒤에도 소리를 허락한다.
+// 문장마다 새로 만들면 이어지는 둘째 문장이나 잠시 뒤에 나오는 말이 막혀 조용해진다.
+let player: HTMLAudioElement | null = null;
+const thePlayer = () => (player ??= new Audio());
+// 처음 화면을 누른 순간에 부른다: 재생기를 미리 깨워 둔다 (소리는 나지 않는다)
+export function wakePlayer() {
+  if (player || typeof Audio === 'undefined') return;
+  thePlayer().load?.();
+}
 let queue: Queued[] = [];
 let token = 0;
 let onIdle: (() => void) | null = null;
@@ -52,9 +61,7 @@ function playNext(my: number) {
     onIdle?.();
     return;
   }
-  const audio = new Audio(next.url);
-  audio.playbackRate = next.rate;
-  (audio as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
+  const audio = thePlayer();
   current = audio;
   // onerror 와 play() 거절이 함께 와도 한 번만 넘어간다
   let settled = false;
@@ -66,6 +73,11 @@ function playNext(my: number) {
   };
   audio.onended = () => settle(false);
   audio.onerror = () => settle(true);
+  audio.src = next.url;
+  // src 를 바꾸면 빠르기가 defaultPlaybackRate 로 돌아가므로 둘 다, src 다음에
+  audio.defaultPlaybackRate = next.rate;
+  audio.playbackRate = next.rate;
+  (audio as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
   // 자동 재생이 막힌 것은 파일 탓이 아니므로 그냥 다음으로
   audio.play().catch((e: unknown) => settle((e as { name?: string } | undefined)?.name === 'NotSupportedError'));
 }
