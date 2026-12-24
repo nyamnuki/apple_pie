@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { OUTFITS_SEEN_KEY, SEEN_KEY, markOutfitsSeen, markStickersSeen, unseenOutfits, unseenStickers } from './newStickers';
+import { OUTFITS_SEEN_KEY, SEEN_KEY, forgetSeen, markOutfitsSeen, markStickersSeen, unseenOutfits, unseenStickers } from './newStickers';
 
 describe('새로 받은 스티커', () => {
   beforeEach(() => localStorage.clear());
@@ -29,6 +29,15 @@ describe('새로 받은 스티커', () => {
     markStickersSeen(['a', 'b']);
     expect(unseenStickers(['a'])).toEqual([]);
     expect(unseenStickers(['a', 'b'])).toEqual(['b']);
+  });
+
+  it('백업에서 되살린 스티커와 옷은 다 본 것으로 시작하고, 그 뒤 받은 것만 새로', () => {
+    unseenStickers([]); // 새 기기에서 먼저 열어 본 뒤
+    unseenOutfits([]);
+    forgetSeen();
+    expect(unseenStickers(['a', 'b'])).toEqual([]);
+    expect(unseenOutfits(['x'])).toEqual([]);
+    expect(unseenStickers(['a', 'b', 'c'])).toEqual(['c']);
   });
 
   it('망가진 칸은 처음처럼', () => {

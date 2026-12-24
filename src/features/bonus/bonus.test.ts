@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { BONUS_OF, bonusPlayed, bonusStage, clearBonus, freshBonusRegions } from './bonus';
+import { BONUS_OF, bonusFromBackup, bonusPlayed, bonusStage, bonusStages, clearBonus, freshBonusRegions, restoreBonus } from './bonus';
 import { QUICK_KEY, writeStage as writeQuick } from '../quick/quick';
 import { TEN_PAIRS_KEY, writeStage as writeTen } from '../tenPairs/tenPairs';
 import { NUMBER_BOARD_KEY, writeStage as writeBoard } from '../numberBoard/numberBoard';
@@ -59,5 +59,26 @@ describe('보너스 놀이', () => {
     clearBonus();
     expect(freshBonusRegions()).toHaveLength(7);
     expect(localStorage.getItem('mathTown.save')).toBe('keep');
+  });
+
+  it('백업 파일에 단계를 담고, 다른 기기에서 그대로 되살린다', () => {
+    writeQuick(2);
+    writeStar(0);
+    const file = JSON.stringify({ app: 'math-town', bonus: bonusStages() });
+    expect(JSON.parse(file).bonus).toEqual({ acornVillage: 2, moonlightForest: 0 });
+    store.clear();
+    writeBalance(1); // 새 기기에서 잠깐 해 본 것은 파일의 기록으로 바뀐다
+    restoreBonus(bonusFromBackup(file));
+    expect(bonusStages()).toEqual({ acornVillage: 2, moonlightForest: 0 });
+  });
+
+  it('단계가 없는 옛 백업이면 이 기기의 단계를 그대로 두고, 이상한 값은 버린다', () => {
+    writeQuick(1);
+    for (const old of ['{"game":{}}', 'oops', 'null', '{"bonus":[1]}', '{"bonus":3}']) {
+      expect(bonusFromBackup(old), old).toBeNull();
+      restoreBonus(bonusFromBackup(old));
+    }
+    expect(bonusStages()).toEqual({ acornVillage: 1 });
+    expect(bonusFromBackup('{"bonus":{"acornVillage":-1,"crystalCave":1.5,"windyHill":"2","rainbowLake":99,"nowhere":1,"appleOrchard":1}}')).toEqual({ appleOrchard: 1 });
   });
 });

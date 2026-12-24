@@ -1,4 +1,4 @@
-import { LESSONS } from '../../data/math/lessons';
+import { LESSONS, getLesson } from '../../data/math/lessons';
 import { isRegionOpen } from '../../utils/regions';
 import type { LessonStats } from '../../app/gameState';
 import type { LessonId, MathArea } from '../../types/math';
@@ -21,6 +21,14 @@ export const SKILL_GROUPS = [
 
 export type SkillId = (typeof SKILL_GROUPS)[number]['id'];
 export type SkillStatus = 'done' | 'practicing' | 'later';
+
+// 화면 밖에서 같이 해 볼 것 (문구: parent.home). 놀이가 든 묶음마다 하나, 짝수와 홀수는 길이와 달라 따로 둔다
+export type HomeTip = SkillId | 'evenOdd';
+export function homeTipOf(id: LessonId): HomeTip | null {
+  const area = getLesson(id).area;
+  if (area === 'evenOdd') return 'evenOdd';
+  return SKILL_GROUPS.find((g) => (g.areas as readonly MathArea[]).includes(area))?.id ?? null;
+}
 
 export function skillMap(completed: readonly LessonId[], stats: Partial<Record<LessonId, LessonStats>>): { id: SkillId; status: SkillStatus }[] {
   return SKILL_GROUPS.map((group) => {
