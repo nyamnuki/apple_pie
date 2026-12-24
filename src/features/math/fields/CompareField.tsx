@@ -12,6 +12,8 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   // 물건이 5개 넘으면 조금 작게, 두 그릇을 위아래로 (나란히 두면 한 줄에 하나씩만 들어가 답 버튼이 화면 밖으로 밀린다)
   const compact = Math.max(scene.a, scene.b) > 4;
   const tight = useTight(); // 낮은 놀이판: 두 그릇이 한눈에 들어오게
+  // 가장 낮은 세로 화면 (아이폰 SE 의 사파리): 9개까지는 두 그릇을 나란히, 셋씩 세 줄로. 위아래로 놓으면 마지막 줄이 가려진다
+  const beside = tight && compact && Math.max(scene.a, scene.b) <= 9;
   const pairsNeeded = Math.min(scene.a, scene.b);
   const { picked, pick, finished } = useSequence({ steps: pairsNeeded, mode, demoOrder: range(pairsNeeded), onDone });
   const pairs = picked.length;
@@ -20,7 +22,7 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   const showLeftover = finished && mode !== 'static';
 
   const bowl = (item: MathItemId, count: number) => (
-    <div className={`relative flex flex-1 flex-wrap content-start justify-center rounded-3xl bg-wheat/70 ${tight ? 'gap-1.5 p-2' : 'gap-2 p-3'} ${compact ? 'min-h-[64px]' : 'min-h-[96px]'}`}>
+    <div className={`relative flex flex-1 flex-wrap content-start justify-center rounded-3xl bg-wheat/70 ${tight ? 'gap-1.5 p-2' : 'gap-2 p-3'} ${compact ? 'min-h-[64px]' : 'min-h-[96px]'} ${beside ? '[@media(min-height:501px)_and_(max-height:600px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:600px)]:!p-1' : ''}`}>
       {range(count - pairs).map((i) => (
         <ItemToken compact={compact} tight={tight} key={i} item={item} onClick={makePair} label={t('math.a11y.pairItem')} />
       ))}
@@ -33,7 +35,7 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   return (
     <div className="flex w-full max-w-lg flex-col items-center gap-4">
       {/* 물건이 많으면 두 그릇을 위아래로 놓아 한 줄에 더 많이 들어가게 한다 */}
-      <div className={`flex w-full gap-3 ${compact ? 'flex-col' : ''}`}>
+      <div className={`flex w-full gap-3 ${compact ? 'flex-col' : ''} ${beside ? '[@media(min-height:501px)_and_(max-height:600px)]:!flex-row [@media(min-height:501px)_and_(max-height:600px)]:!gap-1' : ''}`}>
         {bowl(scene.itemA, scene.a)}
         {bowl(scene.itemB, scene.b)}
       </div>
