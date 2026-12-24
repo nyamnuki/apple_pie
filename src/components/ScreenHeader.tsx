@@ -18,10 +18,10 @@ export default function ScreenHeader({ title, onBack, right, look }: { title: st
     titleRef.current?.focus({ preventScroll: true });
   }, []);
   return (
-    <div className="shrink-0 pb-3 [@media(max-height:700px)]:pb-2">
+    <div className="shrink-0 pb-3 [@media(max-height:700px)]:pb-2 [@media(max-height:335px)]:!pb-0.5">
       <header className="flex items-center gap-3">
         {onBack && (
-          <BigButton variant={look === 'pixel' ? 'pixelCream' : 'soft'} size="icon" onClick={onBack} aria-label={t('a11y.goBack')}>
+          <BigButton variant={look === 'pixel' ? 'pixelCream' : 'soft'} size="icon" className="[@media(max-height:335px)]:!h-12 [@media(max-height:335px)]:!w-12" onClick={onBack} aria-label={t('a11y.goBack')}>
             <ArrowLeft size={28} strokeWidth={3} aria-hidden />
           </BigButton>
         )}

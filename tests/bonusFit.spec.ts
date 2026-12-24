@@ -59,6 +59,14 @@ for (const game of GAMES) {
       expect(await issues(page, game.field)).toEqual([]);
     });
 
+  // 옆으로 돌린 아이폰 SE 의 사파리
+  test(`가장 낮은 화면 667x331: ${game.id}`, async ({ page, context }) => {
+    await page.setViewportSize({ width: 667, height: 331 });
+    await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+    await open(page, game, {});
+    expect(await issues(page, game.field)).toEqual([]);
+  });
+
   test(`왼손 모드면 가로 화면에서 놀이판이 오른쪽: ${game.id}`, async ({ page, context }) => {
     await page.setViewportSize({ width: 844, height: 390 });
     await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });

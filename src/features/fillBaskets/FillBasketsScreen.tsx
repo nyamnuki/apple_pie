@@ -183,7 +183,7 @@ function Round({ round, index, onBack, onNext }: { round: BasketRound; index: nu
                 {!round.share && stepper('groups')}
                 {stepper('size')}
               </div>
-              <BigButton variant="apricot" className="w-full [@media(max-height:700px)]:!min-h-[52px]" data-fill-check="" onClick={check}>
+              <BigButton variant="apricot" className="w-full [@media(min-height:336px)_and_(max-height:700px)]:!min-h-[52px] [@media(max-height:335px)]:!min-h-[48px]" data-fill-check="" onClick={check}>
                 {t('fillBaskets.check')}
               </BigButton>
             </div>
