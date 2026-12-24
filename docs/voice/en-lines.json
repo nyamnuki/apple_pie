@@ -6427,5 +6427,14 @@
   ],
   "display": "Next time the line will be a little trickier.",
   "text": "Next time the line will be a little trickier."
+ },
+ {
+  "no": 714,
+  "file": "714.mp3",
+  "keys": [
+   "say.room.bonus"
+  ],
+  "display": "There is a new bonus game. Look at the bottom of the game list!",
+  "text": "There is a new bonus game. Look at the bottom of the game list!"
  }
 ]

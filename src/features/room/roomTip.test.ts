@@ -37,6 +37,14 @@ describe('roomTip', () => {
     expect(keys).toEqual(['room.tips.cozy1', 'room.tips.cozy2', 'room.tips.cozy3', 'room.tips.cozy1']);
   });
 
+  it('안 해 본 보너스 놀이는 다정한 말 차례에서 두 번에 한 번, 열린 마을 것만', () => {
+    const at = (n: number, fresh: Parameters<typeof roomTip>[3]) => roomTip(game({ completedLessons: ['counting1'], lessonStats: stats(n) }), DEFAULT_LAYOUT, new Date('2026-10-26T12:00:00Z'), fresh);
+    expect(at(2, ['acornVillage', 'sunnyMeadow'])).toEqual({ key: 'room.tips.bonus', regionKey: 'regions.acornVillage' });
+    expect(at(1, ['acornVillage']).key).toBe('room.tips.cozy2');
+    expect(at(2, ['sunnyMeadow']).key).toBe('room.tips.cozy3'); // 아직 안 열린 마을
+    expect(at(2, []).key).toBe('room.tips.cozy3');
+  });
+
   it('방 메뉴 수: 놓지 않은 가구 수와, 재료로 새로 만들 수 있는 가구 수', () => {
     expect(unplacedCount(createInitialGameState(), DEFAULT_LAYOUT)).toBe(0);
     const g = game({ completedLessons: ['counting1'], furniture: { ...createInitialGameState().furniture, toyChest: 2 } });

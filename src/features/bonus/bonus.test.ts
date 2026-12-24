@@ -1,0 +1,38 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+
+const store = new Map<string, string>();
+(globalThis as unknown as { localStorage: Pick<Storage, 'getItem' | 'setItem' | 'clear' | 'removeItem'> }).localStorage = {
+  getItem: (k) => store.get(k) ?? null,
+  setItem: (k, v) => void store.set(k, String(v)),
+  removeItem: (k) => void store.delete(k),
+  clear: () => store.clear(),
+};
+
+import { BONUS_OF, bonusPlayed, clearBonus, freshBonusRegions } from './bonus';
+import { QUICK_KEY, writeStage as writeQuick } from '../quick/quick';
+import { TEN_PAIRS_KEY, writeStage as writeTen } from '../tenPairs/tenPairs';
+import { STAR_LINE_KEY, writeStage as writeStar } from '../starLine/starLine';
+
+describe('보너스 놀이', () => {
+  beforeEach(() => store.clear());
+
+  it('기억 칸 이름이 놀이마다 쓰는 이름과 같다', () => {
+    expect(BONUS_OF.acornVillage?.key).toBe(QUICK_KEY);
+    expect(BONUS_OF.sunnyMeadow?.key).toBe(TEN_PAIRS_KEY);
+    expect(BONUS_OF.moonlightForest?.key).toBe(STAR_LINE_KEY);
+  });
+
+  it('끝까지 한 번 하면 해 본 놀이가 되고, 지우면 다시 처음으로', () => {
+    expect(freshBonusRegions()).toEqual(['acornVillage', 'moonlightForest', 'sunnyMeadow']);
+    writeStar(0);
+    expect(bonusPlayed('moonlightForest')).toBe(true);
+    expect(bonusPlayed('windyHill')).toBe(false); // 보너스가 없는 마을
+    writeQuick(1);
+    writeTen(2);
+    expect(freshBonusRegions()).toEqual([]);
+    localStorage.setItem('mathTown.save', 'keep');
+    clearBonus();
+    expect(freshBonusRegions()).toHaveLength(3);
+    expect(localStorage.getItem('mathTown.save')).toBe('keep');
+  });
+});

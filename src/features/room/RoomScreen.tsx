@@ -8,6 +8,7 @@ import { useRoom } from './RoomProvider';
 import GuideBubble from '../../components/GuideBubble';
 import { useGame } from '../../app/GameProvider';
 import { newCraftableCount, roomTip, unplacedCount } from './roomTip';
+import { freshBonusRegions } from '../bonus/bonus';
 import { roomQuiz, type RoomQuiz } from './roomQuiz';
 import { saveRoomPhoto } from '../photo/roomPhoto';
 import ChoiceButtons from '../math/components/ChoiceButtons';
@@ -45,7 +46,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   const { t, tKey, locale, formatNumber } = useI18n();
   const { layout } = useRoom();
   const { game } = useGame();
-  const tip = roomTip(game, layout);
+  const tip = roomTip(game, layout, new Date(), freshBonusRegions());
   // 도감에서 아직 못 본 새 스티커 수 (도감 단추에 작은 수 표시)
   const freshStickers = useMemo(() => unseenStickers(game.stickers).length, [game.stickers]);
   // 루루 옷장(도감 안)에서 아직 못 본 새 옷 수도 같은 단추에 더한다 (보상 화면에서 '새 옷'을 듣고 어디로 갈지 알게)
@@ -113,7 +114,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   const basketDone = basketDoneToday();
   const counting = Boolean(quiz && (quiz.solved || quiz.tried.length > 0)); // 한 번 답하면 같이 세어 본다
   // 소리로 읽을 글: 가구·마을 이름이 들어가는 안내는 이름을 뺀 짧은 문장 (녹음된 목소리로 읽기 위해)
-  const SAY_TIP: Record<string, string> = { 'room.tips.newRegion': 'say.room.newRegion', 'room.tips.place': 'say.room.place', 'room.tips.canCraft': 'say.room.canCraft' };
+  const SAY_TIP: Record<string, string> = { 'room.tips.newRegion': 'say.room.newRegion', 'room.tips.place': 'say.room.place', 'room.tips.canCraft': 'say.room.canCraft', 'room.tips.bonus': 'say.room.bonus' };
   const tipText = t(tip.key, { name: tip.nameKey ? tKey(tip.nameKey) : '', region: tip.regionKey ? tKey(tip.regionKey) : '' });
   const tipSay = SAY_TIP[tip.key] ? t(SAY_TIP[tip.key] as 'say.room.place') : tipText;
   return (
@@ -143,7 +144,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             daily="room"
             text={note ? t(note) : tipText}
             say={[note ? t(note) : tipSay]}
-            expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key === 'room.tips.welcomeBack' || tip.key.startsWith('room.tips.cozy') ? 'happy' : 'cheer'}
+            expression={note === 'room.photoFailed' ? 'cheer' : note ? 'happy' : tip.key === 'room.tips.firstGame' || tip.key === 'room.tips.welcomeBack' || tip.key.startsWith('room.tips.cozy') || tip.key === 'room.tips.bonus' ? 'happy' : 'cheer'}
           />
         )}
       </div>

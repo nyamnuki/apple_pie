@@ -2,6 +2,7 @@ import { FURNITURE } from '../../data/furniture/furniture';
 import { REGIONS } from '../../data/regions/regions';
 import { canAfford, lockedRegionOf } from '../../utils/bundles';
 import { isRegionOpen, regionProgress } from '../../utils/regions';
+import type { RegionId } from '../../types/resources';
 import type { GameState } from '../../app/gameState';
 import type { RoomLayout } from '../../types/furniture';
 import type { TranslationKey } from '../../i18n';
@@ -12,7 +13,7 @@ export type RoomTip = { key: TranslationKey; nameKey?: TranslationKey; regionKey
 
 const COZY: TranslationKey[] = ['room.tips.cozy1', 'room.tips.cozy2', 'room.tips.cozy3'];
 
-export function roomTip(game: GameState, layout: RoomLayout, now = new Date()): RoomTip {
+export function roomTip(game: GameState, layout: RoomLayout, now = new Date(), freshBonus: readonly RegionId[] = []): RoomTip {
   // 1) 아직 놀이를 하나도 안 했다
   if (game.completedLessons.length === 0) return { key: 'room.tips.firstGame' };
 
@@ -31,8 +32,11 @@ export function roomTip(game: GameState, layout: RoomLayout, now = new Date()): 
   const craftable = craftableNow(game).sort((a, b) => (game.furniture[a.id] ?? 0) - (game.furniture[b.id] ?? 0))[0];
   if (craftable) return { key: 'room.tips.canCraft', nameKey: craftable.nameKey };
 
-  // 5) 그 밖에: 놀이 횟수에 따라 돌아가며 다정한 말
+  // 5) 그 밖에: 놀이 횟수에 따라 돌아가며 다정한 말.
+  //    열린 마을에 아직 안 해 본 보너스 놀이가 있으면 두 번에 한 번은 알려 준다 (늘 조르지는 않게)
   const plays = Object.values(game.lessonStats).reduce((n, s) => n + (s?.plays ?? 0), 0);
+  const bonus = REGIONS.find((r) => freshBonus.includes(r.id) && isRegionOpen(r.id, game.completedLessons, game.startRegion));
+  if (bonus && plays % 2 === 0) return { key: 'room.tips.bonus', regionKey: bonus.nameKey };
   return { key: COZY[plays % COZY.length] };
 }
 
