@@ -113,12 +113,12 @@ function Round({ n, line, index, onBack, onNext }: { n: number; line: StarStage;
   return (
     <AppShell background={SKY} fit>
       <ScreenHeader title={t('starLine.title')} onBack={onBack} />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls'] [@media(max-height:700px)]:gap-2">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
         <p data-star-progress={index + 1} className="text-lg font-semibold leading-tight text-bark [grid-area:from]">
           {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(ROUNDS) })}
         </p>
         <div className="[grid-area:guide]">
-          <GuideBubble compact speaker="momo" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
+          <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
         </div>
         <section className="flex min-h-[200px] flex-1 flex-col items-center overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 pt-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           {/* 찾을 수 */}
@@ -140,13 +140,13 @@ function Round({ n, line, index, onBack, onNext }: { n: number; line: StarStage;
             </BigButton>
           ) : (
             <div className="flex gap-3">
-              <BigButton variant="sky" className="!px-4" aria-label={t('starLine.a11y.left')} onClick={() => nudge(-1)}>
+              <BigButton variant="sky" className="!px-2 min-w-[56px]" aria-label={t('starLine.a11y.left')} onClick={() => nudge(-1)}>
                 <ArrowLeft size={28} strokeWidth={3} aria-hidden />
               </BigButton>
-              <BigButton size="lg" className="min-w-0 flex-1 !px-3" disabled={pos === null} data-star-hang="" onClick={hang}>
+              <BigButton size="lg" className="min-w-0 flex-1 !px-2 !text-[min(1.5rem,6.5vw)]" disabled={pos === null} data-star-hang="" onClick={hang}>
                 {t('starLine.hang')}
               </BigButton>
-              <BigButton variant="sky" className="!px-4" aria-label={t('starLine.a11y.right')} onClick={() => nudge(1)}>
+              <BigButton variant="sky" className="!px-2 min-w-[56px]" aria-label={t('starLine.a11y.right')} onClick={() => nudge(1)}>
                 <ArrowRight size={28} strokeWidth={3} aria-hidden />
               </BigButton>
             </div>
@@ -216,7 +216,7 @@ function Line({ max, shown, mark = null, children }: { max: number; shown: { n: 
         return (
           <span key={x.n} data-star-tick={x.n} className="absolute top-[58%] -translate-x-1/2" style={{ left: `${(x.n / max) * 100}%` }}>
             <span className={`mx-auto block w-[3px] -translate-y-1/2 rounded-full bg-bark ${x.label ? 'h-5' : 'h-3 opacity-60'}`} />
-            {x.label && !crowded && <span className={`absolute left-1/2 top-3 -translate-x-1/2 font-bold leading-none ${x.n === mark ? 'text-2xl text-bark' : 'text-lg text-bark'}`}>{formatNumber(x.n)}</span>}
+            {x.label && !crowded && <span className={`absolute left-1/2 top-3 -translate-x-1/2 font-bold leading-none ${x.n === mark ? 'text-[min(1.5rem,27px)] text-bark' : 'text-[min(1.125rem,20px)] text-bark'}`}>{formatNumber(x.n)}</span>}
           </span>
         );
       })}

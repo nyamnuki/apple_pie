@@ -114,7 +114,7 @@ function Question({ lesson, index, total, onBack, onNext }: { lesson: MathLesson
   return (
     <AppShell background="bg-gradient-to-b from-petal/50 via-cream to-wheat" fit>
       <ScreenHeader title={t('basket.title')} onBack={onBack} />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:[grid-template-areas:'field_from'_'field_guide'_'field_controls']">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split">
         <div className="flex flex-wrap items-center gap-2 [grid-area:from]">
           <p data-basket-progress={index + 1} className="text-lg font-semibold text-wood">
             {t('basket.progress', { n: formatNumber(index + 1), total: formatNumber(total) })}
@@ -127,7 +127,7 @@ function Question({ lesson, index, total, onBack, onNext }: { lesson: MathLesson
           )}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble compact speaker="lulu" expression={attempt.solved ? 'happy' : attempt.level > 0 ? 'cheer' : 'thinking'} text={text} say={say} />
+          <GuideBubble inPlay compact speaker="lulu" expression={attempt.solved ? 'happy' : attempt.level > 0 ? 'cheer' : 'thinking'} text={text} say={say} />
         </div>
         <section className="flex min-h-[160px] items-center justify-center overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <SceneField scene={lesson.apply} mode={applyMode(attempt)} selfCount={!attempt.solved && attempt.level < 2} onDone={!attempt.solved && attempt.level >= 2 ? () => act({ type: 'helpDone' }) : undefined} />

@@ -427,3 +427,20 @@ html[data-easy-read]:not([lang='ko']) button {
     background-size: 220px 200px, 420px 150px, 240px 240px;
   }
 }
+
+/* 높이가 낮은 가로 화면의 문제 풀기 화면(보너스 놀이·오늘의 문제·바구니·짧은 확인): 왼쪽에 놀이판, 오른쪽에 안내와 보기.
+   왼손 모드면 놀이판이 오른쪽 (수업 화면 LessonScreen 과 같게) */
+@media (max-height: 500px) {
+  .play-split {
+    grid-template-areas:
+      'field from'
+      'field guide'
+      'field controls';
+  }
+  html[data-left-hand] .play-split {
+    grid-template-areas:
+      'from field'
+      'guide field'
+      'controls field';
+  }
+}
