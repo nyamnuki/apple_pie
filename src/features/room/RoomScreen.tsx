@@ -129,8 +129,9 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
         }
       />
 
-      {/* 루루가 지금 하면 좋은 것을 알려 준다 (높이가 낮은 가로 화면에서는 자리가 없어 숨김) */}
-      <div className="mb-2 [@media(max-height:500px)]:hidden">
+      {/* 루루가 지금 하면 좋은 것을 알려 준다 (높이가 낮은 가로 화면에서는 자리가 없어 숨김).
+          주소창이 있는 아이폰 SE(375×553)처럼 아주 낮은 세로 화면에서는 메뉴 여섯 개가 다 보이는 게 먼저라, 질문·사진 알림 때와 오늘의 놀이 단추가 없을 때만 보인다 (말은 그대로 들린다) */}
+      <div className={`mb-2 ${quiz || note || !(today && onToday) ? '[@media(max-height:500px)]:hidden' : '[@media(max-height:600px)]:hidden'}`}>
         {quiz ? (
           <GuideBubble
             compact
@@ -150,7 +151,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row">
-        <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[150px]">
+        <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
           {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
           <ZoomableRoom className="min-h-0 w-full flex-1">
             <div ref={roomRef} className="h-full w-full">
@@ -191,7 +192,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             </BigButton>
           </div>
         ) : (
-          <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:!p-0.5 [@media(max-height:500px)]:[justify-content:safe_center]">
+          <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:!gap-1.5 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:!p-0.5 [@media(max-height:500px)]:[justify-content:safe_center]">
             {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}

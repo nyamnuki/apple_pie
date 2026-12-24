@@ -10,7 +10,7 @@ test.beforeEach(async ({ context }) => {
   await context.addInitScript((s) => localStorage.setItem('mathTown.settings', JSON.stringify(s)), QUIET);
 });
 
-for (const [locale, width, height] of [['ko', 390, 664], ['en', 390, 664], ['ko', 750, 340], ['en', 750, 340]] as const)
+for (const [locale, width, height] of [['ko', 390, 664], ['en', 390, 664], ['ko', 375, 553], ['en', 375, 553], ['ko', 750, 340], ['en', 750, 340]] as const)
   test(`아이폰 사파리 크기에서 내 방 메뉴 여섯 개가 밀지 않아도 다 보인다 ${locale} ${width}×${height}`, async ({ page, context }) => {
     await page.setViewportSize({ width, height });
     await seed(context, { save: makeSave({ completedLessons: ALL }), locale });
@@ -19,11 +19,11 @@ for (const [locale, width, height] of [['ko', 390, 664], ['en', 390, 664], ['ko'
     const menu = page.locator('nav.grid button');
     await expect(menu).toHaveCount(6);
     for (const box of await menu.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))) {
-      expect(box.bottom).toBeLessThanOrEqual(height);
+      expect(box.bottom, `메뉴 아래 끝 / ${height}`).toBeLessThanOrEqual(height);
       expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(63.5);
     }
     // 방도 너무 작아지지 않는다
-    expect((await page.locator('main section').first().boundingBox())!.height).toBeGreaterThanOrEqual(149);
+    expect((await page.locator('main section').first().boundingBox())!.height).toBeGreaterThanOrEqual(height === 553 ? 109 : 149);
   });
 
 // 빼기는 안내가 길어 놀이판이 가장 좁다

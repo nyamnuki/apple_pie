@@ -35,7 +35,7 @@ export default function TodayButton({ pick, onPlay, className = '' }: { pick: To
         type="button"
         onClick={onPlay}
         aria-label={aria}
-        className="flex min-h-[76px] [@media(min-height:501px)_and_(max-height:700px)]:min-h-[68px] [@media(min-height:501px)_and_(max-height:700px)]:py-1 [@media(max-height:400px)]:min-h-[64px] [@media(max-height:400px)]:py-0.5 min-w-0 flex-1 items-center gap-3 rounded-3xl bg-sage py-2 pl-3 pr-4 text-left text-bark shadow-pop transition-transform duration-100 active:translate-y-1 active:shadow-pop-sm"
+        className="flex min-h-[76px] [@media(min-height:501px)_and_(max-height:700px)]:min-h-[68px] [@media(min-height:501px)_and_(max-height:700px)]:py-1 [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[64px] [@media(max-height:400px)]:min-h-[64px] [@media(max-height:400px)]:py-0.5 min-w-0 flex-1 items-center gap-3 rounded-3xl bg-sage py-2 pl-3 pr-4 text-left text-bark shadow-pop transition-transform duration-100 active:translate-y-1 active:shadow-pop-sm"
       >
         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
           <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={42} />
