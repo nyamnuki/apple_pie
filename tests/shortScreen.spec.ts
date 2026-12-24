@@ -42,3 +42,26 @@ for (const [width, height, board] of [[390, 664, 230], [375, 553, 155]] as const
     expect(box.y + box.height).toBeLessThanOrEqual(height);
     expect((await page.locator('[data-play-board]').boundingBox())!.height).toBeGreaterThanOrEqual(board);
   });
+
+// 만져 보기: 눌러야 할 물건이 놀이판 아래로 숨으면 아이가 밀어 볼 줄 몰라 막힌다
+for (const [id, title, label] of [['addition1', '더하기', '이것 더하기'], ['comparing1', '어느 쪽이 더 많을까?', '짝 짓기']] as const)
+  test(`아이폰 사파리 크기에서 누를 물건이 모두 놀이판 안에 보인다: ${title}`, async ({ page, context }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await seed(context, { save: makeSave({ completedLessons: ALL.filter((x) => x !== id) }), locale: 'ko' });
+    await page.goto('/');
+    await startApp(page);
+    await page.getByRole('button', { name: '놀이하기', exact: true }).click();
+    await goToRegion(page, /^도토리 마을/);
+    await page.getByRole('button', { name: title }).first().click();
+    await page.getByRole('button', { name: '다음', exact: true }).click();
+    const items = page.getByRole('button', { name: label });
+    await expect(items.first()).toBeVisible();
+    const board = (await page.locator('[data-play-board]').boundingBox())!;
+    for (const box of await items.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))) {
+      expect(box.top).toBeGreaterThanOrEqual(board.y - 1);
+      expect(box.bottom).toBeLessThanOrEqual(board.y + board.height + 1);
+    }
+    // 끝까지 옮기면 다음으로 갈 수 있다
+    while (await items.count()) await items.first().click();
+    await expect(page.getByRole('button', { name: '다음', exact: true })).toBeEnabled();
+  });
