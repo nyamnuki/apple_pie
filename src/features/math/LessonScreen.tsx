@@ -86,8 +86,8 @@ interface Props {
   onComplete?: () => void; // 끝까지 했을 때 (천하제일 수학대회 무대: 그 마을 메달)
 }
 
-// 가장 작은 아이폰의 사파리 (375×553): '다음'만 있는 단계에서는 식을 단추 옆에 두어 놀이판을 한 줄 더 크게
-const EQUATION_BESIDE = '[@media(min-height:501px)_and_(max-height:600px)]:flex-row [@media(min-height:501px)_and_(max-height:600px)]:items-center [@media(min-height:501px)_and_(max-height:600px)]:[&>p]:shrink-0';
+// 가장 작은 아이폰의 사파리 (375×553)와 옆으로 돌린 폰: '다음'만 있는 단계에서는 식을 단추 옆에 두어 놀이판을 한 줄 더 크게
+const EQUATION_BESIDE = '[@media(max-height:400px)]:flex-row [@media(max-height:400px)]:items-center [@media(max-height:400px)]:[&>p]:shrink-0 [@media(min-height:501px)_and_(max-height:600px)]:flex-row [@media(min-height:501px)_and_(max-height:600px)]:items-center [@media(min-height:501px)_and_(max-height:600px)]:[&>p]:shrink-0';
 
 export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
   const { t, tKey, formatNumber } = useI18n();
@@ -319,7 +319,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           : undefined;
 
   const nextButton = (enabled: boolean) => (
-    <BigButton size="lg" className="w-full" disabled={!enabled} onClick={() => dispatch({ type: 'next' })}>
+    <BigButton size="lg" className="w-full [@media(max-height:400px)]:!min-h-[56px] [@media(max-height:400px)]:!py-1" disabled={!enabled} onClick={() => dispatch({ type: 'next' })}>
       {t('math.next')}
       <ArrowRight size={28} strokeWidth={3} aria-hidden />
     </BigButton>
@@ -394,8 +394,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
         // 낮은 세로 화면(주소창이 있는 아이폰 사파리): 사이를 좁혀 놀이판을 크게
         // 높이가 낮은 가로 화면: 왼쪽에 장면, 오른쪽에 단계·말풍선·버튼
         <div className={leftHand
-          ? "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:grid-rows-[auto_auto_minmax(9.5rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
-          : "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:grid-rows-[auto_auto_minmax(9.5rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
+          ? "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:grid-rows-[auto_auto_minmax(9.5rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
+          : "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:grid-rows-[auto_auto_minmax(9.5rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
           <div className="flex items-center gap-2 [grid-area:progress]">
             {/* 이 마을의 상대 친구 (도트 그림): 함께 놀이를 하는 중 */}
             <span className="relative shrink-0" data-opponent-lesson={friendId}>
@@ -429,7 +429,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
-          <section data-play-board="" className="min-h-0 min-w-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field] max-[380px]:px-1 [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:600px)]:!py-1">
+          <section data-play-board="" className="min-h-0 min-w-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field] max-[380px]:px-1 [@media(max-height:400px)]:py-2 [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:600px)]:!py-1">
             <PlayScale pieces={pieceCount(field.scene)}>
               {/* 도장 사슬은 맞힌 뒤에도 '다시 맞추기' 버튼이 장면에 남아 있어야 한다 */}
               {celebrate && field.scene.kind !== 'chain' ? (

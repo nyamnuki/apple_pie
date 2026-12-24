@@ -4,7 +4,7 @@ import AssetIcon from '../../../components/AssetIcon';
 import { MATH_ITEMS } from '../../../data/math/items';
 import { range, useSequence, type FieldMode } from './useSequence';
 import { useI18n } from '../../../i18n';
-import { scaledPx, usePlayScale } from './PlayScale';
+import { scaledPx, usePlayScale, useTight } from './PlayScale';
 import type { MathScene } from '../../../types/math';
 
 type Scene = Extract<MathScene, { kind: 'groups' }>;
@@ -22,12 +22,13 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
   const counted = picked.reduce((sum, i) => sum + valueOf(i), 0);
   const { emoji, assetPath } = MATH_ITEMS[scene.item];
   const scale = usePlayScale();
+  const tight = useTight(); // 낮은 놀이판: 장면이 한눈에 들어오게
   const ten = scene.size >= 10;
   const five = scene.size === 5;
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div className="flex max-w-full flex-wrap items-center justify-center gap-3">
+    <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
+      <div className={`flex max-w-full flex-wrap items-center justify-center ${tight ? 'gap-2' : 'gap-3'}`}>
         {range(scene.groups).map((g) => {
           const n = picked.indexOf(g);
           const body = (
@@ -53,7 +54,7 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
               )}
             </>
           );
-          const frame = `relative flex min-h-14 min-w-14 items-center justify-center rounded-2xl border-4 p-1.5 ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
+          const frame = `relative flex min-h-14 min-w-14 items-center justify-center rounded-2xl border-4 ${tight ? 'p-0.5' : 'p-1.5'} ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
           return mode === 'interactive' && n < 0 ? (
             <button
               key={g}
@@ -76,6 +77,7 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
           return (
             <ItemToken
               key={i}
+              tight={tight}
               item={scene.item}
               badge={n >= 0 ? formatNumber(runningTotal(n)) : undefined}
               onClick={mode === 'interactive' && n < 0 ? () => pick(i) : undefined}
