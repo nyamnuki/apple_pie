@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardScale, isTight, pieceCount, scaleCap, nextShrink, SMALLEST } from './playScale';
+import { boardScale, isTight, pieceCount, scaleCap, shrinkToFit } from './playScale';
 import type { MathScene } from '../../../types/math';
 
 describe('놀이판에 맞춘 물건 크기', () => {
@@ -35,30 +35,12 @@ describe('놀이판에 맞춘 물건 크기', () => {
 });
 
 describe('놀이판보다 긴 장면 줄이기', () => {
-  // 장면을 by 로 그렸을 때의 높이 (heightAt)로, 맞을 때까지 되풀이
-  const settle = (heightAt: (by: number) => number, room: number) => {
-    let by = 1;
-    for (let i = 0; i < 30; i++) {
-      const next = nextShrink(by, heightAt(by), room);
-      if (next === by) return by;
-      expect(next).toBeLessThan(by);
-      by = next;
-    }
-    throw new Error('멈추지 않음');
-  };
-  it('들어가면 그대로, 재지 못했으면 그대로', () => {
-    expect(settle(() => 200, 200)).toBe(1);
-    expect(settle(() => 300, 0)).toBe(1);
-  });
-  it('넓게 펼쳐지는 장면은 조금만, 그대로인 장면은 높이만큼 줄여서 맞춘다', () => {
-    const wraps = settle((by) => 400 * by, 200);
-    expect(400 * wraps * wraps).toBeLessThanOrEqual(201);
-    expect(wraps).toBeGreaterThan(0.65);
-    const rigid = settle(() => 300, 200);
-    expect(300 * rigid).toBeLessThanOrEqual(201);
-    expect(rigid).toBeGreaterThan(0.6);
-  });
-  it('너무 작아지지는 않는다', () => {
-    expect(settle(() => 1000, 200)).toBe(SMALLEST);
+  it('들어가면 그대로, 넘치면 딱 맞게, 너무 작아지지는 않게', () => {
+    expect(shrinkToFit(200, 200)).toBe(1);
+    expect(shrinkToFit(0, 200)).toBe(1);
+    expect(shrinkToFit(250, 200)).toBe(0.8);
+    expect(300 * shrinkToFit(300, 200)).toBeLessThanOrEqual(200);
+    expect(shrinkToFit(1000, 200)).toBe(0.5);
+    expect(shrinkToFit(300, 0)).toBe(1); // 아직 재지 못했을 때
   });
 });
