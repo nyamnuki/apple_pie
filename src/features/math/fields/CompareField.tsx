@@ -1,4 +1,5 @@
 import ItemToken from './ItemToken';
+import { useTight } from './PlayScale';
 import { range, useSequence, type FieldMode } from './useSequence';
 import { useI18n } from '../../../i18n';
 import type { MathItemId, MathScene } from '../../../types/math';
@@ -10,6 +11,7 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   const { t } = useI18n();
   // 물건이 5개 넘으면 조금 작게, 두 그릇을 위아래로 (나란히 두면 한 줄에 하나씩만 들어가 답 버튼이 화면 밖으로 밀린다)
   const compact = Math.max(scene.a, scene.b) > 4;
+  const tight = useTight(); // 낮은 놀이판: 두 그릇이 한눈에 들어오게
   const pairsNeeded = Math.min(scene.a, scene.b);
   const { picked, pick, finished } = useSequence({ steps: pairsNeeded, mode, demoOrder: range(pairsNeeded), onDone });
   const pairs = picked.length;
@@ -18,9 +20,9 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   const showLeftover = finished && mode !== 'static';
 
   const bowl = (item: MathItemId, count: number) => (
-    <div className={`relative flex flex-1 flex-wrap content-start justify-center gap-2 rounded-3xl bg-wheat/70 p-3 ${compact ? 'min-h-[64px]' : 'min-h-[96px]'}`}>
+    <div className={`relative flex flex-1 flex-wrap content-start justify-center rounded-3xl bg-wheat/70 ${tight ? 'gap-1.5 p-2' : 'gap-2 p-3'} ${compact ? 'min-h-[64px]' : 'min-h-[96px]'}`}>
       {range(count - pairs).map((i) => (
-        <ItemToken compact={compact} key={i} item={item} onClick={makePair} label={t('math.a11y.pairItem')} />
+        <ItemToken compact={compact} tight={tight} key={i} item={item} onClick={makePair} label={t('math.a11y.pairItem')} />
       ))}
       {showLeftover && count > pairs && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-wood px-3 py-0.5 text-sm font-bold text-cream">{t('math.leftOver')}</span>

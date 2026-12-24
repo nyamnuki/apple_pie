@@ -62,7 +62,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
           label: [freshStickers > 0 && t('stickers.newCount', { n: formatNumber(freshStickers) }), freshOutfits > 0 && t('outfits.newCount', { n: formatNumber(freshOutfits) })].filter(Boolean).join(', '),
         }
       : undefined;
-  const { play } = useSound();
+  const { play, textSize } = useSound();
   // 루루의 질문 (방 속 수학). asked: 몇 번째 질문인지 (열 때마다 다음 종류)
   const [asked, setAsked] = useState(0);
   const [quiz, setQuiz] = useState<{ q: RoomQuiz; tried: number[]; solved: boolean } | null>(null);
@@ -149,7 +149,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
         )}
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(max-height:500px)]:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row">
         <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[150px]">
           {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
           <ZoomableRoom className="min-h-0 w-full flex-1">
@@ -191,7 +191,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             </BigButton>
           </div>
         ) : (
-          <div className="flex flex-col gap-3 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:500px)]:[justify-content:safe_center]">
+          <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:500px)]:[justify-content:safe_center]">
             {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
@@ -241,7 +241,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
             )}
             {/* 버튼은 모두 64px 이상, 아이콘은 크게 글자는 조금 작게 (1-3, 1-4).
                 갈 곳마다 제 색과 그림: 들어가면 머리말 아래 길 표시 방울과 화면 바탕이 같은 색이다 (src/app/trail.tsx) */}
-            <nav className="grid grid-cols-2 gap-3">
+            <nav className={`grid grid-cols-2 gap-3 ${textSize === 'xlarge' ? '' : MENU_IN_THREES}`}>
               <NavButton variant="sage" onClick={onPlay} icon={<MapFold size={32} aria-hidden />} label={t('menu.play')} />
               <NavButton variant="sun" onClick={onLedger} icon={<Chest size={32} aria-hidden />} label={t('menu.ledger')} />
               <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} badge={badgeOf(toPlace, 'room.badge.place')} />
@@ -262,6 +262,10 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   );
 }
 
+// 아주 크지 않은 세로 화면에서는 여섯 단추를 셋씩 두 줄로: 둘씩 세 줄이면 아래 단추가 화면 밖으로 밀리고 방도 작아진다
+// (주소창이 있는 아이폰 사파리는 390×664). 아주 큰 글씨나 아주 좁은 화면은 이름이 안 들어가서 그대로 둘씩
+const MENU_IN_THREES = '[@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:grid-cols-3 [@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:gap-2';
+
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
 // badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
 // 단추 안쪽 귀퉁이에 둔다 (밖으로 삐져나오면 좁은 화면에서 단추 글자가 잘린 것처럼 넘친다)
@@ -269,7 +273,7 @@ function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant;
   return (
     <BigButton
       variant={variant}
-      className="relative !min-h-[64px] flex-col !gap-1 !px-2 !py-2 !text-lg [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2"
+      className="relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2"
       onClick={onClick}
       aria-label={badge ? `${label}, ${badge.label}` : undefined}
     >

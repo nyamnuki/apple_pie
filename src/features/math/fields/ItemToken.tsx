@@ -13,13 +13,14 @@ interface Props {
   label?: string; // 누를 수 있을 때 화면 읽기용 이름
   size?: number;
   compact?: boolean; // 물건이 많을 때 작은 칸 (56px, 놀이판이 넓으면 같이 커진다)
+  tight?: boolean; // 낮은 놀이판에서 한눈에 들어오게 한 단계 더 작게 (48px 까지)
 }
 
 // 수학 장면의 물건 하나 (사과, 꽃 등). 누르기 영역은 최소 56px (많으면 56, 적으면 64). 놀이판이 넓으면 최대 2배.
-export default function ItemToken({ item, badge, removed, leaving, onClick, label, size: sizeProp, compact }: Props) {
+export default function ItemToken({ item, badge, removed, leaving, onClick, label, size: sizeProp, compact, tight }: Props) {
   const scale = usePlayScale();
-  const framePx = Math.max(56, scaledPx(compact ? 56 : 64, scale));
-  const icon = sizeProp != null ? scaledPx(sizeProp, scale) : scaledPx(compact ? 42 : 52, scale);
+  const framePx = tight ? (compact ? 48 : 56) : Math.max(56, scaledPx(compact ? 56 : 64, scale));
+  const icon = sizeProp != null ? scaledPx(sizeProp, scale) : tight ? (compact ? 36 : 44) : scaledPx(compact ? 42 : 52, scale);
   const { emoji, assetPath } = MATH_ITEMS[item];
   const frameStyle = { width: framePx, height: framePx };
   const body = (

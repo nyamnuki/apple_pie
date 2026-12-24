@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardScale, pieceCount, scaleCap } from './playScale';
+import { boardScale, isTight, pieceCount, scaleCap } from './playScale';
 import type { MathScene } from '../../../types/math';
 
 describe('놀이판에 맞춘 물건 크기', () => {
@@ -11,6 +11,13 @@ describe('놀이판에 맞춘 물건 크기', () => {
 
   it('가로 화면처럼 높이가 짧으면 키우지 않는다', () => {
     expect(boardScale(800, 280, 6)).toBe(1);
+  });
+
+  it('낮고 좁은 놀이판만 조인다', () => {
+    expect(isTight(314, 244)).toBe(true); // 아이폰 사파리 390×664
+    expect(isTight(314, 420)).toBe(false); // 390×844
+    expect(isTight(700, 280)).toBe(false); // 넓은 판은 옆으로 늘어놓는다
+    expect(isTight(314, 0)).toBe(false);
   });
 
   it('물건이 많으면 배율을 낮춘다', () => {
