@@ -5,6 +5,7 @@ import { dateKey } from '../../utils/dates';
 import { useGame } from '../../app/GameProvider';
 import { useRoom } from '../room/RoomProvider';
 import { backupText, parseSave } from '../../services/storage/gameSave';
+import { bonusFromBackup, bonusStages, restoreBonus, type BonusStages } from '../bonus/bonus';
 import { LESSONS } from '../../data/math/lessons';
 import { useI18n } from '../../i18n';
 import { downloadBlob } from '../../utils/download';
@@ -12,7 +13,7 @@ import { isPersisted, requestPersist } from '../../services/storage/persist';
 import type { GameState } from '../../app/gameState';
 import type { RoomLayout } from '../../types/furniture';
 
-type Step = { kind: 'idle' } | { kind: 'saved' } | { kind: 'bad' } | { kind: 'confirm'; data: { game: GameState; room: RoomLayout } } | { kind: 'restored' };
+type Step = { kind: 'idle' } | { kind: 'saved' } | { kind: 'bad' } | { kind: 'confirm'; data: { game: GameState; room: RoomLayout }; bonus: BonusStages | null } | { kind: 'restored' };
 
 // 어른 설정: 진행 상황을 파일로 저장하고, 파일에서 되살린다 (기기를 바꿀 때).
 // 파일은 이 기기에만 내려받고, 어디로도 보내지 않는다. 되살리기 전에는 무엇이 들어 있는지 보여 주고 한 번 더 묻는다.
@@ -28,7 +29,7 @@ export default function BackupSection({ className }: { className: string }) {
   }, []);
 
   const download = () => {
-    downloadBlob(new Blob([backupText(game, layout)], { type: 'application/json' }), `math-town-backup-${dateKey(new Date())}.json`);
+    downloadBlob(new Blob([backupText(game, layout, bonusStages())], { type: 'application/json' }), `math-town-backup-${dateKey(new Date())}.json`);
     setStep({ kind: 'saved' });
   };
 
@@ -38,8 +39,9 @@ export default function BackupSection({ className }: { className: string }) {
     if (!file) return;
     try {
       // 아주 큰 파일은 저장본이 아니다. 읽다가 실패해도 앱은 멈추지 않고 '읽을 수 없어요'를 보여 준다.
-      const data = file.size < 1_000_000 ? parseSave(await file.text()) : null;
-      setStep(data ? { kind: 'confirm', data } : { kind: 'bad' });
+      const text = file.size < 1_000_000 ? await file.text() : '';
+      const data = parseSave(text);
+      setStep(data ? { kind: 'confirm', data, bonus: bonusFromBackup(text) } : { kind: 'bad' });
     } catch {
       setStep({ kind: 'bad' });
     }
@@ -49,6 +51,7 @@ export default function BackupSection({ className }: { className: string }) {
     if (step.kind !== 'confirm') return;
     dispatch({ type: 'load', state: step.data.game });
     roomDispatch({ type: 'load', layout: step.data.room });
+    restoreBonus(step.bonus);
     setStep({ kind: 'restored' });
   };
 
