@@ -1,7 +1,8 @@
 import type { BonusScreen } from '../../app/screens';
+import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -74,6 +75,34 @@ function LittleBoard() {
       <text x="20" y="23.4" textAnchor="middle" fontSize="10" fontWeight="700" fill="#59483C" stroke="none">
         ?
       </text>
+    </svg>
+  );
+}
+
+// 오리 연못 맞추기 그림: 오리가 똑같이 든 두 연못
+function TwoPonds() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
+      {[2, 21].map((x) => (
+        <g key={x}>
+          <rect x={x} y="6" width="17" height="28" rx="7" fill="#AAD2EA" stroke="#8C6B52" strokeWidth="1.6" />
+          <image href={assetUrl('items/duck.png')} x={x + 2} y="7.5" width="13" height="13" />
+          <image href={assetUrl('items/duck.png')} x={x + 2} y="19.5" width="13" height="13" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// 사과 똑같이 넣기 그림: 사과 세 개가 든 바구니
+function AppleBasket() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#8C6B52" strokeWidth="1.8" strokeLinejoin="round">
+      <path d="M7 19 C7 1 33 1 33 19" fill="none" />
+      <path d="M3 19 H37 L33.5 34 C33 36 32 37 30.5 37 H9.5 C8 37 7 36 6.5 34 Z" fill="#E3B98C" />
+      {[5.5, 14.5, 23.5].map((x) => (
+        <image key={x} href={assetUrl('items/apple.png')} x={x} y="21.5" width="11" height="11" />
+      ))}
     </svg>
   );
 }

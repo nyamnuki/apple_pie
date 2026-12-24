@@ -1,14 +1,16 @@
 import { test, expect, type Page } from '@playwright/test';
 import { startApp, seed, makeSave, goToRegion } from './helpers';
 
-// 보너스 놀이 다섯 개가 편의 설정(아주 큰 글씨·왼손 모드)에서도 수업 화면과 같게 맞는지
-const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1'];
+// 보너스 놀이 일곱 개가 편의 설정(아주 큰 글씨·왼손 모드)에서도 수업 화면과 같게 맞는지
+const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2', 'share1', 'double1'];
 const GAMES = [
   { id: 'quick', region: /^도토리 마을/, open: '[data-quick-open]', key: 'mathTown.quickLook', stage: 2, field: '[data-quick-phase]' },
   { id: 'starLine', region: /^달빛 숲/, open: '[data-star-open]', key: 'mathTown.starLine', stage: 4, field: '[data-star-track]' },
   { id: 'balance', region: /^수정 동굴/, open: '[data-balance-open]', key: 'mathTown.balance', stage: 2, field: '[data-balance-state]' },
   { id: 'tenPairs', region: /^햇살 들판/, open: '[data-ten-open]', key: 'mathTown.tenPairs', stage: 2, field: '[data-ten-box]' },
   { id: 'numberBoard', region: /^바람 언덕/, open: '[data-board-open]', key: 'mathTown.numberBoard', stage: 3, field: '[data-board-grid]' },
+  { id: 'evenPonds', region: /^무지개 호수/, open: '[data-pond-open]', key: 'mathTown.evenPonds', stage: 2, field: '[data-pond-board]' },
+  { id: 'fillBaskets', region: /^사과 과수원/, open: '[data-fill-open]', key: 'mathTown.fillBaskets', stage: 1, field: '[data-fill-board]' },
 ] as const;
 
 async function open(page: Page, game: (typeof GAMES)[number], settings: object) {

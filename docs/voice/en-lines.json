@@ -6589,5 +6589,194 @@
   ],
   "display": "Next time the board will be a little trickier.",
   "text": "Next time the board will be a little trickier."
+ },
+ {
+  "no": 732,
+  "file": "732.mp3",
+  "keys": [
+   "evenPonds.title"
+  ],
+  "display": "Even Ponds",
+  "text": "Even Ponds…"
+ },
+ {
+  "no": 733,
+  "file": "733.mp3",
+  "keys": [
+   "evenPonds.intro"
+  ],
+  "display": "Make both ponds have the same number of ducks. Tap a pond to send one duck across!",
+  "text": "Make both ponds have the same number of ducks. Tap a pond to send one duck across!"
+ },
+ {
+  "no": 734,
+  "file": "734.mp3",
+  "keys": [
+   "evenPonds.ask"
+  ],
+  "display": "Make both ponds have the same number of ducks.",
+  "text": "Make both ponds have the same number of ducks."
+ },
+ {
+  "no": 735,
+  "file": "735.mp3",
+  "keys": [
+   "evenPonds.more"
+  ],
+  "display": "Not the same yet. Find the pond with more ducks.",
+  "text": "Not the same yet. Find the pond with more ducks."
+ },
+ {
+  "no": 736,
+  "file": "736.mp3",
+  "keys": [
+   "evenPonds.hint"
+  ],
+  "display": "Pair up the ducks. How many have no partner?",
+  "text": "Pair up the ducks. How many have no partner?"
+ },
+ {
+  "no": 737,
+  "file": "737.mp3",
+  "keys": [
+   "evenPonds.same"
+  ],
+  "display": "Both ponds have the same number!",
+  "text": "Both ponds have the same number!"
+ },
+ {
+  "no": 738,
+  "file": "738.mp3",
+  "keys": [
+   "evenPonds.halves"
+  ],
+  "display": "Move half of the ducks with no partner, and the ponds are even.",
+  "text": "Move half of the ducks with no partner, and the ponds are even."
+ },
+ {
+  "no": 739,
+  "file": "739.mp3",
+  "keys": [
+   "evenPonds.done"
+  ],
+  "display": "You made every pair of ponds even! Great work.",
+  "text": "You made every pair of ponds even! Great work."
+ },
+ {
+  "no": 740,
+  "file": "740.mp3",
+  "keys": [
+   "evenPonds.moreNext"
+  ],
+  "display": "Next time more ducks will come.",
+  "text": "Next time more ducks will come."
+ },
+ {
+  "no": 741,
+  "file": "741.mp3",
+  "keys": [
+   "fillBaskets.title"
+  ],
+  "display": "Fair Baskets",
+  "text": "Fair Baskets"
+ },
+ {
+  "no": 742,
+  "file": "742.mp3",
+  "keys": [
+   "fillBaskets.intro"
+  ],
+  "display": "Pack the baskets to match the numbers above. How many baskets, and how many apples in each?",
+  "text": "Pack the baskets to match the numbers above. How many baskets, and how many apples in each?"
+ },
+ {
+  "no": 743,
+  "file": "743.mp3",
+  "keys": [
+   "fillBaskets.ask"
+  ],
+  "display": "How many baskets, and how many apples in each?",
+  "text": "How many baskets, and how many apples in each?"
+ },
+ {
+  "no": 744,
+  "file": "744.mp3",
+  "keys": [
+   "fillBaskets.askShare"
+  ],
+  "display": "Share the apples fairly. How many go in each basket?",
+  "text": "Share the apples fairly. How many go in each basket?"
+ },
+ {
+  "no": 745,
+  "file": "745.mp3",
+  "keys": [
+   "fillBaskets.groups"
+  ],
+  "display": "Count the baskets again.",
+  "text": "Count the baskets again."
+ },
+ {
+  "no": 746,
+  "file": "746.mp3",
+  "keys": [
+   "fillBaskets.size"
+  ],
+  "display": "Count the apples in one basket again.",
+  "text": "Count the apples in one basket again."
+ },
+ {
+  "no": 747,
+  "file": "747.mp3",
+  "keys": [
+   "fillBaskets.hint"
+  ],
+  "display": "How many times do you see the same number? Use that many baskets.",
+  "text": "How many times do you see the same number? Use that many baskets."
+ },
+ {
+  "no": 748,
+  "file": "748.mp3",
+  "keys": [
+   "fillBaskets.hintShare"
+  ],
+  "display": "Add one more apple to every basket, and keep counting.",
+  "text": "Add one more apple to every basket, and keep counting."
+ },
+ {
+  "no": 749,
+  "file": "749.mp3",
+  "keys": [
+   "fillBaskets.same"
+  ],
+  "display": "Nicely packed!",
+  "text": "Nicely packed!"
+ },
+ {
+  "no": 750,
+  "file": "750.mp3",
+  "keys": [
+   "fillBaskets.meaning"
+  ],
+  "display": "Every basket has the same number.",
+  "text": "Every basket has the same number."
+ },
+ {
+  "no": 751,
+  "file": "751.mp3",
+  "keys": [
+   "fillBaskets.done"
+  ],
+  "display": "You packed every basket fairly! Great work.",
+  "text": "You packed every basket fairly! Great work."
+ },
+ {
+  "no": 752,
+  "file": "752.mp3",
+  "keys": [
+   "fillBaskets.moreNext"
+  ],
+  "display": "Next time the baskets will be a little trickier.",
+  "text": "Next time the baskets will be a little trickier."
  }
 ]

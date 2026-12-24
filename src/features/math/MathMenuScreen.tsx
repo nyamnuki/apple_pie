@@ -58,6 +58,8 @@ const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; lin
   starLine: { mark: 'data-star-open', title: 'starLine.title', line: 'starLine.line', tone: 'bg-lavender/70' },
   balance: { mark: 'data-balance-open', title: 'balance.title', line: 'balance.line', tone: 'bg-coral/50' },
   numberBoard: { mark: 'data-board-open', title: 'numberBoard.title', line: 'numberBoard.line', tone: 'bg-petal/60' },
+  evenPonds: { mark: 'data-pond-open', title: 'evenPonds.title', line: 'evenPonds.line', tone: 'bg-mist/80' },
+  fillBaskets: { mark: 'data-fill-open', title: 'fillBaskets.title', line: 'fillBaskets.line', tone: 'bg-sun/55' },
   tenPairs: { mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70' },
 };
 
