@@ -36,7 +36,8 @@ export const hasClips = (locale: Locale) => Object.keys(MANIFEST[locale] ?? {}).
 
 // ===== 재생 =====
 // 줄에 선 녹음은 저마다 빠르기를 갖는다 (느린 목소리로 읽는 문장 뒤에 보통 빠르기의 수가 붙어도 문장은 느린 채로)
-type Queued = { url: string; rate: number };
+// onFail: 파일을 받지 못했을 때 (인터넷이 끊겼거나). 대신 읽었으면 true (남은 줄은 비운다), 아니면 다음 녹음으로 넘어간다
+type Queued = { url: string; rate: number; onFail?: () => boolean };
 let current: HTMLAudioElement | null = null;
 let queue: Queued[] = [];
 let token = 0;
@@ -54,15 +55,24 @@ function playNext(my: number) {
   audio.playbackRate = next.rate;
   (audio as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
   current = audio;
-  audio.onended = () => playNext(my);
-  audio.onerror = () => playNext(my);
-  audio.play().catch(() => playNext(my)); // 재생할 수 없으면 (자동 재생 막힘 등) 다음으로
+  // onerror 와 play() 거절이 함께 와도 한 번만 넘어간다
+  let settled = false;
+  const settle = (failed: boolean) => {
+    if (settled || my !== token) return;
+    settled = true;
+    if (failed && next.onFail?.()) return;
+    playNext(my);
+  };
+  audio.onended = () => settle(false);
+  audio.onerror = () => settle(true);
+  // 자동 재생이 막힌 것은 파일 탓이 아니므로 그냥 다음으로
+  audio.play().catch((e: unknown) => settle((e as { name?: string } | undefined)?.name === 'NotSupportedError'));
 }
 
 // 녹음 여러 개를 차례로. append: 지금 읽는 것 뒤에 잇는다 (세는 수), 아니면 앞의 것을 멈추고 새로
-export function playClips(urls: string[], options: { rate?: number; append?: boolean; onDone?: () => void } = {}) {
+export function playClips(urls: string[], options: { rate?: number; append?: boolean; onDone?: () => void; onFail?: (index: number) => boolean } = {}) {
   const rate = options.rate ?? 1;
-  const items = urls.map((url) => ({ url, rate }));
+  const items = urls.map((url, i): Queued => ({ url, rate, onFail: options.onFail && (() => options.onFail!(i)) }));
   if (options.append && current) {
     queue.push(...items);
     return;
