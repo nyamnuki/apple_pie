@@ -70,6 +70,10 @@ self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 
+// 목소리는 내용을 끝까지 읽어서 새로 담아 저장한다: 읽는 중인 답을 그대로 넣으면 저장되지 않는 브라우저가 있다
+const keepVoice = (box, url, type, bytes) =>
+  box.put(url, new Response(bytes, { headers: { 'Content-Type': type || 'audio/mpeg', 'Content-Length': String(bytes.byteLength) } }));
+
 // 새 버전이 켜지면 옛 버전 파일은 지운다 (그 안에 받아 둔 목소리는 옮겨 두고)
 async function dropOld(name) {
   try {
@@ -78,7 +82,7 @@ async function dropOld(name) {
     for (const req of await old.keys()) {
       if (!isVoice(req.url)) continue;
       const res = await old.match(req);
-      if (res && res.status === 200) await voice.put(req.url, res);
+      if (res && res.status === 200) await keepVoice(voice, req.url, res.headers.get('Content-Type'), await res.arrayBuffer());
     }
   } catch {
     // 옮기지 못하면 다음에 들을 때 다시 받는다
@@ -97,15 +101,14 @@ self.addEventListener('activate', (event) => {
 // 소리 재생기는 파일의 한 부분만 달라고 하고(Range), 아이폰 사파리는 그때 부분 답(206)이 아니면 소리를 내지 않는다.
 async function voiceFile(req) {
   const box = await caches.open(VOICE);
-  let res = await box.match(req.url);
-  if (!res) {
-    res = await fetch(req.url);
-    if (res.status !== 200) return res;
-    await box.put(req.url, res.clone()).catch(() => {}); // 저장할 자리가 없어도 소리는 난다
-  }
-  const range = /^bytes=(\\d*)-(\\d*)$/.exec(req.headers.get('range') || '');
-  if (!range || (!range[1] && !range[2])) return res;
+  const saved = await box.match(req.url);
+  const res = saved || (await fetch(req.url));
+  if (res.status !== 200) return res;
+  const type = res.headers.get('Content-Type') || 'audio/mpeg';
   const all = await res.arrayBuffer();
+  if (!saved) await keepVoice(box, req.url, type, all).catch(() => {}); // 저장할 자리가 없어도 소리는 난다
+  const range = /^bytes=(\\d*)-(\\d*)$/.exec(req.headers.get('range') || '');
+  if (!range || (!range[1] && !range[2])) return new Response(all, { headers: { 'Content-Type': type, 'Content-Length': String(all.byteLength), 'Accept-Ranges': 'bytes' } });
   const size = all.byteLength;
   const from = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
   const to = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
@@ -113,7 +116,7 @@ async function voiceFile(req) {
   return new Response(all.slice(from, to + 1), {
     status: 206,
     headers: {
-      'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Type': type,
       'Content-Range': 'bytes ' + from + '-' + to + '/' + size,
       'Content-Length': String(to - from + 1),
       'Accept-Ranges': 'bytes',

@@ -116,6 +116,9 @@ test('한 번 들은 목소리는 인터넷이 끊겨도, 새 버전이 나와�
   await controlled(page, site.url);
   await expect.poll(() => page.evaluate(() => caches.has('math-town-old'))).toBe(false);
   await get(page, clips[2], 'bytes=0-1');
+  // 목소리 칸에 둘 다 담겨 있다
+  const kept = () => page.evaluate(async () => (await (await caches.open('math-voice')).keys()).map((r) => r.url.split('/').pop()).sort());
+  await expect.poll(kept).toEqual([clips[1], clips[2]].sort());
 
   await site.stop(); // 인터넷이 끊긴다
   expect(await get(page, clips[1])).toMatchObject({ status: 200 }); // 옛 버전에서 옮겨 온 것
