@@ -1,4 +1,4 @@
-import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { boardScale, isTight, shrinkToFit } from './playScale';
 
 const ScaleContext = createContext(1);
@@ -11,6 +11,11 @@ export function usePlayScale(): number {
 
 // 놀이판이 낮아서 장면을 조여야 하는지
 export const useTight = () => useContext(TightContext);
+
+// 줄인 장면을 담는 칸. 넘친 것을 잘라 두지 않으면 사파리가 줄이기 전 높이를 기억해서 빈 곳까지 밀린다.
+// 위아래 4px 는 물건 위로 살짝 나온 번호가 잘리지 않게 (놀이판 안쪽 여백 안이라 자리는 그대로)
+const EDGE = 4;
+const shrunkBox = (height: number): CSSProperties => ({ boxSizing: 'border-box', height: height + EDGE * 2, padding: `${EDGE}px 0`, margin: `-${EDGE}px 0`, overflow: 'hidden' });
 
 export function scaledPx(px: number, scale: number): number {
   return Math.round(px * scale);
@@ -55,8 +60,8 @@ export default function PlayScale({ pieces, shrink = false, children }: { pieces
       <TightContext.Provider value={tight}>
         <div ref={rootRef} data-play-scale={scale.toFixed(2)} data-tight={tight ? '' : undefined} className="flex min-h-full w-full items-center justify-center">
           {shrink ? (
-            <div className="w-full" style={fit.by < 1 ? { height: Math.floor(fit.height * fit.by) } : undefined}>
-              <div ref={contentRef} data-shrink={fit.by < 1 ? fit.by : undefined} className="flex w-full justify-center" style={fit.by < 1 ? { transform: `scale(${fit.by})`, transformOrigin: 'top center' } : undefined}>
+            <div className="w-full" style={fit.by < 1 ? shrunkBox(Math.ceil(fit.height * fit.by)) : undefined}>
+              <div ref={contentRef} data-scene="" data-shrink={fit.by < 1 ? fit.by : undefined} className="flex w-full justify-center" style={fit.by < 1 ? { transform: `scale(${fit.by})`, transformOrigin: 'top center' } : undefined}>
                 {children}
               </div>
             </div>

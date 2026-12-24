@@ -38,7 +38,8 @@ for (const [width, height, board] of [[375, 553, 118], [390, 664, 158], [750, 34
             small: Math.round(Math.min(...buttons.map((b) => Math.min(b.width, b.height)))),
             board: Math.round(sec.height),
             wide: el.scrollWidth > el.clientWidth + 1,
-            under: el.scrollHeight - el.clientHeight,
+            // 밀 수 있는 만큼과, 장면의 아래 끝이 놀이판 밖으로 나간 만큼 (줄인 뒤의 실제 자리)
+            under: Math.round(Math.max(el.scrollHeight - el.clientHeight, el.querySelector('[data-scene]')!.getBoundingClientRect().bottom - sec.bottom)),
             shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '',
           };
         });
