@@ -14,7 +14,10 @@ const measure = (page: Page) =>
     const el = document.querySelector('[data-play-board]')!;
     const sec = el.getBoundingClientRect();
     const under = Math.round(Math.max(el.scrollHeight - el.clientHeight, el.querySelector('[data-scene]')!.getBoundingClientRect().bottom - sec.bottom));
-    return { under, board: Math.round(sec.height), shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '' };
+    // 줄인 뒤 가장 작은 물건 그림의 너비 (단추 그림은 빼고)
+    const icons = [...el.querySelectorAll('[data-scene] img, [data-scene] svg:not([data-icon])')].map((e) => e.getBoundingClientRect().width).filter((w) => w > 0);
+    const icon = Math.round(Math.min(...icons, 99));
+    return { under, icon, board: Math.round(sec.height), shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '' };
   });
 
 // 느린 기계에서는 놀이판을 재고 줄이는 데 몇 프레임이 걸린다: 다 보일 때까지 잠깐 기다리고, 그래도 숨으면 그 값을
@@ -52,5 +55,8 @@ for (const [width, height] of [[375, 553], [390, 664], [750, 340]] as const)
       await page.waitForTimeout(250);
       const apply = await hidden(page);
       const found = [predict.under > 24 && `예상하기 ${predict.under}/${predict.board} ${predict.shrink}`, apply.under > 24 && `해 보기 ${apply.under}/${apply.board} ${apply.shrink}`].filter(Boolean);
+      console.info(`${lesson.id} ${width}x${height} 가장 작은 그림: 예상하기 ${predict.icon}px, 해 보기 ${apply.icon}px`);
       expect(found).toEqual([]);
+      // 아이가 하나씩 짚어 셀 수 있는 크기
+      expect(Math.min(predict.icon, apply.icon), '가장 작은 물건 그림').toBeGreaterThanOrEqual(15);
     });

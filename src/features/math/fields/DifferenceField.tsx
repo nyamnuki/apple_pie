@@ -13,6 +13,8 @@ export default function DifferenceField({ scene, mode, onDone }: { scene: Scene;
   const { t, formatNumber } = useI18n();
   const { picked, pick, finished } = useSequence({ steps: scene.b, mode, demoOrder: range(scene.b), onDone });
   const tight = useTight(); // 낮은 놀이판: 장면이 한눈에 들어오게
+  // 낮은 놀이판에 짝이 많으면 보기만 하는 그림은 칸을 작게: 여섯씩 두 줄이면 통째로 줄이지 않아도 들어온다
+  const tiny = tight && scene.a > 6 && mode !== 'interactive';
   const showExtra = finished && mode !== 'static';
 
   return (
@@ -23,20 +25,21 @@ export default function DifferenceField({ scene, mode, onDone }: { scene: Scene;
           const paired = picked.includes(i);
           const extra = i >= scene.b;
           return (
-            <div key={i} className={`flex w-[3.25rem] flex-col items-center rounded-2xl ${tight ? 'py-0.5' : 'py-1'} ring-2 ${paired ? 'bg-apricot/60 ring-wood/40' : 'bg-cream/70 ring-oak/30'}`} data-column={i}>
-              <ItemToken compact tight={tight} item={scene.itemA} badge={showExtra && extra ? formatNumber(i - scene.b + 1) : undefined} />
+            <div key={i} className={`flex ${tiny ? 'w-[2.75rem]' : 'w-[3.25rem]'} flex-col items-center rounded-2xl ${tight ? 'py-0.5' : 'py-1'} ring-2 ${paired ? 'bg-apricot/60 ring-wood/40' : 'bg-cream/70 ring-oak/30'}`} data-column={i}>
+              <ItemToken compact tight={tight} tiny={tiny} item={scene.itemA} badge={showExtra && extra ? formatNumber(i - scene.b + 1) : undefined} />
               {/* 짝을 지으면 위아래를 잇는 막대 */}
               <span className={`${tight ? 'h-1.5' : 'h-3'} w-1 rounded ${paired ? 'bg-wood' : 'bg-transparent'}`} aria-hidden="true" />
               {i < scene.b ? (
                 <ItemToken
                   compact
                   tight={tight}
+                  tiny={tiny}
                   item={scene.itemB}
                   onClick={mode === 'interactive' && !paired ? () => pick(i) : undefined}
                   label={t('math.a11y.matchItem')}
                 />
               ) : (
-                <span className="h-12 w-12 rounded-2xl border-4 border-dashed border-bark/20" aria-hidden="true" />
+                <span className={`${tiny ? 'h-10 w-10' : 'h-12 w-12'} rounded-2xl border-4 border-dashed border-bark/20`} aria-hidden="true" />
               )}
             </div>
           );
