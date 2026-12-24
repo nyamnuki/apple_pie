@@ -94,6 +94,11 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   const leaveLesson = (go: () => void) => {
     const due = finished && wrapUpDue(readDayLog());
     setFinished(false);
+    leave(due, go);
+  };
+  // 덤 놀이에서 마을로: 쉬어 가기 알림이 뜬 뒤에 끝까지 했을 때만 (3개를 세는 데에는 넣지 않는다)
+  const leaveBonus = () => leave(readDayLog().restBonus, () => setScreen('math'));
+  const leave = (due: boolean, go: () => void) => {
     if (!due) {
       go();
       return;
@@ -265,7 +270,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'starLine':
       case 'balance':
       case 'numberBoard':
-        return () => setScreen('math');
+        return leaveBonus;
       case 'snack':
         return () => toWorld(`shop-${shopId}`);
       case 'festival':
@@ -453,15 +458,15 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'basket':
         return <BasketScreen onComplete={() => setFinished(true)} onBack={() => leaveLesson(() => setScreen(basketFrom))} />;
       case 'quick':
-        return <QuickLookScreen onBack={() => setScreen('math')} />;
+        return <QuickLookScreen onBack={leaveBonus} />;
       case 'tenPairs':
-        return <TenPairsScreen onBack={() => setScreen('math')} />;
+        return <TenPairsScreen onBack={leaveBonus} />;
       case 'starLine':
-        return <StarLineScreen onBack={() => setScreen('math')} />;
+        return <StarLineScreen onBack={leaveBonus} />;
       case 'balance':
-        return <BalanceScreen onBack={() => setScreen('math')} />;
+        return <BalanceScreen onBack={leaveBonus} />;
       case 'numberBoard':
-        return <NumberBoardScreen onBack={() => setScreen('math')} />;
+        return <NumberBoardScreen onBack={leaveBonus} />;
       case 'stickers':
         return <StickerBookScreen onBack={() => setScreen('room')} />;
       case 'inventory':

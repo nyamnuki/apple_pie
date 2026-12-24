@@ -21,11 +21,12 @@ export interface DayLog {
   bonus: BonusScreen[]; // 오늘 끝까지 한 덤 놀이 (한 번씩만). 마무리 장면을 언제 띄울지에는 세지 않는다
   shownAt: number; // 마무리 장면을 마지막으로 보여 줬을 때 끝낸 놀이 수
   restAt: number | null; // 쉬어 가기 알림이 떴을 때 끝낸 놀이 수 (마지막 마무리 장면 뒤에 뜬 것만, 없으면 null)
+  restBonus: boolean; // 그 알림 뒤에 덤 놀이를 끝까지 했는지 (놀이 목록으로 돌아갈 때 마무리 장면)
 }
 
 const LESSON_IDS = new Set<string>(LESSONS.map((l) => l.id));
 const BONUS_IDS = new Set<string>(Object.values(BONUS_OF).map((b) => b.screen));
-const empty = (date: string): DayLog => ({ date, lessons: [], stickers: [], bonus: [], shownAt: 0, restAt: null });
+const empty = (date: string): DayLog => ({ date, lessons: [], stickers: [], bonus: [], shownAt: 0, restAt: null, restBonus: false });
 
 // 오늘 기록 읽기. 다른 날 기록이거나 망가졌으면 빈 기록.
 export function readDayLog(now = new Date()): DayLog {
@@ -38,7 +39,7 @@ export function readDayLog(now = new Date()): DayLog {
     const bonus = Array.isArray(v.bonus) ? [...new Set(v.bonus.filter((b): b is BonusScreen => typeof b === 'string' && BONUS_IDS.has(b)))] : [];
     const shownAt = typeof v.shownAt === 'number' && Number.isInteger(v.shownAt) && v.shownAt >= 0 ? Math.min(v.shownAt, lessons.length) : 0;
     const restAt = typeof v.restAt === 'number' && Number.isInteger(v.restAt) && v.restAt >= 0 ? Math.min(v.restAt, lessons.length) : null;
-    return { date: today, lessons, stickers, bonus, shownAt, restAt };
+    return { date: today, lessons, stickers, bonus, shownAt, restAt, restBonus: restAt !== null && v.restBonus === true };
   } catch {
     return empty(today);
   }
@@ -65,7 +66,7 @@ export function noteBasket(lessonIds: readonly LessonId[], now = new Date()): Da
 // 덤 놀이를 끝까지 했을 때
 export function noteBonus(screen: BonusScreen, now = new Date()): void {
   const log = readDayLog(now);
-  if (!log.bonus.includes(screen)) write({ ...log, bonus: [...log.bonus, screen] });
+  write({ ...log, bonus: log.bonus.includes(screen) ? log.bonus : [...log.bonus, screen], restBonus: log.restAt !== null });
 }
 
 // '오늘은 여기까지'를 고른 날: 처음 화면의 오늘의 놀이 버튼을 그날은 숨긴다 (따로 된 칸)
@@ -82,13 +83,13 @@ export function noteRest(now = new Date()): void {
 // 지금 마무리 장면을 보여 줄 때인지
 export function wrapUpDue(log: DayLog): boolean {
   const since = log.lessons.length - log.shownAt;
-  return since >= WRAP_EVERY || (log.restAt !== null && log.lessons.length > log.restAt);
+  return since >= WRAP_EVERY || (log.restAt !== null && log.lessons.length > log.restAt) || log.restBonus;
 }
 
 // 마무리 장면을 보여 줬다고 적기 ('더 하기'를 고르면 다음 3개 뒤에 다시)
 export function markWrapUpShown(now = new Date()): DayLog {
   const log = readDayLog(now);
-  const next = { ...log, shownAt: log.lessons.length, restAt: null };
+  const next = { ...log, shownAt: log.lessons.length, restAt: null, restBonus: false };
   write(next);
   return next;
 }

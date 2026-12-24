@@ -68,6 +68,19 @@ describe('오늘의 모험 끝 (마무리 장면)', () => {
     expect(readDayLog(day).bonus).toEqual(['quick']);
   });
 
+  it('쉬어 가기 알림 뒤에 덤 놀이를 끝까지 하면 마무리 장면, 알림 앞에 한 것은 세지 않는다', () => {
+    noteBonus('quick', day);
+    noteRest(day);
+    expect(wrapUpDue(readDayLog(day))).toBe(false);
+    noteBonus('quick', day); // 앞에 했던 놀이를 또 해도
+    expect(readDayLog(day)).toMatchObject({ restBonus: true, bonus: ['quick'] });
+    expect(wrapUpDue(readDayLog(day))).toBe(true);
+    markWrapUpShown(day);
+    expect(wrapUpDue(readDayLog(day))).toBe(false);
+    noteBonus('quick', day);
+    expect(wrapUpDue(readDayLog(day))).toBe(false);
+  });
+
   it('날이 바뀌면 새 기록', () => {
     noteFinished('counting1', 'apple', day);
     expect(readDayLog(nextDay).lessons).toEqual([]);
