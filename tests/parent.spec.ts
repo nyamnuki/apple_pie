@@ -38,7 +38,7 @@ test('어른 확인과 진행 상황 지우기 (언어는 유지)', async ({ pag
   await answer(page, true, '답 확인');
   await page.evaluate(() => localStorage.setItem('mathTown.quickLook', '{"stage":2}')); // 보너스 놀이 단계도 함께 지워진다
   // 오늘의 기록(마무리 장면·'오늘은 여기까지'·바구니)도
-  const TODAY_KEYS = ['mathTown.dayLog', 'mathTown.wrapStop', 'mathTown.basket', 'mathTown.basketDone', 'mathTown.bonusDays'];
+  const TODAY_KEYS = ['mathTown.dayLog', 'mathTown.wrapStop', 'mathTown.basket', 'mathTown.basketDone', 'mathTown.bonusDays', 'mathTown.mistakes'];
   await page.evaluate((keys) => keys.forEach((k) => localStorage.setItem(k, 'x')), TODAY_KEYS);
   await page.getByRole('button', { name: '진행 상황 모두 지우기' }).click();
   await page.getByRole('button', { name: '네, 지울게요' }).click();
@@ -208,6 +208,25 @@ test('함께 해 보면 좋은 놀이: 힌트를 많이 본 놀이만', async ({
   const box = page.locator('[data-practice]');
   await expect(box).toContainText('Nice to play together');
   await expect(box.getByRole('listitem')).toHaveText(['Adding More']);
+});
+
+test('어른 설정: 같은 오답이 세 번 나오면 어떤 오답인지와 도와줄 말이 나온다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1', 'subtraction1'] }), locale: 'ko' });
+  await context.addInitScript(() => {
+    const d = new Date();
+    const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const note = (kind: string, lesson: string) => ({ kind, lesson, day });
+    localStorage.setItem('mathTown.mistakes', JSON.stringify([note('offByOne', 'counting1'), note('offByOne', 'subtraction1'), note('offByOne', 'counting1'), note('opposite', 'subtraction1')]));
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: '설정 열기' }).click();
+  await page.getByRole('button', { name: '어른 전용' }).click();
+  await answer(page, true, '답 확인');
+  await answer(page, true, '답 확인');
+  const box = page.locator('[data-mistakes]');
+  await expect(box.locator('[data-mistake]')).toHaveCount(1); // 한 번뿐인 것은 보이지 않는다
+  await expect(box).toContainText('하나 덜 세거나 하나 더 셀 때가 있어요.');
+  await expect(box).toContainText('나온 놀이: 사과 세기, 빼기');
 });
 
 test('진행 상황 지키기: 놀이를 끝낸 적이 있으면 조용히 요청, 어른 설정에서 상태와 요청 버튼', async ({ page, context }) => {

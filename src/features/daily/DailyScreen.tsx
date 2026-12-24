@@ -23,6 +23,7 @@ import { readString, writeString } from '../../services/storage/localStore';
 // 오늘 보여 준 놀이를 기억하는 곳 (그날 놀이를 더 끝내도 같은 문제)
 const PICK_KEY = 'mathTown.dailyPick';
 import { useGame } from '../../app/GameProvider';
+import { noteMistake } from '../settings/mistakes';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { Check } from '../../components/icons';
@@ -85,7 +86,10 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
 
   const choose = (c: MathAnswer) => {
     if (!canAnswer(attempt)) return;
-    if (c !== answer) play.tryAgain();
+    if (c !== answer) {
+      play.tryAgain();
+      noteMistake(lesson.id, lesson.apply, c, attempt.wrong.length);
+    }
     act({ type: 'answer', answer: c, correct: answer, choices: lesson.applyChoices.length, handsOn: lesson.apply.kind !== 'chain' });
   };
   const mode = applyMode(attempt);
