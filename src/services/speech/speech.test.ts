@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { countWord, preloadLines, speak, speakNumber } from './speech';
+import { countWord, forgetLine, preloadLines, repeatLine, speak, speakNumber } from './speech';
 import { clipUrl } from './clips';
 
 describe('세는 말', () => {
@@ -46,6 +46,33 @@ describe('세는 수와 안내 문장', () => {
     queue[0].onend?.(); // 문장이 끝남
     speakNumber(103, 'en');
     expect(log.slice(-2)).toEqual(['cancel', '103']); // 이제는 앞의 수를 끊고 바로
+    delete g.window;
+    delete g.SpeechSynthesisUtterance;
+  });
+});
+
+describe('마지막 안내 다시 읽기', () => {
+  it('같은 말은 한 번만 더 읽고, 새 말이면 다시 한 번, 화면을 떠나면 읽지 않는다', async () => {
+    const said: string[] = [];
+    const g = globalThis as unknown as Record<string, unknown>;
+    g.window = { speechSynthesis: { speaking: false, cancel: () => {}, speak: (u: { text: string }) => said.push(u.text), getVoices: () => [] } };
+    g.SpeechSynthesisUtterance = class {
+      constructor(public text: string) {}
+    };
+    forgetLine();
+    repeatLine('en');
+    expect(said).toEqual([]); // 읽은 말이 없으면 조용히
+    speak('Find a pair', 'en');
+    repeatLine('en');
+    repeatLine('en');
+    expect(said).toEqual(['Find a pair', 'Find a pair']);
+    speak('Look again', 'en');
+    repeatLine('en');
+    expect(said.slice(2)).toEqual(['Look again', 'Look again']);
+    speak('One more', 'en');
+    forgetLine();
+    repeatLine('en');
+    expect(said.slice(4)).toEqual(['One more']);
     delete g.window;
     delete g.SpeechSynthesisUtterance;
   });

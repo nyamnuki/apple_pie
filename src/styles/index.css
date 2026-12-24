@@ -239,7 +239,15 @@ html[data-easy-read]:not([lang='ko']) button {
     0 0 0 3px rgb(var(--color-cream)),
     0 0 0 7px rgb(var(--color-wood) / 0.9);
 }
+/* 아이가 한동안 가만히 있을 때의 힌트 단추: 테두리로 알리고 세 번 살짝 흔들린다 */
+.hint-still {
+  outline: 4px solid rgb(var(--color-wood));
+  outline-offset: 2px;
+}
 @media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce-motion]) .hint-still {
+    animation: hint-still 0.8s ease-in-out 3;
+  }
   html:not([data-reduce-motion]) .village-now {
     animation: village-glow 2.4s ease-in-out infinite;
   }
@@ -259,6 +267,18 @@ html[data-easy-read]:not([lang='ko']) button {
   }
   html:not([data-reduce-motion]) .reward-bag {
     animation: reward-bag 0.9s ease-out both;
+  }
+}
+@keyframes hint-still {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-7deg) scale(1.06);
+  }
+  75% {
+    transform: rotate(7deg) scale(1.06);
   }
 }
 @keyframes cheer-bounce {

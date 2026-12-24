@@ -1,6 +1,9 @@
 import BigButton from '../../../components/BigButton';
 import { Lightbulb } from '../../../components/icons';
 import { useI18n } from '../../../i18n';
+import { useSound } from '../../../services/audio/SoundProvider';
+import { repeatLine } from '../../../services/speech/speech';
+import { useStill } from './useStill';
 
 interface Props {
   onHint: () => void;
@@ -10,13 +13,18 @@ interface Props {
 
 // 틀리기 전에 아이가 스스로 다음 힌트를 보는 단추 (lessonFlow.ts 'hint').
 // 모르는 문제를 찍어서 맞히는 대신 도움을 청하도록: 누를 때마다 살펴보기 → 직접 해 보기 → 같이 해 보기로 한 단계씩.
+// 한동안 가만히 있으면 안내를 한 번 더 말해 주고, 이 단추가 살짝 흔들려 도움을 청해도 된다고 알려 준다 (useStill.ts).
 export default function HintButton({ onHint, slim = false, wide = false }: Props) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const { voiceOn } = useSound();
+  const still = useStill(() => {
+    if (voiceOn) repeatLine(locale);
+  });
   return (
     <BigButton
       variant="sun"
-      data-hint-button=""
-      className={`shrink-0 !min-h-[48px] min-w-[48px] !px-3 !py-1 !text-base ${slim ? '-my-2' : ''}`}
+      data-hint-button={still ? 'still' : ''}
+      className={`shrink-0 !min-h-[48px] min-w-[48px] !px-3 !py-1 !text-base ${slim ? '-my-2' : ''} ${still ? 'hint-still' : ''}`}
       aria-label={t('math.a11y.hint')}
       onClick={onHint}
     >
