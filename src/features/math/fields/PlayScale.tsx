@@ -1,5 +1,5 @@
 import { createContext, useContext, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { boardScale, isTight, shrinkToFit } from './playScale';
+import { boardScale, isTight, nextShrink } from './playScale';
 
 const ScaleContext = createContext(1);
 const TightContext = createContext(false);
@@ -24,6 +24,7 @@ export function scaledPx(px: number, scale: number): number {
 // 놀이판(section) 크기가 바뀌면 배율을 다시 잰다. 놀이판의 바로 안쪽에 둔다.
 // 놀이판은 제 자리에서 찾는다: 부모가 준 ref 는 이 효과가 처음 돌 때 아직 비어 있어서, 첫 단계가 재지 않은 크기로 그려졌다
 // shrink: 장면이 판보다 길면 먼저 조이고, 그래도 길면 통째로 줄여 한눈에 보이게 한다.
+// 줄이는 만큼 넓게 펼쳐서(너비 100%/배율) 한 줄에 더 들어가게 하므로, 덜 줄여도 된다.
 // 셀 물건이 판 아래에 숨으면 아이가 틀리게 세기 때문. 수업의 만져 보기만 누를 자리가 작아지지 않게 쓰지 않는다
 export default function PlayScale({ pieces, shrink = false, children }: { pieces: number; shrink?: boolean; children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -31,37 +32,48 @@ export default function PlayScale({ pieces, shrink = false, children }: { pieces
   const [fit, setFit] = useState({ by: 1, height: 0 });
   const [scale, setScale] = useState(1);
   const [tight, setTight] = useState(false);
-  const squeezed = useRef(false);
+  // 줄이기의 기억: 어떤 장면을, 얼마나 낮은 판에서, 조였는지. 한 번 줄이면 그 장면에서는 다시 키우지 않는다
+  // (줄여서 짧아졌다고 다시 풀면 끝없이 오가고, 시범을 보는 동안 크기가 출렁인다). 판이 눈에 띄게 높아지면 처음부터 다시
+  const memo = useRef({ scene: '', room: 0, squeezed: false });
   useLayoutEffect(() => {
     const el = rootRef.current?.parentElement;
-    if (!el) return;
-    squeezed.current = false;
+    const content = contentRef.current;
+    if (!el || !content) return;
     const measure = () => {
       const style = getComputedStyle(el);
-      const padX = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight);
-      const padY = Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom);
-      const next = boardScale(el.clientWidth - padX, el.clientHeight - padY, pieces);
-      const roomH = el.clientHeight - padY;
-      const natural = contentRef.current?.offsetHeight ?? 0; // 줄이기(transform) 전의 높이라 줄여도 바뀌지 않는다
-      // 한 번 조이면 그대로 둔다: 조여서 짧아졌다고 다시 풀면 끝없이 오간다
-      if (shrink && natural > roomH + 1 && el.clientWidth - padX < 500) squeezed.current = true;
-      setTight(isTight(el.clientWidth - padX, roomH) || (squeezed.current && el.clientWidth - padX < 500));
-      const by = shrink ? shrinkToFit(natural, roomH) : 1;
-      setFit((prev) => (prev.by === by && prev.height === natural ? prev : { by, height: natural }));
-      setScale((prev) => (Math.abs(prev - next) < 0.02 ? prev : next));
+      const width = el.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+      const room = el.clientHeight - Number.parseFloat(style.paddingTop) - Number.parseFloat(style.paddingBottom);
+      const nextScale = boardScale(width, room, pieces);
+      setScale((prev) => (Math.abs(prev - nextScale) < 0.02 ? prev : nextScale));
+
+      const m = memo.current;
+      const scene = `${pieces}-${shrink}`;
+      let by = fit.by;
+      if (m.scene !== scene || room > m.room * 1.08) {
+        memo.current = { scene, room, squeezed: false };
+        by = 1;
+      } else m.room = Math.min(m.room, room);
+      const height = content.offsetHeight; // 줄이기(transform) 전의 높이
+      const over = shrink && by === fit.by && height * by > room + 1;
+      if (over && width < 500) memo.current.squeezed = true;
+      const wantTight = isTight(width, room) || (memo.current.squeezed && width < 500);
+      setTight(wantTight);
+      // 조인 모습으로 그려 본 뒤에도 넘칠 때만 줄인다. 바뀌면 이 효과가 다시 돌아 맞을 때까지 되풀이한다 (화면에 그리기 전에)
+      if (over && wantTight === tight) by = nextShrink(by, height, room);
+      setFit((prev) => (prev.by === by && prev.height === height ? prev : { by, height }));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    if (contentRef.current) ro.observe(contentRef.current);
+    ro.observe(content);
     return () => ro.disconnect();
-  }, [pieces, shrink]);
+  }, [pieces, shrink, fit.by, tight, scale]);
   return (
     <ScaleContext.Provider value={scale}>
       <TightContext.Provider value={tight}>
         <div ref={rootRef} data-play-scale={scale.toFixed(2)} data-tight={tight ? '' : undefined} className="flex min-h-full w-full items-center justify-center">
           <div className="w-full" style={fit.by < 1 ? shrunkBox(Math.ceil(fit.height * fit.by)) : undefined}>
-            <div ref={contentRef} data-scene="" data-shrink={fit.by < 1 ? fit.by : undefined} className="flex w-full justify-center" style={fit.by < 1 ? { transform: `scale(${fit.by})`, transformOrigin: 'top center' } : undefined}>
+            <div ref={contentRef} data-scene="" data-shrink={fit.by < 1 ? fit.by : undefined} className="flex w-full justify-center" style={fit.by < 1 ? { width: `${100 / fit.by}%`, transform: `scale(${fit.by})`, transformOrigin: 'top left' } : undefined}>
               {children}
             </div>
           </div>

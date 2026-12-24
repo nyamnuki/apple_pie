@@ -63,9 +63,12 @@ export function boardScale(boardW: number, boardH: number, pieces = 0): number {
   return Math.round(scale * 100) / 100;
 }
 
-// 장면(높이 natural)을 놀이판의 남는 높이에 맞추는 배율. 물건이 알아보기 어려울 만큼은 줄이지 않는다 (그때는 판 안에서 민다)
-const SMALLEST = 0.5;
-export function shrinkToFit(natural: number, room: number): number {
-  if (room < 8 || natural <= room + 1) return 1;
-  return Math.max(SMALLEST, Math.floor((room / natural) * 100) / 100);
+// 놀이판보다 긴 장면을 줄이는 다음 배율. by 로 그렸을 때 높이가 height 인데 남는 높이가 room 이라 넘칠 때 부른다.
+// 줄이면 옆으로 넓게 펼쳐져 높이도 함께 줄 수 있으므로 처음에는 제곱근만큼만, 그래도 넘치면 조금씩 더.
+// 물건이 알아보기 어려울 만큼은 줄이지 않는다 (그때는 판 안에서 민다)
+export const SMALLEST = 0.5;
+export function nextShrink(by: number, height: number, room: number): number {
+  if (room < 8 || height * by <= room + 1) return by;
+  const next = by === 1 ? Math.sqrt(room / height) : by - 0.04;
+  return Math.max(SMALLEST, Math.floor(next * 100) / 100);
 }
