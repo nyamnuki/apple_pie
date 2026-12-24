@@ -1,9 +1,32 @@
 import { readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test, expect, type Page } from '@playwright/test';
 import { startApp, seed } from './helpers';
 
 // 홈 화면 설치 정보와 인터넷 없이 실행 (서비스 워커는 이 파일에서만 켠다)
 test.use({ serviceWorkers: 'allow' });
+
+// 이 테스트만의 서버: 끄면 정말로 연결이 끊긴다. (브라우저의 '오프라인 흉내'는 WebKit 에서 서비스 워커까지 막아 버린다)
+const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+async function ownSite() {
+  const server = createServer((req, res) => {
+    const path = normalize(decodeURIComponent(new URL(req.url!, 'http://x').pathname));
+    readFile(join(DIST, path.endsWith('/') ? `${path}index.html` : path)).then(
+      (body) => res.writeHead(200, { 'content-type': TYPES[extname(path) || '.html'] ?? 'application/octet-stream' }).end(body),
+      () => res.writeHead(404).end(),
+    );
+  });
+  await new Promise<void>((ok) => server.listen(0, 'localhost', ok));
+  return {
+    url: `http://localhost:${(server.address() as AddressInfo).port}`,
+    stop: () => new Promise<void>((ok) => { server.close(() => ok()); server.closeAllConnections(); }),
+  };
+}
 
 test('홈 화면에 설치할 수 있는 정보(이름·아이콘)가 있다', async ({ page, request }) => {
   await page.goto('/');
@@ -29,14 +52,15 @@ test('영어를 저장하면 설치 이름은 Math Town', async ({ page, context
   expect(manifest).toMatchObject({ name: 'Math Town', short_name: 'Math Town' });
 });
 
-test('한 번 열고 나면 인터넷이 끊겨도 앱이 열리고 놀 수 있다', async ({ page, context }) => {
-  await page.goto('/');
+test('한 번 열고 나면 인터넷이 끊겨도 앱이 열리고 놀 수 있다', async ({ page }) => {
+  const site = await ownSite();
+  await page.goto(`${site.url}/`);
   // 서비스 워커가 파일을 모두 내려받고 이 화면을 맡을 때까지 기다린다
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
   await page.reload();
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
 
-  await context.setOffline(true);
+  await site.stop(); // 인터넷이 끊긴다
   await page.reload();
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
@@ -45,13 +69,12 @@ test('한 번 열고 나면 인터넷이 끊겨도 앱이 열리고 놀 수 있�
   await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
   // 글꼴도 앱 안에 있어 인터넷 없이 같은 글꼴로 보인다 (예전에는 Google 에서 받아 끊기면 기기 글꼴로 바뀌었다)
   await expect.poll(() => page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Nunito' && f.status === 'loaded'); })).toBe(true);
-  await context.setOffline(false);
 });
 
 // ===== 녹음한 목소리 =====
 const clips = Object.values(JSON.parse(readFileSync(new URL('../src/data/voice/ko.json', import.meta.url), 'utf8')) as Record<string, string>);
-const controlled = async (page: Page) => {
-  await page.goto('/');
+const controlled = async (page: Page, url = '') => {
+  await page.goto(`${url}/`);
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
 };
@@ -81,19 +104,27 @@ test('목소리 파일의 한 부분만 달라고 하면 그 부분만 준다 (�
   }
 });
 
-test('한 번 들은 목소리는 인터넷이 끊겨도, 새 버전이 나와도 남아 있다', async ({ page, context }) => {
-  // 옛 버전이 받아 둔 목소리와 다른 파일이 있는 휴대폰
-  await page.goto('/manifest.webmanifest');
-  await page.evaluate(async (file) => {
+test('한 번 들은 목소리는 인터넷이 끊겨도, 새 버전이 나와도 남아 있다', async ({ page }) => {
+  const site = await ownSite();
+  // 옛 버전이 받아 둔 목소리와 다른 파일이 있는 휴대폰.
+  // 테스트 브라우저는 저장한 것을 메모리에만 두고, WebKit 은 그 칸을 연 화면이 하나도 없으면 비워 버린다.
+  // 진짜 휴대폰은 디스크에 남으므로, 여기서는 칸을 연 화면을 하나 켜 둔다
+  const holder = await page.context().newPage();
+  await holder.goto(`${site.url}/manifest.webmanifest`);
+  await holder.evaluate(async (file) => {
     const old = await caches.open('math-town-old');
     await old.add(`/voice/ko/${file}`);
     await old.add('/manifest.webmanifest');
+    (window as unknown as { keep: Cache }).keep = old;
   }, clips[1]);
-  await controlled(page);
+  await controlled(page, site.url);
   await expect.poll(() => page.evaluate(() => caches.has('math-town-old'))).toBe(false);
   await get(page, clips[2], 'bytes=0-1');
+  // 목소리 칸에 둘 다 담겨 있다
+  const kept = () => page.evaluate(async () => (await (await caches.open('math-voice')).keys()).map((r) => r.url.split('/').pop()).sort());
+  await expect.poll(kept).toEqual([clips[1], clips[2]].sort());
 
-  await context.setOffline(true);
+  await site.stop(); // 인터넷이 끊긴다
   expect(await get(page, clips[1])).toMatchObject({ status: 200 }); // 옛 버전에서 옮겨 온 것
   expect(await get(page, clips[2], 'bytes=0-')).toMatchObject({ status: 206 }); // 부분만 달라고 해도 통째로 받아 두었다
   // 재생기로도 끝까지 소리가 난다
@@ -109,5 +140,4 @@ test('한 번 들은 목소리는 인터넷이 끊겨도, 새 버전이 나와�
     `./voice/ko/${clips[2]}`,
   );
   expect(played).toBe('ended');
-  await context.setOffline(false);
 });

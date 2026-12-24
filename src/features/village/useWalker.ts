@@ -74,7 +74,10 @@ export function useWalker<P extends WalkPlace>({ grid, places, initial, reduceMo
 
   // 한 장면마다 조금씩 걷기
   const tick = (now: number) => {
-    const dt = Math.min(0.05, Math.max(0, (now - lastTime.current) / 1000));
+    const gone = Math.max(0, (now - lastTime.current) / 1000);
+    // 화면이 느리게 그려지는 폰에서도 걷는 시간이 늘어지지 않게, 정해진 길은 지난 시간만큼 간다 (화면을 껐다 켰을 때만 막는다).
+    // 화살표 키로 걸을 때는 조금씩: 한 번에 멀리 가면 벽을 건너뛸 수 있다
+    const dt = Math.min(route.current.length ? 0.4 : 0.05, gone);
     lastTime.current = now;
     let p = posRef.current;
     if (route.current.length) {

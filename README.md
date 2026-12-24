@@ -253,12 +253,15 @@ docs/             배포 안내
 
 ```bash
 npm run test:unit   # 단위 테스트 (Vitest, 1초 안팎): 규칙만 빠르게 검사
-npx playwright install chromium   # 처음 한 번만: 브라우저 테스트용 브라우저 내려받기
+npx playwright install chromium webkit   # 처음 한 번만: 브라우저 테스트용 브라우저 내려받기
 # 이미 다른 버전의 Chromium 이 깔려 있으면 내려받는 대신 경로만 알려 줘도 된다:
 #   PW_CHROMIUM_PATH=/path/to/chrome npm run test:e2e
 npm run test:e2e    # 브라우저 테스트 (Playwright): 배포용으로 빌드한 뒤 실제 브라우저로 조작
 npm test            # 둘 다
 ```
+
+브라우저 테스트는 두 번 돕니다: `chromium`(안드로이드 폰 크기)과 `iphone`(아이폰 사파리와 같은 엔진인 WebKit, 아이폰 14 크기).
+하나만 돌리려면 `npm run test:e2e -- --project=iphone`. 다만 '누른 뒤에만 소리가 난다'는 아이폰의 규칙은 WebKit 검사에서 똑같이 만들 수 없어서, 진짜 아이폰에서 들어 보는 일을 대신하지는 못합니다.
 
 **단위 테스트** (`src/**/*.test.ts`)
 
@@ -287,7 +290,8 @@ npm test            # 둘 다
 | `tests/math.spec.ts` | 놀이 4종 전체 진행, 예상 비교, 힌트 3단계(2단계는 직접 해 봐야 다시 고르기, 3단계는 같이 찾기), 보상 화면, 한국어 진행 |
 | `tests/moonlight.spec.ts` | 달빛 숲 잠금·열림, 규칙 찾기·도형 찾기·길이 재기 놀이, 달빛 숲 재료 가구, 한국어 |
 | `tests/cave.spec.ts` | 수정 동굴 잠금·열림, 2씩 뛰어 세기·10씩 묶어 세기 놀이(묶음 누르면 2·10씩 늘어남), 동굴 재료 가구, 놀이 기록 저장, 한국어 |
-| `tests/offline.spec.ts` | 홈 화면 설치 정보(이름·아이콘 파일), 한 번 연 뒤 인터넷을 끊어도 앱이 열리고 놀이가 시작됨 |
+| `tests/realVoice.spec.ts` | 녹음한 목소리(mp3)를 진짜로 틀어 끝까지 나오는지, 두 문장이 이어지는지 |
+| `tests/offline.spec.ts` | 홈 화면 설치 정보(이름·아이콘 파일), 한 번 연 뒤 인터넷을 끊어도(테스트용 서버를 꺼서) 앱이 열리고 놀이가 시작됨 |
 | `tests/rewards.spec.ts` | 보상 재료, 처음 보너스 1번만, 공방에서 만들기, 방에 놓기, 가방(재료를 더 얻는 곳), 공방 다음 목표, 마을 완성(축하는 처음 한 번, 지도 리본), 다음 놀이 버튼 |
 | `tests/ledger.spec.ts` | 보물 상자(날짜별 상자와 구슬 목걸이, 휴대폰·아이패드), 보상 화면에서 새 상자와 구슬, 빈 화면, 어른 화면 설명 |
 | `tests/room.spec.ts` | 루루의 질문(세기·번호·다음 질문), 놓기, 겹침 막기, 놓을 수 없는 칸 → 옆 자리 권하기·'여기에 놓기', 그만두기, 미리 보기, 돌릴 수 없을 때 안내, 옮기기·치우기, 저장 |

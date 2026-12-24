@@ -275,6 +275,7 @@ test('읽어 주는 빠르기: 천천히로 바꾸면 바로 천천히 들려주
 });
 
 test('내 방 작은 단추 두 개(오늘의 문제·골고루 바구니): 키 큰 화면은 한 줄씩 이름 듣기, 낮은 화면은 한 줄에 둘', async ({ page, context }) => {
+  await page.setViewportSize({ width: 412, height: 839 });
   await mockSpeech(context);
   await mockClips(context);
   const four = ['counting1', 'addition1', 'subtraction1', 'difference1'];
@@ -287,7 +288,7 @@ test('내 방 작은 단추 두 개(오늘의 문제·골고루 바구니): 키 
   const extras = page.locator('[data-room-extras]');
   await expect(extras.locator('[data-daily]')).toBeVisible();
   await expect(extras.locator('[data-basket-open]')).toBeVisible();
-  // 키 큰 세로 화면 (Pixel 7): 단추가 위아래로, 저마다 옆에 이름 듣기
+  // 키 큰 세로 화면: 단추가 위아래로, 저마다 옆에 이름 듣기
   const dailyBox = (await extras.locator('[data-daily]').boundingBox())!;
   const basketBox = (await extras.locator('[data-basket-open]').boundingBox())!;
   expect(basketBox.y).toBeGreaterThan(dailyBox.y + dailyBox.height - 1);

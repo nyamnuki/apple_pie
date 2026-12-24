@@ -207,25 +207,29 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
     let stepCount = 0;
     setMoving(true);
     const tick = (now: number) => {
+      // 화면이 느리게 그려지는 폰에서도 걷는 시간이 늘어지지 않게: 지난 시간만큼 칸을 넘긴다 (한 번에 4칸까지)
+      t0 = Math.max(t0, now - ms * 4);
+      while (route.current[0] && now - t0 >= ms) {
+        const next = route.current.shift()!;
+        setFacing((f) => faceOf(next.c - from.c, next.r - from.r, f));
+        setPos(next);
+        tileRef.current = next;
+        setTile(next);
+        from = next;
+        t0 += ms;
+        stepCount += 1;
+        setStep(stepCount % 2 ? 1 : 0);
+        follow(next.r, false);
+      }
       const next = route.current[0];
       if (!next) {
         stop();
         arrive();
         return;
       }
-      const k = Math.min(1, (now - t0) / ms);
+      const k = Math.max(0, (now - t0) / ms);
       setFacing((f) => faceOf(next.c - from.c, next.r - from.r, f));
       setPos({ c: from.c + (next.c - from.c) * k, r: from.r + (next.r - from.r) * k });
-      if (k >= 1) {
-        route.current.shift();
-        tileRef.current = next;
-        setTile(next);
-        from = next;
-        t0 = now;
-        stepCount += 1;
-        setStep(stepCount % 2 ? 1 : 0);
-        follow(next.r, false);
-      }
       frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
