@@ -149,7 +149,7 @@ function Round({ round, index, onBack, onNext }: { round: QuickRound; index: num
           <Sparkles filled={index + (phase === 'done' ? 1 : 0)} />
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={phase === 'done' ? 'happy' : mustLook ? 'cheer' : 'thinking'} text={text} say={say} soon={[t('quick.watch'), t('quick.ask'), t('math.rightPrefix'), t('quick.whySay'), t('quick.lookAgain'), t('math.foundTogether'), t('quick.ready')]} />
+          <GuideBubble waiting={phase === 'ready' || phase === 'ask'} inPlay compact speaker="lulu" expression={phase === 'done' ? 'happy' : mustLook ? 'cheer' : 'thinking'} text={text} say={say} soon={[t('quick.watch'), t('quick.ask'), t('math.rightPrefix'), t('quick.whySay'), t('quick.lookAgain'), t('math.foundTogether'), t('quick.ready')]} />
         </div>
         <section
           data-quick-phase={phase}

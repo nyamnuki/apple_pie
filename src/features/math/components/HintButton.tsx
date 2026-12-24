@@ -3,7 +3,7 @@ import { Lightbulb } from '../../../components/icons';
 import { useI18n } from '../../../i18n';
 import { useSound } from '../../../services/audio/SoundProvider';
 import { repeatLine } from '../../../services/speech/speech';
-import { useStill } from './useStill';
+import { useStill } from '../../../components/useStill';
 
 interface Props {
   onHint: () => void;

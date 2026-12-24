@@ -243,6 +243,9 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     }
   })();
 
+  // 아이가 무언가 눌러야 넘어가는 때: 한동안 가만히 있으면 안내를 한 번 더 읽는다 (GuideBubble waiting)
+  const myTurn = state.stage === 'observe' || state.stage === 'predict' || (state.stage === 'manipulate' && !state.manipulated) || (state.stage === 'apply' && !state.solved);
+
   // 루루의 표정: 예상할 땐 생각 중, 틀렸을 땐 응원, 맞혔을 땐 기쁨, 예상과 다르면 '와!' 놀람
   const expression: Expression = (() => {
     switch (state.stage) {
@@ -419,7 +422,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
             )}
           </div>
           <div className="[grid-area:guide]">
-            <GuideBubble text={guide} say={guideSay} soon={guideSoon} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
+            <GuideBubble waiting={myTurn} text={guide} say={guideSay} soon={guideSoon} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}

@@ -2,10 +2,9 @@ import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { startApp, seed, makeSave, goToRegion } from './helpers';
 import { ko } from '../src/i18n/locales/ko';
 
-// 문제 앞에서 한동안 가만히 있으면: 안내를 한 번만 더 말해 주고 힌트 단추를 알려 준다
-async function openBalance(page: Page, context: BrowserContext, voice: boolean) {
-  await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1'] }), locale: 'ko' });
-  await context.addInitScript((on) => {
+// 녹음 재생을 흉내 내어 튼 파일을 적는다
+const mockVoice = (context: BrowserContext, voice: boolean) =>
+  context.addInitScript((on) => {
     localStorage.setItem('mathTown.settings', JSON.stringify({ voice: on, music: false, sound: false, breakMinutes: 0 }));
     localStorage.setItem('mathTown.balance', JSON.stringify({ stage: 1 }));
     const w = window as unknown as { __clips: string[] };
@@ -21,6 +20,11 @@ async function openBalance(page: Page, context: BrowserContext, voice: boolean) 
       pause() {}
     };
   }, voice);
+
+// 문제 앞에서 한동안 가만히 있으면: 안내를 한 번만 더 말해 주고 힌트 단추를 알려 준다
+async function openBalance(page: Page, context: BrowserContext, voice: boolean) {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1'] }), locale: 'ko' });
+  await mockVoice(context, voice);
   await page.clock.install();
   await page.goto('/');
   await startApp(page);
@@ -60,4 +64,26 @@ test('읽어 주기를 꺼 두면 말없이 힌트 단추만 알려 준다', asy
   await page.clock.runFor(23_000);
   await expect(hint(page)).toHaveAttribute('data-hint-button', 'still');
   expect(await clips(page)).toHaveLength(0);
+});
+
+test('놀이의 만져 보기에서도: 가만히 있으면 안내를 한 번 더, 사과를 세는 동안에는 말하지 않는다', async ({ page, context }) => {
+  await seed(context, { save: makeSave(), locale: 'ko' });
+  await mockVoice(context, true);
+  await page.clock.install();
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '놀이하기' }).click();
+  await goToRegion(page, /^도토리 마을/);
+  await page.getByRole('button', { name: /사과 세기/ }).first().click();
+  await page.locator('main button:has(svg[data-icon="arrow-right"])').click(); // 만져 보기
+  const apple = page.getByRole('button', { name: ko.math.a11y.countItem });
+  await expect(apple.first()).toBeVisible();
+  const line = (await clips(page)).at(-1);
+  const start = (await clips(page)).length;
+  await page.clock.runFor(12_000);
+  await apple.first().click(); // 누르면 처음부터 다시 기다린다
+  await page.clock.runFor(12_000);
+  expect((await clips(page)).slice(start).filter((c) => c === line)).toHaveLength(0);
+  await page.clock.runFor(12_000);
+  expect((await clips(page)).slice(start).filter((c) => c === line)).toHaveLength(1);
 });
