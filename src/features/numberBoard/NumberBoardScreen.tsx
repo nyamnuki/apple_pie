@@ -125,7 +125,7 @@ function Round({ round, index, onBack, onNext }: { round: BoardRound; index: num
           {!done && !hinted && wrong.length === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
+          <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t('math.rightPrefix'), t('numberBoard.filled'), t('numberBoard.rule'), t('numberBoard.hint'), t('math.foundTogether'), t('numberBoard.ask')]} />
         </div>
         <section className="flex min-h-[176px] flex-1 [@media(max-height:700px)]:min-h-[150px] items-center justify-center overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={`${t('numberBoard.a11y.board')} ${spoken}`} data-board-grid={done ?? 'open'} className="grid h-full max-h-[250px] w-full max-w-[420px] grid-cols-5 grid-rows-3 gap-1">

@@ -100,7 +100,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
           {canHint(attempt) && <HintButton onHint={() => act({ type: 'hint', handsOn: lesson.apply.kind !== 'chain' })} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact text={text} say={say} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
+          <GuideBubble inPlay compact text={text} say={say} soon={solved ? [] : [sayPart('correct'), t('daily.stamp'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
         </div>
         <section className="flex min-h-[200px] items-center justify-center overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 [@media(max-height:500px)]:!min-h-0 [grid-area:field]">
           <SceneField

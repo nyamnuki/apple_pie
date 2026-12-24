@@ -127,6 +127,22 @@ test('녹음 파일을 받지 못하면 (인터넷이 끊겼을 때) 기기 음�
   await expect.poll(() => spoken(page)).toEqual([{ text: '사과를 살펴봐요. 같이 세어 볼까요?', lang: 'ko-KR' }]);
 });
 
+test('답을 누르기 전에 맞았을 때와 다시 해 볼 때 할 말의 녹음을 미리 받아 둔다', async ({ page, context }) => {
+  await mockSpeech(context);
+  await mockClips(context); // 소리를 트는 것은 흉내 내므로, 받아 온 파일은 모두 미리 받기다
+  const asked: string[] = [];
+  page.on('request', (r) => r.url().includes('/voice/ko/') && asked.push(r.url().split('/').at(-1)!));
+  await seed(context, { locale: 'ko', save: makeSave({ completedLessons: ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1'] }) });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '놀이하기' }).click();
+  await page.getByRole('button', { name: /^수정 동굴/ }).click();
+  await page.locator('[data-balance-open] button').first().click();
+  await expect(page.locator('[data-balance-choice]').first()).toBeVisible();
+  for (const line of ['맞아요!', '양쪽이 똑같아요!', '왼쪽이 더 무거워요. 더 큰 수를 골라 봐요.', '같이 찾았어요!']) await expect.poll(() => asked).toContain(koFile(line));
+  expect(new Set(asked).size).toBe(asked.length); // 같은 파일을 두 번 받지 않는다
+});
+
 test('스티커 크게 보기: 이름을 읽어 주고, 화살표로 넘기고, Esc 로 닫으면 그 스티커로 돌아간다', async ({ page, context }) => {
   await mockSpeech(context);
   await mockClips(context);

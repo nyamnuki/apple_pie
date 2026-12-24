@@ -224,6 +224,25 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
     }
   })();
 
+  // 다음 단계에서 할 말 (녹음을 미리 받아 둔다: GuideBubble soon)
+  const guideSoon: string[] = (() => {
+    switch (state.stage) {
+      case 'observe':
+        return [t(k('manipulate'), vars(lesson.explore)), t(k('manipulateDone'), vars(lesson.explore))];
+      case 'manipulate':
+        return [t(k('manipulateDone'), vars(lesson.explore)), say('predict', lesson.predict)];
+      case 'predict':
+        return [t(lessonId === 'counting1' ? 'math.checkingCount' : 'math.checking'), say('verify', lesson.predict), t('math.guessRight'), t('math.guessGood')];
+      case 'verify':
+        return [t(k('discover')), say('apply', lesson.apply)];
+      case 'discover':
+      case 'apply':
+        return state.solved ? [t('math.completeTitle')] : [say('apply', lesson.apply), say('correct', lesson.apply), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map((h) => say(h, lesson.apply))];
+      case 'complete':
+        return [];
+    }
+  })();
+
   // 루루의 표정: 예상할 땐 생각 중, 틀렸을 땐 응원, 맞혔을 땐 기쁨, 예상과 다르면 '와!' 놀람
   const expression: Expression = (() => {
     switch (state.stage) {
@@ -400,7 +419,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
             )}
           </div>
           <div className="[grid-area:guide]">
-            <GuideBubble text={guide} say={guideSay} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
+            <GuideBubble text={guide} say={guideSay} soon={guideSoon} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}

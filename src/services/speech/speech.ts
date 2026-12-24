@@ -164,6 +164,11 @@ export function preloadNumbers(from: number, to: number, locale: Locale) {
   preloadClips(urls);
 }
 
+// 곧 읽을 문장의 녹음을 미리 받아 둔다. 답을 누르고 나서 파일을 받기 시작하면 그만큼 늦게 말한다. 녹음이 없는 문장은 건너뛴다
+export function preloadLines(lines: string[], locale: Locale) {
+  preloadClips(lines.map((l) => clipUrl(l.trim(), locale)).filter((u): u is string => u !== null));
+}
+
 export function stopSpeaking() {
   lineActive = false;
   stopClips();

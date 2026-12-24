@@ -5,7 +5,7 @@ import Character from './characters/Character';
 import { CHARACTERS, type CharacterId, type Expression } from '../data/characters/characters';
 import { useI18n } from '../i18n';
 import { useSound } from '../services/audio/SoundProvider';
-import { speak, stopSpeaking } from '../services/speech/speech';
+import { preloadLines, speak, stopSpeaking } from '../services/speech/speech';
 import { useCanSpeak } from '../services/speech/useCanSpeak';
 
 interface Props {
@@ -14,6 +14,7 @@ interface Props {
   speaker?: CharacterId; // 말하는 캐릭터 (기본: 루루)
   compact?: boolean; // 작은 말풍선 (방 화면처럼 자리가 좁을 때)
   say?: string[]; // 소리로 읽을 글 조각 (없으면 text). 조각마다 녹음된 목소리를 찾는다 (services/speech/clips.ts)
+  soon?: string[]; // 이 화면에서 다음에 할 수 있는 말: 녹음을 미리 받아 두어 답을 누르자마자 말하게
   bounce?: 'cheer'; // 맞혔을 때 한 번 폴짝 (약 1초). 움직임 줄이기에서는 움직이지 않는다.
   summary?: boolean; // 아주 큰 글씨: 놀이판 위 한 줄만. 긴 말은 스피커가 읽는다
   inPlay?: boolean; // 문제를 푸는 화면의 말풍선: 아주 큰 글씨 설정이면 저절로 summary (놀이판과 보기가 화면 밖으로 밀리지 않게)
@@ -23,7 +24,7 @@ interface Props {
 // 캐릭터의 말풍선. 상황에 맞는 표정을 함께 보여준다.
 // 화면 읽기 프로그램이 바뀐 말을 읽어 주도록 aria-live 를 쓴다.
 // 스피커 버튼을 누르면 소리 내어 읽어 주고, 설정의 '읽어 주기'가 켜져 있으면 말이 바뀔 때마다 자동으로 읽는다.
-export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, bounce, summary: short = false, inPlay = false, daily }: Props) {
+export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, soon, bounce, summary: short = false, inPlay = false, daily }: Props) {
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted, textSize } = useSound();
   const summary = short || (inPlay && textSize === 'xlarge');
@@ -43,6 +44,10 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
     speak(spokenKey.split('\n'), locale);
     // daily 는 화면마다 그대로라 뺐다
   }, [spokenKey, locale, voiceOn, interacted, speakable]); // eslint-disable-line
+  const soonKey = (soon ?? []).join('\n');
+  useEffect(() => {
+    if (speakable && voiceOn && soonKey) preloadLines(soonKey.split('\n'), locale);
+  }, [soonKey, locale, voiceOn, speakable]);
   // 화면을 떠나면 읽던 것을 멈춘다
   useEffect(() => () => stopSpeaking(), []);
 

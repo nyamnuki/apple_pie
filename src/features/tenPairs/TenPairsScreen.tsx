@@ -128,7 +128,7 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
           {!done && hint === null && <HintButton slim onHint={() => setState(askHint(state, board))} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} />
+          <GuideBubble inPlay compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t(askKey), t('math.rightPrefix'), t('tenPairs.nextPair'), t('tenPairs.few'), t('tenPairs.many'), t('tenPairs.star'), t('tenPairs.boardDone'), t('tenPairs.pick')]} />
         </div>
         <section className="flex min-h-[130px] flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={boxLabel} data-ten-box={covered ? 'covered' : `${a}+${b}`} className="flex min-h-0 w-full flex-1 items-center justify-center">
