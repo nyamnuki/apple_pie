@@ -81,7 +81,7 @@ test('거꾸로 그리면 써지지 않고, 손을 떼면 그 자리에서 이�
   // 아래에서 위로
   await page.mouse.move(...at(pts[pts.length - 1]));
   await page.mouse.down();
-  for (let i = pts.length - 1; i >= 8; i -= 2) await page.mouse.move(...at(pts[i]));
+  for (let i = pts.length - 1; i >= 14; i -= 2) await page.mouse.move(...at(pts[i]));
   await page.mouse.up();
   await expect(board(page)).toHaveAttribute('data-trace-at', '0');
   // 반만 그리고 떼기
