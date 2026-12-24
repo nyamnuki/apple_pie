@@ -9,21 +9,21 @@ const half = Math.ceil(ALL.length / 2);
 
 for (const [width, height, board] of [[375, 553, 118], [390, 664, 158], [750, 340, 158]] as const)
   for (const [part, ids] of [['앞', ALL.slice(0, half)], ['뒤', ALL.slice(half)]] as const)
-    test(`오늘의 문제: 답 단추가 다 보인다 ${width}×${height} (${part} 놀이들)`, async ({ page, context }) => {
-      await page.setViewportSize({ width, height });
+    test(`오늘의 문제: 답 단추가 다 보인다 ${width}×${height} (${part} 놀이들)`, async ({ context }) => {
       await seed(context, { save: makeSave({ completedLessons: ALL }), locale: 'ko' });
       await context.addInitScript((s) => localStorage.setItem('mathTown.settings', JSON.stringify(s)), QUIET);
-      await page.goto('/');
       const problems: string[] = [];
       const shrunk: string[] = []; // 줄인 장면 (알려만 준다)
       for (const id of ids) {
-        // 오늘 문제로 고른 놀이를 바꿔 다시 연다
-        await page.evaluate((lessonId) => {
+        // 놀이마다 새 탭에서, 오늘 문제로 고른 놀이를 바꿔 연다 (한 탭을 열 번 넘게 새로 고치면 리눅스의 WebKit 이 죽는다)
+        const page = await context.newPage();
+        await page.setViewportSize({ width, height });
+        await page.addInitScript((lessonId) => {
           const d = new Date();
           const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
           localStorage.setItem('mathTown.dailyPick', JSON.stringify({ date, lessonId }));
         }, id);
-        await page.reload();
+        await page.goto('/');
         await startApp(page);
         await page.locator('[data-daily]').click();
         await expect(page.locator('[data-play-board]')).toBeVisible();
@@ -49,6 +49,7 @@ for (const [width, height, board] of [[375, 553, 118], [390, 664, 158], [750, 34
         if (m.wide) problems.push(`${id}: 놀이판 가로 넘침`);
         if (m.under > 24) problems.push(`${id}: 놀이판 안에서 ${m.under}px 숨음 (줄이기 ${m.shrink})`); // 셀 물건이 가려지지 않게
         if (m.shrink) shrunk.push(`${id} ${m.shrink}`);
+        await page.close();
       }
       console.info(`${width}x${height} 줄인 장면: ${shrunk.join(', ') || '없음'}`);
       expect(problems).toEqual([]);
