@@ -116,6 +116,8 @@ export function collectEnglishDraft(): EnglishLine[] {
   for (let n = 1; n <= 12; n++) add(`wrapUp.bubbleDay:${n}`, t('wrapUp.bubbleDay', { n: fmt(n) }), t('wrapUp.bubbleDay', { n: fmt(n) }));
   // 반짝 세기 (2026-12-21)
   for (const key of ['quick.title', 'quick.intro', 'quick.ready', 'quick.watch', 'quick.ask', 'quick.lookAgain', 'quick.whySay', 'quick.done', 'quick.moreNext', 'math.rightPrefix']) add(key, t(key), t(key));
+  // 짝 찾아 10 만들기 (2026-12-24)
+  for (const key of ['tenPairs.title', 'tenPairs.intro', 'tenPairs.pick', 'tenPairs.empty', 'tenPairs.think', 'tenPairs.few', 'tenPairs.many', 'tenPairs.star', 'tenPairs.nextPair', 'tenPairs.boardDone', 'tenPairs.done', 'tenPairs.moreNext']) add(key, t(key), t(key));
 
   const merged = new Map<string, Draft>();
   const aloudOrder: string[] = [];
