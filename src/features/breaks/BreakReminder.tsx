@@ -3,7 +3,7 @@ import Character from '../../components/characters/Character';
 import BigButton from '../../components/BigButton';
 import { useI18n } from '../../i18n';
 import { useSound } from '../../services/audio/SoundProvider';
-import { speak } from '../../services/speech/speech';
+import { allowRepeat, speak } from '../../services/speech/speech';
 import { useBackHandler } from '../../app/backButton';
 import { noteRest } from '../wrapUp/dayLog';
 
@@ -62,6 +62,10 @@ export default function BreakReminder() {
 
   if (!resting) return null;
   const ready = left <= 0;
+  const back = () => {
+    setResting(false);
+    allowRepeat(); // 쉬고 와서 가만히 있으면 하던 문제를 한 번 더 말해 준다
+  };
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-bark/40 p-4">
       <div role="dialog" aria-modal="true" aria-labelledby="break-title" aria-describedby="break-body" className="storybook-card flex w-full max-w-sm flex-col items-center gap-3 rounded-[2rem] p-6 text-center">
@@ -81,7 +85,7 @@ export default function BreakReminder() {
           </div>
           {!ready && <span className="w-8 text-xl font-bold tabular-nums">{left}</span>}
         </div>
-        <BigButton size="lg" className="w-full" disabled={!ready} onClick={() => setResting(false)}>
+        <BigButton size="lg" className="w-full" disabled={!ready} onClick={back}>
           {t('breaks.back')}
         </BigButton>
       </div>

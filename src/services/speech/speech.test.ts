@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { countWord, forgetLine, preloadLines, repeatLine, speak, speakNumber } from './speech';
+import { allowRepeat, countWord, forgetLine, preloadLines, rememberLine, repeatLine, speak, speakNumber } from './speech';
 import { clipUrl } from './clips';
 
 describe('세는 말', () => {
@@ -51,8 +51,8 @@ describe('세는 수와 안내 문장', () => {
   });
 });
 
-describe('마지막 안내 다시 읽기', () => {
-  it('같은 말은 한 번만 더 읽고, 새 말이면 다시 한 번, 화면을 떠나면 읽지 않는다', async () => {
+describe('안내 다시 읽기', () => {
+  it('말풍선의 말을 한 번만 더 읽는다. 사이에 끼어든 말은 되풀이하지 않고, 화면을 떠나면 읽지 않는다', () => {
     const said: string[] = [];
     const g = globalThis as unknown as Record<string, unknown>;
     g.window = { speechSynthesis: { speaking: false, cancel: () => {}, speak: (u: { text: string }) => said.push(u.text), getVoices: () => [] } };
@@ -61,18 +61,25 @@ describe('마지막 안내 다시 읽기', () => {
     };
     forgetLine();
     repeatLine('en');
-    expect(said).toEqual([]); // 읽은 말이 없으면 조용히
-    speak('Find a pair', 'en');
+    expect(said).toEqual([]); // 기억한 말이 없으면 조용히
+    rememberLine(['Find a pair']);
+    speak('Let us take a rest', 'en'); // 쉬어 가기 알림
     repeatLine('en');
     repeatLine('en');
-    expect(said).toEqual(['Find a pair', 'Find a pair']);
-    speak('Look again', 'en');
+    rememberLine(['Find a pair']); // 같은 말이면 다시 읽을 거리가 생기지 않는다
     repeatLine('en');
-    expect(said.slice(2)).toEqual(['Look again', 'Look again']);
-    speak('One more', 'en');
+    expect(said).toEqual(['Let us take a rest', 'Find a pair']);
+    allowRepeat(); // 쉬고 돌아오면 한 번 더
+    repeatLine('en');
+    repeatLine('en');
+    expect(said.slice(2)).toEqual(['Find a pair']);
+    rememberLine(['Look again']);
+    repeatLine('en');
+    expect(said.at(-1)).toBe('Look again');
+    rememberLine(['One more']);
     forgetLine();
     repeatLine('en');
-    expect(said.slice(4)).toEqual(['One more']);
+    expect(said).toHaveLength(4);
     delete g.window;
     delete g.SpeechSynthesisUtterance;
   });

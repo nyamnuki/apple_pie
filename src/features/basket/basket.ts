@@ -2,7 +2,7 @@ import { LESSONS, getLesson } from '../../data/math/lessons';
 import { reviewScore, type DailyStat } from '../daily/daily';
 import { lessonForSeed } from '../math/variation';
 import { dateKey } from '../../utils/dates';
-import { readString, writeString } from '../../services/storage/localStore';
+import { readString, removeKey, writeString } from '../../services/storage/localStore';
 import type { Level } from '../../data/math/sceneRules';
 import type { LessonId, MathLesson } from '../../types/math';
 
@@ -96,6 +96,8 @@ export const writeBasketAt = (ids: readonly LessonId[], at: number, today: Date 
 
 export const basketReady = (completed: readonly LessonId[]) => reviewable(completed).length >= BASKET_MIN;
 export const basketDoneToday = (today: Date = new Date()) => readString(BASKET_DONE_KEY) === dateKey(today);
+// 어른 설정의 '진행 상황 지우기': 오늘 바구니와 '오늘 채웠다'는 표시까지
+export const clearBasket = () => [BASKET_KEY, BASKET_DONE_KEY].forEach(removeKey);
 export const markBasketDone = (today: Date = new Date()) => writeString(BASKET_DONE_KEY, dateKey(today));
 
 // 오늘의 놀이가 바구니인 날: 모두 해 본 아이(다시 해 보기)이고, 바구니가 있고, 오늘 아직 안 채웠을 때.

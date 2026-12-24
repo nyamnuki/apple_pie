@@ -1,11 +1,12 @@
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
-import { startApp, seed, makeSave, goToRegion } from './helpers';
+import { startApp, seed, makeSave, goToRegion, answersFor, waitLastButtonEnabled } from './helpers';
 import { ko } from '../src/i18n/locales/ko';
 
 // 녹음 재생을 흉내 내어 튼 파일을 적는다
-const mockVoice = (context: BrowserContext, voice: boolean) =>
-  context.addInitScript((on) => {
-    localStorage.setItem('mathTown.settings', JSON.stringify({ voice: on, music: false, sound: false, breakMinutes: 0 }));
+// speakMs: 한 문장을 읽는 데 걸리는 시간
+const mockVoice = (context: BrowserContext, voice: boolean, { speakMs = 0, breakMinutes = 0 } = {}) =>
+  context.addInitScript(([on, ms, rest]) => {
+    localStorage.setItem('mathTown.settings', JSON.stringify({ voice: on, music: false, sound: false, breakMinutes: rest }));
     localStorage.setItem('mathTown.balance', JSON.stringify({ stage: 1 }));
     const w = window as unknown as { __clips: string[] };
     w.__clips = [];
@@ -14,17 +15,18 @@ const mockVoice = (context: BrowserContext, voice: boolean) =>
       onended: (() => void) | null = null;
       play() {
         w.__clips.push(this.src);
-        queueMicrotask(() => this.onended?.());
+        if (ms) setTimeout(() => this.onended?.(), ms as number);
+        else queueMicrotask(() => this.onended?.());
         return Promise.resolve();
       }
       pause() {}
     };
-  }, voice);
+  }, [voice, speakMs, breakMinutes] as const);
 
 // 문제 앞에서 한동안 가만히 있으면: 안내를 한 번만 더 말해 주고 힌트 단추를 알려 준다
-async function openBalance(page: Page, context: BrowserContext, voice: boolean) {
+async function openBalance(page: Page, context: BrowserContext, voice: boolean, breakMinutes = 0) {
   await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1'] }), locale: 'ko' });
-  await mockVoice(context, voice);
+  await mockVoice(context, voice, { breakMinutes });
   await page.clock.install();
   await page.goto('/');
   await startApp(page);
@@ -86,4 +88,52 @@ test('놀이의 만져 보기에서도: 가만히 있으면 안내를 한 번 �
   expect((await clips(page)).slice(start).filter((c) => c === line)).toHaveLength(0);
   await page.clock.runFor(12_000);
   expect((await clips(page)).slice(start).filter((c) => c === line)).toHaveLength(1);
+});
+
+test('쉬어 가기 알림 뒤에는 쉬자는 말이 아니라 하던 문제를 한 번 더 말한다', async ({ page, context }) => {
+  await openBalance(page, context, true, 15);
+  await expect.poll(async () => (await clips(page)).length).toBeGreaterThan(0);
+  const line = (await clips(page)).at(-1);
+  await page.clock.runFor(15 * 60_000 + 2000);
+  await expect(page.getByRole('dialog')).toBeVisible();
+  const rest = (await clips(page)).at(-1);
+  expect(rest).not.toBe(line);
+  await page.clock.runFor(22_000); // 쉬는 동안에는 문제를 말하지 않는다
+  expect((await clips(page)).at(-1)).toBe(rest);
+  await page.getByRole('dialog').getByRole('button').click();
+  await page.clock.runFor(24_000);
+  const all = await clips(page);
+  expect(all.at(-1)).toBe(line);
+  expect(all.filter((c) => c === rest)).toHaveLength(1);
+});
+
+test('해 보기: 안내를 다시 말하는 순간에 힌트 단추도 함께 알려 준다', async ({ page, context }) => {
+  await seed(context, { save: makeSave() });
+  await mockVoice(context, true, { speakMs: 3000 });
+  await page.clock.install();
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await goToRegion(page, /^Acorn Village/);
+  await page.getByRole('button', { name: /Counting Apples/ }).click();
+  const next = page.getByRole('button', { name: 'Next' });
+  await next.click();
+  const apple = page.getByRole('button', { name: 'Count this one' });
+  while (await apple.count()) await apple.first().click();
+  await page.clock.runFor(10_000);
+  await waitLastButtonEnabled(page);
+  await next.click();
+  await page.getByRole('group', { name: 'Answer choices' }).getByRole('button', { name: answersFor('counting1').firstPredict, exact: true }).click();
+  await page.clock.runFor(60_000); // 확인하기 시범
+  await waitLastButtonEnabled(page);
+  await next.click();
+  await next.click(); // 해 보기
+  const button = page.locator('[data-hint-button]');
+  await expect(button).toHaveAttribute('data-hint-button', '');
+  const before = (await clips(page)).length;
+  await page.clock.runFor(12_000);
+  await expect(button).toHaveAttribute('data-hint-button', '');
+  await page.clock.runFor(12_000);
+  await expect(button).toHaveAttribute('data-hint-button', 'still');
+  expect((await clips(page)).length).toBeGreaterThan(before);
 });

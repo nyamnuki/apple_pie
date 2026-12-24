@@ -5,7 +5,7 @@ import Character from './characters/Character';
 import { CHARACTERS, type CharacterId, type Expression } from '../data/characters/characters';
 import { useI18n } from '../i18n';
 import { useSound } from '../services/audio/SoundProvider';
-import { forgetLine, preloadLines, repeatLine, speak, stopSpeaking } from '../services/speech/speech';
+import { forgetLine, preloadLines, rememberLine, repeatLine, speak, stopSpeaking } from '../services/speech/speech';
 import { useStill } from './useStill';
 import { useCanSpeak } from '../services/speech/useCanSpeak';
 
@@ -37,6 +37,7 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   const spokenKey = spoken.join('\n');
   const first = useRef(true);
   useEffect(() => {
+    rememberLine(spokenKey.split('\n'));
     if (!(speakable && voiceOn && interacted)) return;
     if (first.current) {
       first.current = false;

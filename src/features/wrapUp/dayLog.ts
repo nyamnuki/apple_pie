@@ -48,7 +48,8 @@ export function readDayLog(now = new Date()): DayLog {
 
 const write = (log: DayLog) => writeString(DAY_LOG_KEY, JSON.stringify(log));
 // 어른 설정의 '진행 상황 지우기': 지운 놀이가 오늘의 마무리 장면에 남지 않게
-export const clearDayLog = () => removeKey(DAY_LOG_KEY);
+// ('오늘은 여기까지'도 지운다: 새로 시작한 아이에게 오늘의 놀이가 숨겨진 채 남지 않게)
+export const clearDayLog = () => [DAY_LOG_KEY, WRAP_STOP_KEY].forEach(removeKey);
 
 // 놀이를 끝냈을 때 (보상 화면이 뜰 때)
 export function noteFinished(lessonId: LessonId, sticker: string | null, now = new Date()): DayLog {
