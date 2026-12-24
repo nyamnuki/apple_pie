@@ -126,3 +126,12 @@ export function oftenMistakes(notes: MistakeNote[], now = new Date()): { kind: M
     .slice(0, SHOWN)
     .map(({ kind, found }) => ({ kind, lessons: LESSONS.filter((l) => found.some((m) => m.lesson === l.id)).map((l) => l.id) }));
 }
+
+// 며칠 안에 처음 답을 틀린 놀이 (최근 것부터, 놀이마다 한 번). 오늘 것은 빼서 하루는 쉬었다가 다시 만난다.
+// 복습 바구니가 먼저 담는다. 날이 지나면 저절로 빠지고, 다시 틀리면 다시 들어온다
+const AGAIN_DAYS = 3;
+export function missedLately(notes: MistakeNote[], now = new Date()): LessonId[] {
+  const oldest = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - AGAIN_DAYS));
+  const list = notes.filter((m) => m.day >= oldest && m.day < dateKey(now)).sort((a, b) => b.day.localeCompare(a.day));
+  return [...new Set(list.map((m) => m.lesson))];
+}
