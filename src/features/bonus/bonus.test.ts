@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { BONUS_OF, bonusFromBackup, bonusPlayed, bonusStage, bonusStages, clearBonus, freshBonusRegions, restoreBonus } from './bonus';
+import { BONUS_OF, TRACE, bonusesIn, bonusFromBackup, bonusPlayed, bonusStage, bonusStages, clearBonus, freshBonusRegions, restoreBonus } from './bonus';
 import { QUICK_KEY, writeStage as writeQuick } from '../quick/quick';
 import { TEN_PAIRS_KEY, writeStage as writeTen } from '../tenPairs/tenPairs';
 import { NUMBER_BOARD_KEY, writeStage as writeBoard } from '../numberBoard/numberBoard';
@@ -16,6 +16,7 @@ import { EVEN_PONDS_KEY, writeStage as writePonds } from '../evenPonds/evenPonds
 import { FILL_BASKETS_KEY, writeStage as writeFill } from '../fillBaskets/fillBaskets';
 import { BALANCE_KEY, writeStage as writeBalance } from '../balance/balance';
 import { REGIONS } from '../../data/regions/regions';
+import { TRACE_KEY, writeStage as writeTrace } from '../trace/trace';
 import { STAR_LINE_KEY, writeStage as writeStar } from '../starLine/starLine';
 
 describe('보너스 놀이', () => {
@@ -30,6 +31,8 @@ describe('보너스 놀이', () => {
     expect(BONUS_OF.rainbowLake?.key).toBe(EVEN_PONDS_KEY);
     expect(BONUS_OF.appleOrchard?.key).toBe(FILL_BASKETS_KEY);
     expect(Object.keys(BONUS_OF)).toHaveLength(REGIONS.length); // 마을마다 하나씩
+    expect(TRACE.key).toBe(TRACE_KEY);
+    expect(REGIONS.map((r) => bonusesIn(r.id).length)).toEqual([2, 1, 1, 1, 1, 1, 1]); // 첫 마을에만 '숫자 따라 그리기'가 더 있다
   });
 
   it('어른 화면의 단계는 1부터, 안 해 봤거나 망가진 값은 없음', () => {
@@ -56,7 +59,9 @@ describe('보너스 놀이', () => {
     writeFill(0);
     expect(freshBonusRegions()).toEqual([]);
     localStorage.setItem('mathTown.save', 'keep');
+    writeTrace(2);
     clearBonus();
+    expect(localStorage.getItem(TRACE_KEY)).toBeNull();
     expect(freshBonusRegions()).toHaveLength(7);
     expect(localStorage.getItem('mathTown.save')).toBe('keep');
   });
@@ -64,12 +69,13 @@ describe('보너스 놀이', () => {
   it('백업 파일에 단계를 담고, 다른 기기에서 그대로 되살린다', () => {
     writeQuick(2);
     writeStar(0);
+    writeTrace(1);
     const file = JSON.stringify({ app: 'math-town', bonus: bonusStages() });
-    expect(JSON.parse(file).bonus).toEqual({ acornVillage: 2, moonlightForest: 0 });
+    expect(JSON.parse(file).bonus).toEqual({ acornVillage: 2, moonlightForest: 0, trace: 1 });
     store.clear();
     writeBalance(1); // 새 기기에서 잠깐 해 본 것은 파일의 기록으로 바뀐다
     restoreBonus(bonusFromBackup(file));
-    expect(bonusStages()).toEqual({ acornVillage: 2, moonlightForest: 0 });
+    expect(bonusStages()).toEqual({ acornVillage: 2, moonlightForest: 0, trace: 1 });
   });
 
   it('단계가 없는 옛 백업이면 이 기기의 단계를 그대로 두고, 이상한 값은 버린다', () => {

@@ -13,8 +13,7 @@ import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import WeekGlance from './WeekGlance';
 import { clearPlayTime } from './playTime';
-import type { RegionId } from '../../types/resources';
-import { BONUS_OF, bonusStage, clearBonus } from '../bonus/bonus';
+import { bonusesIn, clearBonus, stageAt } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
 import { clearMistakes, oftenMistakes, readMistakes } from './mistakes';
 import { clearDayLog } from '../wrapUp/dayLog';
@@ -230,7 +229,9 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
                   );
                 })}
                 {/* 보너스 놀이: 무엇을 기르는 놀이인지와 지금 단계 */}
-                <BonusRow region={region.id} />
+                {bonusesIn(region.id).map((b) => (
+                  <BonusRow key={b.screen} bonus={b} />
+                ))}
               </ul>
             </div>
           ))}
@@ -319,11 +320,9 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   );
 }
 
-function BonusRow({ region }: { region: RegionId }) {
+function BonusRow({ bonus }: { bonus: ReturnType<typeof bonusesIn>[number] }) {
   const { t, formatNumber } = useI18n();
-  const bonus = BONUS_OF[region];
-  if (!bonus) return null;
-  const stage = bonusStage(region);
+  const stage = stageAt(bonus.key);
   return (
     <li data-bonus-row={bonus.screen} data-bonus-stage={stage ?? undefined} className="rounded-2xl border-2 border-dashed border-oak/60 bg-cream/80 px-4 py-2">
       <p className="text-lg font-bold">
