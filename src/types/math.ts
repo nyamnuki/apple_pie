@@ -49,7 +49,8 @@ export type MathScene =
   // 몇 개 더 많을까: a 개와 b 개(a > b)를 하나씩 짝지으면 짝 없이 남는 수가 차이
   | { kind: 'difference'; itemA: MathItemId; itemB: MathItemId; a: number; b: number }
   // 몇 번째: 줄을 선 items 중 앞(왼쪽)에서 position 번째는 무엇인지 (items 는 서로 다르다)
-  | { kind: 'ordinal'; items: MathItemId[]; position: number }
+  // position: 맨 앞(왼쪽)부터 센 자리. from 이 'back' 이면 맨 뒤(오른쪽)부터
+  | { kind: 'ordinal'; items: MathItemId[]; position: number; from?: 'back' }
   // 같은 수씩 묶기: 바구니 groups 개에 size 개씩 (나머지가 없다). 누르면 size 씩 뛰어 센다
   | { kind: 'equalGroups'; item: MathItemId; groups: number; size: number }
   // 칸 배열: rows 줄, 한 줄에 cols 개. 줄을 누르면 cols 씩 뛰어 센다

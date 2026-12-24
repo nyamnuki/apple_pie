@@ -35,7 +35,7 @@ export function answerOf(scene: MathScene): MathAnswer {
     case 'difference':
       return scene.a - scene.b;
     case 'ordinal':
-      return scene.items[scene.position - 1];
+      return scene.items[scene.from === 'back' ? scene.items.length - scene.position : scene.position - 1];
     case 'equalGroups':
     case 'times':
       return scene.groups * scene.size;
@@ -123,6 +123,7 @@ export function sceneVars(scene: MathScene, formatNumber: (n: number) => string,
       // countUp: 앞에서부터 그 자리까지 세는 수 ('1, 2' / 소리로 '하나, 둘'). 자리를 넘어 세지 않게
       return {
         ...vars,
+        ...word('end', tr(`lineEnds.${scene.from ?? 'front'}`)),
         nth: formatNumber(scene.position),
         nthWord: tr(`ordinalWords.n${scene.position}`),
         countUp: Array.from({ length: scene.position }, (_, i) => formatNumber(i + 1)).join(', '),

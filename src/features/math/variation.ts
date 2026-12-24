@@ -14,7 +14,7 @@ import type { MathAnswer, MathItemId, MathLesson, MathScene, MeasureThing, Shape
 // - 살펴보기·만져 보기(가르치는 장면)는 바꾸지 않는다 (문장이 그 장면을 설명하기 때문)
 //
 // 어려움 단계('hard')는 같은 놀이를 50 까지의 수로 낸다. 첫 판부터 바꾼다 (어려운 문제를 고른 것이므로).
-// 도형 찾기·시계·몇 번째·10 만들기는 수 크기가 어려움의 핵심이 아니라서 두 단계가 같다. 규칙 찾기는 되풀이 묶음의 짜임새가 어려워진다.
+// 도형 찾기·시계·10 만들기는 수 크기가 어려움의 핵심이 아니라서 두 단계가 같다. 규칙 찾기는 되풀이 묶음의 짜임새가 어려워지고, 몇 번째는 뒤에서도 센다.
 
 type Rng = () => number;
 
@@ -328,9 +328,18 @@ function varyPattern(scene: Extract<MathScene, { kind: 'pattern' }>, rng: Rng, l
   return { ...scene, unit, shown: int(rng, from, from + unit.length - 1) };
 }
 
+// 몇 번째, 어려운 단계(어려움, 또는 보통의 도전 단계 2부터): 두 번에 한 번은 맨 뒤에서부터 센다.
+// 한가운데는 앞에서 세나 뒤에서 세나 같아서 내지 않는다
+function fromBack(scene: Extract<MathScene, { kind: 'ordinal' }>, rng: Rng): MathScene {
+  const n = scene.items.length;
+  const spots = Array.from({ length: n - 1 }, (_, i) => i + 2).filter((p) => p * 2 !== n + 1);
+  return { ...scene, position: pick(rng, spots), from: 'back' };
+}
+
 // 장면 하나를 같은 종류·같은 가르치는 점으로 새로 만든다 (단계에 따라 수의 크기만 달라진다)
 export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', boost = 0): MathScene {
   if (scene.kind === 'pattern') return varyPattern(scene, rng, level, boost); // 수 크기가 아니라 짜임새로 어려워진다
+  if (scene.kind === 'ordinal' && boost >= (level === 'hard' ? 0 : 2) && rng() < 0.5) return fromBack(scene, rng);
   const hard = level === 'hard';
   if (boost < 0) {
     // 천천히 단계: 어려움은 보통 범위로, 보통은 작은 수로
@@ -518,8 +527,8 @@ export function clockChoices(scene: Extract<MathScene, { kind: 'clock' }>, rng: 
 
 // 몇 번째 선택지: 정답 + 바로 앞·뒤 (하나 덜·더 센 실수) + 뒤에서 센 것. 줄에 선 순서대로
 export function ordinalChoices(scene: Extract<MathScene, { kind: 'ordinal' }>): MathAnswer[] {
-  const p = scene.position - 1;
   const n = scene.items.length;
+  const p = scene.from === 'back' ? n - scene.position : scene.position - 1;
   const picks = new Set([p, p - 1, p + 1, n - 1 - p].filter((i) => i >= 0 && i < n));
   for (let i = 0; picks.size < Math.min(4, n); i++) picks.add(i);
   return [...picks].sort((a, b) => a - b).map((i) => scene.items[i]);
@@ -573,7 +582,7 @@ export const sceneKey = (scene: MathScene) => JSON.stringify(scene);
 
 // '같은 문제'인지 비교하는 값: 보통은 정답, 비교 문제는 정답('많은 쪽')이 일부러 같으므로 두 수
 // (짝수·홀수는 답이 둘뿐이라 개수로 비교)
-export const sameKey = (scene: MathScene) => (scene.kind === 'compare' ? `${scene.a}:${scene.b}` : scene.kind === 'pairs' ? `${scene.total}` : scene.kind === 'ordinal' ? `${scene.position}` : String(answerOf(scene)));
+export const sameKey = (scene: MathScene) => (scene.kind === 'compare' ? `${scene.a}:${scene.b}` : scene.kind === 'pairs' ? `${scene.total}` : scene.kind === 'ordinal' ? `${scene.from ?? ''}${scene.position}` : String(answerOf(scene)));
 
 
 // 판마다 만든 문제를 기억해 둔다 ('단계:놀이 id' → [0판, 1판, …] 과 이번 바퀴에 이미 낸 장면들)
