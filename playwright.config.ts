@@ -25,8 +25,9 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...(executablePath ? { launchOptions: { executablePath } } : {}) } },
-    // 아이폰 사파리와 같은 엔진(WebKit)과 화면 크기. 소리를 허락하는 규칙까지 진짜 아이폰과 똑같지는 않다
-    { name: 'iphone', use: { ...devices['iPhone 14'], browserName: 'webkit' } },
+    // 아이폰 사파리와 같은 엔진(WebKit)과 화면 크기. 소리를 허락하는 규칙까지 진짜 아이폰과 똑같지는 않다.
+    // GitHub 의 컴퓨터에서는 그림을 두세 배 느리게 그려서 시간을 넉넉히 준다
+    { name: 'iphone', timeout: 150_000, use: { ...devices['iPhone 14'], browserName: 'webkit' } },
   ],
   webServer: {
     command: `npm run build && npx vite preview --port ${PORT} --strictPort`,

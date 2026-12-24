@@ -19,7 +19,7 @@ for (const vp of [
       });
       await page.setViewportSize(vp);
       await page.goto('/');
-      expect(await page.evaluate(() => document.documentElement.getAttribute('data-text'))).toBe('xlarge');
+      await expect(page.locator('html')).toHaveAttribute('data-text', 'xlarge');
       expect(await overflow(page), 'title').toBe(false);
       await page.getByRole('button', { name: locale === 'ko' ? '시작하기' : 'Start' }).click();
       await expect(page.getByRole('button', { name: locale === 'ko' ? '다음' : 'Next' })).toBeVisible();

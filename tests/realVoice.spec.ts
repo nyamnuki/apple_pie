@@ -27,7 +27,7 @@ test('진짜 녹음이 끝까지 나오고, 두 문장을 이어서 읽는다', 
   await page.locator('[data-balance-open] button').first().click();
   await expect(page.locator('[data-balance-progress="1"]')).toBeVisible();
   const voice = () => page.evaluate(() => (window as unknown as { __voice: string[] }).__voice);
-  // 틀리면 두 조각('무거워요/가벼워요' 뒤에 이어지는 말)이나 다음 안내가 이어진다
+  // 첫 안내가 끝까지 나온 다음에 맞는 답을 누른다
   const [l, r] = (await page.locator('[data-balance-equation]').textContent())!.split('=');
   const answer = l.split('+').reduce((n, x) => n + Number(x), 0) - Number(r.split('+')[0]);
   await expect.poll(async () => (await voice()).filter((v) => v.startsWith('end')).length, { timeout: 20_000 }).toBeGreaterThan(0);

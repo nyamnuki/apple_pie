@@ -110,10 +110,10 @@ test('어른 화면의 안내 글은 선택할 수 있고, 놀이 화면의 글�
   await page.goto('/');
   await page.getByRole('button', { name: 'Open settings' }).click();
   const saveInfo = page.getByText('Your progress is saved on this device.');
-  expect(await saveInfo.evaluate((e) => getComputedStyle(e).userSelect)).toBe('text');
-  expect(await page.getByRole('button', { name: 'For grown-ups' }).evaluate((e) => getComputedStyle(e).userSelect)).toBe('none');
+  expect(await saveInfo.evaluate((e) => getComputedStyle(e).getPropertyValue('user-select') || getComputedStyle(e).getPropertyValue('-webkit-user-select'))).toBe('text');
+  expect(await page.getByRole('button', { name: 'For grown-ups' }).evaluate((e) => getComputedStyle(e).getPropertyValue('user-select') || getComputedStyle(e).getPropertyValue('-webkit-user-select'))).toBe('none');
   await page.getByRole('button', { name: 'Go back' }).click();
-  expect(await page.getByRole('heading', { level: 1 }).evaluate((e) => getComputedStyle(e).userSelect)).toBe('none');
+  expect(await page.getByRole('heading', { level: 1 }).evaluate((e) => getComputedStyle(e).getPropertyValue('user-select') || getComputedStyle(e).getPropertyValue('-webkit-user-select'))).toBe('none');
 });
 
 test('움직임 줄이기를 켠 기기에서는 애니메이션이 사실상 멈춘다', async ({ browser }) => {

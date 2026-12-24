@@ -38,14 +38,15 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # 아이폰 사파리와 같은 엔진(WebKit)
+  # 아이폰 사파리와 같은 엔진(WebKit)과 화면 크기로 같은 테스트를 한 번 더
   iphone:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
+    # 크롬보다 두세 배 느려서 여덟으로 나눈다
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,7 +55,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps webkit
-      - run: npm run test:e2e -- --project=iphone --shard=${{ matrix.shard }}/4
+      - run: npm run test:e2e -- --project=iphone --shard=${{ matrix.shard }}/8
       - uses: actions/upload-artifact@v4
         if: always()
         with:

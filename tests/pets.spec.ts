@@ -58,8 +58,11 @@ test('방 친구는 손가락으로 누르기 쉬운 크기 (44px 이상)', asyn
   await page.goto('/');
   await startApp(page);
   const pet = page.getByRole('button', { name: /Dudu the duckling/ });
-  const box = (await pet.boundingBox())!;
-  expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+  const size = async () => { const box = (await pet.boundingBox())!; return Math.min(box.width, box.height); };
+  await expect.poll(size).toBeGreaterThanOrEqual(44);
+  // 주소창이 있는 아이폰 사파리처럼 낮은 화면: 방이 작아져도 누르는 자리는 그대로
+  await page.setViewportSize({ width: 390, height: 664 });
+  await expect.poll(size).toBeGreaterThanOrEqual(44);
 });
 
 test('놀이로 4번째 스티커를 받으면 루루 옷장에 새 옷이 생겼다고 알려 준다', async ({ page, context }) => {
