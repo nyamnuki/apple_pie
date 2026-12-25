@@ -498,6 +498,7 @@ export const en = {
     intro: 'Put your finger on the round dot and follow the path!',
     ask: 'Now {n}! Start at the round dot.',
     right: 'Yes! That’s a lovely {n}.',
+    rightTens: 'Yes! {n}! One long bar is 10.',
     clear: 'Write it again',
     done: 'You wrote all five numbers! Great work.',
     moreNext: 'Next time there will be different numbers.',

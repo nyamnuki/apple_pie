@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_STAGE, ROUNDS, START, STEP, drag, guided, nextStage, nudge, parseStage, strokesOf, traceRounds, written, type Pen, type Pt } from './trace';
+import { MAX_STAGE, ROUNDS, START, STEP, boxOf, drag, guided, nextStage, nudge, parseStage, strokesOf, traceRounds, written, type Pen, type Pt } from './trace';
 
-const DIGITS = Array.from({ length: 10 }, (_, i) => i);
+const DIGITS = Array.from({ length: 21 }, (_, i) => i); // 0~20
 // 길을 그대로 따라 쓰기. shift: 손가락이 길에서 벗어난 정도, every: 몇 점마다 알려 주는지
 function write(n: number, shift = 0, every = 1): Pen {
   let pen = START;
@@ -22,7 +22,7 @@ describe('숫자 따라 그리기', () => {
       for (const pts of strokesOf(n)) {
         for (const q of pts) {
           expect(q.x).toBeGreaterThanOrEqual(10);
-          expect(q.x).toBeLessThanOrEqual(90);
+          expect(q.x).toBeLessThanOrEqual(boxOf(n).digits - 10);
           expect(q.y).toBeGreaterThanOrEqual(10);
           expect(q.y).toBeLessThanOrEqual(130);
         }
@@ -61,21 +61,38 @@ describe('숫자 따라 그리기', () => {
     for (const n of DIGITS) {
       let pen = START;
       let taps = 0;
-      while (!written(n, pen) && taps < 40) {
+      while (!written(n, pen) && taps < 60) {
         pen = nudge(n, pen);
         taps += 1;
       }
       expect(written(n, pen)).toBe(true);
-      expect(taps).toBeLessThan(20);
+      expect(taps).toBeLessThan(n < 10 ? 20 : 34);
     }
   });
 
-  it('단계: 1~5, 6~9와 0, 그다음은 섞어서 안내 점선 없이', () => {
+  it('두 자리 수는 앞자리를 다 쓴 다음 뒷자리로, 두 숫자가 겹치지 않는다', () => {
+    for (let n = 10; n <= 20; n++) {
+      const tens = strokesOf(Math.floor(n / 10)).length;
+      const strokes = strokesOf(n);
+      expect(strokes).toHaveLength(tens + strokesOf(n % 10).length);
+      const right = Math.max(...strokes.slice(0, tens).flat().map((q) => q.x));
+      const left = Math.min(...strokes.slice(tens).flat().map((q) => q.x));
+      expect(left - right, `${n}`).toBeGreaterThanOrEqual(21); // 길의 너비
+    }
+  });
+
+  it('단계: 1~5, 6~9와 0, 그다음은 섞어서 안내 점선 없이, 마지막은 10~20', () => {
     expect(traceRounds(0)).toEqual([1, 2, 3, 4, 5]);
     expect(traceRounds(1)).toEqual([6, 7, 8, 9, 0]);
-    for (let i = 0; i < 30; i++) expect(new Set(traceRounds(2)).size).toBe(ROUNDS);
-    expect([0, 1, 2].map(guided)).toEqual([true, true, false]);
-    expect([0, 1, 2].map(nextStage)).toEqual([1, 2, MAX_STAGE]);
-    expect([null, 'oops', '{"stage":9}', '{"stage":-1}', '{"stage":1}'].map(parseStage)).toEqual([0, 0, 2, 0, 1]);
+    for (let i = 0; i < 30; i++) {
+      expect(new Set(traceRounds(2)).size).toBe(ROUNDS);
+      expect(Math.max(...traceRounds(2))).toBeLessThan(10);
+      expect(new Set(traceRounds(3)).size).toBe(ROUNDS);
+      expect(Math.min(...traceRounds(3))).toBeGreaterThanOrEqual(10);
+      expect(Math.max(...traceRounds(3))).toBeLessThanOrEqual(20);
+    }
+    expect([0, 1, 2, 3].map(guided)).toEqual([true, true, false, false]);
+    expect([0, 1, 2, 3].map(nextStage)).toEqual([1, 2, 3, MAX_STAGE]);
+    expect([null, 'oops', '{"stage":9}', '{"stage":-1}', '{"stage":1}'].map(parseStage)).toEqual([0, 0, 3, 0, 1]);
   });
 });

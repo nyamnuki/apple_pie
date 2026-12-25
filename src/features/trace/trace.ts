@@ -4,7 +4,7 @@ import { readString, writeString } from '../../services/storage/localStore';
 // 점에서 시작해 숫자를 쓰는 차례대로 손가락으로 따라 쓴다. 수를 읽고 고르는 놀이만 있던 앱에 '써 보기'를 더한다
 // (3·7을 거꾸로 쓰는 일이 흔한 나이라, 어디서 시작해 어느 쪽으로 가는지가 배울 것이다).
 //  - 한 번에 숫자 5개. 점수·시간 제한·벌칙 없음. 손가락을 떼거나 길에서 벗어나면 그 자리에서 기다린다
-//  - 단계 0: 1~5 / 1: 6~9와 0 / 2: 섞어서, 화살표와 점선 없이
+//  - 단계 0: 1~5 / 1: 6~9와 0 / 2: 섞어서, 화살표와 점선 없이 / 3: 10~20, 앞자리부터 두 숫자를 이어서
 //  - 단계는 따로 된 칸(mathTown.trace)에만 둔다: 게임 저장(mathTown.save) 형식은 바꾸지 않는다
 
 export interface Pt {
@@ -13,7 +13,7 @@ export interface Pt {
 }
 
 export const ROUNDS = 5;
-export const MAX_STAGE = 2;
+export const MAX_STAGE = 3;
 export const TRACE_KEY = 'mathTown.trace';
 export const STEP = 4; // 길 위의 점 사이 거리 (숫자 칸은 가로 100, 세로 140)
 export const NEAR = 20; // 손가락이 길에서 이만큼까지 벗어나도 따라 쓴 것으로 본다
@@ -70,7 +70,17 @@ export function evenly(line: readonly Pt[], step = STEP): Pt[] {
 }
 
 const STROKES: readonly Pt[][][] = SHAPES.map((strokes) => strokes.map((s) => evenly(s)));
-export const strokesOf = (n: number): readonly Pt[][] => STROKES[n];
+// 두 자리 수: 앞자리 숫자를 다 쓴 다음 뒷자리 숫자. 1은 홀쭉해서 뒷자리와 너무 떨어지지 않게 당긴다
+const shift = (strokes: readonly Pt[][], dx: number): Pt[][] => strokes.map((s) => s.map((q) => ({ x: q.x + dx, y: q.y })));
+const TWO = new Map<number, readonly Pt[][]>(
+  Array.from({ length: 11 }, (_, i) => i + 10).map((n) => {
+    const [tens, ones] = [Math.floor(n / 10), n % 10];
+    return [n, tens === 1 ? [...shift(STROKES[1], -12), ...shift(STROKES[ones], 56)] : [...shift(STROKES[tens], -4), ...shift(STROKES[ones], 88)]] as const;
+  }),
+);
+export const strokesOf = (n: number): readonly Pt[][] => TWO.get(n) ?? STROKES[n];
+// 그림 칸: 왼쪽은 숫자(digits 까지), 오른쪽은 그 수만큼의 사과 (두 자리 수는 10막대와 낱개)
+export const boxOf = (n: number) => (n >= 10 ? { w: 254, h: 140, digits: 182 } : { w: 186, h: 140, digits: 100 });
 
 // 어디까지 썼는지: 몇 번째 획의 몇 번째 점까지. 다 쓰면 stroke 가 획 수와 같다
 export interface Pen {
@@ -117,14 +127,14 @@ const FIRST: readonly (readonly number[])[] = [
 ];
 export function traceRounds(stage: number, rand: () => number = Math.random): number[] {
   if (stage < FIRST.length) return [...FIRST[Math.max(0, stage)]];
-  const all = Array.from({ length: 10 }, (_, i) => i);
+  const all = stage === 2 ? Array.from({ length: 10 }, (_, i) => i) : Array.from({ length: 11 }, (_, i) => i + 10);
   for (let i = all.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [all[i], all[j]] = [all[j], all[i]];
   }
   return all.slice(0, ROUNDS);
 }
-export const guided = (stage: number) => stage < MAX_STAGE; // 점선과 화살표를 보여 주는 단계
+export const guided = (stage: number) => stage < FIRST.length; // 점선과 화살표를 보여 주는 단계
 
 export const nextStage = (stage: number) => Math.min(MAX_STAGE, stage + 1);
 export function parseStage(text: string | null): number {
