@@ -4,7 +4,7 @@ import { LESSONS } from '../../data/math/lessons';
 import type { LessonId } from '../../types/math';
 import { timeOfDay } from '../room/timeOfDay';
 import type { BonusScreen } from '../../app/screens';
-import { BONUS_OF } from '../bonus/bonus';
+import { BONUS_OF, TRACE } from '../bonus/bonus';
 import { addBonusDay } from '../bonus/bonusDays';
 
 // ===== 오늘의 모험 끝: 마무리 장면 (개선 프롬프트 3-1) =====
@@ -26,7 +26,7 @@ export interface DayLog {
 }
 
 const LESSON_IDS = new Set<string>(LESSONS.map((l) => l.id));
-const BONUS_IDS = new Set<string>(Object.values(BONUS_OF).map((b) => b.screen));
+const BONUS_IDS = new Set<string>([...Object.values(BONUS_OF), TRACE].map((b) => b.screen));
 const empty = (date: string): DayLog => ({ date, lessons: [], stickers: [], bonus: [], shownAt: 0, restAt: null, restBonus: false });
 
 // 오늘 기록 읽기. 다른 날 기록이거나 망가졌으면 빈 기록.

@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -22,6 +22,17 @@ function QuickDots() {
       ].map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r="5.5" fill="#E0796B" stroke="#8C6B52" strokeWidth="1.5" />
       ))}
+    </svg>
+  );
+}
+
+// 숫자 따라 그리기 그림: 점선 3과 시작 점
+function DottedThree() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" fill="none" strokeLinecap="round">
+      <path d="M12 10 C15 3 28 4 27 12 C26.5 17 22 18 19 18 C25 18 30 21 29 28 C28 37 14 37 11 30" stroke="#E9B7C3" strokeWidth="7" />
+      <path d="M12 10 C15 3 28 4 27 12 C26.5 17 22 18 19 18 C25 18 30 21 29 28 C28 37 14 37 11 30" stroke="#59483C" strokeWidth="2" strokeDasharray="0.5 4" />
+      <circle cx="12" cy="10" r="4" fill="#F2C84B" stroke="#6B5444" strokeWidth="1.5" />
     </svg>
   );
 }

@@ -482,6 +482,20 @@ export const en = {
       right: 'Right pond, ducks: {n}. Tap to send one to the left',
     },
   },
+  trace: {
+    title: 'Trace the Numbers',
+    line: 'Start at the dot and write with your finger',
+    intro: 'Put your finger on the round dot and follow the path!',
+    ask: 'Now {n}! Start at the round dot.',
+    right: 'Yes! That’s a lovely {n}.',
+    clear: 'Write it again',
+    done: 'You wrote all five numbers! Great work.',
+    moreNext: 'Next time there will be different numbers.',
+    a11y: {
+      board: 'Write the number {n}. Follow the path with your finger, or press Enter to write a little at a time',
+      done: 'The number {n}, all written',
+    },
+  },
   fillBaskets: {
     title: 'Fair Baskets',
     line: 'Put the same number of apples in each basket',
@@ -1487,6 +1501,7 @@ export const en = {
       balance: 'Learning that = means both sides are the same.',
       numberBoard: 'Reading two-digit numbers by the pattern of tens.',
       evenPonds: 'Making two groups equal by moving half of the extra.',
+      trace: 'Learning where each number starts and which way it goes.',
       fillBaskets: 'Building equal groups from a repeated addition.',
       tenPairs: 'Remembering pairs that make 10.',
     },

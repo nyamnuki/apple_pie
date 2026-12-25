@@ -18,39 +18,44 @@ export const BONUS_OF: Partial<Record<RegionId, { screen: BonusScreen; key: stri
   appleOrchard: { screen: 'fillBaskets', key: 'mathTown.fillBaskets' },
 };
 
-export function bonusPlayed(region: RegionId): boolean {
-  const bonus = BONUS_OF[region];
-  return bonus !== undefined && readString(bonus.key) !== null;
-}
+// 도토리 마을에 하나 더 있는 덤 놀이: 숫자 따라 그리기 (처음 배우는 숫자라 첫 마을에)
+export const TRACE = { screen: 'trace', key: 'mathTown.trace' } as const;
+
+// 마을의 놀이 목록 아래에 보이는 덤 놀이 모두
+export const bonusesIn = (region: RegionId): { screen: BonusScreen; key: string }[] => [...(BONUS_OF[region] ? [BONUS_OF[region]] : []), ...(region === 'acornVillage' ? [TRACE] : [])];
+
+export const playedAt = (key: string) => readString(key) !== null;
+export const bonusPlayed = (region: RegionId) => BONUS_OF[region] !== undefined && playedAt(BONUS_OF[region].key);
 
 // 어른 화면에 보여 줄 지금 단계 (1부터). 안 해 봤거나 읽을 수 없으면 null
-export function bonusStage(region: RegionId): number | null {
-  const text = BONUS_OF[region] && readString(BONUS_OF[region].key);
-  if (!text) return null;
+export function stageAt(key: string): number | null {
   try {
-    const s = (JSON.parse(text) as { stage?: unknown } | null)?.stage;
+    const s = (JSON.parse(readString(key) ?? 'null') as { stage?: unknown } | null)?.stage;
     return typeof s === 'number' && Number.isInteger(s) && s >= 0 ? s + 1 : null;
   } catch {
     return null;
   }
 }
+export const bonusStage = (region: RegionId) => (BONUS_OF[region] ? stageAt(BONUS_OF[region].key) : null);
 
 // 아직 한 번도 끝까지 안 해 본 보너스 놀이가 있는 마을
 export const freshBonusRegions = (): RegionId[] => (Object.keys(BONUS_OF) as RegionId[]).filter((r) => !bonusPlayed(r));
 
 // 어른 설정의 '진행 상황 지우기': 처음 단계부터 다시
-export const clearBonus = () => Object.values(BONUS_OF).forEach((b) => removeKey(b.key));
+export const clearBonus = () => SLOTS.forEach(([, key]) => removeKey(key));
 
 // ===== 백업 파일 =====
 // 단계는 게임 저장과 다른 칸에 있어 백업 파일에 따로 담는다 (기기를 바꿔도 단계가 처음으로 돌아가지 않게)
-export type BonusStages = Partial<Record<RegionId, number>>; // 0부터 센 단계. 안 해 본 놀이는 없다
+type Slot = RegionId | 'trace';
+export type BonusStages = Partial<Record<Slot, number>>; // 0부터 센 단계. 안 해 본 놀이는 없다
+const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key]];
 const STAGE_MAX = 9; // 이보다 큰 수는 망가진 값
 
 export function bonusStages(): BonusStages {
   const out: BonusStages = {};
-  for (const region of Object.keys(BONUS_OF) as RegionId[]) {
-    const stage = bonusStage(region);
-    if (stage !== null) out[region] = stage - 1;
+  for (const [slot, key] of SLOTS) {
+    const stage = stageAt(key);
+    if (stage !== null) out[slot] = stage - 1;
   }
   return out;
 }
@@ -61,9 +66,9 @@ export function bonusFromBackup(text: string): BonusStages | null {
     const found = (JSON.parse(text) as { bonus?: unknown } | null)?.bonus;
     if (typeof found !== 'object' || found === null || Array.isArray(found)) return null;
     const out: BonusStages = {};
-    for (const region of Object.keys(BONUS_OF) as RegionId[]) {
-      const stage = (found as Record<string, unknown>)[region];
-      if (typeof stage === 'number' && Number.isInteger(stage) && stage >= 0 && stage <= STAGE_MAX) out[region] = stage;
+    for (const [slot] of SLOTS) {
+      const stage = (found as Record<string, unknown>)[slot];
+      if (typeof stage === 'number' && Number.isInteger(stage) && stage >= 0 && stage <= STAGE_MAX) out[slot] = stage;
     }
     return out;
   } catch {
@@ -74,9 +79,9 @@ export function bonusFromBackup(text: string): BonusStages | null {
 // 파일의 단계로 바꾼다. 옛 파일(null)이면 이 기기의 단계를 그대로 둔다
 export function restoreBonus(stages: BonusStages | null) {
   if (!stages) return;
-  for (const [region, bonus] of Object.entries(BONUS_OF)) {
-    const stage = stages[region as RegionId];
-    if (stage === undefined) removeKey(bonus.key);
-    else writeString(bonus.key, JSON.stringify({ stage }));
+  for (const [slot, key] of SLOTS) {
+    const stage = stages[slot];
+    if (stage === undefined) removeKey(key);
+    else writeString(key, JSON.stringify({ stage }));
   }
 }

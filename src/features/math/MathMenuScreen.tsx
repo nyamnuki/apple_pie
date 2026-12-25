@@ -15,7 +15,7 @@ import { GUIDE_OF } from '../../data/regions/guides';
 import type { LessonId, MathArea } from '../../types/math';
 import type { RegionId } from '../../types/resources';
 import type { BonusScreen } from '../../app/screens';
-import { BONUS_OF, bonusPlayed } from '../bonus/bonus';
+import { bonusesIn, playedAt } from '../bonus/bonus';
 import BonusArt from '../bonus/BonusArt';
 
 const AREA_KEY: Record<MathArea, TranslationKey> = {
@@ -52,8 +52,8 @@ interface Props {
   onBack: () => void;
 }
 
-// 덤 놀이 카드의 글과 그림 (어느 마을에 있는지와 기억 칸은 bonus.ts)
-const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; line: TranslationKey; tone: string }> = {
+// 덤 놀이 카드의 글과 그림. quiet: 이름 녹음이 아직 없어 이름 듣기 단추를 두지 않는다 (어느 마을에 있는지와 기억 칸은 bonus.ts)
+const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; line: TranslationKey; tone: string; quiet?: boolean }> = {
   quick: { mark: 'data-quick-open', title: 'quick.title', line: 'quick.line', tone: 'bg-sky/60' },
   starLine: { mark: 'data-star-open', title: 'starLine.title', line: 'starLine.line', tone: 'bg-lavender/70' },
   balance: { mark: 'data-balance-open', title: 'balance.title', line: 'balance.line', tone: 'bg-coral/50' },
@@ -61,6 +61,7 @@ const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; lin
   evenPonds: { mark: 'data-pond-open', title: 'evenPonds.title', line: 'evenPonds.line', tone: 'bg-mist/80' },
   fillBaskets: { mark: 'data-fill-open', title: 'fillBaskets.title', line: 'fillBaskets.line', tone: 'bg-sun/55' },
   tenPairs: { mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70' },
+  trace: { mark: 'data-trace-open', title: 'trace.title', line: 'trace.line', tone: 'bg-petal/60', quiet: true },
 };
 
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).
@@ -69,8 +70,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
   const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const region = getRegion(regionId);
-  const bonusHere = BONUS_OF[regionId];
-  const bonus = bonusHere && { ...BONUS_CARD[bonusHere.screen], screen: bonusHere.screen, played: bonusPlayed(regionId) };
+  const bonuses = bonusesIn(regionId).map((b) => ({ ...BONUS_CARD[b.screen], screen: b.screen, played: playedAt(b.key) }));
   const lessons = LESSONS.filter((l) => l.region === regionId);
   const done = lessons.filter((l) => game.completedLessons.includes(l.id)).length;
   // 이 마을 스티커: 모은 장수와 다음에 받을 스티커 (그림자만)
@@ -170,8 +170,8 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
         })}
       </ul>
       {/* 덤 놀이 (반짝 세기, 짝 찾아 10 만들기). 놀이 수·스티커·마을 열림과는 관계없다 */}
-      {bonus && (
-        <div className="mt-4 flex items-center gap-2" {...{ [bonus.mark]: '' }}>
+      {bonuses.map((bonus) => (
+        <div key={bonus.screen} className="mt-4 flex items-center gap-2" {...{ [bonus.mark]: '' }}>
           <button
             type="button"
             onClick={() => onBonus(bonus.screen)}
@@ -198,9 +198,9 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
               )}
             </span>
           </button>
-          <SpeakButton text={t(bonus.title)} className="!h-14 !w-14" />
+          {!bonus.quiet && <SpeakButton text={t(bonus.title)} className="!h-14 !w-14" />}
         </div>
-      )}
+      ))}
     </AppShell>
   );
 }

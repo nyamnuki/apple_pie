@@ -32,5 +32,6 @@ test('해 본 보너스 놀이는 더 알리지 않는다', async ({ page, conte
   await page.getByRole('button', { name: '놀이하기' }).click();
   await goToRegion(page, /^도토리 마을/);
   await expect(page.locator('[data-quick-open] [data-bonus-played]')).toBeVisible();
-  await expect(page.locator('[data-bonus-new]')).toHaveCount(0);
+  await expect(page.locator('[data-quick-open] [data-bonus-new]')).toHaveCount(0);
+  await expect(page.locator('[data-trace-open] [data-bonus-new]')).toBeVisible(); // 숫자 따라 그리기는 아직
 });
