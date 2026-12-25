@@ -68,6 +68,10 @@ describe('sceneVars (문장 속 숫자)', () => {
     // 비교: 많은 쪽 이름
     expect(sceneVars({ kind: 'compare', itemA: 'acorn', itemB: 'leaf', a: 7, b: 9 }, fmt, en).more).toBe('leaves');
     expect(sceneVars({ kind: 'compare', itemA: 'blueberry', itemB: 'cookie', a: 11, b: 9 }, fmt, ko).moreGa).toBe('블루베리가');
+    // 비교: 똑같은지, 한쪽이 남는지에 따라 문장이 달라진다
+    const compare = (a: number, b: number) => sceneVars({ kind: 'compare', itemA: 'acorn', itemB: 'leaf', a, b }, fmt, ko);
+    expect(compare(7, 9)).toMatchObject({ pairsSeen: '짝을 지어 볼게요… 나뭇잎이 남아요. 나뭇잎이 더 많아요!', pairsRightSay: '맞아요! 남는 쪽이 더 많아요.' });
+    expect(compare(8, 8)).toMatchObject({ pairsSeen: '짝을 지어 볼게요… 도토리마다 나뭇잎 짝이 있어요. 둘은 똑같아요!', pairsRight: '맞아요! 남는 것이 없으니까 둘은 똑같아요.' });
     // 도형·재는 물건·규칙 묶음
     expect(sceneVars({ kind: 'measure', thing: 'ribbon', length: 7 }, fmt, ko)).toMatchObject({ thingEun: '리본은', thingYeyo: '리본이에요' });
     expect(sceneVars({ kind: 'shapes', target: 'square', shapes: [{ shape: 'square', color: '#A8C3A0', size: 1 }] }, fmt, en)).toMatchObject({ shape: 'squares' });

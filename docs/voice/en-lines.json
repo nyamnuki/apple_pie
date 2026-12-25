@@ -230,7 +230,8 @@
   "no": 26,
   "file": "026.mp3",
   "keys": [
-   "math.foundTogether+comparing1"
+   "math.foundTogether+comparing1",
+   "lessons.comparing1.verify"
   ],
   "display": "We found it together!",
   "text": "The group with some left over has more."
@@ -239,14 +240,25 @@
   "no": 27,
   "file": "027.mp3",
   "keys": [
+   "lessons.comparing1.correct",
+   "math.foundTogether+comparing1",
+   "balance.same"
+  ],
+  "display": "Yes! Nothing is left over, so they are the same.",
+  "text": "Both sides are the same!"
+ },
+ {
+  "no": 28,
+  "file": "028.mp3",
+  "keys": [
    "lessons.addition1.title"
   ],
   "display": "Adding More",
   "text": "Adding More…"
  },
  {
-  "no": 28,
-  "file": "028.mp3",
+  "no": 29,
+  "file": "029.mp3",
   "keys": [
    "lessons.addition1.observe"
   ],
@@ -254,8 +266,8 @@
   "text": "There are eight flowers in the pot. Five more flowers are waiting!"
  },
  {
-  "no": 29,
-  "file": "029.mp3",
+  "no": 30,
+  "file": "030.mp3",
   "keys": [
    "lessons.addition1.manipulate"
   ],
@@ -263,8 +275,8 @@
   "text": "Tap each waiting flower to add it to the pot. Keep counting!"
  },
  {
-  "no": 30,
-  "file": "030.mp3",
+  "no": 31,
+  "file": "031.mp3",
   "keys": [
    "lessons.addition1.manipulateDone"
   ],
@@ -272,8 +284,8 @@
   "text": "Eight flowers and five more make thirteen flowers!"
  },
  {
-  "no": 31,
-  "file": "031.mp3",
+  "no": 32,
+  "file": "032.mp3",
   "keys": [
    "lessons.addition1.discover"
   ],
@@ -281,8 +293,8 @@
   "text": "Adding means putting things together. Start with the first number and count on."
  },
  {
-  "no": 32,
-  "file": "032.mp3",
+  "no": 33,
+  "file": "033.mp3",
   "keys": [
    "lessons.addition1.predict"
   ],
@@ -290,8 +302,8 @@
   "text": "More are coming. How many will there be?"
  },
  {
-  "no": 33,
-  "file": "033.mp3",
+  "no": 34,
+  "file": "034.mp3",
   "keys": [
    "lessons.addition1.verify"
   ],
@@ -299,8 +311,8 @@
   "text": "Here they come! Start from the first number and count on."
  },
  {
-  "no": 34,
-  "file": "034.mp3",
+  "no": 35,
+  "file": "035.mp3",
   "keys": [
    "lessons.addition1.apply"
   ],
@@ -308,8 +320,8 @@
   "text": "More come over. How many are there now?"
  },
  {
-  "no": 35,
-  "file": "035.mp3",
+  "no": 36,
+  "file": "036.mp3",
   "keys": [
    "lessons.addition1.hint1"
   ],
@@ -317,8 +329,8 @@
   "text": "Look carefully. How many were on the log at the start?"
  },
  {
-  "no": 36,
-  "file": "036.mp3",
+  "no": 37,
+  "file": "037.mp3",
   "keys": [
    "lessons.addition1.hint2"
   ],
@@ -326,8 +338,8 @@
   "text": "Tap each one that is coming over. Count on as they join!"
  },
  {
-  "no": 37,
-  "file": "037.mp3",
+  "no": 38,
+  "file": "038.mp3",
   "keys": [
    "lessons.addition1.hint3"
   ],
@@ -335,8 +347,8 @@
   "text": "Let's add them together, one by one."
  },
  {
-  "no": 38,
-  "file": "038.mp3",
+  "no": 39,
+  "file": "039.mp3",
   "keys": [
    "lessons.addition1.correct"
   ],
@@ -344,8 +356,8 @@
   "text": "Yes! Counting on makes it quick."
  },
  {
-  "no": 39,
-  "file": "039.mp3",
+  "no": 40,
+  "file": "040.mp3",
   "keys": [
    "math.foundTogether+addition1"
   ],
@@ -353,8 +365,8 @@
   "text": "Counting on makes it quick."
  },
  {
-  "no": 40,
-  "file": "040.mp3",
+  "no": 41,
+  "file": "041.mp3",
   "keys": [
    "lessons.subtraction1.title"
   ],
@@ -362,8 +374,8 @@
   "text": "Taking Away…"
  },
  {
-  "no": 41,
-  "file": "041.mp3",
+  "no": 42,
+  "file": "042.mp3",
   "keys": [
    "lessons.subtraction1.observe"
   ],
@@ -371,8 +383,8 @@
   "text": "There are twelve blueberries. Lulu is hungry and wants to eat five!"
  },
  {
-  "no": 42,
-  "file": "042.mp3",
+  "no": 43,
+  "file": "043.mp3",
   "keys": [
    "lessons.subtraction1.manipulate"
   ],
@@ -380,8 +392,8 @@
   "text": "Tap five blueberries to give them to Lulu. Then count what is left."
  },
  {
-  "no": 43,
-  "file": "043.mp3",
+  "no": 44,
+  "file": "044.mp3",
   "keys": [
    "lessons.subtraction1.manipulateDone"
   ],
@@ -389,8 +401,8 @@
   "text": "We took away five. Now there are seven blueberries left!"
  },
  {
-  "no": 44,
-  "file": "044.mp3",
+  "no": 45,
+  "file": "045.mp3",
   "keys": [
    "lessons.subtraction1.discover"
   ],
@@ -398,8 +410,8 @@
   "text": "Taking away makes the group smaller. Count what is left to find the answer."
  },
  {
-  "no": 45,
-  "file": "045.mp3",
+  "no": 46,
+  "file": "046.mp3",
   "keys": [
    "lessons.subtraction1.predict"
   ],
@@ -407,8 +419,8 @@
   "text": "Some fly away. How many will be left?"
  },
  {
-  "no": 46,
-  "file": "046.mp3",
+  "no": 47,
+  "file": "047.mp3",
   "keys": [
    "lessons.subtraction1.verify"
   ],
@@ -416,8 +428,8 @@
   "text": "Off they go! Let's count the ones still here."
  },
  {
-  "no": 47,
-  "file": "047.mp3",
+  "no": 48,
+  "file": "048.mp3",
   "keys": [
    "lessons.subtraction1.apply"
   ],
@@ -425,8 +437,8 @@
   "text": "Lulu eats some. How many are left?"
  },
  {
-  "no": 48,
-  "file": "048.mp3",
+  "no": 49,
+  "file": "049.mp3",
   "keys": [
    "lessons.subtraction1.hint1"
   ],
@@ -434,8 +446,8 @@
   "text": "Look carefully. How many will Lulu eat?"
  },
  {
-  "no": 49,
-  "file": "049.mp3",
+  "no": 50,
+  "file": "050.mp3",
   "keys": [
    "lessons.subtraction1.hint2"
   ],
@@ -443,8 +455,8 @@
   "text": "Tap the ones Lulu eats, then count what is left."
  },
  {
-  "no": 50,
-  "file": "050.mp3",
+  "no": 51,
+  "file": "051.mp3",
   "keys": [
    "lessons.subtraction1.hint3"
   ],
@@ -452,8 +464,8 @@
   "text": "Let's take them away together and count what is left."
  },
  {
-  "no": 51,
-  "file": "051.mp3",
+  "no": 52,
+  "file": "052.mp3",
   "keys": [
    "lessons.subtraction1.correct"
   ],
@@ -461,8 +473,8 @@
   "text": "Yes! You counted what was left."
  },
  {
-  "no": 52,
-  "file": "052.mp3",
+  "no": 53,
+  "file": "053.mp3",
   "keys": [
    "math.foundTogether+subtraction1"
   ],
@@ -470,8 +482,8 @@
   "text": "You counted what was left."
  },
  {
-  "no": 53,
-  "file": "053.mp3",
+  "no": 54,
+  "file": "054.mp3",
   "keys": [
    "lessons.difference1.title"
   ],
@@ -479,8 +491,8 @@
   "text": "How Many More?"
  },
  {
-  "no": 54,
-  "file": "054.mp3",
+  "no": 55,
+  "file": "055.mp3",
   "keys": [
    "lessons.difference1.observe"
   ],
@@ -488,8 +500,8 @@
   "text": "There are seven apples and four pears. Line them up, one apple with one pear."
  },
  {
-  "no": 55,
-  "file": "055.mp3",
+  "no": 56,
+  "file": "056.mp3",
   "keys": [
    "lessons.difference1.manipulate"
   ],
@@ -497,8 +509,8 @@
   "text": "Tap a pear to give it an apple partner."
  },
  {
-  "no": 56,
-  "file": "056.mp3",
+  "no": 57,
+  "file": "057.mp3",
   "keys": [
    "lessons.difference1.manipulateDone"
   ],
@@ -506,8 +518,8 @@
   "text": "Three apples have no partner. There are three more apples than pears!"
  },
  {
-  "no": 57,
-  "file": "057.mp3",
+  "no": 58,
+  "file": "058.mp3",
   "keys": [
    "lessons.difference1.discover"
   ],
@@ -515,8 +527,8 @@
   "text": "To find how many more, line up the two groups one by one. The ones without a partner show how many more."
  },
  {
-  "no": 58,
-  "file": "058.mp3",
+  "no": 59,
+  "file": "059.mp3",
   "keys": [
    "lessons.difference1.predict",
    "lessons.difference1.apply"
@@ -525,8 +537,8 @@
   "text": "If we pair them up, how many have no partner?"
  },
  {
-  "no": 59,
-  "file": "059.mp3",
+  "no": 60,
+  "file": "060.mp3",
   "keys": [
    "lessons.difference1.verify"
   ],
@@ -534,8 +546,8 @@
   "text": "Let's line them up… The ones with no partner show how many more!"
  },
  {
-  "no": 60,
-  "file": "060.mp3",
+  "no": 61,
+  "file": "061.mp3",
   "keys": [
    "lessons.difference1.hint1"
   ],
@@ -543,8 +555,8 @@
   "text": "Imagine making pairs. How many are left over?"
  },
  {
-  "no": 61,
-  "file": "061.mp3",
+  "no": 62,
+  "file": "062.mp3",
   "keys": [
    "lessons.difference1.hint2"
   ],
@@ -552,8 +564,8 @@
   "text": "Line them up yourself. Tap them!"
  },
  {
-  "no": 62,
-  "file": "062.mp3",
+  "no": 63,
+  "file": "063.mp3",
   "keys": [
    "lessons.difference1.hint3"
   ],
@@ -561,8 +573,8 @@
   "text": "Let's line them up together."
  },
  {
-  "no": 63,
-  "file": "063.mp3",
+  "no": 64,
+  "file": "064.mp3",
   "keys": [
    "lessons.difference1.correct"
   ],
@@ -570,8 +582,8 @@
   "text": "Yes! That's how many more."
  },
  {
-  "no": 64,
-  "file": "064.mp3",
+  "no": 65,
+  "file": "065.mp3",
   "keys": [
    "math.foundTogether+difference1"
   ],
@@ -579,8 +591,8 @@
   "text": "That's how many more."
  },
  {
-  "no": 65,
-  "file": "065.mp3",
+  "no": 66,
+  "file": "066.mp3",
   "keys": [
    "lessons.patterns1.title"
   ],
@@ -588,8 +600,8 @@
   "text": "What Comes Next?"
  },
  {
-  "no": 66,
-  "file": "066.mp3",
+  "no": 67,
+  "file": "067.mp3",
   "keys": [
    "lessons.patterns1.observe"
   ],
@@ -597,8 +609,8 @@
   "text": "Look at the night sky: moon, star, star, moon, star, star… What comes next?"
  },
  {
-  "no": 67,
-  "file": "067.mp3",
+  "no": 68,
+  "file": "068.mp3",
   "keys": [
    "lessons.patterns1.manipulate"
   ],
@@ -606,8 +618,8 @@
   "text": "Tap each one and say its name. Listen for the part that repeats!"
  },
  {
-  "no": 68,
-  "file": "068.mp3",
+  "no": 69,
+  "file": "069.mp3",
   "keys": [
    "lessons.patterns1.manipulateDone"
   ],
@@ -615,8 +627,8 @@
   "text": "Moon, star, star — moon, star, star! The same part keeps repeating, so a moon comes next."
  },
  {
-  "no": 69,
-  "file": "069.mp3",
+  "no": 70,
+  "file": "070.mp3",
   "keys": [
    "lessons.patterns1.discover",
    "lessons.patterns1.hint1"
@@ -625,8 +637,8 @@
   "text": "A pattern repeats the same part again and again. Find the part that repeats, and you know what comes next."
  },
  {
-  "no": 70,
-  "file": "070.mp3",
+  "no": 71,
+  "file": "071.mp3",
   "keys": [
    "lessons.patterns1.predict",
    "lessons.patterns1.apply"
@@ -635,8 +647,8 @@
   "text": "Look at the repeating pattern. What comes next?"
  },
  {
-  "no": 71,
-  "file": "071.mp3",
+  "no": 72,
+  "file": "072.mp3",
   "keys": [
    "lessons.patterns1.verify"
   ],
@@ -644,8 +656,8 @@
   "text": "Say the repeating part again from the start… Now you can see what comes next!"
  },
  {
-  "no": 72,
-  "file": "072.mp3",
+  "no": 73,
+  "file": "073.mp3",
   "keys": [
    "lessons.patterns1.hint1"
   ],
@@ -653,8 +665,8 @@
   "text": "Look carefully. Which four things keep repeating?"
  },
  {
-  "no": 73,
-  "file": "073.mp3",
+  "no": 74,
+  "file": "074.mp3",
   "keys": [
    "lessons.patterns1.hint2"
   ],
@@ -662,8 +674,8 @@
   "text": "Tap each one and say its name. Where does the pattern start again?"
  },
  {
-  "no": 74,
-  "file": "074.mp3",
+  "no": 75,
+  "file": "075.mp3",
   "keys": [
    "lessons.patterns1.hint3"
   ],
@@ -671,8 +683,8 @@
   "text": "Let's say the pattern together."
  },
  {
-  "no": 75,
-  "file": "075.mp3",
+  "no": 76,
+  "file": "076.mp3",
   "keys": [
    "lessons.patterns1.correct"
   ],
@@ -680,8 +692,8 @@
   "text": "Yes! The pattern starts again."
  },
  {
-  "no": 76,
-  "file": "076.mp3",
+  "no": 77,
+  "file": "077.mp3",
   "keys": [
    "math.foundTogether+patterns1"
   ],
@@ -689,8 +701,8 @@
   "text": "The pattern starts again."
  },
  {
-  "no": 77,
-  "file": "077.mp3",
+  "no": 78,
+  "file": "078.mp3",
   "keys": [
    "lessons.ordinal1.title"
   ],
@@ -698,8 +710,8 @@
   "text": "Who Is in Line?"
  },
  {
-  "no": 78,
-  "file": "078.mp3",
+  "no": 79,
+  "file": "079.mp3",
   "keys": [
    "lessons.ordinal1.observe"
   ],
@@ -707,8 +719,8 @@
   "text": "The animals are lining up for a night walk. The one at the front is number one."
  },
  {
-  "no": 79,
-  "file": "079.mp3",
+  "no": 80,
+  "file": "080.mp3",
   "keys": [
    "lessons.ordinal1.manipulate"
   ],
@@ -716,8 +728,8 @@
   "text": "Tap the animals from the front and count: one, two, three…"
  },
  {
-  "no": 80,
-  "file": "080.mp3",
+  "no": 81,
+  "file": "081.mp3",
   "keys": [
    "lessons.ordinal1.manipulateDone"
   ],
@@ -725,8 +737,8 @@
   "text": "You counted everyone in line! Now you can find any number in line."
  },
  {
-  "no": 81,
-  "file": "081.mp3",
+  "no": 82,
+  "file": "082.mp3",
   "keys": [
    "lessons.ordinal1.discover"
   ],
@@ -734,8 +746,8 @@
   "text": "To find who is number three or number five in a line, start at the front: one, two, three… And stop at that number."
  },
  {
-  "no": 82,
-  "file": "082.mp3",
+  "no": 83,
+  "file": "083.mp3",
   "keys": [
    "lessons.ordinal1.predict"
   ],
@@ -743,8 +755,8 @@
   "text": "Look at this line. Who is fourth from the front?"
  },
  {
-  "no": 83,
-  "file": "083.mp3",
+  "no": 84,
+  "file": "084.mp3",
   "keys": [
    "lessons.ordinal1.verify"
   ],
@@ -752,8 +764,8 @@
   "text": "Let's count from the front… One, two, three, four… Fourth!"
  },
  {
-  "no": 84,
-  "file": "084.mp3",
+  "no": 85,
+  "file": "085.mp3",
   "keys": [
    "lessons.ordinal1.apply"
   ],
@@ -761,8 +773,8 @@
   "text": "Who is second from the front of this line?"
  },
  {
-  "no": 85,
-  "file": "085.mp3",
+  "no": 86,
+  "file": "086.mp3",
   "keys": [
    "lessons.ordinal1.hint1"
   ],
@@ -770,8 +782,8 @@
   "text": "Start at the front of the line. That one is number one."
  },
  {
-  "no": 86,
-  "file": "086.mp3",
+  "no": 87,
+  "file": "087.mp3",
   "keys": [
    "lessons.ordinal1.hint2"
   ],
@@ -779,8 +791,8 @@
   "text": "Tap the animals from the front and count."
  },
  {
-  "no": 87,
-  "file": "087.mp3",
+  "no": 88,
+  "file": "088.mp3",
   "keys": [
    "lessons.ordinal1.hint3"
   ],
@@ -788,8 +800,8 @@
   "text": "Let's count from the front together."
  },
  {
-  "no": 88,
-  "file": "088.mp3",
+  "no": 89,
+  "file": "089.mp3",
   "keys": [
    "lessons.ordinal1.correct"
   ],
@@ -797,8 +809,8 @@
   "text": "Yes! You found second in line."
  },
  {
-  "no": 89,
-  "file": "089.mp3",
+  "no": 90,
+  "file": "090.mp3",
   "keys": [
    "math.foundTogether+ordinal1"
   ],
@@ -806,8 +818,8 @@
   "text": "You found second in line."
  },
  {
-  "no": 90,
-  "file": "090.mp3",
+  "no": 91,
+  "file": "091.mp3",
   "keys": [
    "lessons.ordinal1.predict"
   ],
@@ -815,8 +827,8 @@
   "text": "Look at this line. Who is fifth from the front?"
  },
  {
-  "no": 91,
-  "file": "091.mp3",
+  "no": 92,
+  "file": "092.mp3",
   "keys": [
    "lessons.ordinal1.verify"
   ],
@@ -824,8 +836,8 @@
   "text": "Let's count from the front… One, two, three, four, five… Fifth!"
  },
  {
-  "no": 92,
-  "file": "092.mp3",
+  "no": 93,
+  "file": "093.mp3",
   "keys": [
    "lessons.ordinal1.apply"
   ],
@@ -833,8 +845,8 @@
   "text": "Who is third from the front of this line?"
  },
  {
-  "no": 93,
-  "file": "093.mp3",
+  "no": 94,
+  "file": "094.mp3",
   "keys": [
    "lessons.ordinal1.correct"
   ],
@@ -842,8 +854,8 @@
   "text": "Yes! You found third in line."
  },
  {
-  "no": 94,
-  "file": "094.mp3",
+  "no": 95,
+  "file": "095.mp3",
   "keys": [
    "math.foundTogether+ordinal1"
   ],
@@ -851,8 +863,8 @@
   "text": "You found third in line."
  },
  {
-  "no": 95,
-  "file": "095.mp3",
+  "no": 96,
+  "file": "096.mp3",
   "keys": [
    "lessons.ordinal1.apply"
   ],
@@ -860,8 +872,8 @@
   "text": "Who is fourth from the front of this line?"
  },
  {
-  "no": 96,
-  "file": "096.mp3",
+  "no": 97,
+  "file": "097.mp3",
   "keys": [
    "lessons.ordinal1.correct"
   ],
@@ -869,8 +881,8 @@
   "text": "Yes! You found fourth in line."
  },
  {
-  "no": 97,
-  "file": "097.mp3",
+  "no": 98,
+  "file": "098.mp3",
   "keys": [
    "math.foundTogether+ordinal1"
   ],
@@ -878,8 +890,8 @@
   "text": "You found fourth in line."
  },
  {
-  "no": 98,
-  "file": "098.mp3",
+  "no": 99,
+  "file": "099.mp3",
   "keys": [
    "lessons.ordinal1.predict"
   ],
@@ -887,8 +899,8 @@
   "text": "Look at this line. Who is second from the front?"
  },
  {
-  "no": 99,
-  "file": "099.mp3",
+  "no": 100,
+  "file": "100.mp3",
   "keys": [
    "lessons.ordinal1.verify"
   ],
@@ -896,8 +908,8 @@
   "text": "Let's count from the front… One, two… Second!"
  },
  {
-  "no": 100,
-  "file": "100.mp3",
+  "no": 101,
+  "file": "101.mp3",
   "keys": [
    "lessons.ordinal1.apply"
   ],
@@ -905,8 +917,8 @@
   "text": "Who is fifth from the front of this line?"
  },
  {
-  "no": 101,
-  "file": "101.mp3",
+  "no": 102,
+  "file": "102.mp3",
   "keys": [
    "lessons.ordinal1.correct"
   ],
@@ -914,8 +926,8 @@
   "text": "Yes! You found fifth in line."
  },
  {
-  "no": 102,
-  "file": "102.mp3",
+  "no": 103,
+  "file": "103.mp3",
   "keys": [
    "math.foundTogether+ordinal1"
   ],
@@ -923,8 +935,8 @@
   "text": "You found fifth in line."
  },
  {
-  "no": 103,
-  "file": "103.mp3",
+  "no": 104,
+  "file": "104.mp3",
   "keys": [
    "lessons.ordinal1.predict"
   ],
@@ -932,8 +944,8 @@
   "text": "Look at this line. Who is third from the front?"
  },
  {
-  "no": 104,
-  "file": "104.mp3",
+  "no": 105,
+  "file": "105.mp3",
   "keys": [
    "lessons.ordinal1.verify"
   ],
@@ -941,8 +953,8 @@
   "text": "Let's count from the front… One, two, three… Third!"
  },
  {
-  "no": 105,
-  "file": "105.mp3",
+  "no": 106,
+  "file": "106.mp3",
   "keys": [
    "lessons.shapes1.title"
   ],
@@ -950,8 +962,8 @@
   "text": "Shape Hunt…"
  },
  {
-  "no": 106,
-  "file": "106.mp3",
+  "no": 107,
+  "file": "107.mp3",
   "keys": [
    "lessons.shapes1.observe"
   ],
@@ -959,8 +971,8 @@
   "text": "Look at the shapes in the forest. Some of them are circles!"
  },
  {
-  "no": 107,
-  "file": "107.mp3",
+  "no": 108,
+  "file": "108.mp3",
   "keys": [
    "lessons.shapes1.manipulate"
   ],
@@ -968,8 +980,8 @@
   "text": "Tap every circle. Big or small, any color — a circle is a circle!"
  },
  {
-  "no": 108,
-  "file": "108.mp3",
+  "no": 109,
+  "file": "109.mp3",
   "keys": [
    "lessons.shapes1.manipulateDone"
   ],
@@ -977,8 +989,8 @@
   "text": "You found five circles! Their sizes and colors are different, but they are all round."
  },
  {
-  "no": 109,
-  "file": "109.mp3",
+  "no": 110,
+  "file": "110.mp3",
   "keys": [
    "lessons.shapes1.discover"
   ],
@@ -986,8 +998,8 @@
   "text": "A shape keeps its name even when it is big or small, a different color, or turned around. Count the corners and sides to check!"
  },
  {
-  "no": 110,
-  "file": "110.mp3",
+  "no": 111,
+  "file": "111.mp3",
   "keys": [
    "lessons.shapes1.predict"
   ],
@@ -995,8 +1007,8 @@
   "text": "Now find the triangles. How many triangles do you think there are?"
  },
  {
-  "no": 111,
-  "file": "111.mp3",
+  "no": 112,
+  "file": "112.mp3",
   "keys": [
    "lessons.shapes1.verify"
   ],
@@ -1004,8 +1016,8 @@
   "text": "Let's count the triangles… Even the turned ones are triangles!"
  },
  {
-  "no": 112,
-  "file": "112.mp3",
+  "no": 113,
+  "file": "113.mp3",
   "keys": [
    "lessons.shapes1.apply"
   ],
@@ -1013,8 +1025,8 @@
   "text": "How many squares can you find?"
  },
  {
-  "no": 113,
-  "file": "113.mp3",
+  "no": 114,
+  "file": "114.mp3",
   "keys": [
    "lessons.shapes1.hint1"
   ],
@@ -1022,8 +1034,8 @@
   "text": "Look carefully. A square has four straight sides that are all the same length. Some may be turned!"
  },
  {
-  "no": 114,
-  "file": "114.mp3",
+  "no": 115,
+  "file": "115.mp3",
   "keys": [
    "lessons.shapes1.hint2"
   ],
@@ -1031,8 +1043,8 @@
   "text": "Tap the squares you find. Watch the numbers!"
  },
  {
-  "no": 115,
-  "file": "115.mp3",
+  "no": 116,
+  "file": "116.mp3",
   "keys": [
    "lessons.shapes1.hint3"
   ],
@@ -1040,8 +1052,8 @@
   "text": "Let's find the squares together."
  },
  {
-  "no": 116,
-  "file": "116.mp3",
+  "no": 117,
+  "file": "117.mp3",
   "keys": [
    "lessons.shapes1.correct"
   ],
@@ -1049,8 +1061,8 @@
   "text": "Yes! Even the turned ones are squares!"
  },
  {
-  "no": 117,
-  "file": "117.mp3",
+  "no": 118,
+  "file": "118.mp3",
   "keys": [
    "math.foundTogether+shapes1"
   ],
@@ -1058,8 +1070,8 @@
   "text": "Even the turned ones are squares!"
  },
  {
-  "no": 118,
-  "file": "118.mp3",
+  "no": 119,
+  "file": "119.mp3",
   "keys": [
    "lessons.shapes1.apply"
   ],
@@ -1067,8 +1079,8 @@
   "text": "How many triangles can you find?"
  },
  {
-  "no": 119,
-  "file": "119.mp3",
+  "no": 120,
+  "file": "120.mp3",
   "keys": [
    "lessons.shapes1.hint1"
   ],
@@ -1076,8 +1088,8 @@
   "text": "Look carefully. A triangle has three straight sides and three corners. Some may be turned!"
  },
  {
-  "no": 120,
-  "file": "120.mp3",
+  "no": 121,
+  "file": "121.mp3",
   "keys": [
    "lessons.shapes1.hint2"
   ],
@@ -1085,8 +1097,8 @@
   "text": "Tap the triangles you find. Watch the numbers!"
  },
  {
-  "no": 121,
-  "file": "121.mp3",
+  "no": 122,
+  "file": "122.mp3",
   "keys": [
    "lessons.shapes1.hint3"
   ],
@@ -1094,8 +1106,8 @@
   "text": "Let's find the triangles together."
  },
  {
-  "no": 122,
-  "file": "122.mp3",
+  "no": 123,
+  "file": "123.mp3",
   "keys": [
    "lessons.shapes1.correct"
   ],
@@ -1103,8 +1115,8 @@
   "text": "Yes! Even the turned ones are triangles!"
  },
  {
-  "no": 123,
-  "file": "123.mp3",
+  "no": 124,
+  "file": "124.mp3",
   "keys": [
    "math.foundTogether+shapes1"
   ],
@@ -1112,8 +1124,8 @@
   "text": "Even the turned ones are triangles!"
  },
  {
-  "no": 124,
-  "file": "124.mp3",
+  "no": 125,
+  "file": "125.mp3",
   "keys": [
    "lessons.shapes1.predict"
   ],
@@ -1121,8 +1133,8 @@
   "text": "Now find the squares. How many squares do you think there are?"
  },
  {
-  "no": 125,
-  "file": "125.mp3",
+  "no": 126,
+  "file": "126.mp3",
   "keys": [
    "lessons.shapes1.verify"
   ],
@@ -1130,8 +1142,8 @@
   "text": "Let's count the squares… Even the turned ones are squares!"
  },
  {
-  "no": 126,
-  "file": "126.mp3",
+  "no": 127,
+  "file": "127.mp3",
   "keys": [
    "lessons.measure1.title"
   ],
@@ -1139,8 +1151,8 @@
   "text": "How Long Is It?"
  },
  {
-  "no": 127,
-  "file": "127.mp3",
+  "no": 128,
+  "file": "128.mp3",
   "keys": [
    "lessons.measure1.observe"
   ],
@@ -1148,8 +1160,8 @@
   "text": "Look at the twig. How many blocks long do you think it is?"
  },
  {
-  "no": 128,
-  "file": "128.mp3",
+  "no": 129,
+  "file": "129.mp3",
   "keys": [
    "lessons.measure1.manipulate"
   ],
@@ -1157,8 +1169,8 @@
   "text": "Tap the button to put blocks under the twig, one by one, with no gaps."
  },
  {
-  "no": 129,
-  "file": "129.mp3",
+  "no": 130,
+  "file": "130.mp3",
   "keys": [
    "lessons.measure1.manipulateDone"
   ],
@@ -1166,8 +1178,8 @@
   "text": "The twig is five blocks long! The blocks touch end to end, with no gaps."
  },
  {
-  "no": 130,
-  "file": "130.mp3",
+  "no": 131,
+  "file": "131.mp3",
   "keys": [
    "lessons.measure1.discover"
   ],
@@ -1175,8 +1187,8 @@
   "text": "To measure, line up blocks from one end to the other with no gaps and no overlaps. Then count the blocks."
  },
  {
-  "no": 131,
-  "file": "131.mp3",
+  "no": 132,
+  "file": "132.mp3",
   "keys": [
    "lessons.measure1.predict"
   ],
@@ -1184,8 +1196,8 @@
   "text": "Now look at the ribbon. Here is one block. How many blocks long is the ribbon?"
  },
  {
-  "no": 132,
-  "file": "132.mp3",
+  "no": 133,
+  "file": "133.mp3",
   "keys": [
    "lessons.measure1.verify"
   ],
@@ -1193,8 +1205,8 @@
   "text": "Let's put the blocks under it with no gaps… The number of blocks is the length!"
  },
  {
-  "no": 133,
-  "file": "133.mp3",
+  "no": 134,
+  "file": "134.mp3",
   "keys": [
    "lessons.measure1.apply"
   ],
@@ -1202,8 +1214,8 @@
   "text": "How many blocks long is the caterpillar?"
  },
  {
-  "no": 134,
-  "file": "134.mp3",
+  "no": 135,
+  "file": "135.mp3",
   "keys": [
    "lessons.measure1.hint1"
   ],
@@ -1211,8 +1223,8 @@
   "text": "Look where the caterpillar starts and ends. Imagine blocks underneath it."
  },
  {
-  "no": 135,
-  "file": "135.mp3",
+  "no": 136,
+  "file": "136.mp3",
   "keys": [
    "lessons.measure1.hint2"
   ],
@@ -1220,8 +1232,8 @@
   "text": "Put the blocks under it yourself. Tap the button!"
  },
  {
-  "no": 136,
-  "file": "136.mp3",
+  "no": 137,
+  "file": "137.mp3",
   "keys": [
    "lessons.measure1.hint3"
   ],
@@ -1229,8 +1241,8 @@
   "text": "Let's measure together."
  },
  {
-  "no": 137,
-  "file": "137.mp3",
+  "no": 138,
+  "file": "138.mp3",
   "keys": [
    "lessons.measure1.correct"
   ],
@@ -1238,8 +1250,8 @@
   "text": "Yes! You counted the blocks."
  },
  {
-  "no": 138,
-  "file": "138.mp3",
+  "no": 139,
+  "file": "139.mp3",
   "keys": [
    "math.foundTogether+measure1"
   ],
@@ -1247,8 +1259,8 @@
   "text": "You counted the blocks."
  },
  {
-  "no": 139,
-  "file": "139.mp3",
+  "no": 140,
+  "file": "140.mp3",
   "keys": [
    "lessons.measure1.predict"
   ],
@@ -1256,8 +1268,8 @@
   "text": "Now look at the twig. Here is one block. How many blocks long is the twig?"
  },
  {
-  "no": 140,
-  "file": "140.mp3",
+  "no": 141,
+  "file": "141.mp3",
   "keys": [
    "lessons.measure1.apply"
   ],
@@ -1265,8 +1277,8 @@
   "text": "How many blocks long is the twig?"
  },
  {
-  "no": 141,
-  "file": "141.mp3",
+  "no": 142,
+  "file": "142.mp3",
   "keys": [
    "lessons.measure1.hint1"
   ],
@@ -1274,8 +1286,8 @@
   "text": "Look where the twig starts and ends. Imagine blocks underneath it."
  },
  {
-  "no": 142,
-  "file": "142.mp3",
+  "no": 143,
+  "file": "143.mp3",
   "keys": [
    "lessons.measure1.predict"
   ],
@@ -1283,8 +1295,8 @@
   "text": "Now look at the caterpillar. Here is one block. How many blocks long is the caterpillar?"
  },
  {
-  "no": 143,
-  "file": "143.mp3",
+  "no": 144,
+  "file": "144.mp3",
   "keys": [
    "lessons.measure1.apply"
   ],
@@ -1292,8 +1304,8 @@
   "text": "How many blocks long is the ribbon?"
  },
  {
-  "no": 144,
-  "file": "144.mp3",
+  "no": 145,
+  "file": "145.mp3",
   "keys": [
    "lessons.measure1.hint1"
   ],
@@ -1301,8 +1313,8 @@
   "text": "Look where the ribbon starts and ends. Imagine blocks underneath it."
  },
  {
-  "no": 145,
-  "file": "145.mp3",
+  "no": 146,
+  "file": "146.mp3",
   "keys": [
    "lessons.skipCount1.title"
   ],
@@ -1310,8 +1322,8 @@
   "text": "Counting by Twos"
  },
  {
-  "no": 146,
-  "file": "146.mp3",
+  "no": 147,
+  "file": "147.mp3",
   "keys": [
    "lessons.skipCount1.observe"
   ],
@@ -1319,8 +1331,8 @@
   "text": "Look! The gems in the cave come in pairs. There are two in every box."
  },
  {
-  "no": 147,
-  "file": "147.mp3",
+  "no": 148,
+  "file": "148.mp3",
   "keys": [
    "lessons.skipCount1.manipulate"
   ],
@@ -1328,8 +1340,8 @@
   "text": "Tap each pair and count by twos: two, four, six…"
  },
  {
-  "no": 148,
-  "file": "148.mp3",
+  "no": 149,
+  "file": "149.mp3",
   "keys": [
    "lessons.skipCount1.manipulateDone"
   ],
@@ -1337,8 +1349,8 @@
   "text": "Two, four, six, eight, ten, twelve! Counting by twos is faster than counting one by one."
  },
  {
-  "no": 149,
-  "file": "149.mp3",
+  "no": 150,
+  "file": "150.mp3",
   "keys": [
    "lessons.skipCount1.discover"
   ],
@@ -1346,8 +1358,8 @@
   "text": "When things come in pairs, you can count by twos: two, four, six, eight, ten… It is quicker than counting one at a time!"
  },
  {
-  "no": 150,
-  "file": "150.mp3",
+  "no": 151,
+  "file": "151.mp3",
   "keys": [
    "lessons.skipCount1.predict"
   ],
@@ -1355,8 +1367,8 @@
   "text": "They are in pairs. How many are there in all?"
  },
  {
-  "no": 151,
-  "file": "151.mp3",
+  "no": 152,
+  "file": "152.mp3",
   "keys": [
    "lessons.skipCount1.verify"
   ],
@@ -1364,8 +1376,8 @@
   "text": "Let's count by twos… Two, four, six…"
  },
  {
-  "no": 152,
-  "file": "152.mp3",
+  "no": 153,
+  "file": "153.mp3",
   "keys": [
    "lessons.skipCount1.apply"
   ],
@@ -1373,8 +1385,8 @@
   "text": "They are in pairs, but one is all alone. How many in all?"
  },
  {
-  "no": 153,
-  "file": "153.mp3",
+  "no": 154,
+  "file": "154.mp3",
   "keys": [
    "lessons.skipCount1.hint1"
   ],
@@ -1382,8 +1394,8 @@
   "text": "Count the pairs by twos first. Then add the one that is alone."
  },
  {
-  "no": 154,
-  "file": "154.mp3",
+  "no": 155,
+  "file": "155.mp3",
   "keys": [
    "lessons.skipCount1.hint2"
   ],
@@ -1391,8 +1403,8 @@
   "text": "Tap each pair and count by twos. Then tap the lonely one."
  },
  {
-  "no": 155,
-  "file": "155.mp3",
+  "no": 156,
+  "file": "156.mp3",
   "keys": [
    "lessons.skipCount1.hint3"
   ],
@@ -1400,8 +1412,8 @@
   "text": "Let's count together: two, four, six…"
  },
  {
-  "no": 156,
-  "file": "156.mp3",
+  "no": 157,
+  "file": "157.mp3",
   "keys": [
    "lessons.skipCount1.correct"
   ],
@@ -1409,8 +1421,8 @@
   "text": "Yes! Pairs by twos, then one more."
  },
  {
-  "no": 157,
-  "file": "157.mp3",
+  "no": 158,
+  "file": "158.mp3",
   "keys": [
    "math.foundTogether+skipCount1"
   ],
@@ -1418,8 +1430,8 @@
   "text": "Pairs by twos, then one more."
  },
  {
-  "no": 158,
-  "file": "158.mp3",
+  "no": 159,
+  "file": "159.mp3",
   "keys": [
    "lessons.skipCount5.title"
   ],
@@ -1427,8 +1439,8 @@
   "text": "Counting by Fives"
  },
  {
-  "no": 159,
-  "file": "159.mp3",
+  "no": 160,
+  "file": "160.mp3",
   "keys": [
    "lessons.skipCount5.observe"
   ],
@@ -1436,8 +1448,8 @@
   "text": "Look! The pebbles are in groups of five, like the dots on a dice."
  },
  {
-  "no": 160,
-  "file": "160.mp3",
+  "no": 161,
+  "file": "161.mp3",
   "keys": [
    "lessons.skipCount5.manipulate"
   ],
@@ -1445,8 +1457,8 @@
   "text": "Tap each group and count by fives: five, ten, fifteen…"
  },
  {
-  "no": 161,
-  "file": "161.mp3",
+  "no": 162,
+  "file": "162.mp3",
   "keys": [
    "lessons.skipCount5.manipulateDone"
   ],
@@ -1454,8 +1466,8 @@
   "text": "Five, ten, fifteen, twenty! Counting by fives is super fast."
  },
  {
-  "no": 162,
-  "file": "162.mp3",
+  "no": 163,
+  "file": "163.mp3",
   "keys": [
    "lessons.skipCount5.discover"
   ],
@@ -1463,8 +1475,8 @@
   "text": "When things come in fives, you can count by fives: five, ten, fifteen, twenty, twenty-five, thirty…"
  },
  {
-  "no": 163,
-  "file": "163.mp3",
+  "no": 164,
+  "file": "164.mp3",
   "keys": [
    "lessons.skipCount5.predict"
   ],
@@ -1472,8 +1484,8 @@
   "text": "They are in groups of five. How many in all?"
  },
  {
-  "no": 164,
-  "file": "164.mp3",
+  "no": 165,
+  "file": "165.mp3",
   "keys": [
    "lessons.skipCount5.verify"
   ],
@@ -1481,8 +1493,8 @@
   "text": "Let's count by fives… Five, ten, fifteen…"
  },
  {
-  "no": 165,
-  "file": "165.mp3",
+  "no": 166,
+  "file": "166.mp3",
   "keys": [
    "lessons.skipCount5.apply"
   ],
@@ -1490,8 +1502,8 @@
   "text": "Groups of five, and a few on their own. How many in all?"
  },
  {
-  "no": 166,
-  "file": "166.mp3",
+  "no": 167,
+  "file": "167.mp3",
   "keys": [
    "lessons.skipCount5.hint1"
   ],
@@ -1499,8 +1511,8 @@
   "text": "Count the groups by fives first. Then count on the ones that are by themselves."
  },
  {
-  "no": 167,
-  "file": "167.mp3",
+  "no": 168,
+  "file": "168.mp3",
   "keys": [
    "lessons.skipCount5.hint2"
   ],
@@ -1508,8 +1520,8 @@
   "text": "Tap each group and count by fives. Then tap the single ones."
  },
  {
-  "no": 168,
-  "file": "168.mp3",
+  "no": 169,
+  "file": "169.mp3",
   "keys": [
    "lessons.skipCount5.hint3"
   ],
@@ -1517,8 +1529,8 @@
   "text": "Let's count together: five, ten, fifteen…"
  },
  {
-  "no": 169,
-  "file": "169.mp3",
+  "no": 170,
+  "file": "170.mp3",
   "keys": [
    "lessons.skipCount5.correct"
   ],
@@ -1526,8 +1538,8 @@
   "text": "Yes! Fives first, then the single ones."
  },
  {
-  "no": 170,
-  "file": "170.mp3",
+  "no": 171,
+  "file": "171.mp3",
   "keys": [
    "math.foundTogether+skipCount5"
   ],
@@ -1535,8 +1547,8 @@
   "text": "Fives first, then the single ones."
  },
  {
-  "no": 171,
-  "file": "171.mp3",
+  "no": 172,
+  "file": "172.mp3",
   "keys": [
    "lessons.tens1.title"
   ],
@@ -1544,8 +1556,8 @@
   "text": "Bundles of Ten"
  },
  {
-  "no": 172,
-  "file": "172.mp3",
+  "no": 173,
+  "file": "173.mp3",
   "keys": [
    "lessons.tens1.observe"
   ],
@@ -1553,8 +1565,8 @@
   "text": "Each box holds ten pebbles. There are two full boxes and three loose pebbles."
  },
  {
-  "no": 173,
-  "file": "173.mp3",
+  "no": 174,
+  "file": "174.mp3",
   "keys": [
    "lessons.tens1.manipulate"
   ],
@@ -1562,8 +1574,8 @@
   "text": "Tap the boxes first: ten, twenty. Then tap the loose pebbles one by one."
  },
  {
-  "no": 174,
-  "file": "174.mp3",
+  "no": 175,
+  "file": "175.mp3",
   "keys": [
    "lessons.tens1.manipulateDone"
   ],
@@ -1571,8 +1583,8 @@
   "text": "Ten, twenty, then twenty-one, twenty-two, twenty-three! Two tens and three ones make twenty-three."
  },
  {
-  "no": 175,
-  "file": "175.mp3",
+  "no": 176,
+  "file": "176.mp3",
   "keys": [
    "lessons.tens1.discover"
   ],
@@ -1580,8 +1592,8 @@
   "text": "Count the tens first, then the ones. Three tens and five ones make thirty-five. When you write the number, the tens come first!"
  },
  {
-  "no": 176,
-  "file": "176.mp3",
+  "no": 177,
+  "file": "177.mp3",
   "keys": [
    "lessons.tens1.predict"
   ],
@@ -1589,8 +1601,8 @@
   "text": "There are boxes of ten and some loose ones. How many in all?"
  },
  {
-  "no": 177,
-  "file": "177.mp3",
+  "no": 178,
+  "file": "178.mp3",
   "keys": [
    "lessons.tens1.verify"
   ],
@@ -1598,8 +1610,8 @@
   "text": "Let's count: ten, twenty, thirty… Then the loose ones."
  },
  {
-  "no": 178,
-  "file": "178.mp3",
+  "no": 179,
+  "file": "179.mp3",
   "keys": [
    "lessons.tens1.hint1"
   ],
@@ -1607,8 +1619,8 @@
   "text": "How many boxes of ten are there? How many loose ones?"
  },
  {
-  "no": 179,
-  "file": "179.mp3",
+  "no": 180,
+  "file": "180.mp3",
   "keys": [
    "lessons.tens1.hint2"
   ],
@@ -1616,8 +1628,8 @@
   "text": "Tap each box and count by tens. Then count the loose ones."
  },
  {
-  "no": 180,
-  "file": "180.mp3",
+  "no": 181,
+  "file": "181.mp3",
   "keys": [
    "lessons.tens1.hint3"
   ],
@@ -1625,8 +1637,8 @@
   "text": "Let's count together: ten, twenty, thirty…"
  },
  {
-  "no": 181,
-  "file": "181.mp3",
+  "no": 182,
+  "file": "182.mp3",
   "keys": [
    "lessons.tens1.correct"
   ],
@@ -1634,8 +1646,8 @@
   "text": "Yes! Tens first, then the ones."
  },
  {
-  "no": 182,
-  "file": "182.mp3",
+  "no": 183,
+  "file": "183.mp3",
   "keys": [
    "math.foundTogether+tens1"
   ],
@@ -1643,8 +1655,8 @@
   "text": "Tens first, then the ones."
  },
  {
-  "no": 183,
-  "file": "183.mp3",
+  "no": 184,
+  "file": "184.mp3",
   "keys": [
    "lessons.numberLine1.title"
   ],
@@ -1652,8 +1664,8 @@
   "text": "Hop on the Number Line"
  },
  {
-  "no": 184,
-  "file": "184.mp3",
+  "no": 185,
+  "file": "185.mp3",
   "keys": [
    "lessons.numberLine1.observe"
   ],
@@ -1661,8 +1673,8 @@
   "text": "Look at the number line. The frog is on seven. It will hop five times to the right."
  },
  {
-  "no": 185,
-  "file": "185.mp3",
+  "no": 186,
+  "file": "186.mp3",
   "keys": [
    "lessons.numberLine1.manipulate"
   ],
@@ -1670,8 +1682,8 @@
   "text": "Tap the hop button. Count each hop: one, two, three…"
  },
  {
-  "no": 186,
-  "file": "186.mp3",
+  "no": 187,
+  "file": "187.mp3",
   "keys": [
    "lessons.numberLine1.manipulateDone"
   ],
@@ -1679,8 +1691,8 @@
   "text": "From seven, five hops… The frog landed on twelve! Seven plus five equals twelve."
  },
  {
-  "no": 187,
-  "file": "187.mp3",
+  "no": 188,
+  "file": "188.mp3",
   "keys": [
    "lessons.numberLine1.discover"
   ],
@@ -1688,8 +1700,8 @@
   "text": "Hopping right makes the number bigger (adding). Hopping left makes it smaller (taking away). Count the hops, not the starting spot!"
  },
  {
-  "no": 188,
-  "file": "188.mp3",
+  "no": 189,
+  "file": "189.mp3",
   "keys": [
    "lessons.numberLine1.predict"
   ],
@@ -1697,8 +1709,8 @@
   "text": "If the frog hops to the left, where will it land?"
  },
  {
-  "no": 189,
-  "file": "189.mp3",
+  "no": 190,
+  "file": "190.mp3",
   "keys": [
    "lessons.numberLine1.verify"
   ],
@@ -1706,8 +1718,8 @@
   "text": "Let's hop to the left, one space at a time…"
  },
  {
-  "no": 190,
-  "file": "190.mp3",
+  "no": 191,
+  "file": "191.mp3",
   "keys": [
    "lessons.numberLine1.apply"
   ],
@@ -1715,8 +1727,8 @@
   "text": "If the frog hops to the right, where will it land?"
  },
  {
-  "no": 191,
-  "file": "191.mp3",
+  "no": 192,
+  "file": "192.mp3",
   "keys": [
    "lessons.numberLine1.hint1"
   ],
@@ -1724,8 +1736,8 @@
   "text": "Don't count the starting spot — count only the hops."
  },
  {
-  "no": 192,
-  "file": "192.mp3",
+  "no": 193,
+  "file": "193.mp3",
   "keys": [
    "lessons.numberLine1.hint2"
   ],
@@ -1733,8 +1745,8 @@
   "text": "Make the hops yourself. Tap the hop button!"
  },
  {
-  "no": 193,
-  "file": "193.mp3",
+  "no": 194,
+  "file": "194.mp3",
   "keys": [
    "lessons.numberLine1.hint3"
   ],
@@ -1742,8 +1754,8 @@
   "text": "Let's hop together."
  },
  {
-  "no": 194,
-  "file": "194.mp3",
+  "no": 195,
+  "file": "195.mp3",
   "keys": [
    "lessons.numberLine1.correct"
   ],
@@ -1751,8 +1763,8 @@
   "text": "Yes! You added the hops."
  },
  {
-  "no": 195,
-  "file": "195.mp3",
+  "no": 196,
+  "file": "196.mp3",
   "keys": [
    "math.foundTogether+numberLine1"
   ],
@@ -1760,8 +1772,8 @@
   "text": "You added the hops."
  },
  {
-  "no": 196,
-  "file": "196.mp3",
+  "no": 197,
+  "file": "197.mp3",
   "keys": [
    "lessons.evenOdd1.title"
   ],
@@ -1769,8 +1781,8 @@
   "text": "Pairs or One Left?"
  },
  {
-  "no": 197,
-  "file": "197.mp3",
+  "no": 198,
+  "file": "198.mp3",
   "keys": [
    "lessons.evenOdd1.observe"
   ],
@@ -1778,8 +1790,8 @@
   "text": "Here are eight bees. Can every bee find a partner?"
  },
  {
-  "no": 198,
-  "file": "198.mp3",
+  "no": 199,
+  "file": "199.mp3",
   "keys": [
    "lessons.evenOdd1.manipulate"
   ],
@@ -1787,8 +1799,8 @@
   "text": "Tap the bees to put them in pairs."
  },
  {
-  "no": 199,
-  "file": "199.mp3",
+  "no": 200,
+  "file": "200.mp3",
   "keys": [
    "lessons.evenOdd1.manipulateDone"
   ],
@@ -1796,8 +1808,8 @@
   "text": "Four pairs and zero left over! When nothing is left over, the number is even."
  },
  {
-  "no": 200,
-  "file": "200.mp3",
+  "no": 201,
+  "file": "201.mp3",
   "keys": [
    "lessons.evenOdd1.discover"
   ],
@@ -1805,8 +1817,8 @@
   "text": "Put things in pairs. If nothing is left over, the number is even. If one is left over, it is odd."
  },
  {
-  "no": 201,
-  "file": "201.mp3",
+  "no": 202,
+  "file": "202.mp3",
   "keys": [
    "lessons.evenOdd1.predict"
   ],
@@ -1814,8 +1826,8 @@
   "text": "Even means everyone has a partner. Odd means one is left over. Which is it?"
  },
  {
-  "no": 202,
-  "file": "202.mp3",
+  "no": 203,
+  "file": "203.mp3",
   "keys": [
    "lessons.evenOdd1.verify"
   ],
@@ -1823,8 +1835,8 @@
   "text": "Let's make pairs… Is one left over?"
  },
  {
-  "no": 203,
-  "file": "203.mp3",
+  "no": 204,
+  "file": "204.mp3",
   "keys": [
    "lessons.evenOdd1.apply"
   ],
@@ -1832,8 +1844,8 @@
   "text": "Even or odd?"
  },
  {
-  "no": 204,
-  "file": "204.mp3",
+  "no": 205,
+  "file": "205.mp3",
   "keys": [
    "lessons.evenOdd1.hint1"
   ],
@@ -1841,8 +1853,8 @@
   "text": "Imagine putting them in pairs. Is one left over?"
  },
  {
-  "no": 205,
-  "file": "205.mp3",
+  "no": 206,
+  "file": "206.mp3",
   "keys": [
    "lessons.evenOdd1.hint2"
   ],
@@ -1850,8 +1862,8 @@
   "text": "Make the pairs yourself. Tap them!"
  },
  {
-  "no": 206,
-  "file": "206.mp3",
+  "no": 207,
+  "file": "207.mp3",
   "keys": [
    "lessons.evenOdd1.correct"
   ],
@@ -1859,8 +1871,8 @@
   "text": "Yes! Great pairing."
  },
  {
-  "no": 207,
-  "file": "207.mp3",
+  "no": 208,
+  "file": "208.mp3",
   "keys": [
    "math.foundTogether+evenOdd1"
   ],
@@ -1868,8 +1880,8 @@
   "text": "Great pairing."
  },
  {
-  "no": 208,
-  "file": "208.mp3",
+  "no": 209,
+  "file": "209.mp3",
   "keys": [
    "lessons.makeTen1.title"
   ],
@@ -1877,8 +1889,8 @@
   "text": "Make Ten…"
  },
  {
-  "no": 209,
-  "file": "209.mp3",
+  "no": 210,
+  "file": "210.mp3",
   "keys": [
    "lessons.makeTen1.observe"
   ],
@@ -1886,8 +1898,8 @@
   "text": "This box has ten spots. There are seven bees in it. How many more bees would fill it up?"
  },
  {
-  "no": 210,
-  "file": "210.mp3",
+  "no": 211,
+  "file": "211.mp3",
   "keys": [
    "lessons.makeTen1.manipulate"
   ],
@@ -1895,8 +1907,8 @@
   "text": "Tap the empty spots to fill the box with bees."
  },
  {
-  "no": 211,
-  "file": "211.mp3",
+  "no": 212,
+  "file": "212.mp3",
   "keys": [
    "lessons.makeTen1.manipulateDone"
   ],
@@ -1904,8 +1916,8 @@
   "text": "Seven and three make ten! The box is full."
  },
  {
-  "no": 212,
-  "file": "212.mp3",
+  "no": 213,
+  "file": "213.mp3",
   "keys": [
    "lessons.makeTen1.discover"
   ],
@@ -1913,8 +1925,8 @@
   "text": "To make ten, look at the empty spots. The number of empty spots is how many more you need."
  },
  {
-  "no": 213,
-  "file": "213.mp3",
+  "no": 214,
+  "file": "214.mp3",
   "keys": [
    "lessons.makeTen1.predict",
    "lessons.makeTen1.apply"
@@ -1923,8 +1935,8 @@
   "text": "A full box is ten. How many more make ten?"
  },
  {
-  "no": 214,
-  "file": "214.mp3",
+  "no": 215,
+  "file": "215.mp3",
   "keys": [
    "lessons.makeTen1.verify"
   ],
@@ -1932,8 +1944,8 @@
   "text": "Let's fill the empty spots… That many more make ten!"
  },
  {
-  "no": 215,
-  "file": "215.mp3",
+  "no": 216,
+  "file": "216.mp3",
   "keys": [
    "lessons.makeTen1.hint1"
   ],
@@ -1941,8 +1953,8 @@
   "text": "Look at the empty spots. How many are there?"
  },
  {
-  "no": 216,
-  "file": "216.mp3",
+  "no": 217,
+  "file": "217.mp3",
   "keys": [
    "lessons.makeTen1.hint2"
   ],
@@ -1950,8 +1962,8 @@
   "text": "Fill the empty spots yourself. Tap them!"
  },
  {
-  "no": 217,
-  "file": "217.mp3",
+  "no": 218,
+  "file": "218.mp3",
   "keys": [
    "lessons.makeTen1.hint3"
   ],
@@ -1959,8 +1971,8 @@
   "text": "Let's fill them together."
  },
  {
-  "no": 218,
-  "file": "218.mp3",
+  "no": 219,
+  "file": "219.mp3",
   "keys": [
    "lessons.makeTen1.correct"
   ],
@@ -1968,8 +1980,8 @@
   "text": "Yes! That makes ten."
  },
  {
-  "no": 219,
-  "file": "219.mp3",
+  "no": 220,
+  "file": "220.mp3",
   "keys": [
    "math.foundTogether+makeTen1"
   ],
@@ -1977,8 +1989,8 @@
   "text": "That makes ten."
  },
  {
-  "no": 220,
-  "file": "220.mp3",
+  "no": 221,
+  "file": "221.mp3",
   "keys": [
    "lessons.clock1.title"
   ],
@@ -1986,8 +1998,8 @@
   "text": "What Time Is It?"
  },
  {
-  "no": 221,
-  "file": "221.mp3",
+  "no": 222,
+  "file": "222.mp3",
   "keys": [
    "lessons.clock1.observe"
   ],
@@ -1995,8 +2007,8 @@
   "text": "Look at the clock. The long hand points to twelve. The short hand points to three."
  },
  {
-  "no": 222,
-  "file": "222.mp3",
+  "no": 223,
+  "file": "223.mp3",
   "keys": [
    "lessons.clock1.manipulate"
   ],
@@ -2004,8 +2016,8 @@
   "text": "Tap the button to turn the short hand, one number at a time."
  },
  {
-  "no": 223,
-  "file": "223.mp3",
+  "no": 224,
+  "file": "224.mp3",
   "keys": [
    "lessons.clock1.manipulateDone"
   ],
@@ -2013,8 +2025,8 @@
   "text": "The short hand is on three and the long hand is on twelve. It is three o'clock!"
  },
  {
-  "no": 224,
-  "file": "224.mp3",
+  "no": 225,
+  "file": "225.mp3",
   "keys": [
    "lessons.clock1.discover"
   ],
@@ -2022,8 +2034,8 @@
   "text": "When the long hand points to twelve, it is o'clock. The short hand tells you which hour."
  },
  {
-  "no": 225,
-  "file": "225.mp3",
+  "no": 226,
+  "file": "226.mp3",
   "keys": [
    "lessons.clock1.predict",
    "lessons.clock2.predict"
@@ -2032,8 +2044,8 @@
   "text": "Look at this clock. What time is it?"
  },
  {
-  "no": 226,
-  "file": "226.mp3",
+  "no": 227,
+  "file": "227.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2041,8 +2053,8 @@
   "text": "The long hand is on twelve and the short hand is on seven. It is seven o’clock!"
  },
  {
-  "no": 227,
-  "file": "227.mp3",
+  "no": 228,
+  "file": "228.mp3",
   "keys": [
    "lessons.clock1.apply",
    "lessons.clock2.apply"
@@ -2051,8 +2063,8 @@
   "text": "What time does this clock show?"
  },
  {
-  "no": 228,
-  "file": "228.mp3",
+  "no": 229,
+  "file": "229.mp3",
   "keys": [
    "lessons.clock1.hint1"
   ],
@@ -2060,8 +2072,8 @@
   "text": "Look at the short hand first. Which number does it point to?"
  },
  {
-  "no": 229,
-  "file": "229.mp3",
+  "no": 230,
+  "file": "230.mp3",
   "keys": [
    "lessons.clock1.hint2"
   ],
@@ -2069,8 +2081,8 @@
   "text": "Turn the short hand yourself and watch where it stops."
  },
  {
-  "no": 230,
-  "file": "230.mp3",
+  "no": 231,
+  "file": "231.mp3",
   "keys": [
    "lessons.clock1.hint3",
    "lessons.clock2.hint3"
@@ -2079,8 +2091,8 @@
   "text": "Let's read the clock together."
  },
  {
-  "no": 231,
-  "file": "231.mp3",
+  "no": 232,
+  "file": "232.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2088,8 +2100,8 @@
   "text": "Yes! It is ten o’clock!"
  },
  {
-  "no": 232,
-  "file": "232.mp3",
+  "no": 233,
+  "file": "233.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2097,8 +2109,8 @@
   "text": "It is ten o’clock!"
  },
  {
-  "no": 233,
-  "file": "233.mp3",
+  "no": 234,
+  "file": "234.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2106,8 +2118,8 @@
   "text": "The long hand is on twelve and the short hand is on twelve. It is twelve o’clock!"
  },
  {
-  "no": 234,
-  "file": "234.mp3",
+  "no": 235,
+  "file": "235.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2115,8 +2127,8 @@
   "text": "Yes! It is twelve o’clock!"
  },
  {
-  "no": 235,
-  "file": "235.mp3",
+  "no": 236,
+  "file": "236.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2124,8 +2136,8 @@
   "text": "It is twelve o’clock!"
  },
  {
-  "no": 236,
-  "file": "236.mp3",
+  "no": 237,
+  "file": "237.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2133,8 +2145,8 @@
   "text": "The long hand is on twelve and the short hand is on one. It is one o’clock!"
  },
  {
-  "no": 237,
-  "file": "237.mp3",
+  "no": 238,
+  "file": "238.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2142,8 +2154,8 @@
   "text": "Yes! It is six o’clock!"
  },
  {
-  "no": 238,
-  "file": "238.mp3",
+  "no": 239,
+  "file": "239.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2151,8 +2163,8 @@
   "text": "It is six o’clock!"
  },
  {
-  "no": 239,
-  "file": "239.mp3",
+  "no": 240,
+  "file": "240.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2160,8 +2172,8 @@
   "text": "The long hand is on twelve and the short hand is on two. It is two o’clock!"
  },
  {
-  "no": 240,
-  "file": "240.mp3",
+  "no": 241,
+  "file": "241.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2169,8 +2181,8 @@
   "text": "Yes! It is seven o’clock!"
  },
  {
-  "no": 241,
-  "file": "241.mp3",
+  "no": 242,
+  "file": "242.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2178,8 +2190,8 @@
   "text": "It is seven o’clock!"
  },
  {
-  "no": 242,
-  "file": "242.mp3",
+  "no": 243,
+  "file": "243.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2187,8 +2199,8 @@
   "text": "The long hand is on twelve and the short hand is on eleven. It is eleven o’clock!"
  },
  {
-  "no": 243,
-  "file": "243.mp3",
+  "no": 244,
+  "file": "244.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2196,8 +2208,8 @@
   "text": "Yes! It is two o’clock!"
  },
  {
-  "no": 244,
-  "file": "244.mp3",
+  "no": 245,
+  "file": "245.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2205,8 +2217,8 @@
   "text": "It is two o’clock!"
  },
  {
-  "no": 245,
-  "file": "245.mp3",
+  "no": 246,
+  "file": "246.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2214,8 +2226,8 @@
   "text": "The long hand is on twelve and the short hand is on five. It is five o’clock!"
  },
  {
-  "no": 246,
-  "file": "246.mp3",
+  "no": 247,
+  "file": "247.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2223,8 +2235,8 @@
   "text": "Yes! It is nine o’clock!"
  },
  {
-  "no": 247,
-  "file": "247.mp3",
+  "no": 248,
+  "file": "248.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2232,8 +2244,8 @@
   "text": "It is nine o’clock!"
  },
  {
-  "no": 248,
-  "file": "248.mp3",
+  "no": 249,
+  "file": "249.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2241,8 +2253,8 @@
   "text": "The long hand is on twelve and the short hand is on nine. It is nine o’clock!"
  },
  {
-  "no": 249,
-  "file": "249.mp3",
+  "no": 250,
+  "file": "250.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2250,8 +2262,8 @@
   "text": "Yes! It is three o’clock!"
  },
  {
-  "no": 250,
-  "file": "250.mp3",
+  "no": 251,
+  "file": "251.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2259,8 +2271,8 @@
   "text": "It is three o’clock!"
  },
  {
-  "no": 251,
-  "file": "251.mp3",
+  "no": 252,
+  "file": "252.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2268,8 +2280,8 @@
   "text": "The long hand is on twelve and the short hand is on four. It is four o’clock!"
  },
  {
-  "no": 252,
-  "file": "252.mp3",
+  "no": 253,
+  "file": "253.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2277,8 +2289,8 @@
   "text": "Yes! It is four o’clock!"
  },
  {
-  "no": 253,
-  "file": "253.mp3",
+  "no": 254,
+  "file": "254.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2286,8 +2298,8 @@
   "text": "It is four o’clock!"
  },
  {
-  "no": 254,
-  "file": "254.mp3",
+  "no": 255,
+  "file": "255.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2295,8 +2307,8 @@
   "text": "The long hand is on twelve and the short hand is on three. It is three o’clock!"
  },
  {
-  "no": 255,
-  "file": "255.mp3",
+  "no": 256,
+  "file": "256.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2304,8 +2316,8 @@
   "text": "Yes! It is five o’clock!"
  },
  {
-  "no": 256,
-  "file": "256.mp3",
+  "no": 257,
+  "file": "257.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2313,8 +2325,8 @@
   "text": "It is five o’clock!"
  },
  {
-  "no": 257,
-  "file": "257.mp3",
+  "no": 258,
+  "file": "258.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2322,8 +2334,8 @@
   "text": "The long hand is on twelve and the short hand is on eight. It is eight o’clock!"
  },
  {
-  "no": 258,
-  "file": "258.mp3",
+  "no": 259,
+  "file": "259.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2331,8 +2343,8 @@
   "text": "Yes! It is eleven o’clock!"
  },
  {
-  "no": 259,
-  "file": "259.mp3",
+  "no": 260,
+  "file": "260.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2340,8 +2352,8 @@
   "text": "It is eleven o’clock!"
  },
  {
-  "no": 260,
-  "file": "260.mp3",
+  "no": 261,
+  "file": "261.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2349,8 +2361,8 @@
   "text": "The long hand is on twelve and the short hand is on six. It is six o’clock!"
  },
  {
-  "no": 261,
-  "file": "261.mp3",
+  "no": 262,
+  "file": "262.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2358,8 +2370,8 @@
   "text": "Yes! It is one o’clock!"
  },
  {
-  "no": 262,
-  "file": "262.mp3",
+  "no": 263,
+  "file": "263.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2367,8 +2379,8 @@
   "text": "It is one o’clock!"
  },
  {
-  "no": 263,
-  "file": "263.mp3",
+  "no": 264,
+  "file": "264.mp3",
   "keys": [
    "lessons.clock1.verify"
   ],
@@ -2376,8 +2388,8 @@
   "text": "The long hand is on twelve and the short hand is on ten. It is ten o’clock!"
  },
  {
-  "no": 264,
-  "file": "264.mp3",
+  "no": 265,
+  "file": "265.mp3",
   "keys": [
    "lessons.clock1.correct"
   ],
@@ -2385,8 +2397,8 @@
   "text": "Yes! It is eight o’clock!"
  },
  {
-  "no": 265,
-  "file": "265.mp3",
+  "no": 266,
+  "file": "266.mp3",
   "keys": [
    "math.foundTogether+clock1"
   ],
@@ -2394,8 +2406,8 @@
   "text": "It is eight o’clock!"
  },
  {
-  "no": 266,
-  "file": "266.mp3",
+  "no": 267,
+  "file": "267.mp3",
   "keys": [
    "lessons.clock2.title"
   ],
@@ -2403,8 +2415,8 @@
   "text": "Half Past…"
  },
  {
-  "no": 267,
-  "file": "267.mp3",
+  "no": 268,
+  "file": "268.mp3",
   "keys": [
    "lessons.clock2.observe"
   ],
@@ -2412,8 +2424,8 @@
   "text": "Look at the clock. The long hand points to six. The short hand is just past four."
  },
  {
-  "no": 268,
-  "file": "268.mp3",
+  "no": 269,
+  "file": "269.mp3",
   "keys": [
    "lessons.clock2.manipulate"
   ],
@@ -2421,8 +2433,8 @@
   "text": "Tap the button to turn the long hand. Watch the short hand move a little too!"
  },
  {
-  "no": 269,
-  "file": "269.mp3",
+  "no": 270,
+  "file": "270.mp3",
   "keys": [
    "lessons.clock2.manipulateDone"
   ],
@@ -2430,8 +2442,8 @@
   "text": "The long hand went halfway around, to six. It is half past four!"
  },
  {
-  "no": 270,
-  "file": "270.mp3",
+  "no": 271,
+  "file": "271.mp3",
   "keys": [
    "lessons.clock2.discover"
   ],
@@ -2439,8 +2451,8 @@
   "text": "When the long hand points to six, it is half past. Read the number the short hand has just passed."
  },
  {
-  "no": 271,
-  "file": "271.mp3",
+  "no": 272,
+  "file": "272.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2448,8 +2460,8 @@
   "text": "The long hand is on six and the short hand is just past eight. It is eight thirty!"
  },
  {
-  "no": 272,
-  "file": "272.mp3",
+  "no": 273,
+  "file": "273.mp3",
   "keys": [
    "lessons.clock2.hint1"
   ],
@@ -2457,8 +2469,8 @@
   "text": "The long hand is on six. Which number has the short hand just passed?"
  },
  {
-  "no": 273,
-  "file": "273.mp3",
+  "no": 274,
+  "file": "274.mp3",
   "keys": [
    "lessons.clock2.hint2"
   ],
@@ -2466,8 +2478,8 @@
   "text": "Turn the long hand yourself and watch the short hand."
  },
  {
-  "no": 274,
-  "file": "274.mp3",
+  "no": 275,
+  "file": "275.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2475,8 +2487,8 @@
   "text": "Yes! It is two thirty!"
  },
  {
-  "no": 275,
-  "file": "275.mp3",
+  "no": 276,
+  "file": "276.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2484,8 +2496,8 @@
   "text": "It is two thirty!"
  },
  {
-  "no": 276,
-  "file": "276.mp3",
+  "no": 277,
+  "file": "277.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2493,8 +2505,8 @@
   "text": "The long hand is on six and the short hand is just past seven. It is seven thirty!"
  },
  {
-  "no": 277,
-  "file": "277.mp3",
+  "no": 278,
+  "file": "278.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2502,8 +2514,8 @@
   "text": "Yes! It is seven thirty!"
  },
  {
-  "no": 278,
-  "file": "278.mp3",
+  "no": 279,
+  "file": "279.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2511,8 +2523,8 @@
   "text": "It is seven thirty!"
  },
  {
-  "no": 279,
-  "file": "279.mp3",
+  "no": 280,
+  "file": "280.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2520,8 +2532,8 @@
   "text": "The long hand is on six and the short hand is just past two. It is two thirty!"
  },
  {
-  "no": 280,
-  "file": "280.mp3",
+  "no": 281,
+  "file": "281.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2529,8 +2541,8 @@
   "text": "Yes! It is ten thirty!"
  },
  {
-  "no": 281,
-  "file": "281.mp3",
+  "no": 282,
+  "file": "282.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2538,8 +2550,8 @@
   "text": "It is ten thirty!"
  },
  {
-  "no": 282,
-  "file": "282.mp3",
+  "no": 283,
+  "file": "283.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2547,8 +2559,8 @@
   "text": "The long hand is on six and the short hand is just past ten. It is ten thirty!"
  },
  {
-  "no": 283,
-  "file": "283.mp3",
+  "no": 284,
+  "file": "284.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2556,8 +2568,8 @@
   "text": "Yes! It is one thirty!"
  },
  {
-  "no": 284,
-  "file": "284.mp3",
+  "no": 285,
+  "file": "285.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2565,8 +2577,8 @@
   "text": "It is one thirty!"
  },
  {
-  "no": 285,
-  "file": "285.mp3",
+  "no": 286,
+  "file": "286.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2574,8 +2586,8 @@
   "text": "The long hand is on six and the short hand is just past six. It is six thirty!"
  },
  {
-  "no": 286,
-  "file": "286.mp3",
+  "no": 287,
+  "file": "287.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2583,8 +2595,8 @@
   "text": "Yes! It is five thirty!"
  },
  {
-  "no": 287,
-  "file": "287.mp3",
+  "no": 288,
+  "file": "288.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2592,8 +2604,8 @@
   "text": "It is five thirty!"
  },
  {
-  "no": 288,
-  "file": "288.mp3",
+  "no": 289,
+  "file": "289.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2601,8 +2613,8 @@
   "text": "The long hand is on six and the short hand is just past twelve. It is twelve thirty!"
  },
  {
-  "no": 289,
-  "file": "289.mp3",
+  "no": 290,
+  "file": "290.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2610,8 +2622,8 @@
   "text": "Yes! It is four thirty!"
  },
  {
-  "no": 290,
-  "file": "290.mp3",
+  "no": 291,
+  "file": "291.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2619,8 +2631,8 @@
   "text": "It is four thirty!"
  },
  {
-  "no": 291,
-  "file": "291.mp3",
+  "no": 292,
+  "file": "292.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2628,8 +2640,8 @@
   "text": "The long hand is on six and the short hand is just past four. It is four thirty!"
  },
  {
-  "no": 292,
-  "file": "292.mp3",
+  "no": 293,
+  "file": "293.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2637,8 +2649,8 @@
   "text": "Yes! It is nine thirty!"
  },
  {
-  "no": 293,
-  "file": "293.mp3",
+  "no": 294,
+  "file": "294.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2646,8 +2658,8 @@
   "text": "It is nine thirty!"
  },
  {
-  "no": 294,
-  "file": "294.mp3",
+  "no": 295,
+  "file": "295.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2655,8 +2667,8 @@
   "text": "The long hand is on six and the short hand is just past nine. It is nine thirty!"
  },
  {
-  "no": 295,
-  "file": "295.mp3",
+  "no": 296,
+  "file": "296.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2664,8 +2676,8 @@
   "text": "Yes! It is three thirty!"
  },
  {
-  "no": 296,
-  "file": "296.mp3",
+  "no": 297,
+  "file": "297.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2673,8 +2685,8 @@
   "text": "It is three thirty!"
  },
  {
-  "no": 297,
-  "file": "297.mp3",
+  "no": 298,
+  "file": "298.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2682,8 +2694,8 @@
   "text": "The long hand is on six and the short hand is just past three. It is three thirty!"
  },
  {
-  "no": 298,
-  "file": "298.mp3",
+  "no": 299,
+  "file": "299.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2691,8 +2703,8 @@
   "text": "Yes! It is eleven thirty!"
  },
  {
-  "no": 299,
-  "file": "299.mp3",
+  "no": 300,
+  "file": "300.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2700,8 +2712,8 @@
   "text": "It is eleven thirty!"
  },
  {
-  "no": 300,
-  "file": "300.mp3",
+  "no": 301,
+  "file": "301.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2709,8 +2721,8 @@
   "text": "The long hand is on six and the short hand is just past eleven. It is eleven thirty!"
  },
  {
-  "no": 301,
-  "file": "301.mp3",
+  "no": 302,
+  "file": "302.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2718,8 +2730,8 @@
   "text": "Yes! It is eight thirty!"
  },
  {
-  "no": 302,
-  "file": "302.mp3",
+  "no": 303,
+  "file": "303.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2727,8 +2739,8 @@
   "text": "It is eight thirty!"
  },
  {
-  "no": 303,
-  "file": "303.mp3",
+  "no": 304,
+  "file": "304.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2736,8 +2748,8 @@
   "text": "The long hand is on six and the short hand is just past one. It is one thirty!"
  },
  {
-  "no": 304,
-  "file": "304.mp3",
+  "no": 305,
+  "file": "305.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2745,8 +2757,8 @@
   "text": "Yes! It is twelve thirty!"
  },
  {
-  "no": 305,
-  "file": "305.mp3",
+  "no": 306,
+  "file": "306.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2754,8 +2766,8 @@
   "text": "It is twelve thirty!"
  },
  {
-  "no": 306,
-  "file": "306.mp3",
+  "no": 307,
+  "file": "307.mp3",
   "keys": [
    "lessons.clock2.verify"
   ],
@@ -2763,8 +2775,8 @@
   "text": "The long hand is on six and the short hand is just past five. It is five thirty!"
  },
  {
-  "no": 307,
-  "file": "307.mp3",
+  "no": 308,
+  "file": "308.mp3",
   "keys": [
    "lessons.clock2.correct"
   ],
@@ -2772,8 +2784,8 @@
   "text": "Yes! It is six thirty!"
  },
  {
-  "no": 308,
-  "file": "308.mp3",
+  "no": 309,
+  "file": "309.mp3",
   "keys": [
    "math.foundTogether+clock2"
   ],
@@ -2781,8 +2793,8 @@
   "text": "It is six thirty!"
  },
  {
-  "no": 309,
-  "file": "309.mp3",
+  "no": 310,
+  "file": "310.mp3",
   "keys": [
    "lessons.chain1.title"
   ],
@@ -2790,8 +2802,8 @@
   "text": "Bead Necklace"
  },
  {
-  "no": 310,
-  "file": "310.mp3",
+  "no": 311,
+  "file": "311.mp3",
   "keys": [
    "lessons.chain1.observe"
   ],
@@ -2799,8 +2811,8 @@
   "text": "Each box takes the necklace from the box before and adds one more treasure bead. This is box three."
  },
  {
-  "no": 311,
-  "file": "311.mp3",
+  "no": 312,
+  "file": "312.mp3",
   "keys": [
    "lessons.chain1.manipulate"
   ],
@@ -2808,8 +2820,8 @@
   "text": "Tap an earlier box and change its treasure."
  },
  {
-  "no": 312,
-  "file": "312.mp3",
+  "no": 313,
+  "file": "313.mp3",
   "keys": [
    "lessons.chain1.manipulateDone"
   ],
@@ -2817,8 +2829,8 @@
   "text": "You changed box two!"
  },
  {
-  "no": 313,
-  "file": "313.mp3",
+  "no": 314,
+  "file": "314.mp3",
   "keys": [
    "lessons.chain1.discover"
   ],
@@ -2826,8 +2838,8 @@
   "text": "Each box keeps the beads from the box before, so changing an earlier box changes every necklace after it."
  },
  {
-  "no": 314,
-  "file": "314.mp3",
+  "no": 315,
+  "file": "315.mp3",
   "keys": [
    "lessons.chain1.predict"
   ],
@@ -2835,8 +2847,8 @@
   "text": "Which box did you change?"
  },
  {
-  "no": 315,
-  "file": "315.mp3",
+  "no": 316,
+  "file": "316.mp3",
   "keys": [
    "lessons.chain1.verify"
   ],
@@ -2844,8 +2856,8 @@
   "text": "Change an earlier box and the necklaces after it don’t match!"
  },
  {
-  "no": 316,
-  "file": "316.mp3",
+  "no": 317,
+  "file": "317.mp3",
   "keys": [
    "lessons.chain1.apply"
   ],
@@ -2853,8 +2865,8 @@
   "text": "How many necklaces don’t match?"
  },
  {
-  "no": 317,
-  "file": "317.mp3",
+  "no": 318,
+  "file": "318.mp3",
   "keys": [
    "lessons.chain1.hint1"
   ],
@@ -2862,8 +2874,8 @@
   "text": "Count the necklaces with a dotted outline."
  },
  {
-  "no": 318,
-  "file": "318.mp3",
+  "no": 319,
+  "file": "319.mp3",
   "keys": [
    "lessons.chain1.hint2"
   ],
@@ -2871,8 +2883,8 @@
   "text": "The necklaces stop matching at the box you changed, all the way to the last box."
  },
  {
-  "no": 319,
-  "file": "319.mp3",
+  "no": 320,
+  "file": "320.mp3",
   "keys": [
    "lessons.chain1.hint3"
   ],
@@ -2880,8 +2892,8 @@
   "text": "Let's count together, from the box you changed to the last box."
  },
  {
-  "no": 320,
-  "file": "320.mp3",
+  "no": 321,
+  "file": "321.mp3",
   "keys": [
    "lessons.chain1.correct"
   ],
@@ -2889,8 +2901,8 @@
   "text": "Yes! Now you can put the treasure back."
  },
  {
-  "no": 321,
-  "file": "321.mp3",
+  "no": 322,
+  "file": "322.mp3",
   "keys": [
    "math.foundTogether+chain1"
   ],
@@ -2898,8 +2910,8 @@
   "text": "Now you can put the treasure back."
  },
  {
-  "no": 322,
-  "file": "322.mp3",
+  "no": 323,
+  "file": "323.mp3",
   "keys": [
    "lessons.share1.title"
   ],
@@ -2907,8 +2919,8 @@
   "text": "Share Fairly"
  },
  {
-  "no": 323,
-  "file": "323.mp3",
+  "no": 324,
+  "file": "324.mp3",
   "keys": [
    "lessons.share1.observe"
   ],
@@ -2916,8 +2928,8 @@
   "text": "Lulu and Momo found six shells. Let's share them so both get the same!"
  },
  {
-  "no": 324,
-  "file": "324.mp3",
+  "no": 325,
+  "file": "325.mp3",
   "keys": [
    "lessons.share1.manipulate"
   ],
@@ -2925,8 +2937,8 @@
   "text": "Tap the shells one by one. Each tap gives one to the next friend."
  },
  {
-  "no": 325,
-  "file": "325.mp3",
+  "no": 326,
+  "file": "326.mp3",
   "keys": [
    "lessons.share1.manipulateDone"
   ],
@@ -2934,8 +2946,8 @@
   "text": "Each friend has three! Giving one at a time makes it fair."
  },
  {
-  "no": 326,
-  "file": "326.mp3",
+  "no": 327,
+  "file": "327.mp3",
   "keys": [
    "lessons.share1.discover"
   ],
@@ -2943,8 +2955,8 @@
   "text": "To share fairly between two friends, give one at a time to each. Both end up with the same number."
  },
  {
-  "no": 327,
-  "file": "327.mp3",
+  "no": 328,
+  "file": "328.mp3",
   "keys": [
    "lessons.share1.predict",
    "lessons.share1.apply"
@@ -2953,8 +2965,8 @@
   "text": "If two friends share fairly, how many does each get?"
  },
  {
-  "no": 328,
-  "file": "328.mp3",
+  "no": 329,
+  "file": "329.mp3",
   "keys": [
    "lessons.share1.verify"
   ],
@@ -2962,8 +2974,8 @@
   "text": "Let's share them one at a time… Now they are the same!"
  },
  {
-  "no": 329,
-  "file": "329.mp3",
+  "no": 330,
+  "file": "330.mp3",
   "keys": [
    "lessons.share1.hint1"
   ],
@@ -2971,8 +2983,8 @@
   "text": "Imagine giving one to each friend, again and again."
  },
  {
-  "no": 330,
-  "file": "330.mp3",
+  "no": 331,
+  "file": "331.mp3",
   "keys": [
    "lessons.share1.hint2"
   ],
@@ -2980,8 +2992,8 @@
   "text": "Share them yourself. Tap them!"
  },
  {
-  "no": 331,
-  "file": "331.mp3",
+  "no": 332,
+  "file": "332.mp3",
   "keys": [
    "lessons.share1.hint3"
   ],
@@ -2989,8 +3001,8 @@
   "text": "Let's share them together."
  },
  {
-  "no": 332,
-  "file": "332.mp3",
+  "no": 333,
+  "file": "333.mp3",
   "keys": [
    "lessons.share1.correct"
   ],
@@ -2998,8 +3010,8 @@
   "text": "Yes! A fair share."
  },
  {
-  "no": 333,
-  "file": "333.mp3",
+  "no": 334,
+  "file": "334.mp3",
   "keys": [
    "math.foundTogether+share1"
   ],
@@ -3007,8 +3019,8 @@
   "text": "A fair share."
  },
  {
-  "no": 334,
-  "file": "334.mp3",
+  "no": 335,
+  "file": "335.mp3",
   "keys": [
    "lessons.double1.title"
   ],
@@ -3016,8 +3028,8 @@
   "text": "Double in the Lake"
  },
  {
-  "no": 335,
-  "file": "335.mp3",
+  "no": 336,
+  "file": "336.mp3",
   "keys": [
    "lessons.double1.observe"
   ],
@@ -3025,8 +3037,8 @@
   "text": "There are four ducks by the lake. Look! Each duck has a twin in the water."
  },
  {
-  "no": 336,
-  "file": "336.mp3",
+  "no": 337,
+  "file": "337.mp3",
   "keys": [
    "lessons.double1.manipulate"
   ],
@@ -3034,8 +3046,8 @@
   "text": "Tap each duck to see its reflection in the water."
  },
  {
-  "no": 337,
-  "file": "337.mp3",
+  "no": 338,
+  "file": "338.mp3",
   "keys": [
    "lessons.double1.manipulateDone"
   ],
@@ -3043,8 +3055,8 @@
   "text": "Four ducks and four reflections make eight! That is double four."
  },
  {
-  "no": 338,
-  "file": "338.mp3",
+  "no": 339,
+  "file": "339.mp3",
   "keys": [
    "lessons.double1.discover"
   ],
@@ -3052,8 +3064,8 @@
   "text": "Double means the same number again. Count the ones by the lake, then count the same number again in the water."
  },
  {
-  "no": 339,
-  "file": "339.mp3",
+  "no": 340,
+  "file": "340.mp3",
   "keys": [
    "lessons.double1.predict"
   ],
@@ -3061,8 +3073,8 @@
   "text": "Each one shows in the water. How many in all?"
  },
  {
-  "no": 340,
-  "file": "340.mp3",
+  "no": 341,
+  "file": "341.mp3",
   "keys": [
    "lessons.double1.verify"
   ],
@@ -3070,8 +3082,8 @@
   "text": "Let's see the reflections… The same number again!"
  },
  {
-  "no": 341,
-  "file": "341.mp3",
+  "no": 342,
+  "file": "342.mp3",
   "keys": [
    "lessons.double1.apply"
   ],
@@ -3079,8 +3091,8 @@
   "text": "With the reflections, how many in all?"
  },
  {
-  "no": 342,
-  "file": "342.mp3",
+  "no": 343,
+  "file": "343.mp3",
   "keys": [
    "lessons.double1.hint1"
   ],
@@ -3088,8 +3100,8 @@
   "text": "Each one has a twin in the water. Count the shore, then count again."
  },
  {
-  "no": 343,
-  "file": "343.mp3",
+  "no": 344,
+  "file": "344.mp3",
   "keys": [
    "lessons.double1.hint2"
   ],
@@ -3097,8 +3109,8 @@
   "text": "Make the reflections yourself. Tap them!"
  },
  {
-  "no": 344,
-  "file": "344.mp3",
+  "no": 345,
+  "file": "345.mp3",
   "keys": [
    "lessons.double1.hint3"
   ],
@@ -3106,8 +3118,8 @@
   "text": "Let's make the reflections together."
  },
  {
-  "no": 345,
-  "file": "345.mp3",
+  "no": 346,
+  "file": "346.mp3",
   "keys": [
    "lessons.double1.correct"
   ],
@@ -3115,8 +3127,8 @@
   "text": "Yes! That's double."
  },
  {
-  "no": 346,
-  "file": "346.mp3",
+  "no": 347,
+  "file": "347.mp3",
   "keys": [
    "math.foundTogether+double1"
   ],
@@ -3124,8 +3136,8 @@
   "text": "That's double."
  },
  {
-  "no": 347,
-  "file": "347.mp3",
+  "no": 348,
+  "file": "348.mp3",
   "keys": [
    "lessons.equalGroups1.title"
   ],
@@ -3133,8 +3145,8 @@
   "text": "Equal Groups"
  },
  {
-  "no": 348,
-  "file": "348.mp3",
+  "no": 349,
+  "file": "349.mp3",
   "keys": [
    "lessons.equalGroups1.observe"
   ],
@@ -3142,8 +3154,8 @@
   "text": "Three baskets, with two apples in each. Shall we count them together?"
  },
  {
-  "no": 349,
-  "file": "349.mp3",
+  "no": 350,
+  "file": "350.mp3",
   "keys": [
    "lessons.equalGroups1.manipulate"
   ],
@@ -3151,8 +3163,8 @@
   "text": "Tap each basket. Count on by twos!"
  },
  {
-  "no": 350,
-  "file": "350.mp3",
+  "no": 351,
+  "file": "351.mp3",
   "keys": [
    "lessons.equalGroups1.manipulateDone"
   ],
@@ -3160,8 +3172,8 @@
   "text": "Two, four, six! There are six apples."
  },
  {
-  "no": 351,
-  "file": "351.mp3",
+  "no": 352,
+  "file": "352.mp3",
   "keys": [
    "lessons.equalGroups1.discover"
   ],
@@ -3169,8 +3181,8 @@
   "text": "When every basket has the same number, count on by that number. By twos: two, four, six. By fives: five, ten."
  },
  {
-  "no": 352,
-  "file": "352.mp3",
+  "no": 353,
+  "file": "353.mp3",
   "keys": [
    "lessons.equalGroups1.predict",
    "lessons.equalGroups1.apply"
@@ -3179,8 +3191,8 @@
   "text": "Each basket has the same number. How many in all?"
  },
  {
-  "no": 353,
-  "file": "353.mp3",
+  "no": 354,
+  "file": "354.mp3",
   "keys": [
    "lessons.equalGroups1.verify"
   ],
@@ -3188,8 +3200,8 @@
   "text": "Let's tap each basket and count on."
  },
  {
-  "no": 354,
-  "file": "354.mp3",
+  "no": 355,
+  "file": "355.mp3",
   "keys": [
    "lessons.equalGroups1.hint1"
   ],
@@ -3197,8 +3209,8 @@
   "text": "Look at how many are in one basket."
  },
  {
-  "no": 355,
-  "file": "355.mp3",
+  "no": 356,
+  "file": "356.mp3",
   "keys": [
    "lessons.equalGroups1.hint2",
    "lessons.times1.hint2"
@@ -3207,8 +3219,8 @@
   "text": "Tap the baskets one by one."
  },
  {
-  "no": 356,
-  "file": "356.mp3",
+  "no": 357,
+  "file": "357.mp3",
   "keys": [
    "lessons.equalGroups1.hint3",
    "lessons.times1.hint3"
@@ -3217,8 +3229,8 @@
   "text": "Let's count them together."
  },
  {
-  "no": 357,
-  "file": "357.mp3",
+  "no": 358,
+  "file": "358.mp3",
   "keys": [
    "lessons.equalGroups1.correct"
   ],
@@ -3226,8 +3238,8 @@
   "text": "Yes! You counted equal groups."
  },
  {
-  "no": 358,
-  "file": "358.mp3",
+  "no": 359,
+  "file": "359.mp3",
   "keys": [
    "math.foundTogether+equalGroups1"
   ],
@@ -3235,8 +3247,8 @@
   "text": "You counted equal groups."
  },
  {
-  "no": 359,
-  "file": "359.mp3",
+  "no": 360,
+  "file": "360.mp3",
   "keys": [
    "lessons.array1.title"
   ],
@@ -3244,8 +3256,8 @@
   "text": "Rows and Columns"
  },
  {
-  "no": 360,
-  "file": "360.mp3",
+  "no": 361,
+  "file": "361.mp3",
   "keys": [
    "lessons.array1.observe"
   ],
@@ -3253,8 +3265,8 @@
   "text": "The apples are in two rows, with three in each row. Shall we count them together?"
  },
  {
-  "no": 361,
-  "file": "361.mp3",
+  "no": 362,
+  "file": "362.mp3",
   "keys": [
    "lessons.array1.manipulate"
   ],
@@ -3262,8 +3274,8 @@
   "text": "Tap each row. Count on by threes!"
  },
  {
-  "no": 362,
-  "file": "362.mp3",
+  "no": 363,
+  "file": "363.mp3",
   "keys": [
    "lessons.array1.manipulateDone"
   ],
@@ -3271,8 +3283,8 @@
   "text": "Three, six! There are six apples."
  },
  {
-  "no": 363,
-  "file": "363.mp3",
+  "no": 364,
+  "file": "364.mp3",
   "keys": [
    "lessons.array1.discover"
   ],
@@ -3280,8 +3292,8 @@
   "text": "When every row has the same number, count one row, then count on for each row."
  },
  {
-  "no": 364,
-  "file": "364.mp3",
+  "no": 365,
+  "file": "365.mp3",
   "keys": [
    "lessons.array1.predict"
   ],
@@ -3289,8 +3301,8 @@
   "text": "Look at the rows. How many in all?"
  },
  {
-  "no": 365,
-  "file": "365.mp3",
+  "no": 366,
+  "file": "366.mp3",
   "keys": [
    "lessons.array1.verify"
   ],
@@ -3298,8 +3310,8 @@
   "text": "Let's count one row at a time."
  },
  {
-  "no": 366,
-  "file": "366.mp3",
+  "no": 367,
+  "file": "367.mp3",
   "keys": [
    "lessons.array1.apply"
   ],
@@ -3307,8 +3319,8 @@
   "text": "Every row has the same number. How many in all?"
  },
  {
-  "no": 367,
-  "file": "367.mp3",
+  "no": 368,
+  "file": "368.mp3",
   "keys": [
    "lessons.array1.hint1"
   ],
@@ -3316,8 +3328,8 @@
   "text": "Count one row first."
  },
  {
-  "no": 368,
-  "file": "368.mp3",
+  "no": 369,
+  "file": "369.mp3",
   "keys": [
    "lessons.array1.hint2"
   ],
@@ -3325,8 +3337,8 @@
   "text": "Tap the rows one by one."
  },
  {
-  "no": 369,
-  "file": "369.mp3",
+  "no": 370,
+  "file": "370.mp3",
   "keys": [
    "lessons.array1.hint3"
   ],
@@ -3334,8 +3346,8 @@
   "text": "Let's count each row together."
  },
  {
-  "no": 370,
-  "file": "370.mp3",
+  "no": 371,
+  "file": "371.mp3",
   "keys": [
    "lessons.array1.correct"
   ],
@@ -3343,8 +3355,8 @@
   "text": "Yes! You counted the rows."
  },
  {
-  "no": 371,
-  "file": "371.mp3",
+  "no": 372,
+  "file": "372.mp3",
   "keys": [
    "math.foundTogether+array1"
   ],
@@ -3352,8 +3364,8 @@
   "text": "You counted the rows."
  },
  {
-  "no": 372,
-  "file": "372.mp3",
+  "no": 373,
+  "file": "373.mp3",
   "keys": [
    "lessons.times1.title"
   ],
@@ -3361,8 +3373,8 @@
   "text": "The times Sign"
  },
  {
-  "no": 373,
-  "file": "373.mp3",
+  "no": 374,
+  "file": "374.mp3",
   "keys": [
    "lessons.times1.observe"
   ],
@@ -3370,8 +3382,8 @@
   "text": "Two baskets, with three apples in each. This is two times three."
  },
  {
-  "no": 374,
-  "file": "374.mp3",
+  "no": 375,
+  "file": "375.mp3",
   "keys": [
    "lessons.times1.manipulate"
   ],
@@ -3379,8 +3391,8 @@
   "text": "Tap each basket. Count on by threes!"
  },
  {
-  "no": 375,
-  "file": "375.mp3",
+  "no": 376,
+  "file": "376.mp3",
   "keys": [
    "lessons.times1.manipulateDone"
   ],
@@ -3388,8 +3400,8 @@
   "text": "Three, six! Two times three is six."
  },
  {
-  "no": 376,
-  "file": "376.mp3",
+  "no": 377,
+  "file": "377.mp3",
   "keys": [
    "lessons.times1.discover"
   ],
@@ -3397,8 +3409,8 @@
   "text": "The times sign tells you to gather the same number, that many times. You can always count the picture. You do not have to remember a times table."
  },
  {
-  "no": 377,
-  "file": "377.mp3",
+  "no": 378,
+  "file": "378.mp3",
   "keys": [
    "lessons.times1.predict"
   ],
@@ -3406,8 +3418,8 @@
   "text": "There is a times sign. Count the picture. How many in all?"
  },
  {
-  "no": 378,
-  "file": "378.mp3",
+  "no": 379,
+  "file": "379.mp3",
   "keys": [
    "lessons.times1.verify"
   ],
@@ -3415,8 +3427,8 @@
   "text": "Let's count the picture. The times sign means the same number, that many times."
  },
  {
-  "no": 379,
-  "file": "379.mp3",
+  "no": 380,
+  "file": "380.mp3",
   "keys": [
    "lessons.times1.apply"
   ],
@@ -3424,8 +3436,8 @@
   "text": "Count the picture for the times sign. How many in all?"
  },
  {
-  "no": 380,
-  "file": "380.mp3",
+  "no": 381,
+  "file": "381.mp3",
   "keys": [
    "lessons.times1.hint1"
   ],
@@ -3433,8 +3445,8 @@
   "text": "See how many equal groups there are."
  },
  {
-  "no": 381,
-  "file": "381.mp3",
+  "no": 382,
+  "file": "382.mp3",
   "keys": [
    "lessons.times1.correct"
   ],
@@ -3442,8 +3454,8 @@
   "text": "Yes! You counted the picture."
  },
  {
-  "no": 382,
-  "file": "382.mp3",
+  "no": 383,
+  "file": "383.mp3",
   "keys": [
    "math.foundTogether+times1"
   ],
@@ -3451,8 +3463,8 @@
   "text": "You counted the picture."
  },
  {
-  "no": 383,
-  "file": "383.mp3",
+  "no": 384,
+  "file": "384.mp3",
   "keys": [
    "math.checking"
   ],
@@ -3460,8 +3472,8 @@
   "text": "Let's check together…"
  },
  {
-  "no": 384,
-  "file": "384.mp3",
+  "no": 385,
+  "file": "385.mp3",
   "keys": [
    "math.checkingCount"
   ],
@@ -3469,8 +3481,8 @@
   "text": "Let's count them one by one…"
  },
  {
-  "no": 385,
-  "file": "385.mp3",
+  "no": 386,
+  "file": "386.mp3",
   "keys": [
    "math.guessRight"
   ],
@@ -3478,8 +3490,8 @@
   "text": "Your guess was right!"
  },
  {
-  "no": 386,
-  "file": "386.mp3",
+  "no": 387,
+  "file": "387.mp3",
   "keys": [
    "math.guessGood"
   ],
@@ -3487,8 +3499,8 @@
   "text": "Not what you guessed, and that's okay. Now we know!"
  },
  {
-  "no": 387,
-  "file": "387.mp3",
+  "no": 388,
+  "file": "388.mp3",
   "keys": [
    "math.tryAgain"
   ],
@@ -3496,8 +3508,8 @@
   "text": "Let's try another way!"
  },
  {
-  "no": 388,
-  "file": "388.mp3",
+  "no": 389,
+  "file": "389.mp3",
   "keys": [
    "math.foundTogether"
   ],
@@ -3505,8 +3517,8 @@
   "text": "We found it together!"
  },
  {
-  "no": 389,
-  "file": "389.mp3",
+  "no": 390,
+  "file": "390.mp3",
   "keys": [
    "math.completeTitle"
   ],
@@ -3514,8 +3526,8 @@
   "text": "You did it!"
  },
  {
-  "no": 390,
-  "file": "390.mp3",
+  "no": 391,
+  "file": "391.mp3",
   "keys": [
    "math.chooseLesson"
   ],
@@ -3523,8 +3535,8 @@
   "text": "Choose a game to play!"
  },
  {
-  "no": 391,
-  "file": "391.mp3",
+  "no": 392,
+  "file": "392.mp3",
   "keys": [
    "workshop.intro"
   ],
@@ -3532,8 +3544,8 @@
   "text": "Hi, I'm Doto! Let's use your materials to make furniture."
  },
  {
-  "no": 392,
-  "file": "392.mp3",
+  "no": 393,
+  "file": "393.mp3",
   "keys": [
    "breaks.body"
   ],
@@ -3541,8 +3553,8 @@
   "text": "We've been playing for a while. Let's stretch our arms up high and look at something far away."
  },
  {
-  "no": 393,
-  "file": "393.mp3",
+  "no": 394,
+  "file": "394.mp3",
   "keys": [
    "settings.slowVoiceOn"
   ],
@@ -3550,8 +3562,8 @@
   "text": "Slow and clear"
  },
  {
-  "no": 394,
-  "file": "394.mp3",
+  "no": 395,
+  "file": "395.mp3",
   "keys": [
    "settings.slowVoiceOff"
   ],
@@ -3559,8 +3571,8 @@
   "text": "Normal speed"
  },
  {
-  "no": 395,
-  "file": "395.mp3",
+  "no": 396,
+  "file": "396.mp3",
   "keys": [
    "daily.stamp"
   ],
@@ -3568,8 +3580,8 @@
   "text": "You got a stamp!"
  },
  {
-  "no": 396,
-  "file": "396.mp3",
+  "no": 397,
+  "file": "397.mp3",
   "keys": [
    "room.lightOn"
   ],
@@ -3577,8 +3589,8 @@
   "text": "The light is on."
  },
  {
-  "no": 397,
-  "file": "397.mp3",
+  "no": 398,
+  "file": "398.mp3",
   "keys": [
    "room.lightOff"
   ],
@@ -3586,8 +3598,8 @@
   "text": "The light is off. Good night!"
  },
  {
-  "no": 398,
-  "file": "398.mp3",
+  "no": 399,
+  "file": "399.mp3",
   "keys": [
    "ledger.joined"
   ],
@@ -3595,8 +3607,8 @@
   "text": "A new box! One more bead on the necklace."
  },
  {
-  "no": 399,
-  "file": "399.mp3",
+  "no": 400,
+  "file": "400.mp3",
   "keys": [
    "ledger.empty"
   ],
@@ -3604,8 +3616,8 @@
   "text": "No treasure boxes yet."
  },
  {
-  "no": 400,
-  "file": "400.mp3",
+  "no": 401,
+  "file": "401.mp3",
   "keys": [
    "ledger.emptyHint"
   ],
@@ -3613,8 +3625,8 @@
   "text": "Solve a problem to open the first box."
  },
  {
-  "no": 401,
-  "file": "401.mp3",
+  "no": 402,
+  "file": "402.mp3",
   "keys": [
    "ledger.hello"
   ],
@@ -3622,8 +3634,8 @@
   "text": "Every box adds one more bead."
  },
  {
-  "no": 402,
-  "file": "402.mp3",
+  "no": 403,
+  "file": "403.mp3",
   "keys": [
    "ledger.demo.warm"
   ],
@@ -3631,8 +3643,8 @@
   "text": "The necklaces match again. You looked carefully!"
  },
  {
-  "no": 403,
-  "file": "403.mp3",
+  "no": 404,
+  "file": "404.mp3",
   "keys": [
    "reward.cheer1"
   ],
@@ -3640,8 +3652,8 @@
   "text": "Well done!"
  },
  {
-  "no": 404,
-  "file": "404.mp3",
+  "no": 405,
+  "file": "405.mp3",
   "keys": [
    "say.cheer2"
   ],
@@ -3649,8 +3661,8 @@
   "text": "Wonderful!"
  },
  {
-  "no": 405,
-  "file": "405.mp3",
+  "no": 406,
+  "file": "406.mp3",
   "keys": [
    "reward.cheer3"
   ],
@@ -3658,8 +3670,8 @@
   "text": "That's it!"
  },
  {
-  "no": 406,
-  "file": "406.mp3",
+  "no": 407,
+  "file": "407.mp3",
   "keys": [
    "reward.meetRoom"
   ],
@@ -3667,8 +3679,8 @@
   "text": "The things you collected are in your room."
  },
  {
-  "no": 407,
-  "file": "407.mp3",
+  "no": 408,
+  "file": "408.mp3",
   "keys": [
    "reward.meetMap"
   ],
@@ -3676,8 +3688,8 @@
   "text": "The village map has more games."
  },
  {
-  "no": 408,
-  "file": "408.mp3",
+  "no": 409,
+  "file": "409.mp3",
   "keys": [
    "check.ask"
   ],
@@ -3685,8 +3697,8 @@
   "text": "Want to try something a little harder?"
  },
  {
-  "no": 409,
-  "file": "409.mp3",
+  "no": 410,
+  "file": "410.mp3",
   "keys": [
    "check.intro"
   ],
@@ -3694,8 +3706,8 @@
   "text": "Just four questions."
  },
  {
-  "no": 410,
-  "file": "410.mp3",
+  "no": 411,
+  "file": "411.mp3",
   "keys": [
    "check.opened"
   ],
@@ -3703,8 +3715,8 @@
   "text": "Moonlight Forest is open."
  },
  {
-  "no": 411,
-  "file": "411.mp3",
+  "no": 412,
+  "file": "412.mp3",
   "keys": [
    "check.stay"
   ],
@@ -3712,8 +3724,8 @@
   "text": "Let’s keep playing in Acorn Village."
  },
  {
-  "no": 412,
-  "file": "412.mp3",
+  "no": 413,
+  "file": "413.mp3",
   "keys": [
    "snack.welcome"
   ],
@@ -3721,8 +3733,8 @@
   "text": "Welcome! Tap a snack to put it on the plate."
  },
  {
-  "no": 413,
-  "file": "413.mp3",
+  "no": 414,
+  "file": "414.mp3",
   "keys": [
    "snack.plateOne"
   ],
@@ -3730,8 +3742,8 @@
   "text": "There is one snack on the plate."
  },
  {
-  "no": 414,
-  "file": "414.mp3",
+  "no": 415,
+  "file": "415.mp3",
   "keys": [
    "snack.full"
   ],
@@ -3739,8 +3751,8 @@
   "text": "The plate is full! Shall we eat?"
  },
  {
-  "no": 415,
-  "file": "415.mp3",
+  "no": 416,
+  "file": "416.mp3",
   "keys": [
    "snack.eaten"
   ],
@@ -3748,8 +3760,8 @@
   "text": "Yum yum! That was tasty. Now I am ready to learn!"
  },
  {
-  "no": 416,
-  "file": "416.mp3",
+  "no": 417,
+  "file": "417.mp3",
   "keys": [
    "snack.plateMany:2"
   ],
@@ -3757,8 +3769,8 @@
   "text": "There are two snacks on the plate."
  },
  {
-  "no": 417,
-  "file": "417.mp3",
+  "no": 418,
+  "file": "418.mp3",
   "keys": [
    "snack.plateMany:3"
   ],
@@ -3766,8 +3778,8 @@
   "text": "There are three snacks on the plate."
  },
  {
-  "no": 418,
-  "file": "418.mp3",
+  "no": 419,
+  "file": "419.mp3",
   "keys": [
    "snack.plateMany:4"
   ],
@@ -3775,8 +3787,8 @@
   "text": "There are four snacks on the plate."
  },
  {
-  "no": 419,
-  "file": "419.mp3",
+  "no": 420,
+  "file": "420.mp3",
   "keys": [
    "snack.plateMany:5"
   ],
@@ -3784,8 +3796,8 @@
   "text": "There are five snacks on the plate."
  },
  {
-  "no": 420,
-  "file": "420.mp3",
+  "no": 421,
+  "file": "421.mp3",
   "keys": [
    "regions.intro.acornVillage"
   ],
@@ -3793,8 +3805,8 @@
   "text": "Welcome to Acorn Village! Here we count, compare, add and take away."
  },
  {
-  "no": 421,
-  "file": "421.mp3",
+  "no": 422,
+  "file": "422.mp3",
   "keys": [
    "regions.intro.moonlightForest"
   ],
@@ -3802,8 +3814,8 @@
   "text": "This is Moonlight Forest. Let's find patterns and shapes, count who is where in line, and measure how long things are."
  },
  {
-  "no": 422,
-  "file": "422.mp3",
+  "no": 423,
+  "file": "423.mp3",
   "keys": [
    "regions.intro.crystalCave"
   ],
@@ -3811,8 +3823,8 @@
   "text": "Welcome to Crystal Cave! We count by twos and fives, and make groups of ten."
  },
  {
-  "no": 423,
-  "file": "423.mp3",
+  "no": 424,
+  "file": "424.mp3",
   "keys": [
    "regions.intro.sunnyMeadow"
   ],
@@ -3820,8 +3832,8 @@
   "text": "Sunny Meadow! Frogs hop on the number line and bees look for partners. We also fill a box to make ten!"
  },
  {
-  "no": 424,
-  "file": "424.mp3",
+  "no": 425,
+  "file": "425.mp3",
   "keys": [
    "regions.intro.windyHill"
   ],
@@ -3829,8 +3841,8 @@
   "text": "Windy Hill is where we learn to tell the time and look at bead necklaces."
  },
  {
-  "no": 425,
-  "file": "425.mp3",
+  "no": 426,
+  "file": "426.mp3",
   "keys": [
    "regions.intro.rainbowLake"
   ],
@@ -3838,8 +3850,8 @@
   "text": "Rainbow Lake! We share things fairly and find doubles in the water."
  },
  {
-  "no": 426,
-  "file": "426.mp3",
+  "no": 427,
+  "file": "427.mp3",
   "keys": [
    "regions.intro.appleOrchard"
   ],
@@ -3847,8 +3859,8 @@
   "text": "Apple Orchard! We put the same number in each basket, line them up in rows, and meet the times sign."
  },
  {
-  "no": 427,
-  "file": "427.mp3",
+  "no": 428,
+  "file": "428.mp3",
   "keys": [
    "room.quiz.floor"
   ],
@@ -3856,8 +3868,8 @@
   "text": "How many things are standing on the floor? (Rugs don’t count.)"
  },
  {
-  "no": 428,
-  "file": "428.mp3",
+  "no": 429,
+  "file": "429.mp3",
   "keys": [
    "room.quiz.lights"
   ],
@@ -3865,8 +3877,8 @@
   "text": "How many lights are in our room?"
  },
  {
-  "no": 429,
-  "file": "429.mp3",
+  "no": 430,
+  "file": "430.mp3",
   "keys": [
    "room.quiz.wall"
   ],
@@ -3874,8 +3886,8 @@
   "text": "How many decorations are hanging on the walls?"
  },
  {
-  "no": 430,
-  "file": "430.mp3",
+  "no": 431,
+  "file": "431.mp3",
   "keys": [
    "room.quiz.seats"
   ],
@@ -3883,8 +3895,8 @@
   "text": "How many places can we sit or sleep?"
  },
  {
-  "no": 431,
-  "file": "431.mp3",
+  "no": 432,
+  "file": "432.mp3",
   "keys": [
    "room.quiz.all"
   ],
@@ -3892,8 +3904,8 @@
   "text": "How many things are in our room altogether?"
  },
  {
-  "no": 432,
-  "file": "432.mp3",
+  "no": 433,
+  "file": "433.mp3",
   "keys": [
    "room.quiz.countTogether"
   ],
@@ -3901,8 +3913,8 @@
   "text": "Let's count them together!"
  },
  {
-  "no": 433,
-  "file": "433.mp3",
+  "no": 434,
+  "file": "434.mp3",
   "keys": [
    "room.tips.firstGame"
   ],
@@ -3910,8 +3922,8 @@
   "text": "Let's play a math game and collect materials!"
  },
  {
-  "no": 434,
-  "file": "434.mp3",
+  "no": 435,
+  "file": "435.mp3",
   "keys": [
    "room.tips.cozy1"
   ],
@@ -3919,8 +3931,8 @@
   "text": "I love our cozy room!"
  },
  {
-  "no": 435,
-  "file": "435.mp3",
+  "no": 436,
+  "file": "436.mp3",
   "keys": [
    "room.tips.cozy2"
   ],
@@ -3928,8 +3940,8 @@
   "text": "What shall we count today?"
  },
  {
-  "no": 436,
-  "file": "436.mp3",
+  "no": 437,
+  "file": "437.mp3",
   "keys": [
    "room.tips.cozy3"
   ],
@@ -3937,8 +3949,8 @@
   "text": "Every game you finish gives you a new sticker!"
  },
  {
-  "no": 437,
-  "file": "437.mp3",
+  "no": 438,
+  "file": "438.mp3",
   "keys": [
    "say.room.newRegion"
   ],
@@ -3946,8 +3958,8 @@
   "text": "A new place is open! Shall we go?"
  },
  {
-  "no": 438,
-  "file": "438.mp3",
+  "no": 439,
+  "file": "439.mp3",
   "keys": [
    "say.room.place"
   ],
@@ -3955,8 +3967,8 @@
   "text": "Something is waiting in your bag. Shall we put it in the room?"
  },
  {
-  "no": 439,
-  "file": "439.mp3",
+  "no": 440,
+  "file": "440.mp3",
   "keys": [
    "say.room.canCraft"
   ],
@@ -3964,8 +3976,8 @@
   "text": "You have the materials! You can make something in the workshop."
  },
  {
-  "no": 440,
-  "file": "440.mp3",
+  "no": 441,
+  "file": "441.mp3",
   "keys": [
    "say.room.quizRight"
   ],
@@ -3973,8 +3985,8 @@
   "text": "Yes! We counted our room!"
  },
  {
-  "no": 441,
-  "file": "441.mp3",
+  "no": 442,
+  "file": "442.mp3",
   "keys": [
    "furniture.leafBed.name"
   ],
@@ -3982,8 +3994,8 @@
   "text": "Leaf Bed…"
  },
  {
-  "no": 442,
-  "file": "442.mp3",
+  "no": 443,
+  "file": "443.mp3",
   "keys": [
    "furniture.petalRug.name"
   ],
@@ -3991,8 +4003,8 @@
   "text": "Petal Rug…"
  },
  {
-  "no": 443,
-  "file": "443.mp3",
+  "no": 444,
+  "file": "444.mp3",
   "keys": [
    "furniture.mushroomLamp.name"
   ],
@@ -4000,8 +4012,8 @@
   "text": "Mushroom Lamp"
  },
  {
-  "no": 444,
-  "file": "444.mp3",
+  "no": 445,
+  "file": "445.mp3",
   "keys": [
    "furniture.forestBookshelf.name"
   ],
@@ -4009,8 +4021,8 @@
   "text": "Forest Bookshelf"
  },
  {
-  "no": 445,
-  "file": "445.mp3",
+  "no": 446,
+  "file": "446.mp3",
   "keys": [
    "furniture.woodenDesk.name"
   ],
@@ -4018,8 +4030,8 @@
   "text": "Wooden Desk…"
  },
  {
-  "no": 446,
-  "file": "446.mp3",
+  "no": 447,
+  "file": "447.mp3",
   "keys": [
    "furniture.flowerPot.name"
   ],
@@ -4027,8 +4039,8 @@
   "text": "Flower Pot…"
  },
  {
-  "no": 447,
-  "file": "447.mp3",
+  "no": 448,
+  "file": "448.mp3",
   "keys": [
    "furniture.toyChest.name"
   ],
@@ -4036,8 +4048,8 @@
   "text": "Toy Chest…"
  },
  {
-  "no": 448,
-  "file": "448.mp3",
+  "no": 449,
+  "file": "449.mp3",
   "keys": [
    "furniture.woodlandWallpaper.name"
   ],
@@ -4045,8 +4057,8 @@
   "text": "Woodland Wallpaper"
  },
  {
-  "no": 449,
-  "file": "449.mp3",
+  "no": 450,
+  "file": "450.mp3",
   "keys": [
    "furniture.mushroomStool.name"
   ],
@@ -4054,8 +4066,8 @@
   "text": "Mushroom Stool"
  },
  {
-  "no": 450,
-  "file": "450.mp3",
+  "no": 451,
+  "file": "451.mp3",
   "keys": [
    "furniture.appleBasket.name"
   ],
@@ -4063,8 +4075,8 @@
   "text": "Apple Basket"
  },
  {
-  "no": 451,
-  "file": "451.mp3",
+  "no": 452,
+  "file": "452.mp3",
   "keys": [
    "furniture.moonLantern.name"
   ],
@@ -4072,8 +4084,8 @@
   "text": "Moon Lantern"
  },
  {
-  "no": 452,
-  "file": "452.mp3",
+  "no": 453,
+  "file": "453.mp3",
   "keys": [
    "furniture.crystalLamp.name"
   ],
@@ -4081,8 +4093,8 @@
   "text": "Crystal Lamp"
  },
  {
-  "no": 453,
-  "file": "453.mp3",
+  "no": 454,
+  "file": "454.mp3",
   "keys": [
    "furniture.sunflowerPot.name"
   ],
@@ -4090,8 +4102,8 @@
   "text": "Sunflower Pot"
  },
  {
-  "no": 454,
-  "file": "454.mp3",
+  "no": 455,
+  "file": "455.mp3",
   "keys": [
    "furniture.honeyLamp.name"
   ],
@@ -4099,8 +4111,8 @@
   "text": "Honey Lamp…"
  },
  {
-  "no": 455,
-  "file": "455.mp3",
+  "no": 456,
+  "file": "456.mp3",
   "keys": [
    "furniture.cloudBeanbag.name"
   ],
@@ -4108,8 +4120,8 @@
   "text": "Cloud Beanbag"
  },
  {
-  "no": 456,
-  "file": "456.mp3",
+  "no": 457,
+  "file": "457.mp3",
   "keys": [
    "furniture.lilyRug.name"
   ],
@@ -4117,8 +4129,8 @@
   "text": "Lily Pad Rug"
  },
  {
-  "no": 457,
-  "file": "457.mp3",
+  "no": 458,
+  "file": "458.mp3",
   "keys": [
    "furniture.shellLamp.name"
   ],
@@ -4126,8 +4138,8 @@
   "text": "Shell Lamp…"
  },
  {
-  "no": 458,
-  "file": "458.mp3",
+  "no": 459,
+  "file": "459.mp3",
   "keys": [
    "furniture.mushroomBed.name"
   ],
@@ -4135,8 +4147,8 @@
   "text": "Mushroom Bed"
  },
  {
-  "no": 459,
-  "file": "459.mp3",
+  "no": 460,
+  "file": "460.mp3",
   "keys": [
    "furniture.cloverCushion.name"
   ],
@@ -4144,8 +4156,8 @@
   "text": "Clover Cushion"
  },
  {
-  "no": 460,
-  "file": "460.mp3",
+  "no": 461,
+  "file": "461.mp3",
   "keys": [
    "furniture.craftingBench.name"
   ],
@@ -4153,8 +4165,8 @@
   "text": "Crafting Bench"
  },
  {
-  "no": 461,
-  "file": "461.mp3",
+  "no": 462,
+  "file": "462.mp3",
   "keys": [
    "furniture.leafFrame.name"
   ],
@@ -4162,8 +4174,8 @@
   "text": "Leaf Picture"
  },
  {
-  "no": 462,
-  "file": "462.mp3",
+  "no": 463,
+  "file": "463.mp3",
   "keys": [
    "furniture.acornGarland.name"
   ],
@@ -4171,8 +4183,8 @@
   "text": "Acorn Garland"
  },
  {
-  "no": 463,
-  "file": "463.mp3",
+  "no": 464,
+  "file": "464.mp3",
   "keys": [
    "furniture.starryFrame.name"
   ],
@@ -4180,8 +4192,8 @@
   "text": "Starry Picture"
  },
  {
-  "no": 464,
-  "file": "464.mp3",
+  "no": 465,
+  "file": "465.mp3",
   "keys": [
    "furniture.kiteGarland.name"
   ],
@@ -4189,8 +4201,8 @@
   "text": "Kite Garland"
  },
  {
-  "no": 465,
-  "file": "465.mp3",
+  "no": 466,
+  "file": "466.mp3",
   "keys": [
    "furniture.mithrilMirror.name"
   ],
@@ -4198,8 +4210,8 @@
   "text": "Mithril Mirror"
  },
  {
-  "no": 466,
-  "file": "466.mp3",
+  "no": 467,
+  "file": "467.mp3",
   "keys": [
    "furniture.gemGarland.name"
   ],
@@ -4207,8 +4219,8 @@
   "text": "Gem Garland…"
  },
  {
-  "no": 467,
-  "file": "467.mp3",
+  "no": 468,
+  "file": "468.mp3",
   "keys": [
    "furniture.wovenBasket.name"
   ],
@@ -4216,8 +4228,8 @@
   "text": "Woven Basket"
  },
  {
-  "no": 468,
-  "file": "468.mp3",
+  "no": 469,
+  "file": "469.mp3",
   "keys": [
    "furniture.pieStand.name"
   ],
@@ -4225,8 +4237,8 @@
   "text": "Pie Stand…"
  },
  {
-  "no": 469,
-  "file": "469.mp3",
+  "no": 470,
+  "file": "470.mp3",
   "keys": [
    "mathItems.apple"
   ],
@@ -4234,8 +4246,8 @@
   "text": "Apple."
  },
  {
-  "no": 470,
-  "file": "470.mp3",
+  "no": 471,
+  "file": "471.mp3",
   "keys": [
    "mathItems.acorn"
   ],
@@ -4243,8 +4255,8 @@
   "text": "Acorn."
  },
  {
-  "no": 471,
-  "file": "471.mp3",
+  "no": 472,
+  "file": "472.mp3",
   "keys": [
    "mathItems.flower"
   ],
@@ -4252,8 +4264,8 @@
   "text": "Flower."
  },
  {
-  "no": 472,
-  "file": "472.mp3",
+  "no": 473,
+  "file": "473.mp3",
   "keys": [
    "mathItems.ladybug"
   ],
@@ -4261,8 +4273,8 @@
   "text": "Ladybug."
  },
  {
-  "no": 473,
-  "file": "473.mp3",
+  "no": 474,
+  "file": "474.mp3",
   "keys": [
    "mathItems.butterfly"
   ],
@@ -4270,8 +4282,8 @@
   "text": "Butterfly."
  },
  {
-  "no": 474,
-  "file": "474.mp3",
+  "no": 475,
+  "file": "475.mp3",
   "keys": [
    "mathItems.frog"
   ],
@@ -4279,8 +4291,8 @@
   "text": "Frog."
  },
  {
-  "no": 475,
-  "file": "475.mp3",
+  "no": 476,
+  "file": "476.mp3",
   "keys": [
    "mathItems.moon"
   ],
@@ -4288,8 +4300,8 @@
   "text": "Moon."
  },
  {
-  "no": 476,
-  "file": "476.mp3",
+  "no": 477,
+  "file": "477.mp3",
   "keys": [
    "mathItems.star"
   ],
@@ -4297,8 +4309,8 @@
   "text": "Star."
  },
  {
-  "no": 477,
-  "file": "477.mp3",
+  "no": 478,
+  "file": "478.mp3",
   "keys": [
    "mathItems.owl"
   ],
@@ -4306,8 +4318,8 @@
   "text": "Owl."
  },
  {
-  "no": 478,
-  "file": "478.mp3",
+  "no": 479,
+  "file": "479.mp3",
   "keys": [
    "mathItems.leaf"
   ],
@@ -4315,8 +4327,8 @@
   "text": "Leaf."
  },
  {
-  "no": 479,
-  "file": "479.mp3",
+  "no": 480,
+  "file": "480.mp3",
   "keys": [
    "resources.glowBranch"
   ],
@@ -4324,8 +4336,8 @@
   "text": "Glow Branch…"
  },
  {
-  "no": 480,
-  "file": "480.mp3",
+  "no": 481,
+  "file": "481.mp3",
   "keys": [
    "resources.moonDew"
   ],
@@ -4333,8 +4345,8 @@
   "text": "Moon Dew…"
  },
  {
-  "no": 481,
-  "file": "481.mp3",
+  "no": 482,
+  "file": "482.mp3",
   "keys": [
    "mathItems.gem"
   ],
@@ -4342,8 +4354,8 @@
   "text": "Gem."
  },
  {
-  "no": 482,
-  "file": "482.mp3",
+  "no": 483,
+  "file": "483.mp3",
   "keys": [
    "resources.crystal"
   ],
@@ -4351,8 +4363,8 @@
   "text": "Crystal."
  },
  {
-  "no": 483,
-  "file": "483.mp3",
+  "no": 484,
+  "file": "484.mp3",
   "keys": [
    "mathItems.bat"
   ],
@@ -4360,8 +4372,8 @@
   "text": "Bat."
  },
  {
-  "no": 484,
-  "file": "484.mp3",
+  "no": 485,
+  "file": "485.mp3",
   "keys": [
    "mathItems.candle"
   ],
@@ -4369,8 +4381,8 @@
   "text": "Candle."
  },
  {
-  "no": 485,
-  "file": "485.mp3",
+  "no": 486,
+  "file": "486.mp3",
   "keys": [
    "mathItems.pebble"
   ],
@@ -4378,8 +4390,8 @@
   "text": "Pebble."
  },
  {
-  "no": 486,
-  "file": "486.mp3",
+  "no": 487,
+  "file": "487.mp3",
   "keys": [
    "resources.mithril"
   ],
@@ -4387,8 +4399,8 @@
   "text": "Mithril."
  },
  {
-  "no": 487,
-  "file": "487.mp3",
+  "no": 488,
+  "file": "488.mp3",
   "keys": [
    "mathItems.bee"
   ],
@@ -4396,8 +4408,8 @@
   "text": "Bee."
  },
  {
-  "no": 488,
-  "file": "488.mp3",
+  "no": 489,
+  "file": "489.mp3",
   "keys": [
    "mathItems.sunflower"
   ],
@@ -4405,8 +4417,8 @@
   "text": "Sunflower."
  },
  {
-  "no": 489,
-  "file": "489.mp3",
+  "no": 490,
+  "file": "490.mp3",
   "keys": [
    "mathItems.snail"
   ],
@@ -4414,8 +4426,8 @@
   "text": "Snail."
  },
  {
-  "no": 490,
-  "file": "490.mp3",
+  "no": 491,
+  "file": "491.mp3",
   "keys": [
    "mathItems.cloud"
   ],
@@ -4423,8 +4435,8 @@
   "text": "Cloud."
  },
  {
-  "no": 491,
-  "file": "491.mp3",
+  "no": 492,
+  "file": "492.mp3",
   "keys": [
    "resources.sunflowerSeed"
   ],
@@ -4432,8 +4444,8 @@
   "text": "Sunflower Seed"
  },
  {
-  "no": 492,
-  "file": "492.mp3",
+  "no": 493,
+  "file": "493.mp3",
   "keys": [
    "resources.honey"
   ],
@@ -4441,8 +4453,8 @@
   "text": "Honey."
  },
  {
-  "no": 493,
-  "file": "493.mp3",
+  "no": 494,
+  "file": "494.mp3",
   "keys": [
    "mathItems.kite"
   ],
@@ -4450,8 +4462,8 @@
   "text": "Kite."
  },
  {
-  "no": 494,
-  "file": "494.mp3",
+  "no": 495,
+  "file": "495.mp3",
   "keys": [
    "mathItems.windmill"
   ],
@@ -4459,8 +4471,8 @@
   "text": "Pinwheel."
  },
  {
-  "no": 495,
-  "file": "495.mp3",
+  "no": 496,
+  "file": "496.mp3",
   "keys": [
    "mathItems.dandelion"
   ],
@@ -4468,8 +4480,8 @@
   "text": "Dandelion."
  },
  {
-  "no": 496,
-  "file": "496.mp3",
+  "no": 497,
+  "file": "497.mp3",
   "keys": [
    "mathItems.bird"
   ],
@@ -4477,8 +4489,8 @@
   "text": "Bird."
  },
  {
-  "no": 497,
-  "file": "497.mp3",
+  "no": 498,
+  "file": "498.mp3",
   "keys": [
    "resources.feather"
   ],
@@ -4486,8 +4498,8 @@
   "text": "Feather."
  },
  {
-  "no": 498,
-  "file": "498.mp3",
+  "no": 499,
+  "file": "499.mp3",
   "keys": [
    "resources.cloudCotton"
   ],
@@ -4495,8 +4507,8 @@
   "text": "Cloud Cotton"
  },
  {
-  "no": 499,
-  "file": "499.mp3",
+  "no": 500,
+  "file": "500.mp3",
   "keys": [
    "mathItems.fish"
   ],
@@ -4504,8 +4516,8 @@
   "text": "Fish."
  },
  {
-  "no": 500,
-  "file": "500.mp3",
+  "no": 501,
+  "file": "501.mp3",
   "keys": [
    "mathItems.duck"
   ],
@@ -4513,8 +4525,8 @@
   "text": "Duck."
  },
  {
-  "no": 501,
-  "file": "501.mp3",
+  "no": 502,
+  "file": "502.mp3",
   "keys": [
    "mathItems.shell"
   ],
@@ -4522,8 +4534,8 @@
   "text": "Shell."
  },
  {
-  "no": 502,
-  "file": "502.mp3",
+  "no": 503,
+  "file": "503.mp3",
   "keys": [
    "mathItems.lily"
   ],
@@ -4531,8 +4543,8 @@
   "text": "Water lily…"
  },
  {
-  "no": 503,
-  "file": "503.mp3",
+  "no": 504,
+  "file": "504.mp3",
   "keys": [
    "resources.lilyPad"
   ],
@@ -4540,8 +4552,8 @@
   "text": "Lily Pad…"
  },
  {
-  "no": 504,
-  "file": "504.mp3",
+  "no": 505,
+  "file": "505.mp3",
   "keys": [
    "resources.pearl"
   ],
@@ -4549,8 +4561,8 @@
   "text": "Pearl."
  },
  {
-  "no": 505,
-  "file": "505.mp3",
+  "no": 506,
+  "file": "506.mp3",
   "keys": [
    "mathItems.pear"
   ],
@@ -4558,8 +4570,8 @@
   "text": "Pear."
  },
  {
-  "no": 506,
-  "file": "506.mp3",
+  "no": 507,
+  "file": "507.mp3",
   "keys": [
    "mathItems.cookie"
   ],
@@ -4567,8 +4579,8 @@
   "text": "Cookie."
  },
  {
-  "no": 507,
-  "file": "507.mp3",
+  "no": 508,
+  "file": "508.mp3",
   "keys": [
    "mathItems.blueberry"
   ],
@@ -4576,8 +4588,8 @@
   "text": "Blueberry."
  },
  {
-  "no": 508,
-  "file": "508.mp3",
+  "no": 509,
+  "file": "509.mp3",
   "keys": [
    "mathItems.mushroom"
   ],
@@ -4585,8 +4597,8 @@
   "text": "Mushroom."
  },
  {
-  "no": 509,
-  "file": "509.mp3",
+  "no": 510,
+  "file": "510.mp3",
   "keys": [
    "resources.basket"
   ],
@@ -4594,8 +4606,8 @@
   "text": "Basket."
  },
  {
-  "no": 510,
-  "file": "510.mp3",
+  "no": 511,
+  "file": "511.mp3",
   "keys": [
    "resources.pie"
   ],
@@ -4603,8 +4615,8 @@
   "text": "Apple Pie…"
  },
  {
-  "no": 511,
-  "file": "511.mp3",
+  "no": 512,
+  "file": "512.mp3",
   "keys": [
    "pets.hello:duckling"
   ],
@@ -4612,8 +4624,8 @@
   "text": "Hi, Dudu the duckling!"
  },
  {
-  "no": 512,
-  "file": "512.mp3",
+  "no": 513,
+  "file": "513.mp3",
   "keys": [
    "pets.hello:foxKit"
   ],
@@ -4621,8 +4633,8 @@
   "text": "Hi, Bori the fox kit!"
  },
  {
-  "no": 513,
-  "file": "513.mp3",
+  "no": 514,
+  "file": "514.mp3",
   "keys": [
    "pets.hello:owlet"
   ],
@@ -4630,8 +4642,8 @@
   "text": "Hi, Hoo the owlet!"
  },
  {
-  "no": 514,
-  "file": "514.mp3",
+  "no": 515,
+  "file": "515.mp3",
   "keys": [
    "pets.hello:turtle"
   ],
@@ -4639,8 +4651,8 @@
   "text": "Hi, Pebble the baby turtle!"
  },
  {
-  "no": 515,
-  "file": "515.mp3",
+  "no": 516,
+  "file": "516.mp3",
   "keys": [
    "count.1"
   ],
@@ -4648,8 +4660,8 @@
   "text": "One."
  },
  {
-  "no": 516,
-  "file": "516.mp3",
+  "no": 517,
+  "file": "517.mp3",
   "keys": [
    "count.2"
   ],
@@ -4657,8 +4669,8 @@
   "text": "Two."
  },
  {
-  "no": 517,
-  "file": "517.mp3",
+  "no": 518,
+  "file": "518.mp3",
   "keys": [
    "count.3"
   ],
@@ -4666,8 +4678,8 @@
   "text": "Three."
  },
  {
-  "no": 518,
-  "file": "518.mp3",
+  "no": 519,
+  "file": "519.mp3",
   "keys": [
    "count.4"
   ],
@@ -4675,8 +4687,8 @@
   "text": "Four."
  },
  {
-  "no": 519,
-  "file": "519.mp3",
+  "no": 520,
+  "file": "520.mp3",
   "keys": [
    "count.5"
   ],
@@ -4684,8 +4696,8 @@
   "text": "Five."
  },
  {
-  "no": 520,
-  "file": "520.mp3",
+  "no": 521,
+  "file": "521.mp3",
   "keys": [
    "count.6"
   ],
@@ -4693,8 +4705,8 @@
   "text": "Six."
  },
  {
-  "no": 521,
-  "file": "521.mp3",
+  "no": 522,
+  "file": "522.mp3",
   "keys": [
    "count.7"
   ],
@@ -4702,8 +4714,8 @@
   "text": "Seven."
  },
  {
-  "no": 522,
-  "file": "522.mp3",
+  "no": 523,
+  "file": "523.mp3",
   "keys": [
    "count.8"
   ],
@@ -4711,8 +4723,8 @@
   "text": "Eight."
  },
  {
-  "no": 523,
-  "file": "523.mp3",
+  "no": 524,
+  "file": "524.mp3",
   "keys": [
    "count.9"
   ],
@@ -4720,8 +4732,8 @@
   "text": "Nine."
  },
  {
-  "no": 524,
-  "file": "524.mp3",
+  "no": 525,
+  "file": "525.mp3",
   "keys": [
    "count.10"
   ],
@@ -4729,8 +4741,8 @@
   "text": "Ten."
  },
  {
-  "no": 525,
-  "file": "525.mp3",
+  "no": 526,
+  "file": "526.mp3",
   "keys": [
    "count.11"
   ],
@@ -4738,8 +4750,8 @@
   "text": "Eleven."
  },
  {
-  "no": 526,
-  "file": "526.mp3",
+  "no": 527,
+  "file": "527.mp3",
   "keys": [
    "count.12"
   ],
@@ -4747,8 +4759,8 @@
   "text": "Twelve."
  },
  {
-  "no": 527,
-  "file": "527.mp3",
+  "no": 528,
+  "file": "528.mp3",
   "keys": [
    "count.13"
   ],
@@ -4756,8 +4768,8 @@
   "text": "Thirteen."
  },
  {
-  "no": 528,
-  "file": "528.mp3",
+  "no": 529,
+  "file": "529.mp3",
   "keys": [
    "count.14"
   ],
@@ -4765,8 +4777,8 @@
   "text": "Fourteen."
  },
  {
-  "no": 529,
-  "file": "529.mp3",
+  "no": 530,
+  "file": "530.mp3",
   "keys": [
    "count.15"
   ],
@@ -4774,8 +4786,8 @@
   "text": "Fifteen."
  },
  {
-  "no": 530,
-  "file": "530.mp3",
+  "no": 531,
+  "file": "531.mp3",
   "keys": [
    "count.16"
   ],
@@ -4783,8 +4795,8 @@
   "text": "Sixteen."
  },
  {
-  "no": 531,
-  "file": "531.mp3",
+  "no": 532,
+  "file": "532.mp3",
   "keys": [
    "count.17"
   ],
@@ -4792,8 +4804,8 @@
   "text": "Seventeen."
  },
  {
-  "no": 532,
-  "file": "532.mp3",
+  "no": 533,
+  "file": "533.mp3",
   "keys": [
    "count.18"
   ],
@@ -4801,8 +4813,8 @@
   "text": "Eighteen."
  },
  {
-  "no": 533,
-  "file": "533.mp3",
+  "no": 534,
+  "file": "534.mp3",
   "keys": [
    "count.19"
   ],
@@ -4810,8 +4822,8 @@
   "text": "Nineteen."
  },
  {
-  "no": 534,
-  "file": "534.mp3",
+  "no": 535,
+  "file": "535.mp3",
   "keys": [
    "count.20"
   ],
@@ -4819,8 +4831,8 @@
   "text": "Twenty."
  },
  {
-  "no": 535,
-  "file": "535.mp3",
+  "no": 536,
+  "file": "536.mp3",
   "keys": [
    "count.21"
   ],
@@ -4828,8 +4840,8 @@
   "text": "Twenty-one."
  },
  {
-  "no": 536,
-  "file": "536.mp3",
+  "no": 537,
+  "file": "537.mp3",
   "keys": [
    "count.22"
   ],
@@ -4837,8 +4849,8 @@
   "text": "Twenty-two."
  },
  {
-  "no": 537,
-  "file": "537.mp3",
+  "no": 538,
+  "file": "538.mp3",
   "keys": [
    "count.23"
   ],
@@ -4846,8 +4858,8 @@
   "text": "Twenty-three."
  },
  {
-  "no": 538,
-  "file": "538.mp3",
+  "no": 539,
+  "file": "539.mp3",
   "keys": [
    "count.24"
   ],
@@ -4855,8 +4867,8 @@
   "text": "Twenty-four."
  },
  {
-  "no": 539,
-  "file": "539.mp3",
+  "no": 540,
+  "file": "540.mp3",
   "keys": [
    "count.25"
   ],
@@ -4864,8 +4876,8 @@
   "text": "Twenty-five."
  },
  {
-  "no": 540,
-  "file": "540.mp3",
+  "no": 541,
+  "file": "541.mp3",
   "keys": [
    "count.26"
   ],
@@ -4873,8 +4885,8 @@
   "text": "Twenty-six."
  },
  {
-  "no": 541,
-  "file": "541.mp3",
+  "no": 542,
+  "file": "542.mp3",
   "keys": [
    "count.27"
   ],
@@ -4882,8 +4894,8 @@
   "text": "Twenty-seven."
  },
  {
-  "no": 542,
-  "file": "542.mp3",
+  "no": 543,
+  "file": "543.mp3",
   "keys": [
    "count.28"
   ],
@@ -4891,8 +4903,8 @@
   "text": "Twenty-eight."
  },
  {
-  "no": 543,
-  "file": "543.mp3",
+  "no": 544,
+  "file": "544.mp3",
   "keys": [
    "count.29"
   ],
@@ -4900,8 +4912,8 @@
   "text": "Twenty-nine."
  },
  {
-  "no": 544,
-  "file": "544.mp3",
+  "no": 545,
+  "file": "545.mp3",
   "keys": [
    "count.30"
   ],
@@ -4909,8 +4921,8 @@
   "text": "Thirty."
  },
  {
-  "no": 545,
-  "file": "545.mp3",
+  "no": 546,
+  "file": "546.mp3",
   "keys": [
    "count.31"
   ],
@@ -4918,8 +4930,8 @@
   "text": "Thirty-one."
  },
  {
-  "no": 546,
-  "file": "546.mp3",
+  "no": 547,
+  "file": "547.mp3",
   "keys": [
    "count.32"
   ],
@@ -4927,8 +4939,8 @@
   "text": "Thirty-two."
  },
  {
-  "no": 547,
-  "file": "547.mp3",
+  "no": 548,
+  "file": "548.mp3",
   "keys": [
    "count.33"
   ],
@@ -4936,8 +4948,8 @@
   "text": "Thirty-three."
  },
  {
-  "no": 548,
-  "file": "548.mp3",
+  "no": 549,
+  "file": "549.mp3",
   "keys": [
    "count.34"
   ],
@@ -4945,8 +4957,8 @@
   "text": "Thirty-four."
  },
  {
-  "no": 549,
-  "file": "549.mp3",
+  "no": 550,
+  "file": "550.mp3",
   "keys": [
    "count.35"
   ],
@@ -4954,8 +4966,8 @@
   "text": "Thirty-five."
  },
  {
-  "no": 550,
-  "file": "550.mp3",
+  "no": 551,
+  "file": "551.mp3",
   "keys": [
    "count.36"
   ],
@@ -4963,8 +4975,8 @@
   "text": "Thirty-six."
  },
  {
-  "no": 551,
-  "file": "551.mp3",
+  "no": 552,
+  "file": "552.mp3",
   "keys": [
    "count.37"
   ],
@@ -4972,8 +4984,8 @@
   "text": "Thirty-seven."
  },
  {
-  "no": 552,
-  "file": "552.mp3",
+  "no": 553,
+  "file": "553.mp3",
   "keys": [
    "count.38"
   ],
@@ -4981,8 +4993,8 @@
   "text": "Thirty-eight."
  },
  {
-  "no": 553,
-  "file": "553.mp3",
+  "no": 554,
+  "file": "554.mp3",
   "keys": [
    "count.39"
   ],
@@ -4990,8 +5002,8 @@
   "text": "Thirty-nine."
  },
  {
-  "no": 554,
-  "file": "554.mp3",
+  "no": 555,
+  "file": "555.mp3",
   "keys": [
    "count.40"
   ],
@@ -4999,8 +5011,8 @@
   "text": "Forty."
  },
  {
-  "no": 555,
-  "file": "555.mp3",
+  "no": 556,
+  "file": "556.mp3",
   "keys": [
    "count.41"
   ],
@@ -5008,8 +5020,8 @@
   "text": "Forty-one."
  },
  {
-  "no": 556,
-  "file": "556.mp3",
+  "no": 557,
+  "file": "557.mp3",
   "keys": [
    "count.42"
   ],
@@ -5017,8 +5029,8 @@
   "text": "Forty-two."
  },
  {
-  "no": 557,
-  "file": "557.mp3",
+  "no": 558,
+  "file": "558.mp3",
   "keys": [
    "count.43"
   ],
@@ -5026,8 +5038,8 @@
   "text": "Forty-three."
  },
  {
-  "no": 558,
-  "file": "558.mp3",
+  "no": 559,
+  "file": "559.mp3",
   "keys": [
    "count.44"
   ],
@@ -5035,8 +5047,8 @@
   "text": "Forty-four."
  },
  {
-  "no": 559,
-  "file": "559.mp3",
+  "no": 560,
+  "file": "560.mp3",
   "keys": [
    "count.45"
   ],
@@ -5044,8 +5056,8 @@
   "text": "Forty-five."
  },
  {
-  "no": 560,
-  "file": "560.mp3",
+  "no": 561,
+  "file": "561.mp3",
   "keys": [
    "count.46"
   ],
@@ -5053,8 +5065,8 @@
   "text": "Forty-six."
  },
  {
-  "no": 561,
-  "file": "561.mp3",
+  "no": 562,
+  "file": "562.mp3",
   "keys": [
    "count.47"
   ],
@@ -5062,8 +5074,8 @@
   "text": "Forty-seven."
  },
  {
-  "no": 562,
-  "file": "562.mp3",
+  "no": 563,
+  "file": "563.mp3",
   "keys": [
    "count.48"
   ],
@@ -5071,8 +5083,8 @@
   "text": "Forty-eight."
  },
  {
-  "no": 563,
-  "file": "563.mp3",
+  "no": 564,
+  "file": "564.mp3",
   "keys": [
    "count.49"
   ],
@@ -5080,8 +5092,8 @@
   "text": "Forty-nine."
  },
  {
-  "no": 564,
-  "file": "564.mp3",
+  "no": 565,
+  "file": "565.mp3",
   "keys": [
    "count.50"
   ],
@@ -5089,8 +5101,8 @@
   "text": "Fifty."
  },
  {
-  "no": 565,
-  "file": "565.mp3",
+  "no": 566,
+  "file": "566.mp3",
   "keys": [
    "count.51"
   ],
@@ -5098,8 +5110,8 @@
   "text": "Fifty-one."
  },
  {
-  "no": 566,
-  "file": "566.mp3",
+  "no": 567,
+  "file": "567.mp3",
   "keys": [
    "count.52"
   ],
@@ -5107,8 +5119,8 @@
   "text": "Fifty-two."
  },
  {
-  "no": 567,
-  "file": "567.mp3",
+  "no": 568,
+  "file": "568.mp3",
   "keys": [
    "count.53"
   ],
@@ -5116,8 +5128,8 @@
   "text": "Fifty-three."
  },
  {
-  "no": 568,
-  "file": "568.mp3",
+  "no": 569,
+  "file": "569.mp3",
   "keys": [
    "count.54"
   ],
@@ -5125,8 +5137,8 @@
   "text": "Fifty-four."
  },
  {
-  "no": 569,
-  "file": "569.mp3",
+  "no": 570,
+  "file": "570.mp3",
   "keys": [
    "count.55"
   ],
@@ -5134,8 +5146,8 @@
   "text": "Fifty-five."
  },
  {
-  "no": 570,
-  "file": "570.mp3",
+  "no": 571,
+  "file": "571.mp3",
   "keys": [
    "count.56"
   ],
@@ -5143,8 +5155,8 @@
   "text": "Fifty-six."
  },
  {
-  "no": 571,
-  "file": "571.mp3",
+  "no": 572,
+  "file": "572.mp3",
   "keys": [
    "count.57"
   ],
@@ -5152,8 +5164,8 @@
   "text": "Fifty-seven."
  },
  {
-  "no": 572,
-  "file": "572.mp3",
+  "no": 573,
+  "file": "573.mp3",
   "keys": [
    "count.58"
   ],
@@ -5161,8 +5173,8 @@
   "text": "Fifty-eight."
  },
  {
-  "no": 573,
-  "file": "573.mp3",
+  "no": 574,
+  "file": "574.mp3",
   "keys": [
    "count.59"
   ],
@@ -5170,8 +5182,8 @@
   "text": "Fifty-nine."
  },
  {
-  "no": 574,
-  "file": "574.mp3",
+  "no": 575,
+  "file": "575.mp3",
   "keys": [
    "count.60"
   ],
@@ -5179,8 +5191,8 @@
   "text": "Sixty."
  },
  {
-  "no": 575,
-  "file": "575.mp3",
+  "no": 576,
+  "file": "576.mp3",
   "keys": [
    "count.61"
   ],
@@ -5188,8 +5200,8 @@
   "text": "Sixty-one."
  },
  {
-  "no": 576,
-  "file": "576.mp3",
+  "no": 577,
+  "file": "577.mp3",
   "keys": [
    "count.62"
   ],
@@ -5197,8 +5209,8 @@
   "text": "Sixty-two."
  },
  {
-  "no": 577,
-  "file": "577.mp3",
+  "no": 578,
+  "file": "578.mp3",
   "keys": [
    "count.63"
   ],
@@ -5206,8 +5218,8 @@
   "text": "Sixty-three."
  },
  {
-  "no": 578,
-  "file": "578.mp3",
+  "no": 579,
+  "file": "579.mp3",
   "keys": [
    "count.64"
   ],
@@ -5215,8 +5227,8 @@
   "text": "Sixty-four."
  },
  {
-  "no": 579,
-  "file": "579.mp3",
+  "no": 580,
+  "file": "580.mp3",
   "keys": [
    "count.65"
   ],
@@ -5224,8 +5236,8 @@
   "text": "Sixty-five."
  },
  {
-  "no": 580,
-  "file": "580.mp3",
+  "no": 581,
+  "file": "581.mp3",
   "keys": [
    "count.66"
   ],
@@ -5233,8 +5245,8 @@
   "text": "Sixty-six."
  },
  {
-  "no": 581,
-  "file": "581.mp3",
+  "no": 582,
+  "file": "582.mp3",
   "keys": [
    "count.67"
   ],
@@ -5242,8 +5254,8 @@
   "text": "Sixty-seven."
  },
  {
-  "no": 582,
-  "file": "582.mp3",
+  "no": 583,
+  "file": "583.mp3",
   "keys": [
    "count.68"
   ],
@@ -5251,8 +5263,8 @@
   "text": "Sixty-eight."
  },
  {
-  "no": 583,
-  "file": "583.mp3",
+  "no": 584,
+  "file": "584.mp3",
   "keys": [
    "count.69"
   ],
@@ -5260,8 +5272,8 @@
   "text": "Sixty-nine."
  },
  {
-  "no": 584,
-  "file": "584.mp3",
+  "no": 585,
+  "file": "585.mp3",
   "keys": [
    "count.70"
   ],
@@ -5269,8 +5281,8 @@
   "text": "Seventy."
  },
  {
-  "no": 585,
-  "file": "585.mp3",
+  "no": 586,
+  "file": "586.mp3",
   "keys": [
    "count.71"
   ],
@@ -5278,8 +5290,8 @@
   "text": "Seventy-one."
  },
  {
-  "no": 586,
-  "file": "586.mp3",
+  "no": 587,
+  "file": "587.mp3",
   "keys": [
    "count.72"
   ],
@@ -5287,8 +5299,8 @@
   "text": "Seventy-two."
  },
  {
-  "no": 587,
-  "file": "587.mp3",
+  "no": 588,
+  "file": "588.mp3",
   "keys": [
    "count.73"
   ],
@@ -5296,8 +5308,8 @@
   "text": "Seventy-three."
  },
  {
-  "no": 588,
-  "file": "588.mp3",
+  "no": 589,
+  "file": "589.mp3",
   "keys": [
    "count.74"
   ],
@@ -5305,8 +5317,8 @@
   "text": "Seventy-four."
  },
  {
-  "no": 589,
-  "file": "589.mp3",
+  "no": 590,
+  "file": "590.mp3",
   "keys": [
    "count.75"
   ],
@@ -5314,8 +5326,8 @@
   "text": "Seventy-five."
  },
  {
-  "no": 590,
-  "file": "590.mp3",
+  "no": 591,
+  "file": "591.mp3",
   "keys": [
    "count.76"
   ],
@@ -5323,8 +5335,8 @@
   "text": "Seventy-six."
  },
  {
-  "no": 591,
-  "file": "591.mp3",
+  "no": 592,
+  "file": "592.mp3",
   "keys": [
    "count.77"
   ],
@@ -5332,8 +5344,8 @@
   "text": "Seventy-seven."
  },
  {
-  "no": 592,
-  "file": "592.mp3",
+  "no": 593,
+  "file": "593.mp3",
   "keys": [
    "count.78"
   ],
@@ -5341,8 +5353,8 @@
   "text": "Seventy-eight."
  },
  {
-  "no": 593,
-  "file": "593.mp3",
+  "no": 594,
+  "file": "594.mp3",
   "keys": [
    "count.79"
   ],
@@ -5350,8 +5362,8 @@
   "text": "Seventy-nine."
  },
  {
-  "no": 594,
-  "file": "594.mp3",
+  "no": 595,
+  "file": "595.mp3",
   "keys": [
    "count.80"
   ],
@@ -5359,8 +5371,8 @@
   "text": "Eighty."
  },
  {
-  "no": 595,
-  "file": "595.mp3",
+  "no": 596,
+  "file": "596.mp3",
   "keys": [
    "count.81"
   ],
@@ -5368,8 +5380,8 @@
   "text": "Eighty-one."
  },
  {
-  "no": 596,
-  "file": "596.mp3",
+  "no": 597,
+  "file": "597.mp3",
   "keys": [
    "count.82"
   ],
@@ -5377,8 +5389,8 @@
   "text": "Eighty-two."
  },
  {
-  "no": 597,
-  "file": "597.mp3",
+  "no": 598,
+  "file": "598.mp3",
   "keys": [
    "count.83"
   ],
@@ -5386,8 +5398,8 @@
   "text": "Eighty-three."
  },
  {
-  "no": 598,
-  "file": "598.mp3",
+  "no": 599,
+  "file": "599.mp3",
   "keys": [
    "count.84"
   ],
@@ -5395,8 +5407,8 @@
   "text": "Eighty-four."
  },
  {
-  "no": 599,
-  "file": "599.mp3",
+  "no": 600,
+  "file": "600.mp3",
   "keys": [
    "count.85"
   ],
@@ -5404,8 +5416,8 @@
   "text": "Eighty-five."
  },
  {
-  "no": 600,
-  "file": "600.mp3",
+  "no": 601,
+  "file": "601.mp3",
   "keys": [
    "count.86"
   ],
@@ -5413,8 +5425,8 @@
   "text": "Eighty-six."
  },
  {
-  "no": 601,
-  "file": "601.mp3",
+  "no": 602,
+  "file": "602.mp3",
   "keys": [
    "count.87"
   ],
@@ -5422,8 +5434,8 @@
   "text": "Eighty-seven."
  },
  {
-  "no": 602,
-  "file": "602.mp3",
+  "no": 603,
+  "file": "603.mp3",
   "keys": [
    "count.88"
   ],
@@ -5431,8 +5443,8 @@
   "text": "Eighty-eight."
  },
  {
-  "no": 603,
-  "file": "603.mp3",
+  "no": 604,
+  "file": "604.mp3",
   "keys": [
    "count.89"
   ],
@@ -5440,8 +5452,8 @@
   "text": "Eighty-nine."
  },
  {
-  "no": 604,
-  "file": "604.mp3",
+  "no": 605,
+  "file": "605.mp3",
   "keys": [
    "count.90"
   ],
@@ -5449,8 +5461,8 @@
   "text": "Ninety."
  },
  {
-  "no": 605,
-  "file": "605.mp3",
+  "no": 606,
+  "file": "606.mp3",
   "keys": [
    "count.91"
   ],
@@ -5458,8 +5470,8 @@
   "text": "Ninety-one."
  },
  {
-  "no": 606,
-  "file": "606.mp3",
+  "no": 607,
+  "file": "607.mp3",
   "keys": [
    "count.92"
   ],
@@ -5467,8 +5479,8 @@
   "text": "Ninety-two."
  },
  {
-  "no": 607,
-  "file": "607.mp3",
+  "no": 608,
+  "file": "608.mp3",
   "keys": [
    "count.93"
   ],
@@ -5476,8 +5488,8 @@
   "text": "Ninety-three."
  },
  {
-  "no": 608,
-  "file": "608.mp3",
+  "no": 609,
+  "file": "609.mp3",
   "keys": [
    "count.94"
   ],
@@ -5485,8 +5497,8 @@
   "text": "Ninety-four."
  },
  {
-  "no": 609,
-  "file": "609.mp3",
+  "no": 610,
+  "file": "610.mp3",
   "keys": [
    "count.95"
   ],
@@ -5494,8 +5506,8 @@
   "text": "Ninety-five."
  },
  {
-  "no": 610,
-  "file": "610.mp3",
+  "no": 611,
+  "file": "611.mp3",
   "keys": [
    "count.96"
   ],
@@ -5503,8 +5515,8 @@
   "text": "Ninety-six."
  },
  {
-  "no": 611,
-  "file": "611.mp3",
+  "no": 612,
+  "file": "612.mp3",
   "keys": [
    "count.97"
   ],
@@ -5512,8 +5524,8 @@
   "text": "Ninety-seven."
  },
  {
-  "no": 612,
-  "file": "612.mp3",
+  "no": 613,
+  "file": "613.mp3",
   "keys": [
    "count.98"
   ],
@@ -5521,8 +5533,8 @@
   "text": "Ninety-eight."
  },
  {
-  "no": 613,
-  "file": "613.mp3",
+  "no": 614,
+  "file": "614.mp3",
   "keys": [
    "count.99"
   ],
@@ -5530,8 +5542,8 @@
   "text": "Ninety-nine."
  },
  {
-  "no": 614,
-  "file": "614.mp3",
+  "no": 615,
+  "file": "615.mp3",
   "keys": [
    "count.100"
   ],
@@ -5539,8 +5551,8 @@
   "text": "One hundred."
  },
  {
-  "no": 615,
-  "file": "615.mp3",
+  "no": 616,
+  "file": "616.mp3",
   "keys": [
    "wrapUp.bubble:1"
   ],
@@ -5548,8 +5560,8 @@
   "text": "Games played today: one. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 616,
-  "file": "616.mp3",
+  "no": 617,
+  "file": "617.mp3",
   "keys": [
    "wrapUp.bubble:2"
   ],
@@ -5557,8 +5569,8 @@
   "text": "Games played today: two. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 617,
-  "file": "617.mp3",
+  "no": 618,
+  "file": "618.mp3",
   "keys": [
    "wrapUp.bubble:3"
   ],
@@ -5566,8 +5578,8 @@
   "text": "Games played today: three. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 618,
-  "file": "618.mp3",
+  "no": 619,
+  "file": "619.mp3",
   "keys": [
    "wrapUp.bubble:4"
   ],
@@ -5575,8 +5587,8 @@
   "text": "Games played today: four. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 619,
-  "file": "619.mp3",
+  "no": 620,
+  "file": "620.mp3",
   "keys": [
    "wrapUp.bubble:5"
   ],
@@ -5584,8 +5596,8 @@
   "text": "Games played today: five. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 620,
-  "file": "620.mp3",
+  "no": 621,
+  "file": "621.mp3",
   "keys": [
    "wrapUp.bubble:6"
   ],
@@ -5593,8 +5605,8 @@
   "text": "Games played today: six. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 621,
-  "file": "621.mp3",
+  "no": 622,
+  "file": "622.mp3",
   "keys": [
    "wrapUp.bubble:7"
   ],
@@ -5602,8 +5614,8 @@
   "text": "Games played today: seven. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 622,
-  "file": "622.mp3",
+  "no": 623,
+  "file": "623.mp3",
   "keys": [
    "wrapUp.bubble:8"
   ],
@@ -5611,8 +5623,8 @@
   "text": "Games played today: eight. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 623,
-  "file": "623.mp3",
+  "no": 624,
+  "file": "624.mp3",
   "keys": [
    "wrapUp.bubble:9"
   ],
@@ -5620,8 +5632,8 @@
   "text": "Games played today: nine. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 624,
-  "file": "624.mp3",
+  "no": 625,
+  "file": "625.mp3",
   "keys": [
    "wrapUp.bubble:10"
   ],
@@ -5629,8 +5641,8 @@
   "text": "Games played today: ten. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 625,
-  "file": "625.mp3",
+  "no": 626,
+  "file": "626.mp3",
   "keys": [
    "wrapUp.bubble:11"
   ],
@@ -5638,8 +5650,8 @@
   "text": "Games played today: eleven. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 626,
-  "file": "626.mp3",
+  "no": 627,
+  "file": "627.mp3",
   "keys": [
    "wrapUp.bubble:12"
   ],
@@ -5647,8 +5659,8 @@
   "text": "Games played today: twelve. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 627,
-  "file": "627.mp3",
+  "no": 628,
+  "file": "628.mp3",
   "keys": [
    "firstVisit.workshop"
   ],
@@ -5656,8 +5668,8 @@
   "text": "Make furniture with the things you collected. When you have enough, tap here!"
  },
  {
-  "no": 628,
-  "file": "628.mp3",
+  "no": 629,
+  "file": "629.mp3",
   "keys": [
    "firstVisit.decorate"
   ],
@@ -5665,8 +5677,8 @@
   "text": "Pick a piece of furniture and put it in your room!"
  },
  {
-  "no": 629,
-  "file": "629.mp3",
+  "no": 630,
+  "file": "630.mp3",
   "keys": [
    "firstVisit.festival"
   ],
@@ -5674,8 +5686,8 @@
   "text": "Tap a stage and Lulu walks there. Solve that village's puzzle on the stage!"
  },
  {
-  "no": 630,
-  "file": "630.mp3",
+  "no": 631,
+  "file": "631.mp3",
   "keys": [
    "basket.done"
   ],
@@ -5683,8 +5695,8 @@
   "text": "Your basket is full! You mixed up lots of different games."
  },
  {
-  "no": 631,
-  "file": "631.mp3",
+  "no": 632,
+  "file": "632.mp3",
   "keys": [
    "basket.title"
   ],
@@ -5692,8 +5704,8 @@
   "text": "Mix-up basket"
  },
  {
-  "no": 632,
-  "file": "632.mp3",
+  "no": 633,
+  "file": "633.mp3",
   "keys": [
    "world.hint"
   ],
@@ -5701,8 +5713,8 @@
   "text": "Tap a village, shop or tent and Lulu will walk there. Arrow keys work too."
  },
  {
-  "no": 633,
-  "file": "633.mp3",
+  "no": 634,
+  "file": "634.mp3",
   "keys": [
    "stickers.title"
   ],
@@ -5710,8 +5722,8 @@
   "text": "Sticker Book"
  },
  {
-  "no": 634,
-  "file": "634.mp3",
+  "no": 635,
+  "file": "635.mp3",
   "keys": [
    "inventory.title"
   ],
@@ -5719,8 +5731,8 @@
   "text": "My Bag…"
  },
  {
-  "no": 635,
-  "file": "635.mp3",
+  "no": 636,
+  "file": "636.mp3",
   "keys": [
    "daily.title"
   ],
@@ -5728,8 +5740,8 @@
   "text": "Today's puzzle"
  },
  {
-  "no": 636,
-  "file": "636.mp3",
+  "no": 637,
+  "file": "637.mp3",
   "keys": [
    "growth.done:counting"
   ],
@@ -5737,8 +5749,8 @@
   "text": "Counting: I can do it all!"
  },
  {
-  "no": 637,
-  "file": "637.mp3",
+  "no": 638,
+  "file": "638.mp3",
   "keys": [
    "growth.practicing:counting"
   ],
@@ -5746,8 +5758,8 @@
   "text": "Counting: I am practicing."
  },
  {
-  "no": 638,
-  "file": "638.mp3",
+  "no": 639,
+  "file": "639.mp3",
   "keys": [
    "growth.later:counting"
   ],
@@ -5755,8 +5767,8 @@
   "text": "Counting: Coming soon."
  },
  {
-  "no": 639,
-  "file": "639.mp3",
+  "no": 640,
+  "file": "640.mp3",
   "keys": [
    "growth.done:comparing"
   ],
@@ -5764,8 +5776,8 @@
   "text": "Comparing: I can do it all!"
  },
  {
-  "no": 640,
-  "file": "640.mp3",
+  "no": 641,
+  "file": "641.mp3",
   "keys": [
    "growth.practicing:comparing"
   ],
@@ -5773,8 +5785,8 @@
   "text": "Comparing: I am practicing."
  },
  {
-  "no": 641,
-  "file": "641.mp3",
+  "no": 642,
+  "file": "642.mp3",
   "keys": [
    "growth.later:comparing"
   ],
@@ -5782,8 +5794,8 @@
   "text": "Comparing: Coming soon."
  },
  {
-  "no": 642,
-  "file": "642.mp3",
+  "no": 643,
+  "file": "643.mp3",
   "keys": [
    "growth.done:addition"
   ],
@@ -5791,8 +5803,8 @@
   "text": "Adding: I can do it all!"
  },
  {
-  "no": 643,
-  "file": "643.mp3",
+  "no": 644,
+  "file": "644.mp3",
   "keys": [
    "growth.practicing:addition"
   ],
@@ -5800,8 +5812,8 @@
   "text": "Adding: I am practicing."
  },
  {
-  "no": 644,
-  "file": "644.mp3",
+  "no": 645,
+  "file": "645.mp3",
   "keys": [
    "growth.later:addition"
   ],
@@ -5809,8 +5821,8 @@
   "text": "Adding: Coming soon."
  },
  {
-  "no": 645,
-  "file": "645.mp3",
+  "no": 646,
+  "file": "646.mp3",
   "keys": [
    "growth.done:subtraction"
   ],
@@ -5818,8 +5830,8 @@
   "text": "Taking away: I can do it all!"
  },
  {
-  "no": 646,
-  "file": "646.mp3",
+  "no": 647,
+  "file": "647.mp3",
   "keys": [
    "growth.practicing:subtraction"
   ],
@@ -5827,8 +5839,8 @@
   "text": "Taking away: I am practicing."
  },
  {
-  "no": 647,
-  "file": "647.mp3",
+  "no": 648,
+  "file": "648.mp3",
   "keys": [
    "growth.later:subtraction"
   ],
@@ -5836,8 +5848,8 @@
   "text": "Taking away: Coming soon."
  },
  {
-  "no": 648,
-  "file": "648.mp3",
+  "no": 649,
+  "file": "649.mp3",
   "keys": [
    "growth.done:patterns"
   ],
@@ -5845,8 +5857,8 @@
   "text": "Patterns: I can do it all!"
  },
  {
-  "no": 649,
-  "file": "649.mp3",
+  "no": 650,
+  "file": "650.mp3",
   "keys": [
    "growth.practicing:patterns"
   ],
@@ -5854,8 +5866,8 @@
   "text": "Patterns: I am practicing."
  },
  {
-  "no": 650,
-  "file": "650.mp3",
+  "no": 651,
+  "file": "651.mp3",
   "keys": [
    "growth.later:patterns"
   ],
@@ -5863,8 +5875,8 @@
   "text": "Patterns: Coming soon."
  },
  {
-  "no": 651,
-  "file": "651.mp3",
+  "no": 652,
+  "file": "652.mp3",
   "keys": [
    "growth.done:shapes"
   ],
@@ -5872,8 +5884,8 @@
   "text": "Shapes: I can do it all!"
  },
  {
-  "no": 652,
-  "file": "652.mp3",
+  "no": 653,
+  "file": "653.mp3",
   "keys": [
    "growth.practicing:shapes"
   ],
@@ -5881,8 +5893,8 @@
   "text": "Shapes: I am practicing."
  },
  {
-  "no": 653,
-  "file": "653.mp3",
+  "no": 654,
+  "file": "654.mp3",
   "keys": [
    "growth.later:shapes"
   ],
@@ -5890,8 +5902,8 @@
   "text": "Shapes: Coming soon."
  },
  {
-  "no": 654,
-  "file": "654.mp3",
+  "no": 655,
+  "file": "655.mp3",
   "keys": [
    "growth.done:measuring"
   ],
@@ -5899,8 +5911,8 @@
   "text": "Measuring: I can do it all!"
  },
  {
-  "no": 655,
-  "file": "655.mp3",
+  "no": 656,
+  "file": "656.mp3",
   "keys": [
    "growth.practicing:measuring"
   ],
@@ -5908,8 +5920,8 @@
   "text": "Measuring: I am practicing."
  },
  {
-  "no": 656,
-  "file": "656.mp3",
+  "no": 657,
+  "file": "657.mp3",
   "keys": [
    "growth.later:measuring"
   ],
@@ -5917,8 +5929,8 @@
   "text": "Measuring: Coming soon."
  },
  {
-  "no": 657,
-  "file": "657.mp3",
+  "no": 658,
+  "file": "658.mp3",
   "keys": [
    "growth.done:clock"
   ],
@@ -5926,8 +5938,8 @@
   "text": "Clocks: I can do it all!"
  },
  {
-  "no": 658,
-  "file": "658.mp3",
+  "no": 659,
+  "file": "659.mp3",
   "keys": [
    "growth.practicing:clock"
   ],
@@ -5935,8 +5947,8 @@
   "text": "Clocks: I am practicing."
  },
  {
-  "no": 659,
-  "file": "659.mp3",
+  "no": 660,
+  "file": "660.mp3",
   "keys": [
    "growth.later:clock"
   ],
@@ -5944,8 +5956,8 @@
   "text": "Clocks: Coming soon."
  },
  {
-  "no": 660,
-  "file": "660.mp3",
+  "no": 661,
+  "file": "661.mp3",
   "keys": [
    "growth.done:sharing"
   ],
@@ -5953,8 +5965,8 @@
   "text": "Sharing: I can do it all!"
  },
  {
-  "no": 661,
-  "file": "661.mp3",
+  "no": 662,
+  "file": "662.mp3",
   "keys": [
    "growth.practicing:sharing"
   ],
@@ -5962,8 +5974,8 @@
   "text": "Sharing: I am practicing."
  },
  {
-  "no": 662,
-  "file": "662.mp3",
+  "no": 663,
+  "file": "663.mp3",
   "keys": [
    "growth.later:sharing"
   ],
@@ -5971,8 +5983,8 @@
   "text": "Sharing: Coming soon."
  },
  {
-  "no": 663,
-  "file": "663.mp3",
+  "no": 664,
+  "file": "664.mp3",
   "keys": [
    "growth.done:multiplying"
   ],
@@ -5980,8 +5992,8 @@
   "text": "Multiplying: I can do it all!"
  },
  {
-  "no": 664,
-  "file": "664.mp3",
+  "no": 665,
+  "file": "665.mp3",
   "keys": [
    "growth.practicing:multiplying"
   ],
@@ -5989,8 +6001,8 @@
   "text": "Multiplying: I am practicing."
  },
  {
-  "no": 665,
-  "file": "665.mp3",
+  "no": 666,
+  "file": "666.mp3",
   "keys": [
    "growth.later:multiplying"
   ],
@@ -5998,8 +6010,8 @@
   "text": "Multiplying: Coming soon."
  },
  {
-  "no": 666,
-  "file": "666.mp3",
+  "no": 667,
+  "file": "667.mp3",
   "keys": [
    "growth.done:chain"
   ],
@@ -6007,8 +6019,8 @@
   "text": "Bead necklace: I can do it all!"
  },
  {
-  "no": 667,
-  "file": "667.mp3",
+  "no": 668,
+  "file": "668.mp3",
   "keys": [
    "growth.practicing:chain"
   ],
@@ -6016,8 +6028,8 @@
   "text": "Bead necklace: I am practicing."
  },
  {
-  "no": 668,
-  "file": "668.mp3",
+  "no": 669,
+  "file": "669.mp3",
   "keys": [
    "growth.later:chain"
   ],
@@ -6025,8 +6037,8 @@
   "text": "Bead necklace: Coming soon."
  },
  {
-  "no": 669,
-  "file": "669.mp3",
+  "no": 670,
+  "file": "670.mp3",
   "keys": [
    "room.tips.welcomeBack"
   ],
@@ -6034,8 +6046,8 @@
   "text": "So nice to see you again! Which game shall we play today?"
  },
  {
-  "no": 670,
-  "file": "670.mp3",
+  "no": 671,
+  "file": "671.mp3",
   "keys": [
    "wrapUp.bubbleDay:1"
   ],
@@ -6043,8 +6055,8 @@
   "text": "Games played today: one. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 671,
-  "file": "671.mp3",
+  "no": 672,
+  "file": "672.mp3",
   "keys": [
    "wrapUp.bubbleDay:2"
   ],
@@ -6052,8 +6064,8 @@
   "text": "Games played today: two. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 672,
-  "file": "672.mp3",
+  "no": 673,
+  "file": "673.mp3",
   "keys": [
    "wrapUp.bubbleDay:3"
   ],
@@ -6061,8 +6073,8 @@
   "text": "Games played today: three. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 673,
-  "file": "673.mp3",
+  "no": 674,
+  "file": "674.mp3",
   "keys": [
    "wrapUp.bubbleDay:4"
   ],
@@ -6070,8 +6082,8 @@
   "text": "Games played today: four. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 674,
-  "file": "674.mp3",
+  "no": 675,
+  "file": "675.mp3",
   "keys": [
    "wrapUp.bubbleDay:5"
   ],
@@ -6079,8 +6091,8 @@
   "text": "Games played today: five. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 675,
-  "file": "675.mp3",
+  "no": 676,
+  "file": "676.mp3",
   "keys": [
    "wrapUp.bubbleDay:6"
   ],
@@ -6088,8 +6100,8 @@
   "text": "Games played today: six. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 676,
-  "file": "676.mp3",
+  "no": 677,
+  "file": "677.mp3",
   "keys": [
    "wrapUp.bubbleDay:7"
   ],
@@ -6097,8 +6109,8 @@
   "text": "Games played today: seven. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 677,
-  "file": "677.mp3",
+  "no": 678,
+  "file": "678.mp3",
   "keys": [
    "wrapUp.bubbleDay:8"
   ],
@@ -6106,8 +6118,8 @@
   "text": "Games played today: eight. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 678,
-  "file": "678.mp3",
+  "no": 679,
+  "file": "679.mp3",
   "keys": [
    "wrapUp.bubbleDay:9"
   ],
@@ -6115,8 +6127,8 @@
   "text": "Games played today: nine. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 679,
-  "file": "679.mp3",
+  "no": 680,
+  "file": "680.mp3",
   "keys": [
    "wrapUp.bubbleDay:10"
   ],
@@ -6124,8 +6136,8 @@
   "text": "Games played today: ten. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 680,
-  "file": "680.mp3",
+  "no": 681,
+  "file": "681.mp3",
   "keys": [
    "wrapUp.bubbleDay:11"
   ],
@@ -6133,8 +6145,8 @@
   "text": "Games played today: eleven. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 681,
-  "file": "681.mp3",
+  "no": 682,
+  "file": "682.mp3",
   "keys": [
    "wrapUp.bubbleDay:12"
   ],
@@ -6142,8 +6154,8 @@
   "text": "Games played today: twelve. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 682,
-  "file": "682.mp3",
+  "no": 683,
+  "file": "683.mp3",
   "keys": [
    "quick.title"
   ],
@@ -6151,8 +6163,8 @@
   "text": "Quick Look…"
  },
  {
-  "no": 683,
-  "file": "683.mp3",
+  "no": 684,
+  "file": "684.mp3",
   "keys": [
    "quick.intro"
   ],
@@ -6160,8 +6172,8 @@
   "text": "The dots will pop up and hide. Don’t count one by one. Look at the shape!"
  },
  {
-  "no": 684,
-  "file": "684.mp3",
+  "no": 685,
+  "file": "685.mp3",
   "keys": [
    "quick.ready"
   ],
@@ -6169,8 +6181,8 @@
   "text": "Tap Look when you’re ready."
  },
  {
-  "no": 685,
-  "file": "685.mp3",
+  "no": 686,
+  "file": "686.mp3",
   "keys": [
    "quick.watch"
   ],
@@ -6178,8 +6190,8 @@
   "text": "Watch closely!"
  },
  {
-  "no": 686,
-  "file": "686.mp3",
+  "no": 687,
+  "file": "687.mp3",
   "keys": [
    "quick.ask"
   ],
@@ -6187,8 +6199,8 @@
   "text": "How many were there?"
  },
  {
-  "no": 687,
-  "file": "687.mp3",
+  "no": 688,
+  "file": "688.mp3",
   "keys": [
    "quick.lookAgain"
   ],
@@ -6196,8 +6208,8 @@
   "text": "Almost! Tap Look again to see them once more."
  },
  {
-  "no": 688,
-  "file": "688.mp3",
+  "no": 689,
+  "file": "689.mp3",
   "keys": [
    "quick.whySay"
   ],
@@ -6205,8 +6217,8 @@
   "text": "Looking at the shape helps you count fast."
  },
  {
-  "no": 689,
-  "file": "689.mp3",
+  "no": 690,
+  "file": "690.mp3",
   "keys": [
    "quick.done"
   ],
@@ -6214,8 +6226,8 @@
   "text": "You finished Quick Look! Your eyes are so fast."
  },
  {
-  "no": 690,
-  "file": "690.mp3",
+  "no": 691,
+  "file": "691.mp3",
   "keys": [
    "quick.moreNext"
   ],
@@ -6223,8 +6235,8 @@
   "text": "Next time there will be a few more dots."
  },
  {
-  "no": 691,
-  "file": "691.mp3",
+  "no": 692,
+  "file": "692.mp3",
   "keys": [
    "math.rightPrefix"
   ],
@@ -6232,8 +6244,8 @@
   "text": "Yes!"
  },
  {
-  "no": 692,
-  "file": "692.mp3",
+  "no": 693,
+  "file": "693.mp3",
   "keys": [
    "tenPairs.title"
   ],
@@ -6241,8 +6253,8 @@
   "text": "Pairs of Ten"
  },
  {
-  "no": 693,
-  "file": "693.mp3",
+  "no": 694,
+  "file": "694.mp3",
   "keys": [
    "tenPairs.intro"
   ],
@@ -6250,8 +6262,8 @@
   "text": "Find pairs that add up to ten. First, tap one card!"
  },
  {
-  "no": 694,
-  "file": "694.mp3",
+  "no": 695,
+  "file": "695.mp3",
   "keys": [
    "tenPairs.pick"
   ],
@@ -6259,8 +6271,8 @@
   "text": "Tap one card."
  },
  {
-  "no": 695,
-  "file": "695.mp3",
+  "no": 696,
+  "file": "696.mp3",
   "keys": [
    "tenPairs.empty"
   ],
@@ -6268,8 +6280,8 @@
   "text": "How many empty spots? Find the card with that many."
  },
  {
-  "no": 696,
-  "file": "696.mp3",
+  "no": 697,
+  "file": "697.mp3",
   "keys": [
    "tenPairs.think"
   ],
@@ -6277,8 +6289,8 @@
   "text": "How many more make ten? Try it in your head."
  },
  {
-  "no": 697,
-  "file": "697.mp3",
+  "no": 698,
+  "file": "698.mp3",
   "keys": [
    "tenPairs.few"
   ],
@@ -6286,8 +6298,8 @@
   "text": "Not enough yet. Look for a bigger number."
  },
  {
-  "no": 698,
-  "file": "698.mp3",
+  "no": 699,
+  "file": "699.mp3",
   "keys": [
    "tenPairs.many"
   ],
@@ -6295,8 +6307,8 @@
   "text": "That is more than ten. Look for a smaller number."
  },
  {
-  "no": 699,
-  "file": "699.mp3",
+  "no": 700,
+  "file": "700.mp3",
   "keys": [
    "tenPairs.star"
   ],
@@ -6304,8 +6316,8 @@
   "text": "Try the card with the star."
  },
  {
-  "no": 700,
-  "file": "700.mp3",
+  "no": 701,
+  "file": "701.mp3",
   "keys": [
    "tenPairs.nextPair"
   ],
@@ -6313,8 +6325,8 @@
   "text": "Find the next pair."
  },
  {
-  "no": 701,
-  "file": "701.mp3",
+  "no": 702,
+  "file": "702.mp3",
   "keys": [
    "tenPairs.boardDone"
   ],
@@ -6322,8 +6334,8 @@
   "text": "You matched every card!"
  },
  {
-  "no": 702,
-  "file": "702.mp3",
+  "no": 703,
+  "file": "703.mp3",
   "keys": [
    "tenPairs.done"
   ],
@@ -6331,8 +6343,8 @@
   "text": "You found all the pairs of ten! Great thinking."
  },
  {
-  "no": 703,
-  "file": "703.mp3",
+  "no": 704,
+  "file": "704.mp3",
   "keys": [
    "tenPairs.moreNext"
   ],
@@ -6340,8 +6352,8 @@
   "text": "Next time the cards will be a little trickier."
  },
  {
-  "no": 704,
-  "file": "704.mp3",
+  "no": 705,
+  "file": "705.mp3",
   "keys": [
    "starLine.title"
   ],
@@ -6349,8 +6361,8 @@
   "text": "Hang the Star"
  },
  {
-  "no": 705,
-  "file": "705.mp3",
+  "no": 706,
+  "file": "706.mp3",
   "keys": [
    "starLine.intro"
   ],
@@ -6358,8 +6370,8 @@
   "text": "Where does this number belong? Tap the line to place the star, then tap Hang it here!"
  },
  {
-  "no": 706,
-  "file": "706.mp3",
+  "no": 707,
+  "file": "707.mp3",
   "keys": [
    "starLine.ask"
   ],
@@ -6367,8 +6379,8 @@
   "text": "Where does this number belong on the line?"
  },
  {
-  "no": 707,
-  "file": "707.mp3",
+  "no": 708,
+  "file": "708.mp3",
   "keys": [
    "starLine.exact"
   ],
@@ -6376,8 +6388,8 @@
   "text": "That is the exact spot!"
  },
  {
-  "no": 708,
-  "file": "708.mp3",
+  "no": 709,
+  "file": "709.mp3",
   "keys": [
    "starLine.near"
   ],
@@ -6385,8 +6397,8 @@
   "text": "So close!"
  },
  {
-  "no": 709,
-  "file": "709.mp3",
+  "no": 710,
+  "file": "710.mp3",
   "keys": [
    "starLine.moreRight"
   ],
@@ -6394,8 +6406,8 @@
   "text": "A little more to the right. Look at the middle number and try again."
  },
  {
-  "no": 710,
-  "file": "710.mp3",
+  "no": 711,
+  "file": "711.mp3",
   "keys": [
    "starLine.moreLeft"
   ],
@@ -6403,8 +6415,8 @@
   "text": "A little more to the left. Look at the middle number and try again."
  },
  {
-  "no": 711,
-  "file": "711.mp3",
+  "no": 712,
+  "file": "712.mp3",
   "keys": [
    "starLine.here"
   ],
@@ -6412,8 +6424,8 @@
   "text": "It belongs right here."
  },
  {
-  "no": 712,
-  "file": "712.mp3",
+  "no": 713,
+  "file": "713.mp3",
   "keys": [
    "starLine.done"
   ],
@@ -6421,8 +6433,8 @@
   "text": "You hung every star! The night sky is so bright."
  },
  {
-  "no": 713,
-  "file": "713.mp3",
+  "no": 714,
+  "file": "714.mp3",
   "keys": [
    "starLine.moreNext"
   ],
@@ -6430,8 +6442,8 @@
   "text": "Next time the line will be a little trickier."
  },
  {
-  "no": 714,
-  "file": "714.mp3",
+  "no": 715,
+  "file": "715.mp3",
   "keys": [
    "say.room.bonus"
   ],
@@ -6439,8 +6451,8 @@
   "text": "There is a new bonus game. Look at the bottom of the game list!"
  },
  {
-  "no": 715,
-  "file": "715.mp3",
+  "no": 716,
+  "file": "716.mp3",
   "keys": [
    "balance.title"
   ],
@@ -6448,8 +6460,8 @@
   "text": "Balance the Scale"
  },
  {
-  "no": 716,
-  "file": "716.mp3",
+  "no": 717,
+  "file": "717.mp3",
   "keys": [
    "balance.intro"
   ],
@@ -6457,8 +6469,8 @@
   "text": "Make both sides of the scale the same. Which number goes in the empty spot?"
  },
  {
-  "no": 717,
-  "file": "717.mp3",
+  "no": 718,
+  "file": "718.mp3",
   "keys": [
    "balance.ask"
   ],
@@ -6466,8 +6478,8 @@
   "text": "Which number makes both sides the same?"
  },
  {
-  "no": 718,
-  "file": "718.mp3",
+  "no": 719,
+  "file": "719.mp3",
   "keys": [
    "balance.heavy"
   ],
@@ -6475,22 +6487,13 @@
   "text": "The right side is heavier. Try a smaller number."
  },
  {
-  "no": 719,
-  "file": "719.mp3",
+  "no": 720,
+  "file": "720.mp3",
   "keys": [
    "balance.light"
   ],
   "display": "The left side is heavier. Try a bigger number.",
   "text": "The left side is heavier. Try a bigger number."
- },
- {
-  "no": 720,
-  "file": "720.mp3",
-  "keys": [
-   "balance.same"
-  ],
-  "display": "Both sides are the same!",
-  "text": "Both sides are the same!"
  },
  {
   "no": 721,

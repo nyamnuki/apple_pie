@@ -1,12 +1,19 @@
 import { test, expect } from '@playwright/test';
 import { startApp, seed, makeSave, guide, waitLastButtonEnabled, answersFor, collectProblems, goToRegion, playCountingApples, readSave, savedStats } from './helpers';
 import { sceneKey } from '../src/features/math/variation';
+import { answerOf, sceneVars } from '../src/features/math/answers';
+import { getLesson } from '../src/data/math/lessons';
+import { translate } from '../src/i18n/translate';
+import type { MathScene } from '../src/types/math';
 
 // 다시 할 때 (물건까지 바뀌는 문제): 수만이 아니라 물건·많은 쪽도 바뀌고, 문장과 답 버튼 이름이 그 장면을 따른다
 test('다시 하면 물건도 바뀌고 문장·답 버튼이 그 물건 이름을 쓴다 (비교, 4번째 판)', async ({ page, context }) => {
   const { lesson } = answersFor('comparing1', 3);
-  const scene = lesson.apply as { itemA: string; itemB: string; a: number; b: number };
-  expect([scene.itemA, scene.itemB]).toEqual(['apple', 'shell']); // 이 판의 물건 (판 번호로 정해진다)
+  // 이 판의 물건과 문장 (판 번호로 정해진다)
+  const words = (scene: MathScene) => sceneVars(scene, String, (k) => translate('en', k));
+  const first = words(lesson.predict);
+  const last = words(lesson.apply);
+  expect([last.itemA, last.itemB]).not.toEqual([words(getLesson('comparing1').apply).itemA, words(getLesson('comparing1').apply).itemB]);
   await seed(context, { save: makeSave({ lessonStats: { comparing1: { plays: 3, firstTry: 3, hints: 0, lastPlayed: '2026-10-26T09:00:00Z' } } }) });
   const problems = collectProblems(page);
   await page.goto('/');
@@ -19,17 +26,17 @@ test('다시 하면 물건도 바뀌고 문장·답 버튼이 그 물건 이름�
   while (await pair.count()) await pair.first().click();
   await waitLastButtonEnabled(page);
   await page.getByRole('button', { name: 'Next' }).click();
-  await expect(guide(page)).toHaveText('Look at the mushrooms and the cookies. Which group has more?');
+  await expect(guide(page)).toHaveText(`Look at the ${first.itemA} and the ${first.itemB}. Which group has more?`);
   const choices = page.getByRole('group', { name: 'Answer choices' });
-  await expect(choices.getByRole('button', { name: 'The mushrooms' })).toBeVisible();
+  await expect(choices.getByRole('button', { name: `The ${first.itemA}` })).toBeVisible();
   await choices.getByRole('button', { name: "They're the same" }).click();
   await waitLastButtonEnabled(page);
+  await expect(guide(page)).toContainText(first.pairsSeen); // 똑같은지, 남는 쪽이 있는지에 맞는 말
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
-  await expect(guide(page)).toHaveText('Look at the apples and the shells. Which group has more?');
-  const more = scene.a > scene.b ? 'apples' : 'shells';
-  await choices.getByRole('button', { name: `The ${more}` }).click();
-  await expect(guide(page)).toHaveText(`Yes! Some ${more} are left over, so there are more ${more}.`);
+  await expect(guide(page)).toHaveText(`Look at the ${last.itemA} and the ${last.itemB}. Which group has more?`);
+  await choices.getByRole('button', { name: answerOf(lesson.apply) === 'same' ? "They're the same" : `The ${last.more}` }).click();
+  await expect(guide(page)).toHaveText(last.pairsRight);
   expect(problems).toEqual([]);
 });
 

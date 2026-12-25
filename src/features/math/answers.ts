@@ -81,15 +81,26 @@ export function sceneVars(scene: MathScene, formatNumber: (n: number) => string,
   switch (scene.kind) {
     case 'count':
       return { ...vars, ...itemWords('item', scene.item, tr), total: formatNumber(scene.total) };
-    case 'compare':
-      return {
-        ...vars,
+    case 'compare': {
+      const words: Record<string, string> = {
         ...itemWords('itemA', scene.itemA, tr),
         ...itemWords('itemB', scene.itemB, tr),
         ...itemWords('more', scene.a >= scene.b ? scene.itemA : scene.itemB, tr), // 많은 쪽
+      };
+      // 똑같은 두 묶음인지에 따라 달라지는 문장 (화면 글과, 녹음해 둔 짧은 문장)
+      const part = scene.a === scene.b ? 'same' : 'more';
+      const fill = (key: string) => tr(key).replace(/\{(\w+)\}/g, (slot, name: string) => words[name] ?? slot);
+      return {
+        ...vars,
+        ...words,
         a: formatNumber(scene.a),
         b: formatNumber(scene.b),
+        pairsSeen: fill(`math.comparePairs.${part}Seen`),
+        pairsRight: fill(`math.comparePairs.${part}Right`),
+        pairsSeenSay: tr(`say.comparePairs.${part}Seen`),
+        pairsRightSay: tr(`say.comparePairs.${part}Right`),
       };
+    }
     case 'add':
       return { ...vars, ...itemWords('item', scene.item, tr), start: formatNumber(scene.start), add: formatNumber(scene.add), total: formatNumber(scene.start + scene.add) };
     case 'subtract':

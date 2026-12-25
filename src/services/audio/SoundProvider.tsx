@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { SOUNDS, audio } from './sound';
 import { readString, writeString } from '../storage/localStore';
 import { wakePlayer } from '../speech/clips';
@@ -71,7 +71,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const setMathLevel = useCallback((l: Level) => update({ mathLevel: l }), [update]);
 
   // 글씨·움직임·왼손: <html> 에 표시해 두면 CSS 가 같이 바뀐다
-  useEffect(() => {
+  // 화면에 그리기 전에 넣는다: 뒤에 넣으면 앱을 열 때 보통 크기가 잠깐 보였다가 커진다
+  useLayoutEffect(() => {
     const el = document.documentElement;
     if (settings.textSize === 'normal') el.removeAttribute('data-text');
     else el.setAttribute('data-text', settings.textSize);
