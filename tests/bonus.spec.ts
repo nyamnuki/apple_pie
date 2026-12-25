@@ -25,7 +25,7 @@ test('안 해 본 보너스 놀이를 방에서 알려 주고, 카드에 새로 
 
 test('해 본 보너스 놀이는 더 알리지 않는다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1'], lessonStats: played(2) }), locale: 'ko' });
-  await quiet(context, ['mathTown.quickLook', 'mathTown.trace']);
+  await quiet(context, ['mathTown.quickLook', 'mathTown.trace', 'mathTown.solids']);
   await page.goto('/');
   await startApp(page);
   await expect(guide(page)).toHaveText(ko.room.tips.cozy3);
