@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
 
+# 같은 가지에 새로 올리면 먼저 것은 멈춘다: 나중 것이 앞의 것까지 다 담고 있고, 검사할 컴퓨터 수가 정해져 있어 줄이 길어진다
+concurrency:
+  group: playwright-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   playwright:
     # ubuntu-latest 는 26.04 이고, Playwright 1.56 은 그 버전에 Chromium 의존성을 설치하지 못한다.
@@ -35,6 +40,7 @@ jobs:
       # 실패하거나 다시 돌린 테스트의 기록(trace)을 내려받을 수 있게 남긴다 (없으면 건너뜀)
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true # 테스트는 다 통과했는데 기록 올리기만 늦어 빨갛게 된 적이 있다 (2026-12-25)
         with:
           name: playwright-traces-${{ matrix.shard }}
           path: test-results/
@@ -61,6 +67,7 @@ jobs:
       - run: npm run test:e2e -- --project=iphone --shard=${{ matrix.shard }}/8
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true # 테스트는 다 통과했는데 기록 올리기만 늦어 빨갛게 된 적이 있다 (2026-12-25)
         with:
           name: iphone-traces-${{ matrix.shard }}
           path: test-results/

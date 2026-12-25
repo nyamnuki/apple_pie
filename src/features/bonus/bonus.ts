@@ -81,6 +81,9 @@ export function bonusStages(): BonusStages {
   return out;
 }
 
+// 보너스 놀이를 하나라도 해 봤는지 (지킬 기록이 있는지)
+export const anyBonusPlayed = () => SLOTS.some(([, key]) => playedAt(key));
+
 // 백업 글에서 단계 꺼내기. 단계를 담기 전의 옛 파일이면 null, 이상한 값은 버린다
 export function bonusFromBackup(text: string): BonusStages | null {
   try {
