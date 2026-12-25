@@ -25,6 +25,19 @@ function voiceFor(locale: Locale): SpeechSynthesisVoice | undefined {
   return voices.find((v) => v.lang.replace('_', '-').toLowerCase() === lang) ?? voices.find((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
 }
 
+// 처음 화면을 누른 순간에 부른다. 아이폰 사파리는 손가락으로 누른 순간에 한 번 읽기를 시킨 뒤에야
+// 저절로 읽기(가만히 있을 때 한 번 더, 녹음을 못 받았을 때)를 허락한다: 빈 말을 시켰다가 바로 거둔다 (소리는 나지 않는다)
+export function wakeDeviceVoice() {
+  const s = synth();
+  if (!s || typeof SpeechSynthesisUtterance === 'undefined') return;
+  try {
+    s.speak(new SpeechSynthesisUtterance(''));
+    s.cancel();
+  } catch {
+    // 깨우지 못해도 녹음된 목소리는 그대로 나온다
+  }
+}
+
 // 녹음 파일을 받지 못했을 때 대신 읽을 기기 음성. 그 언어의 목소리가 없는 기기면 null (다른 나라 말투로 읽지 않게)
 export function backupVoice(locale: Locale): SpeechSynthesis | null {
   const s = synth();

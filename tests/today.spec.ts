@@ -202,7 +202,7 @@ test('화면 안내는 하루에 한 번만 저절로: 같은 날 방에 다시 
     }
     window.Audio = FakeAudio as unknown as typeof Audio;
     // 녹음이 없는 말은 기기 음성으로: 그것도 같이 센다
-    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: (u: SpeechSynthesisUtterance) => w.__clips.push(`tts:${u.text}`), cancel: () => {}, getVoices: () => [{ lang: 'en-US' }] } });
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: (u: SpeechSynthesisUtterance) => u.text && w.__clips.push(`tts:${u.text}`), cancel: () => {}, getVoices: () => [{ lang: 'en-US' }] } });
   });
   await seed(context, { save: RETURNING, locale: 'en' });
   const clips = () => page.evaluate(() => (window as unknown as { __clips: string[] }).__clips.length);

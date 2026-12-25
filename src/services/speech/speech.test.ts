@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { allowRepeat, countWord, forgetLine, preloadLines, rememberLine, repeatLine, speak, speakNumber } from './speech';
+import { allowRepeat, countWord, forgetLine, preloadLines, rememberLine, repeatLine, speak, speakNumber, wakeDeviceVoice } from './speech';
 import { clipUrl } from './clips';
 
 describe('세는 말', () => {
@@ -177,5 +177,31 @@ describe('곧 할 말 미리 받기', () => {
     preloadLines(['저울 맞추기'], 'ko');
     expect(got).toEqual([clipUrl('저울 맞추기', 'ko')]);
     vi.unstubAllGlobals();
+  });
+});
+
+describe('기기 음성 깨우기', () => {
+  const g = globalThis as unknown as Record<string, unknown>;
+  afterEach(() => {
+    delete g.window;
+    delete g.SpeechSynthesisUtterance;
+  });
+  it('빈 말을 시켰다가 바로 거두고, 기기 음성이 없거나 막혀 있어도 조용히 넘어간다', () => {
+    wakeDeviceVoice(); // window 도 없는 곳
+    const did: string[] = [];
+    g.SpeechSynthesisUtterance = class {
+      constructor(public text: string) {}
+    };
+    g.window = { speechSynthesis: { speak: (u: { text: string }) => did.push(`speak:${u.text}`), cancel: () => did.push('cancel') } };
+    wakeDeviceVoice();
+    expect(did).toEqual(['speak:', 'cancel']);
+    g.window = {
+      speechSynthesis: {
+        speak: () => {
+          throw new Error('blocked');
+        },
+      },
+    };
+    expect(wakeDeviceVoice).not.toThrow();
   });
 });

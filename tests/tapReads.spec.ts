@@ -20,7 +20,7 @@ async function village(page: Page, region: RegExp, voices: string[]) {
   await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
   await page.context().addInitScript((langs) => {
     localStorage.setItem('mathTown.settings', JSON.stringify({ voice: true, music: false, sound: false, breakMinutes: 0, reduceMotion: true }));
-    const w = window as unknown as { __tts: string[] };
+    const w = window as unknown as { __tts: string[]; __woke?: boolean };
     w.__tts = [];
     // 녹음은 늘 잘 나오는 것으로 (받지 못해서 기기 음성으로 넘어가는 일이 섞이지 않게)
     class FakeAudio {
@@ -39,7 +39,7 @@ async function village(page: Page, region: RegExp, voices: string[]) {
       pause() {}
     }
     window.Audio = FakeAudio as unknown as typeof Audio;
-    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: (u: SpeechSynthesisUtterance) => w.__tts.push(u.text), cancel: () => {}, getVoices: () => langs.map((lang) => ({ lang })) } });
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: (u: SpeechSynthesisUtterance) => (u.text ? w.__tts.push(u.text) : (w.__woke = navigator.userActivation?.isActive ?? true)), cancel: () => {}, getVoices: () => langs.map((lang) => ({ lang })) } });
   }, voices);
   await page.goto('/');
   await startApp(page);
@@ -105,4 +105,6 @@ test('처음 해 볼 때 보는 보기에서도 한동안 가만히 있으면 �
   expect(await tts(page)).toEqual([]);
   await page.clock.runFor(21_000);
   expect(await tts(page)).toEqual([ko.frog.example]);
+  // 아이폰은 누른 순간에 한 번 시킨 뒤에야 저절로 읽기를 허락한다: 첫 누름에 빈 말로 깨웠는지
+  expect(await page.evaluate(() => (window as unknown as { __woke?: boolean }).__woke)).toBe(true);
 });

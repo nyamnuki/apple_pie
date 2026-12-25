@@ -36,7 +36,7 @@ async function countSpeech(context: BrowserContext) {
       pause() {}
     }
     window.Audio = FakeAudio as unknown as typeof Audio;
-    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: (u: SpeechSynthesisUtterance) => w.__said.push(`tts:${u.text}`), cancel: () => {}, getVoices: () => [{ lang: 'en-US' }, { lang: 'ko-KR' }] } });
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: (u: SpeechSynthesisUtterance) => u.text && w.__said.push(`tts:${u.text}`), cancel: () => {}, getVoices: () => [{ lang: 'en-US' }, { lang: 'ko-KR' }] } });
   });
 }
 const said = (page: Page) => page.evaluate(() => (window as unknown as { __said: string[] }).__said);
