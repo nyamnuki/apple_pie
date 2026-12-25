@@ -7,9 +7,8 @@ import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
-import { noteBonusScore } from '../bonus/score';
+import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
-import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
 import { ROUNDS, TABLE_KEY, answer, nextStage, pieceId, readStage, roundValue, same, tableRounds, writeStage, type Color, type Piece, type Shape, type TableRound } from './table';
 
@@ -22,7 +21,7 @@ const name = (t: T, p: Piece) => t('table.a11y.piece', { color: t(`table.color.$
 export default function TableScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber: num } = useI18n();
   const [stage, setStage] = useState(readStage);
-  const [example, setExample] = useState(() => !playedAt(TABLE_KEY)); // 처음 하는 아이에게는 푸는 모습부터
+  const [example, setExample] = useState(() => wantsExample('table', TABLE_KEY)); // 처음 하거나 지난번에 어려워한 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<TableRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
   const back = useBack<TableRound>('table', stage, () => tableRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)

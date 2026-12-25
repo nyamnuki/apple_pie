@@ -9,9 +9,8 @@ import { MATH_ITEMS } from '../../data/math/items';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
-import { noteBonusScore } from '../bonus/score';
+import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
-import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
 import { COINS_KEY, MAX_COINS, ROUNDS, coinRounds, fewest, judge, kindsOf, nextStage, readStage, sumOf, writeStage, type CoinRound, type Verdict } from './coins';
 
@@ -23,7 +22,7 @@ const CAVE = 'bg-gradient-to-b from-coral/45 via-cream to-wheat';
 export default function CoinsScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber: num } = useI18n();
   const [stage, setStage] = useState(readStage);
-  const [example, setExample] = useState(() => !playedAt(COINS_KEY)); // 처음 하는 아이에게는 푸는 모습부터
+  const [example, setExample] = useState(() => wantsExample('coins', COINS_KEY)); // 처음 하거나 지난번에 어려워한 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<CoinRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
   const back = useBack<CoinRound>('coins', stage, () => coinRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)

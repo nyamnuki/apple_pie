@@ -121,7 +121,7 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
   return (
     <AppShell background="bg-gradient-to-b from-apricot/60 via-cream to-wheat" fit>
       <ScreenHeader title={t('tenPairs.title')} onBack={onBack} />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2 [@media(max-height:360px)]:!gap-y-1">
         <div className="flex min-h-[32px] items-center justify-between gap-2 [grid-area:from]">
           <p data-ten-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
             {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(BOARDS) })}
@@ -130,7 +130,7 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
           {!done && hint === null && <HintButton slim onHint={() => setState(askHint(state, board))} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t(askKey), t('math.rightPrefix'), t('tenPairs.nextPair'), t('tenPairs.few'), t('tenPairs.many'), t('tenPairs.star'), t('tenPairs.boardDone'), t('tenPairs.pick')]} />
+          <GuideBubble dense waiting={!done} inPlay compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t(askKey), t('math.rightPrefix'), t('tenPairs.nextPair'), t('tenPairs.few'), t('tenPairs.many'), t('tenPairs.star'), t('tenPairs.boardDone'), t('tenPairs.pick')]} />
         </div>
         <section className="flex min-h-[130px] flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={boxLabel} data-ten-box={covered ? 'covered' : `${a}+${b}`} className="flex min-h-0 w-full flex-1 items-center justify-center">
@@ -148,7 +148,7 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
               {index + 1 >= BOARDS ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
-            <div role="group" aria-label={t('tenPairs.a11y.cards')} className={`grid gap-2 ${board.length === 6 ? 'grid-cols-3' : 'grid-cols-4'}`}>
+            <div role="group" aria-label={t('tenPairs.a11y.cards')} className={`grid gap-2 [@media(max-height:360px)]:gap-1.5 ${board.length === 6 ? 'grid-cols-3' : 'grid-cols-4'}`}>
               {board.map((card, i) => (
                 <Card key={card.id} n={card.n} tone={TONES[i % TONES.length]} dots={cardDots(stage)} selected={state.first === card.id} matched={state.matched.includes(card.id)} star={hint === card.id} onTap={() => tap(card.id)} />
               ))}
@@ -175,7 +175,7 @@ function Card({ n, tone, dots, selected, matched, star, onTap }: { n: number; to
       aria-label={label}
       data-ten-card={n}
       data-ten-star={star ? '' : undefined}
-      className={`relative flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border-[3px] px-1 py-1 text-bark transition-transform [@media(max-height:500px)]:min-h-[56px] ${look}`}
+      className={`relative flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border-[3px] px-1 py-1 text-bark transition-transform [@media(max-height:500px)]:min-h-[56px] [@media(max-height:360px)]:!min-h-[48px] ${look}`}
     >
       <span aria-hidden="true" className="text-3xl font-bold leading-none">
         {num}

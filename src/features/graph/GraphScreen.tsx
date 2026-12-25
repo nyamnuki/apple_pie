@@ -13,9 +13,8 @@ import { preloadNumbers, speakNumber } from '../../services/speech/speech';
 import { useCanSpeak } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
-import { noteBonusScore } from '../bonus/score';
+import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
-import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
 import { GRAPH_KEY, KINDS, ROUNDS, SPOTS, TOP, answerOf, graphRounds, isPick, nextStage, numberChoices, readStage, roundId, roundValue, scatter, writeStage, wrongColumns, type Ask, type GraphRound } from './graph';
 
@@ -28,7 +27,7 @@ const ORCHARD = 'bg-gradient-to-b from-sun/55 via-cream to-wheat';
 export default function GraphScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber } = useI18n();
   const [stage, setStage] = useState(readStage);
-  const [example, setExample] = useState(() => !playedAt(GRAPH_KEY)); // 처음 하는 아이에게는 푸는 모습부터
+  const [example, setExample] = useState(() => wantsExample('graph', GRAPH_KEY)); // 처음 하거나 지난번에 어려워한 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 4판
   const missed = useRef<GraphRound[]>([]); // 이번 4판에서 한 번에 못 맞힌 문제
   const back = useBack<GraphRound>('graph', stage, () => graphRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)

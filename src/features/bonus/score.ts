@@ -1,6 +1,6 @@
 import { readString, removeKey, writeString } from '../../services/storage/localStore';
 import type { BonusScreen } from '../../app/screens';
-import { SCREENS } from './bonus';
+import { SCREENS, playedAt } from './bonus';
 
 // ===== 덤 놀이를 지난번에 어떻게 했는지 (어른 화면) =====
 // 단계만으로는 잘하고 있는지, 어디서 막히는지 어른이 알기 어렵다. 마지막 판에서 힌트 없이 한 번에 맞힌 수를
@@ -33,6 +33,12 @@ export function readBonusScores(): Partial<Record<BonusScreen, BonusScore>> {
 
 // 지난번에 반도 한 번에 못 맞힌 놀이 (집에서 같이 해 볼 것을 알려 준다)
 export const struggled = (s: BonusScore) => s.first * 2 < s.of;
+// 푸는 모습(Example)을 먼저 보여 줄지: 처음 하는 아이, 그리고 지난번에 반도 한 번에 못 맞힌 아이.
+// 어려워한 놀이를 다시 열면 어떻게 하는 놀이인지 한 번 더 보고 시작한다 ('해 볼래요'로 바로 넘어갈 수 있다)
+export const wantsExample = (screen: Scored, key: string): boolean => {
+  const last = readBonusScores()[screen];
+  return !playedAt(key) || (last !== undefined && struggled(last));
+};
 // 그 가운데 가장 어려워한 놀이 하나. played: 단계 기록이 있는 놀이만 (백업에서 되살렸거나 지운 뒤에 남은 결과는 보지 않는다)
 export function hardestBonus(played: (screen: BonusScreen) => boolean): Scored | null {
   const hard = Object.entries(readBonusScores()).filter((e): e is [Scored, BonusScore] => isScored(e[0] as BonusScreen) && struggled(e[1]) && played(e[0] as BonusScreen));

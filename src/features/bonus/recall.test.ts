@@ -15,6 +15,7 @@ import { clockRounds } from '../setClock/setClock';
 import { pondRounds } from '../evenPonds/evenPonds';
 import { sizeRounds } from '../sizes/sizes';
 import { cubeRounds } from '../cubes/cubes';
+import { pieRounds } from '../pie/pie';
 import { pieceRounds } from '../piece/piece';
 import { tableRounds } from '../table/table';
 import { wingRounds } from '../butterfly/butterfly';
@@ -48,6 +49,7 @@ const GAMES: Partial<Record<BonusScreen, (stage: number) => readonly unknown[]>>
   butterfly: wingRounds,
   table: tableRounds,
   piece: pieceRounds,
+  pie: pieRounds,
 };
 
 describe('못 맞힌 문제를 다음에 열 때까지 기억하기', () => {

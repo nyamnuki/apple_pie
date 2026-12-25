@@ -41,6 +41,7 @@ export function trackFor(screen: Screen, region: RegionId | null): TrackId | nul
     case 'frog':
     case 'setClock':
     case 'duckWalk':
+    case 'pie':
     case 'graph':
     case 'hearNumber':
     case 'sizes':
