@@ -27,17 +27,9 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
   const five = scene.size === 5;
   const dice = tight && window.innerHeight <= 600 ? 20 : 24; // 가장 낮은 화면(아이폰 SE)에서는 5묶음이 한 줄에 넷씩 들어가게
 
-  // 낮은 놀이판의 5묶음: 따로 있는 것을 작은 칸 하나로 모은다 (한 개씩 흩어 놓으면 줄이 하나 더 생겨 그림이 모두 작아진다).
-  // 묶음이 한 줄에 넷씩 꽉 차면 그 아래 한 줄로, 아니면 남은 자리에 두 줄로. 누르는 단계에서는 흩어 둔 그대로 (48px)
-  const block = five && tight && mode !== 'interactive' && scene.ones > 1;
-  const inBlock = (ones: JSX.Element[]) =>
-    block ? (
-      <div className="-mx-0.5 grid" style={{ gridTemplateColumns: `repeat(${scene.groups % 4 === 0 ? scene.ones : 2}, auto)` }}>
-        {ones}
-      </div>
-    ) : (
-      ones
-    );
+  // 낮은 놀이판의 5묶음은 촘촘하게 (누르는 단계는 빼고): 주사위 눈을 바짝 붙이고, 따로 있는 것도 묶음만 한 칸에 두 줄로 모은다.
+  // 묶음이 일곱 개만 돼도 두 줄이라, 넉넉하게 그리면 줄어든 그림이 세기 어려울 만큼 작아졌다
+  const dense = five && tight && mode !== 'interactive';
 
   return (
     <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
@@ -47,8 +39,14 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
           const body = (
             <>
               {/* 10묶음은 5개씩 두 줄 (10칸 틀), 5묶음은 주사위 눈 모양 (3×3 의 네 귀퉁이와 가운데), 2묶음은 나란히 */}
-              {five ? (
-                <span className="grid grid-cols-3 gap-0.5">{range(9).map((k) => (k % 2 === 0 ? <AssetIcon key={k} path={assetPath} emoji={emoji} size={scaledPx(dice, scale)} /> : <span key={k} style={{ width: dice, height: dice }} />))}</span>
+              {dense ? (
+                <Dice size={dice}>{(size) => <AssetIcon path={assetPath} emoji={emoji} size={size} />}</Dice>
+              ) : five ? (
+                <span className="grid grid-cols-3 gap-0.5">
+                  {range(9).map((k) =>
+                    k % 2 === 0 ? <AssetIcon key={k} path={assetPath} emoji={emoji} size={scaledPx(dice, scale)} /> : <span key={k} style={{ width: dice, height: dice }} />,
+                  )}
+                </span>
               ) : (
                 <span className={`grid gap-0.5 ${ten ? 'grid-cols-5' : 'grid-cols-2'}`}>
                   {range(scene.size).map((k) => (
@@ -56,12 +54,22 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
                   ))}
                 </span>
               )}
-              {n >= 0 && <span className="absolute -right-2 -top-2 flex h-7 min-w-7 animate-pop items-center justify-center rounded-full bg-wood px-1 text-base font-bold text-cream">{formatNumber(runningTotal(n))}</span>}
+              {n >= 0 && (
+                <span className="absolute -right-2 -top-2 flex h-7 min-w-7 animate-pop items-center justify-center rounded-full bg-wood px-1 text-base font-bold text-cream">
+                  {formatNumber(runningTotal(n))}
+                </span>
+              )}
             </>
           );
-          const frame = `relative flex min-h-14 min-w-14 items-center justify-center rounded-2xl border-4 ${tight ? 'p-0.5' : 'p-1.5'} ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
+          const frame = `relative flex items-center justify-center ${dense ? 'rounded-xl border-2 p-px' : `min-h-14 min-w-14 rounded-2xl border-4 ${tight ? 'p-0.5' : 'p-1.5'}`} ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
           return mode === 'interactive' && n < 0 ? (
-            <button key={g} type="button" onClick={() => pick(g)} aria-label={t('math.a11y.countGroup', { n: formatNumber(scene.size) })} className={`${frame} shadow-pop-sm transition-transform active:scale-95`}>
+            <button
+              key={g}
+              type="button"
+              onClick={() => pick(g)}
+              aria-label={t('math.a11y.countGroup', { n: formatNumber(scene.size) })}
+              className={`${frame} shadow-pop-sm transition-transform active:scale-95`}
+            >
               {body}
             </button>
           ) : (
@@ -70,26 +78,61 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
             </span>
           );
         })}
-        {inBlock(
-          range(scene.ones).map((k) => {
-            const i = scene.groups + k;
-            const n = picked.indexOf(i);
-            return (
-              <ItemToken
-                key={i}
-                tight={tight}
-                tiny={scene.ones > 4 || block}
-                compact={tight && scene.ones > 4}
-                item={scene.item}
-                badge={n >= 0 ? formatNumber(runningTotal(n)) : undefined}
-                onClick={mode === 'interactive' && n < 0 ? () => pick(i) : undefined}
-                label={t('math.a11y.countItem')}
-              />
-            );
-          }),
+        {dense && scene.ones > 0 && (
+          <span className={`grid ${scene.ones > 1 ? 'grid-cols-2' : ''}`} aria-hidden="true">
+            {range(scene.ones).map((k) => {
+              const n = picked.indexOf(scene.groups + k);
+              return (
+                <span key={k} data-token="" className="relative flex items-center justify-center" style={{ width: dice + 8, height: dice + 8 }}>
+                  <AssetIcon path={assetPath} emoji={emoji} size={dice + 4} />
+                  {/* 바로 옆 그림을 가리지 않게 마지막으로 센 것에만 번호 */}
+                  {n >= 0 && n === picked.length - 1 && (
+                    <span className="absolute -right-2 -top-2 flex h-7 min-w-7 animate-pop items-center justify-center rounded-full bg-wood px-1 text-base font-bold text-cream">{formatNumber(runningTotal(n))}</span>
+                  )}
+                </span>
+              );
+            })}
+          </span>
         )}
+        {(dense ? [] : range(scene.ones)).map((k) => {
+          const i = scene.groups + k;
+          const n = picked.indexOf(i);
+          return (
+            <ItemToken
+              key={i}
+              tight={tight}
+              tiny={scene.ones > 4}
+              compact={tight && scene.ones > 4}
+              item={scene.item}
+              badge={n >= 0 ? formatNumber(runningTotal(n)) : undefined}
+              onClick={mode === 'interactive' && n < 0 ? () => pick(i) : undefined}
+              label={t('math.a11y.countItem')}
+            />
+          );
+        })}
       </div>
       {mode !== 'static' && <CountBubble value={counted} />}
     </div>
+  );
+}
+
+// 주사위 눈 다섯: 네 귀퉁이와 가운데. 그림 두 개 반 너비 안에 서로 겹치지 않게
+function Dice({ size, children }: { size: number; children: (size: number) => JSX.Element }) {
+  const far = size * 1.5;
+  const mid = far / 2;
+  return (
+    <span className="relative block" style={{ width: size + far, height: size + far }}>
+      {[
+        [0, 0],
+        [far, 0],
+        [mid, mid],
+        [0, far],
+        [far, far],
+      ].map(([left, top], k) => (
+        <span key={k} className="absolute" style={{ left, top }}>
+          {children(size)}
+        </span>
+      ))}
+    </span>
   );
 }
