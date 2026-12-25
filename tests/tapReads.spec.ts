@@ -72,8 +72,8 @@ for (const game of GAMES)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(ko[game.id].title);
     await expect(reader(page)).toBeVisible();
     const shown = said((await page.locator('p[aria-live="polite"]').first().textContent())!.trim());
-    // 처음 하는 아이의 푸는 모습은 무엇을 하는 놀이인지 저절로 들려준다. 그 밖에는 저절로 기기 음성이 나오지 않는다
-    const heard = (await page.locator('[data-example]').count()) ? [shown] : [];
+    // 처음 하는 아이의 푸는 모습과, 푸는 모습 없이 시작하는 숫자 따라 그리기의 첫 안내는 무엇을 하는 놀이인지 저절로 들려준다
+    const heard = game.id === 'trace' || (await page.locator('[data-example]').count()) ? [shown] : [];
     await expect.poll(async () => (await tts(page)).slice(1)).toEqual(heard);
     await reader(page).click();
     await expect.poll(async () => (await tts(page)).slice(1)).toEqual([...heard, shown]);
