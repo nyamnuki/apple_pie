@@ -24,6 +24,16 @@ export const TALES = {
   kites: { kind: 'more', a: 'kite', b: 'windmill' },
   shells: { kind: 'grew', a: 'shell', b: 'shell' },
   mushrooms: { kind: 'grew', a: 'mushroom', b: 'mushroom' },
+  stars: { kind: 'add', a: 'star', b: 'star' },
+  berries: { kind: 'add', a: 'blueberry', b: 'blueberry' },
+  pond: { kind: 'both', a: 'frog', b: 'fish' },
+  bugs: { kind: 'both', a: 'butterfly', b: 'ladybug' },
+  owls: { kind: 'away', a: 'owl', b: 'owl' },
+  candles: { kind: 'away', a: 'candle', b: 'candle' },
+  gems: { kind: 'more', a: 'gem', b: 'gem' },
+  leaves: { kind: 'more', a: 'leaf', b: 'snail' },
+  fish: { kind: 'grew', a: 'fish', b: 'fish' },
+  pebbles: { kind: 'grew', a: 'pebble', b: 'pebble' },
 } as const satisfies Record<string, { kind: Kind; a: MathItemId; b: MathItemId }>;
 export type TaleId = keyof typeof TALES;
 
