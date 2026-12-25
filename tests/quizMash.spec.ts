@@ -26,7 +26,7 @@ for (const way of WAYS)
           localStorage.setItem('mathTown.settings', JSON.stringify(settings));
           localStorage.setItem('mathTown.dailyPick', JSON.stringify({ date, lessonId }));
         },
-        [QUIET, lesson.id] as const,
+        [{ ...QUIET, textSize: way.text }, lesson.id] as const,
       );
       const problems = collectProblems(page);
       await page.goto('/');
