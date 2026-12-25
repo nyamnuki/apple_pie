@@ -28,7 +28,8 @@ for (const lesson of LESSONS)
     await startApp(page);
     await page.locator('[data-daily]').click();
     await expect(page.locator('[data-play-board]')).toBeVisible();
-    const pressed = await mash(page, { presses: 120, ms: 20_000, leave: [ko.a11y.goBack], stop: ko.daily.back, ...FIELD });
+    // 시범을 보는 동안에는 물건만 눌리므로, 횟수가 아니라 다 풀 때까지 (넉넉히 30초) 누른다
+    const pressed = await mash(page, { presses: 2000, ms: 30_000, leave: [ko.a11y.goBack], stop: ko.daily.back, ...FIELD });
     expect(pressed.stuck, '누를 단추가 없는 화면에 갇혔다').toBe(false);
     expect(pressed.tight, '화면에 맞지 않는 단추').toEqual([]);
     await expect(page.getByRole('button', { name: ko.daily.back })).toBeInViewport({ ratio: 0.95 });
@@ -44,7 +45,7 @@ test('골고루 바구니 마구 눌러 보기', async ({ page, context }, info)
   await startApp(page);
   await page.locator('[data-basket-open]').click();
   await expect(page.locator('[data-play-board]')).toBeVisible();
-  const pressed = await mash(page, { presses: 150, ms: 25_000, leave: [ko.a11y.goBack], ...FIELD });
+  const pressed = await mash(page, { presses: 1000, ms: 25_000, leave: [ko.a11y.goBack], ...FIELD });
   expect(pressed.stuck, '누를 단추가 없는 화면에 갇혔다').toBe(false);
   expect(pressed.tight, '화면에 맞지 않는 단추').toEqual([]);
   expect(problems).toEqual([]);
