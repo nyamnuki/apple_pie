@@ -69,7 +69,7 @@ test('다섯 별을 제자리에 걸면 끝나고, 단계만 기억되며 게임
   await expect(page.locator('[data-hall="moonlightForest"]')).toBeVisible();
   // 끝까지 한 놀이는 '새로'가 사라지고 체크
   await expect(page.locator('[data-star-open] [data-bonus-played]')).toBeVisible();
-  await expect(page.locator('[data-bonus-new]')).toHaveCount(0);
+  await expect(page.locator('[data-star-open] [data-bonus-new]')).toHaveCount(0);
   expect(problems).toEqual([]);
 });
 

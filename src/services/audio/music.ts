@@ -36,6 +36,7 @@ export function trackFor(screen: Screen, region: RegionId | null): TrackId | nul
     case 'fillBaskets':
     case 'trace':
     case 'dots':
+    case 'cover':
     case 'wrapUp':
     case 'snack':
     case 'festival':
