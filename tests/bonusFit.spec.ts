@@ -90,7 +90,8 @@ for (const game of GAMES) {
     await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
     await open(page, game, { leftHand: true });
     const field = (await page.locator(game.field).boundingBox())!;
-    const last = (await page.locator('main button').last().boundingBox())!;
-    expect(field.x).toBeGreaterThan(last.x + last.width - 8);
+    // 놀이판 밖의 마지막 단추 (보기 단추, 없으면 힌트)
+    const right = await page.evaluate((sel) => [...document.querySelectorAll('main button')].filter((b) => !b.closest(sel)).pop()!.getBoundingClientRect().right, game.field);
+    expect(field.x).toBeGreaterThan(right - 8);
   });
 }
