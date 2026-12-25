@@ -92,7 +92,7 @@ interface Props {
 
 // 가장 작은 아이폰의 사파리 (375×553)와 옆으로 돌린 폰: '다음'만 있는 단계에서는 식을 단추 옆에 두어 놀이판을 한 줄 더 크게
 const EQUATION_BESIDE = '[@media(max-height:400px)]:flex-row [@media(max-height:400px)]:items-center [@media(max-height:400px)]:[&>p]:shrink-0 [@media(min-height:501px)_and_(max-height:600px)]:flex-row [@media(min-height:501px)_and_(max-height:600px)]:items-center [@media(min-height:501px)_and_(max-height:600px)]:[&>p]:shrink-0';
-// 낮은 세로 화면에서 놀이판의 가장 낮은 높이. 아주 큰 글씨는 rem 이 커져서 답 단추가 밀리므로 px 로 (놀이판은 남는 만큼만 줄어든다)
+// 낮은 세로 화면에서 놀이판의 가장 낮은 높이. 큰 글씨는 rem 이 커져서 답 단추가 밀리므로 px 로 (놀이판은 남는 만큼만 줄어든다)
 const ROWS = '[@media(min-height:501px)_and_(max-height:700px)]:grid-rows-[auto_auto_minmax(10rem,1fr)_auto] [@media(min-height:501px)_and_(max-height:600px)]:!grid-rows-[auto_auto_minmax(7rem,1fr)_auto]';
 const ROWS_BIG = '[@media(min-height:501px)_and_(max-height:700px)]:grid-rows-[auto_auto_minmax(110px,1fr)_auto]';
 // 확인하기: 낮은 화면(세로, 가로)에서는 예상 칩 아래에 식과 '다음'을 한 줄로
@@ -116,7 +116,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
   const recentNow = game.lessonStats[lessonId]?.recent;
   const [recent, setRecent] = useState(recentNow);
   const { play, mathLevel, textSize, leftHand } = useSound();
-  const rows = textSize === 'xlarge' ? ROWS_BIG : ROWS;
+  const rows = textSize === 'normal' ? ROWS : ROWS_BIG;
   const lesson = useMemo(() => lessonForPlay(getLesson(lessonId), playNo, mathLevel, boost, recent), [lessonId, playNo, mathLevel, boost, recent]);
   // 이번에 받은 보상 (보상 화면에 보여준다)
   const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; newOutfit: OutfitId | null; regionComplete: boolean; levelUp: number | null; firstTown: boolean } | null>(null);
@@ -330,7 +330,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
           : undefined;
 
   const nextButton = (enabled: boolean) => (
-    <BigButton size="lg" className="w-full [@media(max-height:400px)]:!min-h-[56px] [@media(max-height:400px)]:!py-1 [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" disabled={!enabled} onClick={() => dispatch({ type: 'next' })}>
+    <BigButton size="lg" className="w-full [@media(max-height:400px)]:!min-h-[56px] [@media(max-height:400px)]:!py-1 [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1 [@media(min-height:501px)_and_(max-height:600px)]:!px-4" disabled={!enabled} onClick={() => dispatch({ type: 'next' })}>
       {t('math.next')}
       <ArrowRight size={28} strokeWidth={3} aria-hidden />
     </BigButton>

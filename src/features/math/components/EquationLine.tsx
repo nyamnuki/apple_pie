@@ -11,7 +11,7 @@ export default function EquationLine({ eq, size = 'md' }: { eq: Equation; size?:
       role="img"
       aria-label={label}
       data-equation={eq.c === null ? 'ask' : 'done'}
-      className={`flex items-center justify-center gap-2 font-bold tabular-nums text-bark ${size === 'lg' ? 'text-4xl' : 'text-3xl [@media(max-height:500px)]:text-2xl'}`}
+      className={`flex items-center justify-center gap-2 font-bold tabular-nums text-bark ${size === 'lg' ? 'text-4xl' : 'text-3xl [@media(max-height:500px)]:text-2xl [@media(min-height:501px)_and_(max-height:600px)]:text-[min(1.875rem,7.6vw)]'}`}
     >
       <span>{formatNumber(eq.a)}</span>
       <span aria-hidden="true">{OP_SIGN[eq.op]}</span>
