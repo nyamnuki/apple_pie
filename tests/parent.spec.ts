@@ -129,7 +129,7 @@ test('어른 설정: 파일로 저장하고, 파일에서 되살린다 (이상�
   await expect(page.getByText("This file can't be used. Please choose a Math Town backup file.")).toBeVisible();
 
   // 다른 진행 상황이 든 백업 → 확인 → 되살리기
-  const other = { ...saved, bonus: { acornVillage: 1, crystalCave: 0 }, game: { ...saved.game, resources: { apple: 5 }, completedLessons: ['counting1', 'comparing1', 'addition1'], stickers: ['apple', 'acorn'] } };
+  const other = { ...saved, records: { 'mathTown.bonusScore': '{"balance":{"first":2,"of":5}}', 'mathTown.settings': '{"textSize":"large","mathLevel":"hard"}' }, bonus: { acornVillage: 1, crystalCave: 0 }, game: { ...saved.game, resources: { apple: 5 }, completedLessons: ['counting1', 'comparing1', 'addition1'], stickers: ['apple', 'acorn'] } };
   await page.getByTestId('restore-file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(other)) });
   await expect(page.getByText('This file has 3 of 23 math games finished and 2 stickers. Replace the current progress with it?')).toBeVisible();
   await page.getByRole('button', { name: 'Yes, restore' }).click();
@@ -139,6 +139,9 @@ test('어른 설정: 파일로 저장하고, 파일에서 되살린다 (이상�
   expect((await readSave(page)).game).toMatchObject({ resources: { apple: 5 }, stickers: ['apple', 'acorn'] });
   // 보너스 놀이의 단계도 파일의 것으로
   expect(await page.evaluate(() => [localStorage.getItem('mathTown.quickLook'), localStorage.getItem('mathTown.balance')])).toEqual(['{"stage":1}', '{"stage":0}']);
+  // 따로 된 칸의 기록과 설정도: 다시 열지 않아도 글씨 크기가 바로 바뀐다
+  expect(await page.evaluate(() => localStorage.getItem('mathTown.bonusScore'))).toBe('{"balance":{"first":2,"of":5}}');
+  await expect(page.locator('html')).toHaveAttribute('data-text', 'large');
   // 되살린 스티커에 '새로' 가 한꺼번에 붙지 않게 본 목록은 비운다
   expect(await page.evaluate(() => localStorage.getItem('mathTown.stickersSeen'))).toBeNull();
 });
@@ -235,6 +238,7 @@ test('진행 상황 지키기: 놀이를 끝낸 적이 있으면 조용히 요�
     const w = window as unknown as { __persistCalls: number };
     w.__persistCalls = 0;
     let kept = false;
+    Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }); // 아이폰은 다른 안내가 나온다 (아래 테스트)
     Object.defineProperty(navigator, 'storage', {
       configurable: true,
       value: { persisted: async () => kept, persist: async () => { w.__persistCalls++; kept = w.__persistCalls > 1; return kept; } },
@@ -250,6 +254,44 @@ test('진행 상황 지키기: 놀이를 끝낸 적이 있으면 조용히 요�
   await expect(page.locator('[data-persisted="false"]')).toContainText('This browser may delete the progress');
   await page.getByRole('button', { name: 'Ask the browser to keep it' }).click();
   await expect(page.locator('[data-persisted="true"]')).toContainText('This browser keeps the progress safe on this device.');
+});
+
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+
+test('아이폰 사파리: 기록이 지워질 수 있다고 알리고, 홈 화면으로 옮기는 단계를 보여 준다', async ({ page, context }) => {
+  await context.addInitScript((ua) => Object.defineProperty(navigator, 'userAgent', { value: ua }), IPHONE);
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'] }) });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.getByRole('button', { name: 'For grown-ups' }).click();
+  await answer(page, true, 'Check answer');
+  await answer(page, true, 'Check answer');
+  await expect(page.locator('[data-safari-tab]')).toContainText('has not been opened for a week');
+  await expect(page.locator('[data-persisted]')).toHaveCount(0);
+  const section = page.getByRole('region', { name: 'Add to the home screen' });
+  await expect(section).toContainText('starts from the beginning');
+  await expect(section.getByRole('listitem')).toHaveCount(4);
+  await expect(section.getByRole('listitem').first()).toContainText('Save to a file');
+  await expect(section.getByRole('listitem').last()).toContainText('Restore from a file');
+  // 다른 기기의 안내는 그대로
+  await section.getByRole('radio', { name: 'Android' }).click();
+  await expect(section.getByRole('listitem')).toHaveCount(3);
+  await expect(section).not.toContainText('starts from the beginning');
+});
+
+test('아이폰 홈 화면 앱: 기록이 비어 있으면 사파리에서 옮기는 방법을 알려 준다', async ({ page, context }) => {
+  await context.addInitScript((ua) => {
+    Object.defineProperty(navigator, 'userAgent', { value: ua });
+    Object.defineProperty(navigator, 'standalone', { value: true });
+  }, IPHONE);
+  await seed(context, { save: makeSave() });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.getByRole('button', { name: 'For grown-ups' }).click();
+  await answer(page, true, 'Check answer');
+  await answer(page, true, 'Check answer');
+  await expect(page.getByRole('region', { name: 'Add to the home screen' })).toContainText('does not come along by itself');
+  await expect(page.locator('[data-safari-tab]')).toHaveCount(0);
 });
 
 test('수의 크기 제안: 최근에 거의 다 한 번에 맞히면 어려움을 권하고, 고르면 사라진다', async ({ page, context }) => {
