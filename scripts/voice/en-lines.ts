@@ -13,6 +13,7 @@ import { FURNITURE } from '../../src/data/furniture/furniture';
 import { STICKERS } from '../../src/data/stickers/stickers';
 import { PETS } from '../../src/features/pets/pets';
 import { PLATE_MAX } from '../../src/data/map/route';
+import { bonusLines } from '../../src/data/voice/bonusLines';
 import { SKILL_GROUPS } from '../../src/features/settings/skills';
 import { sceneVars } from '../../src/features/math/answers';
 import { lessonForPlay, MAX_BOOST } from '../../src/features/math/variation';
@@ -128,6 +129,8 @@ export function collectEnglishDraft(): EnglishLine[] {
   for (const key of ['numberBoard.title', 'numberBoard.intro', 'numberBoard.ask', 'numberBoard.hint', 'numberBoard.filled', 'numberBoard.rule', 'numberBoard.done', 'numberBoard.moreNext']) add(key, t(key), t(key));
   for (const key of ['evenPonds.title', 'evenPonds.intro', 'evenPonds.ask', 'evenPonds.more', 'evenPonds.hint', 'evenPonds.same', 'evenPonds.halves', 'evenPonds.done', 'evenPonds.moreNext']) add(key, t(key), t(key));
   for (const key of ['fillBaskets.title', 'fillBaskets.intro', 'fillBaskets.ask', 'fillBaskets.askShare', 'fillBaskets.groups', 'fillBaskets.size', 'fillBaskets.hint', 'fillBaskets.hintShare', 'fillBaskets.same', 'fillBaskets.meaning', 'fillBaskets.done', 'fillBaskets.moreNext']) add(key, t(key), t(key));
+  // 나머지 보너스 놀이 (2026-12-26)
+  for (const line of bonusLines('en', t)) add('bonus', line, line);
 
   const merged = new Map<string, Draft>();
   const aloudOrder: string[] = [];

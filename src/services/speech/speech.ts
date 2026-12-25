@@ -2,6 +2,7 @@ import type { Locale } from '../../i18n/types';
 import { clipUrl, hasClips, isPlayingClip, playClips, preloadClips, stopClips } from './clips';
 import { deviceText } from './deviceText';
 import { pickVoice } from './pickVoice';
+import { pieces, type Piece } from './pieces';
 import { readAloud } from './readAloud';
 
 // ===== 말풍선 읽어 주기 (브라우저에 들어 있는 음성, Web Speech API) =====
@@ -76,41 +77,52 @@ export const forgetLine = () => {
   guideLine = null;
 };
 
+// 새로 읽을 때마다 하나씩 커진다. 녹음과 기기 음성을 번갈아 읽는 줄이 다음 말로 넘어가기 전에, 그사이 다른 말로 바뀌지 않았는지 본다
+let turn = 0;
+
 // 읽기 (앞에 읽던 것은 멈춘다). 아이가 따라오기 쉽게 조금 천천히, 조금 높게.
-// 글 조각마다 녹음된 목소리가 모두 있으면 그것을 차례로 틀고 (clips.ts), 하나라도 없으면 기기 음성으로 전부 읽는다
-// (한 문장 안에서 목소리가 바뀌지 않게)
-// then: 녹음이 없는 다음 문장. 앞의 녹음이 끝난 뒤 기기 음성으로 이어서 읽는다 ('다시 해 봐요.' 다음에 어떻게 하는지)
+// 문장마다 녹음된 목소리를 찾아 (pieces.ts) 있는 것은 녹음으로, 없는 문장만 기기 음성으로 차례대로 읽는다.
+// 한 문장 안에서는 목소리가 바뀌지 않는다. 기기 음성이 없는 기기에서는 녹음된 문장만 읽는다.
+// then: 이어서 읽을 말 ('다시 해 봐요.' 다음에 어떻게 하는지)
 export function speak(text: string | string[], locale: Locale, then = '') {
-  const parts = (Array.isArray(text) ? text : [text]).map((p) => p.trim()).filter(Boolean);
+  const parts = [...(Array.isArray(text) ? text : [text]), then].map((p) => p.trim()).filter(Boolean);
   if (parts.length === 0) return;
-  const urls = parts.map((p) => clipUrl(p, locale));
-  if (urls.every((u): u is string => u !== null)) {
-    synth()?.cancel();
-    lineActive = true;
-    playClips(urls, {
-      rate: slow ? 0.85 : 1,
-      onDone: () => {
-        lineActive = false;
-        const s = then ? backupVoice(locale) : null;
-        if (s) say(s, then, locale, 'line');
-      },
-      // 처음 듣는 녹음은 인터넷이 있어야 받는다. 못 받으면 조용히 넘기지 않고 남은 글을 기기 음성으로 읽는다
-      onFail: (i) => {
-        const s = backupVoice(locale);
-        if (!s) return false;
-        stopClips();
-        say(s, [...parts.slice(i), then].filter(Boolean).join(' '), locale, 'line');
-        return true;
-      },
-    });
+  const list = parts.flatMap((p) => pieces(p, locale));
+  const recorded = list.some((p) => p.url !== null);
+  const s = recorded ? backupVoice(locale) : synth();
+  if (!recorded && !s) return;
+  stopSpeaking();
+  playFrom(recorded ? list : [{ text: parts.join(' '), url: null }], 0, s, locale, turn);
+}
+
+function playFrom(list: Piece[], from: number, s: SpeechSynthesis | null, locale: Locale, my: number) {
+  if (my !== turn) return;
+  if (from >= list.length) {
+    lineActive = false;
     return;
   }
-  const s = synth();
-  if (!s) return;
-  stopClips();
-  s.cancel();
-  lineActive = false;
-  say(s, [...parts, then].filter(Boolean).join(' '), locale, 'line');
+  if (list[from].url === null) {
+    if (s) say(s, list[from].text, locale, 'line', () => playFrom(list, from + 1, s, locale, my));
+    else playFrom(list, from + 1, s, locale, my);
+    return;
+  }
+  // 이어진 녹음은 한 번에 줄을 세운다
+  let to = from;
+  while (to < list.length && list[to].url !== null) to++;
+  lineActive = true;
+  playClips(list.slice(from, to).map((p) => p.url!), {
+    rate: slow ? 0.85 : 1,
+    onDone: () => playFrom(list, to, s, locale, my),
+    // 처음 듣는 녹음은 인터넷이 있어야 받는다. 못 받으면 조용히 넘기지 않고 남은 글을 기기 음성으로 읽는다
+    onFail: (i) => {
+      const backup = backupVoice(locale);
+      if (!backup) return false;
+      stopClips();
+      const left = list.slice(from + i).map((p) => p.text).join(' ');
+      playFrom([{ text: left, url: null }], 0, backup, locale, my);
+      return true;
+    },
+  });
 }
 
 // 물건을 셀 때 쓰는 말: 한국어는 '하나, 둘, 셋…' (1~99). 영어는 녹음과 같은 단어 (7 → Seven.).
@@ -153,7 +165,8 @@ export function speakNumber(n: number, locale: Locale) {
   say(s, countWord(n, locale), locale, 'number');
 }
 
-function say(s: SpeechSynthesis, text: string, locale: Locale, kind: 'line' | 'number') {
+// onEnd: 이 말이 끝난 뒤 이어서 할 일 (줄의 다음 말). 끊긴 말은 turn 이 바뀌어 있어 이어지지 않는다
+function say(s: SpeechSynthesis, text: string, locale: Locale, kind: 'line' | 'number', onEnd?: () => void) {
   if (kind === 'line') lineActive = true;
   const u = new SpeechSynthesisUtterance(deviceText(text, locale));
   u.lang = LANG[locale];
@@ -166,9 +179,15 @@ function say(s: SpeechSynthesis, text: string, locale: Locale, kind: 'line' | 'n
   u.rate = (kind === 'number' ? 1 : 0.9) * (slow ? 0.75 : 1);
   u.pitch = 1.1;
   if (kind === 'line') {
-    // 끝나거나 끊기면 (speak·stopSpeaking 의 cancel) 수가 다시 앞의 수를 끊을 수 있다
-    u.onend = () => (lineActive = false);
-    u.onerror = () => (lineActive = false);
+    // 끝나거나 끊기면 수가 다시 앞의 수를 끊을 수 있다. 끊긴 말의 끝 알림은 늦게 오기도 해서, 그사이 새로 읽기 시작한 줄은 건드리지 않는다
+    const my = turn;
+    const ended = () => {
+      if (my !== turn) return;
+      lineActive = false;
+      onEnd?.();
+    };
+    u.onend = ended;
+    u.onerror = ended;
   }
   s.speak(u);
 }
@@ -206,10 +225,11 @@ export function preloadNumbers(from: number, to: number, locale: Locale) {
 
 // 곧 읽을 문장의 녹음을 미리 받아 둔다. 답을 누르고 나서 파일을 받기 시작하면 그만큼 늦게 말한다. 녹음이 없는 문장은 건너뛴다
 export function preloadLines(lines: string[], locale: Locale) {
-  preloadClips(lines.map((l) => clipUrl(l.trim(), locale)).filter((u): u is string => u !== null));
+  preloadClips(lines.flatMap((l) => pieces(l, locale)).map((p) => p.url).filter((u): u is string => u !== null));
 }
 
 export function stopSpeaking() {
+  turn++;
   lineActive = false;
   stopClips();
   synth()?.cancel();

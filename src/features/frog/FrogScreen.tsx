@@ -144,7 +144,7 @@ function Compare({ round, stage, index, onBack, onNext }: { round: FrogRound; st
   const look = t(stage === 1 || stage === 2 ? 'frog.bars' : 'frog.look');
   const text = done ? `${prefix} ${meaning}` : wrong.length > 0 ? `${t('frog.again')} ${look}` : hinted ? look : t('frog.ask');
   const plain = round.a.length === 1 && round.b.length === 1;
-  const say = done ? [prefix] : wrong.length > 0 ? [t('math.tryAgain')] : !hinted && plain ? [countWord(valueOf(round.a), locale), countWord(valueOf(round.b), locale)] : [];
+  const say = done ? [prefix] : wrong.length > 0 ? [t('math.tryAgain')] : hinted ? [] : [...(index === 0 ? [t('frog.ask')] : []), ...(plain ? [countWord(valueOf(round.a), locale), countWord(valueOf(round.b), locale)] : [])]; // 첫 문제에서는 무엇을 묻는지도
   const both = { a: sideText(round.a, num), b: sideText(round.b, num) };
 
   return (

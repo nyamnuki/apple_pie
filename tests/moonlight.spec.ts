@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { startApp, seed, makeSave, guide, waitLastButtonEnabled, collectProblems, goToRegion, playLesson, englishWords } from './helpers';
+import { LESSONS } from '../src/data/math/lessons';
+import { itemNameKey } from '../src/data/math/items';
+import { translate } from '../src/i18n/translate';
+import { lessonForPlay } from '../src/features/math/variation';
+import type { MathItemId } from '../src/types/math';
 
 // 달빛 숲: 지도 잠금/열림, 규칙 찾기·도형 찾기 놀이, 달빛 숲 재료로 만드는 가구
 
@@ -236,4 +241,47 @@ test('줄을 선 친구들: 좁은 폰에서는 친구 바로 옆 틈을 눌러�
   const box = (await next.boundingBox())!;
   await page.mouse.click(box.x + box.width + 3, box.y + box.height / 2);
   await expect(next).toHaveAttribute('data-line', '1');
+});
+
+test('줄을 선 친구들, 어려움: 맨 뒤부터 차례로 세는 문제', async ({ page, context }) => {
+  // 예상하기와 해 보기가 모두 뒤에서 세는 판을 고른다
+  const lesson = LESSONS.find((l) => l.id === 'ordinal1')!;
+  type Line = { items: MathItemId[]; position: number; from?: 'back' };
+  const plays = Array.from({ length: 60 }, (_, i) => i + 1).find((p) => [lessonForPlay(lesson, p, 'hard').predict, lessonForPlay(lesson, p, 'hard').apply].every((s) => (s as Line).from === 'back'))!;
+  const { predict, apply, applyChoices } = lessonForPlay(lesson, plays, 'hard') as unknown as { predict: Line; apply: Line; applyChoices: MathItemId[] };
+  const name = (id: MathItemId) => translate('en', itemNameKey(id));
+  await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1', 'ordinal1'], lessonStats: { ordinal1: { plays, firstTry: 0, hints: 0, lastPlayed: '2026-11-01T00:00:00Z' } } }) });
+  await context.addInitScript(() => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, mathLevel: 'hard' })));
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await goToRegion(page, /^Moonlight Forest/);
+  await page.getByRole('button', { name: /Who Is in Line\?/ }).first().click();
+  // 살펴보기와 만져 보기는 늘 앞에서부터
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const front = page.getByRole('button', { name: 'Count the next one from the front' });
+  for (let i = 0; i < 5; i++) await front.click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  await expect(guide(page)).toHaveText(`Look at this line. Who is number ${predict.position} from the back?`);
+  const choices = page.getByRole('group', { name: 'Answer choices' });
+  await choices.getByRole('button').first().click();
+  await waitLastButtonEnabled(page);
+  await expect(page.locator('[data-target]')).toHaveAttribute('data-line', String(5 - predict.position));
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // 해 보기: 앞에서 센 친구, 또 다른 친구를 골라 힌트 2까지 → 맨 뒤부터 눌러 세기
+  const right = name(apply.items[5 - apply.position]);
+  const other = name(applyChoices.find((c) => c !== apply.items[5 - apply.position] && c !== apply.items[apply.position - 1])!);
+  await expect(guide(page)).toHaveText(`Who is number ${apply.position} from the back of this line?`);
+  await choices.getByRole('button', { name: name(apply.items[apply.position - 1]), exact: true }).click();
+  await expect(guide(page)).toHaveText("Let's try another way! Start at the back of the line. That one is number 1.");
+  await choices.getByRole('button', { name: other, exact: true }).click();
+  const back = page.getByRole('button', { name: 'Count the next one from the back' });
+  await expect(back).toHaveCount(1);
+  await expect(back).toHaveAttribute('data-line', '4'); // 맨 오른쪽 친구부터
+  for (let i = 0; i < 5; i++) await back.click();
+  await choices.getByRole('button', { name: right, exact: true }).click();
+  await expect(guide(page)).toHaveText(`Yes! You found number ${apply.position} in line.`);
 });

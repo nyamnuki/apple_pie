@@ -24,7 +24,6 @@ import { petsFor } from '../pets/pets';
 import { useI18n } from '../../i18n';
 import TodayButton from '../math/TodayButton';
 import SpeakButton from '../../components/SpeakButton';
-import { clipUrl } from '../../services/speech/clips';
 import type { TodayPick } from '../math/todayPick';
 import AssetIcon from '../../components/AssetIcon';
 import { MATH_ITEMS } from '../../data/math/items';
@@ -269,7 +268,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onBonus,
                         </span>
                       }
                     />
-                    <SpeakButton text={t(`${extra.screen}.title`)} device={clipUrl(t(`${extra.screen}.title`), locale) === null} className={EXTRA_SPEAK} />
+                    <SpeakButton text={t(`${extra.screen}.title`)} className={EXTRA_SPEAK} />
                   </div>
                 )}
               </div>

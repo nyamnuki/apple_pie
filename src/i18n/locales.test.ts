@@ -36,7 +36,9 @@ describe('영어·한국어 언어 파일', () => {
   // 한국어의 조사 꼬리는 빼고 본다 ({itemGa} = {item}). 세는 말({itemUnit}: 개·마리·송이)은 한국어에만 있어도 된다
   it('문장 속 자리({answer} 등)가 두 언어에서 같다', () => {
     const bases = (s: string) => [...new Set(placeholders(s).filter((p) => !/Unit[A-Z]?\w*$/.test(p)).map(placeholderBase))].sort();
-    for (const key of Object.keys(EN)) expect(bases(KO[key]), key).toEqual(bases(EN[key]));
+    // 영어의 'You found second in line' 은 어느 쪽에서 셌는지 말하지 않는다
+    const enOmits: Record<string, string[]> = { 'lessons.ordinal1.correct': ['end'], 'say.lessons.ordinal1.correct': ['end'] };
+    for (const key of Object.keys(EN)) expect(bases(KO[key]).filter((p) => !enOmits[key]?.includes(p)), key).toEqual(bases(EN[key]));
   });
 
   it('한국어: 바뀌는 낱말 자리 바로 뒤에 모양이 바뀌는 조사를 글로 적지 않는다 ({itemGa} 처럼 받침에 맞춘 값을 쓴다)', () => {

@@ -203,7 +203,7 @@ function Fitting({ round, index, total, onBack, onNext }: { round: PieceRound; i
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || index === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section data-piece-board={round.right} data-piece-turn={turn ? (helped ? 'straight' : 'turned') : undefined} data-piece-state={done ?? 'open'} className="flex min-h-[180px] flex-1 flex-col items-center gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-lavender/45 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div className="flex min-h-0 w-full flex-1 items-center justify-center">

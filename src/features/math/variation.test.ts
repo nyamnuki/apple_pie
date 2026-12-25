@@ -295,6 +295,34 @@ describe('확인하기 시범 속도', () => {
   });
 });
 
+describe('몇 번째: 뒤에서부터', () => {
+  const lesson = LESSONS.find((l) => l.id === 'ordinal1')!;
+  type Ordinal = Extract<MathScene, { kind: 'ordinal' }>;
+  const scenes = (level: 'normal' | 'hard', boost: number) => Array.from({ length: 80 }, (_, p) => lessonForPlay(lesson, p + 1, level, boost)).flatMap((v) => [[v.predict, v.predictChoices], [v.apply, v.applyChoices]] as const);
+
+  it('어려움과 도전 단계 2부터만 나오고, 앞에서 세는 문제도 함께 나온다', () => {
+    for (const [level, boost, some] of [['normal', -1, false], ['normal', 0, false], ['normal', 1, false], ['normal', 2, true], ['normal', 3, true], ['hard', -1, false], ['hard', 0, true], ['hard', 3, true]] as const) {
+      const back = scenes(level, boost).filter(([s]) => (s as Ordinal).from === 'back').length;
+      if (some) expect(back, `${level} ${boost}`).toBeGreaterThan(40);
+      else expect(back, `${level} ${boost}`).toBe(0);
+      expect(back).toBeLessThan(120);
+    }
+  });
+
+  it('답은 뒤에서 센 친구이고, 앞에서 센 친구가 선택지에 함께 있다', () => {
+    for (const [scene, choices] of scenes('hard', 0)) {
+      const s = scene as Ordinal;
+      if (s.from !== 'back') continue;
+      const right = [...s.items].reverse()[s.position - 1];
+      const fromFront = s.items[s.position - 1];
+      expect(answerOf(s)).toBe(right);
+      expect(right).not.toBe(fromFront); // 한가운데는 내지 않는다
+      expect(choices).toContain(right);
+      expect(choices).toContain(fromFront);
+    }
+  });
+});
+
 describe('몇 번째 확인 문장', () => {
   it('앞에서부터 그 자리까지만 센다 (넘어 세지 않는다)', async () => {
     const { sceneVars } = await import('./answers');
@@ -305,6 +333,12 @@ describe('몇 번째 확인 문장', () => {
     expect(ko.countUpWord).toBe('하나, 둘');
     const en = sceneVars({ ...scene, position: 4 } as never, String, (k) => translate('en', k));
     expect(en.countUpWord).toBe('one, two, three, four');
+    // 뒤에서 셀 때는 문장도 뒤에서
+    const back = { ...scene, from: 'back' };
+    const say = (locale: 'ko' | 'en', part: string) => translate(locale, `lessons.ordinal1.${part}`, sceneVars(back as never, String, (k) => translate(locale, k)));
+    expect(say('ko', 'apply')).toBe('이 줄에서 뒤에서 2번째는 누구일까요?');
+    expect(say('ko', 'hint1')).toBe('맨 뒤부터 봐요. 맨 뒤가 1번째예요.');
+    expect(say('en', 'apply')).toBe('Who is number 2 from the back of this line?');
   });
 });
 

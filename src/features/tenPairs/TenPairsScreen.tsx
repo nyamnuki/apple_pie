@@ -104,7 +104,7 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
 
   // 단계 2: 처음에는 상자를 가리고 머릿속으로. 한 번 틀리면 상자가 도와준다
   const covered = boxHidden(stage) && first !== null && !result;
-  // 단계 3: 점 하나가 10. 100을 말하는 안내는 녹음이 없어서 기기 음성이 읽는다
+  // 단계 3: 점 하나가 10. 100을 말하는 안내는 문장마다 녹음을 찾아 읽는다
   const unit = unitOf(stage);
   const tens = unit > 1;
   const askKey = tens ? 'tenPairs.empty100' : boxHidden(stage) ? 'tenPairs.think' : 'tenPairs.empty';

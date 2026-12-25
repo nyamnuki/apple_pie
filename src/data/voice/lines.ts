@@ -11,6 +11,7 @@ import { withoutPrefix } from '../../features/math/equation';
 import { countWord } from '../../services/speech/speech';
 import { lineKey } from '../../services/speech/clips';
 import { PLATE_MAX } from '../map/route';
+import { bonusLines } from './bonusLines';
 import { SKILL_GROUPS } from '../../features/settings/skills';
 import type { Locale } from '../../i18n/types';
 import type { LessonTextPart, MathScene } from '../../types/math';
@@ -87,6 +88,8 @@ export function voiceLines(locale: Locale): string[] {
   for (const key of ['fillBaskets.title', 'fillBaskets.intro', 'fillBaskets.ask', 'fillBaskets.askShare', 'fillBaskets.groups', 'fillBaskets.size', 'fillBaskets.hint', 'fillBaskets.hintShare', 'fillBaskets.same', 'fillBaskets.meaning', 'fillBaskets.done', 'fillBaskets.moreNext']) add(t(key));
   // 별 걸기: 말하는 친구의 말 (수는 화면에만)
   for (const key of ['starLine.title', 'starLine.intro', 'starLine.ask', 'starLine.exact', 'starLine.near', 'starLine.moreRight', 'starLine.moreLeft', 'starLine.here', 'starLine.done', 'starLine.moreNext']) add(t(key));
+  // 나머지 보너스 놀이 (bonusLines.ts)
+  for (const line of bonusLines(locale, t)) add(line);
   // 내 방 작은 단추의 이름 듣기 (골고루 바구니는 위에)
   add(t('daily.title'));
   // 성장 스티커 지도: 칸을 누르면 읽는 문장
