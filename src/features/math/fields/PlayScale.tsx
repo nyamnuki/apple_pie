@@ -32,6 +32,8 @@ export default function PlayScale({ pieces, shrink = false, children }: { pieces
   const [scale, setScale] = useState(1);
   const [tight, setTight] = useState(false);
   const squeezed = useRef(false);
+  const again = useRef<() => void>(() => {});
+  const redraws = useRef(0);
   useLayoutEffect(() => {
     const el = rootRef.current?.parentElement;
     if (!el) return;
@@ -43,12 +45,11 @@ export default function PlayScale({ pieces, shrink = false, children }: { pieces
       const next = boardScale(el.clientWidth - padX, el.clientHeight - padY, pieces);
       const roomH = el.clientHeight - padY;
       const content = contentRef.current;
-      const roomW = el.clientWidth - padX;
       // 장면을 by 배로 줄이는 대신 그만큼 넓게 펼쳤을 때의 높이 (1이면 놀이판 너비 그대로). 잰 뒤에는 되돌려 놓는다
       const heightAt = (by: number) => {
         if (!content) return 0;
         const before = content.style.width;
-        content.style.width = `${roomW / by}px`;
+        content.style.width = by === 1 ? '' : `${100 / by}%`; // 그릴 때와 똑같이: px 로 재면 반올림 1px 차이로 한 줄에 놓이는 수가 달라진다
         const height = content.offsetHeight; // 줄이기(transform) 전의 높이라 줄여도 바뀌지 않는다
         content.style.width = before;
         return height;
@@ -65,12 +66,21 @@ export default function PlayScale({ pieces, shrink = false, children }: { pieces
       setFit((prev) => (prev.by === by && prev.height === height && prev.wide === wide ? prev : { by, height, wide }));
       setScale((prev) => (Math.abs(prev - next) < 0.02 ? prev : next));
     };
-    measure();
-    const ro = new ResizeObserver(measure);
+    const fresh = () => {
+      redraws.current = 0;
+      measure();
+    };
+    again.current = measure;
+    fresh();
+    const ro = new ResizeObserver(fresh);
     ro.observe(el);
     if (contentRef.current) ro.observe(contentRef.current);
     return () => ro.disconnect();
   }, [pieces, shrink]);
+  // 조이거나 줄여서 다시 그린 모습으로 바로 한 번 더 잰다: 크기 알림(ResizeObserver)만 기다리면 조이기 전에 잰 배율이 남을 때가 있다
+  useLayoutEffect(() => {
+    if (redraws.current++ < 6) again.current();
+  }, [tight, scale, fit]);
   return (
     <ScaleContext.Provider value={scale}>
       <TightContext.Provider value={tight}>

@@ -17,8 +17,12 @@ const measure = (page: Page) =>
     const el = document.querySelector('[data-play-board]')!;
     const sec = el.getBoundingClientRect();
     const under = Math.round(Math.max(el.scrollHeight - el.clientHeight, el.querySelector('[data-scene]')!.getBoundingClientRect().bottom - sec.bottom));
-    // 줄인 뒤 가장 작은 물건 그림의 너비 (단추 그림은 빼고, 10개를 한 덩어리로 읽는 10 상자는 상자째로)
-    const icons = [...el.querySelectorAll('[data-scene] img, [data-scene] svg:not([data-icon])')].map((e) => (e.closest('[data-ten-box]') ? e.closest('[data-ten-box]')!.getBoundingClientRect().height : e.getBoundingClientRect().width)).filter((w) => w > 0);
+    // 줄인 뒤 가장 작은 물건 그림의 긴 쪽 (단추 그림은 빼고, 10개를 한 덩어리로 읽는 10 상자와 10묶음은 상자째로)
+    const icons = [...el.querySelectorAll('[data-scene] img, [data-scene] svg:not([data-icon])')].map((e) => {
+      const box = e.closest('[data-ten-box], [data-ten-group]');
+      const r = (box ?? e).getBoundingClientRect();
+      return box ? r.height : Math.max(r.width, r.height);
+    }).filter((w) => w > 0);
     const icon = Math.round(Math.min(...icons, 99));
     return { under, icon, board: Math.round(sec.height), shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '' };
   });

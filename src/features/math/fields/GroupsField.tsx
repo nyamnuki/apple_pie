@@ -29,11 +29,13 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
 
   // 낮은 놀이판의 5묶음은 촘촘하게 (누르는 단계는 빼고): 주사위 눈을 바짝 붙이고, 따로 있는 것도 묶음만 한 칸에 두 줄로 모은다.
   // 묶음이 일곱 개만 돼도 두 줄이라, 넉넉하게 그리면 줄어든 그림이 세기 어려울 만큼 작아졌다
+  // 2묶음이 아주 많을 때도 (어려운 단계의 40묶음): 테두리와 틈을 줄여 한 줄에 더 놓는다
+  const slim = scene.size === 2 && scene.groups > 15 && tight && mode !== 'interactive';
   const dense = five && tight && mode !== 'interactive';
 
   return (
     <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
-      <div className={`flex max-w-full flex-wrap items-center justify-center ${tight ? 'gap-2' : 'gap-3'}`}>
+      <div className={`flex max-w-full flex-wrap items-center justify-center ${slim ? 'gap-1.5' : tight ? 'gap-2' : 'gap-3'}`}>
         {range(scene.groups).map((g) => {
           const n = picked.indexOf(g);
           const body = (
@@ -48,9 +50,9 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
                   )}
                 </span>
               ) : (
-                <span className={`grid gap-0.5 ${ten ? 'grid-cols-5' : 'grid-cols-2'}`}>
+                <span className={`grid gap-0.5 ${ten ? 'grid-cols-5' : 'grid-cols-2'}`} data-ten-group={ten ? '' : undefined}>
                   {range(scene.size).map((k) => (
-                    <AssetIcon key={k} path={assetPath} emoji={emoji} size={scaledPx(ten ? 22 : 34, scale)} />
+                    <AssetIcon key={k} path={assetPath} emoji={emoji} size={slim ? 28 : scaledPx(ten ? 22 : 34, scale)} />
                   ))}
                 </span>
               )}
@@ -61,7 +63,7 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
               )}
             </>
           );
-          const frame = `relative flex items-center justify-center ${dense ? 'rounded-xl border-2 p-px' : `min-h-14 min-w-14 rounded-2xl border-4 ${tight ? 'p-0.5' : 'p-1.5'}`} ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
+          const frame = `relative flex items-center justify-center ${dense || slim ? 'rounded-xl border-2 p-px' : `min-h-14 min-w-14 rounded-2xl border-4 ${tight ? 'p-0.5' : 'p-1.5'}`} ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
           return mode === 'interactive' && n < 0 ? (
             <button
               key={g}
