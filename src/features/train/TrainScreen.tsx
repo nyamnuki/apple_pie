@@ -216,7 +216,7 @@ function Choosing({ round, fresh, index, total, onBack, onNext }: { round: Train
               {round.picks.map((n) => {
                 const off = wrong.includes(n);
                 return (
-                  <button key={n} type="button" data-train-pick={n} aria-label={num(n)} disabled={off} onClick={() => pick(n)} className={`flex min-h-[64px] min-w-0 items-center justify-center rounded-2xl bg-cream py-3 text-3xl font-bold leading-tight shadow-pop active:translate-y-1 active:shadow-pop-sm ${off ? 'opacity-40 shadow-none line-through' : ''}`}>
+                  <button key={n} type="button" data-train-pick={n} aria-label={num(n)} disabled={off} onClick={() => pick(n)} className={`flex min-h-[64px] min-w-0 items-center justify-center rounded-2xl bg-cream py-3 text-[min(1.875rem,9vw)] font-bold leading-tight shadow-pop active:translate-y-1 active:shadow-pop-sm ${off ? 'opacity-40 shadow-none line-through' : ''}`}>
                     {num(n)}
                   </button>
                 );

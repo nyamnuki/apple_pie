@@ -63,3 +63,21 @@ test('힌트를 누르면 1cm씩 뛴 자국과 번호가 나온다', async ({ pa
   await expect(page.getByText(ko.ruler.hint)).toBeVisible();
   await expect(page.locator('[data-ruler-hop]')).toHaveCount(r.len);
 });
+
+test('아주 큰 글씨에서도 두 자리 보기의 cm 가 잘리지 않는다', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+  // 지난번에 못 맞힌 문제로 두 자리 보기가 있는 것을 남겨 둔다 (bonus/missed.ts): 다섯 판 가운데 한 번은 나온다
+  await context.addInitScript(() => localStorage.setItem('mathTown.bonusMissed', JSON.stringify({ ruler: { stage: 0, list: [{ thing: 'pencil', start: 0, len: 10, other: 0, picks: [9, 10, 11, 12] }] } })));
+  await openBonus(page, at(0), { textSize: 'xlarge' });
+  let seen = 0;
+  for (let i = 0; i < 5; i++) {
+    const r = await now(page);
+    if (r.picks.some((n) => n >= 10)) seen++;
+    const cut = await page.locator('[data-ruler-pick]').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.getAttribute('aria-label')));
+    expect(cut).toEqual([]);
+    await pick(page, answer(r)).click();
+    await page.getByRole('button', { name: i === 4 ? '끝내기' : '다음', exact: true }).click();
+  }
+  expect(seen).toBeGreaterThan(0);
+});

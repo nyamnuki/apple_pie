@@ -242,9 +242,9 @@ function Reading({ round, fresh, index, total, onBack, onNext }: { round: RulerR
               {round.picks.map((n) => {
                 const off = wrong.includes(n);
                 return (
-                  <button key={n} type="button" data-ruler-pick={n} aria-label={`${num(n)}cm`} disabled={off} onClick={() => pick(n)} className={`flex min-h-[64px] min-w-0 items-baseline justify-center gap-0.5 self-stretch rounded-2xl bg-cream py-3 text-3xl font-bold leading-tight shadow-pop active:translate-y-1 active:shadow-pop-sm ${off ? 'opacity-40 shadow-none line-through' : ''}`}>
+                  <button key={n} type="button" data-ruler-pick={n} aria-label={`${num(n)}cm`} disabled={off} onClick={() => pick(n)} className={`flex min-h-[64px] min-w-0 items-baseline justify-center gap-0.5 self-stretch rounded-2xl bg-cream py-3 text-[min(1.875rem,8vw)] font-bold leading-tight shadow-pop active:translate-y-1 active:shadow-pop-sm ${off ? 'opacity-40 shadow-none line-through' : ''}`}>
                     {num(n)}
-                    <span className="text-base">cm</span>
+                    <span className="text-[min(1rem,4.2vw)]">cm</span>
                   </button>
                 );
               })}
