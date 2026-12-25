@@ -148,7 +148,7 @@ function Question({
         </PlayBoard>
         <div className="min-w-0 [grid-area:controls]">
           {attempt.solved ? (
-            <BigButton size="lg" className="w-full" onClick={() => onNext(!attempt.assisted && missCount(attempt) === 0)}>
+            <BigButton size="lg" className="w-full [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" onClick={() => onNext(!attempt.assisted && missCount(attempt) === 0)}>
               {index + 1 >= total ? t('check.finish') : t('math.next')}
             </BigButton>
           ) : (

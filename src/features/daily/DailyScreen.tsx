@@ -118,10 +118,10 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
         </PlayBoard>
         <div className="min-w-0 [grid-area:controls]">
         {solved ? (
-          <div className="flex flex-col items-center gap-3">
-            {/* 오늘의 도장 */}
-            <div role="status" className="flex animate-pop items-center gap-3 rounded-3xl bg-apricot/70 px-5 py-3">
-              <span className="flex h-14 w-14 rotate-[-8deg] items-center justify-center rounded-full border-4 border-wood text-wood">
+          <div className="flex flex-col items-center gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-1.5">
+            {/* 오늘의 도장. 낮은 세로 화면(주소창이 있는 아이폰 사파리)에서는 돌아가는 단추가 화면 밖으로 밀리지 않게 낮춘다 */}
+            <div role="status" className="flex animate-pop items-center gap-3 rounded-3xl bg-apricot/70 px-5 py-3 [@media(min-height:501px)_and_(max-height:700px)]:py-1.5">
+              <span className="flex h-14 w-14 rotate-[-8deg] items-center justify-center rounded-full border-4 border-wood text-wood [@media(min-height:501px)_and_(max-height:700px)]:h-10 [@media(min-height:501px)_and_(max-height:700px)]:w-10">
                 <Check size={30} strokeWidth={3} aria-hidden />
               </span>
               <span className="text-xl font-bold">
@@ -134,12 +134,12 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
                 <ResourceChip id="goldenAcorn" amount={1} prefix="+" size="lg" withName />
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-2">
-                <p className="text-lg font-semibold">{t('daily.nextGolden', { n: formatNumber(STAMPS_PER_GOLDEN - (game.dailyDone.length % STAMPS_PER_GOLDEN)) })}</p>
+              <div className="flex flex-col items-center gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-1">
+                <p className="text-center text-lg font-semibold [@media(min-height:501px)_and_(max-height:700px)]:text-base">{t('daily.nextGolden', { n: formatNumber(STAMPS_PER_GOLDEN - (game.dailyDone.length % STAMPS_PER_GOLDEN)) })}</p>
                 <StampCard filled={game.dailyDone.length % STAMPS_PER_GOLDEN} />
               </div>
             )}
-            <BigButton size="lg" className="w-full" onClick={onBack}>
+            <BigButton size="lg" className="w-full [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" onClick={onBack}>
               {t('daily.back')}
             </BigButton>
           </div>

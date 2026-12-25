@@ -143,7 +143,7 @@ function Question({ lesson, index, total, onBack, onNext }: { lesson: MathLesson
         </PlayBoard>
         <div className="min-w-0 [grid-area:controls]">
           {attempt.solved ? (
-            <BigButton size="lg" className="w-full" onClick={onNext}>
+            <BigButton size="lg" className="w-full [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" onClick={onNext}>
               {index + 1 >= total ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (

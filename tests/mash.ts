@@ -3,11 +3,12 @@ import type { Page } from '@playwright/test';
 // 보이는 단추를 마구 누른다. 늘 같은 순서로 (실패하면 다시 해 볼 수 있게).
 // field: 놀이판. 주면, 놀이판이 있는 화면마다 단추가 화면 밖으로 나가거나 작아지지 않는지도 본다 (tight).
 // outside: 놀이판 안의 단추는 보지 않는다 (수업의 놀이판은 안에서 따로 밀어 볼 수 있다)
+// stop: 이 이름의 단추가 나오면 거기까지
 // stuck: STUCK_MS 동안 누를 단추가 하나도 나오지 않았는지 (시범을 보는 동안에는 잠깐 없을 수 있다)
 export const STUCK_MS = 25_000;
-export const mash = (page: Page, opts: { presses: number; ms: number; leave: string[]; field?: string; outside?: boolean }) =>
+export const mash = (page: Page, opts: { presses: number; ms: number; leave: string[]; field?: string; outside?: boolean; stop?: string }) =>
   page.evaluate(
-    async ({ presses, ms, leave, field, outside, stuckMs }) => {
+    async ({ presses, ms, leave, field, outside, stop, stuckMs }) => {
       let s = 20261225;
       const rand = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
       const wait = (t: number) => new Promise((r) => setTimeout(r, t));
@@ -47,6 +48,7 @@ export const mash = (page: Page, opts: { presses: number; ms: number; leave: str
           continue;
         }
         last = performance.now();
+        if (stop && list.some((b) => b.innerText.trim() === stop)) break;
         list[Math.floor(rand() * list.length)].click();
         n += 1;
         await wait(25);
