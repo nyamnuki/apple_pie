@@ -25,6 +25,12 @@ describe('기기 음성으로 읽을 글', () => {
     expect(deviceText('130원을 만들어요. 100개, 2/3, + 표시가 있는 곳', 'ko')).toBe('130원을 만들어요. 100개, 2/3, + 표시가 있는 곳');
   });
 
+  it('cm는 센티미터로', () => {
+    expect(deviceText('연필의 길이는 몇 cm일까요?', 'ko')).toBe('연필의 길이는 몇 센티미터일까요?');
+    expect(deviceText('4cm예요. 1cm가 4번이에요.', 'ko')).toBe('4 센티미터예요. 1 센티미터가 네 번이에요.');
+    expect(deviceText('How many cm longer?', 'en')).toBe('How many centimeters longer?');
+  });
+
   it('묻는 말의 물음표는 건드리지 않는다', () => {
     expect(deviceText('어느 쪽일까요? 3 + 2', 'ko')).toBe('어느 쪽일까요? 3 더하기 2');
   });

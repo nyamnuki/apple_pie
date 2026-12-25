@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { BLOCKS, BONUS_OF, BUTTERFLY, PIE, PIECE, TABLE, COINS, COVER, CUBES, DOTS, DUCK_WALK, FROG, GRAPH, HEAR_NUMBER, SET_CLOCK, SIZES, SOLIDS, STORY, TRACE, bonusesIn, bonusFromBackup, bonusPlayed, bonusStage, bonusStages, clearBonus, freshBonusRegions, restoreBonus } from './bonus';
+import { BLOCKS, BONUS_OF, BUTTERFLY, RULER, PIE, PIECE, TABLE, COINS, COVER, CUBES, DOTS, DUCK_WALK, FROG, GRAPH, HEAR_NUMBER, SET_CLOCK, SIZES, SOLIDS, STORY, TRACE, bonusesIn, bonusFromBackup, bonusPlayed, bonusStage, bonusStages, clearBonus, freshBonusRegions, restoreBonus } from './bonus';
 import { QUICK_KEY, writeStage as writeQuick } from '../quick/quick';
 import { TEN_PAIRS_KEY, writeStage as writeTen } from '../tenPairs/tenPairs';
 import { NUMBER_BOARD_KEY, writeStage as writeBoard } from '../numberBoard/numberBoard';
@@ -27,6 +27,7 @@ import { SIZES_KEY, writeStage as writeSizes } from '../sizes/sizes';
 import { BLOCKS_KEY, writeStage as writeBlocks } from '../blocks/blocks';
 import { CUBES_KEY, writeStage as writeCubes } from '../cubes/cubes';
 import { DUCK_WALK_KEY, writeStage as writeDuckWalk } from '../duckWalk/duckWalk';
+import { RULER_KEY, writeStage as writeRuler } from '../ruler/ruler';
 import { PIE_KEY, writeStage as writePie } from '../pie/pie';
 import { PIECE_KEY, writeStage as writePiece } from '../piece/piece';
 import { TABLE_KEY, writeStage as writeTable } from '../table/table';
@@ -66,7 +67,8 @@ describe('보너스 놀이', () => {
     expect(TABLE.key).toBe(TABLE_KEY);
     expect(PIECE.key).toBe(PIECE_KEY);
     expect(PIE.key).toBe(PIE_KEY);
-    expect(REGIONS.map((r) => bonusesIn(r.id).length)).toEqual([4, 4, 4, 3, 3, 4, 3]); // 도토리 마을에는 '숫자 따라 그리기'와 '데굴데굴 모양', 달빛 숲에는 '바구니 속 도토리'와 '나비 날개 똑같이', 수정 동굴에는 '동전으로 딱 맞게', 햇살 들판에는 '개구리 입은 어느 쪽?'과 '블록 더미 세기', 무지개 호수에는 '시계 맞추기'와 '아기 오리 길 찾기', 사과 과수원에는 '과수원 그래프'와 '번호 사과 따기', 바람 언덕에는 '점 이어 그림 그리기'와 '이야기 셈'이 더 있다
+    expect(RULER.key).toBe(RULER_KEY);
+    expect(REGIONS.map((r) => bonusesIn(r.id).length)).toEqual([4, 4, 4, 3, 4, 4, 3]); // 도토리 마을에는 '숫자 따라 그리기'와 '데굴데굴 모양', 달빛 숲에는 '바구니 속 도토리'와 '나비 날개 똑같이', 수정 동굴에는 '동전으로 딱 맞게', 햇살 들판에는 '개구리 입은 어느 쪽?'과 '블록 더미 세기', 무지개 호수에는 '시계 맞추기'와 '아기 오리 길 찾기', 사과 과수원에는 '과수원 그래프'와 '번호 사과 따기', 바람 언덕에는 '점 이어 그림 그리기'와 '이야기 셈'이 더 있다
   });
 
   it('어른 화면의 단계는 1부터, 안 해 봤거나 망가진 값은 없음', () => {
@@ -112,6 +114,7 @@ describe('보너스 놀이', () => {
     writeTable(1);
     writePiece(1);
     writePie(1);
+    writeRuler(1);
     expect(freshBonusRegions()).toEqual([]);
     clearBonus();
     expect(localStorage.getItem(TRACE_KEY)).toBeNull();
@@ -132,6 +135,7 @@ describe('보너스 놀이', () => {
     expect(localStorage.getItem(TABLE_KEY)).toBeNull();
     expect(localStorage.getItem(PIECE_KEY)).toBeNull();
     expect(localStorage.getItem(PIE_KEY)).toBeNull();
+    expect(localStorage.getItem(RULER_KEY)).toBeNull();
     expect(freshBonusRegions()).toHaveLength(7);
     expect(localStorage.getItem('mathTown.save')).toBe('keep');
   });

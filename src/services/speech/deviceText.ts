@@ -29,10 +29,11 @@ function korean(text: string): string {
     .replace(/(^|\s)\?(?=\s[=+×−-]\s)/g, '$1몇')
     .replace(/(\d|몇)\s([+×−-])\s(?=\d|몇)/g, (_m, a: string, s: string) => `${a} ${SIGN[s]} `)
     .replace(/(\d+|몇)\s=\s(?=\d|몇)/g, (_m, a: string) => `${a}${a === '몇' ? '은' : topic(a)} `)
+    .replace(/\s?cm/g, ' 센티미터')
     .replace(COUNTED, (_m, lead: string, n: string, unit: string) => lead + (unit === '번째' && n === '1' ? '첫 번째' : `${koCounting(Number(n))} ${unit}`))
     .replace(HOUR, (_m, lead: string, h: string) => `${lead}${koCounting(Number(h))} 시`);
 }
 
 export function deviceText(text: string, locale: Locale): string {
-  return locale === 'ko' ? korean(text) : spellNumbers(text.replace(/−/g, '-'));
+  return locale === 'ko' ? korean(text) : spellNumbers(text.replace(/−/g, '-').replace(/\bcm\b/g, 'centimeters'));
 }

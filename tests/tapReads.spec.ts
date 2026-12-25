@@ -18,6 +18,7 @@ const GAMES = [
   { id: 'cubes', region: /^햇살 들판/ },
   { id: 'solids', region: /^도토리 마을/ },
   { id: 'piece', region: /^수정 동굴/ },
+  { id: 'ruler', region: /^바람 언덕/ },
   { id: 'pie', region: /^무지개 호수/ },
   { id: 'table', region: /^도토리 마을/ },
   { id: 'butterfly', region: /^달빛 숲/ },

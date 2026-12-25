@@ -64,6 +64,7 @@ export type Area =
   | 'table'
   | 'piece'
   | 'pie'
+  | 'ruler'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -116,6 +117,7 @@ export const AREA_TONE: Record<Area, string> = {
   table: 'bg-apricot',
   piece: 'bg-sky',
   pie: 'bg-petal',
+  ruler: 'bg-sky',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -161,6 +163,7 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   table: (p) => <Puzzle {...p} />,
   piece: (p) => <Puzzle {...p} />,
   pie: (p) => <Puzzle {...p} />,
+  ruler: (p) => <Puzzle {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,
