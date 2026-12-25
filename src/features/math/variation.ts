@@ -187,7 +187,7 @@ function boostedHard(scene: MathScene, rng: Rng, boost: number): MathScene | nul
         if (ones === groups) ones = ones === 9 ? 8 : ones + 1;
         return { ...scene, groups, ones };
       }
-      if (scene.size === 5) return { ...scene, groups: pickRange([[12, 17], [14, 18], [16, 19]]) };
+      if (scene.size === 5) return { ...scene, groups: pickRange([[12, 17], [14, 18], [16, 19]]), ones: looseOnes(scene.ones, rng) };
       return { ...scene, groups: pickRange([[18, 30], [22, 36], [26, 44]]) };
     }
     case 'hops': {
@@ -204,9 +204,10 @@ function boostedHard(scene: MathScene, rng: Rng, boost: number): MathScene | nul
     case 'equalGroups':
     case 'times':
     case 'array': {
-      // 한 줄(또는 한 묶음)은 5까지, 줄·바구니 수만 도전 단계마다 조금 늘린다. 곱은 40까지
-      const groups = pickRange([[4, 6], [5, 7], [6, 8]]);
-      const size = pickRange([[3, 5], [4, 5], [5, 5]]);
+      // 한 줄(또는 한 묶음)은 5까지, 줄·바구니 수만 도전 단계마다 조금 늘린다. 곱은 40까지.
+      // 가장 높은 단계도 3·4·5씩이 섞이게: 5씩만 나오면 오히려 세기 쉽고 같은 세 문제가 되풀이된다
+      const size = pickRange([[3, 5], [4, 5], [3, 5]]);
+      const groups = t === 2 ? int(rng, size === 3 ? 7 : 6, 8) : pickRange([[4, 6], [5, 7]]);
       const [a, b] = fitProduct(groups, size, 40);
       return scene.kind === 'array' ? { ...scene, rows: a, cols: b } : { ...scene, groups: a, size: b };
     }
@@ -225,6 +226,9 @@ function boostedHard(scene: MathScene, rng: Rng, boost: number): MathScene | nul
       return null; // 시계·몇 번째·10 만들기·길이: 수 크기가 어려움의 핵심이 아니다
   }
 }
+
+// '5씩 뛰어 세기'에서 묶음 밖에 따로 있는 것: 2~4개 (늘 2개면 답의 끝자리가 늘 2 아니면 7이다). 따로 있는 것이 없는 장면은 그대로
+const looseOnes = (ones: number, rng: Rng) => (ones > 0 ? int(rng, 2, 4) : 0);
 
 // 천천히 단계(-1), 보통: 작은 수로. null 이면 보통과 같게 (시계·도장 사슬: 수 크기가 어려움의 핵심이 아니다)
 function gentleScene(scene: MathScene, rng: Rng): MathScene | null {
@@ -260,7 +264,7 @@ function gentleScene(scene: MathScene, rng: Rng): MathScene | null {
         if (ones === 3) ones = int(rng, 0, 1) ? 2 : 4;
         return { ...scene, groups: 3, ones };
       }
-      if (scene.size === 5) return { ...scene, groups: int(rng, 3, 5) };
+      if (scene.size === 5) return { ...scene, groups: int(rng, 3, 5), ones: looseOnes(scene.ones, rng) };
       return { ...scene, groups: int(rng, 4, 6) };
     case 'shapes': {
       const base = varyScene(scene, rng, 'normal');
@@ -402,8 +406,8 @@ export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', b
         if (ones === groups) ones = ones === 9 ? 8 : ones + 1;
         return { ...scene, groups, ones };
       }
-      // 5 묶음 (보통 20~40 / 어려움 50~80), 따로 있는 것은 원래대로 (문장이 그것을 말한다)
-      if (scene.size === 5) return { ...scene, groups: hard ? int(rng, 10, 16) : int(rng, 4, 8) };
+      // 5 묶음 (보통 20~40 / 어려움 50~80)
+      if (scene.size === 5) return { ...scene, groups: hard ? int(rng, 10, 16) : int(rng, 4, 8), ones: looseOnes(scene.ones, rng) };
       // 짝 (보통 20 / 어려움 50 을 넘지 않게), 혼자 있는 것은 원래대로 (문장이 그것을 말한다)
       return { ...scene, groups: int(rng, hard ? 14 : 6, Math.floor(((hard ? 50 : 20) - scene.ones) / 2)) };
     case 'shapes': {
@@ -484,14 +488,16 @@ function fitProduct(groups: number, size: number, cap: number): [number, number]
   return [a, size];
 }
 
-// 숫자 답의 선택지 4 개: 정답 + 아이가 실제로 하기 쉬운 실수
+// 숫자 답의 선택지 4 개: 정답 + 아이가 실제로 하기 쉬운 실수.
+// 정답보다 큰 것과 작은 것의 수를 판마다 바꾼다: 하기 쉬운 실수는 한쪽으로 몰려 있어서 (빠뜨리면 늘 작다)
+// 그대로 두면 세어 보지 않고 가장 큰 수만 골라도 맞는다
 export function numberChoices(scene: MathScene, rng: Rng): number[] {
   const answer = answerOf(scene) as number;
-  const near = [answer - 1, answer + 1, answer - 2, answer + 2];
+  const near = [answer - 1, answer + 1, answer - 2, answer + 2, answer - 3, answer + 3];
   let likely: number[] = [];
-  if (scene.kind === 'groups' && scene.size === 10) likely = [scene.ones * 10 + scene.groups, answer - 10, scene.groups * 10]; // 자리 바꾸기, 묶음 하나 덜 세기, 낱개 빼먹기
-  else if (scene.kind === 'groups' && scene.size === 5) likely = [scene.groups + scene.ones, answer - 5, scene.groups * 5]; // 묶음을 1 로 세기, 묶음 하나 덜 세기, 따로 있는 것 빼먹기
-  else if (scene.kind === 'groups') likely = [scene.groups * 2, scene.groups]; // 혼자인 것 빼먹기, 짝을 1 로 세기
+  if (scene.kind === 'groups' && scene.size === 10) likely = [scene.ones * 10 + scene.groups, answer - 10, answer + 10, scene.groups * 10]; // 자리 바꾸기, 묶음 하나 덜·더 세기, 낱개 빼먹기
+  else if (scene.kind === 'groups' && scene.size === 5) likely = [scene.groups + scene.ones, answer - 5, answer + 5, scene.groups * 5]; // 묶음을 1 로 세기, 묶음 하나 덜·더 세기, 따로 있는 것 빼먹기
+  else if (scene.kind === 'groups') likely = [scene.groups * 2, scene.groups, scene.groups * 2 + 2]; // 혼자인 것 빼먹기, 짝을 1 로 세기, 혼자인 것도 짝으로 세기
   else if (scene.kind === 'subtract') likely = shuffle(rng, [scene.remove, scene.start, scene.start + scene.remove]).slice(0, 2); // 빼는 수를 답하기, 처음 수 그대로, 더해 버리기 중 둘 (하나는 가까운 수: 세다 틀린 실수)
   else if (scene.kind === 'count') likely = [answer - 1, answer + 1]; // 하나 빠뜨리기, 하나를 두 번 세기
   else if (scene.kind === 'add') likely = [answer - 10 > 0 ? answer - 10 : answer + 3];
@@ -501,10 +507,13 @@ export function numberChoices(scene: MathScene, rng: Rng): number[] {
   else if (scene.kind === 'double') likely = [scene.n, scene.n + 1]; // 한쪽만 세기, 하나만 더하기
   else if (scene.kind === 'makeTen') likely = [scene.have, 10 + scene.have]; // 있는 수를 답하기, 10 에 더하기
   else if (scene.kind === 'difference') likely = [scene.b, scene.a, scene.a + scene.b]; // 적은 쪽·많은 쪽 수, 둘을 더하기
-  else if (scene.kind === 'equalGroups' || scene.kind === 'times') likely = [scene.groups, scene.size, scene.groups + scene.size, answer - scene.size]; // 바구니만 세기, 한 바구니, 더하기, 바구니 하나 빼먹기
-  else if (scene.kind === 'array') likely = [scene.rows, scene.cols, scene.rows + scene.cols, answer - scene.cols]; // 줄 수, 한 줄, 더하기, 한 줄 빼먹기
+  else if (scene.kind === 'equalGroups' || scene.kind === 'times') likely = [scene.groups, scene.size, scene.groups + scene.size, answer - scene.size, answer + scene.size]; // 바구니만 세기, 한 바구니, 더하기, 바구니 하나 빼먹기·두 번 세기
+  else if (scene.kind === 'array') likely = [scene.rows, scene.cols, scene.rows + scene.cols, answer - scene.cols, answer + scene.cols]; // 줄 수, 한 줄, 더하기, 한 줄 빼먹기·두 번 세기
   const pool = [...new Set([...shuffle(rng, likely), ...shuffle(rng, near)])].filter((n) => n > 0 && n !== answer);
-  return [answer, ...pool.slice(0, 3)].sort((x, y) => x - y);
+  const above = pool.filter((n) => n > answer);
+  const below = pool.filter((n) => n < answer);
+  const wantAbove = Math.max(3 - below.length, Math.min(above.length, pick(rng, [0, 1, 1, 2, 2, 3])));
+  return [answer, ...above.slice(0, wantAbove), ...below.slice(0, 3 - wantAbove)].sort((x, y) => x - y);
 }
 
 // 시계 선택지: 정답 + 한 시간 차이 + (30분이면 정각, 정각이면 30분) + 짧은바늘·긴바늘을 바꿔 읽은 실수

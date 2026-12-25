@@ -375,6 +375,51 @@ describe('도전 단계가 바뀌어도 같은 문제는 다시 나오지 않는
     });
 });
 
+describe('선택지의 크기 순서로는 답을 맞힐 수 없다', () => {
+  // 세지 않고 '가장 큰 수'나 '가장 작은 수'만 고르는 아이가 계속 맞히지 않게
+  for (const lesson of LESSONS.filter((l) => typeof answerOf(l.apply) === 'number' && l.apply.kind !== 'chain'))
+    it(`${lesson.id}: 정답이 한 자리에 몰리지 않는다`, () => {
+      for (const part of ['predict', 'apply'] as const) {
+        const rank = [0, 0, 0, 0];
+        let n = 0;
+        for (const level of ['normal', 'hard'] as const)
+          for (const boost of [0, 2])
+            for (let p = 1; p <= 80; p++) {
+              const v = lessonForPlay(lesson, p, level, boost);
+              const choices = (part === 'predict' ? v.predictChoices : v.applyChoices) as number[];
+              expect(choices).toHaveLength(4);
+              expect(choices).toEqual([...choices].sort((a, b) => a - b));
+              rank[choices.indexOf(answerOf(v[part]) as number)] += 1;
+              n += 1;
+            }
+        expect(Math.max(...rank) / n, `${part} ${rank}`).toBeLessThan(0.55);
+      }
+    });
+});
+
+describe('높은 도전 단계도 여러 가지 문제가 나온다', () => {
+  const scenes = (id: string, level: 'normal' | 'hard', boost: number) => Array.from({ length: 80 }, (_, p) => lessonForPlay(LESSONS.find((l) => l.id === id)!, p + 1, level, boost));
+  it('묶음·줄·곱하기: 가장 높은 단계에서 3·4·5씩이 모두 나오고 모두 20 을 넘는다', () => {
+    for (const id of ['equalGroups1', 'array1', 'times1']) {
+      const seen = scenes(id, 'hard', 3).map(({ apply: s }) => (s.kind === 'array' ? [s.rows, s.cols] : s.kind === 'equalGroups' || s.kind === 'times' ? [s.groups, s.size] : [0, 0]));
+      expect(new Set(seen.map(([, size]) => size)), id).toEqual(new Set([3, 4, 5]));
+      expect(new Set(seen.map(String)).size, id).toBeGreaterThanOrEqual(7);
+      for (const [a, b] of seen) {
+        expect(a * b, id).toBeGreaterThan(20);
+        expect(a * b, id).toBeLessThanOrEqual(40);
+      }
+    }
+  });
+  it('5씩 뛰어 세기: 따로 있는 것이 2·3·4개로 바뀌고, 예상하기에는 없다', () => {
+    for (const level of ['normal', 'hard'] as const)
+      for (const boost of [-1, 0, 3]) {
+        const plays = scenes('skipCount5', level, boost);
+        expect(new Set(plays.map((v) => (v.apply as { ones: number }).ones))).toEqual(new Set([2, 3, 4]));
+        expect(new Set(plays.map((v) => (v.predict as { ones: number }).ones))).toEqual(new Set([0]));
+      }
+  });
+});
+
 describe('도장 사슬은 판마다 상자 수가 바뀐다', () => {
   const chain = LESSONS.find((l) => l.id === 'chain1')!;
   it('여섯 → 다섯 → 여섯 상자, 세 장면이 같은 사슬이고 답과 선택지가 맞는다', () => {

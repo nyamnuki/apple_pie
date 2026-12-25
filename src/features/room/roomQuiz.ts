@@ -41,9 +41,10 @@ function countedFor(kind: QuizKind, layout: RoomLayout): string[] {
   }
 }
 
-// 선택지 4 개: 정답 둘레의 수 (0 보다 작으면 위쪽으로)
+// 선택지 4 개: 정답 둘레의 이어진 수 (0 보다 작으면 위쪽으로).
+// 정답의 자리는 수마다 다르게 (앞쪽 두 자리에만 있으면 세지 않고도 짐작한다). 같은 방에서는 같은 선택지가 나온다
 export function quizChoices(answer: number): number[] {
-  const start = Math.max(1, Math.min(answer - 1, answer - (answer % 2)));
+  const start = Math.max(1, answer - [1, 3, 0, 2][answer % 4]);
   return [start, start + 1, start + 2, start + 3];
 }
 

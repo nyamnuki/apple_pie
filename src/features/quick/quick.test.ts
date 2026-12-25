@@ -62,6 +62,15 @@ describe('반짝 세기 판 만들기', () => {
   });
 });
 
+describe('반짝 세기 보기의 순서', () => {
+  it('정답이 처음·가운데·끝에 고르게 온다', () => {
+    const rand = seeded(7);
+    const at = [0, 0, 0];
+    for (let i = 0; i < 600; i++) at[quickChoices(6, rand).indexOf(6)] += 1;
+    expect(Math.max(...at)).toBeLessThan(600 * 0.45);
+  });
+});
+
 describe('반짝 세기 단계', () => {
   it('5판 모두 한 번에 맞히면 오르고, 2판 이하면 내려가며, 0~2 를 넘지 않는다', () => {
     expect(nextStage(0, 5)).toBe(1);
