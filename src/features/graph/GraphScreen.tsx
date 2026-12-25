@@ -169,6 +169,7 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
     setBuilt(built.map((b, i) => (i === kind ? b - 1 : b)));
     setAdded(added.slice(0, -1));
   };
+  // 줄마다 하나씩은 있으므로, 빈 줄이 있으면 아직 확인하지 않는다 (틀려서 비운 줄도 다시 채운 뒤에)
   const check = () => {
     const off = wrongColumns(built, round);
     if (off.length === 0) {
@@ -274,7 +275,7 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
                 <BigButton variant="soft" className={`!w-[56px] shrink-0 !px-0 !py-0 ${LOW}`} aria-label={t('graph.a11y.undo')} data-graph-undo="" disabled={added.length === 0} onClick={undo}>
                   <RotateCcw size={26} aria-hidden />
                 </BigButton>
-                <BigButton variant="apricot" className={`min-w-0 flex-1 ${LOW}`} data-graph-check="" disabled={built.every((n) => n === 0)} onClick={check}>
+                <BigButton variant="apricot" className={`min-w-0 flex-1 ${LOW}`} data-graph-check="" disabled={built.some((n) => n === 0)} onClick={check}>
                   {t('graph.check')}
                 </BigButton>
               </div>

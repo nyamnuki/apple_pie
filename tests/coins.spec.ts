@@ -72,7 +72,7 @@ test('모자라거나 많으면 알려 주고 합을 보여 주며, 두 번 틀�
   await openCoins(page);
   await expect(page.locator('[data-coins-total]')).toHaveCount(0);
   await put(page, [10]);
-  await check(page);
+  await page.locator('[data-coins-check]').dblclick(); // 연달아 눌러도 한 번 틀린 것
   await expect(page.getByText(en.coins.under)).toBeVisible();
   await expect(page.locator('[data-coins-total]')).toHaveAttribute('data-coins-total', '10');
   // 뺀 동전은 합에서도 빠진다

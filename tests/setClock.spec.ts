@@ -107,10 +107,12 @@ test('틀린 바늘을 알려 주고, 두 번 틀리면 바늘을 맞춰 보여 
   await expect(page.locator('[data-clock-mark]')).toHaveCount(12);
   const want = await read(page, 'data-clock-want');
   await press(page, 'hour+', want.hour % 12);
-  await check(page); // 몇 시는 맞고 몇 분이 틀렸다
+  await page.locator('[data-clock-check]').dblclick(); // 몇 시는 맞고 몇 분이 틀렸다. 연달아 눌러도 한 번 틀린 것
   await expect(page.getByText(en.setClock.minuteAgain)).toBeVisible();
   await expect(page.locator('[data-clock-look="minute"]')).toHaveCount(1);
   await expect(face(page)).toHaveAttribute('data-clock-state', 'open');
+  await expect(page.locator('[data-clock-check]')).toBeDisabled();
+  await press(page, want.minute === 5 ? 'minute-' : 'minute+', 1);
   await check(page);
   await expect(face(page)).toHaveAttribute('data-clock-state', 'together');
   expect(await read(page, 'data-clock-now')).toEqual(want);

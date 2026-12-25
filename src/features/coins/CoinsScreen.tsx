@@ -136,6 +136,7 @@ function Purse({ round, stage, index, onBack, onNext }: { round: CoinRound; stag
     setCoins(coins.slice(0, -1));
     setSaid(null);
   };
+  // 틀린 뒤에는 고치기 전까지 누를 수 없다: 연달아 두 번 눌러도 한 번 틀린 것
   const check = () => {
     const v = judge(coins, round.price);
     if (v === 'right') {
@@ -210,7 +211,7 @@ function Purse({ round, stage, index, onBack, onNext }: { round: CoinRound; stag
                 <BigButton variant="soft" className="min-w-0 flex-1 !px-2 !text-[min(1.25rem,5.4vw,24px)] [@media(max-height:700px)]:!min-h-[52px] [@media(max-height:335px)]:!min-h-[48px]" data-coin-back="" disabled={coins.length === 0} onClick={takeBack}>
                   {t('coins.takeBack')}
                 </BigButton>
-                <BigButton variant="apricot" className="min-w-0 flex-1 !px-2 !text-[min(1.25rem,5.4vw,24px)] [@media(max-height:700px)]:!min-h-[52px] [@media(max-height:335px)]:!min-h-[48px]" data-coins-check="" disabled={coins.length === 0} onClick={check}>
+                <BigButton variant="apricot" className="min-w-0 flex-1 !px-2 !text-[min(1.25rem,5.4vw,24px)] [@media(max-height:700px)]:!min-h-[52px] [@media(max-height:335px)]:!min-h-[48px]" data-coins-check="" disabled={coins.length === 0 || (said !== null && said !== 'full')} onClick={check}>
                   {t('coins.check')}
                 </BigButton>
               </div>

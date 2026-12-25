@@ -91,14 +91,17 @@ test('하나 빼기, 틀린 줄만 비우고 줄 세우기, 두 번 틀리면 �
   await page.locator('[data-graph-undo]').click();
   await expect(full(page, 0)).toHaveCount(1);
   await add(page, 0, counts[0] - 1);
-  // 나머지 줄은 비워 둔 채로 확인한다
-  await add(page, 1, counts[1] === 6 ? 5 : counts[1] + 1);
-  await page.locator('[data-graph-check]').click();
+  // 나머지 줄은 틀리게 채운다. 빈 줄이 있으면 아직 확인할 수 없다
+  const off = (n: number) => (n === 6 ? 5 : n + 1);
+  await expect(page.locator('[data-graph-check]')).toBeDisabled();
+  for (const kind of [1, 2, 3]) await add(page, kind, off(counts[kind]));
+  await page.locator('[data-graph-check]').dblclick(); // 연달아 눌러도 한 번 틀린 것
   await expect(page.getByText(en.graph.look)).toBeVisible();
   await expect(page.locator('[data-graph-look]')).toHaveCount(3);
   await expect(full(page, 0)).toHaveCount(counts[0]);
   await expect(full(page, 1)).toHaveCount(0);
   await expect(page.locator('[data-graph-pile="sorted"]')).toBeVisible();
+  for (const kind of [1, 2, 3]) await add(page, kind, off(counts[kind]));
   await page.locator('[data-graph-check]').click();
   await expect(board(page)).toHaveAttribute('data-graph-state', 'ask');
   for (const [kind, n] of counts.entries()) await expect(full(page, kind)).toHaveCount(n);
