@@ -3,12 +3,13 @@ import { startApp, seed, makeSave, goToRegion } from './helpers';
 import { ko } from '../src/i18n/locales/ko';
 
 // 처음 해 보는 덤 놀이의 보기: 글을 못 읽어도 알 수 있게 푸는 모습을 먼저 보여 준다
-const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2'];
+const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2', 'share1', 'double1'];
 const GAMES = [
   { id: 'cover', region: /^달빛 숲/, end: '[data-example] [data-cover-bond="5=3+2"]' },
   { id: 'coins', region: /^수정 동굴/, end: '[data-example] [data-coin]:nth-of-type(3)' },
   { id: 'frog', region: /^햇살 들판/, end: '[data-example] [data-frog-mouth="="]' },
   { id: 'set-clock', region: /^무지개 호수/, end: '[data-example] circle[fill="#B9CF8E"]' },
+  { id: 'graph', region: /^사과 과수원/, end: '[data-example] [data-graph-column="2"] [data-graph-cell="full"]' },
 ] as const;
 
 async function open(page: Page, game: (typeof GAMES)[number], textSize = 'normal') {
