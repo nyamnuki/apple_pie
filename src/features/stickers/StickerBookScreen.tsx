@@ -17,6 +17,7 @@ import StickerCloseUp from './StickerCloseUp';
 import GrowthMap from './GrowthMap';
 import GiftBar from './GiftBar';
 import { markStickersSeen, unseenStickers } from './newStickers';
+import BonusStamps from './BonusStamps';
 
 // 스티커 도감: 마을마다 6칸. 모은 스티커는 그림과 이름, 아직 없는 칸은 점선 테두리와 '?' (색만으로 구분하지 않음)
 export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
@@ -131,6 +132,7 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
                   );
                 })}
               </ul>
+              <BonusStamps region={region.id} />
             </section>
           );
         })}
