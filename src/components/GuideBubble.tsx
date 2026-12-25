@@ -31,6 +31,8 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted, textSize } = useSound();
   const summary = short || (inPlay && textSize === 'xlarge');
+  // 가장 낮은 세로 화면(아이폰 SE 의 사파리)의 긴 말: 글자를 한 단계 줄이고 스피커를 오른쪽 위로 올려, 글이 그 아래까지 넓게 흐르게
+  const long = !summary && !compact && text.length > 36;
   const speakable = useCanSpeak(locale);
 
   // 자동 읽기: 아이가 화면을 한 번 누른 뒤부터 (브라우저 규칙)
@@ -77,7 +79,8 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
         <Character id={speaker} expression={expression} size={summary ? 48 : compact ? 58 : 72} bob />
       </span>
       <div className={`storybook-card relative min-w-0 flex-1 rounded-3xl rounded-tl-none ${summary ? 'min-h-[48px]' : 'min-h-[3.5rem]'}`}>
-        <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`${summary ? 'pl-4' : 'pl-5'} font-semibold ${summary ? 'truncate py-2.5 text-xl' : compact ? 'py-3 text-lg leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:700px)]:text-base [@media(min-height:501px)_and_(max-height:700px)]:leading-snug' : 'py-4 text-xl leading-snug [@media(max-height:400px)]:py-2 [@media(max-height:400px)]:text-lg [@media(max-height:400px)]:leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2.5 [@media(min-height:501px)_and_(max-height:700px)]:text-lg [@media(min-height:501px)_and_(max-height:700px)]:leading-snug'} ${readable ? 'pr-16' : 'pr-12'}`}>
+        <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`${summary ? 'pl-4' : 'pl-5'} font-semibold ${summary ? 'truncate py-2.5 text-xl' : compact ? 'py-3 text-lg leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:700px)]:text-base [@media(min-height:501px)_and_(max-height:700px)]:leading-snug' : 'py-4 text-xl leading-snug [@media(max-height:400px)]:py-2 [@media(max-height:400px)]:text-lg [@media(max-height:400px)]:leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2.5 [@media(min-height:501px)_and_(max-height:700px)]:text-lg [@media(min-height:501px)_and_(max-height:700px)]:leading-snug'} ${readable ? 'pr-16' : 'pr-12'} ${long ? '[@media(min-height:501px)_and_(max-height:600px)]:!py-2 [@media(min-height:501px)_and_(max-height:600px)]:!pr-3 [@media(min-height:501px)_and_(max-height:600px)]:!text-base [@media(min-height:501px)_and_(max-height:600px)]:!leading-tight' : ''}`}>
+          {long && readable && <span aria-hidden="true" className="float-right hidden h-11 w-11 [@media(min-height:501px)_and_(max-height:600px)]:block" />}
           {text}
         </p>
         {readable && (
@@ -85,7 +88,7 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
             type="button"
             onClick={() => speak(onTap, locale)}
             aria-label={t('a11y.readAloud')}
-            className="absolute bottom-1.5 right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5"
+            className={`absolute bottom-1.5 right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5 ${long ? '[@media(min-height:501px)_and_(max-height:600px)]:bottom-auto [@media(min-height:501px)_and_(max-height:600px)]:top-1 [@media(min-height:501px)_and_(max-height:600px)]:right-1' : ''}`}
           >
             <Volume2 size={26} aria-hidden />
           </button>
