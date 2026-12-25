@@ -44,6 +44,7 @@ describe('시계 맞추기', () => {
     expect(turnMinute({ hour: 1, minute: 0 }, -15, true)).toEqual({ hour: 12, minute: 45 });
     expect(pointHand({ hour: 12, minute: 45 }, 'minute', 2, 15, true)).toEqual({ hour: 1, minute: 0 });
     expect(pointHand({ hour: 1, minute: 0 }, 'minute', 272, 15, true)).toEqual({ hour: 12, minute: 45 });
+    expect(pointHand({ hour: 2, minute: 30 }, 'minute', 0, 15, true)).toEqual({ hour: 3, minute: 0 });
     expect(pointHand({ hour: 1, minute: 0 }, 'minute', 95, 15, true)).toEqual({ hour: 1, minute: 15 });
   });
 

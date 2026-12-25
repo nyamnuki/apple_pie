@@ -63,9 +63,9 @@ export function pointHand(t: Time, hand: Hand, angle: number, step: number, link
     return { ...t, hour: n === 0 ? 12 : n };
   }
   const minute = (Math.round(angle / 6 / step) * step) % 60;
-  // 가까운 쪽으로 돌린 것으로 본다: 45분에서 0분으로 가면 12를 지난 것
+  // 가까운 쪽으로 돌린 것으로 본다: 45분에서 0분으로 가면 12를 지난 것. 딱 반 바퀴면 앞으로 (30분에서 12를 콕 누르면 30분 뒤)
   const d = minute - t.minute;
-  return linked ? turnMinute(t, Math.abs(d) > 30 ? d - Math.sign(d) * 60 : d, true) : { ...t, minute };
+  return linked ? turnMinute(t, d <= -30 ? d + 60 : d > 30 ? d - 60 : d, true) : { ...t, minute };
 }
 
 export type Verdict = 'right' | 'swap' | 'hour' | 'minute';
