@@ -11,6 +11,7 @@ import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
+import { isNewAsk } from '../bonus/newAsk';
 import Example, { useScenes } from '../bonus/Example';
 import { ArrowArt, WalkBoard } from './WalkArt';
 import { DIRS, DUCK_WALK_KEY, LONGEST, ROUNDS, answerPath, nextStage, readStage, roundValue, runsOf, walk, walkRounds, writeStage, type Dir, type Stop, type WalkRound } from './duckWalk';
@@ -91,7 +92,7 @@ export default function DuckWalkScreen({ onBack }: { onBack: () => void }) {
     );
   }
 
-  return <Walking key={`${game}-${index}`} round={rounds[index]} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
+  return <Walking key={`${game}-${index}`} round={rounds[index]} fresh={isNewAsk(rounds, index, (r) => r.apple >= 0)} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
 }
 
 // 놓은 화살표: 같은 쪽끼리 묶어 몇 칸인지 함께
@@ -126,7 +127,7 @@ function WalkExample({ onBack, onStart }: { onBack: () => void; onStart: () => v
   );
 }
 
-function Walking({ round, index, total, onBack, onNext }: { round: WalkRound; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
+function Walking({ round, fresh, index, total, onBack, onNext }: { round: WalkRound; fresh: boolean; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
   const { t, formatNumber: num } = useI18n();
   const { play } = useSound();
   const calm = useReduceMotion();
@@ -202,7 +203,7 @@ function Walking({ round, index, total, onBack, onNext }: { round: WalkRound; in
           {!done && !going && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done && !going} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={hinted} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done && !going} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={(hinted || fresh) && tries === 0 && !going} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div

@@ -9,6 +9,7 @@ import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
+import { isNewAsk } from '../bonus/newAsk';
 import Example, { useScenes } from '../bonus/Example';
 import { PIE_KEY, ROUNDS, pieRounds, nextStage, parts, readStage, roundValue, writeStage, type Pie, type PieRound } from './pie';
 
@@ -84,7 +85,7 @@ export default function PieScreen({ onBack }: { onBack: () => void }) {
     );
   }
 
-  return <Choosing key={`${game}-${index}`} round={rounds[index]} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
+  return <Choosing key={`${game}-${index}`} round={rounds[index]} fresh={isNewAsk(rounds, index, (r) => r.ask)} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
 }
 
 // 파이 그림. apart: 조각을 조금씩 벌려 크기를 견주게, line: 가운데를 지나는 줄 (반인지 보게)
@@ -163,7 +164,7 @@ function PieExample({ onBack, onStart }: { onBack: () => void; onStart: () => vo
   );
 }
 
-function Choosing({ round, index, total, onBack, onNext }: { round: PieRound; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
+function Choosing({ round, fresh, index, total, onBack, onNext }: { round: PieRound; fresh: boolean; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
   const { t, formatNumber: num } = useI18n();
   const { play } = useSound();
   const [wrong, setWrong] = useState<number[]>([]);
@@ -201,7 +202,7 @@ function Choosing({ round, index, total, onBack, onNext }: { round: PieRound; in
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section data-pie-board={JSON.stringify(round)} data-pie-state={done ?? 'open'} data-pie-hinted={open ? '' : undefined} className="flex min-h-[180px] flex-1 items-center justify-center overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-petal/30 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="group" aria-label={t('math.a11y.choicesLabel')} className="grid h-full max-h-[400px] w-full max-w-[400px] grid-cols-2 grid-rows-2 gap-2">

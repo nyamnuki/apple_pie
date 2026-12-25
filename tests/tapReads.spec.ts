@@ -3,7 +3,7 @@ import { startApp, seed, makeSave, goToRegion } from './helpers';
 import { ko } from '../src/i18n/locales/ko';
 import { deviceText } from '../src/services/speech/deviceText';
 
-// 안내 문장의 녹음이 아직 없는 덤 놀이: 저절로는 녹음된 말만 나오고, 스피커나 힌트를 누르면 보이는 글을 기기 음성으로 읽는다
+// 안내 문장의 녹음이 아직 없는 덤 놀이: 저절로는 녹음된 말만 나오고, 스피커나 힌트를 누르거나 묻는 것이 바뀌면 보이는 글을 기기 음성으로 읽는다
 const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2', 'share1', 'double1'];
 const GAMES = [
   { id: 'trace', region: /^도토리 마을/ },
@@ -111,18 +111,30 @@ test('힌트를 본 뒤에도 한동안 가만히 있으면 보이는 안내를 
   expect(await tts(page)).toHaveLength(3);
 });
 
-// 글을 못 읽는 아이도 힌트를 쓸 수 있게: 힌트를 누르면 녹음이 없어도 바로 읽어 준다
-for (const [id, region] of [['cubes', /^햇살 들판/], ['pie', /^무지개 호수/], ['ruler', /^바람 언덕/], ['blocks', /^수정 동굴/], ['table', /^도토리 마을/], ['sizes', /^달빛 숲/], ['graph', /^사과 과수원/]] as const)
+// 글을 못 읽는 아이도 힌트를 쓸 수 있게: 힌트를 누르면 녹음이 없어도 바로 읽어 준다.
+// asks: 문제마다 묻는 것이 바뀌는 놀이는 새로 묻는 말도 저절로 읽는다
+for (const [id, region, asks] of [
+  ['cubes', /^햇살 들판/, true],
+  ['pie', /^무지개 호수/, true],
+  ['ruler', /^바람 언덕/, true],
+  ['sizes', /^달빛 숲/, true],
+  ['solids', /^도토리 마을/, true],
+  ['blocks', /^수정 동굴/, false],
+  ['table', /^도토리 마을/, false],
+  ['graph', /^사과 과수원/, false],
+] as const)
   test(`${id}: 힌트를 누르면 스피커를 누르지 않아도 힌트를 읽어 준다`, async ({ page }) => {
     await village(page, region, ['ko-KR']);
     await page.evaluate((key) => localStorage.setItem(key, JSON.stringify({ stage: 0 })), `mathTown.${id}`); // 푸는 모습은 건너뛴다
     await page.locator(`[data-${id}-open] button`).first().click();
     await expect(page.locator('[data-hint-button]')).toBeVisible();
-    expect(await tts(page)).toEqual([]);
+    const shown = async () => said((await page.locator('p[aria-live="polite"]').first().textContent())!.trim());
+    const heard: string[] = asks ? [await shown()] : [];
+    await expect.poll(() => tts(page)).toEqual(heard);
     await page.locator('[data-hint-button]').click();
-    await expect.poll(() => tts(page)).toHaveLength(1);
-    const shown = (await page.locator('p[aria-live="polite"]').first().textContent())!.trim();
-    expect(await tts(page)).toEqual([said(shown)]);
+    await expect(page.locator('[data-hint-button]')).toHaveCount(0);
+    heard.push(await shown());
+    await expect.poll(() => tts(page)).toEqual(heard);
   });
 
 test('처음 해 볼 때 보는 보기에서도 한동안 가만히 있으면 안내를 읽어 준다', async ({ page }) => {

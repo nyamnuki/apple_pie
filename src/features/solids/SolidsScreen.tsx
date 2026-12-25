@@ -5,11 +5,11 @@ import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
-import { useDeviceVoice } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
+import { isNewAsk } from '../bonus/newAsk';
 import Example, { useScenes } from '../bonus/Example';
 import { PeekArt, PlainArt, SlopeArt, ThingArt } from './SolidArt';
 import { ROUNDS, SOLIDS_KEY, THINGS, isRight, nextStage, readStage, rightThings, roundValue, solidRounds, writeStage, type Solid, type SolidRound, type ThingId } from './solids';
@@ -87,7 +87,7 @@ export default function SolidsScreen({ onBack }: { onBack: () => void }) {
     );
   }
 
-  return <Looking key={`${game}-${index}`} round={rounds[index]} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
+  return <Looking key={`${game}-${index}`} round={rounds[index]} fresh={isNewAsk(rounds, index, (r) => `${r.ask} ${r.solid}`)} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
 }
 
 // 보기: 공 모양을 하나씩 찾아 누른다
@@ -111,10 +111,9 @@ function SolidsExample({ onBack, onStart }: { onBack: () => void; onStart: () =>
   );
 }
 
-function Looking({ round, index, total, onBack, onNext }: { round: SolidRound; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
-  const { t, locale, formatNumber: num } = useI18n();
+function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidRound; fresh: boolean; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
+  const { t, formatNumber: num } = useI18n();
   const { play } = useSound();
-  const deviceVoice = useDeviceVoice(locale);
   const { ask, solid } = round;
   const [found, setFound] = useState<ThingId[]>([]); // find: 찾아낸 물건
   const [wrong, setWrong] = useState<string[]>([]);
@@ -161,7 +160,7 @@ function Looking({ round, index, total, onBack, onNext }: { round: SolidRound; i
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
   const asking = ask === 'find' ? t(`solids.find.${solid}`) : ask === 'roll' ? t(`solids.roll.${solid}`) : t(ask === 'like' ? 'solids.like' : 'solids.part');
   const text = done ? `${prefix} ${t(`solids.exact.${solid}`)}` : helped ? (ask === 'roll' ? `${t('solids.hintRoll')} ${asking}` : t(`solids.hint.${solid}`)) : asking;
-  const say = done ? [prefix] : wrong.length > 0 ? [t('math.tryAgain')] : ask === 'roll' && !hinted && deviceVoice ? [asking] : [];
+  const say = done ? [prefix] : wrong.length > 0 ? [t('math.tryAgain')] : [];
 
   const card = (id: ThingId, className: string) => {
     const on = found.includes(id) || (done !== null && isRight(round, id));
@@ -194,7 +193,7 @@ function Looking({ round, index, total, onBack, onNext }: { round: SolidRound; i
           {!done && !helped && <HintButton slim onHint={hint} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section
           data-solids-board={solid}

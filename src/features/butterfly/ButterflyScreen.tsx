@@ -9,6 +9,7 @@ import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
+import { isNewAsk } from '../bonus/newAsk';
 import Example, { useScenes } from '../bonus/Example';
 import { BUTTERFLY_KEY, ROUNDS, kindsAt, mirrored, nextMark, nextStage, readStage, roundValue, wingRounds, writeStage, wrongCells, type Mark, type WingRound } from './butterfly';
 
@@ -84,7 +85,7 @@ export default function ButterflyScreen({ onBack }: { onBack: () => void }) {
     );
   }
 
-  return <Folding key={`${game}-${index}`} round={rounds[index]} kinds={kindsAt(stage)} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
+  return <Folding key={`${game}-${index}`} round={rounds[index]} fresh={isNewAsk(rounds, index, (r) => r.way)} kinds={kindsAt(stage)} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
 }
 
 // 무늬: 동그라미와 별 (색만으로 구별하지 않게 모양도 다르게)
@@ -152,7 +153,7 @@ function WingExample({ onBack, onStart }: { onBack: () => void; onStart: () => v
   );
 }
 
-function Folding({ round, kinds, index, total, onBack, onNext }: { round: WingRound; kinds: number; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
+function Folding({ round, fresh, kinds, index, total, onBack, onNext }: { round: WingRound; fresh: boolean; kinds: number; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
   const { t, formatNumber: num } = useI18n();
   const { play } = useSound();
   const [mine, setMine] = useState<Mark[]>(() => round.marks.map(() => 0));
@@ -214,7 +215,7 @@ function Folding({ round, kinds, index, total, onBack, onNext }: { round: WingRo
           {!done && !hinted && tries === 0 && <HintButton slim onHint={hint} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : tries > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : tries > 0 ? 'cheer' : 'thinking'} text={text} asked={(hinted || fresh) && tries === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section
           data-wing-board={JSON.stringify(round)}
