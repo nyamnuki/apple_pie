@@ -39,6 +39,8 @@ import { lessonForPlay } from './variation';
 import { spokenPart } from './speech';
 import { nextChallenge } from '../../app/gameState';
 import { nextLesson } from './nextLesson';
+import { nextBonus } from '../bonus/nextBonus';
+import type { BonusScreen } from '../../app/screens';
 import { newPet, type PetId } from '../pets/pets';
 import { newOutfit, type OutfitId } from '../outfits/outfits';
 import { getLesson, lessonKey } from '../../data/math/lessons';
@@ -81,6 +83,7 @@ interface Props {
   onExit: () => void;
   onWorkshop: () => void;
   onNext?: (id: LessonId) => void; // 보상 화면에서 '다음 놀이'로 바로 가기
+  onNextBonus?: (region: RegionId, screen: BonusScreen) => void; // 안 끝낸 수업이 없으면 보너스 놀이로
   onSeeRoom?: () => void; // 첫 놀이 보상에서 내 방
   onSeeMap?: () => void; // 첫 놀이 보상에서 마을 지도
   onCheck?: () => void; // 첫 놀이 뒤 짧은 확인
@@ -90,7 +93,7 @@ interface Props {
 // 가장 작은 아이폰의 사파리 (375×553)와 옆으로 돌린 폰: '다음'만 있는 단계에서는 식을 단추 옆에 두어 놀이판을 한 줄 더 크게
 const EQUATION_BESIDE = '[@media(max-height:400px)]:flex-row [@media(max-height:400px)]:items-center [@media(max-height:400px)]:[&>p]:shrink-0 [@media(min-height:501px)_and_(max-height:600px)]:flex-row [@media(min-height:501px)_and_(max-height:600px)]:items-center [@media(min-height:501px)_and_(max-height:600px)]:[&>p]:shrink-0';
 
-export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
+export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onNextBonus, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const { game, dispatch: gameDispatch } = useGame();
   // 이미 잘 아는 놀이를 다시 하면 바로 문제(예상하기)부터 (lessonFlow.ts quickStart)
@@ -275,6 +278,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
   const speaker = GUIDE_OF[lesson.region];
   // 끝낸 뒤 권할 다음 놀이 (끝낸 기록이 반영된 뒤 계산된다)
   const upNext = state.stage === 'complete' ? nextLesson(game.completedLessons, lesson, game.startRegion) : null;
+  const upBonus = state.stage === 'complete' && !upNext ? nextBonus(lesson.region, game.completedLessons, game.startRegion) : null;
 
   const field = fieldFor(lesson, state);
   const labelOf = useAnswerLabel(field.scene);
@@ -387,7 +391,9 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onS
           next={
             onNext && upNext
               ? { title: t(lessonKey(upNext.id, 'title')), onClick: () => onNext(upNext.id) }
-              : undefined
+              : onNextBonus && upBonus
+                ? { title: t(`${upBonus.screen}.title`), onClick: () => onNextBonus(upBonus.region, upBonus.screen) }
+                : undefined
           }
         />
       ) : (
