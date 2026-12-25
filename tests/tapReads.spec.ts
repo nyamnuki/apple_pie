@@ -17,6 +17,7 @@ const GAMES = [
   { id: 'blocks', region: /^수정 동굴/ },
   { id: 'cubes', region: /^햇살 들판/ },
   { id: 'solids', region: /^도토리 마을/ },
+  { id: 'duckWalk', region: /^무지개 호수/ },
 ] as const;
 
 async function village(page: Page, region: RegExp, voices: string[]) {
@@ -57,7 +58,7 @@ const reader = (page: Page) => page.getByRole('button', { name: ko.a11y.readAlou
 for (const game of GAMES)
   test(`${game.id}: 스피커를 누르면 보이는 안내를 모두 읽는다`, async ({ page }) => {
     await village(page, game.region, ['en-US', 'ko-KR']);
-    const card = page.locator(`[data-${game.id.replace('setClock', 'set-clock')}-open]`);
+    const card = page.locator(`[data-${game.id.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}-open]`);
     await card.getByRole('button', { name: ko.a11y.hear }).click();
     expect(await tts(page)).toEqual([said(ko[game.id].title)]);
     await card.locator('button').first().click();
