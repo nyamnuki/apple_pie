@@ -1,5 +1,6 @@
 import type { Locale } from '../../i18n/types';
 import { clipUrl, hasClips, isPlayingClip, playClips, preloadClips, stopClips } from './clips';
+import { deviceText } from './deviceText';
 import { readAloud } from './readAloud';
 
 // ===== 말풍선 읽어 주기 (브라우저에 들어 있는 음성, Web Speech API) =====
@@ -153,7 +154,7 @@ export function speakNumber(n: number, locale: Locale) {
 
 function say(s: SpeechSynthesis, text: string, locale: Locale, kind: 'line' | 'number') {
   if (kind === 'line') lineActive = true;
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(deviceText(text, locale));
   u.lang = LANG[locale];
   try {
     const voice = voiceFor(locale);

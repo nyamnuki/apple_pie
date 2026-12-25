@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { startApp, seed, makeSave, goToRegion } from './helpers';
 import { ko } from '../src/i18n/locales/ko';
+import { deviceText } from '../src/services/speech/deviceText';
 
 // 안내 문장의 녹음이 아직 없는 덤 놀이: 저절로는 녹음된 말만 나오고, 스피커를 누르면 보이는 글을 기기 음성으로 읽는다
 const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2', 'share1', 'double1'];
@@ -47,6 +48,8 @@ async function village(page: Page, region: RegExp, voices: string[]) {
   await page.getByRole('button', { name: '놀이하기' }).click();
   await goToRegion(page, region);
 }
+// 기기 음성은 수와 기호를 말로 풀어 읽는다 (5개 → 다섯 개)
+const said = (text: string) => deviceText(text, 'ko');
 const tts = (page: Page) => page.evaluate(() => (window as unknown as { __tts: string[] }).__tts);
 const reader = (page: Page) => page.getByRole('button', { name: ko.a11y.readAloud });
 
@@ -55,14 +58,14 @@ for (const game of GAMES)
     await village(page, game.region, ['en-US', 'ko-KR']);
     const card = page.locator(`[data-${game.id.replace('setClock', 'set-clock')}-open]`);
     await card.getByRole('button', { name: ko.a11y.hear }).click();
-    expect(await tts(page)).toEqual([ko[game.id].title]);
+    expect(await tts(page)).toEqual([said(ko[game.id].title)]);
     await card.locator('button').first().click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(ko[game.id].title);
     await expect(reader(page)).toBeVisible();
     expect(await tts(page)).toHaveLength(1); // 저절로는 기기 음성이 나오지 않는다
     const shown = (await page.locator('p[aria-live="polite"]').first().textContent())!.trim();
     await reader(page).click();
-    expect((await tts(page)).slice(1)).toEqual([shown]);
+    expect((await tts(page)).slice(1)).toEqual([said(shown)]);
   });
 
 test('한국어 기기 음성이 없으면 눌러도 소리 없는 스피커를 두지 않는다', async ({ page }) => {
@@ -86,7 +89,7 @@ test('힌트를 본 뒤에도 한동안 가만히 있으면 보이는 안내를 
   const first = await shown();
   expect(await tts(page)).toEqual([]);
   await page.clock.runFor(21_000);
-  expect(await tts(page)).toEqual([first]);
+  expect(await tts(page)).toEqual([said(first)]);
   await page.clock.runFor(60_000);
   expect(await tts(page)).toHaveLength(1);
   // 힌트를 보면 단추는 사라지지만, 바뀐 안내도 기다렸다가 한 번 더 들려준다
@@ -95,7 +98,7 @@ test('힌트를 본 뒤에도 한동안 가만히 있으면 보이는 안내를 
   const next = await shown();
   expect(next).not.toBe(first);
   await page.clock.runFor(21_000);
-  expect((await tts(page)).slice(1)).toEqual([next]);
+  expect((await tts(page)).slice(1)).toEqual([said(next)]);
 });
 
 test('처음 해 볼 때 보는 보기에서도 한동안 가만히 있으면 안내를 읽어 준다', async ({ page }) => {
@@ -105,7 +108,7 @@ test('처음 해 볼 때 보는 보기에서도 한동안 가만히 있으면 �
   await expect(page.locator('[data-example]')).toBeVisible();
   expect(await tts(page)).toEqual([]);
   await page.clock.runFor(21_000);
-  expect(await tts(page)).toEqual([ko.frog.example]);
+  expect(await tts(page)).toEqual([said(ko.frog.example)]);
   // 아이폰은 누른 순간에 한 번 시킨 뒤에야 저절로 읽기를 허락한다: 첫 누름에 빈 말로 깨웠는지
   expect(await page.evaluate(() => (window as unknown as { __woke?: boolean }).__woke)).toBe(true);
 });
@@ -114,7 +117,8 @@ test('이야기 셈은 들어야 풀 수 있어서 이야기를 저절로 읽고
   await village(page, /^바람 언덕/, ['en-US', 'ko-KR']);
   await page.locator('[data-story-open] button').first().click();
   await page.locator('[data-example-start]').click();
-  const story = (await page.locator('[data-story-text]').textContent())!.trim();
+  const story = said((await page.locator('[data-story-text]').textContent())!.trim());
+  expect(story).not.toMatch(/\d(?:개|마리|송이)/);
   await expect.poll(async () => (await tts(page)).filter((s) => s.startsWith(story)).length).toBe(1);
   await page.locator('[data-story-board]').getByRole('button', { name: ko.a11y.hear }).click();
   await expect.poll(async () => (await tts(page)).filter((s) => s.startsWith(story)).length).toBe(2);
