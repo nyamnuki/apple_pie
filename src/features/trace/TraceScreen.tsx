@@ -76,20 +76,21 @@ export default function TraceScreen({ onBack }: { onBack: () => void }) {
     );
   }
 
-  return <Digit key={`${game}-${index}`} n={rounds[index]} index={index} dotted={guided(stage)} showFirst={stage === 0 && index === 0} onBack={onBack} onNext={finishDigit} />;
+  return <Digit key={`${game}-${index}`} n={rounds[index]} index={index} dotted={guided(stage)} onBack={onBack} onNext={finishDigit} />;
 }
 
 // 그림 칸: 왼쪽 100×140 은 숫자, 오른쪽은 그 수만큼의 사과
 const BOX = { x: 0, y: 0, w: 186, h: 140 };
 
-function Digit({ n, index, dotted, showFirst, onBack, onNext }: { n: number; index: number; dotted: boolean; showFirst: boolean; onBack: () => void; onNext: () => void }) {
+function Digit({ n, index, dotted, onBack, onNext }: { n: number; index: number; dotted: boolean; onBack: () => void; onNext: () => void }) {
   const { t, locale, formatNumber } = useI18n();
   const { play } = useSound();
   const calm = useReduceMotion();
   const [pen, setPen] = useState<Pen>(START);
   const penNow = useRef(pen); // 한 번 그리는 사이에 손가락 소식이 여러 번 와도 이어지게
-  const finger = useRef<{ id: number; at: Pt } | null>(null);
-  const [demo, setDemo] = useState<Pen | null>(showFirst && !calm ? START : null); // 별이 쓰는 차례를 보여 주는 중
+  const finger = useRef<{ id: number; at: Pt; began: Pen } | null>(null);
+  const [demo, setDemo] = useState<Pen | null>(dotted && !calm ? START : null); // 별이 쓰는 차례를 보여 주는 중 (처음 배우는 단계에서는 숫자마다 먼저 한 번: 글을 못 읽어도 알게)
+  const misses = useRef(0); // 손을 댔다 뗐는데 조금도 못 나아간 횟수
   const done = written(n, pen);
   const name = formatNumber(n);
 
@@ -126,7 +127,7 @@ function Digit({ n, index, dotted, showFirst, onBack, onNext }: { n: number; ind
     if (done || finger.current) return;
     setDemo(null);
     const at = place(e, e.currentTarget);
-    finger.current = { id: e.pointerId, at };
+    finger.current = { id: e.pointerId, at, began: penNow.current };
     e.currentTarget.setPointerCapture(e.pointerId);
     write(drag(n, penNow.current, at, at));
   };
@@ -138,7 +139,18 @@ function Digit({ n, index, dotted, showFirst, onBack, onNext }: { n: number; ind
     write(drag(n, penNow.current, from, f.at));
   };
   const up = (e: PointerEvent<HTMLDivElement>) => {
-    if (finger.current?.id === e.pointerId) finger.current = null;
+    const f = finger.current;
+    if (!f || f.id !== e.pointerId) return;
+    finger.current = null;
+    if (penNow.current !== f.began) {
+      misses.current = 0;
+      return;
+    }
+    // 다른 곳에서 시작했거나 거꾸로 그렸다: 두 번 그러면 별이 어디서 어느 쪽으로 가는지 다시 보여 준다
+    misses.current += 1;
+    if (misses.current < 2) return;
+    misses.current = 0;
+    setDemo(penNow.current);
   };
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
