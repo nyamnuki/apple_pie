@@ -15,6 +15,7 @@ import WeekGlance from './WeekGlance';
 import { clearPlayTime } from './playTime';
 import { bonusesIn, clearBonus, stageAt } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
+import { clearBonusLast } from '../bonus/again';
 import { clearMistakes, oftenMistakes, readMistakes } from './mistakes';
 import { clearDayLog } from '../wrapUp/dayLog';
 import { clearBasket } from '../basket/basket';
@@ -40,6 +41,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
     clearPlayTime();
     clearBonus();
     clearBonusDays();
+    clearBonusLast();
     clearMistakes();
     clearDayLog();
     clearBasket();

@@ -388,6 +388,7 @@ export const ko: Messages = {
   quick: {
     title: '반짝 세기',
     extra: '보너스 놀이',
+    playAgain: '다시 해 봐요',
     line: '점을 잠깐 보고 몇 개인지 맞혀요',
     intro: '점이 반짝 나왔다가 사라져요. 하나씩 세지 말고 모양을 잘 봐요!',
     ready: '준비가 되면 보기를 눌러요.',

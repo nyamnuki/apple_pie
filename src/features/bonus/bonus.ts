@@ -39,6 +39,9 @@ export const SIZES = { screen: 'sizes', key: 'mathTown.sizes' } as const;
 export const BLOCKS = { screen: 'blocks', key: 'mathTown.blocks' } as const;
 const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }[]>> = { acornVillage: [TRACE], windyHill: [DOTS], moonlightForest: [COVER, SIZES], crystalCave: [COINS, BLOCKS], sunnyMeadow: [FROG], rainbowLake: [SET_CLOCK], appleOrchard: [GRAPH] };
 
+// 덤 놀이 화면 이름 모두
+export const SCREENS: ReadonlySet<string> = new Set([...Object.values(BONUS_OF), ...Object.values(MORE).flat()].map((b) => b.screen));
+
 // 마을의 놀이 목록 아래에 보이는 덤 놀이 모두
 export const bonusesIn = (region: RegionId): { screen: BonusScreen; key: string }[] => [...(BONUS_OF[region] ? [BONUS_OF[region]] : []), ...(MORE[region] ?? [])];
 
