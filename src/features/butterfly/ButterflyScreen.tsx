@@ -109,7 +109,7 @@ function Wings({ round, mine, off = [], onTap, label }: { round: WingRound; mine
   const second = side ? 'rounded-r-[2.2rem] rounded-l-lg' : 'rounded-b-[1.6rem] rounded-t-lg';
   return (
     <div className={`flex h-full w-full ${side ? 'flex-row' : 'flex-col'} items-stretch`}>
-      <div className={`grid min-h-0 min-w-0 flex-1 gap-[3px] overflow-hidden border-2 border-bark/50 bg-apricot p-[3px] ${first}`} style={grid}>
+      <div className={`grid min-h-0 min-w-0 flex-1 gap-[2px] overflow-hidden border-2 border-bark/50 bg-apricot p-[2px] ${first}`} style={grid}>
         {round.marks.map((m, i) => (
           <span key={i} className={`${cell} ${tone(i)}`}>
             <MarkArt mark={m} />
@@ -118,7 +118,7 @@ function Wings({ round, mine, off = [], onTap, label }: { round: WingRound; mine
       </div>
       {/* 접는 금: 나비의 몸, 또는 물가 */}
       <span aria-hidden="true" className={side ? 'my-[6%] w-[8px] shrink-0 rounded-full bg-bark' : 'mx-[4%] h-[6px] shrink-0 rounded-full bg-sky'} />
-      <div className={`grid min-h-0 min-w-0 flex-1 gap-[3px] overflow-hidden border-2 border-bark/50 p-[3px] ${side ? 'bg-apricot' : 'bg-sky'} ${second}`} style={grid}>
+      <div className={`grid min-h-0 min-w-0 flex-1 gap-[2px] overflow-hidden border-2 border-bark/50 p-[2px] ${side ? 'bg-apricot' : 'bg-sky'} ${second}`} style={grid}>
         {mine.map((m, i) => {
           const look = `${cell} ${off.includes(i) ? 'outline-dashed outline-[3px] -outline-offset-[3px] outline-bark bg-coral/50' : tone(round.way === 'side' ? i + (round.cols % 2 === 0 ? 1 : 0) : i + (round.rows % 2 === 0 ? 1 : 0))}`;
           return onTap ? (
@@ -232,7 +232,7 @@ function Folding({ round, kinds, index, total, onBack, onNext }: { round: WingRo
               {index + 1 >= ROUNDS ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
-            <BigButton size="lg" variant="apricot" className="w-full" data-wing-check="" disabled={said || mine.every((m) => m === 0)} onClick={check}>
+            <BigButton size="lg" variant="apricot" className="w-full [@media(max-height:600px)]:!min-h-[56px] [@media(max-height:600px)]:!py-1" data-wing-check="" disabled={said || mine.every((m) => m === 0)} onClick={check}>
               {t('butterfly.check')}
             </BigButton>
           )}

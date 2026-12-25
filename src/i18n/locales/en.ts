@@ -742,7 +742,7 @@ export const en = {
     example: 'Look at one wing and make the other wing match.',
     ask: 'Decorate the empty wing so both wings match when they fold.',
     askWater: 'Decorate the bottom so it looks like a reflection in water.',
-    hint: 'Here is one to start. A mark near the middle stays near the middle on the other side.',
+    hint: 'Here is one to start. Begin with the marks near the middle.',
     look: 'The marked squares do not match. Where would they land when it folds?',
     check: 'All done',
     exact: 'The wings match when they fold.',
