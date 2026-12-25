@@ -21,6 +21,16 @@ const issues = (page: Page, field: string) =>
     return found;
   }, field);
 
+// 처음 화면과, 힌트를 눌러 안내 글과 도움이 늘어난 화면 둘 다
+const fits = async (page: Page, field: string) => {
+  expect(await issues(page, field)).toEqual([]);
+  const hint = page.locator('[data-hint-button]');
+  if (!(await hint.count())) return;
+  await hint.click();
+  await page.waitForTimeout(400); // 말풍선과 놀이판이 자리를 잡을 때까지
+  expect((await issues(page, field)).map((x) => `힌트 뒤: ${x}`)).toEqual([]);
+};
+
 for (const game of GAMES) {
   for (const [width, height] of [
     [320, 640],
@@ -31,7 +41,7 @@ for (const game of GAMES) {
       await page.setViewportSize({ width, height });
       await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
       await open(page, game, { textSize: 'xlarge' });
-      expect(await issues(page, game.field)).toEqual([]);
+      await fits(page, game.field);
     });
 
   // 세로로 든 아이폰 SE 의 사파리 (주소창이 있을 때)
@@ -40,7 +50,7 @@ for (const game of GAMES) {
       await page.setViewportSize({ width: 375, height: 553 });
       await seed(context, { save: makeSave({ completedLessons: OPEN }), locale });
       await open(page, game, {}, locale);
-      expect(await issues(page, game.field)).toEqual([]);
+      await fits(page, game.field);
     });
 
   // 옆으로 돌린 아이폰 SE 의 사파리
@@ -48,7 +58,7 @@ for (const game of GAMES) {
     await page.setViewportSize({ width: 667, height: 331 });
     await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
     await open(page, game, {});
-    expect(await issues(page, game.field)).toEqual([]);
+    await fits(page, game.field);
   });
 
   test(`왼손 모드면 가로 화면에서 놀이판이 오른쪽: ${game.id}`, async ({ page, context }) => {
