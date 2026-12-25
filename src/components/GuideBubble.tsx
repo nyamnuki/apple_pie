@@ -21,7 +21,7 @@ interface Props {
   summary?: boolean; // 아주 큰 글씨: 놀이판 위 한 줄만. 긴 말은 스피커가 읽는다
   inPlay?: boolean; // 문제를 푸는 화면의 말풍선: 아주 큰 글씨 설정이면 저절로 summary (놀이판과 보기가 화면 밖으로 밀리지 않게)
   waiting?: boolean; // 아이가 할 차례: 한동안 가만히 있으면 이 말을 한 번 더 읽는다 (useStill.ts)
-  dense?: boolean; // 수업: 낮은 가로 화면(옆으로 돌린 아이폰 SE)에서 말풍선을 더 작게
+  dense?: boolean; // 수업, 오늘의 문제, 바구니, 짧은 확인: 낮은 가로 화면(옆으로 돌린 아이폰 SE)에서 말풍선을 더 작게
   daily?: string; // 화면 이름: 들어올 때의 첫 안내는 그날 한 번만 저절로 읽는다 (그 뒤 바뀌는 말은 그대로 읽는다)
 }
 
@@ -34,9 +34,9 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   const summary = short || (inPlay && textSize === 'xlarge');
   // 낮은 세로 화면(주소창이 있는 아이폰 사파리)의 긴 말: 스피커를 오른쪽 위로 올려 글이 그 아래까지 넓게 흐르게 한다. 가장 낮은 화면(SE)에서는 글자도 한 단계 줄인다
   const long = !summary && !compact && text.length > 36;
-  // 수업을 낮은 가로 화면(옆으로 돌린 아이폰 SE)에서 볼 때: 말풍선이 오른쪽 반에만 있어서 글이 조금만 길어도 답 단추가 밀린다.
+  // 수업과 오늘의 문제를 낮은 가로 화면(옆으로 돌린 아이폰 SE)에서 볼 때: 말풍선이 오른쪽 반에만 있어서 글이 조금만 길어도 답 단추가 밀린다.
   // 스피커를 위로 올리고 글자를 줄이고, 더 길면 옆의 친구 그림을 뺀다 (상대 친구 그림은 바로 위 줄에 그대로 있다)
-  const side = dense && !summary && !compact && text.length > 18;
+  const side = dense && !summary && text.length > 18;
   const speakable = useCanSpeak(locale);
 
   // 자동 읽기: 아이가 화면을 한 번 누른 뒤부터 (브라우저 규칙)

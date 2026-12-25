@@ -136,14 +136,14 @@ function Question({ lesson, index, total, onBack, onNext }: { lesson: MathLesson
           )}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!attempt.solved} inPlay compact speaker="lulu" expression={attempt.solved ? 'happy' : attempt.level > 0 ? 'cheer' : 'thinking'} text={text} say={say} soon={attempt.solved ? [] : [sayPart('correct'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} />
+          <GuideBubble dense waiting={!attempt.solved} inPlay compact speaker="lulu" expression={attempt.solved ? 'happy' : attempt.level > 0 ? 'cheer' : 'thinking'} text={text} say={say} soon={attempt.solved ? [] : [sayPart('correct'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} />
         </div>
         <PlayBoard scene={lesson.apply}>
           <SceneField scene={lesson.apply} mode={applyMode(attempt)} selfCount={!attempt.solved && attempt.level < 2} onDone={!attempt.solved && attempt.level >= 2 ? () => act({ type: 'helpDone' }) : undefined} />
         </PlayBoard>
         <div className="min-w-0 [grid-area:controls]">
           {attempt.solved ? (
-            <BigButton size="lg" className="w-full [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" onClick={onNext}>
+            <BigButton size="lg" className="w-full [@media(max-height:400px)]:!min-h-[48px] [@media(max-height:400px)]:!py-1 [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" onClick={onNext}>
               {index + 1 >= total ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
