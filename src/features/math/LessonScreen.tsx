@@ -92,8 +92,8 @@ interface Props {
 
 // 가장 작은 아이폰의 사파리 (375×553)와 옆으로 돌린 폰: '다음'만 있는 단계에서는 식을 단추 옆에 두어 놀이판을 한 줄 더 크게
 const EQUATION_BESIDE = '[@media(max-height:400px)]:flex-row [@media(max-height:400px)]:items-center [@media(max-height:400px)]:[&>p]:shrink-0 [@media(min-height:501px)_and_(max-height:600px)]:flex-row [@media(min-height:501px)_and_(max-height:600px)]:items-center [@media(min-height:501px)_and_(max-height:600px)]:[&>p]:shrink-0';
-// 확인하기: 낮은 세로 화면에서는 예상 칩 아래에 식과 '다음'을 한 줄로
-const VERIFY_ROWS = '[@media(min-height:501px)_and_(max-height:700px)]:flex-row [@media(min-height:501px)_and_(max-height:700px)]:flex-wrap [@media(min-height:501px)_and_(max-height:700px)]:items-center [@media(min-height:501px)_and_(max-height:700px)]:[&>div]:basis-full [@media(min-height:501px)_and_(max-height:700px)]:[&>p]:order-2 [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:order-3 [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:!w-auto [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:flex-1';
+// 확인하기: 낮은 화면(세로, 가로)에서는 예상 칩 아래에 식과 '다음'을 한 줄로
+const VERIFY_ROWS = '[@media(min-height:501px)_and_(max-height:700px)]:flex-row [@media(min-height:501px)_and_(max-height:700px)]:flex-wrap [@media(min-height:501px)_and_(max-height:700px)]:items-center [@media(min-height:501px)_and_(max-height:700px)]:[&>div]:basis-full [@media(min-height:501px)_and_(max-height:700px)]:[&>p]:order-2 [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:order-3 [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:!w-auto [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:flex-1 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:flex-row [@media(max-height:400px)]:flex-wrap [@media(max-height:400px)]:items-center [@media(max-height:400px)]:[&>div]:basis-full [@media(max-height:400px)]:[&>p]:order-2 [@media(max-height:400px)]:[&>button]:order-3 [@media(max-height:400px)]:[&>button]:!w-auto [@media(max-height:400px)]:[&>button]:flex-1 [@media(max-height:400px)]:[&>button]:!min-h-[48px]';
 
 export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onNextBonus, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
   const { t, tKey, formatNumber } = useI18n();
@@ -434,7 +434,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
             )}
           </div>
           <div className="[grid-area:guide]">
-            <GuideBubble waiting={myTurn} text={guide} say={guideSay} soon={guideSoon} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
+            <GuideBubble dense waiting={myTurn} text={guide} say={guideSay} soon={guideSoon} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
@@ -453,7 +453,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
           </section>
 
           {/* 아래 버튼: 단계마다 다르다 */}
-          <div className={`flex flex-col gap-3 [grid-area:controls] [@media(max-height:500px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 ${state.stage === 'observe' || state.stage === 'manipulate' ? EQUATION_BESIDE : state.stage === 'verify' ? VERIFY_ROWS : ''}`}>
+          <div className={`flex flex-col gap-3 [grid-area:controls] [@media(max-height:500px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 ${state.stage === 'observe' || state.stage === 'manipulate' || state.stage === 'discover' ? EQUATION_BESIDE : state.stage === 'verify' ? VERIFY_ROWS : ''}`}>
             {equation && <EquationLine eq={equation} />}
             {state.stage === 'observe' && nextButton(true)}
             {state.stage === 'manipulate' && nextButton(state.manipulated)}
@@ -464,7 +464,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
             {state.stage === 'verify' && nextButton(state.verified)}
             {state.stage === 'discover' && nextButton(true)}
             {state.stage === 'apply' && (
-              <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2">
+              <div className="flex flex-col gap-3 [@media(max-height:500px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2">
                 <ChoiceButtons
                   choices={lesson.applyChoices}
                   scene={lesson.apply}
@@ -484,7 +484,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
                   }}
                 />
                 {state.solved && (
-                  <BigButton size="lg" className="w-full [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" onClick={finish}>
+                  <BigButton size="lg" className="w-full [@media(max-height:400px)]:!min-h-[48px] [@media(max-height:400px)]:!py-1 [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" onClick={finish}>
                     {t('math.finish')}
                     <ArrowRight size={28} strokeWidth={3} aria-hidden />
                   </BigButton>
