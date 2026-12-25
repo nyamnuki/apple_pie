@@ -117,3 +117,23 @@ test('틀린 바늘을 알려 주고, 두 번 틀리면 바늘을 맞춰 보여 
   await expect(face(page)).toHaveAttribute('data-clock-state', 'together');
   expect(await read(page, 'data-clock-now')).toEqual(want);
 });
+
+test("마지막 단계는 '1시간 뒤': 지금 시각에서 긴바늘을 돌리면 짧은바늘도 따라간다", async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: OPEN }) });
+  await setup(context, 3);
+  await openClock(page);
+  const start = page.locator('[data-example-start]');
+  if (await start.count()) await start.click();
+  for (let i = 0; i < 5; i++) {
+    const want = await read(page, 'data-clock-want');
+    const wait = Number(await page.locator('[data-clock-wait]').getAttribute('data-clock-wait'));
+    expect(await read(page, 'data-clock-now')).not.toEqual(want);
+    await press(page, 'minute+', wait / 15);
+    expect(await read(page, 'data-clock-now')).toEqual(want);
+    await check(page);
+    await expect(face(page)).toHaveAttribute('data-clock-state', 'found');
+    await expect(page.locator('[data-clock-wait]')).toHaveCount(0); // 맞추면 그 시각을 보여 준다
+    await page.getByRole('button', { name: i === 4 ? 'Finish' : 'Next', exact: true }).click();
+  }
+  await expect(page.locator('[data-set-clock-summary] li')).toHaveCount(5);
+});
