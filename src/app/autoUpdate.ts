@@ -58,13 +58,15 @@ export function createAutoUpdate(deps: UpdateDeps, first: Screen) {
   };
 }
 
-// 받아 둔 첫 화면(index.html)이 지금 열려 있는 코드 파일을 가리키지 않으면 옛 버전이다
+// 가장 나중에 받아 둔 첫 화면(index.html)이 지금 열려 있는 코드 파일을 가리키지 않으면 옛 버전이다.
+// 새 버전이 막 맡았을 때는 옛 칸이 아직 지워지는 중일 수 있어, 서비스 워커에 묻지 않고 마지막에 만든 칸을 바로 읽는다
 export async function isOutdated(): Promise<boolean> {
   const mine = document.querySelector('script[type="module"][src]')?.getAttribute('src');
   if (!mine) return false;
   try {
-    const res = await fetch('./');
-    return res.ok && !(await res.text()).includes(`"${mine}"`);
+    const newest = (await caches.keys()).filter((name) => name.startsWith('math-town-')).pop();
+    const page = newest && (await (await caches.open(newest)).match('./'));
+    return !!page && !(await page.text()).includes(`"${mine}"`);
   } catch {
     return false;
   }

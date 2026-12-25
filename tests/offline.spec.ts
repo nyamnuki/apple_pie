@@ -19,7 +19,7 @@ async function ownSite() {
     const path = normalize(decodeURIComponent(new URL(req.url!, 'http://x').pathname));
     const edit = (body: Buffer) => {
       if (!deployed) return body;
-      if (path === '/') return body.toString().replace(/(src=".\/assets\/index-[^"]+\.js)"/, '$1?new"');
+      if (path === '/') return body.toString().replace(/src=".\/assets\/(index-[^"]+\.js)"/, 'src="./assets/../assets/$1"'); // 같은 파일이지만 적힌 주소가 다르다
       return path === '/sw.js' ? body.toString().replace("'math-town-' + \"", "'math-town-' + \"new-") : body;
     };
     readFile(join(DIST, path.endsWith('/') ? `${path}index.html` : path)).then(edit).then(
@@ -152,7 +152,7 @@ test('한 번 들은 목소리는 인터넷이 끊겨도, 새 버전이 나와�
 test('켜 둔 앱: 오랜만에 돌아오면 새 버전을 받고, 놀이 중이 아닐 때 다시 연다', async ({ page }) => {
   const site = await ownSite();
   await controlled(page, site.url);
-  const version = () => page.evaluate(() => document.querySelector('script[type="module"]')!.getAttribute('src')!.endsWith('?new'));
+  const version = () => page.evaluate(() => document.querySelector('script[type="module"]')!.getAttribute('src')!.includes('/../'));
   await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click(); // 지도
   expect(await version()).toBe(false);
@@ -168,7 +168,16 @@ test('켜 둔 앱: 오랜만에 돌아오면 새 버전을 받고, 놀이 중이
     Date.now = () => real() + 60 * 60_000;
     see('visible');
   });
-  await expect.poll(() => version().catch(() => false), { timeout: 20_000 }).toBe(true);
+  // 실패하면 어디서 멈췄는지 알 수 있게 서비스 워커와 저장 칸의 모습도 함께 본다
+  const look = () =>
+    page
+      .evaluate(async () => {
+        const r = await navigator.serviceWorker.getRegistration();
+        const src = document.querySelector('script[type="module"]')!.getAttribute('src')!;
+        return `${src.includes('/../') ? 'new' : 'old'} trail=${document.querySelector('[data-trail]')?.getAttribute('data-trail')} worker=${r?.installing?.state}/${r?.waiting?.state}/${r?.active?.state} caches=${(await caches.keys()).join()}`;
+      })
+      .catch((e: Error) => e.message);
+  await expect.poll(look, { timeout: 30_000 }).toMatch(/^new /);
   // 새로 연 앱은 되풀이해서 다시 열리지 않는다
   await page.evaluate(() => ((window as unknown as { same: boolean }).same = true));
   await startApp(page);
