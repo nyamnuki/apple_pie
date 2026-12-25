@@ -47,6 +47,7 @@ export type Area =
   | 'evenPonds'
   | 'fillBaskets'
   | 'trace'
+  | 'dots'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -82,6 +83,7 @@ export const AREA_TONE: Record<Area, string> = {
   evenPonds: 'bg-mist',
   fillBaskets: 'bg-sun',
   trace: 'bg-petal',
+  dots: 'bg-sky',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -110,6 +112,7 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   evenPonds: (p) => <Puzzle {...p} />,
   fillBaskets: (p) => <Basket {...p} />,
   trace: (p) => <Puzzle {...p} />,
+  dots: (p) => <Star {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,

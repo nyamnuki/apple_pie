@@ -285,7 +285,7 @@ test('보너스 놀이: 무엇을 기르는지와 지금 단계가 마을마다 
   await page.getByRole('button', { name: '어른 전용' }).click();
   await answer(page, true, '답 확인');
   await answer(page, true, '답 확인');
-  await expect(page.locator('[data-bonus-row]')).toHaveCount(8); // 마을마다 하나, 도토리 마을에는 '숫자 따라 그리기'도
+  await expect(page.locator('[data-bonus-row]')).toHaveCount(9); // 마을마다 하나, 도토리 마을에는 '숫자 따라 그리기'도, 바람 언덕에는 '점 이어 그림 그리기'도
   await expect(page.locator('[data-bonus-row="quick"]')).toContainText('지금 2단계');
   await expect(page.locator('[data-bonus-row="balance"]')).toContainText('아직 안 했어요');
 });
