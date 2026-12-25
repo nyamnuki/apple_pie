@@ -195,6 +195,6 @@ test('보너스 놀이 도장: 끝까지 해 본 놀이만 도장이 찍히고, 
   await expect(page.locator('[data-bonus-stamp="cover"]')).toHaveAccessibleName('바구니 속 도토리: 도장을 받았어요');
   await expect(page.locator('[data-bonus-stamp="sizes"]')).toHaveAccessibleName('크기대로 차례차례: 끝까지 하면 도장을 받아요');
   await expect(page.locator('[data-stamped="true"]')).toHaveCount(1);
-  await expect(page.locator('[data-bonus-stamps="1/3"]')).toBeVisible();
+  await expect(page.locator('[data-bonus-stamps="1/4"]')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });

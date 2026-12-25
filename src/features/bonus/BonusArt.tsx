@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple, butterfly: TwoWings, table: ShapeTable };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -77,6 +77,35 @@ function ThreeCubes() {
       {cube(12, 9)}
       {cube(4, 23)}
       {cube(20, 23)}
+    </svg>
+  );
+}
+
+// 그림 표 채우기 그림: 한 칸이 빈 표
+function ShapeTable() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.5" strokeLinejoin="round">
+      <rect x="2" y="2" width="36" height="36" rx="4" fill="#FFF8EA" strokeWidth="2" />
+      <path d="M20 2 V38 M2 20 H38" />
+      <circle cx="11" cy="11" r="5.2" fill="#E0796B" />
+      <rect x="24.2" y="6.2" width="9.6" height="9.6" fill="#E0796B" />
+      <circle cx="11" cy="29" r="5.2" fill="#8FC1E8" />
+      <rect x="24.2" y="24.2" width="9.6" height="9.6" fill="none" strokeDasharray="2.4 2" />
+    </svg>
+  );
+}
+
+// 나비 날개 똑같이 그림: 점이 똑같은 두 날개
+function TwoWings() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M19 12 C14 2 2 3 2.5 12 C3 19 9 21 12 21 C6 22 4 28 7 33 C11 38 18 33 19 25 Z" fill="#F6C88B" />
+      <path d="M21 12 C26 2 38 3 37.5 12 C37 19 31 21 28 21 C34 22 36 28 33 33 C29 38 22 33 21 25 Z" fill="#F6C88B" />
+      <path d="M20 9 V31 M20 9 L16.5 4 M20 9 L23.5 4" fill="none" strokeWidth="2.4" />
+      <circle cx="9.5" cy="11.5" r="3.4" fill="#E0796B" />
+      <circle cx="30.5" cy="11.5" r="3.4" fill="#E0796B" />
+      <circle cx="11.5" cy="28.5" r="2.6" fill="#8FC1E8" />
+      <circle cx="28.5" cy="28.5" r="2.6" fill="#8FC1E8" />
     </svg>
   );
 }

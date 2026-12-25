@@ -57,6 +57,8 @@ const CubesScreen = lazy(() => import('../features/cubes/CubesScreen'));
 const SolidsScreen = lazy(() => import('../features/solids/SolidsScreen'));
 const DuckWalkScreen = lazy(() => import('../features/duckWalk/DuckWalkScreen'));
 const HearNumberScreen = lazy(() => import('../features/hearNumber/HearNumberScreen'));
+const TableScreen = lazy(() => import('../features/table/TableScreen'));
+const ButterflyScreen = lazy(() => import('../features/butterfly/ButterflyScreen'));
 const StoryScreen = lazy(() => import('../features/story/StoryScreen'));
 const BlocksScreen = lazy(() => import('../features/blocks/BlocksScreen'));
 // 놀이 화면들: 첫 화면에는 필요 없어 따로 불러오고, 첫 화면이 뜬 뒤 한가할 때 미리 받아 둔다
@@ -277,6 +279,10 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return [...map, village(regionId), { area: 'duckWalk', labelKey: 'duckWalk.title' }];
       case 'hearNumber':
         return [...map, village(regionId), { area: 'hearNumber', labelKey: 'hearNumber.title' }];
+      case 'table':
+        return [...map, village(regionId), { area: 'table', labelKey: 'table.title' }];
+      case 'butterfly':
+        return [...map, village(regionId), { area: 'butterfly', labelKey: 'butterfly.title' }];
       case 'story':
         return [...map, village(regionId), { area: 'story', labelKey: 'story.title' }];
       case 'blocks':
@@ -324,6 +330,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'fillBaskets':
       case 'trace':
       case 'cubes':
+      case 'table':
+      case 'butterfly':
       case 'hearNumber':
       case 'duckWalk':
       case 'solids':
@@ -570,6 +578,10 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <DuckWalkScreen onBack={leaveBonus} />;
       case 'hearNumber':
         return <HearNumberScreen onBack={leaveBonus} />;
+      case 'table':
+        return <TableScreen onBack={leaveBonus} />;
+      case 'butterfly':
+        return <ButterflyScreen onBack={leaveBonus} />;
       case 'story':
         return <StoryScreen onBack={leaveBonus} />;
       case 'blocks':
