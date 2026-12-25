@@ -51,6 +51,7 @@ const CoinsScreen = lazy(() => import('../features/coins/CoinsScreen'));
 const FrogScreen = lazy(() => import('../features/frog/FrogScreen'));
 const SetClockScreen = lazy(() => import('../features/setClock/SetClockScreen'));
 const GraphScreen = lazy(() => import('../features/graph/GraphScreen'));
+const SizesScreen = lazy(() => import('../features/sizes/SizesScreen'));
 // 놀이 화면들: 첫 화면에는 필요 없어 따로 불러오고, 첫 화면이 뜬 뒤 한가할 때 미리 받아 둔다
 // (아이가 놀이를 누를 때 빈 화면이 보이지 않게. 같은 import 는 한 번만 받는다)
 const loadLesson = () => import('../features/math/LessonScreen');
@@ -258,6 +259,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return [...map, village(regionId), { area: 'setClock', labelKey: 'setClock.title' }];
       case 'graph':
         return [...map, village(regionId), { area: 'graph', labelKey: 'graph.title' }];
+      case 'sizes':
+        return [...map, village(regionId), { area: 'sizes', labelKey: 'sizes.title' }];
       case 'ledger':
         return after(ledgerFrom, { area: 'ledger', labelKey: 'ledger.title' });
       case 'settings':
@@ -306,6 +309,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'frog':
       case 'setClock':
       case 'graph':
+      case 'sizes':
         return leaveBonus;
       case 'snack':
         return () => toWorld(`shop-${shopId}`);
@@ -521,6 +525,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <SetClockScreen onBack={leaveBonus} />;
       case 'graph':
         return <GraphScreen onBack={leaveBonus} />;
+      case 'sizes':
+        return <SizesScreen onBack={leaveBonus} />;
       case 'stickers':
         return <StickerBookScreen onBack={() => setScreen('room')} />;
       case 'inventory':

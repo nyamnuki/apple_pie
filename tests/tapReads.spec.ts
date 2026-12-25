@@ -12,6 +12,7 @@ const GAMES = [
   { id: 'dots', region: /^바람 언덕/ },
   { id: 'setClock', region: /^무지개 호수/ },
   { id: 'graph', region: /^사과 과수원/ },
+  { id: 'sizes', region: /^달빛 숲/ },
 ] as const;
 
 async function village(page: Page, region: RegExp, voices: string[]) {
