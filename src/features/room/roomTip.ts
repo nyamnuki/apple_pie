@@ -13,12 +13,12 @@ export type RoomTip = { key: TranslationKey; nameKey?: TranslationKey; regionKey
 
 const COZY: TranslationKey[] = ['room.tips.cozy1', 'room.tips.cozy2', 'room.tips.cozy3'];
 
-export function roomTip(game: GameState, layout: RoomLayout, now = new Date(), freshBonus: readonly RegionId[] = []): RoomTip {
+export function roomTip(game: GameState, layout: RoomLayout, now = new Date(), freshBonus: readonly RegionId[] = [], bonusDays: readonly string[] = []): RoomTip {
   // 1) 아직 놀이를 하나도 안 했다
   if (game.completedLessons.length === 0) return { key: 'room.tips.firstGame' };
 
   // 1-1) 며칠 만에 돌아왔다: 반갑게 맞는다 (오래 쉬었다고 탓하지 않는다. 놀이를 하나 하면 다음 말로 넘어간다)
-  if (daysAway(game, now) >= AWAY_DAYS) return { key: 'room.tips.welcomeBack' };
+  if (daysAway(game, now, bonusDays) >= AWAY_DAYS) return { key: 'room.tips.welcomeBack' };
 
   // 2) 새로 열렸는데 아직 안 가 본 마을
   const fresh = REGIONS.find((r) => r.unlock.type !== 'always' && isRegionOpen(r.id, game.completedLessons, game.startRegion) && regionProgress(r.id, game.completedLessons).done === 0);
@@ -41,9 +41,9 @@ export function roomTip(game: GameState, layout: RoomLayout, now = new Date(), f
 }
 
 // 마지막으로 놀이를 한 날부터 오늘까지 며칠 (기록이 없으면 0).
-// 놀이 기록, 오늘의 문제 도장, 날마다 끝낸 놀이 수 가운데 가장 늦은 날 (오늘의 문제만 푼 날도 왔던 날이다)
+// 놀이 기록, 오늘의 문제 도장, 날마다 끝낸 놀이 수, 덤 놀이를 한 날 가운데 가장 늦은 날 (오늘의 문제나 덤 놀이만 한 날도 왔던 날이다)
 export const AWAY_DAYS = 3;
-export function daysAway(game: Pick<GameState, 'lessonStats'> & Partial<Pick<GameState, 'dailyDone' | 'playDays'>>, now: Date): number {
+export function daysAway(game: Pick<GameState, 'lessonStats'> & Partial<Pick<GameState, 'dailyDone' | 'playDays'>>, now: Date, bonusDays: readonly string[] = []): number {
   const day = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   const fromKey = (k: string) => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k);
@@ -52,6 +52,7 @@ export function daysAway(game: Pick<GameState, 'lessonStats'> & Partial<Pick<Gam
   const days = [
     ...Object.values(game.lessonStats).map((s) => (s ? Date.parse(s.lastPlayed) : NaN)).filter(Number.isFinite).map((t) => day(new Date(t))),
     ...(game.dailyDone ?? []).map(fromKey),
+    ...bonusDays.map(fromKey),
     ...Object.entries(game.playDays ?? {}).filter(([, n]) => n > 0).map(([k]) => fromKey(k)),
   ].filter(Number.isFinite);
   if (days.length === 0) return 0;

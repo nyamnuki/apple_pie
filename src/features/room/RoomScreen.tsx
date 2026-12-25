@@ -9,6 +9,7 @@ import GuideBubble from '../../components/GuideBubble';
 import { useGame } from '../../app/GameProvider';
 import { newCraftableCount, roomTip, unplacedCount } from './roomTip';
 import { freshBonusRegions } from '../bonus/bonus';
+import { readBonusDays } from '../bonus/bonusDays';
 import { roomQuiz, type RoomQuiz } from './roomQuiz';
 import { saveRoomPhoto } from '../photo/roomPhoto';
 import ChoiceButtons from '../math/components/ChoiceButtons';
@@ -46,7 +47,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   const { t, tKey, locale, formatNumber } = useI18n();
   const { layout } = useRoom();
   const { game } = useGame();
-  const tip = roomTip(game, layout, new Date(), freshBonusRegions());
+  const tip = roomTip(game, layout, new Date(), freshBonusRegions(), Object.keys(readBonusDays()));
   // 도감에서 아직 못 본 새 스티커 수 (도감 단추에 작은 수 표시)
   const freshStickers = useMemo(() => unseenStickers(game.stickers).length, [game.stickers]);
   // 루루 옷장(도감 안)에서 아직 못 본 새 옷 수도 같은 단추에 더한다 (보상 화면에서 '새 옷'을 듣고 어디로 갈지 알게)

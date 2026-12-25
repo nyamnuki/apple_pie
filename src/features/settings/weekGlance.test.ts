@@ -28,6 +28,12 @@ describe('어른 화면 이번 주 한눈에', () => {
     expect(g.games).toBe(2);
   });
 
+  it('덤 놀이만 한 날도 놀이한 날 (놀이 수는 그대로)', () => {
+    const g = weekGlance({ ...empty, playDays: { '2026-12-17': 2 } }, today, ['2026-12-15', '2026-12-17', '2026-12-01']);
+    expect(g.days).toBe(2);
+    expect(g.games).toBe(2);
+  });
+
   it('그 기능의 놀이를 이번 주에 모두 처음 끝냈으면 새로 익힌 것', () => {
     const ledger = comparing.map((id, i) => block(id, '2026-12-16', i + 1));
     const g = weekGlance({ ...empty, completedLessons: comparing, ledger }, today);

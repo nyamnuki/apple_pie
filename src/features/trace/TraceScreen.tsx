@@ -44,7 +44,7 @@ export default function TraceScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={MEADOW}>
         <ScreenHeader title={t('trace.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('trace.done')}${result > stage ? ` ${t('trace.moreNext')}` : ''}`} say={[]} />
+        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('trace.done')}${result > stage ? ` ${t('trace.moreNext')}` : ''}`} tapReads say={[]} />
         {/* 오늘 쓴 숫자들 */}
         <ul data-trace-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((n) => (
@@ -174,7 +174,7 @@ function Digit({ n, index, dotted, onBack, onNext }: { n: number; index: number;
           {!done && !demo && <HintButton slim onHint={() => setDemo({ stroke: pen.stroke, at: pen.at })} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} say={say} soon={[t('math.rightPrefix')]} />
+          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div

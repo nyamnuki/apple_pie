@@ -26,7 +26,7 @@ function voiceFor(locale: Locale): SpeechSynthesisVoice | undefined {
 }
 
 // 녹음 파일을 받지 못했을 때 대신 읽을 기기 음성. 그 언어의 목소리가 없는 기기면 null (다른 나라 말투로 읽지 않게)
-function backupVoice(locale: Locale): SpeechSynthesis | null {
+export function backupVoice(locale: Locale): SpeechSynthesis | null {
   const s = synth();
   if (!s || typeof SpeechSynthesisUtterance === 'undefined') return null;
   return s.getVoices().length === 0 || voiceFor(locale) ? s : null;

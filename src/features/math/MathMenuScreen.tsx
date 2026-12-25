@@ -52,7 +52,7 @@ interface Props {
   onBack: () => void;
 }
 
-// 덤 놀이 카드의 글과 그림. quiet: 이름 녹음이 아직 없어 이름 듣기 단추를 두지 않는다 (어느 마을에 있는지와 기억 칸은 bonus.ts)
+// 덤 놀이 카드의 글과 그림. quiet: 이름 녹음이 아직 없다 (이름 듣기는 기기 음성이 있을 때만) (어느 마을에 있는지와 기억 칸은 bonus.ts)
 const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; line: TranslationKey; tone: string; quiet?: boolean }> = {
   quick: { mark: 'data-quick-open', title: 'quick.title', line: 'quick.line', tone: 'bg-sky/60' },
   starLine: { mark: 'data-star-open', title: 'starLine.title', line: 'starLine.line', tone: 'bg-lavender/70' },
@@ -202,7 +202,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
               )}
             </span>
           </button>
-          {!bonus.quiet && <SpeakButton text={t(bonus.title)} className="!h-14 !w-14" />}
+          <SpeakButton text={t(bonus.title)} device={bonus.quiet} className="!h-14 !w-14" />
         </div>
       ))}
     </AppShell>

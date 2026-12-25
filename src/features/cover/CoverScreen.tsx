@@ -51,7 +51,7 @@ export default function CoverScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={WOODS}>
         <ScreenHeader title={t('cover.title')} onBack={onBack} />
-        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('cover.done')}${result.up ? ` ${t('cover.moreNext')}` : ''}`} say={[]} />
+        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('cover.done')}${result.up ? ` ${t('cover.moreNext')}` : ''}`} tapReads say={[]} />
         {/* 오늘 가른 수 다섯 개 */}
         <ul data-cover-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((r, i) => (
@@ -144,7 +144,7 @@ function Covered({ round, index, onBack, onNext }: { round: CoverRound; index: n
           {covered && !done && !slots && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether')]} />
+          <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether')]} />
         </div>
         <section className="flex min-h-[170px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div

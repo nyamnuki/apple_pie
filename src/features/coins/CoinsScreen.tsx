@@ -51,7 +51,7 @@ export default function CoinsScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={CAVE}>
         <ScreenHeader title={t('coins.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('coins.done')}${result.up ? ` ${t('coins.moreNext')}` : ''}`} say={[]} />
+        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('coins.done')}${result.up ? ` ${t('coins.moreNext')}` : ''}`} tapReads say={[]} />
         {/* 오늘 값을 맞춘 물건 다섯 개 */}
         <ul data-coins-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((r, i) => (
@@ -170,7 +170,7 @@ function Purse({ round, stage, index, onBack, onNext }: { round: CoinRound; stag
           {!total && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} say={done ? [prefix] : []} soon={[t('math.rightPrefix'), t('math.foundTogether')]} />
+          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} tapReads say={done ? [prefix] : []} soon={[t('math.rightPrefix'), t('math.foundTogether')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 text-[min(1.5rem,6vw)] font-bold leading-tight">

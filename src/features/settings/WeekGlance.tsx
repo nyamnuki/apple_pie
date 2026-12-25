@@ -2,6 +2,7 @@ import { Star } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
 import { useI18n, type TranslationKey } from '../../i18n';
 import { weekGlance } from './weekGlance';
+import { readBonusDays } from '../bonus/bonusDays';
 import { countingIsNew, playMinutes, playTimeSince, readPlayTime } from './playTime';
 import type { SkillId } from './skills';
 
@@ -9,7 +10,7 @@ import type { SkillId } from './skills';
 export default function WeekGlance({ className }: { className: string }) {
   const { t, locale, formatNumber } = useI18n();
   const { game } = useGame();
-  const g = weekGlance(game, new Date());
+  const g = weekGlance(game, new Date(), Object.keys(readBonusDays()));
   const time = playMinutes(readPlayTime(), new Date());
   const since = playTimeSince();
   const dateFmt = new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric' });
