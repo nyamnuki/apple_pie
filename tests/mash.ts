@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 // 마구 눌러 볼 화면들. 아이폰 쪽(WebKit)은 첫째만 제 크기(390×664)로 본다.
-//  - 낮은 세로: 주소창이 있는 아이폰 SE, 옆으로: 옆으로 돌린 아이폰 SE, 영어: 글이 더 길다, 큰 글씨: 설정의 '아주 큰 글씨'를 보통 아이폰에서
+//  - 낮은 세로: 주소창이 있는 아이폰 SE, 옆으로: 옆으로 돌린 아이폰 SE, 영어: 글이 더 길다, 큰 글씨: 설정의 '아주 큰 글씨'를 보통 아이폰과 가장 작은 아이폰(SE)에서
 export const WAYS = [
   { name: '', locale: 'ko', text: 'normal', size: { width: 375, height: 553 } },
   { name: ' (옆으로)', locale: 'ko', text: 'normal', size: { width: 667, height: 331 } },
