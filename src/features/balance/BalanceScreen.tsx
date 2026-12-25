@@ -192,23 +192,26 @@ function Scale({ left, known, placed, lean, total }: { left: number[]; known: nu
 // total: 힌트를 보면 접시 위에 모두 더한 수
 function Pan({ x, drop, blocks, total = null }: { x: number; drop: number; blocks: ({ n: number; fill: string } | null)[]; total?: number | null }) {
   const width = blocks.length * 50 + (blocks.length - 1) * 12;
+  const fit = blocks.length > 2 ? 0.72 : 1; // 세 수는 조금 작게 그려 접시 안에 놓는다
   return (
     <g style={{ ...MOVE, transform: `translate(${x}px, ${34 + drop}px)` }}>
       <path d="M0 2 L-58 104 M0 2 L58 104" stroke={EDGE} strokeWidth="2" fill="none" strokeOpacity="0.55" />
       <path d="M-64 104 H64 C58 118 36 122 0 122 C-36 122 -58 118 -64 104 Z" fill="#E3B98C" stroke={EDGE} strokeWidth="2.5" strokeLinejoin="round" />
-      {blocks.map((b, i) => {
-        const left = -width / 2 + i * 62;
-        return (
-          <g key={i} transform={`translate(${left} 0)`}>
-            {i > 0 && (
-              <text x="-6" y="86" textAnchor="middle" fontSize="17" fontWeight="700" fill="#59483C">
-                +
-              </text>
-            )}
-            <Block block={b} />
-          </g>
-        );
-      })}
+      <g transform={fit === 1 ? undefined : `translate(0 102) scale(${fit}) translate(0 -102)`}>
+        {blocks.map((b, i) => {
+          const left = -width / 2 + i * 62;
+          return (
+            <g key={i} transform={`translate(${left} 0)`}>
+              {i > 0 && (
+                <text x="-6" y="86" textAnchor="middle" fontSize="17" fontWeight="700" fill="#59483C">
+                  +
+                </text>
+              )}
+              <Block block={b} />
+            </g>
+          );
+        })}
+      </g>
       {total !== null && (
         <g data-balance-total={total} className="animate-pop" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
           <rect x="-24" y="8" width="48" height="32" rx="16" fill="#FFF5DF" stroke={EDGE} strokeWidth="2.5" />

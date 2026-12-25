@@ -7,7 +7,7 @@ const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', '
 const GAMES = [
   { id: 'quick', region: 'acornVillage', open: '[data-quick-open]', key: 'mathTown.quickLook', stage: 2, field: '[data-quick-phase]' },
   { id: 'starLine', region: 'moonlightForest', open: '[data-star-open]', key: 'mathTown.starLine', stage: 4, field: '[data-star-track]' },
-  { id: 'balance', region: 'crystalCave', open: '[data-balance-open]', key: 'mathTown.balance', stage: 2, field: '[data-balance-state]' },
+  { id: 'balance', region: 'crystalCave', open: '[data-balance-open]', key: 'mathTown.balance', stage: 3, field: '[data-balance-state]' },
   { id: 'tenPairs', region: 'sunnyMeadow', open: '[data-ten-open]', key: 'mathTown.tenPairs', stage: 2, field: '[data-ten-box]' },
   { id: 'numberBoard', region: 'windyHill', open: '[data-board-open]', key: 'mathTown.numberBoard', stage: 3, field: '[data-board-grid]' },
   { id: 'evenPonds', region: 'rainbowLake', open: '[data-pond-open]', key: 'mathTown.evenPonds', stage: 2, field: '[data-pond-board]' },

@@ -18,7 +18,7 @@ describe('저울 맞추기', () => {
         rounds.forEach((r, i) => {
           const total = sum(r.left);
           expect(r.known + r.answer).toBe(total);
-          expect(r.left).toHaveLength(stage === 0 ? 1 : 2);
+          expect(r.left).toHaveLength([1, 2, 2, 3][stage]);
           for (const n of [...r.left, r.known, r.answer]) {
             expect(n).toBeGreaterThanOrEqual(1);
             expect(n).toBeLessThanOrEqual(10);
@@ -56,6 +56,18 @@ describe('저울 맞추기', () => {
     expect(top(1)).toBeLessThanOrEqual(10);
     expect(top(2)).toBeLessThanOrEqual(18);
     expect(top(2)).toBeGreaterThan(10);
+    expect(top(3)).toBeLessThanOrEqual(18);
+  });
+
+  it('세 수의 단계에는 10이 되는 짝이 든 판이 셋이고, 한곳에 몰리지 않는다', () => {
+    const ten = (r: { left: number[] }) => [r.left[0] + r.left[1], r.left[1] + r.left[2], r.left[0] + r.left[2]].includes(10);
+    const firsts = Array.from({ length: 300 }, (_, s) => balanceRounds(3, seeded(s + 1))).map((rounds) => {
+      expect(rounds.filter(ten)).toHaveLength(3);
+      return ten(rounds[0]);
+    });
+    const share = firsts.filter(Boolean).length / firsts.length;
+    expect(share).toBeGreaterThan(0.4);
+    expect(share).toBeLessThan(0.8);
   });
 
   it('저울은 무거운 쪽으로 기울고, 같으면 반듯하다', () => {
