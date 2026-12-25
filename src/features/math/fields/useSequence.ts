@@ -25,6 +25,10 @@ export const QUIET_FROM = 20;
 export const LOUD_TAIL = 3;
 // 목소리를 기다리는 가장 긴 시간 (그보다 길면 그냥 넘어간다)
 const VOICE_WAIT_MS = 4000;
+// 끝까지 기다렸는데도 말하고 있던 적이 full 번일 때, 다음 칸에서 기다릴 가장 긴 시간.
+// 시범을 보는 동안 스피커를 자꾸 누르면 칸마다 4초씩 늦어져 17개를 세는 데 1분이 넘게 걸렸다.
+// 긴 안내 문장은 두 칸까지 다 기다리고, 그 뒤로는 수 하나를 읽을 만큼만 기다린다
+export const voiceWait = (full: number) => (full < 2 ? VOICE_WAIT_MS : 1000);
 // 세기가 끝난 뒤 칭찬 문장으로 넘어가기 전에 마지막 수를 다 읽기를 기다리는 가장 긴 시간
 const DONE_WAIT_MS = 2500;
 // 이 순서(0부터)의 칸을 누를 때 수를 소리 없이 넘기는지 (10의 배수는 speakNumber 가 그래도 읽는다)
@@ -42,6 +46,7 @@ export function useSequence({ steps, mode, demoOrder, onDone }: Options) {
   const orderRef = useRef(demoOrder);
   orderRef.current = demoOrder;
   const demoKey = demoOrderKey(demoOrder);
+  const fullWaits = useRef(0);
 
   const pick = useCallback(
     (index: number) => setPicked((prev) => (prev.length >= steps || prev.includes(index) ? prev : [...prev, index])),
@@ -56,10 +61,13 @@ export function useSequence({ steps, mode, demoOrder, onDone }: Options) {
     const index = picked.length;
     let cancelWait = () => {};
     const timer = setTimeout(() => {
+      const from = Date.now();
+      const limit = voiceWait(fullWaits.current);
       cancelWait = whenVoiceIdle(() => {
+        if (Date.now() - from >= limit) fullWaits.current += 1;
         setQuietCount(quietStep(steps, index));
         pick(next);
-      }, VOICE_WAIT_MS);
+      }, limit);
     }, demoDelay(steps));
     return () => {
       clearTimeout(timer);

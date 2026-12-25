@@ -272,6 +272,17 @@ describe('확인하기 시범 속도', () => {
     expect(demoOrderKey([2, 0, 1])).not.toBe(demoOrderKey([0, 1, 2]));
   });
 
+  it('스피커를 자꾸 눌러도 가장 긴 시범이 40초 안에 끝난다', async () => {
+    const { demoDelay, voiceWait } = await import('./fields/useSequence');
+    expect(voiceWait(0)).toBe(4000);
+    expect(voiceWait(1)).toBe(4000); // 긴 안내 문장은 두 칸까지 기다린다
+    for (const n of [5, 12, 17, 20]) {
+      let ms = 0;
+      for (let i = 0; i < n; i++) ms += demoDelay(n) + voiceWait(i);
+      expect(ms).toBeLessThanOrEqual(40_000);
+    }
+  });
+
   it('20개가 넘으면 10의 배수와 마지막 3개만 소리로 읽는다', async () => {
     const { quietStep } = await import('./fields/useSequence');
     // 13개(배 13개)는 하나하나 다 읽는다
