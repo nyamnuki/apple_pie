@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple, butterfly: TwoWings, table: ShapeTable, piece: GapPiece, pie: CutPie, ruler: RulerPencil, train: AppleTrain };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple, butterfly: TwoWings, table: ShapeTable, piece: GapPiece, pie: CutPie, ruler: RulerPencil, train: AppleTrain, cards: NumberCards };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -77,6 +77,26 @@ function ThreeCubes() {
       {cube(12, 9)}
       {cube(4, 23)}
       {cube(20, 23)}
+    </svg>
+  );
+}
+
+// 숫자 카드로 수 만들기 그림: 카드 두 장
+function NumberCards() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.5" strokeLinejoin="round">
+      <g transform="rotate(-8 12 21)">
+        <rect x="3" y="8" width="17" height="25" rx="3" fill="#F2C84B" />
+        <text x="11.5" y="26.5" textAnchor="middle" fontSize="17" fontWeight="700" fill="#59483C" stroke="none">
+          7
+        </text>
+      </g>
+      <g transform="rotate(8 28 21)">
+        <rect x="20.5" y="8" width="17" height="25" rx="3" fill="#CDE6F5" />
+        <text x="29" y="26.5" textAnchor="middle" fontSize="17" fontWeight="700" fill="#59483C" stroke="none">
+          3
+        </text>
+      </g>
     </svg>
   );
 }

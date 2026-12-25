@@ -15,6 +15,7 @@ import { clockRounds } from '../setClock/setClock';
 import { pondRounds } from '../evenPonds/evenPonds';
 import { sizeRounds } from '../sizes/sizes';
 import { cubeRounds } from '../cubes/cubes';
+import { cardsRounds } from '../cards/cards';
 import { trainRounds } from '../train/train';
 import { rulerRounds } from '../ruler/ruler';
 import { pieRounds } from '../pie/pie';
@@ -54,6 +55,7 @@ const GAMES: Partial<Record<BonusScreen, (stage: number) => readonly unknown[]>>
   pie: pieRounds,
   ruler: rulerRounds,
   train: trainRounds,
+  cards: cardsRounds,
 };
 
 describe('못 맞힌 문제를 다음에 열 때까지 기억하기', () => {

@@ -66,6 +66,7 @@ const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; lin
   dots: { mark: 'data-dots-open', title: 'dots.title', line: 'dots.line', tone: 'bg-sky/60', quiet: true },
   cover: { mark: 'data-cover-open', title: 'cover.title', line: 'cover.line', tone: 'bg-apricot/70', quiet: true },
   coins: { mark: 'data-coins-open', title: 'coins.title', line: 'coins.line', tone: 'bg-sun/60', quiet: true },
+  cards: { mark: 'data-cards-open', title: 'cards.title', line: 'cards.line', tone: 'bg-sun/60', quiet: true },
   train: { mark: 'data-train-open', title: 'train.title', line: 'train.line', tone: 'bg-lavender/70', quiet: true },
   ruler: { mark: 'data-ruler-open', title: 'ruler.title', line: 'ruler.line', tone: 'bg-sun/60', quiet: true },
   pie: { mark: 'data-pie-open', title: 'pie.title', line: 'pie.line', tone: 'bg-petal/60', quiet: true },
