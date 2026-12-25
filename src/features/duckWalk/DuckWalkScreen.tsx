@@ -9,9 +9,8 @@ import { useReduceMotion } from '../../services/audio/reduceMotion';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
-import { noteBonusScore } from '../bonus/score';
+import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
-import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
 import { ArrowArt, WalkBoard } from './WalkArt';
 import { DIRS, DUCK_WALK_KEY, LONGEST, ROUNDS, answerPath, nextStage, readStage, roundValue, runsOf, walk, walkRounds, writeStage, type Dir, type Stop, type WalkRound } from './duckWalk';
@@ -24,7 +23,7 @@ const STEP_MS = 380; // 오리가 한 칸 걷는 시간
 export default function DuckWalkScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber: num } = useI18n();
   const [stage, setStage] = useState(readStage);
-  const [example, setExample] = useState(() => !playedAt(DUCK_WALK_KEY)); // 처음 하는 아이에게는 푸는 모습부터
+  const [example, setExample] = useState(() => wantsExample('duckWalk', DUCK_WALK_KEY)); // 처음 하거나 지난번에 어려워한 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<WalkRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
   const back = useBack<WalkRound>('duckWalk', stage, () => walkRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)

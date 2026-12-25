@@ -8,9 +8,8 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { countWord } from '../../services/speech/speech';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
-import { noteBonusScore } from '../bonus/score';
+import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
-import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
 import { FROG_KEY, ROUNDS, SIGNS, frogRounds, nextStage, readStage, roundId, sideText, signOf, valueOf, writeStage, type FrogRound, type Side, type Sign } from './frog';
 
@@ -26,7 +25,7 @@ const sameKind = (r: FrogRound) => SIGNS.indexOf(signOf(r)) * 1000 + valueOf(r.a
 export default function FrogScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber: num } = useI18n();
   const [stage, setStage] = useState(readStage);
-  const [example, setExample] = useState(() => !playedAt(FROG_KEY)); // 처음 하는 아이에게는 푸는 모습부터
+  const [example, setExample] = useState(() => wantsExample('frog', FROG_KEY)); // 처음 하거나 지난번에 어려워한 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 6판
   const missed = useRef<FrogRound[]>([]); // 이번 6판에서 한 번에 못 맞힌 문제
   const back = useBack<FrogRound>('frog', stage, () => frogRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)

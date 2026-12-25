@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { BONUS_SCORE_KEY, clearBonusScores, hardestBonus, noteBonusScore, readBonusScores } from './score';
+import { BONUS_SCORE_KEY, clearBonusScores, hardestBonus, noteBonusScore, readBonusScores, wantsExample } from './score';
 
 const store = new Map<string, string>();
 beforeEach(() => {
@@ -26,6 +26,17 @@ describe('덤 놀이를 지난번에 어떻게 했는지', () => {
     noteBonusScore('frog', 1, 6);
     expect(hardestBonus(yes)).toBe('frog');
     expect(hardestBonus((s) => s !== 'frog')).toBe('graph');
+  });
+
+  it('푸는 모습은 처음 할 때와 지난번에 어려워했을 때만 먼저 보여 준다', () => {
+    const key = 'mathTown.coins';
+    expect(wantsExample('coins', key)).toBe(true);
+    store.set(key, '{"stage":2}');
+    expect(wantsExample('coins', key)).toBe(false); // 결과를 적기 전에 한 놀이
+    noteBonusScore('coins', 2, 5);
+    expect(wantsExample('coins', key)).toBe(true);
+    noteBonusScore('coins', 3, 5);
+    expect(wantsExample('coins', key)).toBe(false);
   });
 
   it('망가진 값은 버린다', () => {

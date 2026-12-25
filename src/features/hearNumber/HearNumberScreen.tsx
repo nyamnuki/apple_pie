@@ -9,9 +9,8 @@ import { countWord } from '../../services/speech/speech';
 import { useCanSpeak, useDeviceVoice } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
-import { noteBonusScore } from '../bonus/score';
+import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
-import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
 import { HEAR_NUMBER_KEY, ROUNDS, hearRounds, nextStage, readStage, roundValue, sinoWord, writeStage, type HearRound } from './hearNumber';
 
@@ -26,7 +25,7 @@ const WORD_FONT = { fontFamily: 'system-ui, sans-serif' } as const;
 export default function HearNumberScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber: num } = useI18n();
   const [stage, setStage] = useState(readStage);
-  const [example, setExample] = useState(() => !playedAt(HEAR_NUMBER_KEY)); // 처음 하는 아이에게는 푸는 모습부터
+  const [example, setExample] = useState(() => wantsExample('hearNumber', HEAR_NUMBER_KEY)); // 처음 하거나 지난번에 어려워한 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<HearRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
   const back = useBack<HearRound>('hearNumber', stage, () => hearRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)

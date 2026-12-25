@@ -60,3 +60,24 @@ for (const game of GAMES) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     });
 }
+
+test('지난번에 어려워한 놀이를 다시 열면 푸는 모습부터, 잘한 놀이는 바로 시작한다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+  await context.addInitScript(() => {
+    localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true }));
+    for (const key of ['coins', 'piece']) localStorage.setItem(`mathTown.${key}`, JSON.stringify({ stage: 1 }));
+    localStorage.setItem('mathTown.bonusScore', JSON.stringify({ coins: { first: 1, of: 5 }, piece: { first: 4, of: 5 } }));
+  });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '놀이하기' }).click();
+  await goToRegion(page, /^수정 동굴/);
+  await page.locator('[data-piece-open] button').first().click();
+  await expect(page.locator('[data-piece-progress="1"]')).toBeVisible();
+  await expect(page.locator('[data-example]')).toHaveCount(0);
+  await page.getByRole('button', { name: ko.a11y.goBack }).first().click();
+  await page.locator('[data-coins-open] button').first().click();
+  await expect(page.locator('[data-example]')).toBeVisible();
+  await page.getByRole('button', { name: ko.quick.try }).click();
+  await expect(page.locator('[data-coins-progress="1"]')).toBeVisible();
+});
