@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { startApp, seed, makeSave, playCountingApples, goToRegion, guide, waitLastButtonEnabled, listBackToMap } from './helpers';
+import { LESSONS } from '../src/data/math/lessons';
+import { en } from '../src/i18n/locales/en';
 
 // 보상 → 공방 → 방에 놓기 → 가방
 test('놀이 보상으로 재료를 모아 공방에서 가구를 만든다', async ({ page, context }) => {
@@ -122,6 +124,21 @@ test('보상 화면 다음 놀이: 같은 마을의 안 한 놀이로 바로 간
   await page.getByRole('button', { name: 'Next: Which Has More?' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Which Has More?');
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible(); // 새 놀이의 살펴보기
+});
+
+test('보상 화면 다음 놀이: 모두 끝냈으면 안 해 본 보너스 놀이로 간다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: LESSONS.map((l) => l.id).filter((id) => id !== 'counting1') }) });
+  await context.addInitScript(() => localStorage.setItem('mathTown.quickLook', '{"stage":1}'));
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await goToRegion(page, /^Acorn Village/);
+  await playCountingApples(page);
+  await page.getByRole('button', { name: `Next: ${en.trace.title}` }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.trace.title);
+  await expect(page.locator('[data-trace-board]')).toBeVisible();
+  await page.getByRole('button', { name: 'Go back' }).click();
+  await expect(page.locator('[data-hall="acornVillage"]')).toBeVisible(); // 한 칸 뒤는 그 마을
 });
 
 test('놀이: 몇 개 더 많을까? (위아래로 짝지으면 남는 수)', async ({ page, context }) => {

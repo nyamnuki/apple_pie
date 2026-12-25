@@ -467,6 +467,15 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
                       setScreen('lesson');
                     })
             }
+            onNextBonus={
+              lessonFrom === 'festival'
+                ? undefined
+                : (region, bonus) =>
+                    leaveLesson(() => {
+                      setRegionId(region);
+                      setScreen(bonus);
+                    })
+            }
             onComplete={() => {
               setFinished(true);
               if (lessonFrom !== 'festival') return;
