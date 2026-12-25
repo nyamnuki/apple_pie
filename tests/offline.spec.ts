@@ -14,9 +14,15 @@ test.use({ serviceWorkers: 'allow' });
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 async function ownSite() {
+  let deployed = false; // 새 버전이 올라갔는지: 첫 화면이 가리키는 코드 주소와 서비스 워커가 달라진다
   const server = createServer((req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url!, 'http://x').pathname));
-    readFile(join(DIST, path.endsWith('/') ? `${path}index.html` : path)).then(
+    const edit = (body: Buffer) => {
+      if (!deployed) return body;
+      if (path === '/') return body.toString().replace(/(src=".\/assets\/index-[^"]+\.js)"/, '$1?new"');
+      return path === '/sw.js' ? body.toString().replace("'math-town-' + \"", "'math-town-' + \"new-") : body;
+    };
+    readFile(join(DIST, path.endsWith('/') ? `${path}index.html` : path)).then(edit).then(
       (body) => res.writeHead(200, { 'content-type': TYPES[extname(path) || '.html'] ?? 'application/octet-stream' }).end(body),
       () => res.writeHead(404).end(),
     );
@@ -24,6 +30,7 @@ async function ownSite() {
   await new Promise<void>((ok) => server.listen(0, 'localhost', ok));
   return {
     url: `http://localhost:${(server.address() as AddressInfo).port}`,
+    deploy: () => { deployed = true; },
     stop: () => new Promise<void>((ok) => { server.close(() => ok()); server.closeAllConnections(); }),
   };
 }
@@ -140,4 +147,32 @@ test('한 번 들은 목소리는 인터넷이 끊겨도, 새 버전이 나와�
     `./voice/ko/${clips[2]}`,
   );
   expect(played).toBe('ended');
+});
+
+test('켜 둔 앱: 오랜만에 돌아오면 새 버전을 받고, 놀이 중이 아닐 때 다시 연다', async ({ page }) => {
+  const site = await ownSite();
+  await controlled(page, site.url);
+  const version = () => page.evaluate(() => document.querySelector('script[type="module"]')!.getAttribute('src')!.endsWith('?new'));
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play' }).click(); // 지도
+  expect(await version()).toBe(false);
+  site.deploy();
+  // 앱을 두고 한 시간 뒤에 돌아왔다
+  await page.evaluate(() => {
+    const see = (state: string) => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+    see('hidden');
+    const real = Date.now;
+    Date.now = () => real() + 60 * 60_000;
+    see('visible');
+  });
+  await expect.poll(() => version().catch(() => false), { timeout: 20_000 }).toBe(true);
+  // 새로 연 앱은 되풀이해서 다시 열리지 않는다
+  await page.evaluate(() => ((window as unknown as { same: boolean }).same = true));
+  await startApp(page);
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true);
+  await site.stop();
 });

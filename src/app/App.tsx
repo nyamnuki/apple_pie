@@ -4,6 +4,7 @@ import TitleScreen from './screens/TitleScreen';
 import RoomScreen from '../features/room/RoomScreen';
 import MathMenuScreen from '../features/math/MathMenuScreen';
 import BreakReminder from '../features/breaks/BreakReminder';
+import AutoUpdate from './AutoUpdate';
 import PlayTimeTracker from '../features/settings/PlayTimeTracker';
 import WorldScreen, { type WorldStart } from '../features/world/WorldScreen';
 import { prewarmWorld } from '../features/world/WorldArt';
@@ -186,6 +187,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       </TrailProvider>
       <BreakReminder />
       {/* 어른 화면(설정·어른 확인·어른 설정)을 보는 시간은 아이 놀이 시간이 아니다 */}
+      <AutoUpdate screen={screen} />
       <PlayTimeTracker paused={screen === 'settings' || screen === 'parentGate' || screen === 'parent'} />
     </>
   );
