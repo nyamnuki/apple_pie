@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { BONUS_OF, COINS, COVER, DOTS, FROG, TRACE, bonusesIn, bonusFromBackup, bonusPlayed, bonusStage, bonusStages, clearBonus, freshBonusRegions, restoreBonus } from './bonus';
+import { BONUS_OF, COINS, COVER, DOTS, FROG, SET_CLOCK, TRACE, bonusesIn, bonusFromBackup, bonusPlayed, bonusStage, bonusStages, clearBonus, freshBonusRegions, restoreBonus } from './bonus';
 import { QUICK_KEY, writeStage as writeQuick } from '../quick/quick';
 import { TEN_PAIRS_KEY, writeStage as writeTen } from '../tenPairs/tenPairs';
 import { NUMBER_BOARD_KEY, writeStage as writeBoard } from '../numberBoard/numberBoard';
@@ -21,6 +21,7 @@ import { DOTS_KEY, writeStage as writeDots } from '../dots/dots';
 import { COVER_KEY, writeStage as writeCover } from '../cover/cover';
 import { COINS_KEY, writeStage as writeCoins } from '../coins/coins';
 import { FROG_KEY, writeStage as writeFrog } from '../frog/frog';
+import { SET_CLOCK_KEY, writeStage as writeClock } from '../setClock/setClock';
 import { STAR_LINE_KEY, writeStage as writeStar } from '../starLine/starLine';
 
 describe('보너스 놀이', () => {
@@ -40,7 +41,8 @@ describe('보너스 놀이', () => {
     expect(COVER.key).toBe(COVER_KEY);
     expect(COINS.key).toBe(COINS_KEY);
     expect(FROG.key).toBe(FROG_KEY);
-    expect(REGIONS.map((r) => bonusesIn(r.id).length)).toEqual([2, 2, 2, 2, 2, 1, 1]); // 도토리 마을에는 '숫자 따라 그리기', 달빛 숲에는 '바구니 속 도토리', 수정 동굴에는 '동전으로 딱 맞게', 햇살 들판에는 '개구리 입은 어느 쪽?', 바람 언덕에는 '점 이어 그림 그리기'가 더 있다
+    expect(SET_CLOCK.key).toBe(SET_CLOCK_KEY);
+    expect(REGIONS.map((r) => bonusesIn(r.id).length)).toEqual([2, 2, 2, 2, 2, 2, 1]); // 도토리 마을에는 '숫자 따라 그리기', 달빛 숲에는 '바구니 속 도토리', 수정 동굴에는 '동전으로 딱 맞게', 햇살 들판에는 '개구리 입은 어느 쪽?', 무지개 호수에는 '시계 맞추기', 바람 언덕에는 '점 이어 그림 그리기'가 더 있다
   });
 
   it('어른 화면의 단계는 1부터, 안 해 봤거나 망가진 값은 없음', () => {
@@ -66,13 +68,14 @@ describe('보너스 놀이', () => {
     writePonds(0);
     writeFill(0);
     // 덤 놀이가 하나 더 있는 마을은 그것까지 해 봐야 빠진다
-    expect(freshBonusRegions()).toEqual(['acornVillage', 'moonlightForest', 'crystalCave', 'sunnyMeadow', 'windyHill']);
+    expect(freshBonusRegions()).toEqual(['acornVillage', 'moonlightForest', 'crystalCave', 'sunnyMeadow', 'windyHill', 'rainbowLake']);
     localStorage.setItem('mathTown.save', 'keep');
     writeTrace(2);
     writeDots(1);
     writeCover(1);
     writeCoins(1);
     writeFrog(1);
+    writeClock(1);
     expect(freshBonusRegions()).toEqual([]);
     clearBonus();
     expect(localStorage.getItem(TRACE_KEY)).toBeNull();
@@ -80,6 +83,7 @@ describe('보너스 놀이', () => {
     expect(localStorage.getItem(COVER_KEY)).toBeNull();
     expect(localStorage.getItem(COINS_KEY)).toBeNull();
     expect(localStorage.getItem(FROG_KEY)).toBeNull();
+    expect(localStorage.getItem(SET_CLOCK_KEY)).toBeNull();
     expect(freshBonusRegions()).toHaveLength(7);
     expect(localStorage.getItem('mathTown.save')).toBe('keep');
   });
