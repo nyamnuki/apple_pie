@@ -25,7 +25,9 @@ export const TRACE = { screen: 'trace', key: 'mathTown.trace' } as const;
 export const DOTS = { screen: 'dots', key: 'mathTown.dots' } as const;
 // 달빛 숲에 하나 더 있는 덤 놀이: 바구니 속 도토리 (더하기와 빼기를 배운 바로 다음 마을에서 수 가르기)
 export const COVER = { screen: 'cover', key: 'mathTown.cover' } as const;
-const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }>> = { acornVillage: TRACE, windyHill: DOTS, moonlightForest: COVER };
+// 수정 동굴에 하나 더 있는 덤 놀이: 동전으로 딱 맞게 (10씩 묶어 세기 다음에 10원, 50원, 100원으로 값 만들기)
+export const COINS = { screen: 'coins', key: 'mathTown.coins' } as const;
+const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }>> = { acornVillage: TRACE, windyHill: DOTS, moonlightForest: COVER, crystalCave: COINS };
 
 // 마을의 놀이 목록 아래에 보이는 덤 놀이 모두
 export const bonusesIn = (region: RegionId): { screen: BonusScreen; key: string }[] => [...(BONUS_OF[region] ? [BONUS_OF[region]] : []), ...(MORE[region] ? [MORE[region]] : [])];
@@ -52,9 +54,9 @@ export const clearBonus = () => SLOTS.forEach(([, key]) => removeKey(key));
 
 // ===== 백업 파일 =====
 // 단계는 게임 저장과 다른 칸에 있어 백업 파일에 따로 담는다 (기기를 바꿔도 단계가 처음으로 돌아가지 않게)
-type Slot = RegionId | 'trace' | 'dots' | 'cover';
+type Slot = RegionId | 'trace' | 'dots' | 'cover' | 'coins';
 export type BonusStages = Partial<Record<Slot, number>>; // 0부터 센 단계. 안 해 본 놀이는 없다
-const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key]];
+const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key], ['coins', COINS.key]];
 const STAGE_MAX = 9; // 이보다 큰 수는 망가진 값
 
 export function bonusStages(): BonusStages {

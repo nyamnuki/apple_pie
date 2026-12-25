@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -59,6 +59,20 @@ function DotStar() {
       {at.map(([x, y], i) => (
         <circle key={x + y * 50} cx={x} cy={y} r="2.8" fill={i < 7 ? '#F3C48A' : '#FFF5DF'} stroke="#6B5444" strokeWidth="1.4" />
       ))}
+    </svg>
+  );
+}
+
+// 동전으로 딱 맞게 그림
+function CoinPile() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" fontWeight="700" textAnchor="middle" fill="#3F342C">
+      <circle cx="26" cy="13" r="10.5" fill="#DFE4E8" stroke="#6F7B86" strokeWidth="1.5" />
+      <text x="26" y="16.2" fontSize="9">50</text>
+      <circle cx="13" cy="26" r="10" fill="#E9AE84" stroke="#9A5B38" strokeWidth="1.5" />
+      <text x="13" y="29.2" fontSize="9">10</text>
+      <circle cx="29.5" cy="30" r="8" fill="#E9AE84" stroke="#9A5B38" strokeWidth="1.5" />
+      <text x="29.5" y="32.7" fontSize="7.6">10</text>
     </svg>
   );
 }
