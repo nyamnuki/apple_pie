@@ -12,6 +12,10 @@ export interface BonusScore {
   of: number; // 낸 문제
 }
 
+// 결과를 적는 놀이. 그림을 따라 그리거나 카드를 짝짓는 놀이는 맞힌 문제를 세지 않는다
+type Scored = Exclude<BonusScreen, 'trace' | 'dots' | 'tenPairs'>;
+export const isScored = (screen: BonusScreen): screen is Scored => screen !== 'trace' && screen !== 'dots' && screen !== 'tenPairs';
+
 const ok = (v: unknown): v is BonusScore => {
   const s = v as Partial<BonusScore> | null;
   return typeof s === 'object' && s !== null && Number.isInteger(s.first) && Number.isInteger(s.of) && s.first! >= 0 && s.of! > 0 && s.of! <= 20 && s.first! <= s.of!;
@@ -27,5 +31,5 @@ export function readBonusScores(): Partial<Record<BonusScreen, BonusScore>> {
   }
 }
 
-export const noteBonusScore = (screen: BonusScreen, first: number, of: number) => writeString(BONUS_SCORE_KEY, JSON.stringify({ ...readBonusScores(), [screen]: { first, of } }));
+export const noteBonusScore = (screen: Scored, first: number, of: number) => writeString(BONUS_SCORE_KEY, JSON.stringify({ ...readBonusScores(), [screen]: { first, of } }));
 export const clearBonusScores = () => removeKey(BONUS_SCORE_KEY);
