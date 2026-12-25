@@ -488,14 +488,16 @@ function fitProduct(groups: number, size: number, cap: number): [number, number]
   return [a, size];
 }
 
-// 숫자 답의 선택지 4 개: 정답 + 아이가 실제로 하기 쉬운 실수
+// 숫자 답의 선택지 4 개: 정답 + 아이가 실제로 하기 쉬운 실수.
+// 정답보다 큰 것과 작은 것의 수를 판마다 바꾼다: 하기 쉬운 실수는 한쪽으로 몰려 있어서 (빠뜨리면 늘 작다)
+// 그대로 두면 세어 보지 않고 가장 큰 수만 골라도 맞는다
 export function numberChoices(scene: MathScene, rng: Rng): number[] {
   const answer = answerOf(scene) as number;
-  const near = [answer - 1, answer + 1, answer - 2, answer + 2];
+  const near = [answer - 1, answer + 1, answer - 2, answer + 2, answer - 3, answer + 3];
   let likely: number[] = [];
-  if (scene.kind === 'groups' && scene.size === 10) likely = [scene.ones * 10 + scene.groups, answer - 10, scene.groups * 10]; // 자리 바꾸기, 묶음 하나 덜 세기, 낱개 빼먹기
-  else if (scene.kind === 'groups' && scene.size === 5) likely = [scene.groups + scene.ones, answer - 5, scene.groups * 5]; // 묶음을 1 로 세기, 묶음 하나 덜 세기, 따로 있는 것 빼먹기
-  else if (scene.kind === 'groups') likely = [scene.groups * 2, scene.groups]; // 혼자인 것 빼먹기, 짝을 1 로 세기
+  if (scene.kind === 'groups' && scene.size === 10) likely = [scene.ones * 10 + scene.groups, answer - 10, answer + 10, scene.groups * 10]; // 자리 바꾸기, 묶음 하나 덜·더 세기, 낱개 빼먹기
+  else if (scene.kind === 'groups' && scene.size === 5) likely = [scene.groups + scene.ones, answer - 5, answer + 5, scene.groups * 5]; // 묶음을 1 로 세기, 묶음 하나 덜·더 세기, 따로 있는 것 빼먹기
+  else if (scene.kind === 'groups') likely = [scene.groups * 2, scene.groups, scene.groups * 2 + 2]; // 혼자인 것 빼먹기, 짝을 1 로 세기, 혼자인 것도 짝으로 세기
   else if (scene.kind === 'subtract') likely = shuffle(rng, [scene.remove, scene.start, scene.start + scene.remove]).slice(0, 2); // 빼는 수를 답하기, 처음 수 그대로, 더해 버리기 중 둘 (하나는 가까운 수: 세다 틀린 실수)
   else if (scene.kind === 'count') likely = [answer - 1, answer + 1]; // 하나 빠뜨리기, 하나를 두 번 세기
   else if (scene.kind === 'add') likely = [answer - 10 > 0 ? answer - 10 : answer + 3];
@@ -505,10 +507,13 @@ export function numberChoices(scene: MathScene, rng: Rng): number[] {
   else if (scene.kind === 'double') likely = [scene.n, scene.n + 1]; // 한쪽만 세기, 하나만 더하기
   else if (scene.kind === 'makeTen') likely = [scene.have, 10 + scene.have]; // 있는 수를 답하기, 10 에 더하기
   else if (scene.kind === 'difference') likely = [scene.b, scene.a, scene.a + scene.b]; // 적은 쪽·많은 쪽 수, 둘을 더하기
-  else if (scene.kind === 'equalGroups' || scene.kind === 'times') likely = [scene.groups, scene.size, scene.groups + scene.size, answer - scene.size]; // 바구니만 세기, 한 바구니, 더하기, 바구니 하나 빼먹기
-  else if (scene.kind === 'array') likely = [scene.rows, scene.cols, scene.rows + scene.cols, answer - scene.cols]; // 줄 수, 한 줄, 더하기, 한 줄 빼먹기
+  else if (scene.kind === 'equalGroups' || scene.kind === 'times') likely = [scene.groups, scene.size, scene.groups + scene.size, answer - scene.size, answer + scene.size]; // 바구니만 세기, 한 바구니, 더하기, 바구니 하나 빼먹기·두 번 세기
+  else if (scene.kind === 'array') likely = [scene.rows, scene.cols, scene.rows + scene.cols, answer - scene.cols, answer + scene.cols]; // 줄 수, 한 줄, 더하기, 한 줄 빼먹기·두 번 세기
   const pool = [...new Set([...shuffle(rng, likely), ...shuffle(rng, near)])].filter((n) => n > 0 && n !== answer);
-  return [answer, ...pool.slice(0, 3)].sort((x, y) => x - y);
+  const above = pool.filter((n) => n > answer);
+  const below = pool.filter((n) => n < answer);
+  const wantAbove = Math.max(3 - below.length, Math.min(above.length, pick(rng, [0, 1, 1, 2, 2, 3])));
+  return [answer, ...above.slice(0, wantAbove), ...below.slice(0, 3 - wantAbove)].sort((x, y) => x - y);
 }
 
 // 시계 선택지: 정답 + 한 시간 차이 + (30분이면 정각, 정각이면 30분) + 짧은바늘·긴바늘을 바꿔 읽은 실수

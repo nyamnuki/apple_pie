@@ -375,6 +375,28 @@ describe('도전 단계가 바뀌어도 같은 문제는 다시 나오지 않는
     });
 });
 
+describe('선택지의 크기 순서로는 답을 맞힐 수 없다', () => {
+  // 세지 않고 '가장 큰 수'나 '가장 작은 수'만 고르는 아이가 계속 맞히지 않게
+  for (const lesson of LESSONS.filter((l) => typeof answerOf(l.apply) === 'number' && l.apply.kind !== 'chain'))
+    it(`${lesson.id}: 정답이 한 자리에 몰리지 않는다`, () => {
+      for (const part of ['predict', 'apply'] as const) {
+        const rank = [0, 0, 0, 0];
+        let n = 0;
+        for (const level of ['normal', 'hard'] as const)
+          for (const boost of [0, 2])
+            for (let p = 1; p <= 80; p++) {
+              const v = lessonForPlay(lesson, p, level, boost);
+              const choices = (part === 'predict' ? v.predictChoices : v.applyChoices) as number[];
+              expect(choices).toHaveLength(4);
+              expect(choices).toEqual([...choices].sort((a, b) => a - b));
+              rank[choices.indexOf(answerOf(v[part]) as number)] += 1;
+              n += 1;
+            }
+        expect(Math.max(...rank) / n, `${part} ${rank}`).toBeLessThan(0.55);
+      }
+    });
+});
+
 describe('높은 도전 단계도 여러 가지 문제가 나온다', () => {
   const scenes = (id: string, level: 'normal' | 'hard', boost: number) => Array.from({ length: 80 }, (_, p) => lessonForPlay(LESSONS.find((l) => l.id === id)!, p + 1, level, boost));
   it('묶음·줄·곱하기: 가장 높은 단계에서 3·4·5씩이 모두 나오고 모두 20 을 넘는다', () => {
