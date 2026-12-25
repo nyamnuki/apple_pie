@@ -56,6 +56,7 @@ export type Area =
   | 'sizes'
   | 'blocks'
   | 'story'
+  | 'cubes'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -100,6 +101,7 @@ export const AREA_TONE: Record<Area, string> = {
   sizes: 'bg-coral',
   blocks: 'bg-sky',
   story: 'bg-lavender',
+  cubes: 'bg-leaf',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -137,6 +139,7 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   sizes: (p) => <Puzzle {...p} />,
   blocks: (p) => <Puzzle {...p} />,
   story: (p) => <Puzzle {...p} />,
+  cubes: (p) => <Puzzle {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,

@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -59,6 +59,24 @@ function DotStar() {
       {at.map(([x, y], i) => (
         <circle key={x + y * 50} cx={x} cy={y} r="2.8" fill={i < 7 ? '#F3C48A' : '#FFF5DF'} stroke="#6B5444" strokeWidth="1.4" />
       ))}
+    </svg>
+  );
+}
+
+// 블록 더미 세기 그림: 블록 셋
+function ThreeCubes() {
+  const cube = (x: number, y: number) => (
+    <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+      <path d="M0 0 L8 -4.6 L16 0 L8 4.6 Z" fill="#F6C88B" />
+      <path d="M0 0 L8 4.6 V14 L0 9.4 Z" fill="#D98E4A" />
+      <path d="M16 0 L8 4.6 V14 L16 9.4 Z" fill="#B9743A" />
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.3" strokeLinejoin="round">
+      {cube(12, 9)}
+      {cube(4, 23)}
+      {cube(20, 23)}
     </svg>
   );
 }

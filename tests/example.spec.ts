@@ -11,6 +11,7 @@ const GAMES = [
   { id: 'set-clock', region: /^무지개 호수/, end: '[data-example] circle[fill="#B9CF8E"]' },
   { id: 'graph', region: /^사과 과수원/, end: '[data-example] [data-graph-column="2"] [data-graph-cell="full"]' },
   { id: 'sizes', region: /^달빛 숲/, end: '[data-example] [data-sizes-badge="3"]' },
+  { id: 'cubes', region: /^햇살 들판/, end: '[data-example]:has-text("= 4")' },
   { id: 'story', region: /^바람 언덕/, end: '[data-example]:has-text("= 5")' },
   { id: 'blocks', region: /^수정 동굴/, end: '[data-example]:has-text("= 37")' },
 ] as const;
