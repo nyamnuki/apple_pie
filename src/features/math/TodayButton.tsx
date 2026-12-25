@@ -24,9 +24,10 @@ export default function TodayButton({ pick, onPlay, className = '' }: { pick: To
   // 어느 마을의 놀이인지 작은 마을 딱지로 (누르면 그 마을 안의 놀이로 바로 간다는 걸 미리 보여 줌). 바구니는 여러 마을이 섞여서 없음
   const region = basket ? null : getRegion(lesson.region);
   const regionName = region ? t(region.nameKey as TranslationKey) : '';
-  // 오늘 목표 알맹이 3개: 오늘 끝낸 놀이만큼 채워진다 (마무리 장면이 나오는 3개와 같은 수).
+  // 오늘 목표 알맹이 3개: 오늘 끝낸 놀이만큼 채워진다. 끝까지 한 덤 놀이도 센다 (마무리 장면이 나오는 3개와 같은 수).
   // 다른 어린이 수학 앱의 '오늘 목표'처럼 오늘 얼마나 했는지만 보여 준다. 연속 일수·벌은 없다.
-  const done = Math.min(readDayLog().lessons.length, WRAP_EVERY);
+  const log = readDayLog();
+  const done = Math.min(log.lessons.length + log.bonus.length, WRAP_EVERY);
   const goalText = t('today.goal', { n: formatNumber(done), total: formatNumber(WRAP_EVERY) });
   const aria = `${region ? t('today.ariaWhere', { title, region: regionName }) : t('today.aria', { title })}. ${goalText}`;
   return (
