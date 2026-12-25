@@ -13,6 +13,7 @@ import './styles/index.css';
 import WatercolorDefs from './components/art/WatercolorDefs';
 import ArtGallery from './features/dev/ArtGallery';
 import { watchStaleChunks } from './app/staleChunk';
+import { watchTaps } from './app/tapRest';
 
 // 배포된 앱만: 인터넷 없이도 열리도록 서비스 워커를 등록한다 (개발 중에는 하지 않는다)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -25,6 +26,9 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 
 // 앱을 켜 둔 채 새 버전이 올라가 옛 화면 조각을 못 받으면 한 번만 다시 연다
 watchStaleChunks();
+
+// 연달아 톡톡 눌러도 방금 나온 단추가 바로 눌리지 않게
+watchTaps();
 
 // 시작할 때 저장본을 한 번 불러온다 (없거나 망가졌으면 처음 상태)
 const save = loadGame();
