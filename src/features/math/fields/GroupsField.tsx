@@ -35,7 +35,7 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
 
   return (
     <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
-      <div className={`flex max-w-full flex-wrap items-center justify-center ${slim ? 'gap-1.5' : tight ? 'gap-2' : 'gap-3'}`}>
+      <div className={`flex max-w-full flex-wrap items-center justify-center ${dense && scene.groups > 12 ? 'gap-1' : slim ? 'gap-1.5' : tight ? 'gap-2' : 'gap-3'}`}>
         {range(scene.groups).map((g) => {
           const n = picked.indexOf(g);
           const body = (
