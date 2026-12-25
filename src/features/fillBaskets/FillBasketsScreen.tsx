@@ -12,7 +12,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore } from '../bonus/score';
-import { withMissed } from '../bonus/missed';
+import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { MAX_COUNT, ROUNDS, basketRounds, judge, nextStage, readStage, startPacked, sumText, writeStage, type BasketRound, type Packed, type Verdict } from './fillBaskets';
 
 // 사과 똑같이 넣기 (fillBaskets.ts). 사과 과수원 놀이 목록 아래에서 연다.
@@ -25,7 +25,7 @@ export default function FillBasketsScreen({ onBack }: { onBack: () => void }) {
   const [stage, setStage] = useState(readStage);
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<BasketRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
-  const back = useRef<BasketRound[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
+  const back = useBack<BasketRound>('fillBaskets', stage, () => basketRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const rounds = useMemo(() => withMissed(basketRounds(stage), back.current, (r) => r.groups * r.size), [stage, game]);
   const [index, setIndex] = useState(0);
@@ -41,6 +41,7 @@ export default function FillBasketsScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
+    rememberMissed('fillBaskets', next, next >= stage ? missed.current : []);
     noteBonus('fillBaskets');
     noteBonusScore('fillBaskets', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });

@@ -9,7 +9,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore } from '../bonus/score';
-import { withMissed } from '../bonus/missed';
+import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { ROUNDS, STAGES, evened, isEven, moveDuck, nextStage, pondRounds, readStage, writeStage, type PondRound } from './evenPonds';
 
 // 오리 연못 맞추기 (evenPonds.ts). 무지개 호수 놀이 목록 아래에서 연다.
@@ -22,7 +22,7 @@ export default function EvenPondsScreen({ onBack }: { onBack: () => void }) {
   const [stage, setStage] = useState(readStage);
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<PondRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
-  const back = useRef<PondRound[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
+  const back = useBack<PondRound>('evenPonds', stage, () => pondRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const rounds = useMemo(() => withMissed(pondRounds(stage), back.current, (r) => r.left + r.right), [stage, game]);
   const [index, setIndex] = useState(0);
@@ -38,6 +38,7 @@ export default function EvenPondsScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
+    rememberMissed('evenPonds', next, next >= stage ? missed.current : []);
     noteBonus('evenPonds');
     noteBonusScore('evenPonds', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });

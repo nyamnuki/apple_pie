@@ -52,6 +52,8 @@ const FrogScreen = lazy(() => import('../features/frog/FrogScreen'));
 const SetClockScreen = lazy(() => import('../features/setClock/SetClockScreen'));
 const GraphScreen = lazy(() => import('../features/graph/GraphScreen'));
 const SizesScreen = lazy(() => import('../features/sizes/SizesScreen'));
+const CubesScreen = lazy(() => import('../features/cubes/CubesScreen'));
+const StoryScreen = lazy(() => import('../features/story/StoryScreen'));
 const BlocksScreen = lazy(() => import('../features/blocks/BlocksScreen'));
 // 놀이 화면들: 첫 화면에는 필요 없어 따로 불러오고, 첫 화면이 뜬 뒤 한가할 때 미리 받아 둔다
 // (아이가 놀이를 누를 때 빈 화면이 보이지 않게. 같은 import 는 한 번만 받는다)
@@ -262,6 +264,10 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return [...map, village(regionId), { area: 'graph', labelKey: 'graph.title' }];
       case 'sizes':
         return [...map, village(regionId), { area: 'sizes', labelKey: 'sizes.title' }];
+      case 'cubes':
+        return [...map, village(regionId), { area: 'cubes', labelKey: 'cubes.title' }];
+      case 'story':
+        return [...map, village(regionId), { area: 'story', labelKey: 'story.title' }];
       case 'blocks':
         return [...map, village(regionId), { area: 'blocks', labelKey: 'blocks.title' }];
       case 'ledger':
@@ -306,6 +312,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'evenPonds':
       case 'fillBaskets':
       case 'trace':
+      case 'cubes':
+      case 'story':
       case 'dots':
       case 'cover':
       case 'coins':
@@ -540,6 +548,10 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <GraphScreen onBack={leaveBonus} />;
       case 'sizes':
         return <SizesScreen onBack={leaveBonus} />;
+      case 'cubes':
+        return <CubesScreen onBack={leaveBonus} />;
+      case 'story':
+        return <StoryScreen onBack={leaveBonus} />;
       case 'blocks':
         return <BlocksScreen onBack={leaveBonus} />;
       case 'stickers':

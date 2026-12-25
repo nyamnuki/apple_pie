@@ -11,7 +11,7 @@ import { useCanSpeak } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore } from '../bonus/score';
-import { withMissed } from '../bonus/missed';
+import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
 import { BLOCKS_KEY, MOST, ROUNDS, answerOf, blockRounds, judge, nextStage, onesOf, readStage, roundValue, tensOf, trayOf, valueOf, writeStage, type BlockRound, type Tray } from './blocks';
@@ -31,7 +31,7 @@ export default function BlocksScreen({ onBack }: { onBack: () => void }) {
   const [example, setExample] = useState(() => !playedAt(BLOCKS_KEY)); // 처음 하는 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<BlockRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
-  const back = useRef<BlockRound[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
+  const back = useBack<BlockRound>('blocks', stage, () => blockRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const rounds = useMemo(() => withMissed(blockRounds(stage), back.current, roundValue), [stage, game]);
   const [index, setIndex] = useState(0);
@@ -47,6 +47,7 @@ export default function BlocksScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
+    rememberMissed('blocks', next, next >= stage ? missed.current : []);
     noteBonus('blocks');
     noteBonusScore('blocks', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });

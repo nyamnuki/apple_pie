@@ -9,7 +9,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore } from '../bonus/score';
-import { withMissed } from '../bonus/missed';
+import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { ROUNDS, STAGES, judge, nextStage, readStage, starTargets, ticks, writeStage, type StarStage, type Verdict } from './starLine';
 
 // 별 걸기 (starLine.ts). 달빛 숲 놀이 목록 아래에서 연다.
@@ -21,7 +21,7 @@ export default function StarLineScreen({ onBack }: { onBack: () => void }) {
   const [stage, setStage] = useState(() => readStage(mathLevel));
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<number[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
-  const back = useRef<number[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
+  const back = useBack<number>('starLine', stage, () => starTargets(stage, mathLevel)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const targets = useMemo(() => withMissed(starTargets(stage, mathLevel), back.current, (n) => n), [stage, game]);
   const [index, setIndex] = useState(0);
@@ -38,6 +38,7 @@ export default function StarLineScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current, mathLevel);
     writeStage(next);
+    rememberMissed('starLine', next, next >= stage ? missed.current : []);
     noteBonus('starLine');
     noteBonusScore('starLine', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });

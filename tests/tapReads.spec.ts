@@ -14,6 +14,7 @@ const GAMES = [
   { id: 'graph', region: /^사과 과수원/ },
   { id: 'sizes', region: /^달빛 숲/ },
   { id: 'blocks', region: /^수정 동굴/ },
+  { id: 'cubes', region: /^햇살 들판/ },
 ] as const;
 
 async function village(page: Page, region: RegExp, voices: string[]) {
@@ -107,4 +108,14 @@ test('처음 해 볼 때 보는 보기에서도 한동안 가만히 있으면 �
   expect(await tts(page)).toEqual([ko.frog.example]);
   // 아이폰은 누른 순간에 한 번 시킨 뒤에야 저절로 읽기를 허락한다: 첫 누름에 빈 말로 깨웠는지
   expect(await page.evaluate(() => (window as unknown as { __woke?: boolean }).__woke)).toBe(true);
+});
+
+test('이야기 셈은 들어야 풀 수 있어서 이야기를 저절로 읽고, 옆의 스피커로 다시 듣는다', async ({ page }) => {
+  await village(page, /^바람 언덕/, ['en-US', 'ko-KR']);
+  await page.locator('[data-story-open] button').first().click();
+  await page.locator('[data-example-start]').click();
+  const story = (await page.locator('[data-story-text]').textContent())!.trim();
+  await expect.poll(async () => (await tts(page)).filter((s) => s.startsWith(story)).length).toBe(1);
+  await page.locator('[data-story-board]').getByRole('button', { name: ko.a11y.hear }).click();
+  await expect.poll(async () => (await tts(page)).filter((s) => s.startsWith(story)).length).toBe(2);
 });

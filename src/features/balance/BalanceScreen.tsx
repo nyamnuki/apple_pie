@@ -8,7 +8,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore } from '../bonus/score';
-import { withMissed } from '../bonus/missed';
+import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { ROUNDS, balanceRounds, nextStage, readStage, sum, tilt, writeStage, type BalanceRound } from './balance';
 
 // 저울 맞추기 (balance.ts). 수정 동굴 놀이 목록 아래에서 연다.
@@ -21,7 +21,7 @@ export default function BalanceScreen({ onBack }: { onBack: () => void }) {
   const [stage, setStage] = useState(readStage);
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<BalanceRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
-  const back = useRef<BalanceRound[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
+  const back = useBack<BalanceRound>('balance', stage, () => balanceRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const rounds = useMemo(() => withMissed(balanceRounds(stage), back.current, (r) => r.answer), [stage, game]);
   const [index, setIndex] = useState(0);
@@ -37,6 +37,7 @@ export default function BalanceScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
+    rememberMissed('balance', next, next >= stage ? missed.current : []);
     noteBonus('balance');
     noteBonusScore('balance', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });
