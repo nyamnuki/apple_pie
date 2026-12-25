@@ -258,5 +258,6 @@ test('큰 글씨: 켜면 글자가 커지고 다시 열어도 유지된다', asy
   await page.getByRole('radio', { name: 'A bit bigger' }).click();
   expect(await rootSize()).toBe('18px');
   await page.reload();
-  expect(await rootSize()).toBe('18px');
+  // 저장한 글씨 크기는 앱이 그려질 때 들어간다. 페이지를 다 읽은 때가 그보다 조금 빠를 수 있다
+  await expect.poll(rootSize).toBe('18px');
 });
