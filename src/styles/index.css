@@ -218,17 +218,18 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }
+/* 바뀜은 0초: 0.01ms 라도 남기면 모든 스타일이 한 박자 늦게 바뀌어, 놀이판이 옛 크기를 재고 배율이 오락가락한다 */
 html[data-reduce-motion],
 html[data-reduce-motion] *,
 html[data-reduce-motion] *::before,
 html[data-reduce-motion] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  transition-duration: 0s !important;
   scroll-behavior: auto !important;
 }
 
