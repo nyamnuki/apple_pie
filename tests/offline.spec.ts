@@ -176,3 +176,24 @@ test('켜 둔 앱: 오랜만에 돌아오면 새 버전을 받고, 놀이 중이
   expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true);
   await site.stop();
 });
+
+test('새 버전을 설치할 때 내용이 그대로인 파일은 다시 받지 않고 옛 칸에서 옮긴다', async ({ page }) => {
+  const site = await ownSite();
+  const holder = await page.context().newPage(); // 위 테스트처럼 칸을 연 화면을 하나 켜 둔다
+  await holder.goto(`${site.url}/manifest.webmanifest`);
+  await holder.evaluate(async () => {
+    const files = JSON.parse(/const FILES = (\{.*?\});/.exec(await (await fetch('/sw.js')).text())![1]) as Record<string, string>;
+    const old = await caches.open('math-town-old');
+    // 이름표가 같은 파일과 다른 파일을 하나씩. 옮긴 것인지 알아보려고 내용에 표시를 해 둔다
+    await old.put('/icons/icon-192.png', new Response('옛 칸'));
+    await old.put('/icons/icon-512.png', new Response('옛 칸'));
+    await old.put('/__files', new Response(JSON.stringify({ ...files, './icons/icon-512.png': '다른 내용' })));
+    (window as unknown as { keep: Cache }).keep = old;
+  });
+  await controlled(page, site.url);
+  await expect.poll(() => page.evaluate(() => caches.has('math-town-old'))).toBe(false);
+  const stored = (path: string) => page.evaluate(async (p) => (await (await caches.match(p))!.text()).slice(0, 10), path);
+  expect(await stored('/icons/icon-192.png')).toBe('옛 칸');
+  expect(await stored('/icons/icon-512.png')).toContain('PNG');
+  await site.stop();
+});
