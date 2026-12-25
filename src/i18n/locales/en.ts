@@ -380,7 +380,6 @@ export const en = {
   basket: {
     title: 'Mix-up basket',
     line: 'A few mixed problems from games you finished',
-    doneToday: 'You filled the basket today',
     progress: 'Apple {n} / {total}',
     done: 'Your basket is full! You mixed up lots of different games.',
   },

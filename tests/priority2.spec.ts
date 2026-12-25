@@ -162,7 +162,9 @@ test('복습 바구니: 내 방에서 열고, 끝낸 놀이를 섞어 풀면 바
   // 바구니에 섞인 4개 놀이가 오늘 한 놀이로 적혀 마무리 장면이 먼저 나온다. 더 하기 → 내 방
   await expect(page.locator('[data-wrap-games="4"]')).toBeVisible();
   await page.locator('[data-wrap-more]').click();
-  await expect(page.locator('[data-basket-open]')).toHaveAccessibleName(new RegExp(en.basket.doneToday));
+  // 오늘 바구니를 채웠으면 그 자리에 덤 놀이 하나
+  await expect(page.locator('[data-basket-open]')).toHaveCount(0);
+  await expect(page.locator('[data-room-bonus]')).toBeVisible();
   expect(await saved()).toBe(saveBefore);
   expect(problems).toEqual([]);
 });
@@ -192,7 +194,16 @@ test('바구니 날: 큰 지도에는 마을 화살표가 없고, 내 방에는 
   await startApp(page);
   await expect(page.locator('[data-today-basket]')).toBeVisible();
   await expect(page.locator('[data-basket-open]')).toHaveCount(0); // 같은 바구니를 두 번 보이지 않는다
-  await page.getByRole('button', { name: 'Play' }).click();
+  // 빈 자리에는 덤 놀이 하나: 한 번 눌러 바로 시작하고, ← 는 그 마을의 놀이 목록으로
+  const extra = page.locator('[data-room-bonus]');
+  await expect(extra).toHaveAccessibleName(new RegExp(`^${en.quick.extra}: `));
+  await extra.click();
+  await expect(page.locator('[data-room-extras]')).toHaveCount(0);
+  await page.getByRole('button', { name: en.quick.back, exact: true }).or(page.getByRole('button', { name: en.a11y.goBack, exact: true })).first().click();
+  await expect(page.locator('[data-quick-open], [data-star-open], [data-balance-open], [data-ten-open], [data-board-open], [data-pond-open], [data-fill-open]')).toBeVisible();
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect(page.locator('[data-goal-bubble]')).toHaveCount(0);
   await expect(page.locator('[data-goal]')).toHaveCount(0);
 });

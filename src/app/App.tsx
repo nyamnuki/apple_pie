@@ -398,6 +398,10 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             onToday={(pick) => openToday(pick, 'room')}
             onDaily={() => setScreen('daily')}
             onBasket={() => openBasket('room')}
+            onBonus={(region, bonus) => {
+              setRegionId(region); // ← 는 한 칸씩: 그 마을의 놀이 목록으로
+              setScreen(bonus);
+            }}
             onPlay={() => setScreen('map')}
             onDecorate={() => setScreen('decorate')}
             onWorkshop={() => setScreen('workshop')}

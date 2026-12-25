@@ -380,7 +380,6 @@ export const ko: Messages = {
   basket: {
     title: '골고루 바구니',
     line: '끝낸 놀이를 골고루 몇 문제 풀어요',
-    doneToday: '오늘 바구니를 채웠어요',
     progress: '사과 {n} / {total}',
     done: '바구니를 다 채웠어요! 여러 가지 놀이를 골고루 풀었어요.',
   },
