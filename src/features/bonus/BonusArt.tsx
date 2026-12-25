@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple, butterfly: TwoWings, table: ShapeTable, piece: GapPiece, pie: CutPie, ruler: RulerPencil };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple, butterfly: TwoWings, table: ShapeTable, piece: GapPiece, pie: CutPie, ruler: RulerPencil, train: AppleTrain };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -77,6 +77,25 @@ function ThreeCubes() {
       {cube(12, 9)}
       {cube(4, 23)}
       {cube(20, 23)}
+    </svg>
+  );
+}
+
+// 사과 기차 그림: 기관차와 사과를 실은 칸
+function AppleTrain() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M2 34 H38 M20 27 H23" fill="none" />
+      <rect x="6" y="10" width="4" height="6" fill="#8C6B52" />
+      <rect x="3" y="16" width="10" height="13" rx="2.5" fill="#E0796B" />
+      <rect x="11" y="9" width="9" height="20" rx="1.5" fill="#F2A65A" />
+      <circle cx="29" cy="14" r="5" fill="#D9534F" />
+      <path d="M29 9 V6" fill="none" />
+      <rect x="23" y="16" width="14" height="13" rx="2" fill="#FBE7B2" />
+      <circle cx="8" cy="31" r="3" fill="#59483C" />
+      <circle cx="16" cy="31" r="3" fill="#59483C" />
+      <circle cx="26.5" cy="31" r="3" fill="#59483C" />
+      <circle cx="33.5" cy="31" r="3" fill="#59483C" />
     </svg>
   );
 }

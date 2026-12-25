@@ -57,6 +57,7 @@ const CubesScreen = lazy(() => import('../features/cubes/CubesScreen'));
 const SolidsScreen = lazy(() => import('../features/solids/SolidsScreen'));
 const DuckWalkScreen = lazy(() => import('../features/duckWalk/DuckWalkScreen'));
 const HearNumberScreen = lazy(() => import('../features/hearNumber/HearNumberScreen'));
+const TrainScreen = lazy(() => import('../features/train/TrainScreen'));
 const RulerScreen = lazy(() => import('../features/ruler/RulerScreen'));
 const PieScreen = lazy(() => import('../features/pie/PieScreen'));
 const PieceScreen = lazy(() => import('../features/piece/PieceScreen'));
@@ -282,6 +283,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return [...map, village(regionId), { area: 'duckWalk', labelKey: 'duckWalk.title' }];
       case 'hearNumber':
         return [...map, village(regionId), { area: 'hearNumber', labelKey: 'hearNumber.title' }];
+      case 'train':
+        return [...map, village(regionId), { area: 'train', labelKey: 'train.title' }];
       case 'ruler':
         return [...map, village(regionId), { area: 'ruler', labelKey: 'ruler.title' }];
       case 'pie':
@@ -339,6 +342,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'fillBaskets':
       case 'trace':
       case 'cubes':
+      case 'train':
       case 'ruler':
       case 'pie':
       case 'piece':
@@ -594,6 +598,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <DuckWalkScreen onBack={leaveBonus} />;
       case 'hearNumber':
         return <HearNumberScreen onBack={leaveBonus} />;
+      case 'train':
+        return <TrainScreen onBack={leaveBonus} />;
       case 'ruler':
         return <RulerScreen onBack={leaveBonus} />;
       case 'pie':
