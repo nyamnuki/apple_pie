@@ -17,11 +17,11 @@ jobs:
     # ubuntu-latest 는 26.04 이고, Playwright 1.56 은 그 버전에 Chromium 의존성을 설치하지 못한다.
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    # 화면 테스트를 여섯으로 나눠 함께 돌린다 (넷일 때 한 묶음이 20분까지 걸려 30분 제한에 가까웠다). 테스트는 하나도 빼지 않는다
+    # 화면 테스트를 여덟으로 나눠 함께 돌린다 (넷일 때 한 묶음이 20분까지 걸려 30분 제한에 가까웠고, 여섯일 때 마구 누르기가 몰린 묶음이 16분이었다). 테스트는 하나도 빼지 않는다
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,7 +36,7 @@ jobs:
       # 끊어도 apt-get 은 남아서 잠금을 쥐고 있으므로 먼저 끝낸다.
       # 두 번째는 느린 거울 서버(azure) 대신 우분투 본 서버에서, 더 넉넉히 기다린다 (2026-12-25: 두 번 모두 느려서 실패)
       - run: timeout 300 npx playwright install --with-deps chromium || (sudo pkill -9 -x apt-get; sleep 5; sudo dpkg --configure -a; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps chromium)
-      - run: npm run test:e2e -- --project=chromium --shard=${{ matrix.shard }}/6
+      - run: npm run test:e2e -- --project=chromium --shard=${{ matrix.shard }}/8
       # 실패하거나 다시 돌린 테스트의 기록(trace)을 내려받을 수 있게 남긴다 (없으면 건너뜀)
       - uses: actions/upload-artifact@v4
         if: always()

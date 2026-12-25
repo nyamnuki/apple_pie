@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { collectProblems, makeSave, seed, startApp } from './helpers';
-import { mash } from './mash';
+import { WAYS, mash } from './mash';
 import { LESSONS } from '../src/data/math/lessons';
+import { en } from '../src/i18n/locales/en';
 import { ko } from '../src/i18n/locales/ko';
 
 // 오늘의 문제와 골고루 바구니에서 아이가 아무 단추나 마구 눌러도 오류가 없고 갇히지 않는지.
@@ -10,13 +11,14 @@ const ALL = LESSONS.map((l) => l.id);
 const QUIET = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true };
 const FIELD = { field: '[data-play-board]', outside: true } as const;
 
-for (const side of [false, true])
+for (const way of WAYS)
   for (const lesson of LESSONS)
-    test(`오늘의 문제 마구 눌러 보기: ${lesson.id}${side ? ' (옆으로)' : ''}`, async ({ page, context }, info) => {
-      test.skip(side && info.project.name === 'iphone', '옆으로 돌린 크기는 크로미움에서만');
+    test(`오늘의 문제 마구 눌러 보기: ${lesson.id}${way.name}`, async ({ page, context }, info) => {
+      test.skip(way.name !== '' && info.project.name === 'iphone', '다른 크기와 말은 크로미움에서만');
       test.setTimeout(170_000);
-      if (info.project.name !== 'iphone') await page.setViewportSize(side ? { width: 667, height: 331 } : { width: 375, height: 553 });
-      await seed(context, { save: makeSave({ completedLessons: ALL }), locale: 'ko' });
+      const words = way.locale === 'en' ? en : ko;
+      if (info.project.name !== 'iphone') await page.setViewportSize(way.size);
+      await seed(context, { save: makeSave({ completedLessons: ALL }), locale: way.locale });
       await context.addInitScript(
         ([settings, lessonId]) => {
           const d = new Date();
@@ -32,10 +34,10 @@ for (const side of [false, true])
       await page.locator('[data-daily]').click();
       await expect(page.locator('[data-play-board]')).toBeVisible();
       // 횟수가 아니라 다 풀 때까지 누른다. 시범을 보는 동안 스피커를 자꾸 누르면 한 칸마다 목소리를 4초까지 기다려서 넉넉히
-      const pressed = await mash(page, { presses: 2000, ms: 90_000, leave: [ko.a11y.goBack], stop: ko.daily.back, ...FIELD });
+      const pressed = await mash(page, { presses: 2000, ms: 90_000, leave: [words.a11y.goBack], stop: words.daily.back, ...FIELD });
       expect(pressed.stuck, '누를 단추가 없는 화면에 갇혔다').toBe(false);
       expect(pressed.tight, '화면에 맞지 않는 단추').toEqual([]);
-      await expect(page.getByRole('button', { name: ko.daily.back })).toBeInViewport({ ratio: 0.95 });
+      await expect(page.getByRole('button', { name: words.daily.back })).toBeInViewport({ ratio: 0.95 });
       expect(problems).toEqual([]);
     });
 
