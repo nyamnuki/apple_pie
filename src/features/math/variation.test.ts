@@ -46,8 +46,6 @@ describe('다시 할 때 바뀌는 문제', () => {
         for (const v of variants) {
           for (const [orig, next] of [[lesson.predict, v.predict], [lesson.apply, v.apply]] as [MathScene, MathScene][]) {
             expect(next.kind).toBe(orig.kind);
-            // 비교: '똑같다'는 계속 똑같게. 똑같지 않은 문제는 어느 쪽이 많은지가 판마다 바뀐다 (똑같아지지는 않는다)
-            if (orig.kind === 'compare') expect(answerOf(next) === 'same').toBe(answerOf(orig) === 'same');
             if (next.kind === 'add') expect(next.start + next.add).toBeGreaterThan(10);
             if (next.kind === 'subtract') expect(next.start - next.remove).toBeLessThan(10);
             if (next.kind === 'groups' && orig.kind === 'groups') {
@@ -136,8 +134,6 @@ describe('어려움 단계 (50까지)', () => {
         for (const v of variants) {
           for (const [orig, next] of [[lesson.predict, v.predict], [lesson.apply, v.apply]] as [MathScene, MathScene][]) {
             expect(next.kind).toBe(orig.kind);
-            // 비교: '똑같다'는 계속 똑같게. 똑같지 않은 문제는 어느 쪽이 많은지가 판마다 바뀐다 (똑같아지지는 않는다)
-            if (orig.kind === 'compare') expect(answerOf(next) === 'same').toBe(answerOf(orig) === 'same');
             if (next.kind === 'add') expect(tens(next.start + next.add), JSON.stringify(next)).toBeGreaterThan(tens(next.start));
             if (next.kind === 'subtract') expect(tens(next.start - next.remove), JSON.stringify(next)).toBeLessThan(tens(next.start));
             if (next.kind === 'groups' && orig.kind === 'groups') {
@@ -213,9 +209,16 @@ describe('물건과 모양도 바뀐다', () => {
     }
   });
 
-  it('비교: 어느 쪽이 많은지가 판마다 바뀐다 (버튼 이름도 그 물건)', () => {
-    const answers = new Set(plays('comparing1').map((v) => answerOf(v.apply)));
-    expect([...answers].sort()).toEqual(['a', 'b']);
+  it('비교: 어느 쪽이 많은지, 똑같은지가 판마다 바뀐다 (한 답만 골라서는 계속 맞힐 수 없다)', () => {
+    for (const level of ['normal', 'hard'] as const)
+      for (const part of ['predict', 'apply'] as const) {
+        const answers = Array.from({ length: 120 }, (_, p) => answerOf(lessonForPlay(LESSONS.find((l) => l.id === 'comparing1')!, p + 1, level)[part]));
+        for (const a of ['a', 'b', 'same']) {
+          const share = answers.filter((x) => x === a).length / answers.length;
+          expect(share, `${level} ${part} ${a}`).toBeGreaterThan(0.08);
+          expect(share, `${level} ${part} ${a}`).toBeLessThan(0.55);
+        }
+      }
   });
 
   it('규칙 찾기: 되풀이 묶음의 짜임새가 판마다 바뀌고, 단계에 맞는 짜임새와 선택지만 나온다', () => {
@@ -329,7 +332,6 @@ describe('도전 단계 (한 번에 맞힐수록 큰 수)', () => {
                 if (level === 'hard') expect(tens(scene.start - scene.remove)).toBeLessThan(tens(scene.start));
                 else expect(scene.start - scene.remove).toBeLessThan(10);
               }
-              if (orig.kind === 'compare') expect(answerOf(scene) === 'same').toBe(answerOf(orig) === 'same');
             }
           }
       });
@@ -450,7 +452,6 @@ describe('천천히 단계 (도전 단계 -1: 자주 못 맞히는 아이에게 
             expect(new Set(choices).size).toBe(choices.length);
             if (scene.kind === 'add') expect(scene.start + scene.add).toBeGreaterThan(10);
             if (scene.kind === 'subtract') expect(scene.start - scene.remove).toBeLessThan(10);
-            if (orig.kind === 'compare') expect(answerOf(scene) === 'same').toBe(answerOf(orig) === 'same');
           }
         }
     });

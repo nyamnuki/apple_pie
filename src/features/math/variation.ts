@@ -520,7 +520,9 @@ export function numberChoices(scene: MathScene, rng: Rng): number[] {
 export function clockChoices(scene: Extract<MathScene, { kind: 'clock' }>, rng: Rng): MathAnswer[] {
   const t = (h: number, half: boolean) => `${((h + 11) % 12) + 1}:${half ? '30' : '00'}` as MathAnswer;
   const right = t(scene.hour, scene.half);
-  const pool = [t(scene.hour + 1, scene.half), t(scene.hour - 1, scene.half), t(scene.hour, !scene.half), scene.half ? t(6, false) : t(12, false)];
+  // 옆 시각은 바로 옆이거나 하나 건너: 늘 앞뒤로 한 시간씩이면 가운데 것만 골라도 맞는다
+  const near = shuffle(rng, [1, 2, -1, -2]).slice(0, 2);
+  const pool = [...near.map((d) => t(scene.hour + d, scene.half)), t(scene.hour, !scene.half), scene.half ? t(6, false) : t(12, false)];
   const wrong = [...new Set(shuffle(rng, pool))].filter((x) => x !== right).slice(0, 3);
   return [right, ...wrong].sort((a, b) => parseFloat(String(a).replace(':', '.')) - parseFloat(String(b).replace(':', '.')));
 }
@@ -549,9 +551,17 @@ function choicesFor(scene: MathScene, original: MathAnswer[], rng: Rng, pool?: M
   return numberChoices(scene, rng);
 }
 
+// '어느 쪽이 더 많을까?': 처음 판은 예상하기가 똑같은 두 묶음, 해 보기가 다른 두 묶음이다.
+// 다시 할 때도 늘 그러면 보지 않고 예상하기에서 '똑같아요'를 고를 수 있다 → 예상하기는 세 번에 한 번, 해 보기는 다섯 번에 한 번만 똑같게
+function mixCompare(scene: MathScene, rng: Rng): MathScene {
+  if (scene.kind !== 'compare') return scene;
+  const same = rng() < (scene.a === scene.b ? 1 / 3 : 1 / 5);
+  return { ...scene, b: same ? scene.a : scene.a + 1 };
+}
+
 // 장면 하나 바꾸기: 수 → 물건 (묶음이 있을 때)
 function varyWithItems(scene: MathScene, rng: Rng, level: Level, boost: number, pool: MathItemId[] | undefined, avoid: MathItemId[]): MathScene {
-  const next = varyScene(scene, rng, level, boost);
+  const next = varyScene(mixCompare(scene, rng), rng, level, boost);
   return pool ? swapItems(next, rng, pool, avoid) : next;
 }
 

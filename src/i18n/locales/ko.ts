@@ -194,6 +194,13 @@ export const ko: Messages = {
     leftHandOff: '가로 화면에서 놀이판이 왼쪽에 있어요',
   },
   math: {
+    // 비교하기: 짝을 지은 뒤의 말 (똑같을 때 / 한쪽이 남을 때)
+    comparePairs: {
+      sameSeen: '짝을 지어 볼게요… {itemA}마다 {itemB} 짝이 있어요. 둘은 똑같아요!',
+      sameRight: '맞아요! 남는 것이 없으니까 둘은 똑같아요.',
+      moreSeen: '짝을 지어 볼게요… {moreGa} 남아요. {moreGa} 더 많아요!',
+      moreRight: '맞아요! {moreGa} 남으니까 {moreGa} 더 많아요.',
+    },
     title: '수학 놀이',
     played: '해 봤어요',
     firstTryStar: '한 번에 맞힘',
@@ -775,6 +782,12 @@ export const ko: Messages = {
   // 소리로 읽을 때만 쓰는 짧은 문장 (화면 글과 따로). 수·물건 이름이 바뀌는 문장은 그것을 빼고 읽는다
   // (녹음해 둔 목소리로 읽기 위해: src/services/speech/clips.ts, docs/VOICE_LINES.md)
   say: {
+    comparePairs: {
+      sameSeen: '짝을 지어 볼게요… 남는 것이 없어요. 둘은 똑같아요!',
+      sameRight: '양쪽이 똑같아요!',
+      moreSeen: '남는 쪽이 더 많아요.',
+      moreRight: '맞아요! 남는 쪽이 더 많아요.',
+    },
     cheer2: '멋져요…',
     lessons: {
       counting1: {
@@ -787,10 +800,10 @@ export const ko: Messages = {
       },
       comparing1: {
         predict: '어느 쪽이 더 많을 것 같아요?',
-        verify: '짝을 지어 볼게요… 남는 것이 없어요. 둘은 똑같아요!',
+        verify: '{pairsSeenSay}',
         apply: '어느 쪽이 더 많을까요?',
         hint1: '천천히 살펴봐요. 모두 짝이 있을까요?',
-        correct: '맞아요! 남는 쪽이 더 많아요.',
+        correct: '{pairsRightSay}',
       },
       addition1: {
         predict: '더 날아오면 모두 얼마나 될까요?',
@@ -968,13 +981,13 @@ export const ko: Messages = {
       manipulate: '눌러서 짝을 지어 봐요. 도토리 하나에 나뭇잎 하나!',
       manipulateDone: '나뭇잎은 짝이 없는 것이 남았어요. 그러니까 나뭇잎이 더 많아요!',
       predict: '{itemAWa} {itemBEul} 살펴봐요. 어느 쪽이 더 많을 것 같아요?',
-      verify: '짝을 지어 볼게요… {itemA}마다 {itemB} 짝이 있어요. 둘은 똑같아요!',
+      verify: '{pairsSeen}',
       discover: '비교할 때는 짝을 지어 봐요. 짝 없이 남는 쪽이 더 많아요. 남는 게 없으면 똑같아요.',
       apply: '{itemAWa} {itemBEul} 살펴보세요. 어느 쪽이 더 많을까요?',
       hint1: '천천히 살펴봐요. {itemA}마다 {itemB} 짝이 있을까요?',
       hint2: '눌러서 짝을 지어 보고, 어느 쪽이 남는지 봐요.',
       hint3: '같이 짝을 지어 볼게요.',
-      correct: '맞아요! {moreGa} 남으니까 {moreGa} 더 많아요.',
+      correct: '{pairsRight}',
     },
     addition1: {
       title: '더하기',

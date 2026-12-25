@@ -193,6 +193,13 @@ export const en = {
     leftHandOff: 'On a wide screen the game is on the left',
   },
   math: {
+    // 비교하기: 짝을 지은 뒤의 말 (똑같을 때 / 한쪽이 남을 때)
+    comparePairs: {
+      sameSeen: "Let's make pairs… Every {itemAOne} has one {itemBOne} partner. They are the same!",
+      sameRight: 'Yes! Nothing is left over, so they are the same.',
+      moreSeen: "Let's make pairs… Some {more} are left over. There are more {more}!",
+      moreRight: 'Yes! Some {more} are left over, so there are more {more}.',
+    },
     title: 'Math Play',
     played: 'Played',
     firstTryStar: 'First-try star',
@@ -770,6 +777,12 @@ export const en = {
   // 소리로 읽을 때만 쓰는 짧은 문장 (화면 글과 따로). 수·물건 이름이 바뀌는 문장은 그것을 빼고 읽는다
   // (녹음해 둔 목소리로 읽기 위해: src/services/speech/clips.ts, docs/VOICE_LINES.md)
   say: {
+    comparePairs: {
+      sameSeen: "Let's make pairs… nothing is left over. They are the same!",
+      sameRight: 'Both sides are the same!',
+      moreSeen: 'The group with some left over has more.',
+      moreRight: 'Yes! The group with some left over has more.',
+    },
     cheer2: 'Wonderful!',
     lessons: {
       counting1: {
@@ -782,10 +795,10 @@ export const en = {
       },
       comparing1: {
         predict: 'Which group do you think has more?',
-        verify: "Let's make pairs… nothing is left over. They are the same!",
+        verify: '{pairsSeenSay}',
         apply: 'Which group has more?',
         hint1: 'Look carefully. Can every one find a partner?',
-        correct: 'Yes! The group with some left over has more.',
+        correct: '{pairsRightSay}',
       },
       addition1: {
         predict: 'More are coming. How many will there be?',
@@ -962,13 +975,13 @@ export const en = {
       manipulate: 'Tap to make pairs: one acorn with one leaf.',
       manipulateDone: 'Some leaves have no partner. They are left over, so there are more leaves!',
       predict: 'Look at the {itemA} and the {itemB}. Which group has more?',
-      verify: "Let's make pairs… Every {itemAOne} has one {itemBOne} partner. They are the same!",
+      verify: '{pairsSeen}',
       discover: 'To compare, make pairs. The group with things left over has more. If nothing is left over, they are the same.',
       apply: 'Look at the {itemA} and the {itemB}. Which group has more?',
       hint1: 'Look carefully. Can every {itemAOne} find one {itemBOne} partner?',
       hint2: 'Tap to make pairs and see which group has some left over.',
       hint3: "Let's make pairs together.",
-      correct: 'Yes! Some {more} are left over, so there are more {more}.',
+      correct: '{pairsRight}',
     },
     addition1: {
       title: 'Adding More',
