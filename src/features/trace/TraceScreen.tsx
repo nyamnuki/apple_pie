@@ -11,7 +11,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { countWord } from '../../services/speech/speech';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
-import { ROUNDS, START, drag, guided, nextStage, nudge, readStage, strokesOf, traceRounds, writeStage, written, type Pen, type Pt } from './trace';
+import { ROUNDS, START, boxOf, drag, guided, nextStage, nudge, readStage, strokesOf, traceRounds, writeStage, written, type Pen, type Pt } from './trace';
 
 // 숫자 따라 그리기 (trace.ts). 도토리 마을 놀이 목록 아래에서 연다.
 // 안내 문장은 글로만 보이고, 소리는 이미 녹음된 말(수 이름, '맞아요!')만 쓴다. 쓰는 차례는 움직이는 별이 보여 준다.
@@ -49,7 +49,7 @@ export default function TraceScreen({ onBack }: { onBack: () => void }) {
         <ul data-trace-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((n) => (
             <li key={n} aria-label={formatNumber(n)} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
-              <svg viewBox="0 0 100 140" width="56" height="78" aria-hidden="true">
+              <svg viewBox={`0 0 ${boxOf(n).digits} 140`} width={n >= 10 ? 78 : 56} height={n >= 10 ? 60 : 78} aria-hidden="true">
                 <Ink n={n} pen={{ stroke: strokesOf(n).length, at: 0 }} />
               </svg>
             </li>
@@ -79,9 +79,6 @@ export default function TraceScreen({ onBack }: { onBack: () => void }) {
   return <Digit key={`${game}-${index}`} n={rounds[index]} index={index} dotted={guided(stage)} onBack={onBack} onNext={finishDigit} />;
 }
 
-// 그림 칸: 왼쪽 100×140 은 숫자, 오른쪽은 그 수만큼의 사과
-const BOX = { x: 0, y: 0, w: 186, h: 140 };
-
 function Digit({ n, index, dotted, onBack, onNext }: { n: number; index: number; dotted: boolean; onBack: () => void; onNext: () => void }) {
   const { t, locale, formatNumber } = useI18n();
   const { play } = useSound();
@@ -92,6 +89,7 @@ function Digit({ n, index, dotted, onBack, onNext }: { n: number; index: number;
   const [demo, setDemo] = useState<Pen | null>(dotted && !calm ? START : null); // 별이 쓰는 차례를 보여 주는 중 (처음 배우는 단계에서는 숫자마다 먼저 한 번: 글을 못 읽어도 알게)
   const misses = useRef(0); // 손을 댔다 뗐는데 조금도 못 나아간 횟수
   const done = written(n, pen);
+  const box = boxOf(n);
   const name = formatNumber(n);
 
   useEffect(() => {
@@ -120,8 +118,8 @@ function Digit({ n, index, dotted, onBack, onNext }: { n: number; index: number;
   // 화면 자리 → 그림 칸 자리 (그림은 칸 가운데에 비율대로 들어 있다)
   const place = (e: { clientX: number; clientY: number }, el: Element): Pt => {
     const r = el.getBoundingClientRect();
-    const scale = Math.min(r.width / BOX.w, r.height / BOX.h);
-    return { x: (e.clientX - r.left - (r.width - BOX.w * scale) / 2) / scale, y: (e.clientY - r.top - (r.height - BOX.h * scale) / 2) / scale };
+    const scale = Math.min(r.width / box.w, r.height / box.h);
+    return { x: (e.clientX - r.left - (r.width - box.w * scale) / 2) / scale, y: (e.clientY - r.top - (r.height - box.h * scale) / 2) / scale };
   };
   const down = (e: PointerEvent<HTMLDivElement>) => {
     if (done || finger.current) return;
@@ -159,7 +157,7 @@ function Digit({ n, index, dotted, onBack, onNext }: { n: number; index: number;
     write(nudge(n, penNow.current));
   };
 
-  const text = done ? t('trace.right', { n: name }) : index === 0 ? t('trace.intro') : t('trace.ask', { n: name });
+  const text = done ? t(n >= 10 ? 'trace.rightTens' : 'trace.right', { n: name }) : index === 0 ? t('trace.intro') : t('trace.ask', { n: name });
   const say = done ? [t('math.rightPrefix'), ...nameOf(n, locale)] : nameOf(n, locale);
 
   return (
@@ -192,12 +190,12 @@ function Digit({ n, index, dotted, onBack, onNext }: { n: number; index: number;
             onPointerCancel={up}
             onKeyDown={done ? undefined : key}
           >
-            <svg viewBox={`${BOX.x} ${BOX.y} ${BOX.w} ${BOX.h}`} className="pointer-events-none h-full w-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <svg viewBox={`0 0 ${box.w} ${box.h}`} className="pointer-events-none h-full w-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <Road n={n} pen={pen} dotted={dotted} done={done} />
               <Ink n={n} pen={pen} />
               {!done && !demo && <StartDot n={n} pen={pen} />}
               {demo && <Star at={strokesOf(n)[demo.stroke][demo.at]} />}
-              <Apples n={n} />
+              {n >= 10 ? <Rods n={n} /> : <Apples n={n} />}
             </svg>
           </div>
         </section>
@@ -285,6 +283,25 @@ function Apples({ n }: { n: number }) {
         const y = 4 + (i % 5) * 27;
         return i < n ? <image key={i} data-trace-apple="" href={assetUrl('items/apple.png')} x={x} y={y} width="25" height="25" /> : <circle key={i} cx={x + 12.5} cy={y + 12.5} r="9" fill="none" stroke="#8C6B52" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="3 3" />;
       })}
+    </>
+  );
+}
+
+// 두 자리 수만큼의 10막대와 낱개: 앞자리는 막대 수, 뒷자리는 낱개 수
+function Rods({ n }: { n: number }) {
+  const cell = { stroke: '#6B5444', strokeWidth: 1.2 } as const;
+  return (
+    <>
+      {Array.from({ length: Math.floor(n / 10) }, (_, r) => (
+        <g key={r} data-trace-rod="">
+          {Array.from({ length: 10 }, (_, i) => (
+            <rect key={i} x={198 + r * 16} y={8 + i * 12.4} width="12.4" height="12.4" fill="#9BB8DE" {...cell} />
+          ))}
+        </g>
+      ))}
+      {Array.from({ length: n % 10 }, (_, i) => (
+        <rect key={i} data-trace-one="" x={219 + Math.floor(i / 5) * 17} y={119.6 - (i % 5) * 15.6} width="12.4" height="12.4" rx="1.5" fill="#F2C84B" {...cell} />
+      ))}
     </>
   );
 }

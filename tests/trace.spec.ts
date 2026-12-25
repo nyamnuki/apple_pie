@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startApp, seed, makeSave, goToRegion, readSave } from './helpers';
 import { en } from '../src/i18n/locales/en';
-import { strokesOf } from '../src/features/trace/trace';
+import { boxOf, strokesOf } from '../src/features/trace/trace';
 
 // 숫자 따라 그리기: 도토리 마을 놀이 목록 맨 아래의 덤 놀이
 type Context = import('@playwright/test').BrowserContext;
@@ -27,11 +27,12 @@ async function openTrace(page: Page) {
 
 const board = (page: Page) => page.locator('[data-trace-board]');
 
-// 숫자 칸(186×140)의 자리를 화면 자리로
+// 숫자 칸의 자리를 화면 자리로
 async function spot(page: Page) {
   const r = (await board(page).boundingBox())!;
-  const scale = Math.min(r.width / 186, r.height / 140);
-  return { scale, at: (q: { x: number; y: number }) => [r.x + (r.width - 186 * scale) / 2 + q.x * scale, r.y + (r.height - 140 * scale) / 2 + q.y * scale] as const };
+  const { w, h } = boxOf(Number(await board(page).getAttribute('data-trace-board')));
+  const scale = Math.min(r.width / w, r.height / h);
+  return { scale, at: (q: { x: number; y: number }) => [r.x + (r.width - w * scale) / 2 + q.x * scale, r.y + (r.height - h * scale) / 2 + q.y * scale] as const };
 }
 
 async function traceDigit(page: Page, n: number) {
@@ -148,6 +149,37 @@ test('처음 배우는 단계에서는 숫자마다 별이 그리는 차례를 �
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(board(page)).toHaveAttribute('data-trace-board', '2');
   await expect(page.locator('[data-trace-star]')).toBeAttached();
+});
+
+test('두 자리 수: 앞자리부터 두 숫자를 그리면 10막대와 낱개로 보여 준다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'] }) });
+  await setup(context, 3);
+  await openTrace(page);
+  for (let i = 1; i <= 5; i++) {
+    await expect(page.locator('[data-trace-progress]')).toHaveAttribute('data-trace-progress', String(i));
+    const n = Number(await board(page).getAttribute('data-trace-board'));
+    expect(n).toBeGreaterThanOrEqual(10);
+    expect(n).toBeLessThanOrEqual(20);
+    await expect(page.locator('[data-trace-rod]')).toHaveCount(Math.floor(n / 10));
+    await expect(page.locator('[data-trace-one]')).toHaveCount(n % 10);
+    await traceDigit(page, n);
+    await expect(board(page)).toHaveAttribute('data-trace-state', 'done');
+    await expect(page.getByText(`Yes! ${n}! One long bar is 10.`)).toBeVisible();
+    await page.getByRole('button', { name: i === 5 ? 'Finish' : 'Next', exact: true }).click();
+  }
+  await expect(page.locator('[data-trace-summary] li')).toHaveCount(5);
+  expect(await page.evaluate(() => localStorage.getItem('mathTown.trace'))).toBe('{"stage":3}');
+});
+
+test('두 자리 수도 작은 폰에서 손가락으로 그릴 만큼 크다', async ({ page, context }) => {
+  await page.setViewportSize({ width: 375, height: 553 });
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'] }) });
+  await setup(context, 3);
+  await openTrace(page);
+  const { scale } = await spot(page);
+  expect(140 * scale).toBeGreaterThan(150);
+  await traceDigit(page, Number(await board(page).getAttribute('data-trace-board')));
+  await expect(board(page)).toHaveAttribute('data-trace-state', 'done');
 });
 
 // 작은 폰에서도 숫자가 손가락으로 그릴 만큼 크다 (숫자 한 칸 높이)
