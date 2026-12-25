@@ -187,7 +187,7 @@ function boostedHard(scene: MathScene, rng: Rng, boost: number): MathScene | nul
         if (ones === groups) ones = ones === 9 ? 8 : ones + 1;
         return { ...scene, groups, ones };
       }
-      if (scene.size === 5) return { ...scene, groups: pickRange([[12, 17], [14, 18], [16, 19]]) };
+      if (scene.size === 5) return { ...scene, groups: pickRange([[12, 17], [14, 18], [16, 19]]), ones: looseOnes(scene.ones, rng) };
       return { ...scene, groups: pickRange([[18, 30], [22, 36], [26, 44]]) };
     }
     case 'hops': {
@@ -204,9 +204,10 @@ function boostedHard(scene: MathScene, rng: Rng, boost: number): MathScene | nul
     case 'equalGroups':
     case 'times':
     case 'array': {
-      // 한 줄(또는 한 묶음)은 5까지, 줄·바구니 수만 도전 단계마다 조금 늘린다. 곱은 40까지
-      const groups = pickRange([[4, 6], [5, 7], [6, 8]]);
-      const size = pickRange([[3, 5], [4, 5], [5, 5]]);
+      // 한 줄(또는 한 묶음)은 5까지, 줄·바구니 수만 도전 단계마다 조금 늘린다. 곱은 40까지.
+      // 가장 높은 단계도 3·4·5씩이 섞이게: 5씩만 나오면 오히려 세기 쉽고 같은 세 문제가 되풀이된다
+      const size = pickRange([[3, 5], [4, 5], [3, 5]]);
+      const groups = t === 2 ? int(rng, size === 3 ? 7 : 6, 8) : pickRange([[4, 6], [5, 7]]);
       const [a, b] = fitProduct(groups, size, 40);
       return scene.kind === 'array' ? { ...scene, rows: a, cols: b } : { ...scene, groups: a, size: b };
     }
@@ -225,6 +226,9 @@ function boostedHard(scene: MathScene, rng: Rng, boost: number): MathScene | nul
       return null; // 시계·몇 번째·10 만들기·길이: 수 크기가 어려움의 핵심이 아니다
   }
 }
+
+// '5씩 뛰어 세기'에서 묶음 밖에 따로 있는 것: 2~4개 (늘 2개면 답의 끝자리가 늘 2 아니면 7이다). 따로 있는 것이 없는 장면은 그대로
+const looseOnes = (ones: number, rng: Rng) => (ones > 0 ? int(rng, 2, 4) : 0);
 
 // 천천히 단계(-1), 보통: 작은 수로. null 이면 보통과 같게 (시계·도장 사슬: 수 크기가 어려움의 핵심이 아니다)
 function gentleScene(scene: MathScene, rng: Rng): MathScene | null {
@@ -260,7 +264,7 @@ function gentleScene(scene: MathScene, rng: Rng): MathScene | null {
         if (ones === 3) ones = int(rng, 0, 1) ? 2 : 4;
         return { ...scene, groups: 3, ones };
       }
-      if (scene.size === 5) return { ...scene, groups: int(rng, 3, 5) };
+      if (scene.size === 5) return { ...scene, groups: int(rng, 3, 5), ones: looseOnes(scene.ones, rng) };
       return { ...scene, groups: int(rng, 4, 6) };
     case 'shapes': {
       const base = varyScene(scene, rng, 'normal');
@@ -402,8 +406,8 @@ export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', b
         if (ones === groups) ones = ones === 9 ? 8 : ones + 1;
         return { ...scene, groups, ones };
       }
-      // 5 묶음 (보통 20~40 / 어려움 50~80), 따로 있는 것은 원래대로 (문장이 그것을 말한다)
-      if (scene.size === 5) return { ...scene, groups: hard ? int(rng, 10, 16) : int(rng, 4, 8) };
+      // 5 묶음 (보통 20~40 / 어려움 50~80)
+      if (scene.size === 5) return { ...scene, groups: hard ? int(rng, 10, 16) : int(rng, 4, 8), ones: looseOnes(scene.ones, rng) };
       // 짝 (보통 20 / 어려움 50 을 넘지 않게), 혼자 있는 것은 원래대로 (문장이 그것을 말한다)
       return { ...scene, groups: int(rng, hard ? 14 : 6, Math.floor(((hard ? 50 : 20) - scene.ones) / 2)) };
     case 'shapes': {

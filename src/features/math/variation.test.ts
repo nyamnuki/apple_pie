@@ -375,6 +375,29 @@ describe('도전 단계가 바뀌어도 같은 문제는 다시 나오지 않는
     });
 });
 
+describe('높은 도전 단계도 여러 가지 문제가 나온다', () => {
+  const scenes = (id: string, level: 'normal' | 'hard', boost: number) => Array.from({ length: 80 }, (_, p) => lessonForPlay(LESSONS.find((l) => l.id === id)!, p + 1, level, boost));
+  it('묶음·줄·곱하기: 가장 높은 단계에서 3·4·5씩이 모두 나오고 모두 20 을 넘는다', () => {
+    for (const id of ['equalGroups1', 'array1', 'times1']) {
+      const seen = scenes(id, 'hard', 3).map(({ apply: s }) => (s.kind === 'array' ? [s.rows, s.cols] : s.kind === 'equalGroups' || s.kind === 'times' ? [s.groups, s.size] : [0, 0]));
+      expect(new Set(seen.map(([, size]) => size)), id).toEqual(new Set([3, 4, 5]));
+      expect(new Set(seen.map(String)).size, id).toBeGreaterThanOrEqual(7);
+      for (const [a, b] of seen) {
+        expect(a * b, id).toBeGreaterThan(20);
+        expect(a * b, id).toBeLessThanOrEqual(40);
+      }
+    }
+  });
+  it('5씩 뛰어 세기: 따로 있는 것이 2·3·4개로 바뀌고, 예상하기에는 없다', () => {
+    for (const level of ['normal', 'hard'] as const)
+      for (const boost of [-1, 0, 3]) {
+        const plays = scenes('skipCount5', level, boost);
+        expect(new Set(plays.map((v) => (v.apply as { ones: number }).ones))).toEqual(new Set([2, 3, 4]));
+        expect(new Set(plays.map((v) => (v.predict as { ones: number }).ones))).toEqual(new Set([0]));
+      }
+  });
+});
+
 describe('도장 사슬은 판마다 상자 수가 바뀐다', () => {
   const chain = LESSONS.find((l) => l.id === 'chain1')!;
   it('여섯 → 다섯 → 여섯 상자, 세 장면이 같은 사슬이고 답과 선택지가 맞는다', () => {
