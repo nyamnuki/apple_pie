@@ -3,7 +3,7 @@ import { startApp, seed, makeSave, goToRegion } from './helpers';
 import { ko } from '../src/i18n/locales/ko';
 import { deviceText } from '../src/services/speech/deviceText';
 
-// 안내 문장의 녹음이 아직 없는 덤 놀이: 저절로는 녹음된 말만 나오고, 스피커나 힌트를 누르거나 묻는 것이 바뀌면 보이는 글을 기기 음성으로 읽는다
+// 안내 문장의 녹음이 아직 없는 덤 놀이: 저절로는 녹음된 말만 나오고, 스피커나 힌트를 누르거나, 푸는 모습을 볼 때나, 묻는 것이 바뀌면 보이는 글을 기기 음성으로 읽는다
 const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2', 'share1', 'double1'];
 const GAMES = [
   { id: 'trace', region: /^도토리 마을/ },
@@ -69,10 +69,12 @@ for (const game of GAMES)
     await card.locator('button').first().click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(ko[game.id].title);
     await expect(reader(page)).toBeVisible();
-    expect(await tts(page)).toHaveLength(1); // 저절로는 기기 음성이 나오지 않는다
-    const shown = (await page.locator('p[aria-live="polite"]').first().textContent())!.trim();
+    const shown = said((await page.locator('p[aria-live="polite"]').first().textContent())!.trim());
+    // 처음 하는 아이의 푸는 모습은 무엇을 하는 놀이인지 저절로 들려준다. 그 밖에는 저절로 기기 음성이 나오지 않는다
+    const heard = (await page.locator('[data-example]').count()) ? [shown] : [];
+    await expect.poll(async () => (await tts(page)).slice(1)).toEqual(heard);
     await reader(page).click();
-    expect((await tts(page)).slice(1)).toEqual([said(shown)]);
+    await expect.poll(async () => (await tts(page)).slice(1)).toEqual([...heard, shown]);
   });
 
 test('한국어 기기 음성이 없으면 눌러도 소리 없는 스피커를 두지 않는다', async ({ page }) => {
@@ -137,14 +139,14 @@ for (const [id, region, asks] of [
     await expect.poll(() => tts(page)).toEqual(heard);
   });
 
-test('처음 해 볼 때 보는 보기에서도 한동안 가만히 있으면 안내를 읽어 준다', async ({ page }) => {
+test('처음 해 볼 때 보는 보기는 안내를 바로 읽고, 한동안 가만히 있으면 한 번 더 읽어 준다', async ({ page }) => {
   await page.clock.install();
   await village(page, /^햇살 들판/, ['ko-KR']);
   await page.locator('[data-frog-open] button').first().click();
   await expect(page.locator('[data-example]')).toBeVisible();
-  expect(await tts(page)).toEqual([]);
+  await expect.poll(() => tts(page)).toEqual([said(ko.frog.example)]);
   await page.clock.runFor(21_000);
-  expect(await tts(page)).toEqual([said(ko.frog.example)]);
+  expect(await tts(page)).toEqual([said(ko.frog.example), said(ko.frog.example)]);
   // 아이폰은 누른 순간에 한 번 시킨 뒤에야 저절로 읽기를 허락한다: 첫 누름에 빈 말로 깨웠는지
   expect(await page.evaluate(() => (window as unknown as { __woke?: boolean }).__woke)).toBe(true);
 });
