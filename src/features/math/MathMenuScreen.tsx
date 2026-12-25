@@ -63,6 +63,7 @@ const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; lin
   tenPairs: { mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70' },
   trace: { mark: 'data-trace-open', title: 'trace.title', line: 'trace.line', tone: 'bg-petal/60', quiet: true },
   dots: { mark: 'data-dots-open', title: 'dots.title', line: 'dots.line', tone: 'bg-sky/60', quiet: true },
+  cover: { mark: 'data-cover-open', title: 'cover.title', line: 'cover.line', tone: 'bg-apricot/70', quiet: true },
 };
 
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).

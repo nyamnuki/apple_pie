@@ -46,6 +46,7 @@ const EvenPondsScreen = lazy(() => import('../features/evenPonds/EvenPondsScreen
 const FillBasketsScreen = lazy(() => import('../features/fillBaskets/FillBasketsScreen'));
 const TraceScreen = lazy(() => import('../features/trace/TraceScreen'));
 const DotsScreen = lazy(() => import('../features/dots/DotsScreen'));
+const CoverScreen = lazy(() => import('../features/cover/CoverScreen'));
 // 놀이 화면들: 첫 화면에는 필요 없어 따로 불러오고, 첫 화면이 뜬 뒤 한가할 때 미리 받아 둔다
 // (아이가 놀이를 누를 때 빈 화면이 보이지 않게. 같은 import 는 한 번만 받는다)
 const loadLesson = () => import('../features/math/LessonScreen');
@@ -243,6 +244,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return [...map, village(regionId), { area: 'trace', labelKey: 'trace.title' }];
       case 'dots':
         return [...map, village(regionId), { area: 'dots', labelKey: 'dots.title' }];
+      case 'cover':
+        return [...map, village(regionId), { area: 'cover', labelKey: 'cover.title' }];
       case 'ledger':
         return after(ledgerFrom, { area: 'ledger', labelKey: 'ledger.title' });
       case 'settings':
@@ -286,6 +289,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'fillBaskets':
       case 'trace':
       case 'dots':
+      case 'cover':
         return leaveBonus;
       case 'snack':
         return () => toWorld(`shop-${shopId}`);
@@ -491,6 +495,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <TraceScreen onBack={leaveBonus} />;
       case 'dots':
         return <DotsScreen onBack={leaveBonus} />;
+      case 'cover':
+        return <CoverScreen onBack={leaveBonus} />;
       case 'stickers':
         return <StickerBookScreen onBack={() => setScreen('room')} />;
       case 'inventory':

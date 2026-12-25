@@ -48,6 +48,7 @@ export type Area =
   | 'fillBaskets'
   | 'trace'
   | 'dots'
+  | 'cover'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -84,6 +85,7 @@ export const AREA_TONE: Record<Area, string> = {
   fillBaskets: 'bg-sun',
   trace: 'bg-petal',
   dots: 'bg-sky',
+  cover: 'bg-apricot',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -113,6 +115,7 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   fillBaskets: (p) => <Basket {...p} />,
   trace: (p) => <Puzzle {...p} />,
   dots: (p) => <Star {...p} />,
+  cover: (p) => <Basket {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,

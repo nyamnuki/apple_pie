@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -59,6 +59,19 @@ function DotStar() {
       {at.map(([x, y], i) => (
         <circle key={x + y * 50} cx={x} cy={y} r="2.8" fill={i < 7 ? '#F3C48A' : '#FFF5DF'} stroke="#6B5444" strokeWidth="1.4" />
       ))}
+    </svg>
+  );
+}
+
+// 바구니 속 도토리 그림
+function CoveredAcorns() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
+      <path d="M18 18 Q26 0 34 18" fill="none" stroke="#6B5444" strokeWidth="2" />
+      <path d="M14 17 L17.5 36 H34.5 L38 17 Z" fill="#C98B5E" stroke="#6B5444" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M15.4 24 H36.6 M16.6 30 H35.4 M26 17 V36" stroke="#6B5444" strokeOpacity="0.45" strokeWidth="1.3" />
+      <image href={assetUrl('items/acorn.png')} x="1" y="8" width="13" height="13" />
+      <image href={assetUrl('items/acorn.png')} x="0" y="22" width="13" height="13" />
     </svg>
   );
 }
