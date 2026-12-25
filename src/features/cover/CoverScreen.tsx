@@ -146,7 +146,7 @@ function Covered({ round, index, onBack, onNext }: { round: CoverRound; index: n
           {covered && !done && !slots && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section className="flex min-h-[170px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div

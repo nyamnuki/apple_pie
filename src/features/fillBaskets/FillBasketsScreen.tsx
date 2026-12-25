@@ -158,7 +158,7 @@ function Round({ round, index, onBack, onNext }: { round: BasketRound; index: nu
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t('math.rightPrefix'), t('fillBaskets.same'), t('fillBaskets.meaning'), t('fillBaskets.groups'), t('fillBaskets.size'), t(round.share ? 'fillBaskets.hintShare' : 'fillBaskets.hint'), t('math.foundTogether'), t(round.share ? 'fillBaskets.askShare' : 'fillBaskets.ask')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t('math.rightPrefix'), t('fillBaskets.same'), t('fillBaskets.meaning'), t('fillBaskets.groups'), t('fillBaskets.size'), t(round.share ? 'fillBaskets.hintShare' : 'fillBaskets.hint'), t('math.foundTogether'), t(round.share ? 'fillBaskets.askShare' : 'fillBaskets.ask')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           {/* 넣을 것: 식 또는 '사과 12개를 바구니 3개에' */}

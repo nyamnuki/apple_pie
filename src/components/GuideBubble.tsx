@@ -41,8 +41,10 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   const onTap = tapReads && deviceVoice ? [text] : spoken;
   const readable = speakable && onTap.length > 0;
   const first = useRef(true);
+  // 한동안 가만히 있을 때 한 번 더 읽을 말: 스피커를 눌렀을 때와 같다 (녹음이 없는 안내도 기기 음성으로 들려준다)
+  const againKey = onTap.join('\n');
+  useEffect(() => rememberLine(againKey ? againKey.split('\n') : []), [againKey]);
   useEffect(() => {
-    rememberLine(spokenKey.split('\n'));
     if (!(speakable && voiceOn && interacted)) return;
     if (first.current) {
       first.current = false;

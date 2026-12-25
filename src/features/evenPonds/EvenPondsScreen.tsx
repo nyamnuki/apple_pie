@@ -161,7 +161,7 @@ function Round({ round, counts, index, onBack, onNext }: { round: PondRound; cou
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="doto" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t('math.rightPrefix'), t('evenPonds.same'), t('evenPonds.halves'), t('evenPonds.more'), t('evenPonds.hint'), t('math.foundTogether'), t('evenPonds.ask')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="doto" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t('math.rightPrefix'), t('evenPonds.same'), t('evenPonds.halves'), t('evenPonds.more'), t('evenPonds.hint'), t('math.foundTogether'), t('evenPonds.ask')]} />
         </div>
         <section data-pond-board={done ?? 'open'} className="flex min-h-[160px] flex-1 items-stretch [@media(max-height:700px)]:min-h-[128px] gap-2 rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           {pond('left')}
