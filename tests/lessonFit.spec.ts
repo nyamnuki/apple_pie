@@ -17,8 +17,8 @@ const measure = (page: Page) =>
     const el = document.querySelector('[data-play-board]')!;
     const sec = el.getBoundingClientRect();
     const under = Math.round(Math.max(el.scrollHeight - el.clientHeight, el.querySelector('[data-scene]')!.getBoundingClientRect().bottom - sec.bottom));
-    // 줄인 뒤 가장 작은 물건 그림의 너비 (단추 그림은 빼고)
-    const icons = [...el.querySelectorAll('[data-scene] img, [data-scene] svg:not([data-icon])')].map((e) => e.getBoundingClientRect().width).filter((w) => w > 0);
+    // 줄인 뒤 가장 작은 물건 그림의 너비 (단추 그림은 빼고, 10개를 한 덩어리로 읽는 10 상자는 상자째로)
+    const icons = [...el.querySelectorAll('[data-scene] img, [data-scene] svg:not([data-icon])')].map((e) => (e.closest('[data-ten-box]') ? e.closest('[data-ten-box]')!.getBoundingClientRect().height : e.getBoundingClientRect().width)).filter((w) => w > 0);
     const icon = Math.round(Math.min(...icons, 99));
     return { under, icon, board: Math.round(sec.height), shrink: document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '' };
   });
@@ -42,7 +42,7 @@ function fullest(lesson: MathLesson): number {
   return Array.from({ length: 20 }, (_, i) => i + 1).reduce((best, p) => (pieces(p) > pieces(best) ? p : best), 1);
 }
 
-for (const [width, height, level] of [[375, 553, 'normal'], [390, 664, 'normal'], [750, 340, 'normal'], [375, 553, 'hard']] as const)
+for (const [width, height, level] of [[375, 553, 'normal'], [390, 664, 'normal'], [750, 340, 'normal'], [375, 553, 'hard'], [390, 664, 'hard']] as const)
   for (const lesson of LESSONS.filter((l) => l.area !== 'chain'))
     test(`수업 문제가 한눈에: ${lesson.id} ${width}×${height}${level === 'hard' ? ' 가장 어려운 단계' : ''}`, async ({ page, context }) => {
       await page.setViewportSize({ width, height });
@@ -67,6 +67,7 @@ for (const [width, height, level] of [[375, 553, 'normal'], [390, 664, 'normal']
       await expect(choices.first()).toBeVisible();
       await page.waitForTimeout(250);
       const apply = await hidden(page);
+      console.info(`${lesson.id} ${width}x${height} ${level} 배율 ${predict.shrink || 1}, ${apply.shrink || 1} / 숨은 높이 ${predict.under}, ${apply.under}`);
       const found = [predict.under > 24 && `예상하기 ${predict.under}/${predict.board} ${predict.shrink}`, apply.under > 24 && `해 보기 ${apply.under}/${apply.board} ${apply.shrink}`].filter(Boolean);
       console.info(`${lesson.id} ${width}x${height} ${level} 가장 작은 그림: 예상하기 ${predict.icon}px, 해 보기 ${apply.icon}px`);
       expect(found).toEqual([]);
