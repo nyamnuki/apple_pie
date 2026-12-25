@@ -9,7 +9,9 @@ import { countWord } from '../../services/speech/speech';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { withMissed } from '../bonus/missed';
-import { ROUNDS, SIGNS, frogRounds, nextStage, readStage, roundId, sideText, signOf, valueOf, writeStage, type FrogRound, type Side, type Sign } from './frog';
+import { playedAt } from '../bonus/bonus';
+import Example, { useScenes } from '../bonus/Example';
+import { FROG_KEY, ROUNDS, SIGNS, frogRounds, nextStage, readStage, roundId, sideText, signOf, valueOf, writeStage, type FrogRound, type Side, type Sign } from './frog';
 
 // 개구리 입은 어느 쪽? (frog.ts). 햇살 들판 놀이 목록 아래에서 연다.
 // 안내 문장은 글로만 보이고, 소리는 이미 녹음된 말(수 이름, '맞아요!')만 쓴다.
@@ -23,6 +25,7 @@ const sameKind = (r: FrogRound) => SIGNS.indexOf(signOf(r)) * 1000 + valueOf(r.a
 export default function FrogScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber: num } = useI18n();
   const [stage, setStage] = useState(readStage);
+  const [example, setExample] = useState(() => !playedAt(FROG_KEY)); // 처음 하는 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 6판
   const missed = useRef<FrogRound[]>([]); // 이번 6판에서 한 번에 못 맞힌 문제
   const back = useRef<FrogRound[]>([]); // 새 6판에 다시 낼 문제 (missed.ts)
@@ -44,6 +47,8 @@ export default function FrogScreen({ onBack }: { onBack: () => void }) {
     noteBonus('frog');
     setResult({ up: next > stage, next });
   };
+
+  if (example) return <FrogExample onBack={onBack} onStart={() => setExample(false)} />;
 
   if (result) {
     return (
@@ -86,6 +91,24 @@ export default function FrogScreen({ onBack }: { onBack: () => void }) {
   }
 
   return <Compare key={`${game}-${index}`} round={rounds[index]} stage={stage} index={index} onBack={onBack} onNext={finishRound} />;
+}
+
+// 보기: 두 수가 나오고, 개구리 입이 큰 수 쪽으로 열린다 (7과 4, 3과 8, 5와 5)
+const SHOWN: FrogRound[] = [
+  { a: [7], b: [4] },
+  { a: [3], b: [8] },
+  { a: [5], b: [5] },
+];
+const SHOWN_TIMES = [1100, 2200, 1100, 2200, 1100, 2200];
+function FrogExample({ onBack, onStart }: { onBack: () => void; onStart: () => void }) {
+  const { t } = useI18n();
+  const scene = useScenes(SHOWN_TIMES);
+  const round = SHOWN[Math.floor(scene / 2)];
+  return (
+    <Example title={t('frog.title')} text={t('frog.example')} label={t('frog.example')} background={MEADOW} onBack={onBack} onStart={onStart}>
+      <Scene round={round} sign={scene % 2 ? signOf(round) : null} pictures />
+    </Example>
+  );
 }
 
 function Compare({ round, stage, index, onBack, onNext }: { round: FrogRound; stage: number; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
