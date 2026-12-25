@@ -155,6 +155,24 @@ describe('녹음을 받지 못했을 때', () => {
     expect(blocked.said).toEqual([]);
   });
 
+  it('녹음이 없는 다음 문장은 녹음이 끝난 뒤 기기 음성으로 잇고, 그사이 다른 말을 시키면 잇지 않는다', async () => {
+    const { said, played } = setup([{ lang: 'ko-KR' }], () => null);
+    speak(['맞아요!'], 'ko', '길이는 짧아요.');
+    expect(said).toEqual([]);
+    await settle();
+    expect(played).toHaveLength(1);
+    expect(said).toEqual(['길이는 짧아요.']);
+    speak(['맞아요!'], 'ko', '길이는 짧아요.');
+    speak('별 걸기', 'ko');
+    await settle();
+    expect(said).toHaveLength(1);
+    // 녹음을 못 받으면 모두 한 번에
+    const lost = setup([{ lang: 'ko-KR' }], () => 'NotSupportedError');
+    speak(['맞아요!'], 'ko', '길이는 짧아요.');
+    await settle();
+    expect(lost.said).toEqual(['맞아요! 길이는 짧아요.']);
+  });
+
   it('여러 문장도 재생기 하나로 차례로 튼다 (아이폰은 새로 만든 재생기의 소리를 막는다)', async () => {
     const { played: urls } = setup([], () => null);
     speak(['맞아요!', '별 걸기'], 'ko');

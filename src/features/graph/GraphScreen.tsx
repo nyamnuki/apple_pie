@@ -11,7 +11,6 @@ import { assetUrl } from '../../data/assets/assetRegistry';
 import { useSound } from '../../services/audio/SoundProvider';
 import { preloadNumbers, speakNumber } from '../../services/speech/speech';
 import { useCanSpeak } from '../../services/speech/useCanSpeak';
-import { useDeviceVoice } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
@@ -137,7 +136,6 @@ function GraphExample({ onBack, onStart }: { onBack: () => void; onStart: () => 
 
 function Making({ round, index, onBack, onNext }: { round: GraphRound; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
   const { t, locale, formatNumber: num } = useI18n();
-  const deviceVoice = useDeviceVoice(locale);
   const { play, voiceOn } = useSound();
   const speakable = useCanSpeak(locale);
   const spots = useMemo(() => scatter(round), [round]);
@@ -222,8 +220,7 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
         : hinted
           ? t('graph.hint')
           : t('graph.ask');
-  // 무엇을 묻는지는 판마다 다르다 (제일 많은 것, 제일 조금 있는 것…): 기기 음성이 있으면 묻는 말까지 저절로 읽는다
-  const say = done ? [prefix] : ready && wrong.length === 0 ? (deviceVoice ? [prefix, question] : [prefix]) : wrong.length > 0 || look.length > 0 ? [t('math.tryAgain')] : [];
+  const say = done || (ready && wrong.length === 0) ? [prefix] : wrong.length > 0 || look.length > 0 ? [t('math.tryAgain')] : [];
   // 그래프에서 돋보일 줄: 다시 셀 줄, 견줄 두 줄, 찾은 답
   const marked = ready ? (round.pair ?? (done && isPick(round.ask) ? [answer] : [])) : look;
   const state = done ?? (ready ? 'ask' : 'build');

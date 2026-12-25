@@ -15,7 +15,7 @@ interface Props {
   speaker?: CharacterId; // 말하는 캐릭터 (기본: 루루)
   compact?: boolean; // 작은 말풍선 (방 화면처럼 자리가 좁을 때)
   say?: string[]; // 소리로 읽을 글 조각 (없으면 text). 조각마다 녹음된 목소리를 찾는다 (services/speech/clips.ts)
-  tapReads?: boolean; // say 에 녹음된 말만 있고 글의 나머지는 녹음이 없다: 스피커를 누르면 보이는 글을 모두 기기 음성으로 읽는다
+  tapReads?: boolean; // say 에 녹음된 말만 있고 글의 나머지는 녹음이 없다: 녹음 하나 다음에는 나머지를 기기 음성으로 잇고, 스피커를 누르면 보이는 글을 모두 기기 음성으로 읽는다
   asked?: boolean; // 꼭 들어야 하는 말 (누른 힌트, 묻는 것이 바뀐 문제): 녹음된 말이 없으면 스피커를 누르지 않아도 보이는 글을 기기 음성으로 읽는다
   soon?: string[]; // 이 화면에서 다음에 할 수 있는 말: 녹음을 미리 받아 두어 답을 누르자마자 말하게
   bounce?: 'cheer'; // 맞혔을 때 한 번 폴짝 (약 1초). 움직임 줄이기에서는 움직이지 않는다.
@@ -44,6 +44,8 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   const deviceVoice = useDeviceVoice(locale);
   const spoken = say && !(asked && tapReads && deviceVoice && say.length === 0) ? say : [text];
   const spokenKey = spoken.join('\n');
+  // 짧은 말만 녹음된 글('맞아요! 길이는 5cm예요.'의 '맞아요!'): 녹음 다음에 나머지를 기기 음성으로 잇는다. 왜 맞았는지, 다시 어떻게 하는지는 꼭 들어야 해서
+  const rest = tapReads && deviceVoice && say?.length === 1 ? text.replace(say[0], '').trim() : '';
   // 스피커를 눌렀을 때 읽을 말. 읽을 것이 없으면 스피커를 그리지 않는다 (눌러도 아무 소리가 안 나는 단추를 두지 않게)
   const onTap = tapReads && deviceVoice ? [text] : spoken;
   const readable = speakable && onTap.length > 0;
@@ -58,9 +60,9 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
       // 같은 날 다시 들어온 화면의 첫 안내는 조용히 (스피커 버튼으로 다시 듣는다)
       if (daily && !firstTimeToday(`${daily}:${locale}`)) return;
     }
-    speak(spokenKey.split('\n'), locale);
+    speak(spokenKey.split('\n'), locale, rest);
     // daily 는 화면마다 그대로라 뺐다
-  }, [spokenKey, locale, voiceOn, interacted, speakable]); // eslint-disable-line
+  }, [spokenKey, rest, locale, voiceOn, interacted, speakable]); // eslint-disable-line
   const soonKey = (soon ?? []).join('\n');
   useEffect(() => {
     if (speakable && voiceOn && soonKey) preloadLines(soonKey.split('\n'), locale);

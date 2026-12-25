@@ -141,6 +141,23 @@ for (const [id, region, asks] of [
     await expect.poll(() => tts(page)).toEqual(heard);
   });
 
+test('틀리면 다시 어떻게 하는지, 맞히면 왜 맞았는지까지 이어서 읽어 준다', async ({ page }) => {
+  await village(page, /^바람 언덕/, ['ko-KR']);
+  await page.evaluate(() => localStorage.setItem('mathTown.ruler', JSON.stringify({ stage: 0 }))); // 푸는 모습은 건너뛴다
+  await page.locator('[data-ruler-open] button').first().click();
+  const board = page.locator('[data-ruler-board]');
+  await expect(board).toBeVisible();
+  const { len, picks } = JSON.parse((await board.getAttribute('data-ruler-board'))!) as { len: number; picks: number[] };
+  const last = async () => (await tts(page)).at(-1);
+  await expect.poll(() => tts(page)).toHaveLength(1); // 묻는 말
+  // '다시 해 봐요'는 녹음, 그다음 말은 기기 음성
+  await page.locator(`[data-ruler-pick="${picks.find((n) => n !== len)}"]`).click();
+  await expect.poll(last).toBe(said(ko.ruler.hint));
+  await page.locator(`[data-ruler-pick="${len}"]`).click();
+  await expect.poll(last).toBe(said(ko.ruler.exact.replaceAll('{n}', String(len))));
+  expect(await tts(page)).toHaveLength(3);
+});
+
 test('처음 해 볼 때 보는 보기는 안내를 바로 읽고, 한동안 가만히 있으면 한 번 더 읽어 준다', async ({ page }) => {
   await page.clock.install();
   await village(page, /^햇살 들판/, ['ko-KR']);
