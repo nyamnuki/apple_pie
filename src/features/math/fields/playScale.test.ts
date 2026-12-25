@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardScale, isTight, pieceCount, scaleCap, shrinkToFit } from './playScale';
+import { boardScale, isTight, pieceCount, scaleCap, shrinkToFit, widenToFit } from './playScale';
 import type { MathScene } from '../../../types/math';
 
 describe('놀이판에 맞춘 물건 크기', () => {
@@ -42,5 +42,19 @@ describe('놀이판보다 긴 장면 줄이기', () => {
     expect(300 * shrinkToFit(300, 200)).toBeLessThanOrEqual(200);
     expect(shrinkToFit(1000, 200)).toBe(0.5);
     expect(shrinkToFit(300, 0)).toBe(1); // 아직 재지 못했을 때
+  });
+});
+
+describe('물건이 아주 많은 장면은 펼쳐서 줄이기', () => {
+  // 54px 물건 50개를 너비 343 / by 에 놓은 높이
+  const fifty = (by: number) => Math.ceil(50 / Math.floor(343 / by / 54)) * 54;
+  it('그냥 줄일 때보다 크게, 놀이판 안에 들어온다', () => {
+    const by = widenToFit(fifty, 214);
+    expect(fifty(by) * by).toBeLessThanOrEqual(215);
+    expect(by).toBeGreaterThan(shrinkToFit(fifty(1), 214));
+    expect(36 * by).toBeGreaterThanOrEqual(20); // 짚어 셀 수 있는 그림 크기
+  });
+  it('펼쳐도 낮아지지 않으면 가장 작은 배율에서 멈춘다', () => {
+    expect(widenToFit(() => 1000, 200)).toBe(0.5);
   });
 });

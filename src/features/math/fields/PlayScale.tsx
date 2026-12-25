@@ -1,5 +1,5 @@
 import { createContext, useContext, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { boardScale, isTight, shrinkToFit } from './playScale';
+import { boardScale, isTight, shrinkToFit, widenToFit, WIDEN_BELOW } from './playScale';
 
 const ScaleContext = createContext(1);
 const TightContext = createContext(false);
@@ -28,10 +28,12 @@ export function scaledPx(px: number, scale: number): number {
 export default function PlayScale({ pieces, shrink = false, children }: { pieces: number; shrink?: boolean; children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const [fit, setFit] = useState({ by: 1, height: 0 });
+  const [fit, setFit] = useState({ by: 1, height: 0, wide: false });
   const [scale, setScale] = useState(1);
   const [tight, setTight] = useState(false);
   const squeezed = useRef(false);
+  const again = useRef<() => void>(() => {});
+  const redraws = useRef(0);
   useLayoutEffect(() => {
     const el = rootRef.current?.parentElement;
     if (!el) return;
@@ -42,26 +44,49 @@ export default function PlayScale({ pieces, shrink = false, children }: { pieces
       const padY = Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom);
       const next = boardScale(el.clientWidth - padX, el.clientHeight - padY, pieces);
       const roomH = el.clientHeight - padY;
-      const natural = contentRef.current?.offsetHeight ?? 0; // 줄이기(transform) 전의 높이라 줄여도 바뀌지 않는다
+      const content = contentRef.current;
+      // 장면을 by 배로 줄이는 대신 그만큼 넓게 펼쳤을 때의 높이 (1이면 놀이판 너비 그대로). 잰 뒤에는 되돌려 놓는다
+      const heightAt = (by: number) => {
+        if (!content) return 0;
+        const before = content.style.width;
+        content.style.width = by === 1 ? '' : `${100 / by}%`; // 그릴 때와 똑같이: px 로 재면 반올림 1px 차이로 한 줄에 놓이는 수가 달라진다
+        const height = content.offsetHeight; // 줄이기(transform) 전의 높이라 줄여도 바뀌지 않는다
+        content.style.width = before;
+        return height;
+      };
+      const natural = heightAt(1);
       // 한 번 조이면 그대로 둔다: 조여서 짧아졌다고 다시 풀면 끝없이 오간다
       if (shrink && natural > roomH + 1 && el.clientWidth - padX < 500) squeezed.current = true;
       setTight(isTight(el.clientWidth - padX, roomH) || (squeezed.current && el.clientWidth - padX < 500));
-      const by = shrink ? shrinkToFit(natural, roomH) : 1;
-      setFit((prev) => (prev.by === by && prev.height === natural ? prev : { by, height: natural }));
+      const plain = shrink ? shrinkToFit(natural, roomH) : 1;
+      // 물건이 아주 많아 많이 줄여야 하면: 한 줄에 더 놓이게 펼쳐서 덜 줄인다
+      const wide = plain < WIDEN_BELOW;
+      const by = wide ? widenToFit(heightAt, roomH) : plain;
+      const height = wide ? heightAt(by) : natural;
+      setFit((prev) => (prev.by === by && prev.height === height && prev.wide === wide ? prev : { by, height, wide }));
       setScale((prev) => (Math.abs(prev - next) < 0.02 ? prev : next));
     };
-    measure();
-    const ro = new ResizeObserver(measure);
+    const fresh = () => {
+      redraws.current = 0;
+      measure();
+    };
+    again.current = measure;
+    fresh();
+    const ro = new ResizeObserver(fresh);
     ro.observe(el);
     if (contentRef.current) ro.observe(contentRef.current);
     return () => ro.disconnect();
   }, [pieces, shrink]);
+  // 조이거나 줄여서 다시 그린 모습으로 바로 한 번 더 잰다: 크기 알림(ResizeObserver)만 기다리면 조이기 전에 잰 배율이 남을 때가 있다
+  useLayoutEffect(() => {
+    if (redraws.current++ < 6) again.current();
+  }, [tight, scale, fit]);
   return (
     <ScaleContext.Provider value={scale}>
       <TightContext.Provider value={tight}>
         <div ref={rootRef} data-play-scale={scale.toFixed(2)} data-tight={tight ? '' : undefined} className="flex min-h-full w-full items-center justify-center">
           <div className="w-full" style={fit.by < 1 ? shrunkBox(Math.ceil(fit.height * fit.by)) : undefined}>
-            <div ref={contentRef} data-scene="" data-shrink={fit.by < 1 ? fit.by : undefined} className="flex w-full justify-center" style={fit.by < 1 ? { transform: `scale(${fit.by})`, transformOrigin: 'top center' } : undefined}>
+            <div ref={contentRef} data-scene="" data-shrink={fit.by < 1 ? fit.by : undefined} className="flex w-full justify-center" style={fit.by < 1 ? { width: fit.wide ? `${100 / fit.by}%` : undefined, transform: `scale(${fit.by})`, transformOrigin: fit.wide ? 'top left' : 'top center' } : undefined}>
               {children}
             </div>
           </div>

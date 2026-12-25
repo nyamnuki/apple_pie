@@ -35,7 +35,7 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   );
 
   return (
-    <div className="flex w-full max-w-lg flex-col items-center gap-4">
+    <div className={`flex w-full flex-col items-center gap-4 ${tight && tiny ? '' : 'max-w-lg'}`}>
       {/* 물건이 많으면 두 그릇을 위아래로 놓아 한 줄에 더 많이 들어가게 한다 */}
       <div className={`flex w-full gap-3 ${compact ? 'flex-col' : ''} ${beside ? '[@media(min-height:501px)_and_(max-height:600px)]:!flex-row [@media(min-height:501px)_and_(max-height:600px)]:!gap-1' : ''}`}>
         {bowl(scene.itemA, scene.a)}

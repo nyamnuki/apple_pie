@@ -14,6 +14,7 @@ export default function DoubleField({ scene, mode, onDone }: { scene: Scene; mod
   const order = range(scene.n);
   const compact = scene.n > 6;
   const tight = useTight(); // 낮은 놀이판: 장면이 한눈에 들어오게
+  const tiny = scene.n > 12 && mode === 'static'; // 물건이 아주 많으면 보기만 하는 그림은 더 작게
   const { picked, pick } = useSequence({ steps: scene.n, mode, demoOrder: order, onDone });
 
   return (
@@ -22,7 +23,7 @@ export default function DoubleField({ scene, mode, onDone }: { scene: Scene; mod
         {/* 호숫가 */}
         <div role="group" aria-label={t('math.a11y.shore')} className={`flex flex-wrap justify-center bg-moss/70 px-2 ${tight ? 'gap-1.5 pb-1 pt-2' : 'gap-2 pb-2 pt-3'}`}>
           {order.map((i) => (
-            <ItemToken key={i} item={scene.item} compact={compact} tight={tight} onClick={mode === 'interactive' && !picked.includes(i) ? () => pick(i) : undefined} label={t('math.a11y.doubleItem')} />
+            <ItemToken key={i} item={scene.item} compact={compact} tight={tight} tiny={tiny} onClick={mode === 'interactive' && !picked.includes(i) ? () => pick(i) : undefined} label={t('math.a11y.doubleItem')} />
           ))}
         </div>
         {/* 물속: 누른 물건만 거꾸로, 흐리게 비친다 */}
@@ -32,7 +33,7 @@ export default function DoubleField({ scene, mode, onDone }: { scene: Scene; mod
             return (
               <span key={i} className={`relative ${k < 0 ? 'invisible' : 'animate-pop'}`} data-reflection={k >= 0 ? i : undefined} aria-hidden="true">
                 <span className="block opacity-55" style={{ transform: 'scaleY(-1)' }}>
-                  <ItemToken item={scene.item} compact={compact} tight={tight} />
+                  <ItemToken item={scene.item} compact={compact} tight={tight} tiny={tiny} />
                 </span>
                 {k >= 0 && (
                   <span className="absolute -right-1 -top-1 flex h-7 min-w-7 items-center justify-center rounded-full bg-wood px-1 text-base font-bold text-cream">{formatNumber(scene.n + k + 1)}</span>

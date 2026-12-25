@@ -69,3 +69,12 @@ export function shrinkToFit(natural: number, room: number): number {
   if (room < 8 || natural <= room + 1) return 1;
   return Math.max(SMALLEST, Math.floor((room / natural) * 100) / 100);
 }
+
+// 이보다 더 줄여야 하는 장면은 (어려운 단계의 40개, 50개) 펼쳐서 줄인다
+export const WIDEN_BELOW = 0.75;
+
+// 줄이는 만큼 넓게 펼치면(너비 1/by) 한 줄에 더 놓여 낮아진다. 놀이판에 들어가는 가장 큰 배율
+export function widenToFit(heightAt: (by: number) => number, room: number): number {
+  for (let pct = 98; pct > SMALLEST * 100; pct -= 2) if (heightAt(pct / 100) * (pct / 100) <= room + 1) return pct / 100;
+  return SMALLEST;
+}

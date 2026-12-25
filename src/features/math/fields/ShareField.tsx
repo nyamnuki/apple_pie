@@ -24,6 +24,7 @@ export default function ShareField({ scene, mode, onDone }: { scene: Scene; mode
   const order = range(scene.total);
   const { picked, pick } = useSequence({ steps: scene.total, mode, demoOrder: order, onDone });
   const tight = useTight(); // 낮은 놀이판: 장면이 한눈에 들어오게
+  const tiny = scene.total > 20 && mode === 'static'; // 물건이 아주 많으면 보기만 하는 그림은 더 작게
   const plates = FRIENDS.map((_, f) => picked.filter((_, k) => k % 2 === f));
 
   return (
@@ -34,7 +35,7 @@ export default function ShareField({ scene, mode, onDone }: { scene: Scene; mode
           picked.includes(i) ? (
             <span key={i} data-given className="h-12 w-12 rounded-2xl border-2 border-dashed border-bark/20" aria-hidden="true" />
           ) : (
-            <ItemToken key={i} item={scene.item} compact tight={tight} onClick={mode === 'interactive' ? () => pick(i) : undefined} label={t('math.a11y.shareItem')} />
+            <ItemToken key={i} item={scene.item} compact tight={tight} tiny={tiny} onClick={mode === 'interactive' ? () => pick(i) : undefined} label={t('math.a11y.shareItem')} />
           ),
         )}
       </div>
@@ -53,7 +54,7 @@ export default function ShareField({ scene, mode, onDone }: { scene: Scene; mode
               <Character id={FRIENDS[f]} expression={list.length > 0 ? 'happy' : 'default'} size={tight ? 44 : 56} />
               {tight && <PlateCount n={formatNumber(list.length)} />}
             </div>
-            <div className="flex min-h-[40px] flex-wrap justify-center gap-0.5">
+            <div className={`flex flex-wrap justify-center gap-0.5 ${tight && mode === 'static' ? '' : 'min-h-[40px]'}`}>
               {list.map((i) => (
                 <span key={i} className="animate-pop">
                   <ItemToken item={scene.item} size={26} compact />
