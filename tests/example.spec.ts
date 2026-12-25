@@ -13,6 +13,7 @@ const GAMES = [
   { id: 'sizes', region: /^달빛 숲/, end: '[data-example] [data-sizes-badge="3"]' },
   { id: 'cubes', region: /^햇살 들판/, end: '[data-example]:has-text("= 4")' },
   { id: 'solids', region: /^도토리 마을/, end: '[data-example] [data-example-found="beachBall"]' },
+  { id: 'table', region: /^도토리 마을/, end: '[data-example] [data-example-filled]' },
   { id: 'butterfly', region: /^달빛 숲/, end: '[data-example] [data-example-wings="3"]' },
   { id: 'hear-number', region: /^사과 과수원/, end: '[data-example] [data-example-picked="12"]' },
   { id: 'duck-walk', region: /^무지개 호수/, end: '[data-example] [data-walk-duck="5"]' },

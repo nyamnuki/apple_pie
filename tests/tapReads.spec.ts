@@ -17,6 +17,7 @@ const GAMES = [
   { id: 'blocks', region: /^수정 동굴/ },
   { id: 'cubes', region: /^햇살 들판/ },
   { id: 'solids', region: /^도토리 마을/ },
+  { id: 'table', region: /^도토리 마을/ },
   { id: 'butterfly', region: /^달빛 숲/ },
   { id: 'duckWalk', region: /^무지개 호수/ },
 ] as const;

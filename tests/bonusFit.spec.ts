@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { seed, makeSave } from './helpers';
 import { GAMES, OPEN, openBonus as open } from './bonusGames';
 
-// 보너스 놀이 스물두 개가 편의 설정(아주 큰 글씨·왼손 모드)에서도 수업 화면과 같게 맞는지
+// 보너스 놀이 스물세 개가 편의 설정(아주 큰 글씨·왼손 모드)에서도 수업 화면과 같게 맞는지
 
 const issues = (page: Page, field: string) =>
   page.evaluate((sel) => {

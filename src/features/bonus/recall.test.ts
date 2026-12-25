@@ -15,6 +15,7 @@ import { clockRounds } from '../setClock/setClock';
 import { pondRounds } from '../evenPonds/evenPonds';
 import { sizeRounds } from '../sizes/sizes';
 import { cubeRounds } from '../cubes/cubes';
+import { tableRounds } from '../table/table';
 import { wingRounds } from '../butterfly/butterfly';
 import { hearRounds } from '../hearNumber/hearNumber';
 import { walkRounds } from '../duckWalk/duckWalk';
@@ -44,6 +45,7 @@ const GAMES: Partial<Record<BonusScreen, (stage: number) => readonly unknown[]>>
   duckWalk: walkRounds,
   hearNumber: hearRounds,
   butterfly: wingRounds,
+  table: tableRounds,
 };
 
 describe('못 맞힌 문제를 다음에 열 때까지 기억하기', () => {
