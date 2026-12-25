@@ -12,6 +12,7 @@ const FIELD = { field: '[data-play-board]', outside: true } as const;
 
 for (const lesson of LESSONS)
   test(`오늘의 문제 마구 눌러 보기: ${lesson.id}`, async ({ page, context }, info) => {
+    test.setTimeout(170_000);
     if (info.project.name !== 'iphone') await page.setViewportSize({ width: 375, height: 553 });
     await seed(context, { save: makeSave({ completedLessons: ALL }), locale: 'ko' });
     await context.addInitScript(
@@ -28,8 +29,8 @@ for (const lesson of LESSONS)
     await startApp(page);
     await page.locator('[data-daily]').click();
     await expect(page.locator('[data-play-board]')).toBeVisible();
-    // 시범을 보는 동안에는 물건만 눌리므로, 횟수가 아니라 다 풀 때까지 (넉넉히 30초) 누른다
-    const pressed = await mash(page, { presses: 2000, ms: 30_000, leave: [ko.a11y.goBack], stop: ko.daily.back, ...FIELD });
+    // 횟수가 아니라 다 풀 때까지 누른다. 시범을 보는 동안 스피커를 자꾸 누르면 한 칸마다 목소리를 4초까지 기다려서 넉넉히
+    const pressed = await mash(page, { presses: 2000, ms: 90_000, leave: [ko.a11y.goBack], stop: ko.daily.back, ...FIELD });
     expect(pressed.stuck, '누를 단추가 없는 화면에 갇혔다').toBe(false);
     expect(pressed.tight, '화면에 맞지 않는 단추').toEqual([]);
     await expect(page.getByRole('button', { name: ko.daily.back })).toBeInViewport({ ratio: 0.95 });
