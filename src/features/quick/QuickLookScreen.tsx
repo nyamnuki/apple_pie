@@ -8,7 +8,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore } from '../bonus/score';
-import { withMissed } from '../bonus/missed';
+import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { DICE_PIPS, RESHOW_MS, ROUNDS, SHOW_MS, frameFill, nextStage, quickRounds, readStage, writeStage, type QuickRound } from './quick';
 
 // 반짝 세기: 점 묶음을 잠깐 보고 몇 개였는지 고르기 (quick.ts). 도토리 마을 놀이 목록 아래에서 연다.
@@ -22,7 +22,7 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
   const [stage, setStage] = useState(readStage);
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<QuickRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
-  const back = useRef<QuickRound[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
+  const back = useBack<QuickRound>('quick', stage, () => quickRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const rounds = useMemo(() => withMissed(quickRounds(stage), back.current, (r) => r.n), [stage, game]);
   const [index, setIndex] = useState(0);
@@ -38,6 +38,7 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
+    rememberMissed('quick', next, next >= stage ? missed.current : []);
     noteBonus('quick');
     noteBonusScore('quick', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });

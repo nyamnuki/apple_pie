@@ -14,7 +14,7 @@ import { useCanSpeak } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore } from '../bonus/score';
-import { withMissed } from '../bonus/missed';
+import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
 import { GRAPH_KEY, KINDS, ROUNDS, SPOTS, TOP, answerOf, graphRounds, isPick, nextStage, numberChoices, readStage, roundId, roundValue, scatter, writeStage, wrongColumns, type Ask, type GraphRound } from './graph';
@@ -31,7 +31,7 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
   const [example, setExample] = useState(() => !playedAt(GRAPH_KEY)); // 처음 하는 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 4판
   const missed = useRef<GraphRound[]>([]); // 이번 4판에서 한 번에 못 맞힌 문제
-  const back = useRef<GraphRound[]>([]); // 새 4판에 다시 낼 문제 (missed.ts)
+  const back = useBack<GraphRound>('graph', stage, () => graphRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const rounds = useMemo(() => withMissed(graphRounds(stage), back.current, roundValue), [stage, game]);
   const [index, setIndex] = useState(0);
@@ -47,6 +47,7 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
+    rememberMissed('graph', next, next >= stage ? missed.current : []);
     noteBonus('graph');
     noteBonusScore('graph', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });

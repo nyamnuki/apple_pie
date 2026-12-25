@@ -38,7 +38,7 @@ test('어른 확인과 진행 상황 지우기 (언어는 유지)', async ({ pag
   await answer(page, true, '답 확인');
   await page.evaluate(() => localStorage.setItem('mathTown.quickLook', '{"stage":2}')); // 보너스 놀이 단계도 함께 지워진다
   // 오늘의 기록(마무리 장면·'오늘은 여기까지'·바구니)도
-  const TODAY_KEYS = ['mathTown.dayLog', 'mathTown.wrapStop', 'mathTown.basket', 'mathTown.basketDone', 'mathTown.bonusDays', 'mathTown.bonusScore', 'mathTown.mistakes'];
+  const TODAY_KEYS = ['mathTown.dayLog', 'mathTown.wrapStop', 'mathTown.basket', 'mathTown.basketDone', 'mathTown.bonusDays', 'mathTown.bonusScore', 'mathTown.bonusMissed', 'mathTown.mistakes'];
   await page.evaluate((keys) => keys.forEach((k) => localStorage.setItem(k, 'x')), TODAY_KEYS);
   await page.getByRole('button', { name: '진행 상황 모두 지우기' }).click();
   await page.getByRole('button', { name: '네, 지울게요' }).click();

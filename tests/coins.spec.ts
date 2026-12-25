@@ -104,3 +104,24 @@ test('다른 동전으로 만들어도 맞고, 접시가 가득 차면 더 큰 �
   await check(page);
   await expect(board(page)).toHaveAttribute('data-coins-board', 'found');
 });
+
+test('지난번에 못 맞힌 문제가 다음에 열 때 첫 문제 뒤에 한 번 섞여 나온다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: OPEN }) });
+  await setup(context, 1);
+  // 이 단계에서 새로는 나오지 않는 값(150원)으로 적어 두어 섞인 것을 알아본다
+  await context.addInitScript(() => {
+    if (!localStorage.getItem('mathTown.bonusMissed')) localStorage.setItem('mathTown.bonusMissed', JSON.stringify({ coins: { stage: 1, list: [{ price: 150, item: 'apple' }] } }));
+  });
+  await openCoins(page);
+  expect(await page.evaluate(() => localStorage.getItem('mathTown.bonusMissed'))).toBe('{}'); // 꺼내면서 지운다
+  const prices: number[] = [];
+  for (let i = 0; i < 5; i++) {
+    await expect(page.locator('[data-coins-progress]')).toHaveAttribute('data-coins-progress', String(i + 1));
+    prices.push(await price(page));
+    await put(page, fewest(prices[i], kindsOf(1)));
+    await check(page);
+    await page.getByRole('button', { name: i === 4 ? 'Finish' : 'Next', exact: true }).click();
+  }
+  expect(prices.filter((p) => p === 150)).toHaveLength(1);
+  expect(prices[0]).not.toBe(150);
+});

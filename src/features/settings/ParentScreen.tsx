@@ -16,6 +16,7 @@ import { clearPlayTime } from './playTime';
 import { bonusesIn, clearBonus, stageAt } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
 import { clearBonusLast } from '../bonus/again';
+import { clearMissed } from '../bonus/missed';
 import { clearBonusScores, hardestBonus, isScored, readBonusScores, struggled } from '../bonus/score';
 import { clearMistakes, oftenMistakes, readMistakes } from './mistakes';
 import { clearDayLog } from '../wrapUp/dayLog';
@@ -44,6 +45,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
     clearBonusDays();
     clearBonusLast();
     clearBonusScores();
+    clearMissed();
     clearMistakes();
     clearDayLog();
     clearBasket();

@@ -9,7 +9,7 @@ import { countWord } from '../../services/speech/speech';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore } from '../bonus/score';
-import { withMissed } from '../bonus/missed';
+import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
 import { FROG_KEY, ROUNDS, SIGNS, frogRounds, nextStage, readStage, roundId, sideText, signOf, valueOf, writeStage, type FrogRound, type Side, type Sign } from './frog';
@@ -29,7 +29,7 @@ export default function FrogScreen({ onBack }: { onBack: () => void }) {
   const [example, setExample] = useState(() => !playedAt(FROG_KEY)); // 처음 하는 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 6판
   const missed = useRef<FrogRound[]>([]); // 이번 6판에서 한 번에 못 맞힌 문제
-  const back = useRef<FrogRound[]>([]); // 새 6판에 다시 낼 문제 (missed.ts)
+  const back = useBack<FrogRound>('frog', stage, () => frogRounds(stage)); // 다시 낼 문제: 처음에는 지난번에 못 맞힌 것 (missed.ts)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const rounds = useMemo(() => withMissed(frogRounds(stage), back.current, sameKind), [stage, game]);
   const [index, setIndex] = useState(0);
@@ -45,6 +45,7 @@ export default function FrogScreen({ onBack }: { onBack: () => void }) {
     }
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
+    rememberMissed('frog', next, next >= stage ? missed.current : []);
     noteBonus('frog');
     noteBonusScore('frog', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });
