@@ -48,8 +48,8 @@ export function stageAt(key: string): number | null {
 }
 export const bonusStage = (region: RegionId) => (BONUS_OF[region] ? stageAt(BONUS_OF[region].key) : null);
 
-// 아직 한 번도 끝까지 안 해 본 보너스 놀이가 있는 마을
-export const freshBonusRegions = (): RegionId[] => (Object.keys(BONUS_OF) as RegionId[]).filter((r) => !bonusPlayed(r));
+// 아직 한 번도 끝까지 안 해 본 보너스 놀이가 있는 마을 (놀이가 둘인 마을은 하나라도 남아 있으면)
+export const freshBonusRegions = (): RegionId[] => (Object.keys(BONUS_OF) as RegionId[]).filter((r) => bonusesIn(r).some((b) => !playedAt(b.key)));
 
 // 어른 설정의 '진행 상황 지우기': 처음 단계부터 다시
 export const clearBonus = () => SLOTS.forEach(([, key]) => removeKey(key));

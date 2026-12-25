@@ -25,7 +25,7 @@ test('안 해 본 보너스 놀이를 방에서 알려 주고, 카드에 새로 
 
 test('해 본 보너스 놀이는 더 알리지 않는다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1'], lessonStats: played(2) }), locale: 'ko' });
-  await quiet(context, ['mathTown.quickLook']);
+  await quiet(context, ['mathTown.quickLook', 'mathTown.trace']);
   await page.goto('/');
   await startApp(page);
   await expect(guide(page)).toHaveText(ko.room.tips.cozy3);
@@ -33,5 +33,17 @@ test('해 본 보너스 놀이는 더 알리지 않는다', async ({ page, conte
   await goToRegion(page, /^도토리 마을/);
   await expect(page.locator('[data-quick-open] [data-bonus-played]')).toBeVisible();
   await expect(page.locator('[data-quick-open] [data-bonus-new]')).toHaveCount(0);
+  await expect(page.locator('[data-trace-open] [data-bonus-played]')).toBeVisible();
+});
+
+test('마을의 두 덤 놀이 가운데 하나만 해 봤으면 남은 놀이를 계속 알려 준다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'], lessonStats: played(2) }), locale: 'ko' });
+  await quiet(context, ['mathTown.quickLook']);
+  await page.goto('/');
+  await startApp(page);
+  await expect(guide(page)).toHaveText(ko.room.tips.bonus.replace('{region}', ko.regions.acornVillage));
+  await page.getByRole('button', { name: '놀이하기' }).click();
+  await goToRegion(page, /^도토리 마을/);
+  await expect(page.locator('[data-quick-open] [data-bonus-played]')).toBeVisible();
   await expect(page.locator('[data-trace-open] [data-bonus-new]')).toBeVisible(); // 숫자 따라 그리기는 아직
 });

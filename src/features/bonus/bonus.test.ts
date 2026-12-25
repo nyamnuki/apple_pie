@@ -65,13 +65,15 @@ describe('보너스 놀이', () => {
     writeBoard(0);
     writePonds(0);
     writeFill(0);
-    expect(freshBonusRegions()).toEqual([]);
+    // 덤 놀이가 하나 더 있는 마을은 그것까지 해 봐야 빠진다
+    expect(freshBonusRegions()).toEqual(['acornVillage', 'moonlightForest', 'crystalCave', 'sunnyMeadow', 'windyHill']);
     localStorage.setItem('mathTown.save', 'keep');
     writeTrace(2);
     writeDots(1);
     writeCover(1);
     writeCoins(1);
     writeFrog(1);
+    expect(freshBonusRegions()).toEqual([]);
     clearBonus();
     expect(localStorage.getItem(TRACE_KEY)).toBeNull();
     expect(localStorage.getItem(DOTS_KEY)).toBeNull();
