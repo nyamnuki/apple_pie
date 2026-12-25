@@ -45,7 +45,7 @@ export default function DotsScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={SKY}>
         <ScreenHeader title={t('dots.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('dots.done')}${result > stage ? ` ${t('dots.moreNext')}` : ''}`} say={[]} />
+        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('dots.done')}${result > stage ? ` ${t('dots.moreNext')}` : ''}`} tapReads say={[]} />
         {/* 오늘 찾은 그림들 */}
         <ul data-dots-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((r) => (
@@ -187,7 +187,7 @@ function Picture({ round, index, onBack, onNext }: { round: Round; index: number
           {!done && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} say={done ? [t('math.rightPrefix')] : []} soon={[t('math.rightPrefix')]} />
+          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} tapReads say={done ? [t('math.rightPrefix')] : []} soon={[t('math.rightPrefix')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-1 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div ref={boardRef} data-dots-board={round.picture} data-dots-linked={linked} data-dots-state={done ? 'done' : 'play'} className="flex min-h-0 min-w-0 flex-1 touch-none select-none items-center justify-center" onPointerMove={slide}>

@@ -7,7 +7,7 @@ import { useI18n } from '../i18n';
 import { useSound } from '../services/audio/SoundProvider';
 import { forgetLine, preloadLines, rememberLine, repeatLine, speak, stopSpeaking } from '../services/speech/speech';
 import { useStill } from './useStill';
-import { useCanSpeak } from '../services/speech/useCanSpeak';
+import { useCanSpeak, useDeviceVoice } from '../services/speech/useCanSpeak';
 
 interface Props {
   text: string;
@@ -15,6 +15,7 @@ interface Props {
   speaker?: CharacterId; // 말하는 캐릭터 (기본: 루루)
   compact?: boolean; // 작은 말풍선 (방 화면처럼 자리가 좁을 때)
   say?: string[]; // 소리로 읽을 글 조각 (없으면 text). 조각마다 녹음된 목소리를 찾는다 (services/speech/clips.ts)
+  tapReads?: boolean; // say 에 녹음된 말만 있고 글의 나머지는 녹음이 없다: 스피커를 누르면 보이는 글을 모두 기기 음성으로 읽는다
   soon?: string[]; // 이 화면에서 다음에 할 수 있는 말: 녹음을 미리 받아 두어 답을 누르자마자 말하게
   bounce?: 'cheer'; // 맞혔을 때 한 번 폴짝 (약 1초). 움직임 줄이기에서는 움직이지 않는다.
   summary?: boolean; // 아주 큰 글씨: 놀이판 위 한 줄만. 긴 말은 스피커가 읽는다
@@ -26,7 +27,7 @@ interface Props {
 // 캐릭터의 말풍선. 상황에 맞는 표정을 함께 보여준다.
 // 화면 읽기 프로그램이 바뀐 말을 읽어 주도록 aria-live 를 쓴다.
 // 스피커 버튼을 누르면 소리 내어 읽어 주고, 설정의 '읽어 주기'가 켜져 있으면 말이 바뀔 때마다 자동으로 읽는다.
-export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, soon, bounce, summary: short = false, inPlay = false, waiting = false, daily }: Props) {
+export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, tapReads = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, daily }: Props) {
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted, textSize } = useSound();
   const summary = short || (inPlay && textSize === 'xlarge');
@@ -35,6 +36,10 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   // 자동 읽기: 아이가 화면을 한 번 누른 뒤부터 (브라우저 규칙)
   const spoken = say ?? [text];
   const spokenKey = spoken.join('\n');
+  // 스피커를 눌렀을 때 읽을 말. 읽을 것이 없으면 스피커를 그리지 않는다 (눌러도 아무 소리가 안 나는 단추를 두지 않게)
+  const deviceVoice = useDeviceVoice(locale);
+  const onTap = tapReads && deviceVoice ? [text] : spoken;
+  const readable = speakable && onTap.length > 0;
   const first = useRef(true);
   useEffect(() => {
     rememberLine(spokenKey.split('\n'));
@@ -70,13 +75,13 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
         <Character id={speaker} expression={expression} size={summary ? 48 : compact ? 58 : 72} bob />
       </span>
       <div className={`storybook-card relative min-w-0 flex-1 rounded-3xl rounded-tl-none ${summary ? 'min-h-[48px]' : 'min-h-[3.5rem]'}`}>
-        <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`${summary ? 'pl-4' : 'pl-5'} font-semibold ${summary ? 'truncate py-2.5 text-xl' : compact ? 'py-3 text-lg leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:700px)]:text-base [@media(min-height:501px)_and_(max-height:700px)]:leading-snug' : 'py-4 text-xl leading-snug [@media(max-height:400px)]:py-2 [@media(max-height:400px)]:text-lg [@media(max-height:400px)]:leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2.5 [@media(min-height:501px)_and_(max-height:700px)]:text-lg [@media(min-height:501px)_and_(max-height:700px)]:leading-snug'} ${speakable ? 'pr-16' : 'pr-12'}`}>
+        <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`${summary ? 'pl-4' : 'pl-5'} font-semibold ${summary ? 'truncate py-2.5 text-xl' : compact ? 'py-3 text-lg leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:700px)]:text-base [@media(min-height:501px)_and_(max-height:700px)]:leading-snug' : 'py-4 text-xl leading-snug [@media(max-height:400px)]:py-2 [@media(max-height:400px)]:text-lg [@media(max-height:400px)]:leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2.5 [@media(min-height:501px)_and_(max-height:700px)]:text-lg [@media(min-height:501px)_and_(max-height:700px)]:leading-snug'} ${readable ? 'pr-16' : 'pr-12'}`}>
           {text}
         </p>
-        {speakable && (
+        {readable && (
           <button
             type="button"
-            onClick={() => speak(spoken, locale)}
+            onClick={() => speak(onTap, locale)}
             aria-label={t('a11y.readAloud')}
             className="absolute bottom-1.5 right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5"
           >

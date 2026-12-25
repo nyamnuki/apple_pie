@@ -1,0 +1,71 @@
+import { test, expect, type Page } from '@playwright/test';
+import { startApp, seed, makeSave, goToRegion } from './helpers';
+import { ko } from '../src/i18n/locales/ko';
+
+// 안내 문장의 녹음이 아직 없는 덤 놀이: 저절로는 녹음된 말만 나오고, 스피커를 누르면 보이는 글을 기기 음성으로 읽는다
+const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1'];
+const GAMES = [
+  { id: 'trace', region: /^도토리 마을/ },
+  { id: 'cover', region: /^달빛 숲/ },
+  { id: 'coins', region: /^수정 동굴/ },
+  { id: 'frog', region: /^햇살 들판/ },
+  { id: 'dots', region: /^바람 언덕/ },
+] as const;
+
+async function village(page: Page, region: RegExp, voices: string[]) {
+  await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+  await page.context().addInitScript((langs) => {
+    localStorage.setItem('mathTown.settings', JSON.stringify({ voice: true, music: false, sound: false, breakMinutes: 0, reduceMotion: true }));
+    const w = window as unknown as { __tts: string[] };
+    w.__tts = [];
+    // 녹음은 늘 잘 나오는 것으로 (받지 못해서 기기 음성으로 넘어가는 일이 섞이지 않게)
+    class FakeAudio {
+      src: string;
+      playbackRate = 1;
+      preservesPitch = true;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor(src?: string) {
+        this.src = src ?? '';
+      }
+      play() {
+        queueMicrotask(() => this.onended?.());
+        return Promise.resolve();
+      }
+      pause() {}
+    }
+    window.Audio = FakeAudio as unknown as typeof Audio;
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: (u: SpeechSynthesisUtterance) => w.__tts.push(u.text), cancel: () => {}, getVoices: () => langs.map((lang) => ({ lang })) } });
+  }, voices);
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '놀이하기' }).click();
+  await goToRegion(page, region);
+}
+const tts = (page: Page) => page.evaluate(() => (window as unknown as { __tts: string[] }).__tts);
+const reader = (page: Page) => page.getByRole('button', { name: ko.a11y.readAloud });
+
+for (const game of GAMES)
+  test(`${game.id}: 스피커를 누르면 보이는 안내를 모두 읽는다`, async ({ page }) => {
+    await village(page, game.region, ['en-US', 'ko-KR']);
+    const card = page.locator(`[data-${game.id}-open]`);
+    await card.getByRole('button', { name: ko.a11y.hear }).click();
+    expect(await tts(page)).toEqual([ko[game.id].title]);
+    await card.locator('button').first().click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ko[game.id].title);
+    await expect(reader(page)).toBeVisible();
+    expect(await tts(page)).toHaveLength(1); // 저절로는 기기 음성이 나오지 않는다
+    const shown = (await page.locator('p[aria-live="polite"]').first().textContent())!.trim();
+    await reader(page).click();
+    expect((await tts(page)).slice(1)).toEqual([shown]);
+  });
+
+test('한국어 기기 음성이 없으면 눌러도 소리 없는 스피커를 두지 않는다', async ({ page }) => {
+  await village(page, /^햇살 들판/, ['en-US']);
+  const card = page.locator('[data-frog-open]');
+  await expect(card.getByRole('button', { name: ko.a11y.hear })).toHaveCount(0);
+  await expect(page.locator('[data-ten-open]').getByRole('button', { name: ko.a11y.hear })).toBeVisible(); // 녹음된 이름은 그대로
+  await card.locator('button').first().click();
+  await expect(page.locator('[data-example]')).toBeVisible();
+  await expect(reader(page)).toHaveCount(0);
+});
