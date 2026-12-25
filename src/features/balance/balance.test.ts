@@ -37,6 +37,19 @@ describe('저울 맞추기', () => {
       }
   });
 
+  it('보기의 한 자리만 눌러서는 반도 맞히기 어렵다', () => {
+    for (let stage = 0; stage <= MAX_STAGE; stage++) {
+      const at = [0, 0, 0, 0];
+      let all = 0;
+      for (let s = 1; s <= 600; s++)
+        for (const r of balanceRounds(stage, seeded(s))) {
+          at[r.choices.indexOf(r.answer)] += 1;
+          all += 1;
+        }
+      expect(Math.max(...at) / all).toBeLessThan(0.45);
+    }
+  });
+
   it('10까지, 가장 높은 단계는 18까지', () => {
     const top = (stage: number) => Math.max(...Array.from({ length: 200 }, (_, s) => Math.max(...balanceRounds(stage, seeded(s + 1)).map((r) => sum(r.left)))));
     expect(top(0)).toBeLessThanOrEqual(10);

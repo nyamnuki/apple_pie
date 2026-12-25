@@ -54,7 +54,8 @@ export function frogRounds(stage: number, rand: () => number = Math.random): Fro
   const s = clampStage(stage);
   // 같은 짝은 한두 번. 나머지는 왼쪽이 큰 것과 오른쪽이 큰 것이 거의 반반
   const same = between(rand, 1, 2);
-  const kinds: Sign[] = [...Array<Sign>(same).fill('='), ...Array.from({ length: ROUNDS - same }, (_, i): Sign => ((i + same) % 2 ? '>' : '<'))];
+  const turn = between(rand, 0, 1); // 남는 하나가 늘 '왼쪽이 커요'로 가지 않게
+  const kinds: Sign[] = [...Array<Sign>(same).fill('='), ...Array.from({ length: ROUNDS - same }, (_, i): Sign => ((i + turn) % 2 ? '>' : '<'))];
   for (let i = kinds.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [kinds[i], kinds[j]] = [kinds[j], kinds[i]];
