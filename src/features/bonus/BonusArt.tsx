@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple, butterfly: TwoWings, table: ShapeTable, piece: GapPiece, pie: CutPie };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple, butterfly: TwoWings, table: ShapeTable, piece: GapPiece, pie: CutPie, ruler: RulerPencil };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -77,6 +77,19 @@ function ThreeCubes() {
       {cube(12, 9)}
       {cube(4, 23)}
       {cube(20, 23)}
+    </svg>
+  );
+}
+
+// 자로 길이 재기 그림: 자와 연필
+function RulerPencil() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
+      <rect x="4" y="9" width="5" height="8" rx="1" fill="#E79A92" />
+      <rect x="9" y="9" width="15" height="8" fill="#F2C14E" />
+      <path d="M24 9 L32 13 L24 17 Z" fill="#F7E3C0" />
+      <rect x="2" y="21" width="36" height="12" rx="2" fill="#FBE7B2" />
+      <path d="M4 21 V27 M11 21 V25 M18 21 V25 M25 21 V25 M32 21 V27" fill="none" />
     </svg>
   );
 }
