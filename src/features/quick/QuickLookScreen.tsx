@@ -144,7 +144,7 @@ function Round({ round, index, onBack, onNext }: { round: QuickRound; index: num
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat" fit>
       <ScreenHeader title={t('quick.title')} onBack={onBack} />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(min-height:501px)_and_(max-height:600px)]:gap-2">
         <div className="flex flex-wrap items-center gap-2 [grid-area:from]">
           <p data-quick-progress={index + 1} className="text-lg font-semibold text-wood">
             {t('quick.progress', { n: formatNumber(index + 1), total: formatNumber(ROUNDS) })}
@@ -176,7 +176,7 @@ function Round({ round, index, onBack, onNext }: { round: QuickRound; index: num
               {index + 1 >= ROUNDS ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
-            <div className="grid gap-3">
+            <div className="grid gap-3 [@media(min-height:501px)_and_(max-height:600px)]:gap-2">
               <div role="group" aria-label={t('math.a11y.choicesLabel')} className="grid grid-cols-3 gap-3">
                 {round.choices.map((c) => {
                   const tried = wrong.includes(c);
@@ -196,7 +196,7 @@ function Round({ round, index, onBack, onNext }: { round: QuickRound; index: num
                 })}
               </div>
               {/* 다시 보기: 고르기 전에도 스스로 한 번 더 볼 수 있다 (그 판은 '한 번에'로 세지 않음). 틀린 뒤에는 이것을 눌러야 다시 고른다 */}
-              <BigButton variant={mustLook ? 'sun' : 'soft'} className="w-full" data-quick-again="" disabled={phase !== 'ask'} onClick={() => look(true)}>
+              <BigButton variant={mustLook ? 'sun' : 'soft'} className="w-full [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[56px]" data-quick-again="" disabled={phase !== 'ask'} onClick={() => look(true)}>
                 <RotateCcw size={24} aria-hidden />
                 {t('quick.lookButton')}
               </BigButton>

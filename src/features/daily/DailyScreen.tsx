@@ -38,7 +38,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
   const { t, tKey, formatNumber } = useI18n();
   const { game, dispatch } = useGame();
   const { play, mathLevel, textSize } = useSound();
-  const big = textSize === 'xlarge'; // 아주 큰 글씨: 다 푼 뒤 돌아가는 단추가 화면 밖으로 밀리지 않게 덜어 낸다
+  const big = textSize !== 'normal'; // 큰 글씨: 다 푼 뒤 돌아가는 단추가 화면 밖으로 밀리지 않게 덜어 낸다
   const [today] = useState(() => new Date());
   const key = dateKey(today);
   const lesson = useMemo(() => {
