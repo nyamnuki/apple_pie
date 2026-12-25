@@ -486,3 +486,8 @@ html[data-easy-read]:not([lang='ko']) button {
       'controls field';
   }
 }
+
+/* 방금 누른 자리에 새로 나온 단추는 잠깐 손가락을 받지 않는다 (src/app/tapRest.ts) */
+[data-tap-rest] {
+  pointer-events: none;
+}
