@@ -63,6 +63,7 @@ export type Area =
   | 'butterfly'
   | 'table'
   | 'piece'
+  | 'pie'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -114,6 +115,7 @@ export const AREA_TONE: Record<Area, string> = {
   butterfly: 'bg-lavender',
   table: 'bg-apricot',
   piece: 'bg-sky',
+  pie: 'bg-petal',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -158,6 +160,7 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   butterfly: (p) => <Puzzle {...p} />,
   table: (p) => <Puzzle {...p} />,
   piece: (p) => <Puzzle {...p} />,
+  pie: (p) => <Puzzle {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,
