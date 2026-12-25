@@ -52,13 +52,11 @@ const PLAN: readonly (readonly Step[])[] = [
 const clampStage = (s: number) => Math.max(0, Math.min(MAX_STAGE, Math.round(s)));
 const between = (rand: () => number, min: number, max: number) => min + Math.floor(rand() * (max - min + 1));
 
-// 보기 3개: 정답, 바로 옆 수 하나(±1), 하나 건너 수 하나(±1 의 반대쪽이나 ±2). 1 보다 작은 수는 없다.
+// 보기 3개: 정답이 든 이어진 세 수. 정답이 처음·가운데·끝 어디에나 고르게 온다
+// (늘 가운데쯤 있으면 보지 않고 가운데만 골라도 맞는다). 1 보다 작은 수는 없다.
 export function quickChoices(n: number, rand: () => number = Math.random): number[] {
-  const near = [n - 1, n + 1].filter((x) => x >= 1);
-  const first = near[Math.floor(rand() * near.length)];
-  const rest = [n - 2, n - 1, n + 1, n + 2].filter((x) => x >= 1 && x !== first);
-  const second = rest[Math.floor(rand() * rest.length)];
-  return [n, first, second].sort((a, b) => a - b);
+  const start = Math.max(1, n - Math.floor(rand() * 3));
+  return [start, start + 1, start + 2];
 }
 
 function makeRound(step: Step, rand: () => number, avoid: number | null): QuickRound {
