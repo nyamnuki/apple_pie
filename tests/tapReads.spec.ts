@@ -3,13 +3,14 @@ import { startApp, seed, makeSave, goToRegion } from './helpers';
 import { ko } from '../src/i18n/locales/ko';
 
 // 안내 문장의 녹음이 아직 없는 덤 놀이: 저절로는 녹음된 말만 나오고, 스피커를 누르면 보이는 글을 기기 음성으로 읽는다
-const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1'];
+const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2'];
 const GAMES = [
   { id: 'trace', region: /^도토리 마을/ },
   { id: 'cover', region: /^달빛 숲/ },
   { id: 'coins', region: /^수정 동굴/ },
   { id: 'frog', region: /^햇살 들판/ },
   { id: 'dots', region: /^바람 언덕/ },
+  { id: 'setClock', region: /^무지개 호수/ },
 ] as const;
 
 async function village(page: Page, region: RegExp, voices: string[]) {
@@ -48,7 +49,7 @@ const reader = (page: Page) => page.getByRole('button', { name: ko.a11y.readAlou
 for (const game of GAMES)
   test(`${game.id}: 스피커를 누르면 보이는 안내를 모두 읽는다`, async ({ page }) => {
     await village(page, game.region, ['en-US', 'ko-KR']);
-    const card = page.locator(`[data-${game.id}-open]`);
+    const card = page.locator(`[data-${game.id.replace('setClock', 'set-clock')}-open]`);
     await card.getByRole('button', { name: ko.a11y.hear }).click();
     expect(await tts(page)).toEqual([ko[game.id].title]);
     await card.locator('button').first().click();

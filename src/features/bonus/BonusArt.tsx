@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -59,6 +59,19 @@ function DotStar() {
       {at.map(([x, y], i) => (
         <circle key={x + y * 50} cx={x} cy={y} r="2.8" fill={i < 7 ? '#F3C48A' : '#FFF5DF'} stroke="#6B5444" strokeWidth="1.4" />
       ))}
+    </svg>
+  );
+}
+
+// 시계 맞추기 그림 (바늘 색은 놀이 화면과 같다)
+function LittleClock() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="#B9855A" stroke="#6B5444" strokeWidth="1.5" />
+      <circle cx="20" cy="20" r="13.5" fill="#FFF8EA" />
+      <path d="M20 8.5 V10.5 M31.5 20 H29.5 M20 31.5 V29.5 M8.5 20 H10.5" stroke="#6B5444" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M20 20 V11" stroke="#2B6796" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M20 20 H26" stroke="#B0432F" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
