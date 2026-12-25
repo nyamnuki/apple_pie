@@ -3,11 +3,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { seed, makeSave, readSave, collectProblems } from './helpers';
 import { GAMES, OPEN, openBonus } from './bonusGames';
 import { ko } from '../src/i18n/locales/ko';
-import { countWord } from '../src/services/speech/speech';
 import { sinoWord } from '../src/features/hearNumber/hearNumber';
 
 // 번호 사과 따기: 사과 과수원 놀이 목록 맨 아래의 덤 놀이
 const GAME = GAMES.find((g) => g.id === 'hearNumber')!;
+// 스물셋 (화면 코드의 countWord 는 녹음 목록까지 불러와서 검사에서는 못 쓴다)
+const nativeWord = (n: number) => ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'][Math.floor(n / 10)] + ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'][n % 10];
 const board = (page: Page) => page.locator('[data-hear-board]');
 const answer = async (page: Page) => Number(await board(page).getAttribute('data-hear-board'));
 const picks = (page: Page) => page.locator('[data-hear-pick]').evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-hear-pick'))));
@@ -29,7 +30,7 @@ test('소리를 끄면 들을 말을 글로 보여 주고, 다섯 개를 찾으�
     const n = await answer(page);
     const form = (await board(page).getAttribute('data-hear-form'))!;
     forms.add(form);
-    await expect(page.locator('[data-hear-word]')).toHaveText(form === 'sino' ? sinoWord(n) : countWord(n, 'ko'));
+    await expect(page.locator('[data-hear-word]')).toHaveText(form === 'sino' ? sinoWord(n) : nativeWord(n));
     await expect(page.locator('[data-hear-rods]')).toHaveCount(0);
     if (i === 0) {
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
