@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import BonusGift from '../bonus/BonusGift';
 import HintButton from '../math/components/HintButton';
 import { ArrowLeft, ArrowRight } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -60,6 +61,7 @@ export default function StarLineScreen({ onBack }: { onBack: () => void }) {
           </Line>
         </div>
         <div className="mt-auto grid gap-3">
+          <BonusGift screen="starLine" />
           <BigButton
             size="lg"
             variant="lavender"

@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import BonusGift from '../bonus/BonusGift';
 import { RotateCcw } from '../../components/icons';
 import AssetIcon from '../../components/AssetIcon';
 import HintButton from '../math/components/HintButton';
@@ -71,6 +72,7 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
           ))}
         </ul>
         <div className="mt-auto grid gap-3">
+          <BonusGift screen="graph" />
           <BigButton
             size="lg"
             variant="apricot"

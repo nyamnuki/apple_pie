@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import BonusGift from '../bonus/BonusGift';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { countWord } from '../../services/speech/speech';
@@ -64,6 +65,7 @@ export default function CubesScreen({ onBack }: { onBack: () => void }) {
           ))}
         </ul>
         <div className="mt-auto grid gap-3">
+          <BonusGift screen="cubes" />
           <BigButton
             size="lg"
             variant="apricot"

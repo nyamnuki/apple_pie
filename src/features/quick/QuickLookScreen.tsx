@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import BonusGift from '../bonus/BonusGift';
 import { RotateCcw, Star } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -51,6 +52,7 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('quick.done')}${result.up ? ` ${t('quick.moreNext')}` : ''}`} say={[t('quick.done'), ...(result.up ? [t('quick.moreNext')] : [])]} />
         <Sparkles filled={ROUNDS} big />
         <div className="mt-auto grid gap-3">
+          <BonusGift screen="quick" />
           <BigButton
             size="lg"
             variant="sky"

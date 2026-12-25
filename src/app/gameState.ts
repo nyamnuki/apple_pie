@@ -6,7 +6,7 @@ import { dateKey } from '../utils/dates';
 import { nextLedgerBlock, type LedgerBlock } from '../features/ledger/necklace';
 import type { LessonId, MathLesson } from '../types/math';
 import { MAX_BOOST, MIN_BOOST, RECENT_KEPT, STREAK_TO_LEVEL_UP, sceneMark } from '../features/math/variation';
-import type { RegionId, ResourceBundle } from '../types/resources';
+import type { RegionId, ResourceBundle, ResourceId } from '../types/resources';
 import { REGIONS } from '../data/regions/regions';
 
 // 놀이 하나의 기록 (부모 화면에서 보여준다. 이 기기에만 저장된다)
@@ -111,6 +111,7 @@ export type GameAction =
   | { type: 'reset' } // 부모 설정에서 진행 상황 모두 지우기
   | { type: 'load'; state: GameState } // 백업 파일에서 되살리기 (검사를 마친 상태)
   | { type: 'dailyDone'; date: string } // 오늘의 문제를 풀었다 (도장)
+  | { type: 'gift'; resource: ResourceId } // 보너스 놀이의 작은 선물: 재료 하나 (bonus/gift.ts 가 하루에 한 번인지 본다)
   | { type: 'wear'; slot: OutfitSlot; id: string | null } // 루루 옷 고르기 (null = 벗기)
   | { type: 'setStartRegion'; region: RegionId | null } // 시작할 마을. null 이면 놀이로만 연다.
   | { type: 'festivalMedal'; region: RegionId }; // 천하제일 수학대회 무대 하나를 끝냈다 (맞고 틀림과 상관없이)
@@ -128,6 +129,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const resources = goldenForStamp(dailyDone.length) ? addBundle(state.resources, { goldenAcorn: 1 }) : state.resources;
       return { ...state, dailyDone, resources };
     }
+    case 'gift':
+      return { ...state, resources: addBundle(state.resources, { [action.resource]: 1 }) };
     case 'wear': {
       if (state.outfit[action.slot] === action.id) return state;
       if (action.id !== null && !canWear(action.slot, action.id, state.stickers.length)) return state;

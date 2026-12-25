@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import BonusGift from '../bonus/BonusGift';
 import { RotateCcw } from '../../components/icons';
 import HintButton from '../math/components/HintButton';
 import { useReduceMotion } from '../../services/audio/reduceMotion';
@@ -68,6 +69,7 @@ export default function DuckWalkScreen({ onBack }: { onBack: () => void }) {
           })}
         </ul>
         <div className="mt-auto grid gap-3">
+          <BonusGift screen="duckWalk" />
           <BigButton
             size="lg"
             variant="apricot"

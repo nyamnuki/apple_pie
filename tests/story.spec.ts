@@ -39,7 +39,7 @@ test('이야기 다섯 개의 식과 답을 고르면 끝나고, 게임 저장�
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>story');
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
   };
   const before = await progress();
   for (let i = 0; i < 5; i++) {

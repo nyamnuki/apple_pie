@@ -36,7 +36,7 @@ test('모양 문제 다섯 개를 풀면 끝나고, 게임 저장은 그대로�
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>solids');
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
   };
   const before = await progress();
   const asks: string[] = [];

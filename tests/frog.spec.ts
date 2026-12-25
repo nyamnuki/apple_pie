@@ -40,7 +40,7 @@ test('여섯 번 비교하면 끝나고, 단계가 기억되며 게임 저장은
   await expect(page.locator('[data-frog-dots]')).toHaveCount(2); // 첫 단계는 처음부터 그림이 보인다
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
   };
   const before = await progress();
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

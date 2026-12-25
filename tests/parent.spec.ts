@@ -9,6 +9,24 @@ async function answer(page: Page, correct: boolean, submit: string) {
   await page.getByRole('button', { name: submit }).click();
 }
 
+const hasCopy = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<boolean>((done, fail) => {
+        const req = indexedDB.open('mathTown', 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('copy');
+        req.onerror = () => fail(req.error);
+        req.onsuccess = () => {
+          const get = req.result.transaction('copy').objectStore('copy').get('latest');
+          get.onsuccess = () => {
+            req.result.close();
+            done(get.result !== undefined);
+          };
+          get.onerror = () => fail(get.error);
+        };
+      }),
+  );
+
 test('어른 확인과 진행 상황 지우기 (언어는 유지)', async ({ page, context }) => {
   await seed(context, { save: makeSave({ resources: { acorn: 9 }, furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 }, completedLessons: ['counting1', 'addition1'] }) });
   await page.goto('/');
@@ -38,12 +56,14 @@ test('어른 확인과 진행 상황 지우기 (언어는 유지)', async ({ pag
   await answer(page, true, '답 확인');
   await page.evaluate(() => localStorage.setItem('mathTown.quickLook', '{"stage":2}')); // 보너스 놀이 단계도 함께 지워진다
   // 오늘의 기록(마무리 장면·'오늘은 여기까지'·바구니)도
-  const TODAY_KEYS = ['mathTown.dayLog', 'mathTown.wrapStop', 'mathTown.basket', 'mathTown.basketDone', 'mathTown.bonusDays', 'mathTown.bonusScore', 'mathTown.bonusMissed', 'mathTown.mistakes'];
+  const TODAY_KEYS = ['mathTown.dayLog', 'mathTown.wrapStop', 'mathTown.basket', 'mathTown.basketDone', 'mathTown.bonusDays', 'mathTown.bonusScore', 'mathTown.bonusGift', 'mathTown.bonusMissed', 'mathTown.mistakes'];
   await page.evaluate((keys) => keys.forEach((k) => localStorage.setItem(k, 'x')), TODAY_KEYS);
+  await expect.poll(() => hasCopy(page)).toBe(true); // 지우기 전에는 사본이 있다
   await page.getByRole('button', { name: '진행 상황 모두 지우기' }).click();
   await page.getByRole('button', { name: '네, 지울게요' }).click();
   await expect(page.getByText('진행 상황을 모두 지웠어요.')).toBeVisible();
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(2500); // 저장(0.3초)과 사본(1.5초)이 다시 적힐 만큼 기다려도
+  expect(await hasCopy(page)).toBe(false);
   await page.reload();
   expect(await page.evaluate(() => localStorage.getItem('mathTown.quickLook'))).toBeNull();
   expect(await page.evaluate((keys) => keys.filter((k) => localStorage.getItem(k) !== null), TODAY_KEYS)).toEqual([]);
@@ -51,6 +71,14 @@ test('어른 확인과 진행 상황 지우기 (언어는 유지)', async ({ pag
   expect(s.game.resources).toEqual({});
   expect(s.game.furniture).not.toHaveProperty('toyChest');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('셈셈마을');
+  // 기기 안의 두 번째 사본(safeCopy.ts)도 지워진다: 게임 저장이 나중에 비어도 지운 기록이 되살아나지 않는다
+  await page.evaluate(() => {
+    localStorage.removeItem('mathTown.save');
+    addEventListener('pagehide', () => localStorage.removeItem('mathTown.save'));
+  });
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('셈셈마을');
+  await expect.poll(async () => (await readSave(page))?.game.completedLessons).toEqual([]);
 });
 
 test('예상 못 한 오류가 나면 안내 화면이 나오고 다시 시작할 수 있다', async ({ page, context }) => {

@@ -385,6 +385,7 @@ export const ko: Messages = {
   },
   // 반짝 세기(수 직관): 점을 잠깐 보고 몇 개인지 맞히기. 도토리 마을 놀이 목록 아래 덤 놀이
   quick: {
+    gift: '선물을 받았어요!',
     title: '반짝 세기',
     extra: '보너스 놀이',
     playAgain: '다시 해 봐요',

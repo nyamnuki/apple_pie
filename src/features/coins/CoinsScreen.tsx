@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import BonusGift from '../bonus/BonusGift';
 import AssetIcon from '../../components/AssetIcon';
 import HintButton from '../math/components/HintButton';
 import { MATH_ITEMS } from '../../data/math/items';
@@ -64,6 +65,7 @@ export default function CoinsScreen({ onBack }: { onBack: () => void }) {
           ))}
         </ul>
         <div className="mt-auto grid gap-3">
+          <BonusGift screen="coins" />
           <BigButton
             size="lg"
             variant="apricot"

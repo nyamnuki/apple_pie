@@ -45,7 +45,7 @@ test('다섯 별을 제자리에 걸면 끝나고, 단계만 기억되며 게임
   await openStar(page);
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers, g.dailyDone]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers, g.dailyDone]);
   };
   const before = await progress();
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>starLine');

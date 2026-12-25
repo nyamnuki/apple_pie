@@ -16,6 +16,7 @@ import { clearPlayTime } from './playTime';
 import { dropCopy } from '../../services/storage/safeCopy';
 import { bonusesIn, clearBonus, stageAt } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
+import { clearBonusGift } from '../bonus/gift';
 import { clearBonusLast } from '../bonus/again';
 import { clearMissed } from '../bonus/missed';
 import { clearBonusScores, hardestBonus, isScored, readBonusScores, struggled } from '../bonus/score';
@@ -48,6 +49,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
     clearBonus();
     clearBonusDays();
     clearBonusLast();
+    clearBonusGift();
     clearBonusScores();
     clearMissed();
     clearMistakes();

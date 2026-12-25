@@ -384,6 +384,7 @@ export const en = {
     done: 'Your basket is full! You mixed up lots of different games.',
   },
   quick: {
+    gift: 'You got a gift!',
     title: 'Quick Look',
     extra: 'Bonus game',
     playAgain: 'Play it again',

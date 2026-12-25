@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import BonusGift from '../bonus/BonusGift';
 import { RotateCcw, RotateCw } from '../../components/icons';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -66,6 +67,7 @@ export default function SetClockScreen({ onBack }: { onBack: () => void }) {
           ))}
         </ul>
         <div className="mt-auto grid gap-3">
+          <BonusGift screen="setClock" />
           <BigButton
             size="lg"
             variant="apricot"

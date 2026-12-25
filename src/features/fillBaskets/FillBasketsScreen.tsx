@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import BonusGift from '../bonus/BonusGift';
 import HintButton from '../math/components/HintButton';
 import AssetIcon from '../../components/AssetIcon';
 import { getResource } from '../../data/resources/resources';
@@ -59,6 +60,7 @@ export default function FillBasketsScreen({ onBack }: { onBack: () => void }) {
           ))}
         </ul>
         <div className="mt-auto grid gap-3">
+          <BonusGift screen="fillBaskets" />
           <BigButton
             size="lg"
             variant="sun"

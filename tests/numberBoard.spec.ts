@@ -42,7 +42,7 @@ test('다섯 빈칸을 모두 채우면 끝나고, 단계만 기억되며 게임
   await openBoard(page);
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers, g.dailyDone]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers, g.dailyDone]);
   };
   const before = await progress();
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>numberBoard');
