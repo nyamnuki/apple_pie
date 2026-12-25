@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -58,6 +58,23 @@ function DotStar() {
       <polyline points={line(at.slice(0, 7))} stroke="#C65F55" strokeWidth="2.4" />
       {at.map(([x, y], i) => (
         <circle key={x + y * 50} cx={x} cy={y} r="2.8" fill={i < 7 ? '#F3C48A' : '#FFF5DF'} stroke="#6B5444" strokeWidth="1.4" />
+      ))}
+    </svg>
+  );
+}
+
+// 막대로 더하고 빼기 그림: 10막대 둘과 낱개 셋
+function Rods() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.2">
+      {[6, 14].map((x) => (
+        <g key={x}>
+          <rect x={x} y="5" width="6" height="30" rx="1" fill="#F2A65A" />
+          <path d={[8, 11, 14, 17, 20, 23, 26, 29, 32].map((y) => `M${x} ${y} H${x + 6}`).join(' ')} strokeWidth="0.7" />
+        </g>
+      ))}
+      {[29, 21, 13].map((y) => (
+        <rect key={y} x="26" y={y} width="6" height="6" rx="1" fill="#8FB8E0" />
       ))}
     </svg>
   );

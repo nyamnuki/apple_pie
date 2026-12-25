@@ -35,7 +35,9 @@ export const SET_CLOCK = { screen: 'setClock', key: 'mathTown.setClock' } as con
 export const GRAPH = { screen: 'graph', key: 'mathTown.graph' } as const;
 // 달빛 숲에 또 하나: 크기대로 차례차례 (블록으로 길이를 재는 마을에서 눈으로 견주기)
 export const SIZES = { screen: 'sizes', key: 'mathTown.sizes' } as const;
-const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }[]>> = { acornVillage: [TRACE], windyHill: [DOTS], moonlightForest: [COVER, SIZES], crystalCave: [COINS], sunnyMeadow: [FROG], rainbowLake: [SET_CLOCK], appleOrchard: [GRAPH] };
+// 수정 동굴에 또 하나: 막대로 더하고 빼기 (10씩 묶어 세기를 배운 마을에서 두 자리 수의 셈)
+export const BLOCKS = { screen: 'blocks', key: 'mathTown.blocks' } as const;
+const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }[]>> = { acornVillage: [TRACE], windyHill: [DOTS], moonlightForest: [COVER, SIZES], crystalCave: [COINS, BLOCKS], sunnyMeadow: [FROG], rainbowLake: [SET_CLOCK], appleOrchard: [GRAPH] };
 
 // 마을의 놀이 목록 아래에 보이는 덤 놀이 모두
 export const bonusesIn = (region: RegionId): { screen: BonusScreen; key: string }[] => [...(BONUS_OF[region] ? [BONUS_OF[region]] : []), ...(MORE[region] ?? [])];
@@ -62,9 +64,9 @@ export const clearBonus = () => SLOTS.forEach(([, key]) => removeKey(key));
 
 // ===== 백업 파일 =====
 // 단계는 게임 저장과 다른 칸에 있어 백업 파일에 따로 담는다 (기기를 바꿔도 단계가 처음으로 돌아가지 않게)
-type Slot = RegionId | 'trace' | 'dots' | 'cover' | 'coins' | 'frog' | 'setClock' | 'graph' | 'sizes';
+type Slot = RegionId | 'trace' | 'dots' | 'cover' | 'coins' | 'frog' | 'setClock' | 'graph' | 'sizes' | 'blocks';
 export type BonusStages = Partial<Record<Slot, number>>; // 0부터 센 단계. 안 해 본 놀이는 없다
-const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key], ['coins', COINS.key], ['frog', FROG.key], ['setClock', SET_CLOCK.key], ['graph', GRAPH.key], ['sizes', SIZES.key]];
+const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key], ['coins', COINS.key], ['frog', FROG.key], ['setClock', SET_CLOCK.key], ['graph', GRAPH.key], ['sizes', SIZES.key], ['blocks', BLOCKS.key]];
 const STAGE_MAX = 9; // 이보다 큰 수는 망가진 값
 
 export function bonusStages(): BonusStages {

@@ -54,6 +54,7 @@ export type Area =
   | 'setClock'
   | 'graph'
   | 'sizes'
+  | 'blocks'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -96,6 +97,7 @@ export const AREA_TONE: Record<Area, string> = {
   setClock: 'bg-lavender',
   graph: 'bg-sun',
   sizes: 'bg-coral',
+  blocks: 'bg-sky',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -131,6 +133,7 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   setClock: (p) => <Puzzle {...p} />,
   graph: (p) => <Basket {...p} />,
   sizes: (p) => <Puzzle {...p} />,
+  blocks: (p) => <Puzzle {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,
