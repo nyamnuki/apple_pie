@@ -53,7 +53,7 @@ export function rememberLine(lines: string[]) {
 }
 // 지금 안내를 한 번만 더 읽는다 (아이가 한동안 가만히 있을 때). 같은 말을 자꾸 되풀이하지 않는다
 export function repeatLine(locale: Locale) {
-  if (!guideLine || repeated) return;
+  if (!guideLine?.length || repeated) return;
   repeated = true;
   speak(guideLine, locale);
 }

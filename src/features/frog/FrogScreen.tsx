@@ -153,7 +153,7 @@ function Compare({ round, stage, index, onBack, onNext }: { round: FrogRound; st
           {!pictures && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={done ? `${both.a}, ${both.b}. ${meaning}` : t('frog.a11y.board', both)} data-frog-board={roundId(round)} data-frog-state={done ?? 'open'} className="flex min-h-0 w-full flex-1 items-center justify-center">

@@ -73,3 +73,25 @@ test('한국어 기기 음성이 없으면 눌러도 소리 없는 스피커를 
   await expect(page.locator('[data-example]')).toBeVisible();
   await expect(reader(page)).toHaveCount(0);
 });
+
+test('힌트를 본 뒤에도 한동안 가만히 있으면 보이는 안내를 한 번만 더 읽는다', async ({ page }) => {
+  await page.clock.install();
+  await village(page, /^수정 동굴/, ['ko-KR']);
+  await page.evaluate(() => localStorage.setItem('mathTown.coins', JSON.stringify({ stage: 0 }))); // 푸는 모습은 건너뛴다
+  await page.locator('[data-coins-open] button').first().click();
+  const guide = page.locator('p[aria-live="polite"]').first();
+  const shown = async () => (await guide.textContent())!.trim();
+  const first = await shown();
+  expect(await tts(page)).toEqual([]);
+  await page.clock.runFor(21_000);
+  expect(await tts(page)).toEqual([first]);
+  await page.clock.runFor(60_000);
+  expect(await tts(page)).toHaveLength(1);
+  // 힌트를 보면 단추는 사라지지만, 바뀐 안내도 기다렸다가 한 번 더 들려준다
+  await page.locator('[data-hint-button]').click();
+  await expect(page.locator('[data-hint-button]')).toHaveCount(0);
+  const next = await shown();
+  expect(next).not.toBe(first);
+  await page.clock.runFor(21_000);
+  expect((await tts(page)).slice(1)).toEqual([next]);
+});
