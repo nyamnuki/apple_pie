@@ -211,6 +211,36 @@
   transform-origin: 50% 50%;
 }
 
+/* 비탈에서 굴러 내려가기 (solids/SolidArt.tsx). 끝난 자리가 본디 자리다 */
+.solid-roll {
+  animation: solid-roll 1.5s cubic-bezier(0.5, 0, 0.6, 1) both;
+}
+.solid-spin {
+  animation: solid-spin 1.5s cubic-bezier(0.5, 0, 0.6, 1) both;
+}
+@keyframes solid-roll {
+  0% {
+    transform: translate(-176px, -76px);
+  }
+  12% {
+    transform: translate(-163px, -74px);
+  }
+  78% {
+    transform: translate(-22px, 0);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes solid-spin {
+  0% {
+    transform: rotate(-540deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
 /* 움직임 줄이기: 기기 설정 또는 앱 스위치. 둘 중 하나면 움직임을 거의 없앤다 */
 @media (prefers-reduced-motion: reduce) {
   *,

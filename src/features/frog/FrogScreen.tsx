@@ -17,7 +17,7 @@ import { FROG_KEY, ROUNDS, SIGNS, frogRounds, nextStage, readStage, roundId, sid
 // 개구리 입은 어느 쪽? (frog.ts). 햇살 들판 놀이 목록 아래에서 연다.
 // 안내 문장은 글로만 보이고, 소리는 이미 녹음된 말(수 이름, '맞아요!')만 쓴다.
 
-const MEADOW = 'bg-gradient-to-b from-leaf/40 via-cream to-wheat';
+const MEADOW = 'bg-gradient-to-b from-sage/45 via-cream to-wheat';
 const SIGN_KEY = { '>': 'left', '=': 'same', '<': 'right' } as const;
 
 // 다시 낼 문제는 답(>, =, <)이 같고 크기가 비슷한 새 문제와 바꾼다: 세 답이 고르게 남는다

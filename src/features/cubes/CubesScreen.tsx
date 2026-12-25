@@ -17,7 +17,7 @@ import { CUBES_KEY, ROUNDS, cubeRounds, cubesOf, nextStage, readStage, roundValu
 // 블록 더미 세기 (cubes.ts). 햇살 들판 놀이 목록 아래에서 연다.
 // 안내 문장은 글로만 보이고, 소리는 이미 녹음된 말(수 이름, '맞아요!')만 쓴다.
 
-const FIELD = 'bg-gradient-to-b from-leaf/35 via-cream to-wheat';
+const FIELD = 'bg-gradient-to-b from-sky/45 via-cream to-wheat';
 
 export default function CubesScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber: num } = useI18n();

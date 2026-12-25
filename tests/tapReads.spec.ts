@@ -15,6 +15,7 @@ const GAMES = [
   { id: 'sizes', region: /^달빛 숲/ },
   { id: 'blocks', region: /^수정 동굴/ },
   { id: 'cubes', region: /^햇살 들판/ },
+  { id: 'solids', region: /^도토리 마을/ },
 ] as const;
 
 async function village(page: Page, region: RegExp, voices: string[]) {
