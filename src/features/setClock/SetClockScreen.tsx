@@ -53,7 +53,7 @@ export default function SetClockScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={LAKE}>
         <ScreenHeader title={t('setClock.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('setClock.done')}${result.up ? ` ${t('setClock.moreNext')}` : ''}`} tapReads say={[]} />
+        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('setClock.done')}${result.up ? ` ${t('setClock.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         {/* 오늘 맞춘 시계 다섯 개 */}
         <ul data-set-clock-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((r, i) => (
@@ -192,7 +192,7 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
   const spoken = want.minute === 0 ? [t('setClock.sayHour', { hourWord })] : want.minute === 30 ? [t('setClock.sayHalf', { hourWord })] : [];
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
   const text = done ? `${prefix} ${t('setClock.exact', { time: target.text })}` : said ? t(said === 'swap' ? 'setClock.swap' : `setClock.${said}Again`) : hinted ? t(`setClock.hint${stage as 0 | 1 | 2}`) : t('setClock.ask', { time: target.text });
-  const say = done ? [prefix, ...spoken] : said || hinted ? [] : spoken;
+  const say = done ? [prefix, ...spoken] : said ? [t('math.tryAgain')] : hinted ? [] : spoken;
 
   const stepper = (hand: Hand, by: number) => (
     <div role="group" aria-label={t(`setClock.a11y.${hand}`)} className="flex min-w-0 flex-1 items-center justify-between rounded-3xl bg-cream/80 p-[2px] ring-2 ring-bark/10">
@@ -218,7 +218,7 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} tapReads={spoken.length === 0 || said !== null || hinted} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), ...spoken]} />
+          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} tapReads={spoken.length === 0 || said !== null || hinted} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), ...spoken]} />
         </div>
         <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 [@media(max-height:500px)]:flex-row">
           {/* 맞출 시각 */}

@@ -54,7 +54,7 @@ export default function FrogScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={MEADOW}>
         <ScreenHeader title={t('frog.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('frog.done')}${result.up ? ` ${t('frog.moreNext')}` : ''}`} tapReads say={[]} />
+        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('frog.done')}${result.up ? ` ${t('frog.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         {/* 오늘 비교한 수 여섯 쌍 */}
         <ul data-frog-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((r, i) => (
@@ -139,7 +139,7 @@ function Compare({ round, stage, index, onBack, onNext }: { round: FrogRound; st
   const look = t(stage === 1 || stage === 2 ? 'frog.bars' : 'frog.look');
   const text = done ? `${prefix} ${meaning}` : wrong.length > 0 ? `${t('frog.again')} ${look}` : hinted ? look : t('frog.ask');
   const plain = round.a.length === 1 && round.b.length === 1;
-  const say = done ? [prefix] : wrong.length === 0 && !hinted && plain ? [countWord(valueOf(round.a), locale), countWord(valueOf(round.b), locale)] : [];
+  const say = done ? [prefix] : wrong.length > 0 ? [t('math.tryAgain')] : !hinted && plain ? [countWord(valueOf(round.a), locale), countWord(valueOf(round.b), locale)] : [];
   const both = { a: sideText(round.a, num), b: sideText(round.b, num) };
 
   return (
@@ -153,7 +153,7 @@ function Compare({ round, stage, index, onBack, onNext }: { round: FrogRound; st
           {!pictures && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether')]} />
+          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={done ? `${both.a}, ${both.b}. ${meaning}` : t('frog.a11y.board', both)} data-frog-board={roundId(round)} data-frog-state={done ?? 'open'} className="flex min-h-0 w-full flex-1 items-center justify-center">

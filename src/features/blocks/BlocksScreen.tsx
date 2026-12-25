@@ -56,7 +56,7 @@ export default function BlocksScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={CAVE}>
         <ScreenHeader title={t('blocks.title')} onBack={onBack} />
-        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('blocks.done')}${result.up ? ` ${t('blocks.moreNext')}` : ''}`} tapReads say={[]} />
+        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('blocks.done')}${result.up ? ` ${t('blocks.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         {/* 오늘 셈한 다섯 가지 */}
         <ul data-blocks-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((r, i) => (
@@ -181,7 +181,7 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
   const text = done ? `${prefix} ${t('blocks.exact', { n: num(answer) })}` : said ? t(`blocks.${said}`) : hinted ? t(plus ? 'blocks.hintPlus' : 'blocks.hintMinus') : t(plus ? 'blocks.askPlus' : 'blocks.askMinus');
   const answerWord = countWord(answer, locale);
-  const say = done ? [prefix, answerWord] : [];
+  const say = done ? [prefix, answerWord] : said ? [t('math.tryAgain')] : [];
 
   return (
     <AppShell background={CAVE} fit>
@@ -194,7 +194,7 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), answerWord]} />
+          <GuideBubble inPlay compact speaker="momo" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), answerWord]} />
         </div>
         <section data-blocks-board={`${tray.tens}:${tray.ones}`} data-blocks-state={done ?? 'open'} className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <Sum round={round} total={done ? answer : null} />

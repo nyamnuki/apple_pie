@@ -45,7 +45,7 @@ export default function DotsScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={SKY}>
         <ScreenHeader title={t('dots.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('dots.done')}${result > stage ? ` ${t('dots.moreNext')}` : ''}`} tapReads say={[]} />
+        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('dots.done')}${result > stage ? ` ${t('dots.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         {/* 오늘 찾은 그림들 */}
         <ul data-dots-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((r) => (

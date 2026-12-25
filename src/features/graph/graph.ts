@@ -61,7 +61,9 @@ export function graphRounds(stage: number, rand: () => number = Math.random): Gr
       const id = counts.join('-');
       if (seen.has(id)) continue;
       seen.add(id);
-      const pair = ask === 'gap' ? (shuffled(counts.map((_, i) => i), rand).slice(0, 2).sort((a, b) => a - b) as [number, number]) : null;
+      // 두 칸 넘게 차이 나는 두 줄 (1개 차이면 답이 늘 맨 앞 보기가 된다)
+      const pairs = counts.flatMap((a, i) => counts.flatMap((b, j) => (i < j && Math.abs(a - b) >= 2 ? [[i, j] as [number, number]] : [])));
+      const pair = ask === 'gap' ? pairs[Math.floor(rand() * pairs.length)] : null;
       return { counts, ask, pair };
     }
   });
@@ -70,7 +72,8 @@ export function graphRounds(stage: number, rand: () => number = Math.random): Gr
 // 수로 답하는 물음의 보기 셋: 답의 자리가 늘 같지 않게
 export function numberChoices(r: GraphRound, rand: () => number = Math.random): number[] {
   const answer = answerOf(r);
-  const low = Math.max(1, answer - Math.floor(rand() * 3));
+  const lows = [answer - 2, answer - 1, answer].filter((n) => n >= 1);
+  const low = lows[Math.floor(rand() * lows.length)];
   return [low, low + 1, low + 2];
 }
 

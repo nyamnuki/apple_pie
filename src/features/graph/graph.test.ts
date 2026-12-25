@@ -28,6 +28,16 @@ describe('과수원 그래프', () => {
       }
   });
 
+  it('수를 고르는 물음은 늘 같은 자리를 눌러서는 맞힐 수 없다', () => {
+    const rand = seeded(3);
+    for (const stage of [1, 2]) {
+      const at = [0, 0, 0];
+      for (let i = 0; i < 1500; i++) for (const r of graphRounds(stage, rand)) if (!isPick(r.ask)) at[numberChoices(r, rand).indexOf(answerOf(r))] += 1;
+      const all = at[0] + at[1] + at[2];
+      for (const n of at) expect(n / all).toBeLessThan(0.42);
+    }
+  });
+
   it('답: 제일 많은 줄, 적은 줄, 모두, 두 줄의 차이', () => {
     const counts = [2, 5, 1, 4];
     expect(answerOf({ counts, ask: 'most', pair: null })).toBe(1);
