@@ -18,6 +18,7 @@ const GAMES = [
   { id: 'cubes', region: /^햇살 들판/ },
   { id: 'solids', region: /^도토리 마을/ },
   { id: 'piece', region: /^수정 동굴/ },
+  { id: 'cards', region: /^햇살 들판/ },
   { id: 'train', region: /^사과 과수원/ },
   { id: 'ruler', region: /^바람 언덕/ },
   { id: 'pie', region: /^무지개 호수/ },
@@ -71,8 +72,8 @@ for (const game of GAMES)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(ko[game.id].title);
     await expect(reader(page)).toBeVisible();
     const shown = said((await page.locator('p[aria-live="polite"]').first().textContent())!.trim());
-    // 처음 하는 아이의 푸는 모습은 무엇을 하는 놀이인지 저절로 들려준다. 그 밖에는 저절로 기기 음성이 나오지 않는다
-    const heard = (await page.locator('[data-example]').count()) ? [shown] : [];
+    // 처음 하는 아이의 푸는 모습과, 푸는 모습 없이 시작하는 숫자 따라 그리기의 첫 안내는 무엇을 하는 놀이인지 저절로 들려준다
+    const heard = game.id === 'trace' || (await page.locator('[data-example]').count()) ? [shown] : [];
     await expect.poll(async () => (await tts(page)).slice(1)).toEqual(heard);
     await reader(page).click();
     await expect.poll(async () => (await tts(page)).slice(1)).toEqual([...heard, shown]);
@@ -121,6 +122,7 @@ for (const [id, region, asks] of [
   ['pie', /^무지개 호수/, true],
   ['ruler', /^바람 언덕/, true],
   ['train', /^사과 과수원/, true],
+  ['cards', /^햇살 들판/, true],
   ['sizes', /^달빛 숲/, true],
   ['solids', /^도토리 마을/, true],
   ['blocks', /^수정 동굴/, false],
@@ -140,6 +142,23 @@ for (const [id, region, asks] of [
     heard.push(await shown());
     await expect.poll(() => tts(page)).toEqual(heard);
   });
+
+test('틀리면 다시 어떻게 하는지, 맞히면 왜 맞았는지까지 이어서 읽어 준다', async ({ page }) => {
+  await village(page, /^바람 언덕/, ['ko-KR']);
+  await page.evaluate(() => localStorage.setItem('mathTown.ruler', JSON.stringify({ stage: 0 }))); // 푸는 모습은 건너뛴다
+  await page.locator('[data-ruler-open] button').first().click();
+  const board = page.locator('[data-ruler-board]');
+  await expect(board).toBeVisible();
+  const { len, picks } = JSON.parse((await board.getAttribute('data-ruler-board'))!) as { len: number; picks: number[] };
+  const last = async () => (await tts(page)).at(-1);
+  await expect.poll(() => tts(page)).toHaveLength(1); // 묻는 말
+  // '다시 해 봐요'는 녹음, 그다음 말은 기기 음성
+  await page.locator(`[data-ruler-pick="${picks.find((n) => n !== len)}"]`).click();
+  await expect.poll(last).toBe(said(ko.ruler.hint));
+  await page.locator(`[data-ruler-pick="${len}"]`).click();
+  await expect.poll(last).toBe(said(ko.ruler.exact.replaceAll('{n}', String(len))));
+  expect(await tts(page)).toHaveLength(3);
+});
 
 test('처음 해 볼 때 보는 보기는 안내를 바로 읽고, 한동안 가만히 있으면 한 번 더 읽어 준다', async ({ page }) => {
   await page.clock.install();

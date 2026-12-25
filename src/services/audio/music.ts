@@ -51,6 +51,7 @@ export function trackFor(screen: Screen, region: RegionId | null): TrackId | nul
     case 'story':
     case 'ruler':
     case 'train':
+    case 'cards':
     case 'cubes':
     case 'solids':
     case 'table':

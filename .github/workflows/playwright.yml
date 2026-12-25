@@ -52,11 +52,11 @@ jobs:
   iphone:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    # 크롬보다 두세 배 느려서 여덟으로 나눈다
+    # 크롬보다 두세 배 느려서 열둘로 나눈다 (여덟일 때 화면 맞춤이 몰린 묶음이 25분이었다)
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -65,7 +65,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: timeout 300 npx playwright install --with-deps webkit || (sudo pkill -9 -x apt-get || true; for i in $(seq 24); do sleep 5; pgrep -x dpkg > /dev/null || break; done; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps webkit)
-      - run: npm run test:e2e -- --project=iphone --shard=${{ matrix.shard }}/8
+      - run: npm run test:e2e -- --project=iphone --shard=${{ matrix.shard }}/12
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true # 테스트는 다 통과했는데 기록 올리기만 늦어 빨갛게 된 적이 있다 (2026-12-25)

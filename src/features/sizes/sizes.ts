@@ -1,9 +1,9 @@
 import { readString, writeString } from '../../services/storage/localStore';
 
 // ===== 크기대로 차례차례 =====
-// 길이, 키, 물의 양, 넓이를 눈으로 견주어 셋을 차례대로 누른다 (1학년 '비교하기').
+// 길이, 키, 물의 양, 넓이, 무게를 눈으로 견주어 셋을 차례대로 누른다 (1학년 '비교하기').
 // 앱에는 블록으로 길이를 재는 수업만 있고, 직접 견주는 놀이는 없었다.
-//  - 단계가 오르면 겉보기에 속기 쉬운 것: 시작하는 곳이 다른 리본, 받침 위에 선 꽃, 폭이 다른 컵, 모양이 다른 종이
+//  - 단계가 오르면 겉보기에 속기 쉬운 것: 시작하는 곳이 다른 리본, 받침 위에 선 꽃, 폭이 다른 컵, 모양이 다른 종이, 작지만 무거운 상자와 시소 두 개
 //  - 힌트를 보거나 한 번 틀리면 견주기 쉽게 끝을 맞추거나 칸을 그려 준다. 한 판에 두 번 틀리면 같이 놓는다
 //  - 한 번에 5판. 점수·시간 제한·벌칙 없음
 //  - 단계 0~2 는 따로 된 칸(mathTown.sizes)에만 둔다: 게임 저장(mathTown.save) 형식은 바꾸지 않는다
@@ -12,10 +12,11 @@ export const ROUNDS = 5;
 export const MAX_STAGE = 2;
 export const SIZES_KEY = 'mathTown.sizes';
 
-export const KINDS = ['length', 'height', 'water', 'area'] as const;
+export const KINDS = ['length', 'height', 'water', 'area', 'weight'] as const;
 export type Kind = (typeof KINDS)[number];
 // size: 견주는 값. x·y 는 그림에 쓰는 값
 //  length: x 시작하는 곳, y 구불구불한 횟수 / height: y 받침 높이 / water: x 컵 폭, y 물 높이 / area: x 가로 칸, y 세로 칸
+//  weight: x 상자 크기, y 0 이면 용수철에 매달기, 1 이면 시소 두 개로 견주기
 export interface Item {
   size: number;
   x: number;
@@ -70,6 +71,15 @@ function makeItems(kind: Kind, stage: number, rand: () => number): Item[] {
     const y = 45 + Math.floor(rand() * 4) * 10;
     return three(stage === 1 ? [28, 50, 72, 94] : [34, 49, 64, 79, 94], rand).map((x) => ({ size: x * y, x, y }));
   }
+  if (kind === 'weight') {
+    if (stage === 0) return three([1, 2, 3, 4, 5], rand).map((size) => ({ size, x: 30, y: 0 }));
+    // 가장 큰 상자가 가장 무겁지는 않게
+    for (;;) {
+      const boxes = shuffled([20, 29, 38], rand);
+      const items = three([1, 2, 3, 4, 5], rand).map((size, i) => ({ size, x: boxes[i], y: stage === 2 ? 1 : 0 }));
+      if (biggest(items, (i) => i.x) !== biggest(items, (i) => i.size)) return items;
+    }
+  }
   if (stage === 0) return three([2, 3, 4, 6], rand).map((x) => ({ size: x * x, x, y: x }));
   if (stage === 1) return three([2, 3, 4, 5, 6], rand).map((n) => (rand() < 0.5 ? { size: n * 3, x: n, y: 3 } : { size: n * 3, x: 3, y: n }));
   // 길쭉한 것이 제일 넓지는 않게, 칸 수는 둘 넘게 차이 나게
@@ -85,11 +95,18 @@ export function sizeRounds(stage: number, rand: () => number = Math.random): Siz
   const s = clampStage(stage);
   const kinds = shuffled(KINDS, rand);
   const small = shuffled(s === 0 ? [false, false, false, false, true] : [false, false, false, true, true], rand);
-  return [...kinds, kinds[Math.floor(rand() * 3)]].map((kind, i) => ({ kind, from: small[i] ? 'small' : 'big', items: makeItems(kind, s, rand) }));
+  // 무게는 늘 무거운 것부터: 내려간 것을 찾는 놀이라서, 그리고 안내 글에 쓸 글자가 앱 글꼴에 없다
+  return kinds.map((kind, i) => ({ kind, from: small[i] && kind !== 'weight' ? 'small' : 'big', items: makeItems(kind, s, rand) }));
 }
 
 // 눌러야 할 차례 (그림 번호)
 export const orderOf = (r: SizeRound): number[] => r.items.map((_, i) => i).sort((a, b) => (r.from === 'big' ? r.items[b].size - r.items[a].size : r.items[a].size - r.items[b].size));
+// 시소 두 개: 가장 무거운 것과 가운데, 가운데와 가장 가벼운 것. 먼저 나온 그림을 왼쪽에 놓는다 (왼쪽이 늘 무겁지 않게)
+export function seesaws(r: SizeRound): [number, number][] {
+  const [a, b, c] = orderOf(r);
+  const pairs = [[a, b], [b, c]].map((p) => p.sort((x, y) => x - y) as [number, number]);
+  return a < c ? pairs : pairs.reverse();
+}
 // 같은 문제인지 견줄 때 쓰는 수
 export const roundValue = (r: SizeRound) => r.items.reduce((n, i) => (n * 9973 + i.size * 7 + i.x * 3 + i.y) % 1000003, KINDS.indexOf(r.kind) * 2 + (r.from === 'big' ? 0 : 1));
 

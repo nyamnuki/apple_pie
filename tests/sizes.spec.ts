@@ -61,6 +61,31 @@ test('다섯 번 차례대로 누르면 끝나고, 단계가 기억되며 게임
   expect(problems).toEqual([]);
 });
 
+test('무게는 마지막 단계에서 시소 두 개를 보고 견주고, 도와줄 때는 내려간 쪽을 가리킨다', async ({ page, context }, info) => {
+  await seed(context, { save: makeSave({ completedLessons: OPEN }) });
+  await setup(context, 2);
+  await openSizes(page);
+  for (let i = 0; i < 5; i++) {
+    const [first, second, third] = await order(page);
+    if ((await board(page).getAttribute('data-sizes-kind')) === 'weight') {
+      // 가장 무거운 것은 제 시소에서, 가운데 것은 다른 시소에서 내려가 있다
+      const down = await page.locator('[data-sizes-seesaw]').evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-sizes-seesaw'))));
+      expect(down.sort()).toEqual([first, second].sort());
+      await page.screenshot({ path: info.outputPath('seesaw.png') });
+      await item(page, third).click();
+      await expect(page.getByText(en.sizes.hintSeesaw)).toBeVisible();
+      await item(page, first).click();
+      await item(page, second).click();
+      await expect(board(page)).toHaveAttribute('data-sizes-state', 'found');
+      return;
+    }
+    await item(page, first).click();
+    await item(page, second).click();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+  }
+  throw new Error('무게 문제가 나오지 않았다');
+});
+
 test('한 번 틀리면 견주기 쉽게 도와주고, 두 번 틀리면 같이 놓는다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: OPEN }) });
   await setup(context, 1);

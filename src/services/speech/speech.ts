@@ -79,7 +79,8 @@ export const forgetLine = () => {
 // 읽기 (앞에 읽던 것은 멈춘다). 아이가 따라오기 쉽게 조금 천천히, 조금 높게.
 // 글 조각마다 녹음된 목소리가 모두 있으면 그것을 차례로 틀고 (clips.ts), 하나라도 없으면 기기 음성으로 전부 읽는다
 // (한 문장 안에서 목소리가 바뀌지 않게)
-export function speak(text: string | string[], locale: Locale) {
+// then: 녹음이 없는 다음 문장. 앞의 녹음이 끝난 뒤 기기 음성으로 이어서 읽는다 ('다시 해 봐요.' 다음에 어떻게 하는지)
+export function speak(text: string | string[], locale: Locale, then = '') {
   const parts = (Array.isArray(text) ? text : [text]).map((p) => p.trim()).filter(Boolean);
   if (parts.length === 0) return;
   const urls = parts.map((p) => clipUrl(p, locale));
@@ -88,13 +89,17 @@ export function speak(text: string | string[], locale: Locale) {
     lineActive = true;
     playClips(urls, {
       rate: slow ? 0.85 : 1,
-      onDone: () => (lineActive = false),
+      onDone: () => {
+        lineActive = false;
+        const s = then ? backupVoice(locale) : null;
+        if (s) say(s, then, locale, 'line');
+      },
       // 처음 듣는 녹음은 인터넷이 있어야 받는다. 못 받으면 조용히 넘기지 않고 남은 글을 기기 음성으로 읽는다
       onFail: (i) => {
         const s = backupVoice(locale);
         if (!s) return false;
         stopClips();
-        say(s, parts.slice(i).join(' '), locale, 'line');
+        say(s, [...parts.slice(i), then].filter(Boolean).join(' '), locale, 'line');
         return true;
       },
     });
@@ -105,7 +110,7 @@ export function speak(text: string | string[], locale: Locale) {
   stopClips();
   s.cancel();
   lineActive = false;
-  say(s, parts.join(' '), locale, 'line');
+  say(s, [...parts, then].filter(Boolean).join(' '), locale, 'line');
 }
 
 // 물건을 셀 때 쓰는 말: 한국어는 '하나, 둘, 셋…' (1~99). 영어는 녹음과 같은 단어 (7 → Seven.).

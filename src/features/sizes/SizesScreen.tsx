@@ -13,7 +13,7 @@ import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { isNewAsk } from '../bonus/newAsk';
 import Example, { useScenes } from '../bonus/Example';
-import { LEFT, ROUNDS, SIZES_KEY, SPAN, nextStage, orderOf, readStage, roundValue, sizeRounds, writeStage, type Item, type Kind, type SizeRound } from './sizes';
+import { LEFT, ROUNDS, SIZES_KEY, SPAN, nextStage, orderOf, readStage, roundValue, seesaws, sizeRounds, writeStage, type Item, type Kind, type SizeRound } from './sizes';
 
 // 크기대로 차례차례 (sizes.ts). 달빛 숲 놀이 목록 아래에서 연다.
 // 그림을 차례대로 누르면 1, 2, 3 이 붙고 하나, 둘, 셋 수를 읽는다 (수와 '맞아요!'는 이미 녹음된 말만)
@@ -61,7 +61,7 @@ export default function SizesScreen({ onBack }: { onBack: () => void }) {
             <li key={i} className="flex h-20 items-center justify-around gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2">
               <span className="sr-only">{t(`sizes.${r.kind}${r.from === 'big' ? 'Big' : 'Small'}`)}</span>
               {orderOf(r).map((k) => (
-                <Picture key={k} kind={r.kind} item={r.items[k]} helped={false} />
+                <Picture key={k} kind={r.kind} item={r.items[k]} mark={k} helped={false} />
               ))}
             </li>
           ))}
@@ -171,8 +171,9 @@ function Ordering({ round, fresh, index, onBack, onNext }: { round: SizeRound; f
   const ask = t(`sizes.${kind}${from === 'big' ? 'Big' : 'Small'}`);
   const curvy = kind === 'length' && round.items.some((i) => i.y > 0);
   const wide = kind === 'water' && new Set(round.items.map((i) => i.x)).size > 1;
-  const hint = t(curvy ? 'sizes.hintCurvy' : wide ? 'sizes.hintWide' : `sizes.hint${kind}`);
-  const text = done ? `${prefix} ${t('sizes.right')}` : helped ? `${hint} ${ask}` : ask;
+  const tilt = kind === 'weight' && round.items[0].y === 1; // 시소 두 개를 보고 견준다
+  const hint = t(tilt ? 'sizes.hintSeesaw' : curvy ? 'sizes.hintCurvy' : wide ? 'sizes.hintWide' : `sizes.hint${kind}`);
+  const text = done ? `${prefix} ${t('sizes.right')}` : helped ? (tilt ? hint : `${hint} ${ask}`) : ask; // 시소는 까닭이 두 문장이라 묻는 말은 되풀이하지 않는다
 
   return (
     <AppShell background={FOREST} fit>
@@ -187,27 +188,36 @@ function Ordering({ round, fresh, index, onBack, onNext }: { round: SizeRound; f
         <div className="[grid-area:guide]">
           <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : misses > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={done ? [prefix] : misses > 0 ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
-        <section role="group" aria-label={ask} data-sizes-board={order.join('')} data-sizes-state={done ?? 'open'} data-sizes-kind={kind} className={`flex min-h-[176px] flex-1 gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 ${kind === 'length' ? 'flex-col' : ''}`}>
-          {round.items.map((item, i) => {
-            const at = order.indexOf(i);
-            const on = at < picked;
-            return (
-              <button
-                key={i}
-                type="button"
-                data-sizes-item={i}
-                disabled={on || done !== null}
-                aria-label={on ? t('sizes.a11y.placed', { i: num(i + 1), n: num(at + 1) }) : t('sizes.a11y.item', { i: num(i + 1) })}
-                onClick={() => press(i)}
-                className={`relative flex min-h-[48px] min-w-0 flex-1 rounded-2xl border-2 p-1 ${on ? 'border-wood bg-sun/50' : 'border-bark/25 bg-cream shadow-pop-sm'}`}
-              >
-                <span key={shaken?.i === i ? shaken.time : 0} className={`flex min-h-0 min-w-0 flex-1 ${shaken?.i === i ? 'animate-shake' : ''}`}>
-                  <Picture kind={kind} item={item} helped={helped} />
-                </span>
-                {on && <Badge n={at + 1} />}
-              </button>
-            );
-          })}
+        <section role="group" aria-label={ask} data-sizes-board={order.join('')} data-sizes-state={done ?? 'open'} data-sizes-kind={kind} className={`flex min-h-[176px] flex-1 gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 ${kind === 'length' || tilt ? 'flex-col' : ''}`}>
+          {tilt && (
+            <div className="flex min-h-0 flex-[1.3] gap-2">
+              {seesaws(round).map((pair) => (
+                <Seesaw key={pair.join()} round={round} pair={pair} helped={helped} />
+              ))}
+            </div>
+          )}
+          <Buttons row={tilt}>
+            {round.items.map((item, i) => {
+              const at = order.indexOf(i);
+              const on = at < picked;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  data-sizes-item={i}
+                  disabled={on || done !== null}
+                  aria-label={on ? t('sizes.a11y.placed', { i: num(i + 1), n: num(at + 1) }) : t('sizes.a11y.item', { i: num(i + 1) })}
+                  onClick={() => press(i)}
+                  className={`relative flex min-h-[48px] min-w-0 flex-1 rounded-2xl border-2 p-1 ${on ? 'border-wood bg-sun/50' : 'border-bark/25 bg-cream shadow-pop-sm'}`}
+                >
+                  <span key={shaken?.i === i ? shaken.time : 0} className={`flex min-h-0 min-w-0 flex-1 ${shaken?.i === i ? 'animate-shake' : ''}`}>
+                    <Picture kind={kind} item={item} mark={i} helped={helped} />
+                  </span>
+                  {on && <Badge n={at + 1} />}
+                </button>
+              );
+            })}
+          </Buttons>
         </section>
         <div className="flex min-h-[72px] min-w-0 items-center justify-center [grid-area:controls]">
           {done ? (
@@ -252,7 +262,7 @@ const LINE = '#6B5444';
 const CELL = 15;
 
 // 견줄 그림 하나. 세 칸의 크기가 같으므로 그림끼리 크기를 바로 견줄 수 있다. helped: 끝을 맞추거나 칸을 그린다
-export function Picture({ kind, item, helped }: { kind: Kind; item: Item; helped: boolean }) {
+export function Picture({ kind, item, mark = 0, helped }: { kind: Kind; item: Item; mark?: number; helped: boolean }) {
   if (kind === 'length') {
     const x = helped ? LEFT : item.x;
     const width = item.y > 0 ? SPAN : item.size;
@@ -294,6 +304,27 @@ export function Picture({ kind, item, helped }: { kind: Kind; item: Item; helped
       </Frame>
     );
   }
+  if (kind === 'weight') {
+    if (item.y === 1)
+      return (
+        <Frame box="0 0 100 46">
+          <Box x={50} bottom={43} size={item.x} mark={mark} />
+        </Frame>
+      );
+    // 용수철: 무거울수록 길게 늘어난다. 도와줄 때는 끝에 줄을 긋고 눈금을 보여 준다
+    const end = 20 + item.size * 13;
+    const turns = 8;
+    const step = (end - 14) / turns;
+    return (
+      <Frame box="0 0 100 150">
+        {helped && <path d={[1, 2, 3, 4, 5].map((n) => `M8 ${20 + n * 13} h12`).join(' ')} stroke={LINE} strokeWidth="2.5" strokeLinecap="round" />}
+        {helped && <path data-sizes-pointer="" d={`M8 ${end} H50`} stroke="#B0432F" strokeWidth="3" strokeDasharray="5 4" />}
+        <path d="M14 6 H86" stroke={LINE} strokeWidth="6" strokeLinecap="round" />
+        <path d={`M50 6 V14 ${Array.from({ length: turns }, (_, i) => `L${i % 2 ? 41 : 59} ${14 + (i + 0.5) * step}`).join(' ')} L50 ${end} V${end + 8}`} fill="none" stroke="#7C8792" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        <Box x={50} bottom={end + 7 + item.x} size={item.x} mark={mark} />
+      </Frame>
+    );
+  }
   const w = item.x * CELL;
   const h = item.y * CELL;
   return (
@@ -305,6 +336,42 @@ export function Picture({ kind, item, helped }: { kind: Kind; item: Item; helped
     </Frame>
   );
 }
+
+// 상자: 놓인 자리마다 색과 무늬가 달라 시소 위에서도 어느 것인지 안다
+const BOXES = ['#F2A65A', '#9CC7E8', '#E3A0B4'];
+function Box({ x, bottom, size, mark }: { x: number; bottom: number; size: number; mark: number }) {
+  const y = bottom - size / 2;
+  const r = size * 0.24;
+  return (
+    <g data-sizes-box={mark} stroke={LINE} strokeWidth="2.2" strokeLinejoin="round">
+      <rect x={x - size / 2} y={bottom - size} width={size} height={size} rx="3.5" fill={BOXES[mark]} />
+      {mark === 0 && <circle cx={x} cy={y} r={r} fill="#FFFDF6" />}
+      {mark === 1 && <path d={`M${x} ${y - r} L${x + r} ${y + r} H${x - r} Z`} fill="#FFFDF6" />}
+      {mark === 2 && <rect x={x - r} y={y - r} width={r * 2} height={r * 2} fill="#FFFDF6" />}
+    </g>
+  );
+}
+
+// 시소: 무거운 쪽이 내려간다. 도와줄 때는 내려간 쪽에 화살표
+function Seesaw({ round, pair, helped }: { round: SizeRound; pair: [number, number]; helped: boolean }) {
+  const [a, b] = pair.map((i) => round.items[i]);
+  const down = a.size > b.size ? -1 : 1; // 왼쪽이 무거우면 왼쪽으로 기운다
+  return (
+    <Frame box="0 0 150 92">
+      <path d="M4 88 H146" stroke={LINE} strokeWidth="3" strokeLinecap="round" />
+      <path d="M75 60 L62 88 H88 Z" fill="#D9B88F" stroke={LINE} strokeWidth="2.5" strokeLinejoin="round" />
+      <g transform={`rotate(${down * 13} 75 58)`} data-sizes-seesaw={pair[down < 0 ? 0 : 1]}>
+        <rect x="9" y="54" width="132" height="7" rx="3.5" fill="#B9855A" stroke={LINE} strokeWidth="2.2" />
+        <Box x={30} bottom={54} size={a.x} mark={pair[0]} />
+        <Box x={120} bottom={54} size={b.x} mark={pair[1]} />
+      </g>
+      {helped && <path d={`M${75 + down * 47} 3 v14 m-7 -7 l7 8 l7 -8`} fill="none" stroke="#B0432F" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
+    </Frame>
+  );
+}
+
+// 시소가 있을 때만 단추 셋을 아래 한 줄로 묶는다
+const Buttons = ({ row, children }: { row: boolean; children: ReactNode }) => (row ? <div className="flex min-h-[52px] flex-1 gap-2">{children}</div> : <>{children}</>);
 
 function Frame({ box, children }: { box: string; children: ReactNode }) {
   return (
