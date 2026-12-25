@@ -92,6 +92,8 @@ interface Props {
 
 // 가장 작은 아이폰의 사파리 (375×553)와 옆으로 돌린 폰: '다음'만 있는 단계에서는 식을 단추 옆에 두어 놀이판을 한 줄 더 크게
 const EQUATION_BESIDE = '[@media(max-height:400px)]:flex-row [@media(max-height:400px)]:items-center [@media(max-height:400px)]:[&>p]:shrink-0 [@media(min-height:501px)_and_(max-height:600px)]:flex-row [@media(min-height:501px)_and_(max-height:600px)]:items-center [@media(min-height:501px)_and_(max-height:600px)]:[&>p]:shrink-0';
+// 확인하기: 낮은 세로 화면에서는 예상 칩 아래에 식과 '다음'을 한 줄로
+const VERIFY_ROWS = '[@media(min-height:501px)_and_(max-height:700px)]:flex-row [@media(min-height:501px)_and_(max-height:700px)]:flex-wrap [@media(min-height:501px)_and_(max-height:700px)]:items-center [@media(min-height:501px)_and_(max-height:700px)]:[&>div]:basis-full [@media(min-height:501px)_and_(max-height:700px)]:[&>p]:order-2 [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:order-3 [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:!w-auto [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:flex-1';
 
 export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onNextBonus, onSeeRoom, onSeeMap, onCheck, onComplete }: Props) {
   const { t, tKey, formatNumber } = useI18n();
@@ -324,7 +326,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
           : undefined;
 
   const nextButton = (enabled: boolean) => (
-    <BigButton size="lg" className="w-full [@media(max-height:400px)]:!min-h-[56px] [@media(max-height:400px)]:!py-1" disabled={!enabled} onClick={() => dispatch({ type: 'next' })}>
+    <BigButton size="lg" className="w-full [@media(max-height:400px)]:!min-h-[56px] [@media(max-height:400px)]:!py-1 [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" disabled={!enabled} onClick={() => dispatch({ type: 'next' })}>
       {t('math.next')}
       <ArrowRight size={28} strokeWidth={3} aria-hidden />
     </BigButton>
@@ -401,8 +403,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
         // 낮은 세로 화면(주소창이 있는 아이폰 사파리): 사이를 좁혀 놀이판을 크게
         // 높이가 낮은 가로 화면: 왼쪽에 장면, 오른쪽에 단계·말풍선·버튼
         <div className={leftHand
-          ? "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:grid-rows-[auto_auto_minmax(9.5rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
-          : "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:grid-rows-[auto_auto_minmax(9.5rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
+          ? "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:grid-rows-[auto_auto_minmax(10rem,1fr)_auto] [@media(min-height:501px)_and_(max-height:600px)]:!grid-rows-[auto_auto_minmax(8rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
+          : "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:grid-rows-[auto_auto_minmax(10rem,1fr)_auto] [@media(min-height:501px)_and_(max-height:600px)]:!grid-rows-[auto_auto_minmax(8rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
           <div className="flex items-center gap-2 [grid-area:progress]">
             {/* 이 마을의 상대 친구 (도트 그림): 함께 놀이를 하는 중 */}
             <span className="relative shrink-0" data-opponent-lesson={friendId}>
@@ -423,7 +425,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
             {/* 다시 보기: 만져 본 뒤(예상하기부터) 언제든 살펴보기 시범을 다시 */}
             {WATCH_STAGES.includes(state.stage) && (
               // 좁은 화면에서는 아이콘만 (이름은 화면 읽기용으로 그대로)
-              <BigButton variant="soft" className="shrink-0 !min-h-[48px] !px-3 !text-base" aria-label={t('math.watchAgain')} onClick={() => setWatching(true)}>
+              <BigButton variant="soft" className="min-w-[48px] shrink-0 !min-h-[48px] !px-3 !text-base" aria-label={t('math.watchAgain')} onClick={() => setWatching(true)}>
                 <RotateCcw size={22} aria-hidden />
                 <span aria-hidden="true" className="hidden min-[420px]:inline [@media(max-height:500px)]:hidden">
                   {t('math.watchAgain')}
@@ -451,7 +453,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
           </section>
 
           {/* 아래 버튼: 단계마다 다르다 */}
-          <div className={`flex flex-col gap-3 [grid-area:controls] [@media(max-height:500px)]:gap-2 ${state.stage === 'observe' || state.stage === 'manipulate' ? EQUATION_BESIDE : ''}`}>
+          <div className={`flex flex-col gap-3 [grid-area:controls] [@media(max-height:500px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 ${state.stage === 'observe' || state.stage === 'manipulate' ? EQUATION_BESIDE : state.stage === 'verify' ? VERIFY_ROWS : ''}`}>
             {equation && <EquationLine eq={equation} />}
             {state.stage === 'observe' && nextButton(true)}
             {state.stage === 'manipulate' && nextButton(state.manipulated)}
@@ -462,7 +464,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
             {state.stage === 'verify' && nextButton(state.verified)}
             {state.stage === 'discover' && nextButton(true)}
             {state.stage === 'apply' && (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2">
                 <ChoiceButtons
                   choices={lesson.applyChoices}
                   scene={lesson.apply}
@@ -482,7 +484,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
                   }}
                 />
                 {state.solved && (
-                  <BigButton size="lg" className="w-full" onClick={finish}>
+                  <BigButton size="lg" className="w-full [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:700px)]:!py-1" onClick={finish}>
                     {t('math.finish')}
                     <ArrowRight size={28} strokeWidth={3} aria-hidden />
                   </BigButton>

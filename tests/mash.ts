@@ -1,11 +1,13 @@
 import type { Page } from '@playwright/test';
 
 // 보이는 단추를 마구 누른다. 늘 같은 순서로 (실패하면 다시 해 볼 수 있게).
+// field: 놀이판. 주면, 놀이판이 있는 화면마다 단추가 화면 밖으로 나가거나 작아지지 않는지도 본다 (tight).
+// outside: 놀이판 안의 단추는 보지 않는다 (수업의 놀이판은 안에서 따로 밀어 볼 수 있다)
 // stuck: STUCK_MS 동안 누를 단추가 하나도 나오지 않았는지 (시범을 보는 동안에는 잠깐 없을 수 있다)
 export const STUCK_MS = 25_000;
-export const mash = (page: Page, opts: { presses: number; ms: number; leave: string[] }) =>
+export const mash = (page: Page, opts: { presses: number; ms: number; leave: string[]; field?: string; outside?: boolean }) =>
   page.evaluate(
-    async ({ presses, ms, leave, stuckMs }) => {
+    async ({ presses, ms, leave, field, outside, stuckMs }) => {
       let s = 20261225;
       const rand = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
       const wait = (t: number) => new Promise((r) => setTimeout(r, t));
@@ -14,13 +16,33 @@ export const mash = (page: Page, opts: { presses: number; ms: number; leave: str
           const name = b.getAttribute('aria-label') || b.innerText.trim();
           return b.getClientRects().length > 0 && !leave.includes(name) && !b.closest('header, [data-trail]');
         });
+      // 화면에 맞지 않는 단추들. 자리를 잡는 중일 수 있어서 조금 뒤에도 그대로인 것만 센다
+      const look = () => {
+        const found: string[] = [];
+        if (!field || !document.querySelector(field)) return found;
+        for (const b of document.querySelectorAll<HTMLElement>('main button')) {
+          const r = b.getBoundingClientRect();
+          if (!r.width || (outside && b.closest(field))) continue;
+          const name = (b.getAttribute('aria-label') || b.innerText).trim().slice(0, 16);
+          if (r.bottom > innerHeight + 1 || r.right > innerWidth + 1 || r.top < -1 || r.left < -1) found.push(`화면 밖: ${name} ${Math.round(r.right)}/${innerWidth} ${Math.round(r.bottom)}/${innerHeight}`);
+          if (r.width < 47.5 || r.height < 47.5) found.push(`작은 단추: ${name} ${Math.round(r.width)}x${Math.round(r.height)}`);
+        }
+        return found;
+      };
+      const tight = new Set<string>();
+      const check = async () => {
+        if (tight.size >= 8 || look().length === 0) return;
+        await wait(400);
+        const text = document.querySelector('main [aria-live], main [role="status"]')?.textContent?.trim().slice(0, 60) ?? '';
+        for (const x of look()) tight.add(`${x} (${text})`);
+      };
       const end = performance.now() + ms;
       let n = 0;
       let last = performance.now(); // 마지막으로 누를 것이 있던 때
       while (n < presses && (performance.now() < end || performance.now() - last > 1000)) {
         const list = open();
         if (list.length === 0) {
-          if (performance.now() - last > stuckMs) return { presses: n, stuck: true };
+          if (performance.now() - last > stuckMs) return { presses: n, stuck: true, tight: [...tight] };
           await wait(50);
           continue;
         }
@@ -28,8 +50,9 @@ export const mash = (page: Page, opts: { presses: number; ms: number; leave: str
         list[Math.floor(rand() * list.length)].click();
         n += 1;
         await wait(25);
+        await check();
       }
-      return { presses: n, stuck: false };
+      return { presses: n, stuck: false, tight: [...tight] };
     },
     { ...opts, stuckMs: STUCK_MS },
   );

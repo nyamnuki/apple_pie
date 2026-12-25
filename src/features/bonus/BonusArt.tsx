@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple, butterfly: TwoWings, table: ShapeTable };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple, butterfly: TwoWings, table: ShapeTable, piece: GapPiece };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -77,6 +77,18 @@ function ThreeCubes() {
       {cube(12, 9)}
       {cube(4, 23)}
       {cube(20, 23)}
+    </svg>
+  );
+}
+
+// 빠진 조각 찾기 그림: 한 칸이 빈 벽과 조각
+function GapPiece() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M2 4 H26 V20 H18 V28 H2 Z" fill="#C9B6E4" />
+      <path d="M10 4 V28 M18 4 V20 M2 12 H26 M2 20 H18" fill="none" />
+      <path d="M30 14 H38 V38 H22 V30 H30 Z" fill="#F2C14E" />
+      <path d="M30 22 H38 M30 30 H38 M30 30 V38" fill="none" />
     </svg>
   );
 }

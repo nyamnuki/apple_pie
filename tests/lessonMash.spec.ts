@@ -6,20 +6,23 @@ import { getRegion } from '../src/data/regions/regions';
 import { translate } from '../src/i18n/translate';
 
 // 수업에서 아이가 아무 단추나 마구 눌러도 오류가 없고, 누를 것이 없는 화면에 갇히지 않는지.
-// 수업을 마치면 보상 화면과 그다음 화면까지 이어서 누른다
+// 수업을 마치면 보상 화면과 그다음 화면까지 이어서 누른다.
+// 낮은 세로 화면(주소창이 있는 아이폰 SE 와 보통 아이폰의 사파리)에서 안내와 답 단추가 늘 화면 안에 있는지도 본다
 const ALL = LESSONS.map((l) => l.id);
 for (const lesson of LESSONS)
-  test(`마구 눌러 보기: ${lesson.id}`, async ({ page, context }) => {
+  test(`마구 눌러 보기: ${lesson.id}`, async ({ page, context }, info) => {
     await seed(context, { save: makeSave({ completedLessons: ALL.filter((id) => id !== lesson.id) }), locale: 'ko' }); // 처음 하는 수업처럼 여섯 단계 모두
     await context.addInitScript(() => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true })));
     const problems = collectProblems(page);
+    if (info.project.name !== 'iphone') await page.setViewportSize({ width: 375, height: 553 }); // 아이폰 쪽은 흔한 크기(390×664) 그대로
     await page.goto('/');
     await startApp(page);
     await page.getByRole('button', { name: '놀이하기', exact: true }).click();
     await goToRegion(page, new RegExp(`^${translate('ko', getRegion(lesson.region).nameKey)}`));
     await page.getByRole('button', { name: translate('ko', lessonKey(lesson.id, 'title')) }).first().click();
-    const pressed = await mash(page, { presses: 400, ms: 14_000, leave: [translate('ko', 'a11y.goBack')] });
+    const pressed = await mash(page, { presses: 400, ms: 14_000, leave: [translate('ko', 'a11y.goBack')], field: '[data-play-board]', outside: true });
     expect(pressed.stuck, '누를 단추가 없는 화면에 갇혔다').toBe(false);
+    expect(pressed.tight, '화면에 맞지 않는 단추').toEqual([]);
     expect(pressed.presses).toBeGreaterThan(5);
     await expect(page.locator('main')).toBeVisible();
     expect(problems).toEqual([]);

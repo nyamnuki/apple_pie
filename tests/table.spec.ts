@@ -7,7 +7,7 @@ import { answer, pieceId, type TableRound } from '../src/features/table/table';
 
 // 그림 표 채우기: 도토리 마을 놀이 목록 맨 아래의 덤 놀이
 const GAME = GAMES.find((g) => g.id === 'table')!;
-const at = (stage: number) => ({ ...GAME, stage }) as unknown as typeof GAME;
+const at = (stage: number) => ({ ...GAME, stage });
 const board = (page: Page) => page.locator('[data-table-board]');
 const now = async (page: Page) => JSON.parse((await board(page).getAttribute('data-table-board'))!) as TableRound;
 const pick = (page: Page, id: string) => page.locator(`[data-table-pick="${id}"]`);
