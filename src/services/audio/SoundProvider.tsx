@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { SOUNDS, audio } from './sound';
 import { readString, writeString } from '../storage/localStore';
 import { wakePlayer } from '../speech/clips';
-import { setSlowSpeech, stopSpeaking } from '../speech/speech';
+import { setSlowSpeech, stopSpeaking, wakeDeviceVoice } from '../speech/speech';
 import type { Level } from '../../data/math/sceneRules';
 import { parseSettings, type Settings, type TextSize } from './settings';
 
@@ -95,6 +95,12 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     events.forEach((e) => window.addEventListener(e, mark));
     return () => events.forEach((e) => window.removeEventListener(e, mark));
   }, [interacted]);
+
+  // 기기 음성은 첫 click 에 깨운다 (어느 브라우저나 손가락으로 누른 것으로 치는 순간). 누른 단추가 말을 시키기 전에 먼저
+  useEffect(() => {
+    window.addEventListener('click', wakeDeviceVoice, { once: true, capture: true });
+    return () => window.removeEventListener('click', wakeDeviceVoice, true);
+  }, []);
 
   // 화면을 끄거나 다른 앱으로 넘어가면 읽던 말도 멈춘다 (배경 음악은 MusicManager 가 멈춘다)
   useEffect(() => {

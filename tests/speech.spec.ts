@@ -26,6 +26,7 @@ async function mockSpeech(context: BrowserContext) {
       configurable: true,
       value: {
         speak: (u: SpeechSynthesisUtterance) => {
+          if (!u.text) return; // 첫 누름에 기기 음성을 깨우는 빈 말
           w.__spoken.push({ text: u.text, lang: u.lang });
           (window as unknown as { __rates: number[] }).__rates = [...((window as unknown as { __rates?: number[] }).__rates ?? []), u.rate];
         },
