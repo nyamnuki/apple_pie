@@ -336,7 +336,7 @@ test('보너스 놀이: 무엇을 기르는지와 지금 단계가 마을마다 
   await page.getByRole('button', { name: '어른 전용' }).click();
   await answer(page, true, '답 확인');
   await answer(page, true, '답 확인');
-  await expect(page.locator('[data-bonus-row]')).toHaveCount(21); // 마을마다 하나, 도토리 마을에는 '숫자 따라 그리기'와 '데굴데굴 모양'도, 달빛 숲에는 '바구니 속 도토리'와 '크기대로 차례차례'도, 수정 동굴에는 '동전으로 딱 맞게'와 '막대로 더하고 빼기'도, 햇살 들판에는 '개구리 입은 어느 쪽?'과 '블록 더미 세기'도, 무지개 호수에는 '시계 맞추기'와 '아기 오리 길 찾기'도, 사과 과수원에는 '과수원 그래프'와 '번호 사과 따기'도, 바람 언덕에는 '점 이어 그림 그리기'와 '이야기 셈'도
+  await expect(page.locator('[data-bonus-row]')).toHaveCount(22); // 마을마다 하나, 도토리 마을에는 '숫자 따라 그리기'와 '데굴데굴 모양'도, 달빛 숲에는 '바구니 속 도토리'와 '크기대로 차례차례', '나비 날개 똑같이'도, 수정 동굴에는 '동전으로 딱 맞게'와 '막대로 더하고 빼기'도, 햇살 들판에는 '개구리 입은 어느 쪽?'과 '블록 더미 세기'도, 무지개 호수에는 '시계 맞추기'와 '아기 오리 길 찾기'도, 사과 과수원에는 '과수원 그래프'와 '번호 사과 따기'도, 바람 언덕에는 '점 이어 그림 그리기'와 '이야기 셈'도
   await expect(page.locator('[data-bonus-row="quick"]')).toContainText('지금 2단계 · 지난번 5문제 중 4문제를 힌트 없이 한 번에 맞힘');
   await expect(page.locator('[data-bonus-score]')).toHaveCount(2); // 안 해 본 놀이에는 없다
   await expect(page.locator('[data-bonus-home]')).toHaveCount(1); // 반도 한 번에 못 맞힌 놀이에만 집에서 해 볼 것

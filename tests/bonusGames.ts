@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import { startApp, goToRegion } from './helpers';
 import { translate } from '../src/i18n/translate';
 
-// 보너스 놀이 스물한 개: 여러 검사가 같이 쓰는 목록과 여는 방법. 새 놀이를 만들면 여기에 한 줄 더한다
+// 보너스 놀이 스물두 개: 여러 검사가 같이 쓰는 목록과 여는 방법. 새 놀이를 만들면 여기에 한 줄 더한다
 export const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2', 'share1', 'double1'];
 export const GAMES = [
   { id: 'quick', region: 'acornVillage', open: '[data-quick-open]', key: 'mathTown.quickLook', stage: 2, field: '[data-quick-phase]' },
@@ -24,6 +24,7 @@ export const GAMES = [
   { id: 'solids', region: 'acornVillage', open: '[data-solids-open]', key: 'mathTown.solids', stage: 1, field: '[data-solids-board]' },
   { id: 'duckWalk', region: 'rainbowLake', open: '[data-duck-walk-open]', key: 'mathTown.duckWalk', stage: 2, field: '[data-walk-board]' },
   { id: 'hearNumber', region: 'appleOrchard', open: '[data-hear-number-open]', key: 'mathTown.hearNumber', stage: 2, field: '[data-hear-board]' },
+  { id: 'butterfly', region: 'moonlightForest', open: '[data-butterfly-open]', key: 'mathTown.butterfly', stage: 2, field: '[data-wing-board]' },
   { id: 'story', region: 'windyHill', open: '[data-story-open]', key: 'mathTown.story', stage: 0, field: '[data-story-board]' },
   { id: 'blocks', region: 'crystalCave', open: '[data-blocks-open]', key: 'mathTown.blocks', stage: 0, field: '[data-blocks-board]' },
 ] as const;
