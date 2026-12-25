@@ -50,6 +50,7 @@ export type Area =
   | 'dots'
   | 'cover'
   | 'coins'
+  | 'frog'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -88,6 +89,7 @@ export const AREA_TONE: Record<Area, string> = {
   dots: 'bg-sky',
   cover: 'bg-apricot',
   coins: 'bg-sun',
+  frog: 'bg-leaf',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -119,6 +121,7 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   dots: (p) => <Star {...p} />,
   cover: (p) => <Basket {...p} />,
   coins: (p) => <Puzzle {...p} />,
+  frog: (p) => <Puzzle {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,

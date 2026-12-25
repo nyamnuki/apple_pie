@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -59,6 +59,19 @@ function DotStar() {
       {at.map(([x, y], i) => (
         <circle key={x + y * 50} cx={x} cy={y} r="2.8" fill={i < 7 ? '#F3C48A' : '#FFF5DF'} stroke="#6B5444" strokeWidth="1.4" />
       ))}
+    </svg>
+  );
+}
+
+// 개구리 입은 어느 쪽? 그림
+function FrogMouth() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" fontWeight="700" textAnchor="middle" fill="#3F342C">
+      <path d="M13 12 L28 21 L13 30" fill="none" stroke="#4F7A3A" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="23" cy="12" r="3.6" fill="#FFFDF6" stroke="#4F7A3A" strokeWidth="1.6" />
+      <circle cx="23" cy="12" r="1.4" />
+      <text x="7" y="25" fontSize="12">8</text>
+      <text x="35" y="25" fontSize="12">5</text>
     </svg>
   );
 }
