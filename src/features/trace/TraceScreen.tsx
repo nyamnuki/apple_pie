@@ -44,7 +44,7 @@ export default function TraceScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={MEADOW}>
         <ScreenHeader title={t('trace.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('trace.done')}${result > stage ? ` ${t('trace.moreNext')}` : ''}`} tapReads say={[]} />
+        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('trace.done')}${result > stage ? ` ${t('trace.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         {/* 오늘 쓴 숫자들 */}
         <ul data-trace-summary="" className="my-4 flex flex-wrap justify-center gap-2">
           {rounds.map((n) => (

@@ -56,7 +56,7 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={ORCHARD}>
         <ScreenHeader title={t('graph.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('graph.done')}${result.up ? ` ${t('graph.moreNext')}` : ''}`} tapReads say={[]} />
+        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('graph.done')}${result.up ? ` ${t('graph.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         {/* 오늘 만든 그래프 네 개 */}
         <ul data-graph-summary="" className="my-4 grid grid-cols-2 gap-2">
           {rounds.map((r, i) => (
@@ -218,7 +218,7 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
         : hinted
           ? t('graph.hint')
           : t('graph.ask');
-  const say = done || (ready && wrong.length === 0) ? [prefix] : [];
+  const say = done || (ready && wrong.length === 0) ? [prefix] : wrong.length > 0 || look.length > 0 ? [t('math.tryAgain')] : [];
   // 그래프에서 돋보일 줄: 다시 셀 줄, 견줄 두 줄, 찾은 답
   const marked = ready ? (round.pair ?? (done && isPick(round.ask) ? [answer] : [])) : look;
   const state = done ?? (ready ? 'ask' : 'build');
@@ -234,7 +234,7 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
           {!ready && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : look.length > 0 || wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether')]} />
+          <GuideBubble inPlay compact speaker="lulu" expression={done ? 'happy' : look.length > 0 || wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section data-graph-board={roundId(round)} data-graph-state={state} className="flex min-h-[150px] flex-1 justify-center gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={t('graph.a11y.pile', { list: round.counts.map((n, k) => `${name(k)} ${num(n)}`).join(', ') })} className="flex min-w-0 flex-[4] flex-col items-center">
