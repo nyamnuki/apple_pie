@@ -14,7 +14,7 @@ import { noteBonusScore } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
-import { BLOCKS_KEY, MOST, ROUNDS, answerOf, blockRounds, judge, nextStage, onesOf, readStage, roundValue, tensOf, trayOf, valueOf, writeStage, type BlockRound, type Tray } from './blocks';
+import { BLOCKS_KEY, MOST, ROUNDS, addOne, answerOf, blockRounds, canAdd, judge, nextStage, onesOf, readStage, regroups, roundValue, takeOne, tensOf, trayOf, valueOf, writeStage, type BlockRound, type Tray } from './blocks';
 
 // 막대로 더하고 빼기 (blocks.ts). 수정 동굴 놀이 목록 아래에서 연다.
 // 막대나 낱개를 놓을 때마다 지금까지의 수를 읽는다 (수와 '맞아요!'는 이미 녹음된 말만)
@@ -133,6 +133,7 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
   const [added, setAdded] = useState<('tens' | 'ones')[]>([]); // 놓은 차례
   const [tries, setTries] = useState(0);
   const [said, setSaid] = useState<'tens' | 'ones' | null>(null); // 방금 확인했을 때 다시 볼 쪽 (바꾸면 처음 말로)
+  const [merged, setMerged] = useState(false); // 방금 낱개 열 개가 막대 하나로 바뀌었는지
   const [hinted, setHinted] = useState(false);
   const [done, setDone] = useState<'found' | 'together' | null>(null);
   const pictures = showFirst || hinted || tries > 0; // 문제를 막대와 낱개로 보여 줄지
@@ -142,10 +143,11 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
   }, [speakable, voiceOn, locale]);
 
   const add = (part: 'tens' | 'ones') => {
-    if (done || tray[part] >= MOST) return;
-    const next = { ...tray, [part]: tray[part] + 1 };
+    if (done || !canAdd(tray, part)) return;
+    const next = addOne(tray, part);
     setTray(next);
     setAdded([...added, part]);
+    setMerged(part === 'ones' && next.ones === 0);
     setSaid(null);
     play.count(tray[part]);
     if (voiceOn && speakable) speakNumber(valueOf(next), locale);
@@ -155,7 +157,8 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
     const part = added[added.length - 1];
     if (done || !part) return;
     play.place();
-    setTray({ ...tray, [part]: tray[part] - 1 });
+    setTray(takeOne(tray, part));
+    setMerged(false);
     setAdded(added.slice(0, -1));
     setSaid(null);
   };
@@ -176,13 +179,15 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
       return;
     }
     // 틀린 쪽만 비우고 다시 놓는다
-    setTray({ ...tray, [v]: 0 });
-    setAdded(added.filter((p) => p !== v));
+    const kept = { ...tray, [v]: 0 };
+    setTray(kept);
+    setMerged(false);
+    setAdded([...Array.from({ length: kept.tens }, () => 'tens' as const), ...Array.from({ length: kept.ones }, () => 'ones' as const)]);
   };
 
   const plus = round.op === '+';
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
-  const text = done ? `${prefix} ${t('blocks.exact', { n: num(answer) })}` : said ? t(`blocks.${said}`) : hinted ? t(plus ? 'blocks.hintPlus' : 'blocks.hintMinus') : t(plus ? 'blocks.askPlus' : 'blocks.askMinus');
+  const text = done ? `${prefix} ${t('blocks.exact', { n: num(answer) })}` : said ? t(`blocks.${said}`) : merged ? t('blocks.merged') : hinted ? t(regroups(round) ? (plus ? 'blocks.hintCarry' : 'blocks.hintBorrow') : plus ? 'blocks.hintPlus' : 'blocks.hintMinus') : t(plus ? 'blocks.askPlus' : 'blocks.askMinus');
   const answerWord = countWord(answer, locale);
   const say = done ? [prefix, answerWord] : said ? [t('math.tryAgain')] : [];
 
@@ -204,7 +209,7 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
           <div className="flex min-h-0 w-full flex-1 gap-2">
             {pictures && <Problem round={round} />}
             <div role="img" aria-label={t('blocks.a11y.tray', { tens: num(tray.tens), ones: num(tray.ones) })} className="flex min-w-0 flex-1">
-              <TrayArt tray={tray} look={said} />
+              <TrayArt tray={tray} look={said} merged={merged} />
             </div>
           </div>
         </section>
@@ -217,7 +222,7 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
             <div className="grid gap-2">
               <div role="group" aria-label={t('blocks.a11y.add')} className="flex gap-2">
                 {(['tens', 'ones'] as const).map((part) => (
-                  <BigButton key={part} variant="soft" className={`min-w-0 flex-1 !px-2 !py-0 ${LOW}`} disabled={tray[part] >= MOST} aria-label={t(part === 'tens' ? 'blocks.a11y.addTen' : 'blocks.a11y.addOne')} data-blocks-add={part} onClick={() => add(part)}>
+                  <BigButton key={part} variant="soft" className={`min-w-0 flex-1 !px-2 !py-0 ${LOW}`} disabled={!canAdd(tray, part)} aria-label={t(part === 'tens' ? 'blocks.a11y.addTen' : 'blocks.a11y.addOne')} data-blocks-add={part} onClick={() => add(part)}>
                     <AddArt part={part} />
                   </BigButton>
                 ))}
@@ -255,12 +260,14 @@ function Cube({ x, y, s, fill, faded = false }: { x: number; y: number; s: numbe
   return <rect x={x} y={y} width={s} height={s} rx="1.2" fill={fill} stroke={INK} strokeWidth="1.2" opacity={faded ? 0.28 : 1} />;
 }
 
-// 한 수를 막대와 낱개로 (낱개는 셋씩 세 줄). gone: 덜어 낸 만큼은 흐리게
+// 한 수를 막대와 낱개로 (낱개는 셋씩 한 줄). gone: 덜어 낸 만큼은 흐리게
 function NumberArt({ n, y, fill, gone = 0 }: { n: number; y: number; fill: string; gone?: number }) {
-  const tens = tensOf(n);
-  const ones = onesOf(n);
+  // 낱개가 모자라면 막대 하나를 낱개 열 개로 풀어 그린다
+  const open = onesOf(n) < onesOf(gone) ? 1 : 0;
+  const tens = tensOf(n) - open;
+  const ones = onesOf(n) + open * 10;
   return (
-    <g data-blocks-number={n}>
+    <g data-blocks-number={n} data-blocks-open-bar={open || undefined}>
       {Array.from({ length: tens }, (_, i) => (
         <Bar key={i} x={2 + i * 9.4} y={y} h={62} fill={fill} faded={i >= tens - tensOf(gone)} />
       ))}
@@ -283,7 +290,7 @@ export function Problem({ round }: { round: BlockRound }) {
 }
 
 // 아이가 놓는 판: 왼쪽은 막대 자리, 오른쪽은 낱개 자리. look: 다시 볼 쪽
-export function TrayArt({ tray, look = null }: { tray: Tray; look?: 'tens' | 'ones' | null }) {
+export function TrayArt({ tray, look = null, merged = false }: { tray: Tray; look?: 'tens' | 'ones' | null; merged?: boolean }) {
   const { formatNumber: num } = useI18n();
   const mark = (part: 'tens' | 'ones') => (look === part ? { stroke: '#B0432F', strokeWidth: 3.5 } : { stroke: INK, strokeWidth: 1.8, strokeOpacity: 0.55 });
   return (
@@ -291,7 +298,10 @@ export function TrayArt({ tray, look = null }: { tray: Tray; look?: 'tens' | 'on
       <rect x="3" y="3" width="106" height="92" rx="9" fill="#FFF8EA" {...mark('tens')} />
       <rect x="114" y="3" width="47" height="92" rx="9" fill="#FFF8EA" {...mark('ones')} />
       {Array.from({ length: tray.tens }, (_, i) => (
-        <Bar key={i} x={9 + i * 11} y={10} h={78} fill="#C9D36B" />
+        // 방금 낱개가 모여 생긴 막대는 톡 내려앉는다
+        <g key={`${i}-${merged && i === tray.tens - 1}`} className={merged && i === tray.tens - 1 ? 'animate-settle' : undefined}>
+          <Bar x={9 + i * 11} y={10} h={78} fill={merged && i === tray.tens - 1 ? '#F2C84B' : '#C9D36B'} />
+        </g>
       ))}
       {Array.from({ length: tray.ones }, (_, i) => (
         <Cube key={i} x={120 + (i % 3) * 12.4} y={77 - Math.floor(i / 3) * 13} s={10.5} fill="#C9D36B" />

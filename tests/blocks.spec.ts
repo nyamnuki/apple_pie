@@ -93,3 +93,34 @@ test('하나 빼기, 틀린 쪽만 비우기, 두 번 틀리면 같이 놓기', 
   await expect(board(page)).toHaveAttribute('data-blocks-state', 'together');
   await expect(board(page)).toHaveAttribute('data-blocks-board', `${tens}:${ones}`);
 });
+
+test('낱개 열 개는 막대 하나가 되고, 빼기의 힌트는 막대 하나를 풀어 그린다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: OPEN }) });
+  await setup(context, 4);
+  await openBlocks(page);
+  for (let i = 0; i < 5; i++) {
+    await expect(page.locator('[data-blocks-progress]')).toHaveAttribute('data-blocks-progress', String(i + 1));
+    const { tens, ones } = await answer(page);
+    const minus = (await page.locator('[data-blocks-sum]').getAttribute('data-blocks-sum'))!.includes('-');
+    await page.locator('[data-hint-button]').click();
+    await expect(page.getByText(minus ? en.blocks.hintBorrow : en.blocks.hintCarry)).toBeVisible();
+    await expect(page.locator('[data-blocks-open-bar]')).toHaveCount(minus ? 1 : 0);
+    // 막대 하나는 낱개 열 개를 놓아 만든다
+    await add(page, 'tens', tens - 1);
+    await add(page, 'ones', 9);
+    await expect(board(page)).toHaveAttribute('data-blocks-board', `${tens - 1}:9`);
+    await add(page, 'ones', 1);
+    await expect(board(page)).toHaveAttribute('data-blocks-board', `${tens}:0`);
+    await expect(page.getByText(en.blocks.merged)).toBeVisible();
+    if (i === 0) {
+      await page.locator('[data-blocks-undo]').click();
+      await expect(board(page)).toHaveAttribute('data-blocks-board', `${tens - 1}:9`);
+      await add(page, 'ones', 1);
+    }
+    await add(page, 'ones', ones);
+    await check(page).click();
+    await expect(board(page)).toHaveAttribute('data-blocks-state', 'found');
+    await page.getByRole('button', { name: i === 4 ? 'Finish' : 'Next', exact: true }).click();
+  }
+  await expect(page.locator('[data-blocks-summary] li')).toHaveCount(5);
+});
