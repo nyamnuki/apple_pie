@@ -16,7 +16,7 @@ import { clearPlayTime } from './playTime';
 import { bonusesIn, clearBonus, stageAt } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
 import { clearBonusLast } from '../bonus/again';
-import { clearBonusScores, readBonusScores } from '../bonus/score';
+import { clearBonusScores, isScored, readBonusScores } from '../bonus/score';
 import { clearMistakes, oftenMistakes, readMistakes } from './mistakes';
 import { clearDayLog } from '../wrapUp/dayLog';
 import { clearBasket } from '../basket/basket';
@@ -341,6 +341,11 @@ function BonusRow({ bonus }: { bonus: ReturnType<typeof bonusesIn>[number] }) {
           <span data-bonus-score={`${score.first}/${score.of}`}>
             {' · '}
             {t('parent.bonus.score', { n: formatNumber(score.first), total: formatNumber(score.of) })}
+          </span>
+        )}
+        {score && score.first * 2 < score.of && isScored(bonus.screen) && (
+          <span data-bonus-home="" className="mt-1 block font-semibold">
+            {t('parent.bonusHome.intro')} {t(`parent.bonusHome.${bonus.screen}`)}
           </span>
         )}
       </p>

@@ -96,3 +96,13 @@ test('힌트를 본 뒤에도 한동안 가만히 있으면 보이는 안내를 
   await page.clock.runFor(21_000);
   expect((await tts(page)).slice(1)).toEqual([next]);
 });
+
+test('처음 해 볼 때 보는 보기에서도 한동안 가만히 있으면 안내를 읽어 준다', async ({ page }) => {
+  await page.clock.install();
+  await village(page, /^햇살 들판/, ['ko-KR']);
+  await page.locator('[data-frog-open] button').first().click();
+  await expect(page.locator('[data-example]')).toBeVisible();
+  expect(await tts(page)).toEqual([]);
+  await page.clock.runFor(21_000);
+  expect(await tts(page)).toEqual([ko.frog.example]);
+});

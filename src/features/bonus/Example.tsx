@@ -32,7 +32,7 @@ export default function Example({ title, text, label, background, onBack, onStar
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
         <p className="min-h-[32px] text-lg font-semibold leading-tight text-bark [grid-area:from]">{t('quick.example')}</p>
         <div className="[grid-area:guide]">
-          <GuideBubble inPlay compact speaker="lulu" expression="happy" text={text} tapReads say={[]} />
+          <GuideBubble waiting inPlay compact speaker="lulu" expression="happy" text={text} tapReads say={[]} />
         </div>
         <section className="flex min-h-[150px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={label} data-example="" className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1">
