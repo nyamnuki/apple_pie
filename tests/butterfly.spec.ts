@@ -19,7 +19,7 @@ const next = (page: Page, i: number) => page.getByRole('button', { name: i === 4
 test('다섯 번 똑같이 꾸미면 끝나고, 게임 저장은 그대로다', async ({ page, context }, info) => {
   await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
   const problems = collectProblems(page);
-  await openBonus(page, { ...GAME, stage: 1 } as unknown as typeof GAME);
+  await openBonus(page, { ...GAME, stage: 1 });
   const progress = async () => {
     const g = (await readSave(page)).game;
     return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
@@ -64,7 +64,7 @@ test('그대로 옮기면 다른 칸을 알려 주고, 두 번 틀리면 같이 
 
 test('힌트는 한 칸을 맞게 채워 준다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
-  await openBonus(page, { ...GAME, stage: 0 } as unknown as typeof GAME);
+  await openBonus(page, { ...GAME, stage: 0 });
   const want = mirrored(await now(page));
   await page.locator('[data-hint-button]').click();
   await expect(page.getByText(ko.butterfly.hint)).toBeVisible();

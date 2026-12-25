@@ -53,6 +53,16 @@ for (const game of GAMES) {
       await fits(page, game.field);
     });
 
+  // 나머지 단계도: 단계마다 놓이는 것과 안내 글이 다르다
+  for (let stage = 0; stage <= game.last; stage++)
+    if (stage !== game.stage)
+      test(`가장 낮은 세로 화면 375x553: ${game.id} 단계 ${stage}`, async ({ page, context }) => {
+        await page.setViewportSize({ width: 375, height: 553 });
+        await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+        await open(page, { ...game, stage }, {});
+        await fits(page, game.field);
+      });
+
   // 옆으로 돌린 아이폰 SE 의 사파리
   test(`가장 낮은 화면 667x331: ${game.id}`, async ({ page, context }) => {
     await page.setViewportSize({ width: 667, height: 331 });
