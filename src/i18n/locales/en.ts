@@ -1867,6 +1867,7 @@ export const en = {
   inventory: {
     from: 'More from: {games}',
     fromDaily: "More from Today's puzzle stamps (one for every 3)",
+    fromBonus: 'Also one a day from each bonus game in this village',
     title: 'My Bag',
     materials: 'Materials',
     furniture: 'Furniture',

@@ -104,6 +104,7 @@ test('가방: 재료마다 더 얻을 수 있는 놀이 (황금 도토리는 오
   await startApp(page);
   await page.getByRole('button', { name: 'My Bag' }).click();
   await expect(page.locator('[data-from="acorn"]')).toContainText('More from: Counting Apples');
+  await expect(page.locator('li', { has: page.locator('[data-from="acorn"]') })).toContainText('Also one a day from each bonus game in this village');
   await expect(page.locator('[data-from="goldenAcorn"]')).toHaveText("More from Today's puzzle stamps (one for every 3)");
 });
 
