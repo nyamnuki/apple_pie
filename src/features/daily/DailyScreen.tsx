@@ -120,8 +120,8 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
         <div className="min-w-0 [grid-area:controls]">
         {solved ? (
           <div className="flex flex-col items-center gap-3 [@media(max-height:400px)]:gap-1.5 [@media(min-height:501px)_and_(max-height:700px)]:gap-1.5">
-            {/* 오늘의 도장. 낮은 세로 화면(주소창이 있는 아이폰 사파리)에서는 돌아가는 단추가 화면 밖으로 밀리지 않게 낮춘다. 낮은 가로 화면에서는 더 낮추고, 다음 선물 안내는 뺀다. 아주 큰 글씨는 낮은 세로 화면에서도 뺀다 */}
-            <div role="status" className={`flex animate-pop items-center gap-3 rounded-3xl bg-apricot/70 px-5 py-3 [@media(max-height:400px)]:py-1 [@media(min-height:501px)_and_(max-height:700px)]:py-1.5 ${justSolved && goldenForStamp(game.dailyDone.length) ? `[@media(max-height:400px)]:hidden ${big ? '[@media(min-height:501px)_and_(max-height:700px)]:hidden' : ''}` : ''}`}>
+            {/* 오늘의 도장. 낮은 세로 화면(주소창이 있는 아이폰 사파리)에서는 돌아가는 단추가 화면 밖으로 밀리지 않게 낮춘다. 낮은 가로 화면에서는 더 낮추고, 다음 선물 안내는 뺀다. 황금 도토리를 받는 날에는 가장 낮은 세로 화면(SE)에서도 도장 줄을 뺀다 (글이 긴 영어). 아주 큰 글씨는 낮은 세로 화면에서도 뺀다 */}
+            <div role="status" className={`flex animate-pop items-center gap-3 rounded-3xl bg-apricot/70 px-5 py-3 [@media(max-height:400px)]:py-1 [@media(min-height:501px)_and_(max-height:700px)]:py-1.5 ${justSolved && goldenForStamp(game.dailyDone.length) ? `[@media(max-height:400px)]:hidden [@media(min-height:501px)_and_(max-height:600px)]:hidden ${big ? '[@media(min-height:501px)_and_(max-height:700px)]:hidden' : ''}` : ''}`}>
               <span className="flex h-14 w-14 rotate-[-8deg] items-center justify-center rounded-full border-4 border-wood text-wood [@media(max-height:400px)]:h-9 [@media(max-height:400px)]:w-9 [@media(min-height:501px)_and_(max-height:700px)]:h-10 [@media(min-height:501px)_and_(max-height:700px)]:w-10">
                 <Check size={30} strokeWidth={3} aria-hidden />
               </span>
