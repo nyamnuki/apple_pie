@@ -24,7 +24,7 @@ export const mash = (page: Page, opts: { presses: number; ms: number; leave: str
           const r = b.getBoundingClientRect();
           if (!r.width || (outside && b.closest(field))) continue;
           const name = (b.getAttribute('aria-label') || b.innerText).trim().slice(0, 16);
-          if (r.bottom > innerHeight + 1 || r.right > innerWidth + 1 || r.top < -1 || r.left < -1) found.push(`화면 밖: ${name}`);
+          if (r.bottom > innerHeight + 1 || r.right > innerWidth + 1 || r.top < -1 || r.left < -1) found.push(`화면 밖: ${name} ${Math.round(r.right)}/${innerWidth} ${Math.round(r.bottom)}/${innerHeight}`);
           if (r.width < 47.5 || r.height < 47.5) found.push(`작은 단추: ${name} ${Math.round(r.width)}x${Math.round(r.height)}`);
         }
         return found;
