@@ -21,6 +21,7 @@ import { clearBonusScores, hardestBonus, isScored, readBonusScores, struggled } 
 import { clearMistakes, oftenMistakes, readMistakes } from './mistakes';
 import { clearDayLog } from '../wrapUp/dayLog';
 import { clearBasket } from '../basket/basket';
+import { foldRegions } from './foldRegions';
 import { levelSuggestion, practiceSuggestions, skippedLessons } from './practice';
 import { skillMap, weeklySuggestion } from './skills';
 import LevelPicker from './LevelPicker';
@@ -35,6 +36,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const { breakMinutes, setBreakMinutes, easyRead, setEasyRead, mathLevel } = useSound();
   const { dispatch: roomDispatch } = useRoom();
   const [step, setStep] = useState<'idle' | 'confirm' | 'done'>('idle');
+  const [folds, setFolds] = useState(() => foldRegions(REGIONS.map((r) => r.id), game.lessonStats)); // 들어올 때 한 번 정한다: 보는 동안 저절로 접히지 않게
   const furnitureCount = Object.values(game.furniture).reduce((a, b) => a + b, 0);
 
   const eraseAll = () => {
@@ -49,6 +51,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
     clearMistakes();
     clearDayLog();
     clearBasket();
+    setFolds(foldRegions(REGIONS.map((r) => r.id), {}));
     setStep('done');
   };
 
@@ -227,10 +230,13 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
             </div>
           )}
           {REGIONS.map((region) => (
-            <div key={region.id} className="mb-3 last:mb-0">
-              <h3 className="mb-1 text-xl font-bold">
-                <RegionIcon id={region.id} size={28} inline /> {tKey(region.nameKey)}
-              </h3>
+            <details key={region.id} data-region-record={region.id} open={folds[region.id].open} className="mb-2 last:mb-0">
+              <summary className="min-h-[48px] cursor-pointer py-1">
+                <h3 className="inline text-xl font-bold">
+                  <RegionIcon id={region.id} size={28} inline /> {tKey(region.nameKey)}
+                </h3>
+                <span className="block pl-1 text-base">{t('hall.progress', { total: formatNumber(folds[region.id].total), done: formatNumber(folds[region.id].done) })}</span>
+              </summary>
               <ul className="flex flex-col gap-2">
                 {LESSONS.filter((l) => l.region === region.id).map((lesson) => {
                   const s = game.lessonStats[lesson.id];
@@ -254,7 +260,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
                   <BonusRow key={b.screen} bonus={b} />
                 ))}
               </ul>
-            </div>
+            </details>
           ))}
         </section>
 
