@@ -27,7 +27,9 @@ export const DOTS = { screen: 'dots', key: 'mathTown.dots' } as const;
 export const COVER = { screen: 'cover', key: 'mathTown.cover' } as const;
 // 수정 동굴에 하나 더 있는 덤 놀이: 동전으로 딱 맞게 (10씩 묶어 세기 다음에 10원, 50원, 100원으로 값 만들기)
 export const COINS = { screen: 'coins', key: 'mathTown.coins' } as const;
-const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }>> = { acornVillage: TRACE, windyHill: DOTS, moonlightForest: COVER, crystalCave: COINS };
+// 햇살 들판에 하나 더 있는 덤 놀이: 개구리 입은 어느 쪽? (두 수의 크기를 >, =, < 로)
+export const FROG = { screen: 'frog', key: 'mathTown.frog' } as const;
+const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }>> = { acornVillage: TRACE, windyHill: DOTS, moonlightForest: COVER, crystalCave: COINS, sunnyMeadow: FROG };
 
 // 마을의 놀이 목록 아래에 보이는 덤 놀이 모두
 export const bonusesIn = (region: RegionId): { screen: BonusScreen; key: string }[] => [...(BONUS_OF[region] ? [BONUS_OF[region]] : []), ...(MORE[region] ? [MORE[region]] : [])];
@@ -46,17 +48,17 @@ export function stageAt(key: string): number | null {
 }
 export const bonusStage = (region: RegionId) => (BONUS_OF[region] ? stageAt(BONUS_OF[region].key) : null);
 
-// 아직 한 번도 끝까지 안 해 본 보너스 놀이가 있는 마을
-export const freshBonusRegions = (): RegionId[] => (Object.keys(BONUS_OF) as RegionId[]).filter((r) => !bonusPlayed(r));
+// 아직 한 번도 끝까지 안 해 본 보너스 놀이가 있는 마을 (놀이가 둘인 마을은 하나라도 남아 있으면)
+export const freshBonusRegions = (): RegionId[] => (Object.keys(BONUS_OF) as RegionId[]).filter((r) => bonusesIn(r).some((b) => !playedAt(b.key)));
 
 // 어른 설정의 '진행 상황 지우기': 처음 단계부터 다시
 export const clearBonus = () => SLOTS.forEach(([, key]) => removeKey(key));
 
 // ===== 백업 파일 =====
 // 단계는 게임 저장과 다른 칸에 있어 백업 파일에 따로 담는다 (기기를 바꿔도 단계가 처음으로 돌아가지 않게)
-type Slot = RegionId | 'trace' | 'dots' | 'cover' | 'coins';
+type Slot = RegionId | 'trace' | 'dots' | 'cover' | 'coins' | 'frog';
 export type BonusStages = Partial<Record<Slot, number>>; // 0부터 센 단계. 안 해 본 놀이는 없다
-const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key], ['coins', COINS.key]];
+const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key], ['coins', COINS.key], ['frog', FROG.key]];
 const STAGE_MAX = 9; // 이보다 큰 수는 망가진 값
 
 export function bonusStages(): BonusStages {

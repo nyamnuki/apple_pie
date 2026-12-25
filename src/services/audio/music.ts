@@ -17,7 +17,7 @@ const SYNTH_VOLUME = 0.07;
 
 // 화면(과 놀이 마을)에 맞는 곡. 설정·어른 화면은 null — 직전 곡을 유지한다.
 export function trackFor(screen: Screen, region: RegionId | null): TrackId | null {
-  if ((screen === 'math' || screen === 'lesson' || screen === 'starLine') && region === 'moonlightForest') return 'night';
+  if ((screen === 'math' || screen === 'lesson' || screen === 'starLine' || screen === 'cover') && region === 'moonlightForest') return 'night';
   if ((screen === 'math' || screen === 'lesson' || screen === 'balance' || screen === 'coins') && region === 'crystalCave') return 'cave';
   switch (screen) {
     case 'title':
@@ -38,6 +38,7 @@ export function trackFor(screen: Screen, region: RegionId | null): TrackId | nul
     case 'dots':
     case 'cover':
     case 'coins':
+    case 'frog':
     case 'wrapUp':
     case 'snack':
     case 'festival':
