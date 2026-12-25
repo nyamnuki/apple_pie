@@ -93,4 +93,11 @@ describe('며칠 만에 돌아왔을 때', () => {
     expect(daysAway(game({ lessonStats: old, dailyDone: ['2026-12-20'] }), now)).toBe(0);
     expect(daysAway(game({ lessonStats: old }), now)).toBe(10);
   });
+
+  it('덤 놀이만 한 날도 왔던 날로 친다: 어제 덤 놀이를 했으면 오랜만이라고 하지 않는다', () => {
+    const old = game({ completedLessons: ['counting1', 'comparing1'], lessonStats: at(new Date(2026, 11, 10, 10).toISOString()) });
+    expect(daysAway(old, now, ['2026-12-19'])).toBe(1);
+    expect(roomTip(old, DEFAULT_LAYOUT, now, [], ['2026-12-19']).key).not.toBe('room.tips.welcomeBack');
+    expect(roomTip(old, DEFAULT_LAYOUT, now).key).toBe('room.tips.welcomeBack');
+  });
 });
