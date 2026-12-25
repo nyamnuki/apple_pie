@@ -112,6 +112,15 @@
       font-size: 118%;
     }
   }
+  /* 옆으로 돌린 폰: 보통 글씨도 겨우 맞는다. '조금 크게'는 보통과 같고, '아주 크게'는 말풍선이 한 줄이라 조금 더 키운다 */
+  @media (max-height: 400px) {
+    html[data-text='large'] {
+      font-size: 100%;
+    }
+    html[data-text='xlarge'] {
+      font-size: 108%;
+    }
+  }
   html[data-text='xlarge'] button svg[data-icon] {
     width: 1.35em;
     height: 1.35em;
