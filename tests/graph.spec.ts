@@ -45,7 +45,7 @@ test('그래프 네 개를 만들고 물음에 답하면 끝나고, 게임 저�
   await expect(page.locator('[data-graph-check]')).toBeDisabled();
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
   };
   const before = await progress();
   const audit = async () => {

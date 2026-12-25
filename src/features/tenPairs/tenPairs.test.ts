@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOARDS, MAX_STAGE, TEN, askHint, boardDone, freshBoard, hintCard, nextStage, pairsIn, parseStage, tapCard, tenBoards, type TenCard } from './tenPairs';
+import { BOARDS, MAX_STAGE, TEN, askHint, boardDone, freshBoard, hintCard, nextStage, pairsIn, parseStage, tapCard, tenBoards, unitOf, boxHidden, type TenCard } from './tenPairs';
 
 function seeded(seed: number) {
   let s = seed;
@@ -92,13 +92,18 @@ describe('짝 찾아 10 만들기: 고르기', () => {
 });
 
 describe('짝 찾아 10 만들기: 단계', () => {
-  it('한 번 이하로 틀리면 오르고, 절반 넘게 틀리면 내려가며, 0~2 를 넘지 않는다', () => {
+  it('한 번 이하로 틀리면 오르고, 절반 넘게 틀리면 내려가며, 0~3 을 넘지 않는다', () => {
     expect(nextStage(0, 0)).toBe(1);
     expect(nextStage(1, 1)).toBe(2);
     expect(nextStage(MAX_STAGE, 0)).toBe(MAX_STAGE);
     expect(nextStage(1, 3)).toBe(1);
     expect(nextStage(1, pairsIn(1))).toBe(0);
     expect(nextStage(0, 99)).toBe(0);
+  });
+
+  it('마지막 단계만 점 하나가 10이고, 처음 보는 그림이라 상자를 가리지 않는다', () => {
+    expect([0, 1, 2, 3].map(unitOf)).toEqual([1, 1, 1, 10]);
+    expect([0, 1, 2, 3].map(boxHidden)).toEqual([false, false, true, false]);
   });
 
   it('기억한 단계를 읽을 때 망가진 값은 0', () => {

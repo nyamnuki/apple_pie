@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { assetUrl } from '../../data/assets/assetRegistry';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -51,20 +52,22 @@ export default function CoverScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={WOODS}>
+      <AppShell background={WOODS} fit>
         <ScreenHeader title={t('cover.title')} onBack={onBack} />
         <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('cover.done')}${result.up ? ` ${t('cover.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 가른 수 다섯 개 */}
-        <ul data-cover-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} aria-label={t('cover.whole', { a: r.shown, b: answerOf(r), n: r.total })} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
-              <svg viewBox="36 0 128 56" width="96" height="42" aria-hidden="true">
-                <Bond total={r.total} shown={r.shown} hidden={answerOf(r)} />
-              </svg>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 가른 수 다섯 개 */}
+          <ul data-cover-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} aria-label={t('cover.whole', { a: r.shown, b: answerOf(r), n: r.total })} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
+                <svg viewBox="36 0 128 56" width="96" height="42" aria-hidden="true">
+                  <Bond total={r.total} shown={r.shown} hidden={answerOf(r)} />
+                </svg>
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="cover">
           <BigButton
             size="lg"
             variant="apricot"
@@ -84,7 +87,7 @@ export default function CoverScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

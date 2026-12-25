@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -48,18 +49,20 @@ export default function PieceScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={CAVE}>
+      <AppShell background={CAVE} fit>
         <ScreenHeader title={t('piece.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('piece.done')}${result.up ? ` ${t('piece.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 찾은 조각 다섯 개 */}
-        <ul data-piece-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} aria-label={t('piece.a11y.piece', { n: num(i + 1) })} className="h-20 w-20 rounded-2xl border-2 border-bark/15 bg-cream p-2">
-              <ShapeArt shape={r.hole} />
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 찾은 조각 다섯 개 */}
+          <ul data-piece-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} aria-label={t('piece.a11y.piece', { n: num(i + 1) })} className="h-20 w-20 rounded-2xl border-2 border-bark/15 bg-cream p-2">
+                <ShapeArt shape={r.hole} />
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="piece">
           <BigButton
             size="lg"
             variant="apricot"
@@ -79,7 +82,7 @@ export default function PieceScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }
@@ -200,7 +203,7 @@ function Fitting({ round, index, total, onBack, onNext }: { round: PieceRound; i
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || index === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section data-piece-board={round.right} data-piece-turn={turn ? (helped ? 'straight' : 'turned') : undefined} data-piece-state={done ?? 'open'} className="flex min-h-[180px] flex-1 flex-col items-center gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-lavender/45 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div className="flex min-h-0 w-full flex-1 items-center justify-center">

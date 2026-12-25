@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -50,22 +51,24 @@ export default function CardsScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={MEADOW}>
+      <AppShell background={MEADOW} fit>
         <ScreenHeader title={t('cards.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('cards.done')}${result.up ? ` ${t('cards.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 만든 수 다섯 개 */}
-        <ul data-cards-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="flex gap-1 rounded-2xl border-2 border-bark/15 bg-sun/50 p-2">
-              {[...String(answer(r))].map((d, k) => (
-                <span key={k} className="flex h-12 w-10 items-center justify-center rounded-lg border-2 border-bark/20 bg-cream text-2xl font-bold">
-                  {num(Number(d))}
-                </span>
-              ))}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 만든 수 다섯 개 */}
+          <ul data-cards-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="flex gap-1 rounded-2xl border-2 border-bark/15 bg-sun/50 p-2">
+                {[...String(answer(r))].map((d, k) => (
+                  <span key={k} className="flex h-12 w-10 items-center justify-center rounded-lg border-2 border-bark/20 bg-cream text-2xl font-bold">
+                    {num(Number(d))}
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="cards">
           <BigButton
             size="lg"
             variant="apricot"
@@ -85,7 +88,7 @@ export default function CardsScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

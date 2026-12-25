@@ -72,6 +72,7 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedg
                   <span className="block text-sm text-bark/85" data-from={r.id}>
                     {whereFrom(r.id)}
                   </span>
+                  {!r.rare && <span className="block text-sm text-bark/85">{t('inventory.fromBonus')}</span>}
                 </span>
               </li>
             ))}

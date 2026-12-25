@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw } from '../../components/icons';
 import AssetIcon from '../../components/AssetIcon';
 import HintButton from '../math/components/HintButton';
@@ -56,21 +57,23 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={ORCHARD}>
+      <AppShell background={ORCHARD} fit>
         <ScreenHeader title={t('graph.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('graph.done')}${result.up ? ` ${t('graph.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 만든 그래프 네 개 */}
-        <ul data-graph-summary="" className="my-4 grid grid-cols-2 gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="rounded-2xl border-2 border-bark/15 bg-cream p-2">
-              <span className="sr-only">{r.counts.map((n, k) => `${t(itemNameKey(KINDS[k]))} ${formatNumber(n)}`).join(', ')}</span>
-              <div aria-hidden="true" className="flex h-28">
-                <Graph built={r.counts} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 만든 그래프 네 개 */}
+          <ul data-graph-summary="" className="my-4 grid grid-cols-2 gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="rounded-2xl border-2 border-bark/15 bg-cream p-2">
+                <span className="sr-only">{r.counts.map((n, k) => `${t(itemNameKey(KINDS[k]))} ${formatNumber(n)}`).join(', ')}</span>
+                <div aria-hidden="true" className="flex h-28">
+                  <Graph built={r.counts} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="graph">
           <BigButton
             size="lg"
             variant="apricot"
@@ -90,7 +93,7 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }
@@ -236,7 +239,7 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
           {!ready && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : look.length > 0 || wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted && tries === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : look.length > 0 || wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={(hinted || index === 0) && tries === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section data-graph-board={roundId(round)} data-graph-state={state} className="flex min-h-[150px] flex-1 justify-center gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={t('graph.a11y.pile', { list: round.counts.map((n, k) => `${name(k)} ${num(n)}`).join(', ') })} className="flex min-w-0 flex-[4] flex-col items-center">

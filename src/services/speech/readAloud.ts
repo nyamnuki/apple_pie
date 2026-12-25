@@ -9,6 +9,7 @@ const NUMBER_WORD = /^(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|e
 const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 export function numberWords(n: number): string {
+  if (Number.isInteger(n) && n > 100 && n < 1000 && n % 100 === 0) return `${ONES[n / 100]} hundred`; // 500 (동전)
   if (!Number.isInteger(n) || n < 0 || n > 100) return String(n);
   if (n < 20) return ONES[n];
   if (n === 100) return 'one hundred';
@@ -32,7 +33,7 @@ export function spellNumbers(text: string): string {
     const after = spoken[offset + raw.length] ?? '';
     if (/[A-Za-z]/.test(before) || /[A-Za-z]/.test(after)) return raw;
     const n = Number(raw);
-    return n <= 100 ? numberWords(n) : raw;
+    return numberWords(n);
   });
   if (startedWithDigit) out = out.replace(/^([a-z])/, (ch) => ch.toUpperCase());
   return out.replace(/([.!?…]\s+)([a-z])/g, (_m, lead: string, ch: string) => lead + ch.toUpperCase());

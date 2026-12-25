@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { assetUrl } from '../../data/assets/assetRegistry';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -46,16 +47,18 @@ export default function EvenPondsScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={LAKE}>
+      <AppShell background={LAKE} fit>
         <ScreenHeader title={t('evenPonds.title')} onBack={onBack} />
         <GuideBubble speaker="doto" expression="happy" bounce="cheer" text={`${t('evenPonds.done')}${result.up ? ` ${t('evenPonds.moreNext')}` : ''}`} say={[t('evenPonds.done'), ...(result.up ? [t('evenPonds.moreNext')] : [])]} />
-        {/* 오늘 똑같게 만든 다섯 판 */}
-        <ul className="my-4 grid gap-1 self-center text-2xl font-bold" data-pond-summary="">
-          {rounds.map((r, i) => (
-            <li key={i}>{`${evened(r).left} + ${evened(r).right} = ${r.left + r.right}`}</li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 똑같게 만든 다섯 판 */}
+          <ul className="my-4 grid gap-1 self-center text-2xl font-bold" data-pond-summary="">
+            {rounds.map((r, i) => (
+              <li key={i}>{`${evened(r).left} + ${evened(r).right} = ${r.left + r.right}`}</li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="evenPonds">
           <BigButton
             size="lg"
             variant="sky"
@@ -75,7 +78,7 @@ export default function EvenPondsScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw, RotateCw } from '../../components/icons';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -53,19 +54,21 @@ export default function SetClockScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={LAKE}>
+      <AppShell background={LAKE} fit>
         <ScreenHeader title={t('setClock.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('setClock.done')}${result.up ? ` ${t('setClock.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 맞춘 시계 다섯 개 */}
-        <ul data-set-clock-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="flex flex-col items-center gap-1 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2 text-lg font-bold">
-              <Clock time={r} className="h-16 w-16" />
-              <TimeText time={r} />
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 맞춘 시계 다섯 개 */}
+          <ul data-set-clock-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="flex flex-col items-center gap-1 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2 text-lg font-bold">
+                <Clock time={r} className="h-16 w-16" />
+                <TimeText time={r} />
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="setClock">
           <BigButton
             size="lg"
             variant="apricot"
@@ -85,7 +88,7 @@ export default function SetClockScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

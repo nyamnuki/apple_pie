@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import AssetIcon from '../../components/AssetIcon';
 import HintButton from '../math/components/HintButton';
 import { MATH_ITEMS } from '../../data/math/items';
@@ -51,19 +52,21 @@ export default function CoinsScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={CAVE}>
+      <AppShell background={CAVE} fit>
         <ScreenHeader title={t('coins.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('coins.done')}${result.up ? ` ${t('coins.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 값을 맞춘 물건 다섯 개 */}
-        <ul data-coins-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="flex flex-col items-center rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2 text-lg font-bold">
-              <AssetIcon path={MATH_ITEMS[r.item].assetPath} emoji={MATH_ITEMS[r.item].emoji} size={36} />
-              {t('coins.won', { n: num(r.price) })}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 값을 맞춘 물건 다섯 개 */}
+          <ul data-coins-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="flex flex-col items-center rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2 text-lg font-bold">
+                <AssetIcon path={MATH_ITEMS[r.item].assetPath} emoji={MATH_ITEMS[r.item].emoji} size={36} />
+                {t('coins.won', { n: num(r.price) })}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="coins">
           <BigButton
             size="lg"
             variant="apricot"
@@ -83,7 +86,7 @@ export default function CoinsScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }
@@ -173,7 +176,7 @@ function Purse({ round, stage, index, onBack, onNext }: { round: CoinRound; stag
           {!total && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={hinted && tries === 0} tapReads say={done ? [prefix] : said && said !== 'full' ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={(hinted || index === 0) && tries === 0} tapReads say={done ? [prefix] : said && said !== 'full' ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 text-[min(1.5rem,6vw)] font-bold leading-tight">

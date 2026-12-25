@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { countWord } from '../../services/speech/speech';
@@ -51,19 +52,21 @@ export default function CubesScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={FIELD}>
+      <AppShell background={FIELD} fit>
         <ScreenHeader title={t('cubes.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('cubes.done')}${result.up ? ` ${t('cubes.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 센 더미 다섯 개 */}
-        <ul data-cubes-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} aria-label={t('cubes.exact', { n: num(totalOf(r.pile)) })} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-1 text-xl font-bold">
-              <PileArt pile={r.pile} width={64} height={52} />
-              {num(totalOf(r.pile))}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 센 더미 다섯 개 */}
+          <ul data-cubes-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} aria-label={t('cubes.exact', { n: num(totalOf(r.pile)) })} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-1 text-xl font-bold">
+                <PileArt pile={r.pile} width={64} height={52} />
+                {num(totalOf(r.pile))}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="cubes">
           <BigButton
             size="lg"
             variant="apricot"
@@ -83,7 +86,7 @@ export default function CubesScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

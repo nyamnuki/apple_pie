@@ -44,7 +44,7 @@ test('다섯 문제를 막대와 낱개로 만들면 끝나고, 게임 저장은
   await expect(page.locator('[data-blocks-problem]')).toBeVisible(); // 첫 단계는 처음부터 그림이 보인다
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
   };
   const before = await progress();
   for (let i = 0; i < 5; i++) {

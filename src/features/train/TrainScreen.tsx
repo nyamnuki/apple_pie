@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -49,22 +50,24 @@ export default function TrainScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={ORCHARD}>
+      <AppShell background={ORCHARD} fit>
         <ScreenHeader title={t('train.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('train.done')}${result.up ? ` ${t('train.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 채운 기차 다섯 대 */}
-        <ul data-train-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="w-full max-w-[340px] rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2 text-center text-xl font-bold">
-              {r.cars.map((n, c) => (
-                <span key={c} className={`mx-1 inline-block rounded-lg px-1 ${c === r.blank ? 'bg-moss/60' : ''}`}>
-                  {num(n)}
-                </span>
-              ))}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 채운 기차 다섯 대 */}
+          <ul data-train-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="w-full max-w-[340px] rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2 text-center text-xl font-bold">
+                {r.cars.map((n, c) => (
+                  <span key={c} className={`mx-1 inline-block rounded-lg px-1 ${c === r.blank ? 'bg-moss/60' : ''}`}>
+                    {num(n)}
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="train">
           <BigButton
             size="lg"
             variant="apricot"
@@ -84,7 +87,7 @@ export default function TrainScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

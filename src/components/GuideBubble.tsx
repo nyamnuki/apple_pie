@@ -8,6 +8,7 @@ import { useSound } from '../services/audio/SoundProvider';
 import { forgetLine, preloadLines, rememberLine, repeatLine, speak, stopSpeaking } from '../services/speech/speech';
 import { useStill } from './useStill';
 import { useCanSpeak, useDeviceVoice } from '../services/speech/useCanSpeak';
+import { allRecorded } from '../services/speech/pieces';
 
 interface Props {
   text: string;
@@ -15,8 +16,8 @@ interface Props {
   speaker?: CharacterId; // 말하는 캐릭터 (기본: 루루)
   compact?: boolean; // 작은 말풍선 (방 화면처럼 자리가 좁을 때)
   say?: string[]; // 소리로 읽을 글 조각 (없으면 text). 조각마다 녹음된 목소리를 찾는다 (services/speech/clips.ts)
-  tapReads?: boolean; // say 에 녹음된 말만 있고 글의 나머지는 녹음이 없다: 녹음 하나 다음에는 나머지를 기기 음성으로 잇고, 스피커를 누르면 보이는 글을 모두 기기 음성으로 읽는다
-  asked?: boolean; // 꼭 들어야 하는 말 (누른 힌트, 묻는 것이 바뀐 문제): 녹음된 말이 없으면 스피커를 누르지 않아도 보이는 글을 기기 음성으로 읽는다
+  tapReads?: boolean; // say 에 짧은 말만 있고 글의 나머지에는 수가 바뀌는 문장이 섞여 있다: 짧은 말 다음에 나머지를 잇고, 스피커를 누르면 보이는 글을 모두 읽는다 (녹음이 없는 문장은 기기 음성으로)
+  asked?: boolean; // 꼭 들어야 하는 말 (누른 힌트, 묻는 것이 바뀐 문제): say 가 비어 있으면 스피커를 누르지 않아도 보이는 글을 읽는다
   brief?: boolean; // 앞 문제와 같은 안내라 녹음된 말만 저절로 읽고 나머지는 잇지 않는다 (스피커를 누르면 모두 읽는다)
   soon?: string[]; // 이 화면에서 다음에 할 수 있는 말: 녹음을 미리 받아 두어 답을 누르자마자 말하게
   bounce?: 'cheer'; // 맞혔을 때 한 번 폴짝 (약 1초). 움직임 줄이기에서는 움직이지 않는다.
@@ -43,12 +44,15 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
 
   // 저절로 읽을 말. 아이가 화면을 한 번 누른 뒤부터 (브라우저 규칙)
   const deviceVoice = useDeviceVoice(locale);
-  const spoken = say && !(asked && tapReads && deviceVoice && say.length === 0) ? say : [text];
+  // 보이는 글을 소리로 읽을 수 있는지: 문장마다 녹음이 있거나, 없는 문장을 읽을 기기 음성이 있거나
+  const whole = deviceVoice || allRecorded(text, locale);
+  const spoken = say && !(asked && tapReads && whole && say.length === 0) ? say : [text];
   const spokenKey = spoken.join('\n');
-  // 짧은 말만 녹음된 글('맞아요! 길이는 5cm예요.'의 '맞아요!'): 녹음 다음에 나머지를 기기 음성으로 잇는다. 왜 맞았는지, 다시 어떻게 하는지는 꼭 들어야 해서
-  const rest = tapReads && deviceVoice && !brief && say?.length === 1 ? text.replace(say[0], '').trim() : '';
+  // 짧은 말만 녹음된 글('맞아요! 길이는 5cm예요.'의 '맞아요!'): 녹음 다음에 나머지를 잇는다 (녹음이 있는 문장은 녹음으로, 없는 문장은 기기 음성으로). 왜 맞았는지, 다시 어떻게 하는지는 꼭 들어야 해서
+  const after = tapReads && !brief && say?.length === 1 ? text.replace(say[0], '').trim() : '';
+  const rest = after && (deviceVoice || allRecorded(after, locale)) ? after : '';
   // 스피커를 눌렀을 때 읽을 말. 읽을 것이 없으면 스피커를 그리지 않는다 (눌러도 아무 소리가 안 나는 단추를 두지 않게)
-  const onTap = tapReads && deviceVoice ? [text] : spoken;
+  const onTap = tapReads && whole ? [text] : spoken;
   const readable = speakable && onTap.length > 0;
   const first = useRef(true);
   // 한동안 가만히 있을 때 한 번 더 읽을 말: 스피커를 눌렀을 때와 같다 (녹음이 없는 안내도 기기 음성으로 들려준다)

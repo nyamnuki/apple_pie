@@ -21,7 +21,7 @@ test('소리를 끄면 들을 말을 글로 보여 주고, 다섯 개를 찾으�
   await openBonus(page, GAME);
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
   };
   const before = await progress();
   const forms = new Set<string>();

@@ -6,21 +6,24 @@ import { readString, writeString } from '../../services/storage/localStore';
 //  - 한 번에 3판. 점수·시간 제한·벌칙 없음. 카드는 처음부터 보인다 (외우기 놀이가 아니다)
 //  - 카드 하나를 고르면 10칸 상자에 그만큼 채워지고, 빈칸 수가 곧 찾을 수다
 //  - 틀리면 두 수를 상자에 담아 보여 준다 (모자람 / 넘침). 고른 첫 카드는 그대로. 두 번 틀리면 짝 카드에 별
-//  - 단계 0~2 는 따로 된 칸(mathTown.tenPairs)에만 둔다: 게임 저장(mathTown.save) 형식은 바꾸지 않는다
+//  - 단계 3 은 7 + 3 = 10 을 70 + 30 = 100 으로 잇는다: 같은 상자에서 점 하나가 10이 된다 (100까지의 수를 배운 바로 다음 마을이라)
+//  - 단계 0~3 은 따로 된 칸(mathTown.tenPairs)에만 둔다: 게임 저장(mathTown.save) 형식은 바꾸지 않는다
 
 export const TEN = 10;
 export const BOARDS = 3;
-export const MAX_STAGE = 2;
+export const MAX_STAGE = 3;
 export const TEN_PAIRS_KEY = 'mathTown.tenPairs';
 
-// 단계마다 판별 짝의 수. 단계 0 은 카드에도 점이 있고, 단계 2 는 상자를 가려 머릿속으로 먼저 생각한다
+// 단계마다 판별 짝의 수. 단계 0 은 카드에도 점이 있고, 단계 2 는 상자를 가려 머릿속으로 먼저 생각한다. 단계 3 은 몇십끼리
 const PLAN: readonly (readonly number[])[] = [
   [2, 3, 3],
   [3, 3, 4],
   [3, 4, 4],
+  [3, 3, 4],
 ];
 export const cardDots = (stage: number) => stage === 0;
-export const boxHidden = (stage: number) => stage >= 2;
+export const boxHidden = (stage: number) => stage === 2;
+export const unitOf = (stage: number) => (stage >= 3 ? 10 : 1); // 점 하나가 나타내는 수. 카드의 n 은 늘 점의 수(1~9)다
 
 export interface TenCard {
   id: number;

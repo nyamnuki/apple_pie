@@ -42,7 +42,7 @@ test('세 판의 짝을 모두 찾으면 끝나고, 단계만 기억되며 게�
   await openPairs(page);
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers, g.dailyDone]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers, g.dailyDone]);
   };
   const before = await progress();
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>tenPairs');
@@ -89,7 +89,7 @@ test('틀리면 두 수를 상자에 담아 알려 주고, 두 번 틀리면 짝
   await expect(page.locator('[data-ten-star]')).toHaveCount(0);
 });
 
-test('가장 높은 단계는 상자를 가리고 묻고, 틀리면 상자가 보인다', async ({ page, context }) => {
+test('셋째 단계는 상자를 가리고 묻고, 틀리면 상자가 보인다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: OPEN }) });
   await quiet(context, 2);
   await openPairs(page);
@@ -99,6 +99,27 @@ test('가장 높은 단계는 상자를 가리고 묻고, 틀리면 상자가 �
   await expect(page.locator('[data-ten-box="covered"]')).toBeVisible();
   await card(page, ns.find((n) => n !== a && n !== 10 - a)!).first().click();
   await expect(page.locator('[data-ten-box="covered"]')).toHaveCount(0);
+});
+
+test('마지막 단계는 점 하나가 10: 몇십끼리 더해 100을 만든다', async ({ page, context }, info) => {
+  await seed(context, { save: makeSave({ completedLessons: OPEN }) });
+  await quiet(context, 3);
+  await openPairs(page);
+  await expect(page.getByText(en.tenPairs.intro100)).toBeVisible();
+  const ns = await numbers(page); // 점의 수 (1~9)
+  const a = Math.max(...ns);
+  await expect(card(page, a).first()).toHaveText(String(a * 10));
+  await card(page, a).first().click();
+  await expect(page.locator('[data-ten-equation]')).toHaveText(`${a * 10} + ? = 100`);
+  await expect(page.locator('[data-ten-dot="empty"]')).toHaveCount(10 - a);
+  const wrong = ns.find((n) => n !== a && n !== 10 - a && n + a > 10)!;
+  if (wrong) {
+    await card(page, wrong).first().click();
+    await expect(page.getByText(en.tenPairs.many100)).toBeVisible();
+  }
+  await page.screenshot({ path: info.outputPath('ten-hundred.png') });
+  await card(page, 10 - a).last().click();
+  await expect(page.locator('[data-ten-equation]')).toHaveText(`${a * 10} + ${(10 - a) * 10} = 100`);
 });
 
 test('햇살 들판에만 있고, 휴대폰 뒤로 가기는 놀이 목록으로', async ({ page, context }, info) => {

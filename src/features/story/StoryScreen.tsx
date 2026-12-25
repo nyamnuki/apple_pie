@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import SpeakButton from '../../components/SpeakButton';
 import AssetIcon from '../../components/AssetIcon';
 import HintButton from '../math/components/HintButton';
@@ -10,7 +11,6 @@ import { ITEM_ART } from '../../components/art/itemArt';
 import { MATH_ITEMS } from '../../data/math/items';
 import { useSound } from '../../services/audio/SoundProvider';
 import { countWord } from '../../services/speech/speech';
-import { useDeviceVoice } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
@@ -57,19 +57,21 @@ export default function StoryScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={HILL}>
+      <AppShell background={HILL} fit>
         <ScreenHeader title={t('story.title')} onBack={onBack} />
         <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('story.done')}${result.up ? ` ${t('story.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 푼 이야기 다섯 개의 식 */}
-        <ul data-story-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-4 py-2 text-xl font-bold">
-              <AssetIcon path={MATH_ITEMS[TALES[r.tale].a].assetPath} emoji={MATH_ITEMS[TALES[r.tale].a].emoji} size={28} />
-              {exprText(rightExpr(r), answerOf(r))}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 푼 이야기 다섯 개의 식 */}
+          <ul data-story-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-4 py-2 text-xl font-bold">
+                <AssetIcon path={MATH_ITEMS[TALES[r.tale].a].assetPath} emoji={MATH_ITEMS[TALES[r.tale].a].emoji} size={28} />
+                {exprText(rightExpr(r), answerOf(r))}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="story">
           <BigButton
             size="lg"
             variant="apricot"
@@ -89,7 +91,7 @@ export default function StoryScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }
@@ -122,7 +124,6 @@ function useExprText() {
 function Telling({ round, index, showFirst, onBack, onNext }: { round: StoryRound; index: number; showFirst: boolean; onBack: () => void; onNext: (firstTry: boolean) => void }) {
   const { t, locale, formatNumber: num } = useI18n();
   const { play } = useSound();
-  const deviceVoice = useDeviceVoice(locale);
   const exprText = useExprText();
   const right = rightExpr(round);
   const answer = answerOf(round);
@@ -173,9 +174,8 @@ function Telling({ round, index, showFirst, onBack, onNext }: { round: StoryRoun
           ? about
           : t('story.ask');
   const wrongNow = !done && (chosen ? wrongAnswers.length > 0 : wrongExprs.length > 0);
-  // 기기에 이 언어의 목소리가 없으면 녹음된 말만
   const recorded = done ? [prefix, answerWord] : wrongNow ? [t('math.tryAgain')] : [];
-  const say = done || !deviceVoice ? recorded : !chosen && !wrongNow && !hinted ? [story, text] : [...recorded, text];
+  const say = done ? recorded : !chosen && !wrongNow && !hinted ? [story, text] : [...recorded, text];
 
   return (
     <AppShell background={HILL} fit>
@@ -199,7 +199,7 @@ function Telling({ round, index, showFirst, onBack, onNext }: { round: StoryRoun
             <p data-story-text="" className="min-w-0 flex-1 text-[min(1.2rem,4.8vw)] font-semibold leading-snug [@media(max-height:400px)]:text-base [@media(max-height:400px)]:leading-tight">
               {story}
             </p>
-            <SpeakButton text={story} device />
+            <SpeakButton text={story} />
           </div>
           {pictures ? <Picture spots={pictureOf(round)} label={t('story.a11y.picture')} /> : <Facts round={round} />}
           {chosen && (

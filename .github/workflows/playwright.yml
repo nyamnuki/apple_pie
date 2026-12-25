@@ -1,4 +1,5 @@
 # 화면 테스트. 풀 리퀘스트와 main 푸시에서 돌린다.
+# 묶음마다 오래 걸리는 테스트를 고르게 나눈다 (scripts/e2e-shard.sh).
 # 배포(deploy.yml)와는 따로라서, 여기서 실패해도 배포를 막지 않는다.
 name: Playwright
 
@@ -13,7 +14,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # main 에 합쳐진 내용이 풀 리퀘스트에서 이미 모두 통과한 것과 한 글자도 다르지 않으면 똑같은 검사를 또 돌리지 않는다
+  # (검사할 컴퓨터 수가 정해져 있어 다음 검사가 20분씩 밀렸다). 조금이라도 다르거나 알 수 없으면 모두 돌린다.
+  already:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    outputs:
+      same: ${{ steps.look.outputs.same }}
+    steps:
+      - id: look
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          head=$(gh api "repos/$REPO/commits/$GITHUB_SHA/pulls" --jq '[.[] | select(.merge_commit_sha == env.GITHUB_SHA)][0].head.sha // ""' || true)
+          [ -n "$head" ] || exit 0
+          mine=$(gh api "repos/$REPO/git/commits/$GITHUB_SHA" --jq .tree.sha || true)
+          theirs=$(gh api "repos/$REPO/git/commits/$head" --jq .tree.sha || true)
+          done=$(gh api "repos/$REPO/actions/workflows/playwright.yml/runs?head_sha=$head&event=pull_request" --jq '[.workflow_runs[] | select(.conclusion == "success")] | length' || true)
+          echo "tree $mine / $theirs, 통과한 검사 ${done:-0}"
+          if [ -n "$mine" ] && [ "$mine" = "$theirs" ] && [ "${done:-0}" -gt 0 ]; then echo "same=true" >> "$GITHUB_OUTPUT"; fi
+
   playwright:
+    needs: already
+    if: needs.already.outputs.same != 'true'
     # ubuntu-latest 는 26.04 이고, Playwright 1.56 은 그 버전에 Chromium 의존성을 설치하지 못한다.
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -37,7 +66,7 @@ jobs:
       # apt-get 이 이미 없으면 pkill 이 1을 돌려줘 여기서 멈췄었다 (2026-12-25): || true. 설치 중이던 dpkg 는 끝날 때까지 기다린다
       # 두 번째는 느린 거울 서버(azure) 대신 우분투 본 서버에서, 더 넉넉히 기다린다 (2026-12-25: 두 번 모두 느려서 실패)
       - run: timeout 300 npx playwright install --with-deps chromium || (sudo pkill -9 -x apt-get || true; for i in $(seq 24); do sleep 5; pgrep -x dpkg > /dev/null || break; done; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps chromium)
-      - run: npm run test:e2e -- --project=chromium --shard=${{ matrix.shard }}/8
+      - run: bash scripts/e2e-shard.sh chromium ${{ matrix.shard }} 8
       # 실패하거나 다시 돌린 테스트의 기록(trace)을 내려받을 수 있게 남긴다 (없으면 건너뜀)
       - uses: actions/upload-artifact@v4
         if: always()
@@ -50,6 +79,8 @@ jobs:
 
   # 아이폰 사파리와 같은 엔진(WebKit)과 화면 크기로 같은 테스트를 한 번 더
   iphone:
+    needs: already
+    if: needs.already.outputs.same != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     # 크롬보다 두세 배 느려서 열둘로 나눈다 (여덟일 때 화면 맞춤이 몰린 묶음이 25분이었다)
@@ -65,7 +96,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: timeout 300 npx playwright install --with-deps webkit || (sudo pkill -9 -x apt-get || true; for i in $(seq 24); do sleep 5; pgrep -x dpkg > /dev/null || break; done; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps webkit)
-      - run: npm run test:e2e -- --project=iphone --shard=${{ matrix.shard }}/12
+      - run: bash scripts/e2e-shard.sh iphone ${{ matrix.shard }} 12
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true # 테스트는 다 통과했는데 기록 올리기만 늦어 빨갛게 된 적이 있다 (2026-12-25)

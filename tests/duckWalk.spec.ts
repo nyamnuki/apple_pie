@@ -44,7 +44,7 @@ test('길 다섯 개를 찾으면 끝나고, 게임 저장은 그대로다', asy
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>duckWalk');
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
   };
   const before = await progress();
   for (let i = 0; i < 5; i++) {

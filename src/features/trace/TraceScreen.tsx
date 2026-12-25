@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { RotateCcw } from '../../components/icons';
 import { assetUrl } from '../../data/assets/assetRegistry';
@@ -42,20 +43,22 @@ export default function TraceScreen({ onBack }: { onBack: () => void }) {
 
   if (result !== null) {
     return (
-      <AppShell background={MEADOW}>
+      <AppShell background={MEADOW} fit>
         <ScreenHeader title={t('trace.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('trace.done')}${result > stage ? ` ${t('trace.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 쓴 숫자들 */}
-        <ul data-trace-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((n) => (
-            <li key={n} aria-label={formatNumber(n)} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
-              <svg viewBox={`0 0 ${boxOf(n).digits} 140`} width={n >= 10 ? 78 : 56} height={n >= 10 ? 60 : 78} aria-hidden="true">
-                <Ink n={n} pen={{ stroke: strokesOf(n).length, at: 0 }} />
-              </svg>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 쓴 숫자들 */}
+          <ul data-trace-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((n) => (
+              <li key={n} aria-label={formatNumber(n)} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
+                <svg viewBox={`0 0 ${boxOf(n).digits} 140`} width={n >= 10 ? 78 : 56} height={n >= 10 ? 60 : 78} aria-hidden="true">
+                  <Ink n={n} pen={{ stroke: strokesOf(n).length, at: 0 }} />
+                </svg>
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="trace">
           <BigButton
             size="lg"
             variant="apricot"
@@ -71,7 +74,7 @@ export default function TraceScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

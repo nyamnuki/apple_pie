@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -49,18 +50,20 @@ export default function PieScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={LAKE}>
+      <AppShell background={LAKE} fit>
         <ScreenHeader title={t('pie.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('pie.done')}${result.up ? ` ${t('pie.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 찾은 파이 다섯 개 */}
-        <ul data-pie-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} aria-label={t('pie.a11y.pick', { n: num(i + 1) })} className="h-20 w-20 rounded-2xl border-2 border-bark/15 bg-cream p-2">
-              <PieArt pie={r.picks[r.right]} />
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 찾은 파이 다섯 개 */}
+          <ul data-pie-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} aria-label={t('pie.a11y.pick', { n: num(i + 1) })} className="h-20 w-20 rounded-2xl border-2 border-bark/15 bg-cream p-2">
+                <PieArt pie={r.picks[r.right]} />
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="pie">
           <BigButton
             size="lg"
             variant="apricot"
@@ -80,7 +83,7 @@ export default function PieScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

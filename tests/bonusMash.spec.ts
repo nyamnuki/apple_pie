@@ -21,7 +21,7 @@ for (const way of WAYS)
       await openBonus(page, game, { textSize: way.text }, way.locale);
       const progress = async () => {
         const g = (await readSave(page)).game;
-        return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+        return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
       };
       const before = await progress();
       const pressed = await mash(page, { presses: PRESSES, ms: 40_000, leave: LEAVE, field: game.field });

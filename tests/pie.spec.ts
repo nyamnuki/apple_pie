@@ -18,7 +18,7 @@ test('똑같이 나눈 파이를 다섯 번 찾으면 끝나고, 게임 저장�
   await openBonus(page, at(1));
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
   };
   const before = await progress();
   for (let i = 0; i < 5; i++) {

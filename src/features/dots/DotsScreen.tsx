@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { RotateCcw } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -43,20 +44,22 @@ export default function DotsScreen({ onBack }: { onBack: () => void }) {
 
   if (result !== null) {
     return (
-      <AppShell background={SKY}>
+      <AppShell background={SKY} fit>
         <ScreenHeader title={t('dots.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('dots.done')}${result > stage ? ` ${t('dots.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 찾은 그림들 */}
-        <ul data-dots-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r) => (
-            <li key={r.picture} aria-label={t(`dots.pictures.${r.picture}`)} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
-              <svg viewBox={`0 0 ${BOX.w} ${BOX.h}`} width="100" height="70" aria-hidden="true">
-                <PictureArt id={r.picture} />
-              </svg>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 찾은 그림들 */}
+          <ul data-dots-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r) => (
+              <li key={r.picture} aria-label={t(`dots.pictures.${r.picture}`)} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
+                <svg viewBox={`0 0 ${BOX.w} ${BOX.h}`} width="100" height="70" aria-hidden="true">
+                  <PictureArt id={r.picture} />
+                </svg>
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="dots">
           <BigButton
             size="lg"
             variant="apricot"
@@ -73,7 +76,7 @@ export default function DotsScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }
@@ -187,7 +190,7 @@ function Picture({ round, index, onBack, onNext }: { round: Round; index: number
           {!done && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} asked={hinted || slips > 0} tapReads say={done ? [t('math.rightPrefix')] : []} soon={[t('math.rightPrefix')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} asked={hinted || slips > 0 || index === 0} tapReads say={done ? [t('math.rightPrefix')] : []} soon={[t('math.rightPrefix')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-1 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div ref={boardRef} data-dots-board={round.picture} data-dots-linked={linked} data-dots-state={done ? 'done' : 'play'} className="flex min-h-0 min-w-0 flex-1 touch-none select-none items-center justify-center" onPointerMove={slide}>

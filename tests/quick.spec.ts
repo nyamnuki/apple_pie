@@ -37,7 +37,7 @@ test('점을 잠깐 보고 5판 모두 한 번에 맞히면 끝나고, 다음 �
   await openQuick(page);
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers, g.dailyDone]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers, g.dailyDone]);
   };
   const before = await progress();
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>quick');

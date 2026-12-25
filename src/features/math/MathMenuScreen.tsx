@@ -53,8 +53,8 @@ interface Props {
   onBack: () => void;
 }
 
-// 덤 놀이 카드의 글과 그림. quiet: 이름 녹음이 아직 없다 (이름 듣기는 기기 음성이 있을 때만) (어느 마을에 있는지와 기억 칸은 bonus.ts)
-const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; line: TranslationKey; tone: string; quiet?: boolean }> = {
+// 덤 놀이 카드의 글과 그림 (어느 마을에 있는지와 기억 칸은 bonus.ts)
+const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; line: TranslationKey; tone: string }> = {
   quick: { mark: 'data-quick-open', title: 'quick.title', line: 'quick.line', tone: 'bg-sky/60' },
   starLine: { mark: 'data-star-open', title: 'starLine.title', line: 'starLine.line', tone: 'bg-lavender/70' },
   balance: { mark: 'data-balance-open', title: 'balance.title', line: 'balance.line', tone: 'bg-coral/50' },
@@ -62,27 +62,27 @@ const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; lin
   evenPonds: { mark: 'data-pond-open', title: 'evenPonds.title', line: 'evenPonds.line', tone: 'bg-mist/80' },
   fillBaskets: { mark: 'data-fill-open', title: 'fillBaskets.title', line: 'fillBaskets.line', tone: 'bg-sun/55' },
   tenPairs: { mark: 'data-ten-open', title: 'tenPairs.title', line: 'tenPairs.line', tone: 'bg-apricot/70' },
-  trace: { mark: 'data-trace-open', title: 'trace.title', line: 'trace.line', tone: 'bg-petal/60', quiet: true },
-  dots: { mark: 'data-dots-open', title: 'dots.title', line: 'dots.line', tone: 'bg-sky/60', quiet: true },
-  cover: { mark: 'data-cover-open', title: 'cover.title', line: 'cover.line', tone: 'bg-apricot/70', quiet: true },
-  coins: { mark: 'data-coins-open', title: 'coins.title', line: 'coins.line', tone: 'bg-sun/60', quiet: true },
-  cards: { mark: 'data-cards-open', title: 'cards.title', line: 'cards.line', tone: 'bg-sun/60', quiet: true },
-  train: { mark: 'data-train-open', title: 'train.title', line: 'train.line', tone: 'bg-lavender/70', quiet: true },
-  ruler: { mark: 'data-ruler-open', title: 'ruler.title', line: 'ruler.line', tone: 'bg-sun/60', quiet: true },
-  pie: { mark: 'data-pie-open', title: 'pie.title', line: 'pie.line', tone: 'bg-petal/60', quiet: true },
-  piece: { mark: 'data-piece-open', title: 'piece.title', line: 'piece.line', tone: 'bg-sky/60', quiet: true },
-  table: { mark: 'data-table-open', title: 'table.title', line: 'table.line', tone: 'bg-apricot/70', quiet: true },
-  butterfly: { mark: 'data-butterfly-open', title: 'butterfly.title', line: 'butterfly.line', tone: 'bg-lavender/70', quiet: true },
-  hearNumber: { mark: 'data-hear-number-open', title: 'hearNumber.title', line: 'hearNumber.line', tone: 'bg-coral/40', quiet: true },
-  duckWalk: { mark: 'data-duck-walk-open', title: 'duckWalk.title', line: 'duckWalk.line', tone: 'bg-sky/60', quiet: true },
-  frog: { mark: 'data-frog-open', title: 'frog.title', line: 'frog.line', tone: 'bg-sage/50', quiet: true },
-  setClock: { mark: 'data-set-clock-open', title: 'setClock.title', line: 'setClock.line', tone: 'bg-lavender/70', quiet: true },
-  graph: { mark: 'data-graph-open', title: 'graph.title', line: 'graph.line', tone: 'bg-sun/60', quiet: true },
-  sizes: { mark: 'data-sizes-open', title: 'sizes.title', line: 'sizes.line', tone: 'bg-coral/50', quiet: true },
-  blocks: { mark: 'data-blocks-open', title: 'blocks.title', line: 'blocks.line', tone: 'bg-sky/60', quiet: true },
-  story: { mark: 'data-story-open', title: 'story.title', line: 'story.line', tone: 'bg-lavender/60', quiet: true },
-  cubes: { mark: 'data-cubes-open', title: 'cubes.title', line: 'cubes.line', tone: 'bg-sky/60', quiet: true },
-  solids: { mark: 'data-solids-open', title: 'solids.title', line: 'solids.line', tone: 'bg-sun/60', quiet: true },
+  trace: { mark: 'data-trace-open', title: 'trace.title', line: 'trace.line', tone: 'bg-petal/60' },
+  dots: { mark: 'data-dots-open', title: 'dots.title', line: 'dots.line', tone: 'bg-sky/60' },
+  cover: { mark: 'data-cover-open', title: 'cover.title', line: 'cover.line', tone: 'bg-apricot/70' },
+  coins: { mark: 'data-coins-open', title: 'coins.title', line: 'coins.line', tone: 'bg-sun/60' },
+  cards: { mark: 'data-cards-open', title: 'cards.title', line: 'cards.line', tone: 'bg-sun/60' },
+  train: { mark: 'data-train-open', title: 'train.title', line: 'train.line', tone: 'bg-lavender/70' },
+  ruler: { mark: 'data-ruler-open', title: 'ruler.title', line: 'ruler.line', tone: 'bg-sun/60' },
+  pie: { mark: 'data-pie-open', title: 'pie.title', line: 'pie.line', tone: 'bg-petal/60' },
+  piece: { mark: 'data-piece-open', title: 'piece.title', line: 'piece.line', tone: 'bg-sky/60' },
+  table: { mark: 'data-table-open', title: 'table.title', line: 'table.line', tone: 'bg-apricot/70' },
+  butterfly: { mark: 'data-butterfly-open', title: 'butterfly.title', line: 'butterfly.line', tone: 'bg-lavender/70' },
+  hearNumber: { mark: 'data-hear-number-open', title: 'hearNumber.title', line: 'hearNumber.line', tone: 'bg-coral/40' },
+  duckWalk: { mark: 'data-duck-walk-open', title: 'duckWalk.title', line: 'duckWalk.line', tone: 'bg-sky/60' },
+  frog: { mark: 'data-frog-open', title: 'frog.title', line: 'frog.line', tone: 'bg-sage/50' },
+  setClock: { mark: 'data-set-clock-open', title: 'setClock.title', line: 'setClock.line', tone: 'bg-lavender/70' },
+  graph: { mark: 'data-graph-open', title: 'graph.title', line: 'graph.line', tone: 'bg-sun/60' },
+  sizes: { mark: 'data-sizes-open', title: 'sizes.title', line: 'sizes.line', tone: 'bg-coral/50' },
+  blocks: { mark: 'data-blocks-open', title: 'blocks.title', line: 'blocks.line', tone: 'bg-sky/60' },
+  story: { mark: 'data-story-open', title: 'story.title', line: 'story.line', tone: 'bg-lavender/60' },
+  cubes: { mark: 'data-cubes-open', title: 'cubes.title', line: 'cubes.line', tone: 'bg-sky/60' },
+  solids: { mark: 'data-solids-open', title: 'solids.title', line: 'solids.line', tone: 'bg-sun/60' },
 };
 
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).
@@ -226,7 +226,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
               )}
             </span>
           </button>
-          <SpeakButton text={t(bonus.title)} device={bonus.quiet} className="!h-14 !w-14" />
+          <SpeakButton text={t(bonus.title)} className="!h-14 !w-14" />
         </div>
       ))}
     </AppShell>

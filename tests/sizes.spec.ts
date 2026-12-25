@@ -34,7 +34,7 @@ test('다섯 번 차례대로 누르면 끝나고, 단계가 기억되며 게임
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>sizes');
   const progress = async () => {
     const g = (await readSave(page)).game;
-    return JSON.stringify([g.completedLessons, g.lessonStats, g.resources, g.stickers]);
+    return JSON.stringify([g.completedLessons, g.lessonStats, g.stickers]);
   };
   const before = await progress();
   for (let i = 0; i < 5; i++) {

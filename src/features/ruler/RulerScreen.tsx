@@ -3,6 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -49,18 +50,20 @@ export default function RulerScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={HILL}>
+      <AppShell background={HILL} fit>
         <ScreenHeader title={t('ruler.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('ruler.done')}${result.up ? ` ${t('ruler.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 알아낸 길이 다섯 개 */}
-        <ul data-ruler-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="rounded-2xl border-2 border-bark/15 bg-cream px-4 py-2 text-2xl font-bold">
-              {`${num(answer(r))}cm`}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 알아낸 길이 다섯 개 */}
+          <ul data-ruler-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="rounded-2xl border-2 border-bark/15 bg-cream px-4 py-2 text-2xl font-bold">
+                {`${num(answer(r))}cm`}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="ruler">
           <BigButton
             size="lg"
             variant="apricot"
@@ -80,7 +83,7 @@ export default function RulerScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

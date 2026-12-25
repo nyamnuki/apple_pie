@@ -3,9 +3,11 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { countWord } from '../../services/speech/speech';
+import { allRecorded } from '../../services/speech/pieces';
 import { useCanSpeak, useDeviceVoice } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
@@ -15,7 +17,7 @@ import Example, { useScenes } from '../bonus/Example';
 import { HEAR_NUMBER_KEY, ROUNDS, hearRounds, nextStage, readStage, roundValue, sinoWord, writeStage, type HearRound } from './hearNumber';
 
 // 번호 사과 따기 (hearNumber.ts). 사과 과수원 놀이 목록 아래에서 연다.
-// 스물셋 같은 우리말 수와 영어 수는 이미 녹음된 목소리, 이십삼 같은 수는 기기 음성으로 들려준다.
+// 스물셋 같은 우리말 수와 영어 수는 물론 이십삼 같은 수도 녹음된 목소리로 들려준다 (녹음이 없는 수만 기기 음성으로).
 // 소리를 끈 아이와, 힌트를 보거나 틀린 아이에게는 들은 말을 글로도 보여 준다.
 
 const ORCHARD = 'bg-gradient-to-b from-coral/35 via-cream to-wheat';
@@ -54,18 +56,20 @@ export default function HearNumberScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={ORCHARD}>
+      <AppShell background={ORCHARD} fit>
         <ScreenHeader title={t('hearNumber.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('hearNumber.done')}${result.up ? ` ${t('hearNumber.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 딴 사과 다섯 개 */}
-        <ul data-hear-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r) => (
-            <li key={r.n} className="h-20 w-20">
-              <NumberApple n={num(r.n)} />
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
+        <BonusEndPicture>
+          {/* 오늘 딴 사과 다섯 개 */}
+          <ul data-hear-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r) => (
+              <li key={r.n} className="h-20 w-20">
+                <NumberApple n={num(r.n)} />
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="hearNumber">
           <BigButton
             size="lg"
             variant="apricot"
@@ -85,7 +89,7 @@ export default function HearNumberScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }
@@ -163,7 +167,7 @@ function Listening({ round, index, total, onBack, onNext }: { round: HearRound; 
   const sino = round.form === 'sino' && locale === 'ko';
   const word = sino ? sinoWord(n) : countWord(n, locale);
   // 들을 수 없으면 처음부터 글로 보여 준다
-  const heard = voiceOn && speakable && (!sino || deviceVoice);
+  const heard = voiceOn && speakable && (!sino || deviceVoice || allRecorded(word, locale));
   const helped = hinted || wrong.length > 0;
 
   const pick = (x: number) => {
