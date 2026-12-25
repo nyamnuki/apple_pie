@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -59,6 +59,17 @@ function DotStar() {
       {at.map(([x, y], i) => (
         <circle key={x + y * 50} cx={x} cy={y} r="2.8" fill={i < 7 ? '#F3C48A' : '#FFF5DF'} stroke="#6B5444" strokeWidth="1.4" />
       ))}
+    </svg>
+  );
+}
+
+// 크기대로 차례차례 그림: 길이가 다른 리본 셋
+function Ribbons() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.5">
+      <rect x="4" y="6" width="32" height="7" rx="2.5" fill="#E58A7B" />
+      <rect x="4" y="17" width="22" height="7" rx="2.5" fill="#F2C14E" />
+      <rect x="4" y="28" width="12" height="7" rx="2.5" fill="#C9B3E6" />
     </svg>
   );
 }
