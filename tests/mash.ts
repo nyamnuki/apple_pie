@@ -8,6 +8,7 @@ export const WAYS = [
   { name: ' (영어)', locale: 'en', text: 'normal', size: { width: 375, height: 553 } },
   { name: ' (큰 글씨)', locale: 'ko', text: 'xlarge', size: { width: 390, height: 664 } },
   { name: ' (큰 글씨 SE)', locale: 'ko', text: 'xlarge', size: { width: 375, height: 553 } },
+  { name: ' (조금 큰 글씨 SE)', locale: 'ko', text: 'large', size: { width: 375, height: 553 } },
 ] as const;
 
 // 보이는 단추를 마구 누른다. 늘 같은 순서로 (실패하면 다시 해 볼 수 있게).

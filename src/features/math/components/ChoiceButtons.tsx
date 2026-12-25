@@ -50,7 +50,7 @@ export default function ChoiceButtons({ choices, scene, tried = [], chosen = nul
             {isItem(c) ? (
               <span className="flex flex-col items-center">
                 <AssetIcon path={MATH_ITEMS[c].assetPath} emoji={MATH_ITEMS[c].emoji} size={44} />
-                <span className="text-base">{label}</span>
+                <span className="text-[min(1rem,4.6vw)]">{label}</span>
               </span>
             ) : (
               label
