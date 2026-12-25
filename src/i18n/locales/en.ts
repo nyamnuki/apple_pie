@@ -418,7 +418,7 @@ export const en = {
     title: 'Pairs of Ten',
     line: 'Find two cards that add up to ten',
     intro: 'Find pairs that add up to ten. First, tap one card!',
-    intro100: 'Now find pairs that add up to 100. Each dot is ten. Tap one card!',
+    intro100: 'Each dot is ten. Find pairs that add up to 100!',
     pick: 'Tap one card.',
     empty: 'How many empty spots? Find the card with that many.',
     empty100: 'Each empty spot is ten. Find the card that makes 100.',

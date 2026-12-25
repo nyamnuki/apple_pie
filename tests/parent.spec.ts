@@ -72,10 +72,12 @@ test('어른 확인과 진행 상황 지우기 (언어는 유지)', async ({ pag
   expect(s.game.furniture).not.toHaveProperty('toyChest');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('셈셈마을');
   // 기기 안의 두 번째 사본(safeCopy.ts)도 지워진다: 게임 저장이 나중에 비어도 지운 기록이 되살아나지 않는다
-  await page.addInitScript(() => localStorage.removeItem('mathTown.save'));
-  await page.reload();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('셈셈마을');
-  await expect.poll(async () => (await readSave(page))?.game.completedLessons).toEqual([]);
+  // 새 탭에서 본다: seed 가 처음 기록을 다시 심지만 게임 저장은 바로 비우므로, 사본이 남아 있었다면 놀이 두 개가 되살아난다
+  await context.addInitScript(() => localStorage.removeItem('mathTown.save'));
+  const again = await context.newPage();
+  await again.goto('/');
+  await expect(again.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect.poll(async () => (await readSave(again))?.game.completedLessons).toEqual([]);
 });
 
 test('예상 못 한 오류가 나면 안내 화면이 나오고 다시 시작할 수 있다', async ({ page, context }) => {
