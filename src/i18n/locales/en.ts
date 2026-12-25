@@ -1700,6 +1700,7 @@ export const en = {
     },
     bonus: {
       stage: 'Now at stage {n}',
+      score: 'last time, {n} of {total} right on the first try with no hint',
       quick: 'Knowing how many at a glance, without counting one by one.',
       starLine: 'Judging how big a number is by its place on a line.',
       balance: 'Learning that = means both sides are the same.',

@@ -55,6 +55,7 @@ test('다섯 번 만들면 끝나고, 단계가 기억되며 게임 저장은 �
   }
   await expect(page.locator('[data-coins-summary] li')).toHaveCount(5);
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem('mathTown.coins')))!)).toEqual({ stage: 1 });
+  expect(await page.evaluate(() => localStorage.getItem('mathTown.bonusScore'))).toBe('{"coins":{"first":5,"of":5}}'); // 어른 화면에 보여 줄 지난번 결과
   expect(await progress()).toBe(before);
   await page.getByRole('button', { name: en.quick.back }).click();
   await expect(page.locator('[data-hall="crystalCave"]')).toBeVisible();

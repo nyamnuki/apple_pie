@@ -9,6 +9,7 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { countWord } from '../../services/speech/speech';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
+import { noteBonusScore } from '../bonus/score';
 import { withMissed } from '../bonus/missed';
 import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
@@ -42,6 +43,7 @@ export default function CoverScreen({ onBack }: { onBack: () => void }) {
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
     noteBonus('cover');
+    noteBonusScore('cover', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });
   };
 

@@ -1707,6 +1707,7 @@ export const ko: Messages = {
     // 보너스 놀이: 무엇을 기르는 놀이인지 한 줄
     bonus: {
       stage: '지금 {n}단계',
+      score: '지난번 {total}문제 중 {n}문제를 힌트 없이 한 번에 맞힘',
       quick: '하나씩 세지 않고 모양으로 수를 알아봐요.',
       starLine: '수가 얼마나 큰지 줄 위의 자리로 어림해요.',
       balance: '= 표시가 양쪽이 같다는 뜻임을 알아요.',

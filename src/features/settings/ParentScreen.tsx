@@ -16,6 +16,7 @@ import { clearPlayTime } from './playTime';
 import { bonusesIn, clearBonus, stageAt } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
 import { clearBonusLast } from '../bonus/again';
+import { clearBonusScores, readBonusScores } from '../bonus/score';
 import { clearMistakes, oftenMistakes, readMistakes } from './mistakes';
 import { clearDayLog } from '../wrapUp/dayLog';
 import { clearBasket } from '../basket/basket';
@@ -42,6 +43,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
     clearBonus();
     clearBonusDays();
     clearBonusLast();
+    clearBonusScores();
     clearMistakes();
     clearDayLog();
     clearBasket();
@@ -325,6 +327,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
 function BonusRow({ bonus }: { bonus: ReturnType<typeof bonusesIn>[number] }) {
   const { t, formatNumber } = useI18n();
   const stage = stageAt(bonus.key);
+  const score = stage === null ? undefined : readBonusScores()[bonus.screen];
   return (
     <li data-bonus-row={bonus.screen} data-bonus-stage={stage ?? undefined} className="rounded-2xl border-2 border-dashed border-oak/60 bg-cream/80 px-4 py-2">
       <p className="text-lg font-bold">
@@ -334,6 +337,12 @@ function BonusRow({ bonus }: { bonus: ReturnType<typeof bonusesIn>[number] }) {
         {t(`parent.bonus.${bonus.screen}`)}
         <br />
         {stage === null ? t('parent.notPlayed') : t('parent.bonus.stage', { n: formatNumber(stage) })}
+        {score && (
+          <span data-bonus-score={`${score.first}/${score.of}`}>
+            {' · '}
+            {t('parent.bonus.score', { n: formatNumber(score.first), total: formatNumber(score.of) })}
+          </span>
+        )}
       </p>
     </li>
   );

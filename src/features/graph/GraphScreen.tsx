@@ -13,6 +13,7 @@ import { preloadNumbers, speakNumber } from '../../services/speech/speech';
 import { useCanSpeak } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
+import { noteBonusScore } from '../bonus/score';
 import { withMissed } from '../bonus/missed';
 import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
@@ -47,6 +48,7 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
     noteBonus('graph');
+    noteBonusScore('graph', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });
   };
 

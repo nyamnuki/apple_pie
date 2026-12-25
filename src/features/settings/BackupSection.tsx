@@ -13,6 +13,7 @@ import { downloadBlob } from '../../utils/download';
 import { isPersisted, requestPersist } from '../../services/storage/persist';
 import type { GameState } from '../../app/gameState';
 import type { RoomLayout } from '../../types/furniture';
+import { clearBonusScores } from '../bonus/score';
 
 type Step = { kind: 'idle' } | { kind: 'saved' } | { kind: 'bad' } | { kind: 'confirm'; data: { game: GameState; room: RoomLayout }; bonus: BonusStages | null } | { kind: 'restored' };
 
@@ -53,6 +54,7 @@ export default function BackupSection({ className }: { className: string }) {
     dispatch({ type: 'load', state: step.data.game });
     roomDispatch({ type: 'load', layout: step.data.room });
     restoreBonus(step.bonus);
+    if (step.bonus) clearBonusScores(); // 이 기기의 지난번 결과가 파일에서 온 단계에 붙지 않게
     forgetSeen();
     setStep({ kind: 'restored' });
   };

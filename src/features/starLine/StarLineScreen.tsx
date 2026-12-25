@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
+import { noteBonusScore } from '../bonus/score';
 import { withMissed } from '../bonus/missed';
 import { ROUNDS, STAGES, judge, nextStage, readStage, starTargets, ticks, writeStage, type StarStage, type Verdict } from './starLine';
 
@@ -38,6 +39,7 @@ export default function StarLineScreen({ onBack }: { onBack: () => void }) {
     const next = nextStage(stage, firstTries.current, mathLevel);
     writeStage(next);
     noteBonus('starLine');
+    noteBonusScore('starLine', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });
   };
 
