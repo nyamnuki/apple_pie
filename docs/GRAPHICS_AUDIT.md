@@ -35,7 +35,7 @@ public/assets/ 의 실제 파일  →  코드로 그린 SVG(수채화 필터)  �
 | 파일 목록 수집 | `build/assetIndex.ts` | vite 플러그인. 빌드·dev 시작 시점에 `public/assets/` 를 훑어 `virtual:asset-index` 로 넘긴다. `.png/.webp/.svg/.jpg` 모두 인식 |
 | 경로 레지스트리 | `src/data/assets/assetRegistry.ts` | `hasAsset()`, `assetUrl()`, `BACKGROUNDS` |
 | 로드 상태 | `src/services/assets/useAssetStatus.ts` | 경로별 `loading`/`ok`/`missing` 캐시. 목록에 없는 그림은 아예 요청하지 않음 (404 0건) |
-| 오프라인 캐시 | `build/offline.ts` | `sw.js` 에 그림 전부 precache. 목록이 바뀌면 새 버전으로 인식 |
+| 오프라인 캐시 | `build/offline.ts` | `sw.js` 에 그림 전부 precache. 목록이나 그림 내용이 바뀌면 새 버전으로 인식하고, 바뀐 것만 새로 받음 |
 | 그림 규칙 | `docs/ART_BIBLE.md` | 2:1 아이소메트릭, 빛은 왼쪽 위, 색 10종, 선 `#6B5444` |
 | 넣는 방법 안내 | `public/assets/README.md` | 폴더·파일 이름 규칙 |
 
