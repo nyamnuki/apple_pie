@@ -6,7 +6,7 @@
 
 export const REST_MS = 300;
 export const REST_ATTR = 'data-tap-rest'; // 모양은 바뀌지 않는다 (src/styles/index.css)
-const BUTTONS = 'button, a[href], [role="button"]';
+const BUTTONS = 'button, a[href]'; // 그리는 칸처럼 role 만 단추인 놀이판은 바로 그릴 수 있게 뺀다
 
 export function watchTaps(doc: Document = document) {
   let turn = 0;
