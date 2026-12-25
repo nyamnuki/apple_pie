@@ -8,7 +8,7 @@ const store = new Map<string, string>();
   clear: () => store.clear(),
 };
 
-import { BONUS_OF, COVER, DOTS, TRACE, bonusesIn, bonusFromBackup, bonusPlayed, bonusStage, bonusStages, clearBonus, freshBonusRegions, restoreBonus } from './bonus';
+import { BONUS_OF, COINS, COVER, DOTS, TRACE, bonusesIn, bonusFromBackup, bonusPlayed, bonusStage, bonusStages, clearBonus, freshBonusRegions, restoreBonus } from './bonus';
 import { QUICK_KEY, writeStage as writeQuick } from '../quick/quick';
 import { TEN_PAIRS_KEY, writeStage as writeTen } from '../tenPairs/tenPairs';
 import { NUMBER_BOARD_KEY, writeStage as writeBoard } from '../numberBoard/numberBoard';
@@ -19,6 +19,7 @@ import { REGIONS } from '../../data/regions/regions';
 import { TRACE_KEY, writeStage as writeTrace } from '../trace/trace';
 import { DOTS_KEY, writeStage as writeDots } from '../dots/dots';
 import { COVER_KEY, writeStage as writeCover } from '../cover/cover';
+import { COINS_KEY, writeStage as writeCoins } from '../coins/coins';
 import { STAR_LINE_KEY, writeStage as writeStar } from '../starLine/starLine';
 
 describe('보너스 놀이', () => {
@@ -36,7 +37,8 @@ describe('보너스 놀이', () => {
     expect(TRACE.key).toBe(TRACE_KEY);
     expect(DOTS.key).toBe(DOTS_KEY);
     expect(COVER.key).toBe(COVER_KEY);
-    expect(REGIONS.map((r) => bonusesIn(r.id).length)).toEqual([2, 2, 1, 1, 2, 1, 1]); // 도토리 마을에는 '숫자 따라 그리기', 달빛 숲에는 '바구니 속 도토리', 바람 언덕에는 '점 이어 그림 그리기'가 더 있다
+    expect(COINS.key).toBe(COINS_KEY);
+    expect(REGIONS.map((r) => bonusesIn(r.id).length)).toEqual([2, 2, 2, 1, 2, 1, 1]); // 도토리 마을에는 '숫자 따라 그리기', 달빛 숲에는 '바구니 속 도토리', 수정 동굴에는 '동전으로 딱 맞게', 바람 언덕에는 '점 이어 그림 그리기'가 더 있다
   });
 
   it('어른 화면의 단계는 1부터, 안 해 봤거나 망가진 값은 없음', () => {
@@ -66,10 +68,12 @@ describe('보너스 놀이', () => {
     writeTrace(2);
     writeDots(1);
     writeCover(1);
+    writeCoins(1);
     clearBonus();
     expect(localStorage.getItem(TRACE_KEY)).toBeNull();
     expect(localStorage.getItem(DOTS_KEY)).toBeNull();
     expect(localStorage.getItem(COVER_KEY)).toBeNull();
+    expect(localStorage.getItem(COINS_KEY)).toBeNull();
     expect(freshBonusRegions()).toHaveLength(7);
     expect(localStorage.getItem('mathTown.save')).toBe('keep');
   });
