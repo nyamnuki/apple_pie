@@ -14,6 +14,7 @@ import { blockRounds } from '../blocks/blocks';
 import { clockRounds } from '../setClock/setClock';
 import { pondRounds } from '../evenPonds/evenPonds';
 import { sizeRounds } from '../sizes/sizes';
+import { storyRounds } from '../story/story';
 
 const box = new Map<string, string>();
 vi.stubGlobal('localStorage', { getItem: (k: string) => box.get(k) ?? null, setItem: (k: string, v: string) => box.set(k, v), removeItem: (k: string) => box.delete(k) });
@@ -32,6 +33,7 @@ const GAMES: Partial<Record<BonusScreen, (stage: number) => readonly unknown[]>>
   setClock: clockRounds,
   evenPonds: pondRounds,
   sizes: sizeRounds,
+  story: storyRounds,
 };
 
 describe('못 맞힌 문제를 다음에 열 때까지 기억하기', () => {
