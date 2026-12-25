@@ -129,7 +129,7 @@ test('어른 설정: 파일로 저장하고, 파일에서 되살린다 (이상�
   await expect(page.getByText("This file can't be used. Please choose a Math Town backup file.")).toBeVisible();
 
   // 다른 진행 상황이 든 백업 → 확인 → 되살리기
-  const other = { ...saved, bonus: { acornVillage: 1, crystalCave: 0 }, game: { ...saved.game, resources: { apple: 5 }, completedLessons: ['counting1', 'comparing1', 'addition1'], stickers: ['apple', 'acorn'] } };
+  const other = { ...saved, records: { 'mathTown.bonusScore': '{"balance":{"first":2,"of":5}}', 'mathTown.settings': '{"textSize":"large","mathLevel":"hard"}' }, bonus: { acornVillage: 1, crystalCave: 0 }, game: { ...saved.game, resources: { apple: 5 }, completedLessons: ['counting1', 'comparing1', 'addition1'], stickers: ['apple', 'acorn'] } };
   await page.getByTestId('restore-file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(other)) });
   await expect(page.getByText('This file has 3 of 23 math games finished and 2 stickers. Replace the current progress with it?')).toBeVisible();
   await page.getByRole('button', { name: 'Yes, restore' }).click();
@@ -139,6 +139,9 @@ test('어른 설정: 파일로 저장하고, 파일에서 되살린다 (이상�
   expect((await readSave(page)).game).toMatchObject({ resources: { apple: 5 }, stickers: ['apple', 'acorn'] });
   // 보너스 놀이의 단계도 파일의 것으로
   expect(await page.evaluate(() => [localStorage.getItem('mathTown.quickLook'), localStorage.getItem('mathTown.balance')])).toEqual(['{"stage":1}', '{"stage":0}']);
+  // 따로 된 칸의 기록과 설정도: 다시 열지 않아도 글씨 크기가 바로 바뀐다
+  expect(await page.evaluate(() => localStorage.getItem('mathTown.bonusScore'))).toBe('{"balance":{"first":2,"of":5}}');
+  await expect(page.locator('html')).toHaveAttribute('data-text', 'large');
   // 되살린 스티커에 '새로' 가 한꺼번에 붙지 않게 본 목록은 비운다
   expect(await page.evaluate(() => localStorage.getItem('mathTown.stickersSeen'))).toBeNull();
 });

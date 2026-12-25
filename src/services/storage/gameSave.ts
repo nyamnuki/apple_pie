@@ -125,8 +125,8 @@ export function parseSave(text: string): { game: GameState; room: RoomLayout } |
 
 // 백업 파일 내용 (어른 설정 → 파일로 저장). 서버로 보내지 않고 기기에 파일로만 내려받는다.
 // bonus: 보너스 놀이의 단계 (features/bonus/bonus.ts). 게임 저장과 다른 칸이라 파일에만 덧붙인다. 옛 버전 앱은 모르는 칸이라 그냥 지나친다
-export function backupText(game: GameState, room: RoomLayout, bonus?: Record<string, number>): string {
-  return JSON.stringify({ app: BACKUP_APP, schemaVersion: SCHEMA_VERSION, savedAt: new Date().toISOString(), game, room, bonus }, null, 2);
+export function backupText(game: GameState, room: RoomLayout, bonus?: Record<string, number>, records?: Record<string, string>): string {
+  return JSON.stringify({ app: BACKUP_APP, schemaVersion: SCHEMA_VERSION, savedAt: new Date().toISOString(), game, room, bonus, records }, null, 2);
 }
 
 export function saveGame(game: GameState, room: RoomLayout): boolean {

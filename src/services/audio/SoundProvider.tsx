@@ -38,6 +38,7 @@ interface SoundValue {
   setBreakMinutes: (m: Settings['breakMinutes']) => void;
   mathLevel: Level; // 문제의 어려움 단계
   setMathLevel: (l: Level) => void;
+  reloadSettings: () => void; // 저장한 설정을 다시 읽는다 (백업 파일에서 되살린 뒤)
   // 아이가 화면을 한 번이라도 눌렀는지 (브라우저 규칙상 그 뒤에만 음악을 틀 수 있다)
   interacted: boolean;
   play: typeof SOUNDS; // 효과음이 꺼져 있으면 아무것도 하지 않는다
@@ -56,6 +57,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       return next;
     });
   }, []);
+  const reloadSettings = useCallback(() => setSettings(loadSettings()), []);
   const setSoundOn = useCallback((on: boolean) => update({ sound: on }), [update]);
   const setMusicOn = useCallback((on: boolean) => update({ music: on }), [update]);
   const setVoiceOn = useCallback((on: boolean) => update({ voice: on }), [update]);
@@ -109,8 +111,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   }, [settings.sound]);
 
   const value = useMemo(
-    () => ({ soundOn: settings.sound, setSoundOn, musicOn: settings.music, setMusicOn, voiceOn: settings.voice, setVoiceOn, textSize: settings.textSize, setTextSize, reduceMotion: settings.reduceMotion, setReduceMotion, leftHand: settings.leftHand, setLeftHand, easyRead: settings.easyRead, setEasyRead, slowVoice: settings.slowVoice, setSlowVoice, breakMinutes: settings.breakMinutes, setBreakMinutes, mathLevel: settings.mathLevel, setMathLevel, interacted, play }),
-    [settings, setSoundOn, setMusicOn, setVoiceOn, setTextSize, setReduceMotion, setLeftHand, setEasyRead, setSlowVoice, setBreakMinutes, setMathLevel, interacted, play],
+    () => ({ soundOn: settings.sound, setSoundOn, musicOn: settings.music, setMusicOn, voiceOn: settings.voice, setVoiceOn, textSize: settings.textSize, setTextSize, reduceMotion: settings.reduceMotion, setReduceMotion, leftHand: settings.leftHand, setLeftHand, easyRead: settings.easyRead, setEasyRead, slowVoice: settings.slowVoice, setSlowVoice, breakMinutes: settings.breakMinutes, setBreakMinutes, mathLevel: settings.mathLevel, setMathLevel, reloadSettings, interacted, play }),
+    [settings, setSoundOn, setMusicOn, setVoiceOn, setTextSize, setReduceMotion, setLeftHand, setEasyRead, setSlowVoice, setBreakMinutes, setMathLevel, reloadSettings, interacted, play],
   );
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
 }
