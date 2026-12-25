@@ -1,5 +1,7 @@
 import type { Locale } from '../../i18n/types';
 import { clipUrl, hasClips, isPlayingClip, playClips, preloadClips, stopClips } from './clips';
+import { deviceText } from './deviceText';
+import { pickVoice } from './pickVoice';
 import { readAloud } from './readAloud';
 
 // ===== 말풍선 읽어 주기 (브라우저에 들어 있는 음성, Web Speech API) =====
@@ -18,12 +20,7 @@ export function canSpeak(locale: Locale): boolean {
   return voices.length === 0 || voices.some((v) => v.lang.replace('_', '-').toLowerCase().startsWith(LANG[locale].slice(0, 2)));
 }
 
-// 그 언어의 목소리 고르기: 기기 기본 → 이름에 'Female'·'Google' 등이 있는 것 순서는 따지지 않고 첫 번째
-function voiceFor(locale: Locale): SpeechSynthesisVoice | undefined {
-  const voices = synth()?.getVoices() ?? [];
-  const lang = LANG[locale].toLowerCase();
-  return voices.find((v) => v.lang.replace('_', '-').toLowerCase() === lang) ?? voices.find((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
-}
+const voiceFor = (locale: Locale) => pickVoice(synth()?.getVoices() ?? [], LANG[locale]);
 
 // 처음 화면을 누른 순간에 부른다. 아이폰 사파리는 손가락으로 누른 순간에 한 번 읽기를 시킨 뒤에야
 // 저절로 읽기(가만히 있을 때 한 번 더, 녹음을 못 받았을 때)를 허락한다: 빈 말을 시켰다가 바로 거둔다 (소리는 나지 않는다)
@@ -153,7 +150,7 @@ export function speakNumber(n: number, locale: Locale) {
 
 function say(s: SpeechSynthesis, text: string, locale: Locale, kind: 'line' | 'number') {
   if (kind === 'line') lineActive = true;
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(deviceText(text, locale));
   u.lang = LANG[locale];
   try {
     const voice = voiceFor(locale);
