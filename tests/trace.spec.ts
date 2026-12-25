@@ -116,13 +116,38 @@ test('힌트를 누르면 별이 길을 보여 주고, 키보드로도 그릴 �
   await expect(board(page)).toHaveAttribute('data-trace-state', 'done');
 });
 
-test('처음 열면 별이 그리는 차례를 한 번 보여 준다', async ({ page, context }) => {
+test('엉뚱한 곳에서 두 번 시작하면 별이 길을 다시 보여 준다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'] }) });
+  await setup(context, 2);
+  await openTrace(page);
+  const { at } = await spot(page);
+  const n = Number(await board(page).getAttribute('data-trace-board'));
+  // 숫자 칸 밖(사과 쪽)에서 긋기: 어느 숫자의 길과도 멀다
+  const wrong = async () => {
+    await page.mouse.move(...at({ x: 150, y: 20 }));
+    await page.mouse.down();
+    await page.mouse.move(...at({ x: 150, y: 120 }), { steps: 4 });
+    await page.mouse.up();
+  };
+  await wrong();
+  await expect(page.locator('[data-trace-star]')).toHaveCount(0);
+  await wrong();
+  await expect(page.locator('[data-trace-star]')).toBeAttached();
+  await traceDigit(page, n); // 별이 보여 주는 중에도 바로 그릴 수 있다
+  await expect(board(page)).toHaveAttribute('data-trace-state', 'done');
+});
+
+test('처음 배우는 단계에서는 숫자마다 별이 그리는 차례를 먼저 보여 준다', async ({ page, context }) => {
   await seed(context, { save: makeSave({ completedLessons: ['counting1'] }) });
   await setup(context, null, { reduceMotion: false });
   await openTrace(page);
   await expect(page.locator('[data-trace-star]')).toBeAttached();
   await expect(board(page)).toHaveAttribute('data-trace-state', 'write', { timeout: 15_000 });
   await expect(page.locator('[data-trace-dot]')).toBeAttached();
+  await traceDigit(page, 1);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(board(page)).toHaveAttribute('data-trace-board', '2');
+  await expect(page.locator('[data-trace-star]')).toBeAttached();
 });
 
 // 작은 폰에서도 숫자가 손가락으로 그릴 만큼 크다 (숫자 한 칸 높이)
