@@ -69,6 +69,20 @@ async function village(page: Page, region: RegExp, voices: string[]) {
   await startApp(page);
   await page.getByRole('button', { name: '놀이하기' }).click();
   await goToRegion(page, region);
+  // 지도와 마을의 인사가 끝나기를 기다렸다가 지운다: 여기서부터 들린 말만 본다
+  let before = -1;
+  await expect
+    .poll(
+      async () => {
+        const now = (await log(page)).length;
+        const quiet = now > 0 && now === before;
+        before = now;
+        return quiet;
+      },
+      { intervals: [400] },
+    )
+    .toBe(true);
+  await page.evaluate(() => (window as unknown as { __heard: string[] }).__heard.splice(0));
 }
 // 기기 음성은 수와 기호를 말로 풀어 읽는다 (5개 → 다섯 개)
 const said = (text: string) => deviceText(text, 'ko');
