@@ -16,7 +16,7 @@ export default function BonusGift({ screen }: { screen: BonusScreen }) {
   }, [gift, screen, dispatch]);
   if (!gift || !fresh) return null;
   return (
-    <p data-bonus-gift={gift} className="flex items-center justify-center gap-2 text-center text-lg font-semibold leading-tight">
+    <p data-bonus-gift={gift} className="col-span-full flex items-center justify-center gap-2 text-center text-lg font-semibold leading-tight">
       <span className="min-w-0">{t('quick.gift')}</span>
       <ResourceChip id={gift} amount={1} prefix="+" />
     </p>

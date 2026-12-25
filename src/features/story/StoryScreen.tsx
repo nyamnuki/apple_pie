@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import SpeakButton from '../../components/SpeakButton';
 import AssetIcon from '../../components/AssetIcon';
 import HintButton from '../math/components/HintButton';
@@ -58,20 +58,21 @@ export default function StoryScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={HILL}>
+      <AppShell background={HILL} fit>
         <ScreenHeader title={t('story.title')} onBack={onBack} />
         <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('story.done')}${result.up ? ` ${t('story.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 푼 이야기 다섯 개의 식 */}
-        <ul data-story-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-4 py-2 text-xl font-bold">
-              <AssetIcon path={MATH_ITEMS[TALES[r.tale].a].assetPath} emoji={MATH_ITEMS[TALES[r.tale].a].emoji} size={28} />
-              {exprText(rightExpr(r), answerOf(r))}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="story" />
+        <BonusEndPicture>
+          {/* 오늘 푼 이야기 다섯 개의 식 */}
+          <ul data-story-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-4 py-2 text-xl font-bold">
+                <AssetIcon path={MATH_ITEMS[TALES[r.tale].a].assetPath} emoji={MATH_ITEMS[TALES[r.tale].a].emoji} size={28} />
+                {exprText(rightExpr(r), answerOf(r))}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="story">
           <BigButton
             size="lg"
             variant="apricot"
@@ -91,7 +92,7 @@ export default function StoryScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

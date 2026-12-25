@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw } from '../../components/icons';
 import HintButton from '../math/components/HintButton';
 import { useReduceMotion } from '../../services/audio/reduceMotion';
@@ -54,22 +54,23 @@ export default function DuckWalkScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={LAKE}>
+      <AppShell background={LAKE} fit>
         <ScreenHeader title={t('duckWalk.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('duckWalk.done')}${result.up ? ` ${t('duckWalk.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 찾은 길 다섯 개 */}
-        <ul data-walk-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => {
-            const path = answerPath(r)!;
-            return (
-              <li key={i} aria-label={t('duckWalk.steps', { n: num(path.length) })} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
-                <WalkBoard round={r} duck={r.goal} trail={walk(r, path).cells} home className="h-20 w-24" />
-              </li>
-            );
-          })}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="duckWalk" />
+        <BonusEndPicture>
+          {/* 오늘 찾은 길 다섯 개 */}
+          <ul data-walk-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => {
+              const path = answerPath(r)!;
+              return (
+                <li key={i} aria-label={t('duckWalk.steps', { n: num(path.length) })} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
+                  <WalkBoard round={r} duck={r.goal} trail={walk(r, path).cells} home className="h-20 w-24" />
+                </li>
+              );
+            })}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="duckWalk">
           <BigButton
             size="lg"
             variant="apricot"
@@ -89,7 +90,7 @@ export default function DuckWalkScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

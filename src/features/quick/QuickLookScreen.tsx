@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw, Star } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -47,12 +47,13 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
+      <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat" fit>
         <ScreenHeader title={t('quick.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('quick.done')}${result.up ? ` ${t('quick.moreNext')}` : ''}`} say={[t('quick.done'), ...(result.up ? [t('quick.moreNext')] : [])]} />
-        <Sparkles filled={ROUNDS} big />
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="quick" />
+        <BonusEndPicture>
+          <Sparkles filled={ROUNDS} big />
+        </BonusEndPicture>
+        <BonusEndButtons screen="quick">
           <BigButton
             size="lg"
             variant="sky"
@@ -72,7 +73,7 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

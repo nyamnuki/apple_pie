@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import AssetIcon from '../../components/AssetIcon';
 import { getResource } from '../../data/resources/resources';
@@ -50,17 +50,18 @@ export default function FillBasketsScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={ORCHARD}>
+      <AppShell background={ORCHARD} fit>
         <ScreenHeader title={t('fillBaskets.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('fillBaskets.done')}${result.up ? ` ${t('fillBaskets.moreNext')}` : ''}`} say={[t('fillBaskets.done'), ...(result.up ? [t('fillBaskets.moreNext')] : [])]} />
-        {/* 오늘 넣은 다섯 판 */}
-        <ul className="my-4 grid gap-1 self-center text-[min(1.5rem,6vw)] font-bold" data-fill-summary="">
-          {rounds.map((r, i) => (
-            <li key={i}>{`${sumText(r)} = ${r.groups * r.size}`}</li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="fillBaskets" />
+        <BonusEndPicture>
+          {/* 오늘 넣은 다섯 판 */}
+          <ul className="my-4 grid gap-1 self-center text-[min(1.5rem,6vw)] font-bold" data-fill-summary="">
+            {rounds.map((r, i) => (
+              <li key={i}>{`${sumText(r)} = ${r.groups * r.size}`}</li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="fillBaskets">
           <BigButton
             size="lg"
             variant="sun"
@@ -80,7 +81,7 @@ export default function FillBasketsScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

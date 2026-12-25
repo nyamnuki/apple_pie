@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -46,19 +46,20 @@ export default function NumberBoardScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={HILL}>
+      <AppShell background={HILL} fit>
         <ScreenHeader title={t('numberBoard.title')} onBack={onBack} />
         <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('numberBoard.done')}${result.up ? ` ${t('numberBoard.moreNext')}` : ''}`} say={[t('numberBoard.done'), ...(result.up ? [t('numberBoard.moreNext')] : [])]} />
-        {/* 오늘 찾은 수 다섯 개 */}
-        <ul className="my-6 flex flex-wrap justify-center gap-2" data-board-summary="">
-          {rounds.map((r) => (
-            <li key={r.cells[r.target]} className="flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-bark/30 bg-sun text-2xl font-bold">
-              {r.cells[r.target]}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="numberBoard" />
+        <BonusEndPicture>
+          {/* 오늘 찾은 수 다섯 개 */}
+          <ul className="my-6 flex flex-wrap justify-center gap-2" data-board-summary="">
+            {rounds.map((r) => (
+              <li key={r.cells[r.target]} className="flex h-16 w-16 items-center justify-center rounded-2xl border-[3px] border-bark/30 bg-sun text-2xl font-bold">
+                {r.cells[r.target]}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="numberBoard">
           <BigButton
             size="lg"
             variant="petal"
@@ -78,7 +79,7 @@ export default function NumberBoardScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

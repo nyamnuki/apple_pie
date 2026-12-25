@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -46,17 +46,18 @@ export default function BalanceScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={CAVE}>
+      <AppShell background={CAVE} fit>
         <ScreenHeader title={t('balance.title')} onBack={onBack} />
         <GuideBubble speaker="doto" expression="happy" bounce="cheer" text={`${t('balance.done')}${result.up ? ` ${t('balance.moreNext')}` : ''}`} say={[t('balance.done'), ...(result.up ? [t('balance.moreNext')] : [])]} />
-        {/* 오늘 맞춘 식 다섯 개 */}
-        <ul className="my-4 grid gap-1 self-center text-2xl font-bold" data-balance-summary="">
-          {rounds.map((r, i) => (
-            <li key={i}>{`${r.left.join(' + ')} = ${r.known} + ${r.answer}`}</li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="balance" />
+        <BonusEndPicture>
+          {/* 오늘 맞춘 식 다섯 개 */}
+          <ul className="my-4 grid gap-1 self-center text-2xl font-bold" data-balance-summary="">
+            {rounds.map((r, i) => (
+              <li key={i}>{`${r.left.join(' + ')} = ${r.known} + ${r.answer}`}</li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="balance">
           <BigButton
             size="lg"
             variant="coral"
@@ -76,7 +77,7 @@ export default function BalanceScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { countWord } from '../../services/speech/speech';
@@ -55,21 +55,22 @@ export default function FrogScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={MEADOW}>
+      <AppShell background={MEADOW} fit>
         <ScreenHeader title={t('frog.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('frog.done')}${result.up ? ` ${t('frog.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 비교한 수 여섯 쌍 */}
-        <ul data-frog-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2 text-lg font-bold">
-              {sideText(r.a, num)}
-              <SignArt sign={signOf(r)} size={30} label={t(`frog.a11y.${SIGN_KEY[signOf(r)]}`)} />
-              {sideText(r.b, num)}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="frog" />
+        <BonusEndPicture>
+          {/* 오늘 비교한 수 여섯 쌍 */}
+          <ul data-frog-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2 text-lg font-bold">
+                {sideText(r.a, num)}
+                <SignArt sign={signOf(r)} size={30} label={t(`frog.a11y.${SIGN_KEY[signOf(r)]}`)} />
+                {sideText(r.b, num)}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="frog">
           <BigButton
             size="lg"
             variant="apricot"
@@ -89,7 +90,7 @@ export default function FrogScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

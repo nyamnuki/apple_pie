@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { preloadNumbers, speakNumber } from '../../services/speech/speech';
@@ -53,22 +53,23 @@ export default function SizesScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={FOREST}>
+      <AppShell background={FOREST} fit>
         <ScreenHeader title={t('sizes.title')} onBack={onBack} />
         <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('sizes.done')}${result.up ? ` ${t('sizes.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 차례대로 놓은 다섯 줄 */}
-        <ul data-sizes-summary="" className="my-4 grid gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="flex h-20 items-center justify-around gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2">
-              <span className="sr-only">{t(`sizes.${r.kind}${r.from === 'big' ? 'Big' : 'Small'}`)}</span>
-              {orderOf(r).map((k) => (
-                <Picture key={k} kind={r.kind} item={r.items[k]} mark={k} helped={false} />
-              ))}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="sizes" />
+        <BonusEndPicture>
+          {/* 오늘 차례대로 놓은 다섯 줄 */}
+          <ul data-sizes-summary="" className="my-4 grid gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="flex h-20 items-center justify-around gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-2">
+                <span className="sr-only">{t(`sizes.${r.kind}${r.from === 'big' ? 'Big' : 'Small'}`)}</span>
+                {orderOf(r).map((k) => (
+                  <Picture key={k} kind={r.kind} item={r.items[k]} mark={k} helped={false} />
+                ))}
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="sizes">
           <BigButton
             size="lg"
             variant="apricot"
@@ -88,7 +89,7 @@ export default function SizesScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

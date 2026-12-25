@@ -33,7 +33,7 @@ export const mash = (page: Page, opts: { presses: number; ms: number; leave: str
       // 화면에 맞지 않는 단추들. 자리를 잡는 중일 수 있어서 조금 뒤에도 그대로인 것만 센다
       const look = () => {
         const found: string[] = [];
-        if (!field || !document.querySelector(field)) return found;
+        if (!field || !document.querySelector(`${field}, [data-bonus-end]`)) return found; // 보너스 놀이는 다 끝난 화면도
         for (const b of document.querySelectorAll<HTMLElement>('main button')) {
           const r = b.getBoundingClientRect();
           if (!r.width || (outside && b.closest(field))) continue;

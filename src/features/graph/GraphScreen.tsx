@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw } from '../../components/icons';
 import AssetIcon from '../../components/AssetIcon';
 import HintButton from '../math/components/HintButton';
@@ -57,22 +57,23 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={ORCHARD}>
+      <AppShell background={ORCHARD} fit>
         <ScreenHeader title={t('graph.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('graph.done')}${result.up ? ` ${t('graph.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 만든 그래프 네 개 */}
-        <ul data-graph-summary="" className="my-4 grid grid-cols-2 gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} className="rounded-2xl border-2 border-bark/15 bg-cream p-2">
-              <span className="sr-only">{r.counts.map((n, k) => `${t(itemNameKey(KINDS[k]))} ${formatNumber(n)}`).join(', ')}</span>
-              <div aria-hidden="true" className="flex h-28">
-                <Graph built={r.counts} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="graph" />
+        <BonusEndPicture>
+          {/* 오늘 만든 그래프 네 개 */}
+          <ul data-graph-summary="" className="my-4 grid grid-cols-2 gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} className="rounded-2xl border-2 border-bark/15 bg-cream p-2">
+                <span className="sr-only">{r.counts.map((n, k) => `${t(itemNameKey(KINDS[k]))} ${formatNumber(n)}`).join(', ')}</span>
+                <div aria-hidden="true" className="flex h-28">
+                  <Graph built={r.counts} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="graph">
           <BigButton
             size="lg"
             variant="apricot"
@@ -92,7 +93,7 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

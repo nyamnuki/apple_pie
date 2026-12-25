@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
@@ -51,19 +51,20 @@ export default function TableScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={VILLAGE}>
+      <AppShell background={VILLAGE} fit>
         <ScreenHeader title={t('table.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('table.done')}${result.up ? ` ${t('table.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
-        {/* 오늘 찾은 그림 다섯 개 */}
-        <ul data-table-summary="" className="my-4 flex flex-wrap justify-center gap-2">
-          {rounds.map((r, i) => (
-            <li key={i} aria-label={name(t, answer(r))} className="h-20 w-20 rounded-2xl border-2 border-bark/15 bg-cream p-2">
-              <PieceArt piece={answer(r)} />
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="table" />
+        <BonusEndPicture>
+          {/* 오늘 찾은 그림 다섯 개 */}
+          <ul data-table-summary="" className="my-4 flex flex-wrap justify-center gap-2">
+            {rounds.map((r, i) => (
+              <li key={i} aria-label={name(t, answer(r))} className="h-20 w-20 rounded-2xl border-2 border-bark/15 bg-cream p-2">
+                <PieceArt piece={answer(r)} />
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="table">
           <BigButton
             size="lg"
             variant="apricot"
@@ -83,7 +84,7 @@ export default function TableScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }

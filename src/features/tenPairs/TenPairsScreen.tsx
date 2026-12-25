@@ -3,7 +3,7 @@ import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
 import BigButton from '../../components/BigButton';
-import BonusGift from '../bonus/BonusGift';
+import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { Check } from '../../components/icons';
 import { useSound } from '../../services/audio/SoundProvider';
@@ -40,22 +40,23 @@ export default function TenPairsScreen({ onBack }: { onBack: () => void }) {
     const unit = unitOf(stage);
     const doneLine = t(unit > 1 ? 'tenPairs.done100' : 'tenPairs.done');
     return (
-      <AppShell background="bg-gradient-to-b from-apricot/60 via-cream to-wheat">
+      <AppShell background="bg-gradient-to-b from-apricot/60 via-cream to-wheat" fit>
         <ScreenHeader title={t('tenPairs.title')} onBack={onBack} />
         <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${doneLine}${result.up ? ` ${t('tenPairs.moreNext')}` : ''}`} say={unit > 1 ? [t('math.completeTitle')] : [doneLine, ...(result.up ? [t('tenPairs.moreNext')] : [])]} tapReads={unit > 1} />
-        {/* 오늘 만난 다섯 짝을 한눈에 */}
-        <ul className="my-4 grid gap-x-8 gap-y-2 self-center [@media(max-height:500px)]:grid-cols-2" data-ten-summary="">
-          {[1, 2, 3, 4, 5].map((b) => (
-            <li key={b} className="flex items-center gap-3">
-              <svg viewBox="0 0 250 104" width="88" height="37" aria-hidden="true">
-                <Box a={TEN - b} b={b} unit={unit} />
-              </svg>
-              <span className="text-2xl font-bold">{`${(TEN - b) * unit} + ${b * unit} = ${TEN * unit}`}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto grid gap-3">
-          <BonusGift screen="tenPairs" />
+        <BonusEndPicture>
+          {/* 오늘 만난 다섯 짝을 한눈에 */}
+          <ul className="my-4 grid gap-x-8 gap-y-2 self-center [@media(max-height:500px)]:grid-cols-2" data-ten-summary="">
+            {[1, 2, 3, 4, 5].map((b) => (
+              <li key={b} className="flex items-center gap-3">
+                <svg viewBox="0 0 250 104" width="88" height="37" aria-hidden="true">
+                  <Box a={TEN - b} b={b} unit={unit} />
+                </svg>
+                <span className="text-2xl font-bold">{`${(TEN - b) * unit} + ${b * unit} = ${TEN * unit}`}</span>
+              </li>
+            ))}
+          </ul>
+        </BonusEndPicture>
+        <BonusEndButtons screen="tenPairs">
           <BigButton
             size="lg"
             variant="apricot"
@@ -73,7 +74,7 @@ export default function TenPairsScreen({ onBack }: { onBack: () => void }) {
           <BigButton size="lg" onClick={onBack}>
             {t('quick.back')}
           </BigButton>
-        </div>
+        </BonusEndButtons>
       </AppShell>
     );
   }
