@@ -29,12 +29,15 @@ const TOTALS = [
   [11, 18],
 ] as const;
 
-// 보기 4개: 정답, 양쪽을 다 더한 실수나 왼쪽 수를 그대로 쓴 실수(왼쪽의 합), 정답 가까운 수 둘
+// 보기 4개: 정답, 양쪽을 다 더한 실수나 왼쪽 수를 그대로 쓴 실수(왼쪽의 합), 정답 가까운 수 둘.
+// 정답보다 작은 보기가 몇 개인지를 먼저 정한다: 합은 늘 정답보다 커서, 그냥 고르면 답이 둘째 자리에 몰린다
 export function balanceChoices(total: number, answer: number, rand: () => number = Math.random): number[] {
-  const out = [answer, total];
-  const near = [answer - 2, answer - 1, answer + 1, answer + 2, answer + 3].filter((n) => n >= 1 && !out.includes(n));
-  while (out.length < 4) out.push(near.splice(Math.floor(rand() * near.length), 1)[0]);
-  return out.sort((a, b) => a - b);
+  // 0~2개. 답이 1이면 작은 보기를 둘 수 없으니, 둘 수 있을 때는 조금 더 자주 둔다
+  const below = rand() < 0.2 ? 0 : Math.min(answer - 1, rand() < 0.45 ? 1 : 2);
+  const some = (list: number[], n: number) => Array.from({ length: n }, () => list.splice(Math.floor(rand() * list.length), 1)[0]);
+  const less = some([1, 2, 3].map((d) => answer - d).filter((n) => n >= 1), below);
+  const more = some([1, 2, 3].map((d) => answer + d).filter((n) => n !== total), 2 - below);
+  return [...less, answer, ...more, total].sort((a, b) => a - b);
 }
 
 export function balanceRounds(stage: number, rand: () => number = Math.random): BalanceRound[] {
