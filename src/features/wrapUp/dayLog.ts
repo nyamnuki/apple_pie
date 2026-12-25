@@ -4,7 +4,8 @@ import { LESSONS } from '../../data/math/lessons';
 import type { LessonId } from '../../types/math';
 import { timeOfDay } from '../room/timeOfDay';
 import type { BonusScreen } from '../../app/screens';
-import { BLOCKS, BONUS_OF, COINS, COVER, DOTS, FROG, GRAPH, SET_CLOCK, SIZES, TRACE } from '../bonus/bonus';
+import { SCREENS as BONUS_IDS } from '../bonus/bonus';
+import { noteBonusLast } from '../bonus/again';
 import { addBonusDay } from '../bonus/bonusDays';
 
 // ===== 오늘의 모험 끝: 마무리 장면 (개선 프롬프트 3-1) =====
@@ -26,7 +27,6 @@ export interface DayLog {
 }
 
 const LESSON_IDS = new Set<string>(LESSONS.map((l) => l.id));
-const BONUS_IDS = new Set<string>([...Object.values(BONUS_OF), TRACE, DOTS, COVER, COINS, FROG, SET_CLOCK, GRAPH, SIZES, BLOCKS].map((b) => b.screen));
 const empty = (date: string): DayLog => ({ date, lessons: [], stickers: [], bonus: [], shownAt: 0, restAt: null, restBonus: false });
 
 // 오늘 기록 읽기. 다른 날 기록이거나 망가졌으면 빈 기록.
@@ -72,6 +72,7 @@ export function noteBonus(screen: BonusScreen, now = new Date()): void {
   const log = readDayLog(now);
   write({ ...log, bonus: log.bonus.includes(screen) ? log.bonus : [...log.bonus, screen], restBonus: log.restAt !== null });
   addBonusDay(now); // 어른 화면 '이번 주 놀이'
+  noteBonusLast(screen, now); // 오랜만에 다시 해 볼 놀이
 }
 
 // '오늘은 여기까지'를 고른 날: 처음 화면의 오늘의 놀이 버튼을 그날은 숨긴다 (따로 된 칸)

@@ -16,6 +16,7 @@ import type { LessonId, MathArea } from '../../types/math';
 import type { RegionId } from '../../types/resources';
 import type { BonusScreen } from '../../app/screens';
 import { bonusesIn, playedAt } from '../bonus/bonus';
+import { againIn } from '../bonus/again';
 import BonusArt from '../bonus/BonusArt';
 
 const AREA_KEY: Record<MathArea, TranslationKey> = {
@@ -79,6 +80,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
   const { game } = useGame();
   const region = getRegion(regionId);
   const bonuses = bonusesIn(regionId).map((b) => ({ ...BONUS_CARD[b.screen], screen: b.screen, played: playedAt(b.key) }));
+  const again = againIn(regionId); // 오랜만에 다시 해 볼 덤 놀이 하나
   const lessons = LESSONS.filter((l) => l.region === regionId);
   const done = lessons.filter((l) => game.completedLessons.includes(l.id)).length;
   // 이 마을 스티커: 모은 장수와 다음에 받을 스티커 (그림자만)
@@ -195,7 +197,13 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
               )}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-bark">{t('quick.extra')}</span>
+              {again === bonus.screen ? (
+                <span data-bonus-again="" className="mb-0.5 inline-block rounded-full border-2 border-bark/40 bg-cream px-2 text-sm font-bold leading-tight text-bark">
+                  {t('quick.playAgain')}
+                </span>
+              ) : (
+                <span className="block text-sm font-semibold text-bark">{t('quick.extra')}</span>
+              )}
               <span className="block text-xl font-bold leading-tight">{t(bonus.title)}</span>
               <span className="block text-sm font-semibold">{t(bonus.line)}</span>
               {bonus.played && (

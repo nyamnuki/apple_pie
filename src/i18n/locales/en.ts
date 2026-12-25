@@ -387,6 +387,7 @@ export const en = {
   quick: {
     title: 'Quick Look',
     extra: 'Bonus game',
+    playAgain: 'Play it again',
     line: 'See dots for a moment and say how many',
     intro: 'The dots will pop up and hide. Don’t count one by one. Look at the shape!',
     ready: 'Tap Look when you’re ready.',
