@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { clipUrl } from '../../services/speech/clips';
 import { translate } from '../../i18n/translate';
-import { MAX_STAGE, ROUNDS, START, clockRounds, hourAngle, judge, minuteStep, nearestHand, nextStage, parseStage, pointHand, sameTime, timeValue, turnHour, turnMinute } from './setClock';
+import { MAX_STAGE, ROUNDS, START, clockRounds, hourAngle, judge, minuteStep, nearestHand, nextStage, parseStage, pointHand, sameTime, startOf, timeValue, turnHour, turnMinute } from './setClock';
 
 const seeded = (seed: number) => () => {
   seed = (seed * 1103515245 + 12345) % 2147483648;
@@ -16,7 +16,7 @@ describe('시계 맞추기', () => {
         expect(rounds).toHaveLength(ROUNDS);
         expect(new Set(rounds.map((r) => r.hour)).size).toBe(ROUNDS);
         for (const r of rounds) {
-          expect(sameTime(r, START)).toBe(false);
+          expect(sameTime(r, startOf(r))).toBe(false);
           expect(r.hour).toBeGreaterThanOrEqual(1);
           expect(r.hour).toBeLessThanOrEqual(12);
           if (stage === 0) expect(r.minute).toBe(0);
@@ -25,6 +25,27 @@ describe('시계 맞추기', () => {
         }
         if (stage === 1) expect(rounds.filter((r) => r.minute === 0)).toHaveLength(1);
       }
+  });
+
+  it('마지막 단계는 30분·1시간·2시간 뒤: 출발한 시각에서 긴바늘을 앞으로 돌리면 맞출 시각이 된다', () => {
+    for (let seed = 1; seed < 200; seed++) {
+      const rounds = clockRounds(3, seeded(seed));
+      expect(rounds.map((r) => r.after).sort((a, b) => a! - b!)).toEqual([30, 30, 60, 60, 120]);
+      for (const r of rounds) {
+        let now = startOf(r);
+        for (let i = 0; i < r.after! / minuteStep(3); i++) now = turnMinute(now, minuteStep(3), true);
+        expect(now).toEqual({ hour: r.hour, minute: r.minute });
+        expect(r.minute % 30).toBe(0);
+      }
+    }
+    expect(startOf({ hour: 1, minute: 0, after: 60 })).toEqual({ hour: 12, minute: 0 });
+    expect(startOf({ hour: 3, minute: 5 })).toBe(START);
+    // 뒤로 돌리면 몇 시도 되돌아간다. 손가락으로 12를 넘겨도 같다
+    expect(turnMinute({ hour: 1, minute: 0 }, -15, true)).toEqual({ hour: 12, minute: 45 });
+    expect(pointHand({ hour: 12, minute: 45 }, 'minute', 2, 15, true)).toEqual({ hour: 1, minute: 0 });
+    expect(pointHand({ hour: 1, minute: 0 }, 'minute', 272, 15, true)).toEqual({ hour: 12, minute: 45 });
+    expect(pointHand({ hour: 2, minute: 30 }, 'minute', 0, 15, true)).toEqual({ hour: 3, minute: 0 });
+    expect(pointHand({ hour: 1, minute: 0 }, 'minute', 95, 15, true)).toEqual({ hour: 1, minute: 15 });
   });
 
   it('정각과 30분은 모두 녹음된 목소리가 있다', () => {

@@ -12,7 +12,7 @@ import { noteBonusScore } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
 import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
-import { ROUNDS, SET_CLOCK_KEY, START, clockRounds, hourAngle, judge, minuteAngle, minuteStep, nearestHand, nextStage, pointHand, readStage, sameTime, timeValue, turnHour, turnMinute, writeStage, type Hand, type Time, type Verdict } from './setClock';
+import { ROUNDS, SET_CLOCK_KEY, START, clockRounds, hourAngle, judge, minuteAngle, minuteStep, nearestHand, nextStage, pointHand, readStage, sameTime, startOf, timeValue, turnHour, turnMinute, writeStage, type Hand, type Time, type Verdict } from './setClock';
 
 // 시계 맞추기 (setClock.ts). 무지개 호수 놀이 목록 아래에서 연다.
 // 소리는 이미 녹음된 말만 쓴다: 정각과 30분은 시각을 말해 주고, 5분 단위 시각은 글로만 (스피커를 누르면 기기 음성)
@@ -134,7 +134,9 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
   const { t, formatNumber: num } = useI18n();
   const { play } = useSound();
   const step = minuteStep(stage);
-  const [now, setNow] = useState<Time>(START);
+  const from = startOf(want);
+  const later = want.after !== undefined; // '1시간 뒤' 문제
+  const [now, setNow] = useState<Time>(from);
   const [tries, setTries] = useState(0);
   const [said, setSaid] = useState<Exclude<Verdict, 'right'> | null>(null); // 방금 확인했을 때 다시 볼 바늘 (돌리면 처음 말로)
   const [hinted, setHinted] = useState(false);
@@ -180,10 +182,10 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
     if (from < 8 || from > 100) return;
     held.current = nearestHand(now, angle, from > 40, step);
     e.currentTarget.setPointerCapture?.(e.pointerId);
-    move(pointHand(now, held.current, angle, step));
+    move(pointHand(now, held.current, angle, step, later));
   };
   const turn = (e: PointerEvent<HTMLDivElement>) => {
-    if (held.current) move(pointHand(now, held.current, aim(e).angle, step));
+    if (held.current) move(pointHand(now, held.current, aim(e).angle, step, later));
   };
   const drop = () => {
     held.current = null;
@@ -191,16 +193,18 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
 
   const target = useTimeParts(want);
   const shown = useTimeParts(now);
+  const start = useTimeParts(from);
+  const wait = want.after === undefined ? '' : want.after < 60 ? t('setClock.waitMinutes', { m: num(want.after) }) : want.after === 60 ? t('setClock.waitHour') : t('setClock.waitHours', { h: num(want.after / 60) });
   const hourWord = t(`hourWords.h${want.hour as 1}`);
   const spoken = want.minute === 0 ? [t('setClock.sayHour', { hourWord })] : want.minute === 30 ? [t('setClock.sayHalf', { hourWord })] : [];
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
-  const text = done ? `${prefix} ${t('setClock.exact', { time: target.text })}` : said ? t(said === 'swap' ? 'setClock.swap' : `setClock.${said}Again`) : hinted ? t(`setClock.hint${stage as 0 | 1 | 2}`) : t('setClock.ask', { time: target.text });
-  const say = done ? [prefix, ...spoken] : said ? [t('math.tryAgain')] : hinted ? [] : spoken;
+  const text = done ? `${prefix} ${t('setClock.exact', { time: target.text })}` : said ? t(said === 'swap' ? 'setClock.swap' : `setClock.${said}Again`) : hinted ? t(`setClock.hint${stage as 0 | 1 | 2 | 3}`) : later ? t('setClock.askLater', { time: start.text, wait }) : t('setClock.ask', { time: target.text });
+  const say = done ? [prefix, ...spoken] : said ? [t('math.tryAgain')] : hinted || later ? [] : spoken; // '1시간 뒤' 문제는 답을 먼저 말하지 않는다
 
   const stepper = (hand: Hand, by: number) => (
     <div role="group" aria-label={t(`setClock.a11y.${hand}`)} className="flex min-w-0 flex-1 items-center justify-between rounded-3xl bg-cream/80 p-[2px] ring-2 ring-bark/10">
       {([-1, 1] as const).map((d) => (
-        <BigButton key={d} variant="soft" className={`!min-h-[48px] !w-[48px] shrink-0 !px-0 !py-0 ${d === 1 ? 'order-3' : ''}`} aria-label={t(`setClock.a11y.${d === 1 ? 'forward' : 'back'}`)} data-clock-turn={`${hand}${d === 1 ? '+' : '-'}`} onClick={() => move(hand === 'hour' ? turnHour(now, d) : turnMinute(now, d * by))}>
+        <BigButton key={d} variant="soft" className={`!min-h-[48px] !w-[48px] shrink-0 !px-0 !py-0 ${d === 1 ? 'order-3' : ''}`} aria-label={t(`setClock.a11y.${d === 1 ? 'forward' : 'back'}`)} data-clock-turn={`${hand}${d === 1 ? '+' : '-'}`} onClick={() => move(hand === 'hour' ? turnHour(now, d) : turnMinute(now, d * by, later))}>
           {d === 1 ? <RotateCw size={26} aria-hidden /> : <RotateCcw size={26} aria-hidden />}
         </BigButton>
       ))}
@@ -221,12 +225,21 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} tapReads={spoken.length === 0 || said !== null || hinted} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), ...spoken]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} tapReads={(later && !done) || spoken.length === 0 || said !== null || hinted} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), ...spoken]} />
         </div>
         <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 [@media(max-height:500px)]:flex-row">
           {/* 맞출 시각 */}
           <p data-clock-want={`${want.hour}:${want.minute}`} className="shrink-0 rounded-2xl border-2 border-bark/15 bg-cream px-4 py-1 text-center text-[min(1.75rem,7vw)] font-bold leading-tight">
-            <TimeText time={want} />
+            {later && !done ? (
+              <span className="flex flex-wrap items-center justify-center gap-x-2 text-[min(1.375rem,5.6vw)]">
+                <TimeText time={from} />
+                <span data-clock-wait={want.after} className="flex items-center gap-1">
+                  <RotateCw size={22} aria-hidden /> {t('setClock.later', { wait })}
+                </span>
+              </span>
+            ) : (
+              <TimeText time={want} />
+            )}
           </p>
           <div
             ref={face}

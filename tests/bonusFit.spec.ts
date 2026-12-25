@@ -17,7 +17,7 @@ const GAMES = [
   { id: 'cover', region: 'moonlightForest', open: '[data-cover-open]', key: 'mathTown.cover', stage: 2, field: '[data-cover-board]' },
   { id: 'coins', region: 'crystalCave', open: '[data-coins-open]', key: 'mathTown.coins', stage: 3, field: '[data-coins-board]' },
   { id: 'frog', region: 'sunnyMeadow', open: '[data-frog-open]', key: 'mathTown.frog', stage: 3, field: '[data-frog-board]' },
-  { id: 'setClock', region: 'rainbowLake', open: '[data-set-clock-open]', key: 'mathTown.setClock', stage: 2, field: '[data-clock-now]' },
+  { id: 'setClock', region: 'rainbowLake', open: '[data-set-clock-open]', key: 'mathTown.setClock', stage: 3, field: '[data-clock-now]' },
   { id: 'graph', region: 'appleOrchard', open: '[data-graph-open]', key: 'mathTown.graph', stage: 2, field: '[data-graph-board]' },
   { id: 'sizes', region: 'moonlightForest', open: '[data-sizes-open]', key: 'mathTown.sizes', stage: 2, field: '[data-sizes-board]' },
   { id: 'cubes', region: 'sunnyMeadow', open: '[data-cubes-open]', key: 'mathTown.cubes', stage: 2, field: '[data-cubes-board]' },
