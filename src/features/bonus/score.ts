@@ -31,5 +31,13 @@ export function readBonusScores(): Partial<Record<BonusScreen, BonusScore>> {
   }
 }
 
+// 지난번에 반도 한 번에 못 맞힌 놀이 (집에서 같이 해 볼 것을 알려 준다)
+export const struggled = (s: BonusScore) => s.first * 2 < s.of;
+// 그 가운데 가장 어려워한 놀이 하나. played: 단계 기록이 있는 놀이만 (백업에서 되살렸거나 지운 뒤에 남은 결과는 보지 않는다)
+export function hardestBonus(played: (screen: BonusScreen) => boolean): Scored | null {
+  const hard = Object.entries(readBonusScores()).filter((e): e is [Scored, BonusScore] => isScored(e[0] as BonusScreen) && struggled(e[1]) && played(e[0] as BonusScreen));
+  return hard.sort((a, b) => a[1].first / a[1].of - b[1].first / b[1].of)[0]?.[0] ?? null;
+}
+
 export const noteBonusScore = (screen: Scored, first: number, of: number) => writeString(BONUS_SCORE_KEY, JSON.stringify({ ...readBonusScores(), [screen]: { first, of } }));
 export const clearBonusScores = () => removeKey(BONUS_SCORE_KEY);
