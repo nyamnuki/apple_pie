@@ -45,7 +45,9 @@ export const CUBES = { screen: 'cubes', key: 'mathTown.cubes' } as const;
 export const SOLIDS = { screen: 'solids', key: 'mathTown.solids' } as const;
 // 무지개 호수에 또 하나: 아기 오리 길 찾기 (위·아래·왼쪽·오른쪽으로 몇 칸인지 미리 떠올린다)
 export const DUCK_WALK = { screen: 'duckWalk', key: 'mathTown.duckWalk' } as const;
-const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }[]>> = { acornVillage: [TRACE, SOLIDS], windyHill: [DOTS, STORY], moonlightForest: [COVER, SIZES], crystalCave: [COINS, BLOCKS], sunnyMeadow: [FROG, CUBES], rainbowLake: [SET_CLOCK, DUCK_WALK], appleOrchard: [GRAPH] };
+// 사과 과수원에 또 하나: 번호 사과 따기 (들은 수를 숫자에서 찾는다. 스물셋과 이십삼)
+export const HEAR_NUMBER = { screen: 'hearNumber', key: 'mathTown.hearNumber' } as const;
+const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }[]>> = { acornVillage: [TRACE, SOLIDS], windyHill: [DOTS, STORY], moonlightForest: [COVER, SIZES], crystalCave: [COINS, BLOCKS], sunnyMeadow: [FROG, CUBES], rainbowLake: [SET_CLOCK, DUCK_WALK], appleOrchard: [GRAPH, HEAR_NUMBER] };
 
 // 덤 놀이 화면 이름 모두
 export const SCREENS: ReadonlySet<string> = new Set([...Object.values(BONUS_OF), ...Object.values(MORE).flat()].map((b) => b.screen));
@@ -75,9 +77,9 @@ export const clearBonus = () => SLOTS.forEach(([, key]) => removeKey(key));
 
 // ===== 백업 파일 =====
 // 단계는 게임 저장과 다른 칸에 있어 백업 파일에 따로 담는다 (기기를 바꿔도 단계가 처음으로 돌아가지 않게)
-type Slot = RegionId | 'trace' | 'dots' | 'cover' | 'coins' | 'frog' | 'setClock' | 'graph' | 'sizes' | 'blocks' | 'story' | 'cubes' | 'solids' | 'duckWalk';
+type Slot = RegionId | 'trace' | 'dots' | 'cover' | 'coins' | 'frog' | 'setClock' | 'graph' | 'sizes' | 'blocks' | 'story' | 'cubes' | 'solids' | 'duckWalk' | 'hearNumber';
 export type BonusStages = Partial<Record<Slot, number>>; // 0부터 센 단계. 안 해 본 놀이는 없다
-const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key], ['coins', COINS.key], ['frog', FROG.key], ['setClock', SET_CLOCK.key], ['graph', GRAPH.key], ['sizes', SIZES.key], ['blocks', BLOCKS.key], ['story', STORY.key], ['cubes', CUBES.key], ['solids', SOLIDS.key], ['duckWalk', DUCK_WALK.key]];
+const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key], ['coins', COINS.key], ['frog', FROG.key], ['setClock', SET_CLOCK.key], ['graph', GRAPH.key], ['sizes', SIZES.key], ['blocks', BLOCKS.key], ['story', STORY.key], ['cubes', CUBES.key], ['solids', SOLIDS.key], ['duckWalk', DUCK_WALK.key], ['hearNumber', HEAR_NUMBER.key]];
 const STAGE_MAX = 9; // 이보다 큰 수는 망가진 값
 
 export function bonusStages(): BonusStages {

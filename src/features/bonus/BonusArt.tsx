@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows, hearNumber: TalkingApple };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -77,6 +77,19 @@ function ThreeCubes() {
       {cube(12, 9)}
       {cube(4, 23)}
       {cube(20, 23)}
+    </svg>
+  );
+}
+
+// 번호 사과 따기 그림: 소리가 나는 번호 사과
+function TalkingApple() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M16 9 C15.5 6 16.5 4 18.5 3" fill="none" strokeWidth="2" />
+      <path d="M16 10 C11 6 2 8 2 20 C2 30 9 36.5 13 36 C15 35.6 15 35 16 35 C17 35 17 35.6 19 36 C23 36.5 30 30 30 20 C30 8 21 6 16 10 Z" fill="#E0796B" />
+      <ellipse cx="16" cy="22" rx="10.5" ry="7" fill="#FFF8EA" strokeWidth="1.2" />
+      <text x="16" y="26" textAnchor="middle" fontSize="11" fontWeight="700" fill="#59483C" stroke="none">23</text>
+      <path d="M32.5 16 q3 4 0 8 M36 13 q5 7 0 14" fill="none" stroke="#2B6796" strokeWidth="2.2" />
     </svg>
   );
 }
