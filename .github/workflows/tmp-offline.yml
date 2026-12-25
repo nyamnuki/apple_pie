@@ -1,0 +1,22 @@
+# 잠깐 쓰는 검사: 오프라인 테스트만 빨리 돌려 본다 (main 에는 넣지 않는다)
+name: Offline check
+on:
+  push:
+    branches: [tmp/offline-check]
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: chromium, engine: chromium }
+          - { project: iphone, engine: webkit }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm run test:e2e -- --project=${{ matrix.project }} tests/offline.spec.ts
