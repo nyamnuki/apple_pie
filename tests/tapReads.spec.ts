@@ -79,6 +79,7 @@ test('힌트를 본 뒤에도 한동안 가만히 있으면 보이는 안내를 
   await village(page, /^수정 동굴/, ['ko-KR']);
   await page.evaluate(() => localStorage.setItem('mathTown.coins', JSON.stringify({ stage: 0 }))); // 푸는 모습은 건너뛴다
   await page.locator('[data-coins-open] button').first().click();
+  await expect(page.locator('[data-coins-board]')).toBeVisible();
   const guide = page.locator('p[aria-live="polite"]').first();
   const shown = async () => (await guide.textContent())!.trim();
   const first = await shown();
