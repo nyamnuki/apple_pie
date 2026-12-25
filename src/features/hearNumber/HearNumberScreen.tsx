@@ -183,7 +183,8 @@ function Listening({ round, index, total, onBack, onNext }: { round: HearRound; 
   const parts = { t: num(Math.floor(n / 10)), o: num(n % 10) };
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
   const text = done ? `${prefix} ${t('hearNumber.exact', { n: num(n), ...parts })}` : helped ? t('hearNumber.hint', parts) : t('hearNumber.ask');
-  const say = done ? [prefix, word] : [word];
+  // 틀리면 수를 한 번 더 들려준다
+  const say = done ? [prefix, word] : wrong.length > 0 ? [t('math.tryAgain'), word] : [word];
 
   return (
     <AppShell background={ORCHARD} fit>
@@ -197,7 +198,7 @@ function Listening({ round, index, total, onBack, onNext }: { round: HearRound; 
         </div>
         <div className="[grid-area:guide]">
           {/* 스피커를 누르면 수를 다시 들려준다 */}
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section
           data-hear-board={n}
