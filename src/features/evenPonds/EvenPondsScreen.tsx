@@ -99,6 +99,7 @@ function Round({ round, counts, index, onBack, onNext }: { round: PondRound; cou
     setMoved(true);
     setSaid(false);
   };
+  // 틀린 뒤에는 고치기 전까지 누를 수 없다: 연달아 두 번 눌러도 한 번 틀린 것
   const check = () => {
     if (done) return;
     if (isEven(ponds)) {
@@ -170,7 +171,7 @@ function Round({ round, counts, index, onBack, onNext }: { round: PondRound; cou
               {index + 1 >= ROUNDS ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
-            <BigButton size="lg" variant="apricot" className="w-full" disabled={!moved} data-pond-check="" onClick={check}>
+            <BigButton size="lg" variant="apricot" className="w-full" disabled={!moved || said} data-pond-check="" onClick={check}>
               {t('evenPonds.check')}
             </BigButton>
           )}

@@ -100,6 +100,7 @@ function Round({ round, index, onBack, onNext }: { round: BasketRound; index: nu
     setPacked({ ...packed, [part]: n });
     setSaid(null);
   };
+  // 틀린 뒤에는 고치기 전까지 누를 수 없다: 연달아 두 번 눌러도 한 번 틀린 것
   const check = () => {
     if (done) return;
     const v = judge(packed, round);
@@ -183,7 +184,7 @@ function Round({ round, index, onBack, onNext }: { round: BasketRound; index: nu
                 {!round.share && stepper('groups')}
                 {stepper('size')}
               </div>
-              <BigButton variant="apricot" className="w-full [@media(min-height:336px)_and_(max-height:700px)]:!min-h-[52px] [@media(max-height:335px)]:!min-h-[48px]" data-fill-check="" onClick={check}>
+              <BigButton variant="apricot" className="w-full [@media(min-height:336px)_and_(max-height:700px)]:!min-h-[52px] [@media(max-height:335px)]:!min-h-[48px]" data-fill-check="" disabled={said !== null} onClick={check}>
                 {t('fillBaskets.check')}
               </BigButton>
             </div>

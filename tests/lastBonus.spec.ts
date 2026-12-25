@@ -80,10 +80,12 @@ test('오리 연못 맞추기: 틀리면 수와 짝이 없는 오리를 보여 �
   await expect(page.locator('[data-pond-number]')).toHaveCount(0);
   const [l, r] = await ducks(page);
   await pond(page, l > r ? 'left' : 'right').click(); // 차이가 4 이상이라 하나로는 모자란다
-  await page.locator('[data-pond-check]').click();
+  await page.locator('[data-pond-check]').dblclick(); // 연달아 눌러도 한 번 틀린 것
   await expect(talk(page)).toHaveText(ko.evenPonds.more);
+  await expect(page.locator('[data-pond-check]')).toBeDisabled();
   await expect(page.locator('[data-pond-number]')).toHaveCount(2);
   await expect(page.locator('[data-duck="alone"]')).toHaveCount(Math.abs(l - r) - 2);
+  await pond(page, l > r ? 'right' : 'left').click(); // 도로 옮겨서 또 틀린다
   await page.locator('[data-pond-check]').click();
   await expect(talk(page)).toHaveText(`${ko.math.foundTogether} ${ko.evenPonds.same} ${ko.evenPonds.halves}`);
   const after = await ducks(page);
@@ -121,7 +123,7 @@ test('사과 똑같이 넣기: 식대로 만들면 다섯 판 뒤 단계가 오�
 test('사과 똑같이 넣기: 바구니 수와 사과 수 가운데 다시 볼 쪽을 알려 주고, 두 번 틀리면 같이 찾는다', async ({ page, context }) => {
   await open(page, context, 'fillBaskets', 1, 'ko');
   const { g, s } = await target(page);
-  await page.locator('[data-fill-check]').click();
+  await page.locator('[data-fill-check]').dblclick(); // 연달아 눌러도 한 번 틀린 것
   await expect(talk(page)).toHaveText(ko.fillBaskets.groups);
   await expect(page.locator('[data-fill-now]')).toHaveText('1 = 1');
   await press(page, 'groups', g - 1);

@@ -31,7 +31,9 @@ export const COINS = { screen: 'coins', key: 'mathTown.coins' } as const;
 export const FROG = { screen: 'frog', key: 'mathTown.frog' } as const;
 // 무지개 호수에 하나 더 있는 덤 놀이: 시계 맞추기 (바람 언덕에서 시계 보기를 배운 바로 다음 마을에서)
 export const SET_CLOCK = { screen: 'setClock', key: 'mathTown.setClock' } as const;
-const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }>> = { acornVillage: TRACE, windyHill: DOTS, moonlightForest: COVER, crystalCave: COINS, sunnyMeadow: FROG, rainbowLake: SET_CLOCK };
+// 사과 과수원에 하나 더 있는 덤 놀이: 과수원 그래프 (종류대로 나누어 세기)
+export const GRAPH = { screen: 'graph', key: 'mathTown.graph' } as const;
+const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }>> = { acornVillage: TRACE, windyHill: DOTS, moonlightForest: COVER, crystalCave: COINS, sunnyMeadow: FROG, rainbowLake: SET_CLOCK, appleOrchard: GRAPH };
 
 // 마을의 놀이 목록 아래에 보이는 덤 놀이 모두
 export const bonusesIn = (region: RegionId): { screen: BonusScreen; key: string }[] => [...(BONUS_OF[region] ? [BONUS_OF[region]] : []), ...(MORE[region] ? [MORE[region]] : [])];
@@ -58,9 +60,9 @@ export const clearBonus = () => SLOTS.forEach(([, key]) => removeKey(key));
 
 // ===== 백업 파일 =====
 // 단계는 게임 저장과 다른 칸에 있어 백업 파일에 따로 담는다 (기기를 바꿔도 단계가 처음으로 돌아가지 않게)
-type Slot = RegionId | 'trace' | 'dots' | 'cover' | 'coins' | 'frog' | 'setClock';
+type Slot = RegionId | 'trace' | 'dots' | 'cover' | 'coins' | 'frog' | 'setClock' | 'graph';
 export type BonusStages = Partial<Record<Slot, number>>; // 0부터 센 단계. 안 해 본 놀이는 없다
-const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key], ['coins', COINS.key], ['frog', FROG.key], ['setClock', SET_CLOCK.key]];
+const SLOTS: readonly (readonly [Slot, string])[] = [...(Object.entries(BONUS_OF) as [RegionId, { key: string }][]).map(([region, b]) => [region, b.key] as const), ['trace', TRACE.key], ['dots', DOTS.key], ['cover', COVER.key], ['coins', COINS.key], ['frog', FROG.key], ['setClock', SET_CLOCK.key], ['graph', GRAPH.key]];
 const STAGE_MAX = 9; // 이보다 큰 수는 망가진 값
 
 export function bonusStages(): BonusStages {
