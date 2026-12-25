@@ -179,3 +179,22 @@ test('옷장에서 아직 못 본 새 옷도 도감 단추의 수에 더한다',
   await page.getByRole('button', { name: 'Go back' }).click();
   await expect(page.getByRole('button', { name: /^Sticker Book/ })).toHaveAccessibleName('Sticker Book');
 });
+
+test('보너스 놀이 도장: 끝까지 해 본 놀이만 도장이 찍히고, 좁은 폰의 아주 큰 글씨에서도 넘치지 않는다', async ({ page, context }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'], stickers: ['apple'] }), locale: 'ko' });
+  await context.addInitScript(() => {
+    localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: 'xlarge' }));
+    localStorage.setItem('mathTown.cover', JSON.stringify({ stage: 0 }));
+  });
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '스티커 도감' }).click();
+  await expect(page.locator('[data-bonus-stamps]')).toHaveCount(7);
+  await expect(page.locator('[data-bonus-stamp="cover"]')).toHaveAttribute('data-stamped', 'true');
+  await expect(page.locator('[data-bonus-stamp="cover"]')).toHaveAccessibleName('바구니 속 도토리: 도장을 받았어요');
+  await expect(page.locator('[data-bonus-stamp="sizes"]')).toHaveAccessibleName('크기대로 차례차례: 끝까지 하면 도장을 받아요');
+  await expect(page.locator('[data-stamped="true"]')).toHaveCount(1);
+  await expect(page.locator('[data-bonus-stamps="1/3"]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
