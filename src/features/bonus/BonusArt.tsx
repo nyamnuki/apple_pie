@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -33,6 +33,32 @@ function DottedThree() {
       <path d="M12 10 C15 3 28 4 27 12 C26.5 17 22 18 19 18 C25 18 30 21 29 28 C28 37 14 37 11 30" stroke="#E9B7C3" strokeWidth="7" />
       <path d="M12 10 C15 3 28 4 27 12 C26.5 17 22 18 19 18 C25 18 30 21 29 28 C28 37 14 37 11 30" stroke="#59483C" strokeWidth="2" strokeDasharray="0.5 4" />
       <circle cx="12" cy="10" r="4" fill="#F2C84B" stroke="#6B5444" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+// 점 이어 그림 그리기 그림: 반쯤 이은 별
+function DotStar() {
+  const at = [
+    [20, 4],
+    [24.5, 14.5],
+    [36, 15.5],
+    [27.5, 23],
+    [30, 34.5],
+    [20, 28.5],
+    [10, 34.5],
+    [12.5, 23],
+    [4, 15.5],
+    [15.5, 14.5],
+  ];
+  const line = (list: number[][]) => list.map((q) => q.join(',')).join(' ');
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <polygon points={line(at)} fill="#F8DD8A" fillOpacity="0.6" />
+      <polyline points={line(at.slice(0, 7))} stroke="#C65F55" strokeWidth="2.4" />
+      {at.map(([x, y], i) => (
+        <circle key={x + y * 50} cx={x} cy={y} r="2.8" fill={i < 7 ? '#F3C48A' : '#FFF5DF'} stroke="#6B5444" strokeWidth="1.4" />
+      ))}
     </svg>
   );
 }
