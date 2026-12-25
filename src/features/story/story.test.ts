@@ -45,6 +45,12 @@ describe('이야기 셈', () => {
       }
   });
 
+  it('이야기는 갈래마다 넷이고, 작은 화면에 들어갈 만큼 짧다', () => {
+    for (const kind of ['add', 'both', 'away', 'more', 'grew']) expect(Object.values(TALES).filter((x) => x.kind === kind), kind).toHaveLength(4);
+    for (const text of Object.values(ko.story.tales)) expect(text.length, text).toBeLessThanOrEqual(48);
+    for (const text of Object.values(en.story.tales)) expect(text.length, text).toBeLessThanOrEqual(85);
+  });
+
   it('맞는 식과 답의 자리가 고르다', () => {
     const all = many(2, 1500);
     for (let spot = 0; spot < 4; spot++) {

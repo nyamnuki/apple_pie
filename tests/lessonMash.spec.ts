@@ -1,0 +1,26 @@
+import { test, expect } from '@playwright/test';
+import { collectProblems, goToRegion, makeSave, seed, startApp } from './helpers';
+import { mash } from './mash';
+import { LESSONS, lessonKey } from '../src/data/math/lessons';
+import { getRegion } from '../src/data/regions/regions';
+import { translate } from '../src/i18n/translate';
+
+// 수업에서 아이가 아무 단추나 마구 눌러도 오류가 없고, 누를 것이 없는 화면에 갇히지 않는지.
+// 수업을 마치면 보상 화면과 그다음 화면까지 이어서 누른다
+const ALL = LESSONS.map((l) => l.id);
+for (const lesson of LESSONS)
+  test(`마구 눌러 보기: ${lesson.id}`, async ({ page, context }) => {
+    await seed(context, { save: makeSave({ completedLessons: ALL.filter((id) => id !== lesson.id) }), locale: 'ko' }); // 처음 하는 수업처럼 여섯 단계 모두
+    await context.addInitScript(() => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true })));
+    const problems = collectProblems(page);
+    await page.goto('/');
+    await startApp(page);
+    await page.getByRole('button', { name: '놀이하기', exact: true }).click();
+    await goToRegion(page, new RegExp(`^${translate('ko', getRegion(lesson.region).nameKey)}`));
+    await page.getByRole('button', { name: translate('ko', lessonKey(lesson.id, 'title')) }).first().click();
+    const pressed = await mash(page, { presses: 400, ms: 14_000, leave: [translate('ko', 'a11y.goBack')] });
+    expect(pressed.stuck, '누를 단추가 없는 화면에 갇혔다').toBe(false);
+    expect(pressed.presses).toBeGreaterThan(5);
+    await expect(page.locator('main')).toBeVisible();
+    expect(problems).toEqual([]);
+  });
