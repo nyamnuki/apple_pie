@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KINDS, LEFT, MAX_STAGE, ROUNDS, SPAN, nextStage, orderOf, parseStage, roundValue, sizeRounds } from './sizes';
+import { KINDS, LEFT, MAX_STAGE, ROUNDS, SPAN, nextStage, orderOf, parseStage, roundValue, seesaws, sizeRounds } from './sizes';
 
 const seeded = (seed: number) => () => {
   seed = (seed * 1103515245 + 12345) % 2147483648;
@@ -7,7 +7,7 @@ const seeded = (seed: number) => () => {
 };
 
 describe('크기대로 차례차례', () => {
-  it('단계마다 네 가지를 모두 견주고, 셋의 크기는 늘 다르며 그림 칸 안에 들어간다', () => {
+  it('단계마다 다섯 가지를 모두 견주고, 셋의 크기는 늘 다르며 그림 칸 안에 들어간다', () => {
     for (let stage = 0; stage <= MAX_STAGE; stage++)
       for (let seed = 1; seed < 200; seed++) {
         const rounds = sizeRounds(stage, seeded(seed));
@@ -32,7 +32,26 @@ describe('크기대로 차례차례', () => {
         const best = top(r.items.map((i) => i.size));
         if (r.kind === 'length') expect(top(r.items.map((i) => i.x + i.size))).not.toBe(best);
         if (r.kind === 'height') expect(top(r.items.map((i) => i.y + i.size))).not.toBe(best);
+        if (r.kind === 'weight') expect(top(r.items.map((i) => i.x))).not.toBe(best);
       }
+  });
+
+  it('시소 두 개만 보고 셋의 차례를 알 수 있고, 무거운 쪽이 한쪽으로 몰리지 않는다', () => {
+    let left = 0;
+    let all = 0;
+    for (let seed = 1; seed < 200; seed++) {
+      const r = sizeRounds(2, seeded(seed)).find((x) => x.kind === 'weight')!;
+      const [heavy, middle, light] = orderOf(r);
+      const pairs = seesaws(r);
+      expect(pairs.map((p) => [...p].sort().join()).sort()).toEqual([[heavy, middle].sort().join(), [middle, light].sort().join()].sort());
+      expect(r.from).toBe('big');
+      for (const [a, b] of pairs) {
+        all++;
+        if (r.items[a].size > r.items[b].size) left++;
+      }
+    }
+    expect(left / all).toBeGreaterThan(0.3);
+    expect(left / all).toBeLessThan(0.7);
   });
 
   it('누르는 차례와 문제 번호', () => {
