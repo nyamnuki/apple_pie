@@ -103,12 +103,12 @@ function Inside({ color }: { color: Color }) {
   if (color === 'blue')
     return (
       <g fill="#2F6796" stroke="none">
-        <circle cx="20" cy="17" r="2.3" />
-        <circle cx="14.5" cy="25" r="2.3" />
-        <circle cx="25.5" cy="25" r="2.3" />
+        <circle cx="20" cy="16.5" r="2.1" />
+        <circle cx="16" cy="23.5" r="2.1" />
+        <circle cx="24" cy="23.5" r="2.1" />
       </g>
     );
-  return <path d="M15 21 H25 M13 27 H27" stroke="#4E6B35" strokeWidth="2.6" strokeLinecap="round" />;
+  return <path d="M16 19 H24 M15 24.5 H25" stroke="#4E6B35" strokeWidth="2.6" strokeLinecap="round" />;
 }
 // 도형 하나. 색을 안 주면 위쪽 표시(모양만), 모양을 안 주면 옆쪽 표시(색만)
 function PieceArt({ piece }: { piece: Partial<Piece> }) {
