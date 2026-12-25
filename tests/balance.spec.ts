@@ -99,6 +99,8 @@ for (const [width, height, stage, locale, big] of [
   [360, 640, 1, 'en', true],
   [412, 839, 2, 'ko', false],
   [740, 360, 2, 'ko', false],
+  [320, 640, 3, 'ko', false], // 세 수의 더하기
+  [360, 640, 3, 'en', true],
 ] as const)
   test(`화면 맞춤: 저울 맞추기 ${width}×${height} 단계 ${stage} ${locale}${big ? ' 큰 글씨' : ''}`, async ({ page, context }) => {
     await page.setViewportSize({ width, height });
