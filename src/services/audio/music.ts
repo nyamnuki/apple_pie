@@ -40,11 +40,13 @@ export function trackFor(screen: Screen, region: RegionId | null): TrackId | nul
     case 'coins':
     case 'frog':
     case 'setClock':
+    case 'duckWalk':
     case 'graph':
     case 'sizes':
     case 'blocks':
     case 'story':
     case 'cubes':
+    case 'solids':
     case 'wrapUp':
     case 'snack':
     case 'festival':

@@ -2,7 +2,7 @@ import type { BonusScreen } from '../../app/screens';
 import { assetUrl } from '../../data/assets/assetRegistry';
 
 // 덤 놀이의 작은 그림 (놀이 목록의 카드와 하루 마무리 화면이 함께 쓴다)
-const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes };
+const ART: Record<BonusScreen, () => JSX.Element> = { quick: QuickDots, starLine: StarOnLine, balance: LittleScale, numberBoard: LittleBoard, tenPairs: TenCards, evenPonds: TwoPonds, fillBaskets: AppleBasket, trace: DottedThree, dots: DotStar, cover: CoveredAcorns, coins: CoinPile, frog: FrogMouth, setClock: LittleClock, graph: Bars, sizes: Ribbons, blocks: Rods, story: TellingBubble, cubes: ThreeCubes, solids: ThreeSolids, duckWalk: DuckAndArrows };
 
 export default function BonusArt({ screen }: { screen: BonusScreen }) {
   const Art = ART[screen];
@@ -77,6 +77,33 @@ function ThreeCubes() {
       {cube(12, 9)}
       {cube(4, 23)}
       {cube(20, 23)}
+    </svg>
+  );
+}
+
+// 아기 오리 길 찾기 그림: 오리와 꺾인 화살표
+function DuckAndArrows() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">
+      <image href={assetUrl('items/duck.png')} x="1" y="1" width="18" height="18" />
+      <path d="M21 10 H31 V25" fill="none" stroke="#2B6796" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M24.5 23.5 H37.5 L31 31 Z" fill="#2B6796" stroke="#2B6796" strokeWidth="1.5" strokeLinejoin="round" />
+      <ellipse cx="13" cy="31" rx="10.5" ry="6.5" fill="#8FC1E8" stroke="#6B5444" strokeWidth="1.5" />
+      <path d="M7 31 q3 -3 6 0 t6 0" fill="none" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+// 데굴데굴 모양 그림: 상자 위의 공과 둥근기둥
+function ThreeSolids() {
+  return (
+    <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="#6B5444" strokeWidth="1.5" strokeLinejoin="round">
+      <circle cx="20" cy="10.5" r="7.5" fill="#E0796B" />
+      <path d="M4 23 L11.5 19 L19 23 L11.5 27 Z" fill="#F6C88B" />
+      <path d="M4 23 L11.5 27 V36 L4 32 Z" fill="#D98E4A" />
+      <path d="M19 23 L11.5 27 V36 L19 32 Z" fill="#B9743A" />
+      <path d="M23 23 V33 A6.5 2.6 0 0 0 36 33 V23 Z" fill="#8FC1E8" />
+      <ellipse cx="29.5" cy="23" rx="6.5" ry="2.6" fill="#CFE6F5" />
     </svg>
   );
 }

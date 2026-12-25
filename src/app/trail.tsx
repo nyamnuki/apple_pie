@@ -57,6 +57,8 @@ export type Area =
   | 'blocks'
   | 'story'
   | 'cubes'
+  | 'solids'
+  | 'duckWalk'
   | 'check'
   | 'decorate'
   | 'workshop'
@@ -95,13 +97,15 @@ export const AREA_TONE: Record<Area, string> = {
   dots: 'bg-sky',
   cover: 'bg-apricot',
   coins: 'bg-sun',
-  frog: 'bg-leaf',
+  frog: 'bg-sage',
   setClock: 'bg-lavender',
   graph: 'bg-sun',
   sizes: 'bg-coral',
   blocks: 'bg-sky',
   story: 'bg-lavender',
-  cubes: 'bg-leaf',
+  cubes: 'bg-sky',
+  solids: 'bg-sun',
+  duckWalk: 'bg-sky',
   check: 'bg-mist',
   decorate: 'bg-petal',
   workshop: 'bg-coral',
@@ -140,6 +144,8 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   blocks: (p) => <Puzzle {...p} />,
   story: (p) => <Puzzle {...p} />,
   cubes: (p) => <Puzzle {...p} />,
+  solids: (p) => <Puzzle {...p} />,
+  duckWalk: (p) => <Puzzle {...p} />,
   check: (p) => <Check {...p} />,
   decorate: (p) => <Sofa {...p} />,
   workshop: (p) => <Hammer {...p} />,
