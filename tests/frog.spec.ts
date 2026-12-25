@@ -35,6 +35,7 @@ test('여섯 번 비교하면 끝나고, 단계가 기억되며 게임 저장은
   await setup(context);
   const problems = collectProblems(page);
   await openFrog(page);
+  await page.locator('[data-example-start]').click(); // 처음 하는 아이에게는 푸는 모습부터
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>frog');
   await expect(page.locator('[data-frog-dots]')).toHaveCount(2); // 첫 단계는 처음부터 그림이 보인다
   const progress = async () => {
@@ -58,6 +59,10 @@ test('여섯 번 비교하면 끝나고, 단계가 기억되며 게임 저장은
   await page.getByRole('button', { name: en.quick.back }).click();
   await expect(page.locator('[data-hall="sunnyMeadow"]')).toBeVisible();
   await expect(page.locator('[data-frog-open] [data-bonus-played]')).toBeVisible();
+  // 한 번 끝까지 했으면 보기 없이 바로 시작한다
+  await page.locator('[data-frog-open] button').first().click();
+  await expect(page.locator('[data-frog-board]')).toBeVisible();
+  await expect(page.locator('[data-example]')).toHaveCount(0);
   expect(problems).toEqual([]);
 });
 

@@ -44,6 +44,7 @@ test('다섯 번 알아내면 끝나고, 단계가 기억되며 게임 저장은
   await setup(context);
   const problems = collectProblems(page);
   await openCover(page);
+  await page.locator('[data-example-start]').click(); // 처음 하는 아이에게는 푸는 모습부터
   await expect(page.locator('[data-trail]:visible')).toHaveAttribute('data-trail', 'title>room>map>village>cover');
   const progress = async () => {
     const g = (await readSave(page)).game;
@@ -67,6 +68,10 @@ test('다섯 번 알아내면 끝나고, 단계가 기억되며 게임 저장은
   await page.getByRole('button', { name: en.quick.back }).click();
   await expect(page.locator('[data-hall="moonlightForest"]')).toBeVisible();
   await expect(page.locator('[data-cover-open] [data-bonus-played]')).toBeVisible();
+  // 한 번 끝까지 했으면 보기 없이 바로 시작한다
+  await page.locator('[data-cover-open] button').first().click();
+  await expect(page.locator('[data-cover-board]')).toBeVisible();
+  await expect(page.locator('[data-example]')).toHaveCount(0);
   expect(problems).toEqual([]);
 });
 

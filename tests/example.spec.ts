@@ -1,0 +1,50 @@
+import { test, expect, type Page } from '@playwright/test';
+import { startApp, seed, makeSave, goToRegion } from './helpers';
+import { ko } from '../src/i18n/locales/ko';
+
+// 처음 해 보는 덤 놀이의 보기: 글을 못 읽어도 알 수 있게 푸는 모습을 먼저 보여 준다
+const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1'];
+const GAMES = [
+  { id: 'cover', region: /^달빛 숲/, end: '[data-example] [data-cover-bond="5=3+2"]' },
+  { id: 'coins', region: /^수정 동굴/, end: '[data-example] [data-coin]:nth-of-type(3)' },
+  { id: 'frog', region: /^햇살 들판/, end: '[data-example] [data-frog-mouth="="]' },
+] as const;
+
+async function open(page: Page, game: (typeof GAMES)[number], textSize = 'normal') {
+  await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+  await page.context().addInitScript((size) => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: size })), textSize);
+  await page.goto('/');
+  await startApp(page);
+  await page.getByRole('button', { name: '놀이하기' }).click();
+  await goToRegion(page, game.region);
+  await page.locator(`[data-${game.id}-open] button`).first().click();
+  await expect(page.locator('[data-example]')).toBeVisible();
+}
+
+for (const game of GAMES) {
+  test(`${game.id}: 보기가 끝까지 나오고, 누르면 놀이가 시작된다`, async ({ page }, info) => {
+    await open(page, game);
+    await expect(page.locator(game.end).first()).toBeVisible({ timeout: 12_000 });
+    await page.screenshot({ path: info.outputPath(`example-${game.id}.png`) });
+    await page.getByRole('button', { name: ko.quick.try }).click();
+    await expect(page.locator(`[data-${game.id}-progress="1"]`)).toBeVisible();
+    await expect(page.locator('[data-example]')).toHaveCount(0);
+  });
+
+  for (const [width, height, size] of [
+    [375, 553, 'normal'],
+    [667, 331, 'normal'],
+    [320, 640, 'xlarge'],
+  ] as const)
+    test(`${game.id}: 보기 화면이 맞는다 ${width}x${height} ${size}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await open(page, game, size);
+      const start = (await page.locator('[data-example-start]').boundingBox())!;
+      expect(start.y + start.height).toBeLessThanOrEqual(height + 1);
+      expect(start.height).toBeGreaterThanOrEqual(48);
+      const field = (await page.locator('[data-example]').boundingBox())!;
+      expect(field.height).toBeGreaterThan(70);
+      expect(field.y + field.height).toBeLessThanOrEqual(height + 1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    });
+}

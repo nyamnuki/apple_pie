@@ -10,7 +10,9 @@ import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { withMissed } from '../bonus/missed';
-import { MAX_COINS, ROUNDS, coinRounds, fewest, judge, kindsOf, nextStage, readStage, sumOf, writeStage, type CoinRound, type Verdict } from './coins';
+import { playedAt } from '../bonus/bonus';
+import Example, { useScenes } from '../bonus/Example';
+import { COINS_KEY, MAX_COINS, ROUNDS, coinRounds, fewest, judge, kindsOf, nextStage, readStage, sumOf, writeStage, type CoinRound, type Verdict } from './coins';
 
 // 동전으로 딱 맞게 (coins.ts). 수정 동굴 놀이 목록 아래에서 연다.
 // 안내 문장은 글로만 보이고, 소리는 이미 녹음된 말('맞아요!')만 쓴다.
@@ -20,6 +22,7 @@ const CAVE = 'bg-gradient-to-b from-coral/45 via-cream to-wheat';
 export default function CoinsScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber: num } = useI18n();
   const [stage, setStage] = useState(readStage);
+  const [example, setExample] = useState(() => !playedAt(COINS_KEY)); // 처음 하는 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<CoinRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
   const back = useRef<CoinRound[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
@@ -41,6 +44,8 @@ export default function CoinsScreen({ onBack }: { onBack: () => void }) {
     noteBonus('coins');
     setResult({ up: next > stage, next });
   };
+
+  if (example) return <CoinsExample onBack={onBack} onStart={() => setExample(false)} />;
 
   if (result) {
     return (
@@ -82,6 +87,28 @@ export default function CoinsScreen({ onBack }: { onBack: () => void }) {
   }
 
   return <Purse key={`${game}-${index}`} round={rounds[index]} stage={stage} index={index} onBack={onBack} onNext={finishRound} />;
+}
+
+// 보기: 30원에 10원을 하나씩 넣어 딱 맞춘다
+const PUT_TIMES = [1000, 1000, 1000, 2600];
+function CoinsExample({ onBack, onStart }: { onBack: () => void; onStart: () => void }) {
+  const { t, formatNumber: num } = useI18n();
+  const put = useScenes(PUT_TIMES);
+  const coins = Array<number>(put).fill(10);
+  return (
+    <Example title={t('coins.title')} text={t('coins.example')} label={t('coins.example')} background={CAVE} onBack={onBack} onStart={onStart}>
+      <div aria-hidden="true" className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 text-[min(1.5rem,6vw)] font-bold leading-tight">
+        <p className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-sun px-3 py-1">
+          <AssetIcon path={MATH_ITEMS.cookie.assetPath} emoji={MATH_ITEMS.cookie.emoji} size={30} />
+          {t('coins.won', { n: num(30) })}
+        </p>
+        <p>{t('coins.now', { sum: t('coins.won', { n: num(sumOf(coins)) }) })}</p>
+      </div>
+      <div className="flex min-h-0 w-full flex-1 items-center justify-center">
+        <Tray coins={coins} />
+      </div>
+    </Example>
+  );
 }
 
 function Purse({ round, stage, index, onBack, onNext }: { round: CoinRound; stage: number; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {

@@ -10,7 +10,9 @@ import { countWord } from '../../services/speech/speech';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { withMissed } from '../bonus/missed';
-import { ROUNDS, answerOf, coverRounds, nextStage, readStage, writeStage, type CoverRound } from './cover';
+import { playedAt } from '../bonus/bonus';
+import Example, { useScenes } from '../bonus/Example';
+import { COVER_KEY, ROUNDS, answerOf, coverRounds, nextStage, readStage, writeStage, type CoverRound } from './cover';
 
 // 바구니 속 도토리 (cover.ts). 달빛 숲 놀이 목록 아래에서 연다.
 // 안내 문장은 글로만 보이고, 소리는 이미 녹음된 말(수 이름, '맞아요!')만 쓴다.
@@ -20,6 +22,7 @@ const WOODS = 'bg-gradient-to-b from-apricot/45 via-cream to-wheat';
 export default function CoverScreen({ onBack }: { onBack: () => void }) {
   const { t } = useI18n();
   const [stage, setStage] = useState(readStage);
+  const [example, setExample] = useState(() => !playedAt(COVER_KEY)); // 처음 하는 아이에게는 푸는 모습부터
   const [game, setGame] = useState(0); // '한 번 더' 를 누를 때마다 새 5판
   const missed = useRef<CoverRound[]>([]); // 이번 5판에서 한 번에 못 맞힌 문제
   const back = useRef<CoverRound[]>([]); // 새 5판에 다시 낼 문제 (missed.ts)
@@ -41,6 +44,8 @@ export default function CoverScreen({ onBack }: { onBack: () => void }) {
     noteBonus('cover');
     setResult({ up: next > stage, next });
   };
+
+  if (example) return <CoverExample onBack={onBack} onStart={() => setExample(false)} />;
 
   if (result) {
     return (
@@ -83,6 +88,19 @@ export default function CoverScreen({ onBack }: { onBack: () => void }) {
   }
 
   return <Covered key={`${game}-${index}`} round={rounds[index]} index={index} onBack={onBack} onNext={finishRound} />;
+}
+
+// 보기: 도토리 다섯 개, 두 개를 바구니에, 빈칸, 바구니에서 나온 두 개
+const FIVE: CoverRound = { total: 5, shown: 3, choices: [] };
+const COVER_TIMES = [1500, 1600, 2000, 2600];
+function CoverExample({ onBack, onStart }: { onBack: () => void; onStart: () => void }) {
+  const { t } = useI18n();
+  const scene = useScenes(COVER_TIMES);
+  return (
+    <Example title={t('cover.title')} text={t('cover.example')} label={t('cover.example')} background={WOODS} onBack={onBack} onStart={onStart}>
+      <Scene round={FIVE} covered={scene > 0} slots={scene === 2} done={scene === 3} />
+    </Example>
+  );
 }
 
 function Covered({ round, index, onBack, onNext }: { round: CoverRound; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
