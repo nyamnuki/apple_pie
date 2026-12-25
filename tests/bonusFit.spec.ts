@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { startApp, seed, makeSave, goToRegion } from './helpers';
 import { translate } from '../src/i18n/translate';
 
-// 보너스 놀이 열여덟 개가 편의 설정(아주 큰 글씨·왼손 모드)에서도 수업 화면과 같게 맞는지
+// 보너스 놀이 열아홉 개가 편의 설정(아주 큰 글씨·왼손 모드)에서도 수업 화면과 같게 맞는지
 const OPEN = ['counting1', 'comparing1', 'patterns1', 'shapes1', 'skipCount1', 'tens1', 'numberLine1', 'evenOdd1', 'clock1', 'clock2', 'share1', 'double1'];
 const GAMES = [
   { id: 'quick', region: 'acornVillage', open: '[data-quick-open]', key: 'mathTown.quickLook', stage: 2, field: '[data-quick-phase]' },
@@ -21,6 +21,7 @@ const GAMES = [
   { id: 'graph', region: 'appleOrchard', open: '[data-graph-open]', key: 'mathTown.graph', stage: 2, field: '[data-graph-board]' },
   { id: 'sizes', region: 'moonlightForest', open: '[data-sizes-open]', key: 'mathTown.sizes', stage: 2, field: '[data-sizes-board]' },
   { id: 'cubes', region: 'sunnyMeadow', open: '[data-cubes-open]', key: 'mathTown.cubes', stage: 2, field: '[data-cubes-board]' },
+  { id: 'solids', region: 'acornVillage', open: '[data-solids-open]', key: 'mathTown.solids', stage: 1, field: '[data-solids-board]' },
   { id: 'story', region: 'windyHill', open: '[data-story-open]', key: 'mathTown.story', stage: 0, field: '[data-story-board]' },
   { id: 'blocks', region: 'crystalCave', open: '[data-blocks-open]', key: 'mathTown.blocks', stage: 0, field: '[data-blocks-board]' },
 ] as const;
