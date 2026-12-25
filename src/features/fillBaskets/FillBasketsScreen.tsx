@@ -11,6 +11,7 @@ import { assetUrl } from '../../data/assets/assetRegistry';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
+import { noteBonusScore } from '../bonus/score';
 import { withMissed } from '../bonus/missed';
 import { MAX_COUNT, ROUNDS, basketRounds, judge, nextStage, readStage, startPacked, sumText, writeStage, type BasketRound, type Packed, type Verdict } from './fillBaskets';
 
@@ -41,6 +42,7 @@ export default function FillBasketsScreen({ onBack }: { onBack: () => void }) {
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
     noteBonus('fillBaskets');
+    noteBonusScore('fillBaskets', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });
   };
 

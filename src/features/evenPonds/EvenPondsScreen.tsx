@@ -8,6 +8,7 @@ import { assetUrl } from '../../data/assets/assetRegistry';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
+import { noteBonusScore } from '../bonus/score';
 import { withMissed } from '../bonus/missed';
 import { ROUNDS, STAGES, evened, isEven, moveDuck, nextStage, pondRounds, readStage, writeStage, type PondRound } from './evenPonds';
 
@@ -38,6 +39,7 @@ export default function EvenPondsScreen({ onBack }: { onBack: () => void }) {
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
     noteBonus('evenPonds');
+    noteBonusScore('evenPonds', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });
   };
 

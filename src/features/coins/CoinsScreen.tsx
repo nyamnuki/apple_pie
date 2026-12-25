@@ -9,6 +9,7 @@ import { MATH_ITEMS } from '../../data/math/items';
 import { useSound } from '../../services/audio/SoundProvider';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
+import { noteBonusScore } from '../bonus/score';
 import { withMissed } from '../bonus/missed';
 import { playedAt } from '../bonus/bonus';
 import Example, { useScenes } from '../bonus/Example';
@@ -42,6 +43,7 @@ export default function CoinsScreen({ onBack }: { onBack: () => void }) {
     const next = nextStage(stage, firstTries.current);
     writeStage(next);
     noteBonus('coins');
+    noteBonusScore('coins', firstTries.current, ROUNDS);
     setResult({ up: next > stage, next });
   };
 
