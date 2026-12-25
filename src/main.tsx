@@ -9,6 +9,7 @@ import ScreenAwake from './app/ScreenAwake';
 import ErrorBoundary from './app/ErrorBoundary';
 import { SoundProvider } from './services/audio/SoundProvider';
 import { loadGame } from './services/storage/gameSave';
+import { needsRescue, rescue } from './services/storage/safeCopy';
 import './styles/index.css';
 import WatercolorDefs from './components/art/WatercolorDefs';
 import ArtGallery from './features/dev/ArtGallery';
@@ -31,24 +32,29 @@ watchStaleChunks();
 watchTaps();
 
 // 시작할 때 저장본을 한 번 불러온다 (없거나 망가졌으면 처음 상태)
-const save = loadGame();
+function start() {
+  const save = loadGame();
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    {/* 모든 그림이 같이 쓰는 수채화 효과 */}
-    <WatercolorDefs />
-    <I18nProvider>
-      <SoundProvider>
-        <ErrorBoundary>
-          <GameProvider initial={save.game}>
-            <RoomProvider initial={save.room}>
-              <SaveManager />
-              <ScreenAwake />
-              {location.hash === '#gallery' ? <ArtGallery /> : <App loadStatus={save.status} />}
-            </RoomProvider>
-          </GameProvider>
-        </ErrorBoundary>
-      </SoundProvider>
-    </I18nProvider>
-  </React.StrictMode>,
-);
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      {/* 모든 그림이 같이 쓰는 수채화 효과 */}
+      <WatercolorDefs />
+      <I18nProvider>
+        <SoundProvider>
+          <ErrorBoundary>
+            <GameProvider initial={save.game}>
+              <RoomProvider initial={save.room}>
+                <SaveManager />
+                <ScreenAwake />
+                {location.hash === '#gallery' ? <ArtGallery /> : <App loadStatus={save.status} />}
+              </RoomProvider>
+            </GameProvider>
+          </ErrorBoundary>
+        </SoundProvider>
+      </I18nProvider>
+    </React.StrictMode>,
+  );
+}
+// 게임 저장이 비었거나 망가졌으면 기기 안의 두 번째 사본부터 찾아본다 (safeCopy.ts). 보통 때는 기다리지 않고 바로 연다
+if (needsRescue()) void rescue().finally(start);
+else start();

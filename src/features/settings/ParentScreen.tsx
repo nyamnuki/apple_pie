@@ -13,6 +13,7 @@ import InstallSection from './InstallSection';
 import WeekChart from './WeekChart';
 import WeekGlance from './WeekGlance';
 import { clearPlayTime } from './playTime';
+import { dropCopy } from '../../services/storage/safeCopy';
 import { bonusesIn, clearBonus, stageAt } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
 import { clearBonusLast } from '../bonus/again';
@@ -42,6 +43,7 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const eraseAll = () => {
     dispatch({ type: 'reset' });
     roomDispatch({ type: 'reset' });
+    void dropCopy();
     clearPlayTime();
     clearBonus();
     clearBonusDays();

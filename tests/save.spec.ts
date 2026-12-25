@@ -87,3 +87,52 @@ test('저장이 막힌 브라우저에서도 앱은 동작하고 안내한다', 
   await page.getByRole('button', { name: 'Leaf Bed in your room' }).click();
   await expect(page.getByRole('button', { name: 'Move' })).toBeVisible();
 });
+
+// 기기 안의 두 번째 사본 (services/storage/safeCopy.ts)
+const copy = (page: import('@playwright/test').Page) =>
+  page.evaluate(
+    () =>
+      new Promise<Record<string, string> | null>((done, fail) => {
+        const req = indexedDB.open('mathTown', 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('copy');
+        req.onerror = () => fail(req.error);
+        req.onsuccess = () => {
+          const get = req.result.transaction('copy').objectStore('copy').get('latest');
+          get.onsuccess = () => {
+            req.result.close();
+            done((get.result as Record<string, string> | undefined) ?? null);
+          };
+          get.onerror = () => fail(get.error);
+        };
+      }),
+  );
+
+test('게임 저장이 사라져도 기기 안의 사본에서 되살리고, 남아 있는 칸은 건드리지 않는다', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: ['counting1', 'comparing1'], resources: { acorns: 7 } }), locale: 'ko' });
+  await context.addInitScript(() => {
+    if (!sessionStorage.getItem('__first')) {
+      sessionStorage.setItem('__first', '1');
+      localStorage.setItem('mathTown.quickLook', JSON.stringify({ stage: 2 }));
+      localStorage.setItem('mathTown.balance', JSON.stringify({ stage: 1 }));
+      return;
+    }
+    // 다시 열 때: 게임 저장과 한 놀이의 단계가 사라졌고, 다른 놀이의 단계는 남아 있다
+    localStorage.removeItem('mathTown.save');
+    localStorage.removeItem('mathTown.quickLook');
+    localStorage.setItem('mathTown.balance', JSON.stringify({ stage: 0 }));
+  });
+  await page.goto('/');
+  await expect.poll(async () => Object.keys((await copy(page)) ?? {})).toContain('mathTown.quickLook');
+  await page.reload();
+  await startApp(page);
+  await expect.poll(async () => (await readSave(page))?.game.completedLessons).toEqual(['counting1', 'comparing1']);
+  expect(await page.evaluate(() => [localStorage.getItem('mathTown.quickLook'), localStorage.getItem('mathTown.balance')])).toEqual(['{"stage":2}', '{"stage":0}']);
+});
+
+test('아직 끝낸 놀이가 없으면 사본을 두지 않고, 처음 여는 앱도 그대로 열린다', async ({ page, context }) => {
+  await seed(context, { locale: 'ko' });
+  await page.goto('/');
+  await startApp(page);
+  await page.waitForTimeout(2500);
+  expect(await copy(page)).toBeNull();
+});
