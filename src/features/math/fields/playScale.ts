@@ -52,7 +52,7 @@ export function scaleCap(pieces: number): number {
 }
 
 // 낮은 놀이판 (주소창이 있는 아이폰 사파리처럼 짧은 세로 화면): 눌러야 할 물건이 판 아래로 숨지 않게 장면을 조인다
-const TIGHT_H = 300;
+const TIGHT_H = 330; // 390×664 에서 높이가 300 안팎이다: 물건이 많은 비교하기가 조이지 않으면 몇 px 넘친다
 export const isTight = (boardW: number, boardH: number) => boardH > 0 && boardH < TIGHT_H && boardW < 500;
 
 export function boardScale(boardW: number, boardH: number, pieces = 0): number {
