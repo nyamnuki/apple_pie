@@ -235,6 +235,7 @@ test('진행 상황 지키기: 놀이를 끝낸 적이 있으면 조용히 요�
     const w = window as unknown as { __persistCalls: number };
     w.__persistCalls = 0;
     let kept = false;
+    Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }); // 아이폰은 다른 안내가 나온다 (아래 테스트)
     Object.defineProperty(navigator, 'storage', {
       configurable: true,
       value: { persisted: async () => kept, persist: async () => { w.__persistCalls++; kept = w.__persistCalls > 1; return kept; } },
@@ -250,6 +251,44 @@ test('진행 상황 지키기: 놀이를 끝낸 적이 있으면 조용히 요�
   await expect(page.locator('[data-persisted="false"]')).toContainText('This browser may delete the progress');
   await page.getByRole('button', { name: 'Ask the browser to keep it' }).click();
   await expect(page.locator('[data-persisted="true"]')).toContainText('This browser keeps the progress safe on this device.');
+});
+
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+
+test('아이폰 사파리: 기록이 지워질 수 있다고 알리고, 홈 화면으로 옮기는 단계를 보여 준다', async ({ page, context }) => {
+  await context.addInitScript((ua) => Object.defineProperty(navigator, 'userAgent', { value: ua }), IPHONE);
+  await seed(context, { save: makeSave({ completedLessons: ['counting1'] }) });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.getByRole('button', { name: 'For grown-ups' }).click();
+  await answer(page, true, 'Check answer');
+  await answer(page, true, 'Check answer');
+  await expect(page.locator('[data-safari-tab]')).toContainText('has not been opened for a week');
+  await expect(page.locator('[data-persisted]')).toHaveCount(0);
+  const section = page.getByRole('region', { name: 'Add to the home screen' });
+  await expect(section).toContainText('starts from the beginning');
+  await expect(section.getByRole('listitem')).toHaveCount(4);
+  await expect(section.getByRole('listitem').first()).toContainText('Save to a file');
+  await expect(section.getByRole('listitem').last()).toContainText('Restore from a file');
+  // 다른 기기의 안내는 그대로
+  await section.getByRole('radio', { name: 'Android' }).click();
+  await expect(section.getByRole('listitem')).toHaveCount(3);
+  await expect(section).not.toContainText('starts from the beginning');
+});
+
+test('아이폰 홈 화면 앱: 기록이 비어 있으면 사파리에서 옮기는 방법을 알려 준다', async ({ page, context }) => {
+  await context.addInitScript((ua) => {
+    Object.defineProperty(navigator, 'userAgent', { value: ua });
+    Object.defineProperty(navigator, 'standalone', { value: true });
+  }, IPHONE);
+  await seed(context, { save: makeSave() });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.getByRole('button', { name: 'For grown-ups' }).click();
+  await answer(page, true, 'Check answer');
+  await answer(page, true, 'Check answer');
+  await expect(page.getByRole('region', { name: 'Add to the home screen' })).toContainText('does not come along by itself');
+  await expect(page.locator('[data-safari-tab]')).toHaveCount(0);
 });
 
 test('수의 크기 제안: 최근에 거의 다 한 번에 맞히면 어려움을 권하고, 고르면 사라진다', async ({ page, context }) => {

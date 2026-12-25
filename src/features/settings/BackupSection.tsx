@@ -14,6 +14,7 @@ import { isPersisted, requestPersist } from '../../services/storage/persist';
 import type { GameState } from '../../app/gameState';
 import type { RoomLayout } from '../../types/furniture';
 import { clearBonusScores } from '../bonus/score';
+import { guessDevice, isStandalone } from './InstallSection';
 
 type Step = { kind: 'idle' } | { kind: 'saved' } | { kind: 'bad' } | { kind: 'confirm'; data: { game: GameState; room: RoomLayout }; bonus: BonusStages | null } | { kind: 'restored' };
 
@@ -26,6 +27,8 @@ export default function BackupSection({ className }: { className: string }) {
   const [step, setStep] = useState<Step>({ kind: 'idle' });
   const input = useRef<HTMLInputElement>(null);
   const [kept, setKept] = useState<boolean | null>(null); // 브라우저가 지우지 않게 지키는 중인지 (모르면 null)
+  // 아이폰의 사파리 화면(홈 화면 앱이 아닐 때)은 요청과 상관없이 일주일 동안 쓰지 않은 사이트의 기록을 지울 수 있다
+  const safariTab = guessDevice(navigator.userAgent, navigator.maxTouchPoints) === 'ios' && !isStandalone();
   useEffect(() => {
     void isPersisted().then(setKept);
   }, []);
@@ -67,7 +70,11 @@ export default function BackupSection({ className }: { className: string }) {
       </h2>
       <p className="mb-3 text-lg">{t('parent.backupBody')}</p>
       {/* 이 기기에서 지켜지고 있는지: 아니면 어른이 직접 요청할 수 있다 (파이어폭스는 이때 허락을 묻는다) */}
-      {kept !== null && (
+      {safariTab ? (
+        <p className="mb-3 rounded-2xl bg-cream/80 px-4 py-3 text-base font-semibold" data-safari-tab>
+          {t('parent.iosMayDelete')}
+        </p>
+      ) : kept !== null && (
         <div className="mb-3 flex flex-col gap-2 rounded-2xl bg-cream/80 px-4 py-3" data-persisted={kept}>
           <p className="text-base">{t(kept ? 'parent.keptSafe' : 'parent.notKept')}</p>
           {!kept && (
