@@ -37,7 +37,8 @@ const tryReducer = (s: Try, a: LessonAction): Try => answerReducer(s, a);
 export default function DailyScreen({ onBack }: { onBack: () => void }) {
   const { t, tKey, formatNumber } = useI18n();
   const { game, dispatch } = useGame();
-  const { play, mathLevel } = useSound();
+  const { play, mathLevel, textSize } = useSound();
+  const big = textSize === 'xlarge'; // 아주 큰 글씨: 다 푼 뒤 돌아가는 단추가 화면 밖으로 밀리지 않게 덜어 낸다
   const [today] = useState(() => new Date());
   const key = dateKey(today);
   const lesson = useMemo(() => {
@@ -101,7 +102,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
       {/* 높이가 낮은 가로 화면: 장면을 왼쪽, 답 버튼을 오른쪽에 두어 답이 화면 아래로 숨지 않게 */}
       <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-2 play-split">
         <div className="flex items-center justify-between gap-2 [grid-area:from]">
-          <p className="min-w-0 text-lg font-semibold text-wood [@media(max-height:500px)]:text-base">{t('daily.from', { lesson: t(lessonKey(lesson.id, 'title')) })}</p>
+          <p className={`min-w-0 ${big ? 'truncate' : ''} text-lg font-semibold text-wood [@media(max-height:500px)]:text-base`}>{t('daily.from', { lesson: t(lessonKey(lesson.id, 'title')) })}</p>
           {canHint(attempt) && <HintButton onHint={() => act({ type: 'hint', handsOn: lesson.apply.kind !== 'chain' })} />}
         </div>
         <div className="[grid-area:guide]">
@@ -119,8 +120,8 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
         <div className="min-w-0 [grid-area:controls]">
         {solved ? (
           <div className="flex flex-col items-center gap-3 [@media(max-height:400px)]:gap-1.5 [@media(min-height:501px)_and_(max-height:700px)]:gap-1.5">
-            {/* 오늘의 도장. 낮은 세로 화면(주소창이 있는 아이폰 사파리)에서는 돌아가는 단추가 화면 밖으로 밀리지 않게 낮춘다. 낮은 가로 화면에서는 더 낮추고, 다음 선물 안내는 뺀다 */}
-            <div role="status" className={`flex animate-pop items-center gap-3 rounded-3xl bg-apricot/70 px-5 py-3 [@media(max-height:400px)]:py-1 [@media(min-height:501px)_and_(max-height:700px)]:py-1.5 ${justSolved && goldenForStamp(game.dailyDone.length) ? '[@media(max-height:400px)]:hidden' : ''}`}>
+            {/* 오늘의 도장. 낮은 세로 화면(주소창이 있는 아이폰 사파리)에서는 돌아가는 단추가 화면 밖으로 밀리지 않게 낮춘다. 낮은 가로 화면에서는 더 낮추고, 다음 선물 안내는 뺀다. 황금 도토리를 받는 날에는 가장 낮은 세로 화면(SE)에서도 도장 줄을 뺀다 (글이 긴 영어). 아주 큰 글씨는 낮은 세로 화면에서도 뺀다 */}
+            <div role="status" className={`flex animate-pop items-center gap-3 rounded-3xl bg-apricot/70 px-5 py-3 [@media(max-height:400px)]:py-1 [@media(min-height:501px)_and_(max-height:700px)]:py-1.5 ${justSolved && goldenForStamp(game.dailyDone.length) ? `[@media(max-height:400px)]:hidden [@media(min-height:501px)_and_(max-height:600px)]:hidden ${big ? '[@media(min-height:501px)_and_(max-height:700px)]:hidden' : ''}` : ''}`}>
               <span className="flex h-14 w-14 rotate-[-8deg] items-center justify-center rounded-full border-4 border-wood text-wood [@media(max-height:400px)]:h-9 [@media(max-height:400px)]:w-9 [@media(min-height:501px)_and_(max-height:700px)]:h-10 [@media(min-height:501px)_and_(max-height:700px)]:w-10">
                 <Check size={30} strokeWidth={3} aria-hidden />
               </span>
@@ -131,10 +132,10 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
             {justSolved && goldenForStamp(game.dailyDone.length) ? (
               <div role="status" className="flex animate-rise items-center gap-3 text-xl font-bold" style={{ animationDelay: '300ms' }}>
                 {t('daily.golden')}
-                <ResourceChip id="goldenAcorn" amount={1} prefix="+" size="lg" withName />
+                <ResourceChip id="goldenAcorn" amount={1} prefix="+" size="lg" withName={!big} />
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-2 [@media(max-height:400px)]:hidden [@media(min-height:501px)_and_(max-height:700px)]:gap-1">
+              <div className={`flex flex-col items-center gap-2 [@media(max-height:400px)]:hidden ${big ? '[@media(min-height:501px)_and_(max-height:700px)]:hidden' : '[@media(min-height:501px)_and_(max-height:700px)]:gap-1'}`}>
                 <p className="text-center text-lg font-semibold [@media(min-height:501px)_and_(max-height:700px)]:text-base">{t('daily.nextGolden', { n: formatNumber(STAMPS_PER_GOLDEN - (game.dailyDone.length % STAMPS_PER_GOLDEN)) })}</p>
                 <StampCard filled={game.dailyDone.length % STAMPS_PER_GOLDEN} />
               </div>

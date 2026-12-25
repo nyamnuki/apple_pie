@@ -18,7 +18,10 @@ for (const way of WAYS)
       test.setTimeout(170_000);
       const words = way.locale === 'en' ? en : ko;
       if (info.project.name !== 'iphone') await page.setViewportSize(way.size);
-      await seed(context, { save: makeSave({ completedLessons: ALL }), locale: way.locale });
+      const save = makeSave({ completedLessons: ALL });
+      // 놀이 하나 걸러 하나는 황금 도토리를 받는 날로 (다 푼 뒤의 화면이 다르다)
+      const dailyDone = LESSONS.indexOf(lesson) % 2 ? ['2026-10-20', '2026-10-21'] : [];
+      await seed(context, { save: { ...save, game: { ...save.game, dailyDone } }, locale: way.locale });
       await context.addInitScript(
         ([settings, lessonId]) => {
           const d = new Date();
@@ -26,7 +29,7 @@ for (const way of WAYS)
           localStorage.setItem('mathTown.settings', JSON.stringify(settings));
           localStorage.setItem('mathTown.dailyPick', JSON.stringify({ date, lessonId }));
         },
-        [QUIET, lesson.id] as const,
+        [{ ...QUIET, textSize: way.text }, lesson.id] as const,
       );
       const problems = collectProblems(page);
       await page.goto('/');

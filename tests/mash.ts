@@ -1,11 +1,12 @@
 import type { Page } from '@playwright/test';
 
 // 마구 눌러 볼 화면들. 아이폰 쪽(WebKit)은 첫째만 제 크기(390×664)로 본다.
-//  - 낮은 세로: 주소창이 있는 아이폰 SE, 옆으로: 옆으로 돌린 아이폰 SE, 영어: 글이 더 길다
+//  - 낮은 세로: 주소창이 있는 아이폰 SE, 옆으로: 옆으로 돌린 아이폰 SE, 영어: 글이 더 길다, 큰 글씨: 설정의 '아주 큰 글씨'를 보통 아이폰에서
 export const WAYS = [
-  { name: '', locale: 'ko', size: { width: 375, height: 553 } },
-  { name: ' (옆으로)', locale: 'ko', size: { width: 667, height: 331 } },
-  { name: ' (영어)', locale: 'en', size: { width: 375, height: 553 } },
+  { name: '', locale: 'ko', text: 'normal', size: { width: 375, height: 553 } },
+  { name: ' (옆으로)', locale: 'ko', text: 'normal', size: { width: 667, height: 331 } },
+  { name: ' (영어)', locale: 'en', text: 'normal', size: { width: 375, height: 553 } },
+  { name: ' (큰 글씨)', locale: 'ko', text: 'xlarge', size: { width: 390, height: 664 } },
 ] as const;
 
 // 보이는 단추를 마구 누른다. 늘 같은 순서로 (실패하면 다시 해 볼 수 있게).

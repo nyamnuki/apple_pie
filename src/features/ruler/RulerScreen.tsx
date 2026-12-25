@@ -9,6 +9,7 @@ import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
+import { isNewAsk } from '../bonus/newAsk';
 import Example, { useScenes } from '../bonus/Example';
 import { LAST, ROUNDS, RULER_KEY, answer, hopsFrom, nextStage, readStage, roundValue, rulerRounds, writeStage, type RulerRound, type Thing } from './ruler';
 
@@ -84,7 +85,7 @@ export default function RulerScreen({ onBack }: { onBack: () => void }) {
     );
   }
 
-  return <Reading key={`${game}-${index}`} round={rounds[index]} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
+  return <Reading key={`${game}-${index}`} round={rounds[index]} fresh={isNewAsk(rounds, index, (r) => r.other > 0 ? 'more' : r.start > 0)} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
 }
 
 // 자와 물건. 눈금 한 칸(1cm)은 그림에서 24, 0은 x=16
@@ -183,7 +184,7 @@ function RulerExample({ onBack, onStart }: { onBack: () => void; onStart: () => 
   );
 }
 
-function Reading({ round, index, total, onBack, onNext }: { round: RulerRound; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
+function Reading({ round, fresh, index, total, onBack, onNext }: { round: RulerRound; fresh: boolean; index: number; total: string; onBack: () => void; onNext: (firstTry: boolean) => void }) {
   const { t, formatNumber: num } = useI18n();
   const { play } = useSound();
   const [wrong, setWrong] = useState<number[]>([]);
@@ -224,7 +225,7 @@ function Reading({ round, index, total, onBack, onNext }: { round: RulerRound; i
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble dense waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble dense waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section data-ruler-board={JSON.stringify(round)} data-ruler-state={done ?? 'open'} className="flex min-h-[150px] flex-1 items-center justify-center overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div className={`h-full max-h-[260px] w-full max-w-[620px] ${done === 'found' ? 'animate-hop' : ''}`}>

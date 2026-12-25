@@ -10,6 +10,11 @@ import { useGame } from '../../app/GameProvider';
 import { newCraftableCount, roomTip, unplacedCount } from './roomTip';
 import { freshBonusRegions } from '../bonus/bonus';
 import { readBonusDays } from '../bonus/bonusDays';
+import { roomBonus } from '../bonus/nextBonus';
+import BonusArt from '../bonus/BonusArt';
+import { getLesson } from '../../data/math/lessons';
+import type { BonusScreen } from '../../app/screens';
+import type { RegionId } from '../../types/resources';
 import { roomQuiz, type RoomQuiz } from './roomQuiz';
 import { saveRoomPhoto } from '../photo/roomPhoto';
 import ChoiceButtons from '../math/components/ChoiceButtons';
@@ -19,6 +24,7 @@ import { petsFor } from '../pets/pets';
 import { useI18n } from '../../i18n';
 import TodayButton from '../math/TodayButton';
 import SpeakButton from '../../components/SpeakButton';
+import { clipUrl } from '../../services/speech/clips';
 import type { TodayPick } from '../math/todayPick';
 import AssetIcon from '../../components/AssetIcon';
 import { MATH_ITEMS } from '../../data/math/items';
@@ -32,6 +38,7 @@ interface Props {
   onToday?: (pick: TodayPick) => void;
   onDaily?: () => void; // 오늘의 문제 (끝낸 놀이에서 한 문제, 하루 한 번 도장)
   onBasket?: () => void; // 골고루 바구니 (끝낸 놀이를 섞어서 몇 문제)
+  onBonus?: (region: RegionId, screen: BonusScreen) => void; // 덤 놀이를 내 방에서 바로 (바구니 단추 자리가 빌 때)
   onPlay: () => void;
   onDecorate: () => void;
   onWorkshop: () => void;
@@ -43,7 +50,7 @@ interface Props {
 }
 
 // 내 방(홈) 화면: 지금 꾸며진 방을 보여주고, 놀이하기·방 꾸미기로 갈 수 있다.
-export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
+export default function RoomScreen({ today, onToday, onDaily, onBasket, onBonus, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
   const { t, tKey, locale, formatNumber } = useI18n();
   const { layout } = useRoom();
   const { game } = useGame();
@@ -112,8 +119,11 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
   const dailyDone = game.dailyDone.includes(dateKey(now));
   const showDaily = Boolean(onDaily) && game.completedLessons.length > 0;
   // 바구니 날에는 오늘의 놀이 단추가 곧 바구니라서 따로 두지 않는다
-  const showBasket = Boolean(onBasket) && basketReady(game.completedLessons) && !(today && isBasketDay(today, game.completedLessons));
   const basketDone = basketDoneToday();
+  const basketOpen = Boolean(onBasket) && basketReady(game.completedLessons);
+  const showBasket = basketOpen && !basketDone && !(today && isBasketDay(today, game.completedLessons));
+  // 바구니 단추 자리가 비면(오늘 채웠거나 오늘의 놀이가 바구니인 날) 덤 놀이 하나를 바로 열게: 마을 목록 맨 아래까지 찾아가지 않아도
+  const extra = onBonus && basketOpen && !showBasket ? roomBonus(today ? getLesson(today.lessonId).region : 'acornVillage', game.completedLessons, game.startRegion) : null;
   const counting = Boolean(quiz && (quiz.solved || quiz.tried.length > 0)); // 한 번 답하면 같이 세어 본다
   // 소리로 읽을 글: 가구·마을 이름이 들어가는 안내는 이름을 뺀 짧은 문장 (녹음된 목소리로 읽기 위해)
   const SAY_TIP: Record<string, string> = { 'room.tips.newRegion': 'say.room.newRegion', 'room.tips.place': 'say.room.place', 'room.tips.canCraft': 'say.room.canCraft', 'room.tips.bonus': 'say.room.bonus' };
@@ -209,7 +219,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
             {/* 키 큰 세로 화면: 단추마다 한 줄, 옆에 이름 듣기 (글을 아직 못 읽는 아이). 낮은 화면은 자리가 없어 한 줄에 둘, 이름 듣기 없이 */}
-            {(showDaily || showBasket) && (
+            {(showDaily || showBasket || extra) && (
               <div className="flex flex-col gap-2 [@media(max-height:739px)]:flex-row [@media(max-height:739px)]:gap-3" data-room-extras="">
                 {showDaily && (
                   <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -235,19 +245,31 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onPlay, 
                       tone="bg-petal/70"
                       data-basket-open=""
                       label={t('basket.title')}
-                      aria-label={`${t('basket.title')}: ${t(basketDone ? 'basket.doneToday' : 'basket.line')}`}
+                      aria-label={`${t('basket.title')}: ${t('basket.line')}`}
                       icon={
                         <span className="relative flex h-8 w-8 items-center justify-center">
                           <AssetIcon path={MATH_ITEMS.apple.assetPath} emoji={MATH_ITEMS.apple.emoji} size={30} />
-                          {basketDone && (
-                            <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-wood text-cream">
-                              <Check size={12} strokeWidth={3} />
-                            </span>
-                          )}
                         </span>
                       }
                     />
                     <SpeakButton text={t('basket.title')} className={EXTRA_SPEAK} />
+                  </div>
+                )}
+                {extra && (
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                    <SmallButton
+                      onClick={() => onBonus!(extra.region, extra.screen)}
+                      tone="bg-lavender/70"
+                      data-room-bonus={extra.screen}
+                      label={t(`${extra.screen}.title`)}
+                      aria-label={`${t('quick.extra')}: ${t(`${extra.screen}.title`)}`}
+                      icon={
+                        <span className="flex h-8 w-8 items-center justify-center [&>svg]:h-8 [&>svg]:w-8">
+                          <BonusArt screen={extra.screen} />
+                        </span>
+                      }
+                    />
+                    <SpeakButton text={t(`${extra.screen}.title`)} device={clipUrl(t(`${extra.screen}.title`), locale) === null} className={EXTRA_SPEAK} />
                   </div>
                 )}
               </div>
@@ -306,7 +328,7 @@ const EXTRA_SPEAK = 'bg-cream/90 [@media(max-height:739px)]:hidden';
 
 // 오늘의 놀이 아래 작은 단추 (오늘의 문제·골고루 바구니): 그림 + 이름 한 줄. 자세한 상태는 소리·읽기 이름으로.
 // 색은 들어가면 보이는 길 표시 방울과 같다 (오늘의 문제 해님색, 바구니 꽃잎색: src/app/trail.tsx)
-function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: () => void; label: string; tone: string; icon: ReactNode; badge?: string; 'aria-label': string; 'data-daily'?: string; 'data-basket-open'?: string }) {
+function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: () => void; label: string; tone: string; icon: ReactNode; badge?: string; 'aria-label': string; 'data-daily'?: string; 'data-basket-open'?: string; 'data-room-bonus'?: string }) {
   return (
     <button
       type="button"
@@ -317,7 +339,7 @@ function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: 
       <span className="shrink-0" aria-hidden="true">
         {icon}
       </span>
-      <span className="min-w-0">{label}</span>
+      <span className="line-clamp-2 min-w-0">{label}</span>
       {badge && (
         <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-bark/20 bg-cream px-1 text-sm font-bold shadow-pop-sm">
           {badge}

@@ -10,6 +10,7 @@ import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
+import { isNewAsk } from '../bonus/newAsk';
 import Example, { useScenes } from '../bonus/Example';
 import { CUBES_KEY, ROUNDS, cubeRounds, cubesOf, nextStage, readStage, roundValue, spotOf, topOf, totalOf, writeStage, type Base, type CubeRound, type Pile } from './cubes';
 
@@ -87,7 +88,7 @@ export default function CubesScreen({ onBack }: { onBack: () => void }) {
     );
   }
 
-  return <Counting key={`${game}-${index}`} round={rounds[index]} index={index} onBack={onBack} onNext={finishRound} />;
+  return <Counting key={`${game}-${index}`} round={rounds[index]} fresh={isNewAsk(rounds, index, (r) => r.ask)} index={index} onBack={onBack} onNext={finishRound} />;
 }
 
 // 보기: 뒤에 두 층, 앞에 한 층. 자리마다 몇 개인지 적고 모두 더한다
@@ -104,7 +105,7 @@ function CubesExample({ onBack, onStart }: { onBack: () => void; onStart: () => 
   );
 }
 
-function Counting({ round, index, onBack, onNext }: { round: CubeRound; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
+function Counting({ round, fresh, index, onBack, onNext }: { round: CubeRound; fresh: boolean; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
   const { t, locale, formatNumber: num } = useI18n();
   const { play } = useSound();
   const [wrong, setWrong] = useState<string[]>([]);
@@ -144,7 +145,7 @@ function Counting({ round, index, onBack, onNext }: { round: CubeRound; index: n
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), answerWord]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), answerWord]} />
         </div>
         <section
           data-cubes-board={round.pile.map((c) => c.join('')).join('/')}

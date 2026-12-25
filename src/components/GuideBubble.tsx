@@ -16,6 +16,7 @@ interface Props {
   compact?: boolean; // 작은 말풍선 (방 화면처럼 자리가 좁을 때)
   say?: string[]; // 소리로 읽을 글 조각 (없으면 text). 조각마다 녹음된 목소리를 찾는다 (services/speech/clips.ts)
   tapReads?: boolean; // say 에 녹음된 말만 있고 글의 나머지는 녹음이 없다: 스피커를 누르면 보이는 글을 모두 기기 음성으로 읽는다
+  asked?: boolean; // 꼭 들어야 하는 말 (누른 힌트, 묻는 것이 바뀐 문제): 녹음된 말이 없으면 스피커를 누르지 않아도 보이는 글을 기기 음성으로 읽는다
   soon?: string[]; // 이 화면에서 다음에 할 수 있는 말: 녹음을 미리 받아 두어 답을 누르자마자 말하게
   bounce?: 'cheer'; // 맞혔을 때 한 번 폴짝 (약 1초). 움직임 줄이기에서는 움직이지 않는다.
   summary?: boolean; // 아주 큰 글씨: 놀이판 위 한 줄만. 긴 말은 스피커가 읽는다
@@ -28,7 +29,7 @@ interface Props {
 // 캐릭터의 말풍선. 상황에 맞는 표정을 함께 보여준다.
 // 화면 읽기 프로그램이 바뀐 말을 읽어 주도록 aria-live 를 쓴다.
 // 스피커 버튼을 누르면 소리 내어 읽어 주고, 설정의 '읽어 주기'가 켜져 있으면 말이 바뀔 때마다 자동으로 읽는다.
-export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, tapReads = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, daily }: Props) {
+export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, tapReads = false, asked = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, daily }: Props) {
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted, textSize } = useSound();
   const summary = short || (inPlay && textSize === 'xlarge');
@@ -39,11 +40,11 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   const side = dense && !summary && text.length > 18;
   const speakable = useCanSpeak(locale);
 
-  // 자동 읽기: 아이가 화면을 한 번 누른 뒤부터 (브라우저 규칙)
-  const spoken = say ?? [text];
+  // 저절로 읽을 말. 아이가 화면을 한 번 누른 뒤부터 (브라우저 규칙)
+  const deviceVoice = useDeviceVoice(locale);
+  const spoken = say && !(asked && tapReads && deviceVoice && say.length === 0) ? say : [text];
   const spokenKey = spoken.join('\n');
   // 스피커를 눌렀을 때 읽을 말. 읽을 것이 없으면 스피커를 그리지 않는다 (눌러도 아무 소리가 안 나는 단추를 두지 않게)
-  const deviceVoice = useDeviceVoice(locale);
   const onTap = tapReads && deviceVoice ? [text] : spoken;
   const readable = speakable && onTap.length > 0;
   const first = useRef(true);

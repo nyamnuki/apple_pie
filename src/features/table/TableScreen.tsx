@@ -236,7 +236,7 @@ function Filling({ round, index, total, onBack, onNext }: { round: TableRound; i
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section data-table-board={JSON.stringify(round)} data-table-state={done ?? 'open'} className="flex min-h-[180px] flex-1 flex-col items-center gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-sun/40 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div className="flex min-h-0 w-full flex-1 items-center justify-center">

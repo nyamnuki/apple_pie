@@ -11,6 +11,7 @@ import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
 import { rememberMissed, useBack, withMissed } from '../bonus/missed';
+import { isNewAsk } from '../bonus/newAsk';
 import Example, { useScenes } from '../bonus/Example';
 import { LEFT, ROUNDS, SIZES_KEY, SPAN, nextStage, orderOf, readStage, roundValue, sizeRounds, writeStage, type Item, type Kind, type SizeRound } from './sizes';
 
@@ -90,7 +91,7 @@ export default function SizesScreen({ onBack }: { onBack: () => void }) {
     );
   }
 
-  return <Ordering key={`${game}-${index}`} round={rounds[index]} index={index} onBack={onBack} onNext={finishRound} />;
+  return <Ordering key={`${game}-${index}`} round={rounds[index]} fresh={isNewAsk(rounds, index, (r) => `${r.kind} ${r.from}`)} index={index} onBack={onBack} onNext={finishRound} />;
 }
 
 // 보기: 긴 리본부터 차례로 1, 2, 3 이 붙는다
@@ -122,7 +123,7 @@ function SizesExample({ onBack, onStart }: { onBack: () => void; onStart: () => 
   );
 }
 
-function Ordering({ round, index, onBack, onNext }: { round: SizeRound; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
+function Ordering({ round, fresh, index, onBack, onNext }: { round: SizeRound; fresh: boolean; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
   const { t, locale, formatNumber: num } = useI18n();
   const { play, voiceOn } = useSound();
   const speakable = useCanSpeak(locale);
@@ -184,7 +185,7 @@ function Ordering({ round, index, onBack, onNext }: { round: SizeRound; index: n
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : misses > 0 ? 'cheer' : 'thinking'} text={text} tapReads say={done ? [prefix] : misses > 0 ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : misses > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={done ? [prefix] : misses > 0 ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section role="group" aria-label={ask} data-sizes-board={order.join('')} data-sizes-state={done ?? 'open'} data-sizes-kind={kind} className={`flex min-h-[176px] flex-1 gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 ${kind === 'length' ? 'flex-col' : ''}`}>
           {round.items.map((item, i) => {

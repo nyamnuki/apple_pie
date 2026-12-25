@@ -224,7 +224,7 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} tapReads={(later && !done) || spoken.length === 0 || said !== null || hinted} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), ...spoken]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={hinted && tries === 0} tapReads={(later && !done) || spoken.length === 0 || said !== null || hinted} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), ...spoken]} />
         </div>
         <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 [@media(max-height:500px)]:flex-row">
           {/* 맞출 시각 */}

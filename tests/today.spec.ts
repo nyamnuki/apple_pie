@@ -222,12 +222,12 @@ test('화면 안내는 하루에 한 번만 저절로: 같은 날 방에 다시 
 
 test('오늘 목표 알맹이: 오늘 끝낸 놀이만큼 채워지고 3개면 다 참, 이름에도 몇 개 했는지', async ({ page, context }) => {
   await seed(context, { save: RETURNING, locale: 'en' });
-  // 오늘 놀이 2개를 이미 끝낸 기록 (따로 된 칸: mathTown.dayLog)
+  // 오늘 놀이 하나와 덤 놀이 하나를 이미 끝낸 기록 (따로 된 칸: mathTown.dayLog)
   await context.addInitScript(() => {
     const d = new Date();
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     if (!localStorage.getItem('test.dayLogSet')) {
-      localStorage.setItem('mathTown.dayLog', JSON.stringify({ date: key, lessons: ['counting1', 'comparing1'], stickers: [], shownAt: 2, restAt: null }));
+      localStorage.setItem('mathTown.dayLog', JSON.stringify({ date: key, lessons: ['counting1'], bonus: ['pie'], stickers: [], shownAt: 1, restAt: null }));
       localStorage.setItem('test.dayLogSet', '1');
     }
   });

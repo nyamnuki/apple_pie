@@ -3,7 +3,7 @@ import { LESSONS } from '../../data/math/lessons';
 import { REGIONS } from '../../data/regions/regions';
 import { noteBonusLast } from './again';
 import { bonusesIn } from './bonus';
-import { nextBonus } from './nextBonus';
+import { nextBonus, roomBonus } from './nextBonus';
 
 const store = new Map<string, string>();
 beforeEach(() => {
@@ -30,5 +30,19 @@ describe('다 끝낸 뒤의 다음 놀이', () => {
   it('아직 못 가는 마을의 놀이는 권하지 않는다', () => {
     bonusesIn('acornVillage').forEach((b) => played(b.key));
     expect(nextBonus('acornVillage', ['counting1'], null, now)).toBeNull();
+  });
+
+  it('내 방: 모두 해 봤으면 가장 오래전에 한 것', () => {
+    expect(roomBonus('crystalCave', all, null, now)).toEqual(nextBonus('crystalCave', all, null, now));
+    REGIONS.forEach((r) =>
+      bonusesIn(r.id).forEach((b) => {
+        played(b.key);
+        noteBonusLast(b.screen, new Date(2026, 11, 24));
+      }),
+    );
+    noteBonusLast('pie', new Date(2026, 11, 20));
+    expect(roomBonus('crystalCave', all, null, now)).toEqual({ region: 'rainbowLake', screen: 'pie' });
+    noteBonusLast('pie', now);
+    expect(roomBonus('crystalCave', all, null, now)?.screen).not.toBe('pie');
   });
 });

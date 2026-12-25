@@ -92,6 +92,9 @@ interface Props {
 
 // 가장 작은 아이폰의 사파리 (375×553)와 옆으로 돌린 폰: '다음'만 있는 단계에서는 식을 단추 옆에 두어 놀이판을 한 줄 더 크게
 const EQUATION_BESIDE = '[@media(max-height:400px)]:flex-row [@media(max-height:400px)]:items-center [@media(max-height:400px)]:[&>p]:shrink-0 [@media(min-height:501px)_and_(max-height:600px)]:flex-row [@media(min-height:501px)_and_(max-height:600px)]:items-center [@media(min-height:501px)_and_(max-height:600px)]:[&>p]:shrink-0';
+// 낮은 세로 화면에서 놀이판의 가장 낮은 높이. 아주 큰 글씨는 rem 이 커져서 답 단추가 밀리므로 px 로 (놀이판은 남는 만큼만 줄어든다)
+const ROWS = '[@media(min-height:501px)_and_(max-height:700px)]:grid-rows-[auto_auto_minmax(10rem,1fr)_auto] [@media(min-height:501px)_and_(max-height:600px)]:!grid-rows-[auto_auto_minmax(7rem,1fr)_auto]';
+const ROWS_BIG = '[@media(min-height:501px)_and_(max-height:700px)]:grid-rows-[auto_auto_minmax(110px,1fr)_auto]';
 // 확인하기: 낮은 화면(세로, 가로)에서는 예상 칩 아래에 식과 '다음'을 한 줄로
 const VERIFY_ROWS = '[@media(min-height:501px)_and_(max-height:700px)]:flex-row [@media(min-height:501px)_and_(max-height:700px)]:flex-wrap [@media(min-height:501px)_and_(max-height:700px)]:items-center [@media(min-height:501px)_and_(max-height:700px)]:[&>div]:basis-full [@media(min-height:501px)_and_(max-height:700px)]:[&>p]:order-2 [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:order-3 [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:!w-auto [@media(min-height:501px)_and_(max-height:700px)]:[&>button]:flex-1 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:flex-row [@media(max-height:400px)]:flex-wrap [@media(max-height:400px)]:items-center [@media(max-height:400px)]:[&>div]:basis-full [@media(max-height:400px)]:[&>p]:order-2 [@media(max-height:400px)]:[&>button]:order-3 [@media(max-height:400px)]:[&>button]:!w-auto [@media(max-height:400px)]:[&>button]:flex-1 [@media(max-height:400px)]:[&>button]:!min-h-[48px]';
 
@@ -113,6 +116,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
   const recentNow = game.lessonStats[lessonId]?.recent;
   const [recent, setRecent] = useState(recentNow);
   const { play, mathLevel, textSize, leftHand } = useSound();
+  const rows = textSize === 'xlarge' ? ROWS_BIG : ROWS;
   const lesson = useMemo(() => lessonForPlay(getLesson(lessonId), playNo, mathLevel, boost, recent), [lessonId, playNo, mathLevel, boost, recent]);
   // 이번에 받은 보상 (보상 화면에 보여준다)
   const [earned, setEarned] = useState<{ rewards: ResourceBundle; bonus: ResourceBundle; sticker: string | null; newRegion: RegionId | null; newPet: PetId | null; newOutfit: OutfitId | null; regionComplete: boolean; levelUp: number | null; firstTown: boolean } | null>(null);
@@ -403,8 +407,8 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
         // 낮은 세로 화면(주소창이 있는 아이폰 사파리): 사이를 좁혀 놀이판을 크게
         // 높이가 낮은 가로 화면: 왼쪽에 장면, 오른쪽에 단계·말풍선·버튼
         <div className={leftHand
-          ? "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:grid-rows-[auto_auto_minmax(10rem,1fr)_auto] [@media(min-height:501px)_and_(max-height:600px)]:!grid-rows-[auto_auto_minmax(7rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']"
-          : "grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:grid-rows-[auto_auto_minmax(10rem,1fr)_auto] [@media(min-height:501px)_and_(max-height:600px)]:!grid-rows-[auto_auto_minmax(7rem,1fr)_auto] [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']"}>
+          ? `grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 ${rows} [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']`
+          : `grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 ${rows} [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']`}>
           <div className="flex items-center gap-2 [grid-area:progress]">
             {/* 이 마을의 상대 친구 (도트 그림): 함께 놀이를 하는 중 */}
             <span className="relative shrink-0" data-opponent-lesson={friendId}>
