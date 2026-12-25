@@ -92,6 +92,11 @@ test('어른 설정: 놀이별 기록 (횟수·한 번에 맞힘·힌트·마지
   await expect(counting).toContainText('Played 3 times · right on the first try 2 times · hints seen: 1');
   await expect(counting).toContainText('Last played:');
   await expect(page.locator('[data-lesson="tens1"]')).toContainText('Not played yet');
+  await expect(counting).toBeVisible(); // 놀이가 많아 마을마다 접어 두고, 최근에 논 마을만 펴 둔다
+  await expect(page.locator('[data-lesson="tens1"]')).toBeHidden();
+  await expect(page.locator('[data-region-record][open]')).toHaveCount(1);
+  await page.locator('[data-region-record="crystalCave"] summary').click();
+  await expect(page.locator('[data-lesson="tens1"]')).toBeVisible();
   // 마을 3개가 모두 나온다
   for (const name of ['Acorn Village', 'Moonlight Forest', 'Crystal Cave']) await expect(page.getByRole('heading', { name, level: 3 })).toBeVisible();
 
@@ -336,6 +341,8 @@ test('보너스 놀이: 무엇을 기르는지와 지금 단계가 마을마다 
   await expect(page.locator('[data-bonus-score]')).toHaveCount(2); // 안 해 본 놀이에는 없다
   await expect(page.locator('[data-bonus-home]')).toHaveCount(1); // 반도 한 번에 못 맞힌 놀이에만 집에서 해 볼 것
   await expect(page.locator('[data-bonus-row="coins"] [data-bonus-home]')).toContainText('10원 동전을 하나씩');
+  await expect(page.locator('[data-bonus-row="coins"] [data-bonus-home]')).toBeVisible(); // 집에서 해 볼 것이 있는 마을은 펴 둔다
+  await expect(page.locator('[data-region-record="crystalCave"] summary')).toContainText('놀이 6개 중 1개 해 봤어요');
   await expect(page.locator('[data-week-suggest]')).toHaveText('보너스 놀이: 동전으로 딱 맞게'); // 이번 주에 같이 해 볼 것
   await expect(page.locator('[data-bonus-row="balance"]')).toContainText('아직 안 했어요');
 });
