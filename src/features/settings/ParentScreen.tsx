@@ -16,7 +16,7 @@ import { clearPlayTime } from './playTime';
 import { bonusesIn, clearBonus, stageAt } from '../bonus/bonus';
 import { clearBonusDays } from '../bonus/bonusDays';
 import { clearBonusLast } from '../bonus/again';
-import { clearBonusScores, isScored, readBonusScores } from '../bonus/score';
+import { clearBonusScores, hardestBonus, isScored, readBonusScores, struggled } from '../bonus/score';
 import { clearMistakes, oftenMistakes, readMistakes } from './mistakes';
 import { clearDayLog } from '../wrapUp/dayLog';
 import { clearBasket } from '../basket/basket';
@@ -56,6 +56,8 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
   const levelHint = levelSuggestion(game.lessonStats, mathLevel);
   const skills = skillMap(game.completedLessons, game.lessonStats);
   const week = weeklySuggestion(game.completedLessons, game.lessonStats, game.startRegion);
+  // 힌트를 많이 본 수업이 없으면, 지난번에 어려워한 보너스 놀이가 다음 수업보다 먼저
+  const weekBonus = week.reason === 'hints' ? null : hardestBonus((screen) => REGIONS.some((r) => bonusesIn(r.id).some((b) => b.screen === screen && stageAt(b.key) !== null)));
   const skillKey = (id: SkillId): TranslationKey => `parent.skills.${id}` as TranslationKey;
   const card = 'rounded-[2rem] border-2 border-bark/10 bg-wheat/60 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]';
   const heading = 'mb-2 flex items-center gap-2 text-2xl font-bold';
@@ -81,8 +83,21 @@ export default function ParentScreen({ onBack }: { onBack: () => void }) {
             ))}
           </p>
           <h3 className="mb-1 mt-3 text-xl font-bold">{t('parent.weekSuggestTitle')}</h3>
-          <p data-week-suggest className="text-lg font-bold">{week.lessonId ? t(lessonKey(week.lessonId, 'title')) : t('parent.weekSuggestEnjoy')}</p>
-          {week.reason !== 'enjoy' && <p className="text-lg">{t(week.reason === 'hints' ? 'parent.weekSuggestHints' : 'parent.weekSuggestNext')}</p>}
+          {weekBonus ? (
+            <>
+              <p data-week-suggest={weekBonus} className="text-lg font-bold">
+                {t('quick.extra')}: {t(`${weekBonus}.title`)}
+              </p>
+              <p className="text-lg">
+                {t('parent.bonusHome.intro')} {t(`parent.bonusHome.${weekBonus}`)}
+              </p>
+            </>
+          ) : (
+            <>
+              <p data-week-suggest="" className="text-lg font-bold">{week.lessonId ? t(lessonKey(week.lessonId, 'title')) : t('parent.weekSuggestEnjoy')}</p>
+              {week.reason !== 'enjoy' && <p className="text-lg">{t(week.reason === 'hints' ? 'parent.weekSuggestHints' : 'parent.weekSuggestNext')}</p>}
+            </>
+          )}
         </section>
 
         <section aria-labelledby="start-h" className={card}>
@@ -343,7 +358,7 @@ function BonusRow({ bonus }: { bonus: ReturnType<typeof bonusesIn>[number] }) {
             {t('parent.bonus.score', { n: formatNumber(score.first), total: formatNumber(score.of) })}
           </span>
         )}
-        {score && score.first * 2 < score.of && isScored(bonus.screen) && (
+        {score && struggled(score) && isScored(bonus.screen) && (
           <span data-bonus-home="" className="mt-1 block font-semibold">
             {t('parent.bonusHome.intro')} {t(`parent.bonusHome.${bonus.screen}`)}
           </span>

@@ -294,5 +294,6 @@ test('보너스 놀이: 무엇을 기르는지와 지금 단계가 마을마다 
   await expect(page.locator('[data-bonus-score]')).toHaveCount(2); // 안 해 본 놀이에는 없다
   await expect(page.locator('[data-bonus-home]')).toHaveCount(1); // 반도 한 번에 못 맞힌 놀이에만 집에서 해 볼 것
   await expect(page.locator('[data-bonus-row="coins"] [data-bonus-home]')).toContainText('10원 동전을 하나씩');
+  await expect(page.locator('[data-week-suggest]')).toHaveText('보너스 놀이: 동전으로 딱 맞게'); // 이번 주에 같이 해 볼 것
   await expect(page.locator('[data-bonus-row="balance"]')).toContainText('아직 안 했어요');
 });
