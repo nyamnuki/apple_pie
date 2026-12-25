@@ -7,6 +7,7 @@ export const WAYS = [
   { name: ' (옆으로)', locale: 'ko', text: 'normal', size: { width: 667, height: 331 } },
   { name: ' (영어)', locale: 'en', text: 'normal', size: { width: 375, height: 553 } },
   { name: ' (큰 글씨)', locale: 'ko', text: 'xlarge', size: { width: 390, height: 664 } },
+  { name: ' (큰 글씨 SE)', locale: 'ko', text: 'xlarge', size: { width: 375, height: 553 } },
 ] as const;
 
 // 보이는 단추를 마구 누른다. 늘 같은 순서로 (실패하면 다시 해 볼 수 있게).
@@ -35,6 +36,7 @@ export const mash = (page: Page, opts: { presses: number; ms: number; leave: str
           if (!r.width || (outside && b.closest(field))) continue;
           const name = (b.getAttribute('aria-label') || b.innerText).trim().slice(0, 16);
           if (r.bottom > innerHeight + 1 || r.right > innerWidth + 1 || r.top < -1 || r.left < -1) found.push(`화면 밖: ${name} ${Math.round(r.right)}/${innerWidth} ${Math.round(r.bottom)}/${innerHeight}`);
+          if (b.scrollWidth > b.clientWidth + 1) found.push(`글자 잘림: ${name} ${b.scrollWidth}/${b.clientWidth}`);
           if (r.width < 47.5 || r.height < 47.5) found.push(`작은 단추: ${name} ${Math.round(r.width)}x${Math.round(r.height)}`);
         }
         return found;
