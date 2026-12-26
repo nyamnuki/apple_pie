@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { SOUNDS, audio } from './sound';
 import { readString, writeString } from '../storage/localStore';
 import { wakePlayer } from '../speech/clips';
-import { setSlowSpeech, stopSpeaking, wakeDeviceVoice } from '../speech/speech';
+import { stopSpeaking, wakeDeviceVoice } from '../speech/speech';
 import type { Level } from '../../data/math/sceneRules';
 import { parseSettings, type Settings, type TextSize } from './settings';
 
@@ -32,8 +32,6 @@ interface SoundValue {
   setLeftHand: (on: boolean) => void;
   easyRead: boolean;
   setEasyRead: (on: boolean) => void;
-  slowVoice: boolean;
-  setSlowVoice: (on: boolean) => void;
   breakMinutes: Settings['breakMinutes'];
   setBreakMinutes: (m: Settings['breakMinutes']) => void;
   mathLevel: Level; // 문제의 어려움 단계
@@ -65,10 +63,6 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const setReduceMotion = useCallback((reduceMotion: boolean) => update({ reduceMotion }), [update]);
   const setLeftHand = useCallback((leftHand: boolean) => update({ leftHand }), [update]);
   const setEasyRead = useCallback((easyRead: boolean) => update({ easyRead }), [update]);
-  const setSlowVoice = useCallback((on: boolean) => update({ slowVoice: on }), [update]);
-
-  // 읽어 주는 빠르기는 음성 모듈이 직접 쓴다
-  useEffect(() => setSlowSpeech(settings.slowVoice), [settings.slowVoice]);
   const setBreakMinutes = useCallback((m: Settings['breakMinutes']) => update({ breakMinutes: m }), [update]);
   const setMathLevel = useCallback((l: Level) => update({ mathLevel: l }), [update]);
 
@@ -117,8 +111,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   }, [settings.sound]);
 
   const value = useMemo(
-    () => ({ soundOn: settings.sound, setSoundOn, musicOn: settings.music, setMusicOn, voiceOn: settings.voice, setVoiceOn, textSize: settings.textSize, setTextSize, reduceMotion: settings.reduceMotion, setReduceMotion, leftHand: settings.leftHand, setLeftHand, easyRead: settings.easyRead, setEasyRead, slowVoice: settings.slowVoice, setSlowVoice, breakMinutes: settings.breakMinutes, setBreakMinutes, mathLevel: settings.mathLevel, setMathLevel, reloadSettings, interacted, play }),
-    [settings, setSoundOn, setMusicOn, setVoiceOn, setTextSize, setReduceMotion, setLeftHand, setEasyRead, setSlowVoice, setBreakMinutes, setMathLevel, reloadSettings, interacted, play],
+    () => ({ soundOn: settings.sound, setSoundOn, musicOn: settings.music, setMusicOn, voiceOn: settings.voice, setVoiceOn, textSize: settings.textSize, setTextSize, reduceMotion: settings.reduceMotion, setReduceMotion, leftHand: settings.leftHand, setLeftHand, easyRead: settings.easyRead, setEasyRead, breakMinutes: settings.breakMinutes, setBreakMinutes, mathLevel: settings.mathLevel, setMathLevel, reloadSettings, interacted, play }),
+    [settings, setSoundOn, setMusicOn, setVoiceOn, setTextSize, setReduceMotion, setLeftHand, setEasyRead, setBreakMinutes, setMathLevel, reloadSettings, interacted, play],
   );
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
 }

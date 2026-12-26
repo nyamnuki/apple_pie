@@ -263,16 +263,28 @@ test('방 친구를 누르면 이름 녹음을 틀어 준다', async ({ page, co
   expect(await spoken(page)).toEqual([]);
 });
 
-test('읽어 주는 빠르기: 천천히로 바꾸면 바로 천천히 들려주고 저장된다', async ({ page, context }) => {
+test('읽어 주는 빠르기는 설정에 없고, 천천히로 저장된 폰도 다른 설정은 그대로 둔 채 보통 빠르기로 읽는다', async ({ page, context }) => {
   await mockSpeech(context);
   await mockClips(context);
   await seed(context, { save: makeSave() });
+  await context.addInitScript(() => {
+    if (sessionStorage.getItem('__oldSettings')) return;
+    sessionStorage.setItem('__oldSettings', '1');
+    localStorage.setItem('mathTown.settings', JSON.stringify({ sound: true, music: false, voice: true, slowVoice: true, leftHand: true }));
+  });
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('mathTown.settings')!));
   await page.goto('/');
   await page.getByRole('button', { name: 'Open settings' }).click();
-  await page.getByRole('switch', { name: /Reading speed/ }).click();
-  await expect.poll(async () => (await clips(page)).at(-1)?.src ?? '').toContain(enFile('Slow and clear'));
-  expect((await clips(page)).at(-1)?.rate).toBeCloseTo(0.85); // 녹음은 0.85배로 천천히
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('mathTown.settings')!).slowVoice)).toBe(true);
+  await expect(page.getByRole('switch', { name: /music/i })).toBeVisible();
+  await expect(page.getByRole('switch', { name: /Reading speed/ })).toHaveCount(0);
+  // 설정 하나를 바꾸면 없앤 칸은 저장에서 사라지고 나머지는 남는다
+  await page.getByRole('switch', { name: /music/i }).click();
+  await expect.poll(async () => (await saved()).music).toBe(true);
+  expect(await saved()).toMatchObject({ sound: true, voice: true, leftHand: true });
+  expect(await saved()).not.toHaveProperty('slowVoice');
+  await openLesson(page);
+  await expect.poll(async () => (await clips(page)).length).toBeGreaterThan(0);
+  expect((await clips(page)).every((c) => c.rate === 1)).toBe(true);
 });
 
 test('내 방 작은 단추 두 개(오늘의 문제·골고루 바구니): 키 큰 화면은 한 줄씩 이름 듣기, 낮은 화면은 한 줄에 둘', async ({ page, context }) => {

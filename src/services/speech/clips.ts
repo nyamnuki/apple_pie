@@ -36,9 +36,8 @@ export function clipUrl(text: string, locale: Locale): string | null {
 export const hasClips = (locale: Locale) => Object.keys(MANIFEST[locale] ?? {}).length > 0;
 
 // ===== 재생 =====
-// 줄에 선 녹음은 저마다 빠르기를 갖는다 (느린 목소리로 읽는 문장 뒤에 보통 빠르기의 수가 붙어도 문장은 느린 채로)
 // onFail: 파일을 받지 못했을 때 (인터넷이 끊겼거나). 대신 읽었으면 true (남은 줄은 비운다), 아니면 다음 녹음으로 넘어간다
-type Queued = { url: string; rate: number; onFail?: () => boolean };
+type Queued = { url: string; onFail?: () => boolean };
 let current: HTMLAudioElement | null = null;
 // 재생기는 하나만 만들어 계속 쓴다: 아이폰 사파리는 손가락으로 누른 순간에 튼 재생기만 그 뒤에도 소리를 허락한다.
 // 문장마다 새로 만들면 이어지는 둘째 문장이나 잠시 뒤에 나오는 말이 막혀 조용해진다.
@@ -74,18 +73,13 @@ function playNext(my: number) {
   audio.onended = () => settle(false);
   audio.onerror = () => settle(true);
   audio.src = next.url;
-  // src 를 바꾸면 빠르기가 defaultPlaybackRate 로 돌아가므로 둘 다, src 다음에
-  audio.defaultPlaybackRate = next.rate;
-  audio.playbackRate = next.rate;
-  (audio as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
   // 자동 재생이 막힌 것은 파일 탓이 아니므로 그냥 다음으로
   audio.play().catch((e: unknown) => settle((e as { name?: string } | undefined)?.name === 'NotSupportedError'));
 }
 
 // 녹음 여러 개를 차례로. append: 지금 읽는 것 뒤에 잇는다 (세는 수), 아니면 앞의 것을 멈추고 새로
-export function playClips(urls: string[], options: { rate?: number; append?: boolean; onDone?: () => void; onFail?: (index: number) => boolean } = {}) {
-  const rate = options.rate ?? 1;
-  const items = urls.map((url, i): Queued => ({ url, rate, onFail: options.onFail && (() => options.onFail!(i)) }));
+export function playClips(urls: string[], options: { append?: boolean; onDone?: () => void; onFail?: (index: number) => boolean } = {}) {
+  const items = urls.map((url, i): Queued => ({ url, onFail: options.onFail && (() => options.onFail!(i)) }));
   if (options.append && current) {
     queue.push(...items);
     return;

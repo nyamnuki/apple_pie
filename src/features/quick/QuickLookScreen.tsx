@@ -83,7 +83,7 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
 
 function Round({ round, index, onBack, onNext }: { round: QuickRound; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
   const { t, formatNumber } = useI18n();
-  const { play, slowVoice } = useSound();
+  const { play } = useSound();
   const [phase, setPhase] = useState<Phase>('ready');
   const [long, setLong] = useState(false); // 다시 볼 때는 더 길게
   const [wrong, setWrong] = useState<number[]>([]);
@@ -93,10 +93,10 @@ function Round({ round, index, onBack, onNext }: { round: QuickRound; index: num
 
   useEffect(() => {
     if (phase !== 'show') return;
-    const ms = (long ? RESHOW_MS : SHOW_MS) + (slowVoice ? 500 : 0);
+    const ms = long ? RESHOW_MS : SHOW_MS;
     const id = window.setTimeout(() => setPhase('ask'), ms);
     return () => window.clearTimeout(id);
-  }, [phase, long, slowVoice]);
+  }, [phase, long]);
 
   const look = (again: boolean) => {
     setLong(again);

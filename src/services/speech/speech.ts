@@ -43,12 +43,6 @@ export function backupVoice(locale: Locale): SpeechSynthesis | null {
   return s.getVoices().length === 0 || voiceFor(locale) ? s : null;
 }
 
-// 천천히 읽기 (설정). 처음 읽기를 배우는 아이가 따라오기 쉽게
-let slow = false;
-export const setSlowSpeech = (on: boolean) => {
-  slow = on;
-};
-
 // 안내 문장을 읽는 중인지 (또는 아직 차례를 기다리는지). 세는 수는 이 문장을 끊지 않는다.
 let lineActive = false;
 
@@ -111,7 +105,6 @@ function playFrom(list: Piece[], from: number, s: SpeechSynthesis | null, locale
   while (to < list.length && list[to].url !== null) to++;
   lineActive = true;
   playClips(list.slice(from, to).map((p) => p.url!), {
-    rate: slow ? 0.85 : 1,
     onDone: () => playFrom(list, to, s, locale, my),
     // 처음 듣는 녹음은 인터넷이 있어야 받는다. 못 받으면 조용히 넘기지 않고 남은 글을 기기 음성으로 읽는다
     onFail: (i) => {
@@ -156,7 +149,7 @@ export function speakNumber(n: number, locale: Locale) {
       say(s, countWord(n, locale), locale, 'number');
       return true;
     };
-    playClips([clip], { append: lineActive && isPlayingClip(), rate: 1, onDone: () => (lineActive = false), onFail });
+    playClips([clip], { append: lineActive && isPlayingClip(), onDone: () => (lineActive = false), onFail });
     return;
   }
   const s = synth();
@@ -176,7 +169,7 @@ function say(s: SpeechSynthesis, text: string, locale: Locale, kind: 'line' | 'n
   } catch {
     // 목소리를 고를 수 없으면 기기 기본 목소리로 읽는다
   }
-  u.rate = (kind === 'number' ? 1 : 0.9) * (slow ? 0.75 : 1);
+  u.rate = kind === 'number' ? 1 : 0.9;
   u.pitch = 1.1;
   if (kind === 'line') {
     // 끝나거나 끊기면 수가 다시 앞의 수를 끊을 수 있다. 끊긴 말의 끝 알림은 늦게 오기도 해서, 그사이 새로 읽기 시작한 줄은 건드리지 않는다
