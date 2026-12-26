@@ -3664,32 +3664,14 @@
   "no": 406,
   "file": "406.mp3",
   "keys": [
-   "settings.slowVoiceOn"
-  ],
-  "display": "Slow and clear",
-  "text": "Slow and clear"
- },
- {
-  "no": 407,
-  "file": "407.mp3",
-  "keys": [
-   "settings.slowVoiceOff"
-  ],
-  "display": "Normal speed",
-  "text": "Normal speed"
- },
- {
-  "no": 408,
-  "file": "408.mp3",
-  "keys": [
    "daily.stamp"
   ],
   "display": "You got a stamp!",
   "text": "You got a stamp!"
  },
  {
-  "no": 409,
-  "file": "409.mp3",
+  "no": 407,
+  "file": "407.mp3",
   "keys": [
    "room.lightOn"
   ],
@@ -3697,8 +3679,8 @@
   "text": "The light is on."
  },
  {
-  "no": 410,
-  "file": "410.mp3",
+  "no": 408,
+  "file": "408.mp3",
   "keys": [
    "room.lightOff"
   ],
@@ -3706,8 +3688,8 @@
   "text": "The light is off. Good night!"
  },
  {
-  "no": 411,
-  "file": "411.mp3",
+  "no": 409,
+  "file": "409.mp3",
   "keys": [
    "ledger.joined"
   ],
@@ -3715,8 +3697,8 @@
   "text": "A new box! One more bead on the necklace."
  },
  {
-  "no": 412,
-  "file": "412.mp3",
+  "no": 410,
+  "file": "410.mp3",
   "keys": [
    "ledger.empty"
   ],
@@ -3724,8 +3706,8 @@
   "text": "No treasure boxes yet."
  },
  {
-  "no": 413,
-  "file": "413.mp3",
+  "no": 411,
+  "file": "411.mp3",
   "keys": [
    "ledger.emptyHint"
   ],
@@ -3733,8 +3715,8 @@
   "text": "Solve a problem to open the first box."
  },
  {
-  "no": 414,
-  "file": "414.mp3",
+  "no": 412,
+  "file": "412.mp3",
   "keys": [
    "ledger.hello"
   ],
@@ -3742,8 +3724,8 @@
   "text": "Every box adds one more bead."
  },
  {
-  "no": 415,
-  "file": "415.mp3",
+  "no": 413,
+  "file": "413.mp3",
   "keys": [
    "ledger.demo.warm"
   ],
@@ -3751,8 +3733,8 @@
   "text": "The necklaces match again. You looked carefully!"
  },
  {
-  "no": 416,
-  "file": "416.mp3",
+  "no": 414,
+  "file": "414.mp3",
   "keys": [
    "reward.cheer1"
   ],
@@ -3760,8 +3742,8 @@
   "text": "Well done!"
  },
  {
-  "no": 417,
-  "file": "417.mp3",
+  "no": 415,
+  "file": "415.mp3",
   "keys": [
    "say.cheer2"
   ],
@@ -3769,8 +3751,8 @@
   "text": "Wonderful!"
  },
  {
-  "no": 418,
-  "file": "418.mp3",
+  "no": 416,
+  "file": "416.mp3",
   "keys": [
    "reward.cheer3"
   ],
@@ -3778,8 +3760,8 @@
   "text": "That's it!"
  },
  {
-  "no": 419,
-  "file": "419.mp3",
+  "no": 417,
+  "file": "417.mp3",
   "keys": [
    "reward.meetRoom"
   ],
@@ -3787,8 +3769,8 @@
   "text": "The things you collected are in your room."
  },
  {
-  "no": 420,
-  "file": "420.mp3",
+  "no": 418,
+  "file": "418.mp3",
   "keys": [
    "reward.meetMap"
   ],
@@ -3796,8 +3778,8 @@
   "text": "The village map has more games."
  },
  {
-  "no": 421,
-  "file": "421.mp3",
+  "no": 419,
+  "file": "419.mp3",
   "keys": [
    "check.ask"
   ],
@@ -3805,8 +3787,8 @@
   "text": "Want to try something a little harder?"
  },
  {
-  "no": 422,
-  "file": "422.mp3",
+  "no": 420,
+  "file": "420.mp3",
   "keys": [
    "check.intro"
   ],
@@ -3814,8 +3796,8 @@
   "text": "Just four questions."
  },
  {
-  "no": 423,
-  "file": "423.mp3",
+  "no": 421,
+  "file": "421.mp3",
   "keys": [
    "check.opened"
   ],
@@ -3823,8 +3805,8 @@
   "text": "Moonlight Forest is open."
  },
  {
-  "no": 424,
-  "file": "424.mp3",
+  "no": 422,
+  "file": "422.mp3",
   "keys": [
    "check.stay"
   ],
@@ -3832,8 +3814,8 @@
   "text": "Let’s keep playing in Acorn Village."
  },
  {
-  "no": 425,
-  "file": "425.mp3",
+  "no": 423,
+  "file": "423.mp3",
   "keys": [
    "snack.welcome"
   ],
@@ -3841,8 +3823,8 @@
   "text": "Welcome! Tap a snack to put it on the plate."
  },
  {
-  "no": 426,
-  "file": "426.mp3",
+  "no": 424,
+  "file": "424.mp3",
   "keys": [
    "snack.plateOne"
   ],
@@ -3850,8 +3832,8 @@
   "text": "There is one snack on the plate."
  },
  {
-  "no": 427,
-  "file": "427.mp3",
+  "no": 425,
+  "file": "425.mp3",
   "keys": [
    "snack.full"
   ],
@@ -3859,8 +3841,8 @@
   "text": "The plate is full! Shall we eat?"
  },
  {
-  "no": 428,
-  "file": "428.mp3",
+  "no": 426,
+  "file": "426.mp3",
   "keys": [
    "snack.eaten"
   ],
@@ -3868,8 +3850,8 @@
   "text": "Yum yum! That was tasty. Now I am ready to learn!"
  },
  {
-  "no": 429,
-  "file": "429.mp3",
+  "no": 427,
+  "file": "427.mp3",
   "keys": [
    "snack.plateMany:2"
   ],
@@ -3877,8 +3859,8 @@
   "text": "There are two snacks on the plate."
  },
  {
-  "no": 430,
-  "file": "430.mp3",
+  "no": 428,
+  "file": "428.mp3",
   "keys": [
    "snack.plateMany:3"
   ],
@@ -3886,8 +3868,8 @@
   "text": "There are three snacks on the plate."
  },
  {
-  "no": 431,
-  "file": "431.mp3",
+  "no": 429,
+  "file": "429.mp3",
   "keys": [
    "snack.plateMany:4"
   ],
@@ -3895,8 +3877,8 @@
   "text": "There are four snacks on the plate."
  },
  {
-  "no": 432,
-  "file": "432.mp3",
+  "no": 430,
+  "file": "430.mp3",
   "keys": [
    "snack.plateMany:5"
   ],
@@ -3904,8 +3886,8 @@
   "text": "There are five snacks on the plate."
  },
  {
-  "no": 433,
-  "file": "433.mp3",
+  "no": 431,
+  "file": "431.mp3",
   "keys": [
    "regions.intro.acornVillage"
   ],
@@ -3913,8 +3895,8 @@
   "text": "Welcome to Acorn Village! Here we count, compare, add and take away."
  },
  {
-  "no": 434,
-  "file": "434.mp3",
+  "no": 432,
+  "file": "432.mp3",
   "keys": [
    "regions.intro.moonlightForest"
   ],
@@ -3922,8 +3904,8 @@
   "text": "This is Moonlight Forest. Let's find patterns and shapes, count who is where in line, and measure how long things are."
  },
  {
-  "no": 435,
-  "file": "435.mp3",
+  "no": 433,
+  "file": "433.mp3",
   "keys": [
    "regions.intro.crystalCave"
   ],
@@ -3931,8 +3913,8 @@
   "text": "Welcome to Crystal Cave! We count by twos and fives, and make groups of ten."
  },
  {
-  "no": 436,
-  "file": "436.mp3",
+  "no": 434,
+  "file": "434.mp3",
   "keys": [
    "regions.intro.sunnyMeadow"
   ],
@@ -3940,8 +3922,8 @@
   "text": "Sunny Meadow! Frogs hop on the number line and bees look for partners. We also fill a box to make ten!"
  },
  {
-  "no": 437,
-  "file": "437.mp3",
+  "no": 435,
+  "file": "435.mp3",
   "keys": [
    "regions.intro.windyHill"
   ],
@@ -3949,8 +3931,8 @@
   "text": "Windy Hill is where we learn to tell the time and look at bead necklaces."
  },
  {
-  "no": 438,
-  "file": "438.mp3",
+  "no": 436,
+  "file": "436.mp3",
   "keys": [
    "regions.intro.rainbowLake"
   ],
@@ -3958,8 +3940,8 @@
   "text": "Rainbow Lake! We share things fairly and find doubles in the water."
  },
  {
-  "no": 439,
-  "file": "439.mp3",
+  "no": 437,
+  "file": "437.mp3",
   "keys": [
    "regions.intro.appleOrchard"
   ],
@@ -3967,8 +3949,8 @@
   "text": "Apple Orchard! We put the same number in each basket, line them up in rows, and meet the times sign."
  },
  {
-  "no": 440,
-  "file": "440.mp3",
+  "no": 438,
+  "file": "438.mp3",
   "keys": [
    "room.quiz.floor"
   ],
@@ -3976,8 +3958,8 @@
   "text": "How many things are standing on the floor? (Rugs don’t count.)"
  },
  {
-  "no": 441,
-  "file": "441.mp3",
+  "no": 439,
+  "file": "439.mp3",
   "keys": [
    "room.quiz.lights"
   ],
@@ -3985,8 +3967,8 @@
   "text": "How many lights are in our room?"
  },
  {
-  "no": 442,
-  "file": "442.mp3",
+  "no": 440,
+  "file": "440.mp3",
   "keys": [
    "room.quiz.wall"
   ],
@@ -3994,8 +3976,8 @@
   "text": "How many decorations are hanging on the walls?"
  },
  {
-  "no": 443,
-  "file": "443.mp3",
+  "no": 441,
+  "file": "441.mp3",
   "keys": [
    "room.quiz.seats"
   ],
@@ -4003,8 +3985,8 @@
   "text": "How many places can we sit or sleep?"
  },
  {
-  "no": 444,
-  "file": "444.mp3",
+  "no": 442,
+  "file": "442.mp3",
   "keys": [
    "room.quiz.all"
   ],
@@ -4012,8 +3994,8 @@
   "text": "How many things are in our room altogether?"
  },
  {
-  "no": 445,
-  "file": "445.mp3",
+  "no": 443,
+  "file": "443.mp3",
   "keys": [
    "room.quiz.countTogether"
   ],
@@ -4021,8 +4003,8 @@
   "text": "Let's count them together!"
  },
  {
-  "no": 446,
-  "file": "446.mp3",
+  "no": 444,
+  "file": "444.mp3",
   "keys": [
    "room.tips.firstGame"
   ],
@@ -4030,8 +4012,8 @@
   "text": "Let's play a math game and collect materials!"
  },
  {
-  "no": 447,
-  "file": "447.mp3",
+  "no": 445,
+  "file": "445.mp3",
   "keys": [
    "room.tips.cozy1"
   ],
@@ -4039,8 +4021,8 @@
   "text": "I love our cozy room!"
  },
  {
-  "no": 448,
-  "file": "448.mp3",
+  "no": 446,
+  "file": "446.mp3",
   "keys": [
    "room.tips.cozy2"
   ],
@@ -4048,8 +4030,8 @@
   "text": "What shall we count today?"
  },
  {
-  "no": 449,
-  "file": "449.mp3",
+  "no": 447,
+  "file": "447.mp3",
   "keys": [
    "room.tips.cozy3"
   ],
@@ -4057,8 +4039,8 @@
   "text": "Every game you finish gives you a new sticker!"
  },
  {
-  "no": 450,
-  "file": "450.mp3",
+  "no": 448,
+  "file": "448.mp3",
   "keys": [
    "say.room.newRegion"
   ],
@@ -4066,8 +4048,8 @@
   "text": "A new place is open! Shall we go?"
  },
  {
-  "no": 451,
-  "file": "451.mp3",
+  "no": 449,
+  "file": "449.mp3",
   "keys": [
    "say.room.place"
   ],
@@ -4075,8 +4057,8 @@
   "text": "Something is waiting in your bag. Shall we put it in the room?"
  },
  {
-  "no": 452,
-  "file": "452.mp3",
+  "no": 450,
+  "file": "450.mp3",
   "keys": [
    "say.room.canCraft"
   ],
@@ -4084,8 +4066,8 @@
   "text": "You have the materials! You can make something in the workshop."
  },
  {
-  "no": 453,
-  "file": "453.mp3",
+  "no": 451,
+  "file": "451.mp3",
   "keys": [
    "say.room.quizRight"
   ],
@@ -4093,8 +4075,8 @@
   "text": "Yes! We counted our room!"
  },
  {
-  "no": 454,
-  "file": "454.mp3",
+  "no": 452,
+  "file": "452.mp3",
   "keys": [
    "furniture.leafBed.name"
   ],
@@ -4102,8 +4084,8 @@
   "text": "Leaf Bed…"
  },
  {
-  "no": 455,
-  "file": "455.mp3",
+  "no": 453,
+  "file": "453.mp3",
   "keys": [
    "furniture.petalRug.name"
   ],
@@ -4111,8 +4093,8 @@
   "text": "Petal Rug…"
  },
  {
-  "no": 456,
-  "file": "456.mp3",
+  "no": 454,
+  "file": "454.mp3",
   "keys": [
    "furniture.mushroomLamp.name"
   ],
@@ -4120,8 +4102,8 @@
   "text": "Mushroom Lamp"
  },
  {
-  "no": 457,
-  "file": "457.mp3",
+  "no": 455,
+  "file": "455.mp3",
   "keys": [
    "furniture.forestBookshelf.name"
   ],
@@ -4129,8 +4111,8 @@
   "text": "Forest Bookshelf"
  },
  {
-  "no": 458,
-  "file": "458.mp3",
+  "no": 456,
+  "file": "456.mp3",
   "keys": [
    "furniture.woodenDesk.name"
   ],
@@ -4138,8 +4120,8 @@
   "text": "Wooden Desk…"
  },
  {
-  "no": 459,
-  "file": "459.mp3",
+  "no": 457,
+  "file": "457.mp3",
   "keys": [
    "furniture.flowerPot.name"
   ],
@@ -4147,8 +4129,8 @@
   "text": "Flower Pot…"
  },
  {
-  "no": 460,
-  "file": "460.mp3",
+  "no": 458,
+  "file": "458.mp3",
   "keys": [
    "furniture.toyChest.name"
   ],
@@ -4156,8 +4138,8 @@
   "text": "Toy Chest…"
  },
  {
-  "no": 461,
-  "file": "461.mp3",
+  "no": 459,
+  "file": "459.mp3",
   "keys": [
    "furniture.woodlandWallpaper.name"
   ],
@@ -4165,8 +4147,8 @@
   "text": "Woodland Wallpaper"
  },
  {
-  "no": 462,
-  "file": "462.mp3",
+  "no": 460,
+  "file": "460.mp3",
   "keys": [
    "furniture.mushroomStool.name"
   ],
@@ -4174,8 +4156,8 @@
   "text": "Mushroom Stool"
  },
  {
-  "no": 463,
-  "file": "463.mp3",
+  "no": 461,
+  "file": "461.mp3",
   "keys": [
    "furniture.appleBasket.name"
   ],
@@ -4183,8 +4165,8 @@
   "text": "Apple Basket"
  },
  {
-  "no": 464,
-  "file": "464.mp3",
+  "no": 462,
+  "file": "462.mp3",
   "keys": [
    "furniture.moonLantern.name"
   ],
@@ -4192,8 +4174,8 @@
   "text": "Moon Lantern"
  },
  {
-  "no": 465,
-  "file": "465.mp3",
+  "no": 463,
+  "file": "463.mp3",
   "keys": [
    "furniture.crystalLamp.name"
   ],
@@ -4201,8 +4183,8 @@
   "text": "Crystal Lamp"
  },
  {
-  "no": 466,
-  "file": "466.mp3",
+  "no": 464,
+  "file": "464.mp3",
   "keys": [
    "furniture.sunflowerPot.name"
   ],
@@ -4210,8 +4192,8 @@
   "text": "Sunflower Pot"
  },
  {
-  "no": 467,
-  "file": "467.mp3",
+  "no": 465,
+  "file": "465.mp3",
   "keys": [
    "furniture.honeyLamp.name"
   ],
@@ -4219,8 +4201,8 @@
   "text": "Honey Lamp…"
  },
  {
-  "no": 468,
-  "file": "468.mp3",
+  "no": 466,
+  "file": "466.mp3",
   "keys": [
    "furniture.cloudBeanbag.name"
   ],
@@ -4228,8 +4210,8 @@
   "text": "Cloud Beanbag"
  },
  {
-  "no": 469,
-  "file": "469.mp3",
+  "no": 467,
+  "file": "467.mp3",
   "keys": [
    "furniture.lilyRug.name"
   ],
@@ -4237,8 +4219,8 @@
   "text": "Lily Pad Rug"
  },
  {
-  "no": 470,
-  "file": "470.mp3",
+  "no": 468,
+  "file": "468.mp3",
   "keys": [
    "furniture.shellLamp.name"
   ],
@@ -4246,8 +4228,8 @@
   "text": "Shell Lamp…"
  },
  {
-  "no": 471,
-  "file": "471.mp3",
+  "no": 469,
+  "file": "469.mp3",
   "keys": [
    "furniture.mushroomBed.name"
   ],
@@ -4255,8 +4237,8 @@
   "text": "Mushroom Bed"
  },
  {
-  "no": 472,
-  "file": "472.mp3",
+  "no": 470,
+  "file": "470.mp3",
   "keys": [
    "furniture.cloverCushion.name"
   ],
@@ -4264,8 +4246,8 @@
   "text": "Clover Cushion"
  },
  {
-  "no": 473,
-  "file": "473.mp3",
+  "no": 471,
+  "file": "471.mp3",
   "keys": [
    "furniture.craftingBench.name"
   ],
@@ -4273,8 +4255,8 @@
   "text": "Crafting Bench"
  },
  {
-  "no": 474,
-  "file": "474.mp3",
+  "no": 472,
+  "file": "472.mp3",
   "keys": [
    "furniture.leafFrame.name"
   ],
@@ -4282,8 +4264,8 @@
   "text": "Leaf Picture"
  },
  {
-  "no": 475,
-  "file": "475.mp3",
+  "no": 473,
+  "file": "473.mp3",
   "keys": [
    "furniture.acornGarland.name"
   ],
@@ -4291,8 +4273,8 @@
   "text": "Acorn Garland"
  },
  {
-  "no": 476,
-  "file": "476.mp3",
+  "no": 474,
+  "file": "474.mp3",
   "keys": [
    "furniture.starryFrame.name"
   ],
@@ -4300,8 +4282,8 @@
   "text": "Starry Picture"
  },
  {
-  "no": 477,
-  "file": "477.mp3",
+  "no": 475,
+  "file": "475.mp3",
   "keys": [
    "furniture.kiteGarland.name"
   ],
@@ -4309,8 +4291,8 @@
   "text": "Kite Garland"
  },
  {
-  "no": 478,
-  "file": "478.mp3",
+  "no": 476,
+  "file": "476.mp3",
   "keys": [
    "furniture.mithrilMirror.name"
   ],
@@ -4318,8 +4300,8 @@
   "text": "Mithril Mirror"
  },
  {
-  "no": 479,
-  "file": "479.mp3",
+  "no": 477,
+  "file": "477.mp3",
   "keys": [
    "furniture.gemGarland.name"
   ],
@@ -4327,8 +4309,8 @@
   "text": "Gem Garland…"
  },
  {
-  "no": 480,
-  "file": "480.mp3",
+  "no": 478,
+  "file": "478.mp3",
   "keys": [
    "furniture.wovenBasket.name"
   ],
@@ -4336,8 +4318,8 @@
   "text": "Woven Basket"
  },
  {
-  "no": 481,
-  "file": "481.mp3",
+  "no": 479,
+  "file": "479.mp3",
   "keys": [
    "furniture.pieStand.name"
   ],
@@ -4345,8 +4327,8 @@
   "text": "Pie Stand…"
  },
  {
-  "no": 482,
-  "file": "482.mp3",
+  "no": 480,
+  "file": "480.mp3",
   "keys": [
    "mathItems.apple"
   ],
@@ -4354,8 +4336,8 @@
   "text": "Apple."
  },
  {
-  "no": 483,
-  "file": "483.mp3",
+  "no": 481,
+  "file": "481.mp3",
   "keys": [
    "mathItems.acorn"
   ],
@@ -4363,8 +4345,8 @@
   "text": "Acorn."
  },
  {
-  "no": 484,
-  "file": "484.mp3",
+  "no": 482,
+  "file": "482.mp3",
   "keys": [
    "mathItems.flower"
   ],
@@ -4372,8 +4354,8 @@
   "text": "Flower."
  },
  {
-  "no": 485,
-  "file": "485.mp3",
+  "no": 483,
+  "file": "483.mp3",
   "keys": [
    "mathItems.ladybug"
   ],
@@ -4381,8 +4363,8 @@
   "text": "Ladybug."
  },
  {
-  "no": 486,
-  "file": "486.mp3",
+  "no": 484,
+  "file": "484.mp3",
   "keys": [
    "mathItems.butterfly"
   ],
@@ -4390,8 +4372,8 @@
   "text": "Butterfly."
  },
  {
-  "no": 487,
-  "file": "487.mp3",
+  "no": 485,
+  "file": "485.mp3",
   "keys": [
    "mathItems.frog"
   ],
@@ -4399,8 +4381,8 @@
   "text": "Frog."
  },
  {
-  "no": 488,
-  "file": "488.mp3",
+  "no": 486,
+  "file": "486.mp3",
   "keys": [
    "mathItems.moon"
   ],
@@ -4408,8 +4390,8 @@
   "text": "Moon."
  },
  {
-  "no": 489,
-  "file": "489.mp3",
+  "no": 487,
+  "file": "487.mp3",
   "keys": [
    "mathItems.star"
   ],
@@ -4417,8 +4399,8 @@
   "text": "Star."
  },
  {
-  "no": 490,
-  "file": "490.mp3",
+  "no": 488,
+  "file": "488.mp3",
   "keys": [
    "mathItems.owl"
   ],
@@ -4426,8 +4408,8 @@
   "text": "Owl."
  },
  {
-  "no": 491,
-  "file": "491.mp3",
+  "no": 489,
+  "file": "489.mp3",
   "keys": [
    "mathItems.leaf"
   ],
@@ -4435,8 +4417,8 @@
   "text": "Leaf."
  },
  {
-  "no": 492,
-  "file": "492.mp3",
+  "no": 490,
+  "file": "490.mp3",
   "keys": [
    "resources.glowBranch"
   ],
@@ -4444,8 +4426,8 @@
   "text": "Glow Branch…"
  },
  {
-  "no": 493,
-  "file": "493.mp3",
+  "no": 491,
+  "file": "491.mp3",
   "keys": [
    "resources.moonDew"
   ],
@@ -4453,8 +4435,8 @@
   "text": "Moon Dew…"
  },
  {
-  "no": 494,
-  "file": "494.mp3",
+  "no": 492,
+  "file": "492.mp3",
   "keys": [
    "mathItems.gem"
   ],
@@ -4462,8 +4444,8 @@
   "text": "Gem."
  },
  {
-  "no": 495,
-  "file": "495.mp3",
+  "no": 493,
+  "file": "493.mp3",
   "keys": [
    "resources.crystal"
   ],
@@ -4471,8 +4453,8 @@
   "text": "Crystal."
  },
  {
-  "no": 496,
-  "file": "496.mp3",
+  "no": 494,
+  "file": "494.mp3",
   "keys": [
    "mathItems.bat"
   ],
@@ -4480,8 +4462,8 @@
   "text": "Bat."
  },
  {
-  "no": 497,
-  "file": "497.mp3",
+  "no": 495,
+  "file": "495.mp3",
   "keys": [
    "mathItems.candle"
   ],
@@ -4489,8 +4471,8 @@
   "text": "Candle."
  },
  {
-  "no": 498,
-  "file": "498.mp3",
+  "no": 496,
+  "file": "496.mp3",
   "keys": [
    "mathItems.pebble"
   ],
@@ -4498,8 +4480,8 @@
   "text": "Pebble."
  },
  {
-  "no": 499,
-  "file": "499.mp3",
+  "no": 497,
+  "file": "497.mp3",
   "keys": [
    "resources.mithril"
   ],
@@ -4507,8 +4489,8 @@
   "text": "Mithril."
  },
  {
-  "no": 500,
-  "file": "500.mp3",
+  "no": 498,
+  "file": "498.mp3",
   "keys": [
    "mathItems.bee"
   ],
@@ -4516,8 +4498,8 @@
   "text": "Bee."
  },
  {
-  "no": 501,
-  "file": "501.mp3",
+  "no": 499,
+  "file": "499.mp3",
   "keys": [
    "mathItems.sunflower"
   ],
@@ -4525,8 +4507,8 @@
   "text": "Sunflower."
  },
  {
-  "no": 502,
-  "file": "502.mp3",
+  "no": 500,
+  "file": "500.mp3",
   "keys": [
    "mathItems.snail"
   ],
@@ -4534,8 +4516,8 @@
   "text": "Snail."
  },
  {
-  "no": 503,
-  "file": "503.mp3",
+  "no": 501,
+  "file": "501.mp3",
   "keys": [
    "mathItems.cloud"
   ],
@@ -4543,8 +4525,8 @@
   "text": "Cloud."
  },
  {
-  "no": 504,
-  "file": "504.mp3",
+  "no": 502,
+  "file": "502.mp3",
   "keys": [
    "resources.sunflowerSeed"
   ],
@@ -4552,8 +4534,8 @@
   "text": "Sunflower Seed"
  },
  {
-  "no": 505,
-  "file": "505.mp3",
+  "no": 503,
+  "file": "503.mp3",
   "keys": [
    "resources.honey"
   ],
@@ -4561,8 +4543,8 @@
   "text": "Honey."
  },
  {
-  "no": 506,
-  "file": "506.mp3",
+  "no": 504,
+  "file": "504.mp3",
   "keys": [
    "mathItems.kite"
   ],
@@ -4570,8 +4552,8 @@
   "text": "Kite."
  },
  {
-  "no": 507,
-  "file": "507.mp3",
+  "no": 505,
+  "file": "505.mp3",
   "keys": [
    "mathItems.windmill"
   ],
@@ -4579,8 +4561,8 @@
   "text": "Pinwheel."
  },
  {
-  "no": 508,
-  "file": "508.mp3",
+  "no": 506,
+  "file": "506.mp3",
   "keys": [
    "mathItems.dandelion"
   ],
@@ -4588,8 +4570,8 @@
   "text": "Dandelion."
  },
  {
-  "no": 509,
-  "file": "509.mp3",
+  "no": 507,
+  "file": "507.mp3",
   "keys": [
    "mathItems.bird"
   ],
@@ -4597,8 +4579,8 @@
   "text": "Bird."
  },
  {
-  "no": 510,
-  "file": "510.mp3",
+  "no": 508,
+  "file": "508.mp3",
   "keys": [
    "resources.feather"
   ],
@@ -4606,8 +4588,8 @@
   "text": "Feather."
  },
  {
-  "no": 511,
-  "file": "511.mp3",
+  "no": 509,
+  "file": "509.mp3",
   "keys": [
    "resources.cloudCotton"
   ],
@@ -4615,8 +4597,8 @@
   "text": "Cloud Cotton"
  },
  {
-  "no": 512,
-  "file": "512.mp3",
+  "no": 510,
+  "file": "510.mp3",
   "keys": [
    "mathItems.fish"
   ],
@@ -4624,8 +4606,8 @@
   "text": "Fish."
  },
  {
-  "no": 513,
-  "file": "513.mp3",
+  "no": 511,
+  "file": "511.mp3",
   "keys": [
    "mathItems.duck"
   ],
@@ -4633,8 +4615,8 @@
   "text": "Duck."
  },
  {
-  "no": 514,
-  "file": "514.mp3",
+  "no": 512,
+  "file": "512.mp3",
   "keys": [
    "mathItems.shell"
   ],
@@ -4642,8 +4624,8 @@
   "text": "Shell."
  },
  {
-  "no": 515,
-  "file": "515.mp3",
+  "no": 513,
+  "file": "513.mp3",
   "keys": [
    "mathItems.lily"
   ],
@@ -4651,8 +4633,8 @@
   "text": "Water lily…"
  },
  {
-  "no": 516,
-  "file": "516.mp3",
+  "no": 514,
+  "file": "514.mp3",
   "keys": [
    "resources.lilyPad"
   ],
@@ -4660,8 +4642,8 @@
   "text": "Lily Pad…"
  },
  {
-  "no": 517,
-  "file": "517.mp3",
+  "no": 515,
+  "file": "515.mp3",
   "keys": [
    "resources.pearl"
   ],
@@ -4669,8 +4651,8 @@
   "text": "Pearl."
  },
  {
-  "no": 518,
-  "file": "518.mp3",
+  "no": 516,
+  "file": "516.mp3",
   "keys": [
    "mathItems.pear"
   ],
@@ -4678,8 +4660,8 @@
   "text": "Pear."
  },
  {
-  "no": 519,
-  "file": "519.mp3",
+  "no": 517,
+  "file": "517.mp3",
   "keys": [
    "mathItems.cookie"
   ],
@@ -4687,8 +4669,8 @@
   "text": "Cookie."
  },
  {
-  "no": 520,
-  "file": "520.mp3",
+  "no": 518,
+  "file": "518.mp3",
   "keys": [
    "mathItems.blueberry"
   ],
@@ -4696,8 +4678,8 @@
   "text": "Blueberry."
  },
  {
-  "no": 521,
-  "file": "521.mp3",
+  "no": 519,
+  "file": "519.mp3",
   "keys": [
    "mathItems.mushroom"
   ],
@@ -4705,8 +4687,8 @@
   "text": "Mushroom."
  },
  {
-  "no": 522,
-  "file": "522.mp3",
+  "no": 520,
+  "file": "520.mp3",
   "keys": [
    "resources.basket"
   ],
@@ -4714,8 +4696,8 @@
   "text": "Basket."
  },
  {
-  "no": 523,
-  "file": "523.mp3",
+  "no": 521,
+  "file": "521.mp3",
   "keys": [
    "resources.pie"
   ],
@@ -4723,8 +4705,8 @@
   "text": "Apple Pie…"
  },
  {
-  "no": 524,
-  "file": "524.mp3",
+  "no": 522,
+  "file": "522.mp3",
   "keys": [
    "pets.hello:duckling"
   ],
@@ -4732,8 +4714,8 @@
   "text": "Hi, Dudu the duckling!"
  },
  {
-  "no": 525,
-  "file": "525.mp3",
+  "no": 523,
+  "file": "523.mp3",
   "keys": [
    "pets.hello:foxKit"
   ],
@@ -4741,8 +4723,8 @@
   "text": "Hi, Bori the fox kit!"
  },
  {
-  "no": 526,
-  "file": "526.mp3",
+  "no": 524,
+  "file": "524.mp3",
   "keys": [
    "pets.hello:owlet"
   ],
@@ -4750,8 +4732,8 @@
   "text": "Hi, Hoo the owlet!"
  },
  {
-  "no": 527,
-  "file": "527.mp3",
+  "no": 525,
+  "file": "525.mp3",
   "keys": [
    "pets.hello:turtle"
   ],
@@ -4759,8 +4741,8 @@
   "text": "Hi, Pebble the baby turtle!"
  },
  {
-  "no": 528,
-  "file": "528.mp3",
+  "no": 526,
+  "file": "526.mp3",
   "keys": [
    "count.1"
   ],
@@ -4768,8 +4750,8 @@
   "text": "One."
  },
  {
-  "no": 529,
-  "file": "529.mp3",
+  "no": 527,
+  "file": "527.mp3",
   "keys": [
    "count.2"
   ],
@@ -4777,8 +4759,8 @@
   "text": "Two."
  },
  {
-  "no": 530,
-  "file": "530.mp3",
+  "no": 528,
+  "file": "528.mp3",
   "keys": [
    "count.3"
   ],
@@ -4786,8 +4768,8 @@
   "text": "Three."
  },
  {
-  "no": 531,
-  "file": "531.mp3",
+  "no": 529,
+  "file": "529.mp3",
   "keys": [
    "count.4"
   ],
@@ -4795,8 +4777,8 @@
   "text": "Four."
  },
  {
-  "no": 532,
-  "file": "532.mp3",
+  "no": 530,
+  "file": "530.mp3",
   "keys": [
    "count.5"
   ],
@@ -4804,8 +4786,8 @@
   "text": "Five."
  },
  {
-  "no": 533,
-  "file": "533.mp3",
+  "no": 531,
+  "file": "531.mp3",
   "keys": [
    "count.6"
   ],
@@ -4813,8 +4795,8 @@
   "text": "Six."
  },
  {
-  "no": 534,
-  "file": "534.mp3",
+  "no": 532,
+  "file": "532.mp3",
   "keys": [
    "count.7"
   ],
@@ -4822,8 +4804,8 @@
   "text": "Seven."
  },
  {
-  "no": 535,
-  "file": "535.mp3",
+  "no": 533,
+  "file": "533.mp3",
   "keys": [
    "count.8"
   ],
@@ -4831,8 +4813,8 @@
   "text": "Eight."
  },
  {
-  "no": 536,
-  "file": "536.mp3",
+  "no": 534,
+  "file": "534.mp3",
   "keys": [
    "count.9"
   ],
@@ -4840,8 +4822,8 @@
   "text": "Nine."
  },
  {
-  "no": 537,
-  "file": "537.mp3",
+  "no": 535,
+  "file": "535.mp3",
   "keys": [
    "count.10"
   ],
@@ -4849,8 +4831,8 @@
   "text": "Ten."
  },
  {
-  "no": 538,
-  "file": "538.mp3",
+  "no": 536,
+  "file": "536.mp3",
   "keys": [
    "count.11"
   ],
@@ -4858,8 +4840,8 @@
   "text": "Eleven."
  },
  {
-  "no": 539,
-  "file": "539.mp3",
+  "no": 537,
+  "file": "537.mp3",
   "keys": [
    "count.12"
   ],
@@ -4867,8 +4849,8 @@
   "text": "Twelve."
  },
  {
-  "no": 540,
-  "file": "540.mp3",
+  "no": 538,
+  "file": "538.mp3",
   "keys": [
    "count.13"
   ],
@@ -4876,8 +4858,8 @@
   "text": "Thirteen."
  },
  {
-  "no": 541,
-  "file": "541.mp3",
+  "no": 539,
+  "file": "539.mp3",
   "keys": [
    "count.14"
   ],
@@ -4885,8 +4867,8 @@
   "text": "Fourteen."
  },
  {
-  "no": 542,
-  "file": "542.mp3",
+  "no": 540,
+  "file": "540.mp3",
   "keys": [
    "count.15"
   ],
@@ -4894,8 +4876,8 @@
   "text": "Fifteen."
  },
  {
-  "no": 543,
-  "file": "543.mp3",
+  "no": 541,
+  "file": "541.mp3",
   "keys": [
    "count.16"
   ],
@@ -4903,8 +4885,8 @@
   "text": "Sixteen."
  },
  {
-  "no": 544,
-  "file": "544.mp3",
+  "no": 542,
+  "file": "542.mp3",
   "keys": [
    "count.17"
   ],
@@ -4912,8 +4894,8 @@
   "text": "Seventeen."
  },
  {
-  "no": 545,
-  "file": "545.mp3",
+  "no": 543,
+  "file": "543.mp3",
   "keys": [
    "count.18"
   ],
@@ -4921,8 +4903,8 @@
   "text": "Eighteen."
  },
  {
-  "no": 546,
-  "file": "546.mp3",
+  "no": 544,
+  "file": "544.mp3",
   "keys": [
    "count.19"
   ],
@@ -4930,8 +4912,8 @@
   "text": "Nineteen."
  },
  {
-  "no": 547,
-  "file": "547.mp3",
+  "no": 545,
+  "file": "545.mp3",
   "keys": [
    "count.20"
   ],
@@ -4939,8 +4921,8 @@
   "text": "Twenty."
  },
  {
-  "no": 548,
-  "file": "548.mp3",
+  "no": 546,
+  "file": "546.mp3",
   "keys": [
    "count.21"
   ],
@@ -4948,8 +4930,8 @@
   "text": "Twenty-one."
  },
  {
-  "no": 549,
-  "file": "549.mp3",
+  "no": 547,
+  "file": "547.mp3",
   "keys": [
    "count.22"
   ],
@@ -4957,8 +4939,8 @@
   "text": "Twenty-two."
  },
  {
-  "no": 550,
-  "file": "550.mp3",
+  "no": 548,
+  "file": "548.mp3",
   "keys": [
    "count.23"
   ],
@@ -4966,8 +4948,8 @@
   "text": "Twenty-three."
  },
  {
-  "no": 551,
-  "file": "551.mp3",
+  "no": 549,
+  "file": "549.mp3",
   "keys": [
    "count.24"
   ],
@@ -4975,8 +4957,8 @@
   "text": "Twenty-four."
  },
  {
-  "no": 552,
-  "file": "552.mp3",
+  "no": 550,
+  "file": "550.mp3",
   "keys": [
    "count.25"
   ],
@@ -4984,8 +4966,8 @@
   "text": "Twenty-five."
  },
  {
-  "no": 553,
-  "file": "553.mp3",
+  "no": 551,
+  "file": "551.mp3",
   "keys": [
    "count.26"
   ],
@@ -4993,8 +4975,8 @@
   "text": "Twenty-six."
  },
  {
-  "no": 554,
-  "file": "554.mp3",
+  "no": 552,
+  "file": "552.mp3",
   "keys": [
    "count.27"
   ],
@@ -5002,8 +4984,8 @@
   "text": "Twenty-seven."
  },
  {
-  "no": 555,
-  "file": "555.mp3",
+  "no": 553,
+  "file": "553.mp3",
   "keys": [
    "count.28"
   ],
@@ -5011,8 +4993,8 @@
   "text": "Twenty-eight."
  },
  {
-  "no": 556,
-  "file": "556.mp3",
+  "no": 554,
+  "file": "554.mp3",
   "keys": [
    "count.29"
   ],
@@ -5020,8 +5002,8 @@
   "text": "Twenty-nine."
  },
  {
-  "no": 557,
-  "file": "557.mp3",
+  "no": 555,
+  "file": "555.mp3",
   "keys": [
    "count.30"
   ],
@@ -5029,8 +5011,8 @@
   "text": "Thirty."
  },
  {
-  "no": 558,
-  "file": "558.mp3",
+  "no": 556,
+  "file": "556.mp3",
   "keys": [
    "count.31"
   ],
@@ -5038,8 +5020,8 @@
   "text": "Thirty-one."
  },
  {
-  "no": 559,
-  "file": "559.mp3",
+  "no": 557,
+  "file": "557.mp3",
   "keys": [
    "count.32"
   ],
@@ -5047,8 +5029,8 @@
   "text": "Thirty-two."
  },
  {
-  "no": 560,
-  "file": "560.mp3",
+  "no": 558,
+  "file": "558.mp3",
   "keys": [
    "count.33"
   ],
@@ -5056,8 +5038,8 @@
   "text": "Thirty-three."
  },
  {
-  "no": 561,
-  "file": "561.mp3",
+  "no": 559,
+  "file": "559.mp3",
   "keys": [
    "count.34"
   ],
@@ -5065,8 +5047,8 @@
   "text": "Thirty-four."
  },
  {
-  "no": 562,
-  "file": "562.mp3",
+  "no": 560,
+  "file": "560.mp3",
   "keys": [
    "count.35"
   ],
@@ -5074,8 +5056,8 @@
   "text": "Thirty-five."
  },
  {
-  "no": 563,
-  "file": "563.mp3",
+  "no": 561,
+  "file": "561.mp3",
   "keys": [
    "count.36"
   ],
@@ -5083,8 +5065,8 @@
   "text": "Thirty-six."
  },
  {
-  "no": 564,
-  "file": "564.mp3",
+  "no": 562,
+  "file": "562.mp3",
   "keys": [
    "count.37"
   ],
@@ -5092,8 +5074,8 @@
   "text": "Thirty-seven."
  },
  {
-  "no": 565,
-  "file": "565.mp3",
+  "no": 563,
+  "file": "563.mp3",
   "keys": [
    "count.38"
   ],
@@ -5101,8 +5083,8 @@
   "text": "Thirty-eight."
  },
  {
-  "no": 566,
-  "file": "566.mp3",
+  "no": 564,
+  "file": "564.mp3",
   "keys": [
    "count.39"
   ],
@@ -5110,8 +5092,8 @@
   "text": "Thirty-nine."
  },
  {
-  "no": 567,
-  "file": "567.mp3",
+  "no": 565,
+  "file": "565.mp3",
   "keys": [
    "count.40"
   ],
@@ -5119,8 +5101,8 @@
   "text": "Forty."
  },
  {
-  "no": 568,
-  "file": "568.mp3",
+  "no": 566,
+  "file": "566.mp3",
   "keys": [
    "count.41"
   ],
@@ -5128,8 +5110,8 @@
   "text": "Forty-one."
  },
  {
-  "no": 569,
-  "file": "569.mp3",
+  "no": 567,
+  "file": "567.mp3",
   "keys": [
    "count.42"
   ],
@@ -5137,8 +5119,8 @@
   "text": "Forty-two."
  },
  {
-  "no": 570,
-  "file": "570.mp3",
+  "no": 568,
+  "file": "568.mp3",
   "keys": [
    "count.43"
   ],
@@ -5146,8 +5128,8 @@
   "text": "Forty-three."
  },
  {
-  "no": 571,
-  "file": "571.mp3",
+  "no": 569,
+  "file": "569.mp3",
   "keys": [
    "count.44"
   ],
@@ -5155,8 +5137,8 @@
   "text": "Forty-four."
  },
  {
-  "no": 572,
-  "file": "572.mp3",
+  "no": 570,
+  "file": "570.mp3",
   "keys": [
    "count.45"
   ],
@@ -5164,8 +5146,8 @@
   "text": "Forty-five."
  },
  {
-  "no": 573,
-  "file": "573.mp3",
+  "no": 571,
+  "file": "571.mp3",
   "keys": [
    "count.46"
   ],
@@ -5173,8 +5155,8 @@
   "text": "Forty-six."
  },
  {
-  "no": 574,
-  "file": "574.mp3",
+  "no": 572,
+  "file": "572.mp3",
   "keys": [
    "count.47"
   ],
@@ -5182,8 +5164,8 @@
   "text": "Forty-seven."
  },
  {
-  "no": 575,
-  "file": "575.mp3",
+  "no": 573,
+  "file": "573.mp3",
   "keys": [
    "count.48"
   ],
@@ -5191,8 +5173,8 @@
   "text": "Forty-eight."
  },
  {
-  "no": 576,
-  "file": "576.mp3",
+  "no": 574,
+  "file": "574.mp3",
   "keys": [
    "count.49"
   ],
@@ -5200,8 +5182,8 @@
   "text": "Forty-nine."
  },
  {
-  "no": 577,
-  "file": "577.mp3",
+  "no": 575,
+  "file": "575.mp3",
   "keys": [
    "count.50"
   ],
@@ -5209,8 +5191,8 @@
   "text": "Fifty."
  },
  {
-  "no": 578,
-  "file": "578.mp3",
+  "no": 576,
+  "file": "576.mp3",
   "keys": [
    "count.51"
   ],
@@ -5218,8 +5200,8 @@
   "text": "Fifty-one."
  },
  {
-  "no": 579,
-  "file": "579.mp3",
+  "no": 577,
+  "file": "577.mp3",
   "keys": [
    "count.52"
   ],
@@ -5227,8 +5209,8 @@
   "text": "Fifty-two."
  },
  {
-  "no": 580,
-  "file": "580.mp3",
+  "no": 578,
+  "file": "578.mp3",
   "keys": [
    "count.53"
   ],
@@ -5236,8 +5218,8 @@
   "text": "Fifty-three."
  },
  {
-  "no": 581,
-  "file": "581.mp3",
+  "no": 579,
+  "file": "579.mp3",
   "keys": [
    "count.54"
   ],
@@ -5245,8 +5227,8 @@
   "text": "Fifty-four."
  },
  {
-  "no": 582,
-  "file": "582.mp3",
+  "no": 580,
+  "file": "580.mp3",
   "keys": [
    "count.55"
   ],
@@ -5254,8 +5236,8 @@
   "text": "Fifty-five."
  },
  {
-  "no": 583,
-  "file": "583.mp3",
+  "no": 581,
+  "file": "581.mp3",
   "keys": [
    "count.56"
   ],
@@ -5263,8 +5245,8 @@
   "text": "Fifty-six."
  },
  {
-  "no": 584,
-  "file": "584.mp3",
+  "no": 582,
+  "file": "582.mp3",
   "keys": [
    "count.57"
   ],
@@ -5272,8 +5254,8 @@
   "text": "Fifty-seven."
  },
  {
-  "no": 585,
-  "file": "585.mp3",
+  "no": 583,
+  "file": "583.mp3",
   "keys": [
    "count.58"
   ],
@@ -5281,8 +5263,8 @@
   "text": "Fifty-eight."
  },
  {
-  "no": 586,
-  "file": "586.mp3",
+  "no": 584,
+  "file": "584.mp3",
   "keys": [
    "count.59"
   ],
@@ -5290,8 +5272,8 @@
   "text": "Fifty-nine."
  },
  {
-  "no": 587,
-  "file": "587.mp3",
+  "no": 585,
+  "file": "585.mp3",
   "keys": [
    "count.60"
   ],
@@ -5299,8 +5281,8 @@
   "text": "Sixty."
  },
  {
-  "no": 588,
-  "file": "588.mp3",
+  "no": 586,
+  "file": "586.mp3",
   "keys": [
    "count.61"
   ],
@@ -5308,8 +5290,8 @@
   "text": "Sixty-one."
  },
  {
-  "no": 589,
-  "file": "589.mp3",
+  "no": 587,
+  "file": "587.mp3",
   "keys": [
    "count.62"
   ],
@@ -5317,8 +5299,8 @@
   "text": "Sixty-two."
  },
  {
-  "no": 590,
-  "file": "590.mp3",
+  "no": 588,
+  "file": "588.mp3",
   "keys": [
    "count.63"
   ],
@@ -5326,8 +5308,8 @@
   "text": "Sixty-three."
  },
  {
-  "no": 591,
-  "file": "591.mp3",
+  "no": 589,
+  "file": "589.mp3",
   "keys": [
    "count.64"
   ],
@@ -5335,8 +5317,8 @@
   "text": "Sixty-four."
  },
  {
-  "no": 592,
-  "file": "592.mp3",
+  "no": 590,
+  "file": "590.mp3",
   "keys": [
    "count.65"
   ],
@@ -5344,8 +5326,8 @@
   "text": "Sixty-five."
  },
  {
-  "no": 593,
-  "file": "593.mp3",
+  "no": 591,
+  "file": "591.mp3",
   "keys": [
    "count.66"
   ],
@@ -5353,8 +5335,8 @@
   "text": "Sixty-six."
  },
  {
-  "no": 594,
-  "file": "594.mp3",
+  "no": 592,
+  "file": "592.mp3",
   "keys": [
    "count.67"
   ],
@@ -5362,8 +5344,8 @@
   "text": "Sixty-seven."
  },
  {
-  "no": 595,
-  "file": "595.mp3",
+  "no": 593,
+  "file": "593.mp3",
   "keys": [
    "count.68"
   ],
@@ -5371,8 +5353,8 @@
   "text": "Sixty-eight."
  },
  {
-  "no": 596,
-  "file": "596.mp3",
+  "no": 594,
+  "file": "594.mp3",
   "keys": [
    "count.69"
   ],
@@ -5380,8 +5362,8 @@
   "text": "Sixty-nine."
  },
  {
-  "no": 597,
-  "file": "597.mp3",
+  "no": 595,
+  "file": "595.mp3",
   "keys": [
    "count.70"
   ],
@@ -5389,8 +5371,8 @@
   "text": "Seventy."
  },
  {
-  "no": 598,
-  "file": "598.mp3",
+  "no": 596,
+  "file": "596.mp3",
   "keys": [
    "count.71"
   ],
@@ -5398,8 +5380,8 @@
   "text": "Seventy-one."
  },
  {
-  "no": 599,
-  "file": "599.mp3",
+  "no": 597,
+  "file": "597.mp3",
   "keys": [
    "count.72"
   ],
@@ -5407,8 +5389,8 @@
   "text": "Seventy-two."
  },
  {
-  "no": 600,
-  "file": "600.mp3",
+  "no": 598,
+  "file": "598.mp3",
   "keys": [
    "count.73"
   ],
@@ -5416,8 +5398,8 @@
   "text": "Seventy-three."
  },
  {
-  "no": 601,
-  "file": "601.mp3",
+  "no": 599,
+  "file": "599.mp3",
   "keys": [
    "count.74"
   ],
@@ -5425,8 +5407,8 @@
   "text": "Seventy-four."
  },
  {
-  "no": 602,
-  "file": "602.mp3",
+  "no": 600,
+  "file": "600.mp3",
   "keys": [
    "count.75"
   ],
@@ -5434,8 +5416,8 @@
   "text": "Seventy-five."
  },
  {
-  "no": 603,
-  "file": "603.mp3",
+  "no": 601,
+  "file": "601.mp3",
   "keys": [
    "count.76"
   ],
@@ -5443,8 +5425,8 @@
   "text": "Seventy-six."
  },
  {
-  "no": 604,
-  "file": "604.mp3",
+  "no": 602,
+  "file": "602.mp3",
   "keys": [
    "count.77"
   ],
@@ -5452,8 +5434,8 @@
   "text": "Seventy-seven."
  },
  {
-  "no": 605,
-  "file": "605.mp3",
+  "no": 603,
+  "file": "603.mp3",
   "keys": [
    "count.78"
   ],
@@ -5461,8 +5443,8 @@
   "text": "Seventy-eight."
  },
  {
-  "no": 606,
-  "file": "606.mp3",
+  "no": 604,
+  "file": "604.mp3",
   "keys": [
    "count.79"
   ],
@@ -5470,8 +5452,8 @@
   "text": "Seventy-nine."
  },
  {
-  "no": 607,
-  "file": "607.mp3",
+  "no": 605,
+  "file": "605.mp3",
   "keys": [
    "count.80"
   ],
@@ -5479,8 +5461,8 @@
   "text": "Eighty."
  },
  {
-  "no": 608,
-  "file": "608.mp3",
+  "no": 606,
+  "file": "606.mp3",
   "keys": [
    "count.81"
   ],
@@ -5488,8 +5470,8 @@
   "text": "Eighty-one."
  },
  {
-  "no": 609,
-  "file": "609.mp3",
+  "no": 607,
+  "file": "607.mp3",
   "keys": [
    "count.82"
   ],
@@ -5497,8 +5479,8 @@
   "text": "Eighty-two."
  },
  {
-  "no": 610,
-  "file": "610.mp3",
+  "no": 608,
+  "file": "608.mp3",
   "keys": [
    "count.83"
   ],
@@ -5506,8 +5488,8 @@
   "text": "Eighty-three."
  },
  {
-  "no": 611,
-  "file": "611.mp3",
+  "no": 609,
+  "file": "609.mp3",
   "keys": [
    "count.84"
   ],
@@ -5515,8 +5497,8 @@
   "text": "Eighty-four."
  },
  {
-  "no": 612,
-  "file": "612.mp3",
+  "no": 610,
+  "file": "610.mp3",
   "keys": [
    "count.85"
   ],
@@ -5524,8 +5506,8 @@
   "text": "Eighty-five."
  },
  {
-  "no": 613,
-  "file": "613.mp3",
+  "no": 611,
+  "file": "611.mp3",
   "keys": [
    "count.86"
   ],
@@ -5533,8 +5515,8 @@
   "text": "Eighty-six."
  },
  {
-  "no": 614,
-  "file": "614.mp3",
+  "no": 612,
+  "file": "612.mp3",
   "keys": [
    "count.87"
   ],
@@ -5542,8 +5524,8 @@
   "text": "Eighty-seven."
  },
  {
-  "no": 615,
-  "file": "615.mp3",
+  "no": 613,
+  "file": "613.mp3",
   "keys": [
    "count.88"
   ],
@@ -5551,8 +5533,8 @@
   "text": "Eighty-eight."
  },
  {
-  "no": 616,
-  "file": "616.mp3",
+  "no": 614,
+  "file": "614.mp3",
   "keys": [
    "count.89"
   ],
@@ -5560,8 +5542,8 @@
   "text": "Eighty-nine."
  },
  {
-  "no": 617,
-  "file": "617.mp3",
+  "no": 615,
+  "file": "615.mp3",
   "keys": [
    "count.90"
   ],
@@ -5569,8 +5551,8 @@
   "text": "Ninety."
  },
  {
-  "no": 618,
-  "file": "618.mp3",
+  "no": 616,
+  "file": "616.mp3",
   "keys": [
    "count.91"
   ],
@@ -5578,8 +5560,8 @@
   "text": "Ninety-one."
  },
  {
-  "no": 619,
-  "file": "619.mp3",
+  "no": 617,
+  "file": "617.mp3",
   "keys": [
    "count.92"
   ],
@@ -5587,8 +5569,8 @@
   "text": "Ninety-two."
  },
  {
-  "no": 620,
-  "file": "620.mp3",
+  "no": 618,
+  "file": "618.mp3",
   "keys": [
    "count.93"
   ],
@@ -5596,8 +5578,8 @@
   "text": "Ninety-three."
  },
  {
-  "no": 621,
-  "file": "621.mp3",
+  "no": 619,
+  "file": "619.mp3",
   "keys": [
    "count.94"
   ],
@@ -5605,8 +5587,8 @@
   "text": "Ninety-four."
  },
  {
-  "no": 622,
-  "file": "622.mp3",
+  "no": 620,
+  "file": "620.mp3",
   "keys": [
    "count.95"
   ],
@@ -5614,8 +5596,8 @@
   "text": "Ninety-five."
  },
  {
-  "no": 623,
-  "file": "623.mp3",
+  "no": 621,
+  "file": "621.mp3",
   "keys": [
    "count.96"
   ],
@@ -5623,8 +5605,8 @@
   "text": "Ninety-six."
  },
  {
-  "no": 624,
-  "file": "624.mp3",
+  "no": 622,
+  "file": "622.mp3",
   "keys": [
    "count.97"
   ],
@@ -5632,8 +5614,8 @@
   "text": "Ninety-seven."
  },
  {
-  "no": 625,
-  "file": "625.mp3",
+  "no": 623,
+  "file": "623.mp3",
   "keys": [
    "count.98"
   ],
@@ -5641,8 +5623,8 @@
   "text": "Ninety-eight."
  },
  {
-  "no": 626,
-  "file": "626.mp3",
+  "no": 624,
+  "file": "624.mp3",
   "keys": [
    "count.99"
   ],
@@ -5650,8 +5632,8 @@
   "text": "Ninety-nine."
  },
  {
-  "no": 627,
-  "file": "627.mp3",
+  "no": 625,
+  "file": "625.mp3",
   "keys": [
    "count.100"
   ],
@@ -5659,8 +5641,8 @@
   "text": "One hundred."
  },
  {
-  "no": 628,
-  "file": "628.mp3",
+  "no": 626,
+  "file": "626.mp3",
   "keys": [
    "wrapUp.bubble:1"
   ],
@@ -5668,8 +5650,8 @@
   "text": "Games played today: one. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 629,
-  "file": "629.mp3",
+  "no": 627,
+  "file": "627.mp3",
   "keys": [
    "wrapUp.bubble:2"
   ],
@@ -5677,8 +5659,8 @@
   "text": "Games played today: two. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 630,
-  "file": "630.mp3",
+  "no": 628,
+  "file": "628.mp3",
   "keys": [
    "wrapUp.bubble:3"
   ],
@@ -5686,8 +5668,8 @@
   "text": "Games played today: three. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 631,
-  "file": "631.mp3",
+  "no": 629,
+  "file": "629.mp3",
   "keys": [
    "wrapUp.bubble:4"
   ],
@@ -5695,8 +5677,8 @@
   "text": "Games played today: four. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 632,
-  "file": "632.mp3",
+  "no": 630,
+  "file": "630.mp3",
   "keys": [
    "wrapUp.bubble:5"
   ],
@@ -5704,8 +5686,8 @@
   "text": "Games played today: five. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 633,
-  "file": "633.mp3",
+  "no": 631,
+  "file": "631.mp3",
   "keys": [
    "wrapUp.bubble:6"
   ],
@@ -5713,8 +5695,8 @@
   "text": "Games played today: six. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 634,
-  "file": "634.mp3",
+  "no": 632,
+  "file": "632.mp3",
   "keys": [
    "wrapUp.bubble:7"
   ],
@@ -5722,8 +5704,8 @@
   "text": "Games played today: seven. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 635,
-  "file": "635.mp3",
+  "no": 633,
+  "file": "633.mp3",
   "keys": [
    "wrapUp.bubble:8"
   ],
@@ -5731,8 +5713,8 @@
   "text": "Games played today: eight. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 636,
-  "file": "636.mp3",
+  "no": 634,
+  "file": "634.mp3",
   "keys": [
    "wrapUp.bubble:9"
   ],
@@ -5740,8 +5722,8 @@
   "text": "Games played today: nine. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 637,
-  "file": "637.mp3",
+  "no": 635,
+  "file": "635.mp3",
   "keys": [
    "wrapUp.bubble:10"
   ],
@@ -5749,8 +5731,8 @@
   "text": "Games played today: ten. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 638,
-  "file": "638.mp3",
+  "no": 636,
+  "file": "636.mp3",
   "keys": [
    "wrapUp.bubble:11"
   ],
@@ -5758,8 +5740,8 @@
   "text": "Games played today: eleven. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 639,
-  "file": "639.mp3",
+  "no": 637,
+  "file": "637.mp3",
   "keys": [
    "wrapUp.bubble:12"
   ],
@@ -5767,8 +5749,8 @@
   "text": "Games played today: twelve. Yawn... Lulu is getting sleepy. See you soon!"
  },
  {
-  "no": 640,
-  "file": "640.mp3",
+  "no": 638,
+  "file": "638.mp3",
   "keys": [
    "firstVisit.workshop"
   ],
@@ -5776,8 +5758,8 @@
   "text": "Make furniture with the things you collected. When you have enough, tap here!"
  },
  {
-  "no": 641,
-  "file": "641.mp3",
+  "no": 639,
+  "file": "639.mp3",
   "keys": [
    "firstVisit.decorate"
   ],
@@ -5785,8 +5767,8 @@
   "text": "Pick a piece of furniture and put it in your room!"
  },
  {
-  "no": 642,
-  "file": "642.mp3",
+  "no": 640,
+  "file": "640.mp3",
   "keys": [
    "firstVisit.festival"
   ],
@@ -5794,8 +5776,8 @@
   "text": "Tap a stage and Lulu walks there. Solve that village's puzzle on the stage!"
  },
  {
-  "no": 643,
-  "file": "643.mp3",
+  "no": 641,
+  "file": "641.mp3",
   "keys": [
    "basket.done"
   ],
@@ -5803,8 +5785,8 @@
   "text": "Your basket is full! You mixed up lots of different games."
  },
  {
-  "no": 644,
-  "file": "644.mp3",
+  "no": 642,
+  "file": "642.mp3",
   "keys": [
    "basket.title"
   ],
@@ -5812,8 +5794,8 @@
   "text": "Mix-up basket"
  },
  {
-  "no": 645,
-  "file": "645.mp3",
+  "no": 643,
+  "file": "643.mp3",
   "keys": [
    "world.hint"
   ],
@@ -5821,8 +5803,8 @@
   "text": "Tap a village, shop or tent and Lulu will walk there. Arrow keys work too."
  },
  {
-  "no": 646,
-  "file": "646.mp3",
+  "no": 644,
+  "file": "644.mp3",
   "keys": [
    "stickers.title"
   ],
@@ -5830,8 +5812,8 @@
   "text": "Sticker Book"
  },
  {
-  "no": 647,
-  "file": "647.mp3",
+  "no": 645,
+  "file": "645.mp3",
   "keys": [
    "inventory.title"
   ],
@@ -5839,8 +5821,8 @@
   "text": "My Bag…"
  },
  {
-  "no": 648,
-  "file": "648.mp3",
+  "no": 646,
+  "file": "646.mp3",
   "keys": [
    "daily.title"
   ],
@@ -5848,8 +5830,8 @@
   "text": "Today's puzzle"
  },
  {
-  "no": 649,
-  "file": "649.mp3",
+  "no": 647,
+  "file": "647.mp3",
   "keys": [
    "growth.done:counting"
   ],
@@ -5857,8 +5839,8 @@
   "text": "Counting: I can do it all!"
  },
  {
-  "no": 650,
-  "file": "650.mp3",
+  "no": 648,
+  "file": "648.mp3",
   "keys": [
    "growth.practicing:counting"
   ],
@@ -5866,8 +5848,8 @@
   "text": "Counting: I am practicing."
  },
  {
-  "no": 651,
-  "file": "651.mp3",
+  "no": 649,
+  "file": "649.mp3",
   "keys": [
    "growth.later:counting"
   ],
@@ -5875,8 +5857,8 @@
   "text": "Counting: Coming soon."
  },
  {
-  "no": 652,
-  "file": "652.mp3",
+  "no": 650,
+  "file": "650.mp3",
   "keys": [
    "growth.done:comparing"
   ],
@@ -5884,8 +5866,8 @@
   "text": "Comparing: I can do it all!"
  },
  {
-  "no": 653,
-  "file": "653.mp3",
+  "no": 651,
+  "file": "651.mp3",
   "keys": [
    "growth.practicing:comparing"
   ],
@@ -5893,8 +5875,8 @@
   "text": "Comparing: I am practicing."
  },
  {
-  "no": 654,
-  "file": "654.mp3",
+  "no": 652,
+  "file": "652.mp3",
   "keys": [
    "growth.later:comparing"
   ],
@@ -5902,8 +5884,8 @@
   "text": "Comparing: Coming soon."
  },
  {
-  "no": 655,
-  "file": "655.mp3",
+  "no": 653,
+  "file": "653.mp3",
   "keys": [
    "growth.done:addition"
   ],
@@ -5911,8 +5893,8 @@
   "text": "Adding: I can do it all!"
  },
  {
-  "no": 656,
-  "file": "656.mp3",
+  "no": 654,
+  "file": "654.mp3",
   "keys": [
    "growth.practicing:addition"
   ],
@@ -5920,8 +5902,8 @@
   "text": "Adding: I am practicing."
  },
  {
-  "no": 657,
-  "file": "657.mp3",
+  "no": 655,
+  "file": "655.mp3",
   "keys": [
    "growth.later:addition"
   ],
@@ -5929,8 +5911,8 @@
   "text": "Adding: Coming soon."
  },
  {
-  "no": 658,
-  "file": "658.mp3",
+  "no": 656,
+  "file": "656.mp3",
   "keys": [
    "growth.done:subtraction"
   ],
@@ -5938,8 +5920,8 @@
   "text": "Taking away: I can do it all!"
  },
  {
-  "no": 659,
-  "file": "659.mp3",
+  "no": 657,
+  "file": "657.mp3",
   "keys": [
    "growth.practicing:subtraction"
   ],
@@ -5947,8 +5929,8 @@
   "text": "Taking away: I am practicing."
  },
  {
-  "no": 660,
-  "file": "660.mp3",
+  "no": 658,
+  "file": "658.mp3",
   "keys": [
    "growth.later:subtraction"
   ],
@@ -5956,8 +5938,8 @@
   "text": "Taking away: Coming soon."
  },
  {
-  "no": 661,
-  "file": "661.mp3",
+  "no": 659,
+  "file": "659.mp3",
   "keys": [
    "growth.done:patterns"
   ],
@@ -5965,8 +5947,8 @@
   "text": "Patterns: I can do it all!"
  },
  {
-  "no": 662,
-  "file": "662.mp3",
+  "no": 660,
+  "file": "660.mp3",
   "keys": [
    "growth.practicing:patterns"
   ],
@@ -5974,8 +5956,8 @@
   "text": "Patterns: I am practicing."
  },
  {
-  "no": 663,
-  "file": "663.mp3",
+  "no": 661,
+  "file": "661.mp3",
   "keys": [
    "growth.later:patterns"
   ],
@@ -5983,8 +5965,8 @@
   "text": "Patterns: Coming soon."
  },
  {
-  "no": 664,
-  "file": "664.mp3",
+  "no": 662,
+  "file": "662.mp3",
   "keys": [
    "growth.done:shapes"
   ],
@@ -5992,8 +5974,8 @@
   "text": "Shapes: I can do it all!"
  },
  {
-  "no": 665,
-  "file": "665.mp3",
+  "no": 663,
+  "file": "663.mp3",
   "keys": [
    "growth.practicing:shapes"
   ],
@@ -6001,8 +5983,8 @@
   "text": "Shapes: I am practicing."
  },
  {
-  "no": 666,
-  "file": "666.mp3",
+  "no": 664,
+  "file": "664.mp3",
   "keys": [
    "growth.later:shapes"
   ],
@@ -6010,8 +5992,8 @@
   "text": "Shapes: Coming soon."
  },
  {
-  "no": 667,
-  "file": "667.mp3",
+  "no": 665,
+  "file": "665.mp3",
   "keys": [
    "growth.done:measuring"
   ],
@@ -6019,8 +6001,8 @@
   "text": "Measuring: I can do it all!"
  },
  {
-  "no": 668,
-  "file": "668.mp3",
+  "no": 666,
+  "file": "666.mp3",
   "keys": [
    "growth.practicing:measuring"
   ],
@@ -6028,8 +6010,8 @@
   "text": "Measuring: I am practicing."
  },
  {
-  "no": 669,
-  "file": "669.mp3",
+  "no": 667,
+  "file": "667.mp3",
   "keys": [
    "growth.later:measuring"
   ],
@@ -6037,8 +6019,8 @@
   "text": "Measuring: Coming soon."
  },
  {
-  "no": 670,
-  "file": "670.mp3",
+  "no": 668,
+  "file": "668.mp3",
   "keys": [
    "growth.done:clock"
   ],
@@ -6046,8 +6028,8 @@
   "text": "Clocks: I can do it all!"
  },
  {
-  "no": 671,
-  "file": "671.mp3",
+  "no": 669,
+  "file": "669.mp3",
   "keys": [
    "growth.practicing:clock"
   ],
@@ -6055,8 +6037,8 @@
   "text": "Clocks: I am practicing."
  },
  {
-  "no": 672,
-  "file": "672.mp3",
+  "no": 670,
+  "file": "670.mp3",
   "keys": [
    "growth.later:clock"
   ],
@@ -6064,8 +6046,8 @@
   "text": "Clocks: Coming soon."
  },
  {
-  "no": 673,
-  "file": "673.mp3",
+  "no": 671,
+  "file": "671.mp3",
   "keys": [
    "growth.done:sharing"
   ],
@@ -6073,8 +6055,8 @@
   "text": "Sharing: I can do it all!"
  },
  {
-  "no": 674,
-  "file": "674.mp3",
+  "no": 672,
+  "file": "672.mp3",
   "keys": [
    "growth.practicing:sharing"
   ],
@@ -6082,8 +6064,8 @@
   "text": "Sharing: I am practicing."
  },
  {
-  "no": 675,
-  "file": "675.mp3",
+  "no": 673,
+  "file": "673.mp3",
   "keys": [
    "growth.later:sharing"
   ],
@@ -6091,8 +6073,8 @@
   "text": "Sharing: Coming soon."
  },
  {
-  "no": 676,
-  "file": "676.mp3",
+  "no": 674,
+  "file": "674.mp3",
   "keys": [
    "growth.done:multiplying"
   ],
@@ -6100,8 +6082,8 @@
   "text": "Multiplying: I can do it all!"
  },
  {
-  "no": 677,
-  "file": "677.mp3",
+  "no": 675,
+  "file": "675.mp3",
   "keys": [
    "growth.practicing:multiplying"
   ],
@@ -6109,8 +6091,8 @@
   "text": "Multiplying: I am practicing."
  },
  {
-  "no": 678,
-  "file": "678.mp3",
+  "no": 676,
+  "file": "676.mp3",
   "keys": [
    "growth.later:multiplying"
   ],
@@ -6118,8 +6100,8 @@
   "text": "Multiplying: Coming soon."
  },
  {
-  "no": 679,
-  "file": "679.mp3",
+  "no": 677,
+  "file": "677.mp3",
   "keys": [
    "growth.done:chain"
   ],
@@ -6127,8 +6109,8 @@
   "text": "Bead necklace: I can do it all!"
  },
  {
-  "no": 680,
-  "file": "680.mp3",
+  "no": 678,
+  "file": "678.mp3",
   "keys": [
    "growth.practicing:chain"
   ],
@@ -6136,8 +6118,8 @@
   "text": "Bead necklace: I am practicing."
  },
  {
-  "no": 681,
-  "file": "681.mp3",
+  "no": 679,
+  "file": "679.mp3",
   "keys": [
    "growth.later:chain"
   ],
@@ -6145,8 +6127,8 @@
   "text": "Bead necklace: Coming soon."
  },
  {
-  "no": 682,
-  "file": "682.mp3",
+  "no": 680,
+  "file": "680.mp3",
   "keys": [
    "room.tips.welcomeBack"
   ],
@@ -6154,8 +6136,8 @@
   "text": "So nice to see you again! Which game shall we play today?"
  },
  {
-  "no": 683,
-  "file": "683.mp3",
+  "no": 681,
+  "file": "681.mp3",
   "keys": [
    "wrapUp.bubbleDay:1"
   ],
@@ -6163,8 +6145,8 @@
   "text": "Games played today: one. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 684,
-  "file": "684.mp3",
+  "no": 682,
+  "file": "682.mp3",
   "keys": [
    "wrapUp.bubbleDay:2"
   ],
@@ -6172,8 +6154,8 @@
   "text": "Games played today: two. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 685,
-  "file": "685.mp3",
+  "no": 683,
+  "file": "683.mp3",
   "keys": [
    "wrapUp.bubbleDay:3"
   ],
@@ -6181,8 +6163,8 @@
   "text": "Games played today: three. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 686,
-  "file": "686.mp3",
+  "no": 684,
+  "file": "684.mp3",
   "keys": [
    "wrapUp.bubbleDay:4"
   ],
@@ -6190,8 +6172,8 @@
   "text": "Games played today: four. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 687,
-  "file": "687.mp3",
+  "no": 685,
+  "file": "685.mp3",
   "keys": [
    "wrapUp.bubbleDay:5"
   ],
@@ -6199,8 +6181,8 @@
   "text": "Games played today: five. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 688,
-  "file": "688.mp3",
+  "no": 686,
+  "file": "686.mp3",
   "keys": [
    "wrapUp.bubbleDay:6"
   ],
@@ -6208,8 +6190,8 @@
   "text": "Games played today: six. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 689,
-  "file": "689.mp3",
+  "no": 687,
+  "file": "687.mp3",
   "keys": [
    "wrapUp.bubbleDay:7"
   ],
@@ -6217,8 +6199,8 @@
   "text": "Games played today: seven. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 690,
-  "file": "690.mp3",
+  "no": 688,
+  "file": "688.mp3",
   "keys": [
    "wrapUp.bubbleDay:8"
   ],
@@ -6226,8 +6208,8 @@
   "text": "Games played today: eight. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 691,
-  "file": "691.mp3",
+  "no": 689,
+  "file": "689.mp3",
   "keys": [
    "wrapUp.bubbleDay:9"
   ],
@@ -6235,8 +6217,8 @@
   "text": "Games played today: nine. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 692,
-  "file": "692.mp3",
+  "no": 690,
+  "file": "690.mp3",
   "keys": [
    "wrapUp.bubbleDay:10"
   ],
@@ -6244,8 +6226,8 @@
   "text": "Games played today: ten. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 693,
-  "file": "693.mp3",
+  "no": 691,
+  "file": "691.mp3",
   "keys": [
    "wrapUp.bubbleDay:11"
   ],
@@ -6253,8 +6235,8 @@
   "text": "Games played today: eleven. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 694,
-  "file": "694.mp3",
+  "no": 692,
+  "file": "692.mp3",
   "keys": [
    "wrapUp.bubbleDay:12"
   ],
@@ -6262,8 +6244,8 @@
   "text": "Games played today: twelve. Lulu is going to have a snack and a little rest. See you soon!"
  },
  {
-  "no": 695,
-  "file": "695.mp3",
+  "no": 693,
+  "file": "693.mp3",
   "keys": [
    "quick.title"
   ],
@@ -6271,8 +6253,8 @@
   "text": "Quick Look…"
  },
  {
-  "no": 696,
-  "file": "696.mp3",
+  "no": 694,
+  "file": "694.mp3",
   "keys": [
    "quick.intro"
   ],
@@ -6280,8 +6262,8 @@
   "text": "The dots will pop up and hide. Don’t count one by one. Look at the shape!"
  },
  {
-  "no": 697,
-  "file": "697.mp3",
+  "no": 695,
+  "file": "695.mp3",
   "keys": [
    "quick.ready"
   ],
@@ -6289,8 +6271,8 @@
   "text": "Tap Look when you’re ready."
  },
  {
-  "no": 698,
-  "file": "698.mp3",
+  "no": 696,
+  "file": "696.mp3",
   "keys": [
    "quick.watch"
   ],
@@ -6298,8 +6280,8 @@
   "text": "Watch closely!"
  },
  {
-  "no": 699,
-  "file": "699.mp3",
+  "no": 697,
+  "file": "697.mp3",
   "keys": [
    "quick.ask"
   ],
@@ -6307,8 +6289,8 @@
   "text": "How many were there?"
  },
  {
-  "no": 700,
-  "file": "700.mp3",
+  "no": 698,
+  "file": "698.mp3",
   "keys": [
    "quick.lookAgain"
   ],
@@ -6316,8 +6298,8 @@
   "text": "Almost! Tap Look again to see them once more."
  },
  {
-  "no": 701,
-  "file": "701.mp3",
+  "no": 699,
+  "file": "699.mp3",
   "keys": [
    "quick.whySay"
   ],
@@ -6325,8 +6307,8 @@
   "text": "Looking at the shape helps you count fast."
  },
  {
-  "no": 702,
-  "file": "702.mp3",
+  "no": 700,
+  "file": "700.mp3",
   "keys": [
    "quick.done"
   ],
@@ -6334,8 +6316,8 @@
   "text": "You finished Quick Look! Your eyes are so fast."
  },
  {
-  "no": 703,
-  "file": "703.mp3",
+  "no": 701,
+  "file": "701.mp3",
   "keys": [
    "quick.moreNext"
   ],
@@ -6343,8 +6325,8 @@
   "text": "Next time there will be a few more dots."
  },
  {
-  "no": 704,
-  "file": "704.mp3",
+  "no": 702,
+  "file": "702.mp3",
   "keys": [
    "math.rightPrefix",
    "bonus"
@@ -6353,8 +6335,8 @@
   "text": "Yes!"
  },
  {
-  "no": 705,
-  "file": "705.mp3",
+  "no": 703,
+  "file": "703.mp3",
   "keys": [
    "tenPairs.title"
   ],
@@ -6362,8 +6344,8 @@
   "text": "Pairs of Ten"
  },
  {
-  "no": 706,
-  "file": "706.mp3",
+  "no": 704,
+  "file": "704.mp3",
   "keys": [
    "tenPairs.intro"
   ],
@@ -6371,8 +6353,8 @@
   "text": "Find pairs that add up to ten. First, tap one card!"
  },
  {
-  "no": 707,
-  "file": "707.mp3",
+  "no": 705,
+  "file": "705.mp3",
   "keys": [
    "tenPairs.pick"
   ],
@@ -6380,8 +6362,8 @@
   "text": "Tap one card."
  },
  {
-  "no": 708,
-  "file": "708.mp3",
+  "no": 706,
+  "file": "706.mp3",
   "keys": [
    "tenPairs.empty"
   ],
@@ -6389,8 +6371,8 @@
   "text": "How many empty spots? Find the card with that many."
  },
  {
-  "no": 709,
-  "file": "709.mp3",
+  "no": 707,
+  "file": "707.mp3",
   "keys": [
    "tenPairs.think"
   ],
@@ -6398,8 +6380,8 @@
   "text": "How many more make ten? Try it in your head."
  },
  {
-  "no": 710,
-  "file": "710.mp3",
+  "no": 708,
+  "file": "708.mp3",
   "keys": [
    "tenPairs.few"
   ],
@@ -6407,8 +6389,8 @@
   "text": "Not enough yet. Look for a bigger number."
  },
  {
-  "no": 711,
-  "file": "711.mp3",
+  "no": 709,
+  "file": "709.mp3",
   "keys": [
    "tenPairs.many"
   ],
@@ -6416,8 +6398,8 @@
   "text": "That is more than ten. Look for a smaller number."
  },
  {
-  "no": 712,
-  "file": "712.mp3",
+  "no": 710,
+  "file": "710.mp3",
   "keys": [
    "tenPairs.star"
   ],
@@ -6425,8 +6407,8 @@
   "text": "Try the card with the star."
  },
  {
-  "no": 713,
-  "file": "713.mp3",
+  "no": 711,
+  "file": "711.mp3",
   "keys": [
    "tenPairs.nextPair"
   ],
@@ -6434,8 +6416,8 @@
   "text": "Find the next pair."
  },
  {
-  "no": 714,
-  "file": "714.mp3",
+  "no": 712,
+  "file": "712.mp3",
   "keys": [
    "tenPairs.boardDone"
   ],
@@ -6443,8 +6425,8 @@
   "text": "You matched every card!"
  },
  {
-  "no": 715,
-  "file": "715.mp3",
+  "no": 713,
+  "file": "713.mp3",
   "keys": [
    "tenPairs.done"
   ],
@@ -6452,8 +6434,8 @@
   "text": "You found all the pairs of ten! Great thinking."
  },
  {
-  "no": 716,
-  "file": "716.mp3",
+  "no": 714,
+  "file": "714.mp3",
   "keys": [
    "tenPairs.moreNext"
   ],
@@ -6461,8 +6443,8 @@
   "text": "Next time the cards will be a little trickier."
  },
  {
-  "no": 717,
-  "file": "717.mp3",
+  "no": 715,
+  "file": "715.mp3",
   "keys": [
    "starLine.title"
   ],
@@ -6470,8 +6452,8 @@
   "text": "Hang the Star"
  },
  {
-  "no": 718,
-  "file": "718.mp3",
+  "no": 716,
+  "file": "716.mp3",
   "keys": [
    "starLine.intro"
   ],
@@ -6479,8 +6461,8 @@
   "text": "Where does this number belong? Tap the line to place the star, then tap Hang it here!"
  },
  {
-  "no": 719,
-  "file": "719.mp3",
+  "no": 717,
+  "file": "717.mp3",
   "keys": [
    "starLine.ask"
   ],
@@ -6488,8 +6470,8 @@
   "text": "Where does this number belong on the line?"
  },
  {
-  "no": 720,
-  "file": "720.mp3",
+  "no": 718,
+  "file": "718.mp3",
   "keys": [
    "starLine.exact"
   ],
@@ -6497,8 +6479,8 @@
   "text": "That is the exact spot!"
  },
  {
-  "no": 721,
-  "file": "721.mp3",
+  "no": 719,
+  "file": "719.mp3",
   "keys": [
    "starLine.near"
   ],
@@ -6506,8 +6488,8 @@
   "text": "So close!"
  },
  {
-  "no": 722,
-  "file": "722.mp3",
+  "no": 720,
+  "file": "720.mp3",
   "keys": [
    "starLine.moreRight"
   ],
@@ -6515,8 +6497,8 @@
   "text": "A little more to the right. Look at the middle number and try again."
  },
  {
-  "no": 723,
-  "file": "723.mp3",
+  "no": 721,
+  "file": "721.mp3",
   "keys": [
    "starLine.moreLeft"
   ],
@@ -6524,8 +6506,8 @@
   "text": "A little more to the left. Look at the middle number and try again."
  },
  {
-  "no": 724,
-  "file": "724.mp3",
+  "no": 722,
+  "file": "722.mp3",
   "keys": [
    "starLine.here"
   ],
@@ -6533,8 +6515,8 @@
   "text": "It belongs right here."
  },
  {
-  "no": 725,
-  "file": "725.mp3",
+  "no": 723,
+  "file": "723.mp3",
   "keys": [
    "starLine.done"
   ],
@@ -6542,8 +6524,8 @@
   "text": "You hung every star! The night sky is so bright."
  },
  {
-  "no": 726,
-  "file": "726.mp3",
+  "no": 724,
+  "file": "724.mp3",
   "keys": [
    "starLine.moreNext"
   ],
@@ -6551,8 +6533,8 @@
   "text": "Next time the line will be a little trickier."
  },
  {
-  "no": 727,
-  "file": "727.mp3",
+  "no": 725,
+  "file": "725.mp3",
   "keys": [
    "say.room.bonus"
   ],
@@ -6560,8 +6542,8 @@
   "text": "There is a new bonus game. Look at the bottom of the game list!"
  },
  {
-  "no": 728,
-  "file": "728.mp3",
+  "no": 726,
+  "file": "726.mp3",
   "keys": [
    "balance.title"
   ],
@@ -6569,8 +6551,8 @@
   "text": "Balance the Scale"
  },
  {
-  "no": 729,
-  "file": "729.mp3",
+  "no": 727,
+  "file": "727.mp3",
   "keys": [
    "balance.intro"
   ],
@@ -6578,8 +6560,8 @@
   "text": "Make both sides of the scale the same. Which number goes in the empty spot?"
  },
  {
-  "no": 730,
-  "file": "730.mp3",
+  "no": 728,
+  "file": "728.mp3",
   "keys": [
    "balance.ask"
   ],
@@ -6587,8 +6569,8 @@
   "text": "Which number makes both sides the same?"
  },
  {
-  "no": 731,
-  "file": "731.mp3",
+  "no": 729,
+  "file": "729.mp3",
   "keys": [
    "balance.heavy"
   ],
@@ -6596,8 +6578,8 @@
   "text": "The right side is heavier. Try a smaller number."
  },
  {
-  "no": 732,
-  "file": "732.mp3",
+  "no": 730,
+  "file": "730.mp3",
   "keys": [
    "balance.light"
   ],
@@ -6605,8 +6587,8 @@
   "text": "The left side is heavier. Try a bigger number."
  },
  {
-  "no": 733,
-  "file": "733.mp3",
+  "no": 731,
+  "file": "731.mp3",
   "keys": [
    "balance.meaning"
   ],
@@ -6614,8 +6596,8 @@
   "text": "The equal sign means both sides are the same."
  },
  {
-  "no": 734,
-  "file": "734.mp3",
+  "no": 732,
+  "file": "732.mp3",
   "keys": [
    "balance.done"
   ],
@@ -6623,8 +6605,8 @@
   "text": "You balanced all five scales! Great thinking."
  },
  {
-  "no": 735,
-  "file": "735.mp3",
+  "no": 733,
+  "file": "733.mp3",
   "keys": [
    "balance.moreNext"
   ],
@@ -6632,8 +6614,8 @@
   "text": "Next time the scales will be a little trickier."
  },
  {
-  "no": 736,
-  "file": "736.mp3",
+  "no": 734,
+  "file": "734.mp3",
   "keys": [
    "numberBoard.title"
   ],
@@ -6641,8 +6623,8 @@
   "text": "Number Board"
  },
  {
-  "no": 737,
-  "file": "737.mp3",
+  "no": 735,
+  "file": "735.mp3",
   "keys": [
    "numberBoard.intro"
   ],
@@ -6650,8 +6632,8 @@
   "text": "One number is missing from the board. Which number goes in the question mark spot?"
  },
  {
-  "no": 738,
-  "file": "738.mp3",
+  "no": 736,
+  "file": "736.mp3",
   "keys": [
    "numberBoard.ask"
   ],
@@ -6659,8 +6641,8 @@
   "text": "Which number goes in the question mark spot?"
  },
  {
-  "no": 739,
-  "file": "739.mp3",
+  "no": 737,
+  "file": "737.mp3",
   "keys": [
    "numberBoard.hint"
   ],
@@ -6668,8 +6650,8 @@
   "text": "Almost! Look at the numbers right next to it, and just above or below."
  },
  {
-  "no": 740,
-  "file": "740.mp3",
+  "no": 738,
+  "file": "738.mp3",
   "keys": [
    "numberBoard.filled"
   ],
@@ -6677,8 +6659,8 @@
   "text": "You filled the empty spot!"
  },
  {
-  "no": 741,
-  "file": "741.mp3",
+  "no": 739,
+  "file": "739.mp3",
   "keys": [
    "numberBoard.rule"
   ],
@@ -6686,8 +6668,8 @@
   "text": "One step to the side is one more. One step down is ten more."
  },
  {
-  "no": 742,
-  "file": "742.mp3",
+  "no": 740,
+  "file": "740.mp3",
   "keys": [
    "numberBoard.done"
   ],
@@ -6695,8 +6677,8 @@
   "text": "You filled every empty spot! Great thinking."
  },
  {
-  "no": 743,
-  "file": "743.mp3",
+  "no": 741,
+  "file": "741.mp3",
   "keys": [
    "numberBoard.moreNext"
   ],
@@ -6704,8 +6686,8 @@
   "text": "Next time the board will be a little trickier."
  },
  {
-  "no": 744,
-  "file": "744.mp3",
+  "no": 742,
+  "file": "742.mp3",
   "keys": [
    "evenPonds.title"
   ],
@@ -6713,8 +6695,8 @@
   "text": "Even Ponds…"
  },
  {
-  "no": 745,
-  "file": "745.mp3",
+  "no": 743,
+  "file": "743.mp3",
   "keys": [
    "evenPonds.intro"
   ],
@@ -6722,8 +6704,8 @@
   "text": "Make both ponds have the same number of ducks. Tap a pond to send one duck across!"
  },
  {
-  "no": 746,
-  "file": "746.mp3",
+  "no": 744,
+  "file": "744.mp3",
   "keys": [
    "evenPonds.ask"
   ],
@@ -6731,8 +6713,8 @@
   "text": "Make both ponds have the same number of ducks."
  },
  {
-  "no": 747,
-  "file": "747.mp3",
+  "no": 745,
+  "file": "745.mp3",
   "keys": [
    "evenPonds.more"
   ],
@@ -6740,8 +6722,8 @@
   "text": "Not the same yet. Find the pond with more ducks."
  },
  {
-  "no": 748,
-  "file": "748.mp3",
+  "no": 746,
+  "file": "746.mp3",
   "keys": [
    "evenPonds.hint"
   ],
@@ -6749,8 +6731,8 @@
   "text": "Pair up the ducks. How many have no partner?"
  },
  {
-  "no": 749,
-  "file": "749.mp3",
+  "no": 747,
+  "file": "747.mp3",
   "keys": [
    "evenPonds.same"
   ],
@@ -6758,8 +6740,8 @@
   "text": "Both ponds have the same number!"
  },
  {
-  "no": 750,
-  "file": "750.mp3",
+  "no": 748,
+  "file": "748.mp3",
   "keys": [
    "evenPonds.halves"
   ],
@@ -6767,8 +6749,8 @@
   "text": "Move half of the ducks with no partner, and the ponds are even."
  },
  {
-  "no": 751,
-  "file": "751.mp3",
+  "no": 749,
+  "file": "749.mp3",
   "keys": [
    "evenPonds.done"
   ],
@@ -6776,8 +6758,8 @@
   "text": "You made every pair of ponds even! Great work."
  },
  {
-  "no": 752,
-  "file": "752.mp3",
+  "no": 750,
+  "file": "750.mp3",
   "keys": [
    "evenPonds.moreNext"
   ],
@@ -6785,8 +6767,8 @@
   "text": "Next time more ducks will come."
  },
  {
-  "no": 753,
-  "file": "753.mp3",
+  "no": 751,
+  "file": "751.mp3",
   "keys": [
    "fillBaskets.title"
   ],
@@ -6794,8 +6776,8 @@
   "text": "Fair Baskets"
  },
  {
-  "no": 754,
-  "file": "754.mp3",
+  "no": 752,
+  "file": "752.mp3",
   "keys": [
    "fillBaskets.intro"
   ],
@@ -6803,8 +6785,8 @@
   "text": "Pack the baskets to match the numbers above. How many baskets, and how many apples in each?"
  },
  {
-  "no": 755,
-  "file": "755.mp3",
+  "no": 753,
+  "file": "753.mp3",
   "keys": [
    "fillBaskets.ask"
   ],
@@ -6812,8 +6794,8 @@
   "text": "How many baskets, and how many apples in each?"
  },
  {
-  "no": 756,
-  "file": "756.mp3",
+  "no": 754,
+  "file": "754.mp3",
   "keys": [
    "fillBaskets.askShare"
   ],
@@ -6821,8 +6803,8 @@
   "text": "Share the apples fairly. How many go in each basket?"
  },
  {
-  "no": 757,
-  "file": "757.mp3",
+  "no": 755,
+  "file": "755.mp3",
   "keys": [
    "fillBaskets.groups"
   ],
@@ -6830,8 +6812,8 @@
   "text": "Count the baskets again."
  },
  {
-  "no": 758,
-  "file": "758.mp3",
+  "no": 756,
+  "file": "756.mp3",
   "keys": [
    "fillBaskets.size"
   ],
@@ -6839,8 +6821,8 @@
   "text": "Count the apples in one basket again."
  },
  {
-  "no": 759,
-  "file": "759.mp3",
+  "no": 757,
+  "file": "757.mp3",
   "keys": [
    "fillBaskets.hint"
   ],
@@ -6848,8 +6830,8 @@
   "text": "How many times do you see the same number? Use that many baskets."
  },
  {
-  "no": 760,
-  "file": "760.mp3",
+  "no": 758,
+  "file": "758.mp3",
   "keys": [
    "fillBaskets.hintShare"
   ],
@@ -6857,8 +6839,8 @@
   "text": "Add one more apple to every basket, and keep counting."
  },
  {
-  "no": 761,
-  "file": "761.mp3",
+  "no": 759,
+  "file": "759.mp3",
   "keys": [
    "fillBaskets.same"
   ],
@@ -6866,8 +6848,8 @@
   "text": "Nicely packed!"
  },
  {
-  "no": 762,
-  "file": "762.mp3",
+  "no": 760,
+  "file": "760.mp3",
   "keys": [
    "fillBaskets.meaning"
   ],
@@ -6875,8 +6857,8 @@
   "text": "Every basket has the same number."
  },
  {
-  "no": 763,
-  "file": "763.mp3",
+  "no": 761,
+  "file": "761.mp3",
   "keys": [
    "fillBaskets.done"
   ],
@@ -6884,8 +6866,8 @@
   "text": "You packed every basket fairly! Great work."
  },
  {
-  "no": 764,
-  "file": "764.mp3",
+  "no": 762,
+  "file": "762.mp3",
   "keys": [
    "fillBaskets.moreNext"
   ],
@@ -6893,8 +6875,8 @@
   "text": "Next time the baskets will be a little trickier."
  },
  {
-  "no": 765,
-  "file": "765.mp3",
+  "no": 763,
+  "file": "763.mp3",
   "keys": [
    "bonus"
   ],
@@ -6902,8 +6884,8 @@
   "text": "Each dot is ten. Find pairs that add up to one hundred!"
  },
  {
-  "no": 766,
-  "file": "766.mp3",
+  "no": 764,
+  "file": "764.mp3",
   "keys": [
    "bonus"
   ],
@@ -6911,8 +6893,8 @@
   "text": "Each empty spot is ten. Find the card that makes one hundred."
  },
  {
-  "no": 767,
-  "file": "767.mp3",
+  "no": 765,
+  "file": "765.mp3",
   "keys": [
    "bonus"
   ],
@@ -6920,8 +6902,8 @@
   "text": "That is more than one hundred. Look for a smaller number."
  },
  {
-  "no": 768,
-  "file": "768.mp3",
+  "no": 766,
+  "file": "766.mp3",
   "keys": [
    "bonus"
   ],
@@ -6929,8 +6911,8 @@
   "text": "You found all the pairs of one hundred! Great thinking."
  },
  {
-  "no": 769,
-  "file": "769.mp3",
+  "no": 767,
+  "file": "767.mp3",
   "keys": [
    "bonus"
   ],
@@ -6938,8 +6920,8 @@
   "text": "Trace the Numbers"
  },
  {
-  "no": 770,
-  "file": "770.mp3",
+  "no": 768,
+  "file": "768.mp3",
   "keys": [
    "bonus"
   ],
@@ -6947,8 +6929,8 @@
   "text": "Put your finger on the round dot and follow the path!"
  },
  {
-  "no": 771,
-  "file": "771.mp3",
+  "no": 769,
+  "file": "769.mp3",
   "keys": [
    "bonus"
   ],
@@ -6956,8 +6938,8 @@
   "text": "You wrote all five numbers! Great work."
  },
  {
-  "no": 772,
-  "file": "772.mp3",
+  "no": 770,
+  "file": "770.mp3",
   "keys": [
    "bonus"
   ],
@@ -6965,8 +6947,8 @@
   "text": "Next time there will be different numbers."
  },
  {
-  "no": 773,
-  "file": "773.mp3",
+  "no": 771,
+  "file": "771.mp3",
   "keys": [
    "bonus"
   ],
@@ -6974,8 +6956,8 @@
   "text": "Connect the Dots"
  },
  {
-  "no": 774,
-  "file": "774.mp3",
+  "no": 772,
+  "file": "772.mp3",
   "keys": [
    "bonus"
   ],
@@ -6983,8 +6965,8 @@
   "text": "You found all the hidden pictures! Great work."
  },
  {
-  "no": 775,
-  "file": "775.mp3",
+  "no": 773,
+  "file": "773.mp3",
   "keys": [
    "bonus"
   ],
@@ -6992,8 +6974,8 @@
   "text": "Next time the numbers will be different."
  },
  {
-  "no": 776,
-  "file": "776.mp3",
+  "no": 774,
+  "file": "774.mp3",
   "keys": [
    "bonus"
   ],
@@ -7001,8 +6983,8 @@
   "text": "Yes! It’s a shining star."
  },
  {
-  "no": 777,
-  "file": "777.mp3",
+  "no": 775,
+  "file": "775.mp3",
   "keys": [
    "bonus"
   ],
@@ -7010,8 +6992,8 @@
   "text": "Yes! It’s a cozy house."
  },
  {
-  "no": 778,
-  "file": "778.mp3",
+  "no": 776,
+  "file": "776.mp3",
   "keys": [
    "bonus"
   ],
@@ -7019,8 +7001,8 @@
   "text": "Yes! It’s a swimming fish."
  },
  {
-  "no": 779,
-  "file": "779.mp3",
+  "no": 777,
+  "file": "777.mp3",
   "keys": [
    "bonus"
   ],
@@ -7028,8 +7010,8 @@
   "text": "Yes! It’s a boat going out to sea."
  },
  {
-  "no": 780,
-  "file": "780.mp3",
+  "no": 778,
+  "file": "778.mp3",
   "keys": [
    "bonus"
   ],
@@ -7037,8 +7019,8 @@
   "text": "Yes! It’s a smiling heart."
  },
  {
-  "no": 781,
-  "file": "781.mp3",
+  "no": 779,
+  "file": "779.mp3",
   "keys": [
    "bonus"
   ],
@@ -7046,8 +7028,8 @@
   "text": "Yes! It’s a forest mushroom."
  },
  {
-  "no": 782,
-  "file": "782.mp3",
+  "no": 780,
+  "file": "780.mp3",
   "keys": [
    "bonus"
   ],
@@ -7055,8 +7037,8 @@
   "text": "Yes! It’s a cute cat."
  },
  {
-  "no": 783,
-  "file": "783.mp3",
+  "no": 781,
+  "file": "781.mp3",
   "keys": [
    "bonus"
   ],
@@ -7064,8 +7046,8 @@
   "text": "Yes! It’s a red apple."
  },
  {
-  "no": 784,
-  "file": "784.mp3",
+  "no": 782,
+  "file": "782.mp3",
   "keys": [
    "bonus"
   ],
@@ -7073,8 +7055,8 @@
   "text": "Yes! It’s a fancy crown."
  },
  {
-  "no": 785,
-  "file": "785.mp3",
+  "no": 783,
+  "file": "783.mp3",
   "keys": [
    "bonus"
   ],
@@ -7082,8 +7064,8 @@
   "text": "Acorns in the Basket"
  },
  {
-  "no": 786,
-  "file": "786.mp3",
+  "no": 784,
+  "file": "784.mp3",
   "keys": [
    "bonus"
   ],
@@ -7091,8 +7073,8 @@
   "text": "How many are in the basket?"
  },
  {
-  "no": 787,
-  "file": "787.mp3",
+  "no": 785,
+  "file": "785.mp3",
   "keys": [
    "bonus"
   ],
@@ -7100,8 +7082,8 @@
   "text": "Count the empty spots. Those acorns are in the basket."
  },
  {
-  "no": 788,
-  "file": "788.mp3",
+  "no": 786,
+  "file": "786.mp3",
   "keys": [
    "bonus"
   ],
@@ -7109,8 +7091,8 @@
   "text": "There were five acorns and three are left, so two are in the basket."
  },
  {
-  "no": 789,
-  "file": "789.mp3",
+  "no": 787,
+  "file": "787.mp3",
   "keys": [
    "bonus"
   ],
@@ -7118,8 +7100,8 @@
   "text": "You worked out all five! Great work."
  },
  {
-  "no": 790,
-  "file": "790.mp3",
+  "no": 788,
+  "file": "788.mp3",
   "keys": [
    "bonus"
   ],
@@ -7127,8 +7109,8 @@
   "text": "Next time there will be more acorns."
  },
  {
-  "no": 791,
-  "file": "791.mp3",
+  "no": 789,
+  "file": "789.mp3",
   "keys": [
    "bonus"
   ],
@@ -7136,8 +7118,8 @@
   "text": "Exactly the Right Coins"
  },
  {
-  "no": 792,
-  "file": "792.mp3",
+  "no": 790,
+  "file": "790.mp3",
   "keys": [
    "bonus"
   ],
@@ -7145,8 +7127,8 @@
   "text": "A little short. Add more coins."
  },
  {
-  "no": 793,
-  "file": "793.mp3",
+  "no": 791,
+  "file": "791.mp3",
   "keys": [
    "bonus"
   ],
@@ -7154,8 +7136,8 @@
   "text": "A little too much. Take some back."
  },
  {
-  "no": 794,
-  "file": "794.mp3",
+  "no": 792,
+  "file": "792.mp3",
   "keys": [
    "bonus"
   ],
@@ -7163,8 +7145,8 @@
   "text": "The tray is full. Try bigger coins."
  },
  {
-  "no": 795,
-  "file": "795.mp3",
+  "no": 793,
+  "file": "793.mp3",
   "keys": [
    "bonus"
   ],
@@ -7172,8 +7154,8 @@
   "text": "Count by tens: ten, twenty, thirty."
  },
  {
-  "no": 796,
-  "file": "796.mp3",
+  "no": 794,
+  "file": "794.mp3",
   "keys": [
    "bonus"
   ],
@@ -7181,8 +7163,8 @@
   "text": "One fifty coin is the same as five ten coins."
  },
  {
-  "no": 797,
-  "file": "797.mp3",
+  "no": 795,
+  "file": "795.mp3",
   "keys": [
    "bonus"
   ],
@@ -7190,8 +7172,8 @@
   "text": "One one hundred coin is the same as two fifty coins."
  },
  {
-  "no": 798,
-  "file": "798.mp3",
+  "no": 796,
+  "file": "796.mp3",
   "keys": [
    "bonus"
   ],
@@ -7199,8 +7181,8 @@
   "text": "One five hundred coin is the same as five one hundred coins."
  },
  {
-  "no": 799,
-  "file": "799.mp3",
+  "no": 797,
+  "file": "797.mp3",
   "keys": [
    "bonus"
   ],
@@ -7208,8 +7190,8 @@
   "text": "Three ten won coins make exactly thirty won."
  },
  {
-  "no": 800,
-  "file": "800.mp3",
+  "no": 798,
+  "file": "798.mp3",
   "keys": [
    "bonus"
   ],
@@ -7217,8 +7199,8 @@
   "text": "You made all five! Great work."
  },
  {
-  "no": 801,
-  "file": "801.mp3",
+  "no": 799,
+  "file": "799.mp3",
   "keys": [
    "bonus"
   ],
@@ -7226,8 +7208,8 @@
   "text": "Next time the numbers will be bigger."
  },
  {
-  "no": 802,
-  "file": "802.mp3",
+  "no": 800,
+  "file": "800.mp3",
   "keys": [
    "bonus"
   ],
@@ -7235,8 +7217,8 @@
   "text": "Which Way, Hungry Frog?"
  },
  {
-  "no": 803,
-  "file": "803.mp3",
+  "no": 801,
+  "file": "801.mp3",
   "keys": [
    "bonus"
   ],
@@ -7244,8 +7226,8 @@
   "text": "The frog opens its mouth to the bigger number. Which way?"
  },
  {
-  "no": 804,
-  "file": "804.mp3",
+  "no": 802,
+  "file": "802.mp3",
   "keys": [
    "bonus"
   ],
@@ -7253,8 +7235,8 @@
   "text": "Not quite."
  },
  {
-  "no": 805,
-  "file": "805.mp3",
+  "no": 803,
+  "file": "803.mp3",
   "keys": [
    "bonus"
   ],
@@ -7262,8 +7244,8 @@
   "text": "Look at the pictures. Which side has more?"
  },
  {
-  "no": 806,
-  "file": "806.mp3",
+  "no": 804,
+  "file": "804.mp3",
   "keys": [
    "bonus"
   ],
@@ -7271,8 +7253,8 @@
   "text": "A long bar is ten. Compare the long bars first."
  },
  {
-  "no": 807,
-  "file": "807.mp3",
+  "no": 805,
+  "file": "805.mp3",
   "keys": [
    "bonus"
   ],
@@ -7280,8 +7262,8 @@
   "text": "The frog opens its mouth to the bigger number. If they are the same, it stays shut."
  },
  {
-  "no": 808,
-  "file": "808.mp3",
+  "no": 806,
+  "file": "806.mp3",
   "keys": [
    "bonus"
   ],
@@ -7289,8 +7271,8 @@
   "text": "The numbers are the same, so the mouth is shut."
  },
  {
-  "no": 809,
-  "file": "809.mp3",
+  "no": 807,
+  "file": "807.mp3",
   "keys": [
    "bonus"
   ],
@@ -7298,8 +7280,8 @@
   "text": "You compared all six! Great work."
  },
  {
-  "no": 810,
-  "file": "810.mp3",
+  "no": 808,
+  "file": "808.mp3",
   "keys": [
    "bonus"
   ],
@@ -7307,8 +7289,8 @@
   "text": "Next time the numbers will be trickier."
  },
  {
-  "no": 811,
-  "file": "811.mp3",
+  "no": 809,
+  "file": "809.mp3",
   "keys": [
    "bonus"
   ],
@@ -7316,8 +7298,8 @@
   "text": "Set the Clock"
  },
  {
-  "no": 812,
-  "file": "812.mp3",
+  "no": 810,
+  "file": "810.mp3",
   "keys": [
    "bonus"
   ],
@@ -7325,8 +7307,8 @@
   "text": "Turn the short hand to three and it is three o'clock."
  },
  {
-  "no": 813,
-  "file": "813.mp3",
+  "no": 811,
+  "file": "811.mp3",
   "keys": [
    "bonus"
   ],
@@ -7334,8 +7316,8 @@
   "text": "The short hand tells the hour. Try the short hand again."
  },
  {
-  "no": 814,
-  "file": "814.mp3",
+  "no": 812,
+  "file": "812.mp3",
   "keys": [
    "bonus"
   ],
@@ -7343,8 +7325,8 @@
   "text": "The long hand tells the minutes. Try the long hand again."
  },
  {
-  "no": 815,
-  "file": "815.mp3",
+  "no": 813,
+  "file": "813.mp3",
   "keys": [
    "bonus"
   ],
@@ -7352,8 +7334,8 @@
   "text": "The two hands are mixed up. The short hand tells the hour, the long hand the minutes."
  },
  {
-  "no": 816,
-  "file": "816.mp3",
+  "no": 814,
+  "file": "814.mp3",
   "keys": [
    "bonus"
   ],
@@ -7361,8 +7343,8 @@
   "text": "The short hand tells the hour. Turn it to that number."
  },
  {
-  "no": 817,
-  "file": "817.mp3",
+  "no": 815,
+  "file": "815.mp3",
   "keys": [
    "bonus"
   ],
@@ -7370,8 +7352,8 @@
   "text": "The long hand on six means thirty minutes. The short hand tells the hour."
  },
  {
-  "no": 818,
-  "file": "818.mp3",
+  "no": 816,
+  "file": "816.mp3",
   "keys": [
    "bonus"
   ],
@@ -7379,8 +7361,8 @@
   "text": "Each number is five minutes for the long hand. Count five, ten, fifteen."
  },
  {
-  "no": 819,
-  "file": "819.mp3",
+  "no": 817,
+  "file": "817.mp3",
   "keys": [
    "bonus"
   ],
@@ -7388,8 +7370,8 @@
   "text": "Half a turn of the long hand is thirty minutes. A whole turn is one hour. Turn it forward."
  },
  {
-  "no": 820,
-  "file": "820.mp3",
+  "no": 818,
+  "file": "818.mp3",
   "keys": [
    "bonus"
   ],
@@ -7397,8 +7379,8 @@
   "text": "You set all five clocks! Great work."
  },
  {
-  "no": 821,
-  "file": "821.mp3",
+  "no": 819,
+  "file": "819.mp3",
   "keys": [
    "bonus"
   ],
@@ -7406,8 +7388,8 @@
   "text": "Next time the times will be a little harder."
  },
  {
-  "no": 822,
-  "file": "822.mp3",
+  "no": 820,
+  "file": "820.mp3",
   "keys": [
    "bonus"
   ],
@@ -7415,8 +7397,8 @@
   "text": "Orchard Graph"
  },
  {
-  "no": 823,
-  "file": "823.mp3",
+  "no": 821,
+  "file": "821.mp3",
   "keys": [
    "bonus"
   ],
@@ -7424,8 +7406,8 @@
   "text": "Count each kind and fill one box for each. That makes a graph."
  },
  {
-  "no": 824,
-  "file": "824.mp3",
+  "no": 822,
+  "file": "822.mp3",
   "keys": [
    "bonus"
   ],
@@ -7433,8 +7415,8 @@
   "text": "How many of each? Tap the pictures below to fill the graph."
  },
  {
-  "no": 825,
-  "file": "825.mp3",
+  "no": 823,
+  "file": "823.mp3",
   "keys": [
    "bonus"
   ],
@@ -7442,8 +7424,8 @@
   "text": "Now each kind stands together. Count them one kind at a time."
  },
  {
-  "no": 826,
-  "file": "826.mp3",
+  "no": 824,
+  "file": "824.mp3",
   "keys": [
    "bonus"
   ],
@@ -7451,8 +7433,8 @@
   "text": "Count the empty columns again. Here is each kind in a row."
  },
  {
-  "no": 827,
-  "file": "827.mp3",
+  "no": 825,
+  "file": "825.mp3",
   "keys": [
    "bonus"
   ],
@@ -7460,8 +7442,8 @@
   "text": "Look at the graph again."
  },
  {
-  "no": 828,
-  "file": "828.mp3",
+  "no": 826,
+  "file": "826.mp3",
   "keys": [
    "bonus"
   ],
@@ -7469,8 +7451,8 @@
   "text": "Which one is there the most of?"
  },
  {
-  "no": 829,
-  "file": "829.mp3",
+  "no": 827,
+  "file": "827.mp3",
   "keys": [
    "bonus"
   ],
@@ -7478,8 +7460,8 @@
   "text": "Which one is there the fewest of?"
  },
  {
-  "no": 830,
-  "file": "830.mp3",
+  "no": 828,
+  "file": "828.mp3",
   "keys": [
    "bonus"
   ],
@@ -7487,8 +7469,8 @@
   "text": "How many are there in all?"
  },
  {
-  "no": 831,
-  "file": "831.mp3",
+  "no": 829,
+  "file": "829.mp3",
   "keys": [
    "bonus"
   ],
@@ -7496,8 +7478,8 @@
   "text": "How many more does the taller marked column have?"
  },
  {
-  "no": 832,
-  "file": "832.mp3",
+  "no": 830,
+  "file": "830.mp3",
   "keys": [
    "bonus"
   ],
@@ -7505,8 +7487,8 @@
   "text": "You made all four graphs! Great work."
  },
  {
-  "no": 833,
-  "file": "833.mp3",
+  "no": 831,
+  "file": "831.mp3",
   "keys": [
    "bonus"
   ],
@@ -7514,8 +7496,8 @@
   "text": "Next time the graphs will be a little harder."
  },
  {
-  "no": 834,
-  "file": "834.mp3",
+  "no": 832,
+  "file": "832.mp3",
   "keys": [
    "bonus"
   ],
@@ -7523,8 +7505,8 @@
   "text": "Biggest to Smallest"
  },
  {
-  "no": 835,
-  "file": "835.mp3",
+  "no": 833,
+  "file": "833.mp3",
   "keys": [
    "bonus"
   ],
@@ -7532,8 +7514,8 @@
   "text": "Tap the longest first, then the next. They get one, two, three."
  },
  {
-  "no": 836,
-  "file": "836.mp3",
+  "no": 834,
+  "file": "834.mp3",
   "keys": [
    "bonus"
   ],
@@ -7541,8 +7523,8 @@
   "text": "Tap them in order, longest first."
  },
  {
-  "no": 837,
-  "file": "837.mp3",
+  "no": 835,
+  "file": "835.mp3",
   "keys": [
    "bonus"
   ],
@@ -7550,8 +7532,8 @@
   "text": "Tap them in order, shortest first."
  },
  {
-  "no": 838,
-  "file": "838.mp3",
+  "no": 836,
+  "file": "836.mp3",
   "keys": [
    "bonus"
   ],
@@ -7559,8 +7541,8 @@
   "text": "Tap the flowers in order, tallest first."
  },
  {
-  "no": 839,
-  "file": "839.mp3",
+  "no": 837,
+  "file": "837.mp3",
   "keys": [
    "bonus"
   ],
@@ -7568,8 +7550,8 @@
   "text": "Tap the flowers in order, shortest first."
  },
  {
-  "no": 840,
-  "file": "840.mp3",
+  "no": 838,
+  "file": "838.mp3",
   "keys": [
    "bonus"
   ],
@@ -7577,8 +7559,8 @@
   "text": "Tap the cups in order, most water first."
  },
  {
-  "no": 841,
-  "file": "841.mp3",
+  "no": 839,
+  "file": "839.mp3",
   "keys": [
    "bonus"
   ],
@@ -7586,8 +7568,8 @@
   "text": "Tap the cups in order, least water first."
  },
  {
-  "no": 842,
-  "file": "842.mp3",
+  "no": 840,
+  "file": "840.mp3",
   "keys": [
    "bonus"
   ],
@@ -7595,8 +7577,8 @@
   "text": "Tap the papers in order, largest first."
  },
  {
-  "no": 843,
-  "file": "843.mp3",
+  "no": 841,
+  "file": "841.mp3",
   "keys": [
    "bonus"
   ],
@@ -7604,8 +7586,8 @@
   "text": "Tap the papers in order, smallest first."
  },
  {
-  "no": 844,
-  "file": "844.mp3",
+  "no": 842,
+  "file": "842.mp3",
   "keys": [
    "bonus"
   ],
@@ -7613,8 +7595,8 @@
   "text": "Tap the boxes in order, heaviest first."
  },
  {
-  "no": 845,
-  "file": "845.mp3",
+  "no": 843,
+  "file": "843.mp3",
   "keys": [
    "bonus"
   ],
@@ -7622,8 +7604,8 @@
   "text": "Tap the boxes in order, heaviest last."
  },
  {
-  "no": 846,
-  "file": "846.mp3",
+  "no": 844,
+  "file": "844.mp3",
   "keys": [
    "bonus"
   ],
@@ -7631,8 +7613,8 @@
   "text": "Now they all start at the same place. Look at the ends."
  },
  {
-  "no": 847,
-  "file": "847.mp3",
+  "no": 845,
+  "file": "845.mp3",
   "keys": [
    "bonus"
   ],
@@ -7640,8 +7622,8 @@
   "text": "A curvy rope gets longer when you pull it straight."
  },
  {
-  "no": 848,
-  "file": "848.mp3",
+  "no": 846,
+  "file": "846.mp3",
   "keys": [
    "bonus"
   ],
@@ -7649,8 +7631,8 @@
   "text": "Now they all stand on the same ground. Look at the tops."
  },
  {
-  "no": 849,
-  "file": "849.mp3",
+  "no": 847,
+  "file": "847.mp3",
   "keys": [
    "bonus"
   ],
@@ -7658,8 +7640,8 @@
   "text": "Look how high the water is."
  },
  {
-  "no": 850,
-  "file": "850.mp3",
+  "no": 848,
+  "file": "848.mp3",
   "keys": [
    "bonus"
   ],
@@ -7667,8 +7649,8 @@
   "text": "When the water is just as high, the wider cup holds more."
  },
  {
-  "no": 851,
-  "file": "851.mp3",
+  "no": 849,
+  "file": "849.mp3",
   "keys": [
    "bonus"
   ],
@@ -7676,8 +7658,8 @@
   "text": "Here are the squares. Count how many there are."
  },
  {
-  "no": 852,
-  "file": "852.mp3",
+  "no": 850,
+  "file": "850.mp3",
   "keys": [
    "bonus"
   ],
@@ -7685,8 +7667,8 @@
   "text": "The heavier the box, the lower it hangs."
  },
  {
-  "no": 853,
-  "file": "853.mp3",
+  "no": 851,
+  "file": "851.mp3",
   "keys": [
    "bonus"
   ],
@@ -7694,8 +7676,8 @@
   "text": "The heavier side goes down. The box on both seesaws is the middle one."
  },
  {
-  "no": 854,
-  "file": "854.mp3",
+  "no": 852,
+  "file": "852.mp3",
   "keys": [
    "bonus"
   ],
@@ -7703,8 +7685,8 @@
   "text": "You put them in order."
  },
  {
-  "no": 855,
-  "file": "855.mp3",
+  "no": 853,
+  "file": "853.mp3",
   "keys": [
    "bonus"
   ],
@@ -7712,8 +7694,8 @@
   "text": "You put all five in order! Great work."
  },
  {
-  "no": 856,
-  "file": "856.mp3",
+  "no": 854,
+  "file": "854.mp3",
   "keys": [
    "bonus"
   ],
@@ -7721,8 +7703,8 @@
   "text": "Next time the pictures will be a little trickier."
  },
  {
-  "no": 857,
-  "file": "857.mp3",
+  "no": 855,
+  "file": "855.mp3",
   "keys": [
    "bonus"
   ],
@@ -7730,8 +7712,8 @@
   "text": "Tens and Ones"
  },
  {
-  "no": 858,
-  "file": "858.mp3",
+  "no": 856,
+  "file": "856.mp3",
   "keys": [
    "bonus"
   ],
@@ -7739,8 +7721,8 @@
   "text": "Put rods with rods and cubes with cubes to find the answer."
  },
  {
-  "no": 859,
-  "file": "859.mp3",
+  "no": 857,
+  "file": "857.mp3",
   "keys": [
    "bonus"
   ],
@@ -7748,8 +7730,8 @@
   "text": "Put all the rods together and all the cubes together."
  },
  {
-  "no": 860,
-  "file": "860.mp3",
+  "no": 858,
+  "file": "858.mp3",
   "keys": [
    "bonus"
   ],
@@ -7757,8 +7739,8 @@
   "text": "Take away the second number and put down what is left."
  },
  {
-  "no": 861,
-  "file": "861.mp3",
+  "no": 859,
+  "file": "859.mp3",
   "keys": [
    "bonus"
   ],
@@ -7766,8 +7748,8 @@
   "text": "Here are both numbers. Count the rods first, then the cubes."
  },
  {
-  "no": 862,
-  "file": "862.mp3",
+  "no": 860,
+  "file": "860.mp3",
   "keys": [
    "bonus"
   ],
@@ -7775,8 +7757,8 @@
   "text": "Here are both numbers. Ten small cubes make one rod."
  },
  {
-  "no": 863,
-  "file": "863.mp3",
+  "no": 861,
+  "file": "861.mp3",
   "keys": [
    "bonus"
   ],
@@ -7784,8 +7766,8 @@
   "text": "One rod is swapped for ten small cubes. Count what is left."
  },
  {
-  "no": 864,
-  "file": "864.mp3",
+  "no": 862,
+  "file": "862.mp3",
   "keys": [
    "bonus"
   ],
@@ -7793,8 +7775,8 @@
   "text": "Ten small cubes made one rod!"
  },
  {
-  "no": 865,
-  "file": "865.mp3",
+  "no": 863,
+  "file": "863.mp3",
   "keys": [
    "bonus"
   ],
@@ -7802,8 +7784,8 @@
   "text": "The faded ones are taken away. Count what is left."
  },
  {
-  "no": 866,
-  "file": "866.mp3",
+  "no": 864,
+  "file": "864.mp3",
   "keys": [
    "bonus"
   ],
@@ -7811,8 +7793,8 @@
   "text": "Count the long rods again and put them down."
  },
  {
-  "no": 867,
-  "file": "867.mp3",
+  "no": 865,
+  "file": "865.mp3",
   "keys": [
    "bonus"
   ],
@@ -7820,8 +7802,8 @@
   "text": "Count the small cubes again and put them down."
  },
  {
-  "no": 868,
-  "file": "868.mp3",
+  "no": 866,
+  "file": "866.mp3",
   "keys": [
    "bonus"
   ],
@@ -7829,8 +7811,8 @@
   "text": "You solved all five! Great work."
  },
  {
-  "no": 869,
-  "file": "869.mp3",
+  "no": 867,
+  "file": "867.mp3",
   "keys": [
    "bonus"
   ],
@@ -7838,8 +7820,8 @@
   "text": "Next time the sums will be a little harder."
  },
  {
-  "no": 870,
-  "file": "870.mp3",
+  "no": 868,
+  "file": "868.mp3",
   "keys": [
    "bonus"
   ],
@@ -7847,8 +7829,8 @@
   "text": "Story Sums…"
  },
  {
-  "no": 871,
-  "file": "871.mp3",
+  "no": 869,
+  "file": "869.mp3",
   "keys": [
    "bonus"
   ],
@@ -7856,8 +7838,8 @@
   "text": "Three apples and two more come. That is three plus two, so there are five."
  },
  {
-  "no": 872,
-  "file": "872.mp3",
+  "no": 870,
+  "file": "870.mp3",
   "keys": [
    "bonus"
   ],
@@ -7865,8 +7847,8 @@
   "text": "Which sum fits the story?"
  },
  {
-  "no": 873,
-  "file": "873.mp3",
+  "no": 871,
+  "file": "871.mp3",
   "keys": [
    "bonus"
   ],
@@ -7874,8 +7856,8 @@
   "text": "This story puts things together. Look at the picture and pick the sum."
  },
  {
-  "no": 874,
-  "file": "874.mp3",
+  "no": 872,
+  "file": "872.mp3",
   "keys": [
    "bonus"
   ],
@@ -7883,8 +7865,8 @@
   "text": "Some go away in this story. Look at the picture and pick the sum."
  },
  {
-  "no": 875,
-  "file": "875.mp3",
+  "no": 873,
+  "file": "873.mp3",
   "keys": [
    "bonus"
   ],
@@ -7892,8 +7874,8 @@
   "text": "This story asks how far apart the numbers are. Look at the marked ones."
  },
  {
-  "no": 876,
-  "file": "876.mp3",
+  "no": 874,
+  "file": "874.mp3",
   "keys": [
    "bonus"
   ],
@@ -7901,8 +7883,8 @@
   "text": "That sum fits! Now pick the answer."
  },
  {
-  "no": 877,
-  "file": "877.mp3",
+  "no": 875,
+  "file": "875.mp3",
   "keys": [
    "bonus"
   ],
@@ -7910,8 +7892,8 @@
   "text": "This is the sum that fits the story. Now pick the answer."
  },
  {
-  "no": 878,
-  "file": "878.mp3",
+  "no": 876,
+  "file": "876.mp3",
   "keys": [
    "bonus"
   ],
@@ -7919,8 +7901,8 @@
   "text": "Look at the picture and count one by one."
  },
  {
-  "no": 879,
-  "file": "879.mp3",
+  "no": 877,
+  "file": "877.mp3",
   "keys": [
    "bonus"
   ],
@@ -7928,8 +7910,8 @@
   "text": "You solved all five stories! Well done."
  },
  {
-  "no": 880,
-  "file": "880.mp3",
+  "no": 878,
+  "file": "878.mp3",
   "keys": [
    "bonus"
   ],
@@ -7937,8 +7919,8 @@
   "text": "Next time the stories are a little harder."
  },
  {
-  "no": 881,
-  "file": "881.mp3",
+  "no": 879,
+  "file": "879.mp3",
   "keys": [
    "bonus"
   ],
@@ -7946,8 +7928,8 @@
   "text": "Counting Cubes"
  },
  {
-  "no": 882,
-  "file": "882.mp3",
+  "no": 880,
+  "file": "880.mp3",
   "keys": [
    "bonus"
   ],
@@ -7955,8 +7937,8 @@
   "text": "Add up each stack: two plus one plus one makes four cubes."
  },
  {
-  "no": 883,
-  "file": "883.mp3",
+  "no": 881,
+  "file": "881.mp3",
   "keys": [
    "bonus"
   ],
@@ -7964,8 +7946,8 @@
   "text": "How many cubes are there? Count the hidden ones too."
  },
  {
-  "no": 884,
-  "file": "884.mp3",
+  "no": 882,
+  "file": "882.mp3",
   "keys": [
    "bonus"
   ],
@@ -7973,8 +7955,8 @@
   "text": "What shape would you see from above?"
  },
  {
-  "no": 885,
-  "file": "885.mp3",
+  "no": 883,
+  "file": "883.mp3",
   "keys": [
    "bonus"
   ],
@@ -7982,8 +7964,8 @@
   "text": "The number on top tells how many are in that stack. Add them all."
  },
  {
-  "no": 886,
-  "file": "886.mp3",
+  "no": 884,
+  "file": "884.mp3",
   "keys": [
    "bonus"
   ],
@@ -7991,8 +7973,8 @@
   "text": "Look only at the blue tops, then pick the same shape."
  },
  {
-  "no": 887,
-  "file": "887.mp3",
+  "no": 885,
+  "file": "885.mp3",
   "keys": [
    "bonus"
   ],
@@ -8000,8 +7982,8 @@
   "text": "This is the shape from above."
  },
  {
-  "no": 888,
-  "file": "888.mp3",
+  "no": 886,
+  "file": "886.mp3",
   "keys": [
    "bonus"
   ],
@@ -8009,8 +7991,8 @@
   "text": "You worked out all five! Well done."
  },
  {
-  "no": 889,
-  "file": "889.mp3",
+  "no": 887,
+  "file": "887.mp3",
   "keys": [
    "bonus"
   ],
@@ -8018,8 +8000,8 @@
   "text": "Next time there are more cubes."
  },
  {
-  "no": 890,
-  "file": "890.mp3",
+  "no": 888,
+  "file": "888.mp3",
   "keys": [
    "bonus"
   ],
@@ -8027,8 +8009,8 @@
   "text": "Roly-Poly Shapes"
  },
  {
-  "no": 891,
-  "file": "891.mp3",
+  "no": 889,
+  "file": "889.mp3",
   "keys": [
    "bonus"
   ],
@@ -8036,8 +8018,8 @@
   "text": "Tap everything that has the same shape as the one shown."
  },
  {
-  "no": 892,
-  "file": "892.mp3",
+  "no": 890,
+  "file": "890.mp3",
   "keys": [
    "bonus"
   ],
@@ -8045,8 +8027,8 @@
   "text": "Tap everything shaped like a ball."
  },
  {
-  "no": 893,
-  "file": "893.mp3",
+  "no": 891,
+  "file": "891.mp3",
   "keys": [
    "bonus"
   ],
@@ -8054,8 +8036,8 @@
   "text": "Tap everything shaped like a box."
  },
  {
-  "no": 894,
-  "file": "894.mp3",
+  "no": 892,
+  "file": "892.mp3",
   "keys": [
    "bonus"
   ],
@@ -8063,8 +8045,8 @@
   "text": "Tap everything shaped like a cylinder."
  },
  {
-  "no": 895,
-  "file": "895.mp3",
+  "no": 893,
+  "file": "893.mp3",
   "keys": [
    "bonus"
   ],
@@ -8072,8 +8054,8 @@
   "text": "Which one has the same shape as this?"
  },
  {
-  "no": 896,
-  "file": "896.mp3",
+  "no": 894,
+  "file": "894.mp3",
   "keys": [
    "bonus"
   ],
@@ -8081,8 +8063,8 @@
   "text": "You can only see a little bit. Which shape is it?"
  },
  {
-  "no": 897,
-  "file": "897.mp3",
+  "no": 895,
+  "file": "895.mp3",
   "keys": [
    "bonus"
   ],
@@ -8090,8 +8072,8 @@
   "text": "Which one rolls whichever way you push it?"
  },
  {
-  "no": 898,
-  "file": "898.mp3",
+  "no": 896,
+  "file": "896.mp3",
   "keys": [
    "bonus"
   ],
@@ -8099,8 +8081,8 @@
   "text": "Which one will not roll down the hill?"
  },
  {
-  "no": 899,
-  "file": "899.mp3",
+  "no": 897,
+  "file": "897.mp3",
   "keys": [
    "bonus"
   ],
@@ -8108,8 +8090,8 @@
   "text": "Which one stands up, but rolls when it lies down?"
  },
  {
-  "no": 900,
-  "file": "900.mp3",
+  "no": 898,
+  "file": "898.mp3",
   "keys": [
    "bonus"
   ],
@@ -8117,8 +8099,8 @@
   "text": "Look for one that is round all over, with no corners."
  },
  {
-  "no": 901,
-  "file": "901.mp3",
+  "no": 899,
+  "file": "899.mp3",
   "keys": [
    "bonus"
   ],
@@ -8126,8 +8108,8 @@
   "text": "Look for one with flat sides and corners."
  },
  {
-  "no": 902,
-  "file": "902.mp3",
+  "no": 900,
+  "file": "900.mp3",
   "keys": [
    "bonus"
   ],
@@ -8135,8 +8117,8 @@
   "text": "Look for one with a flat circle on each end."
  },
  {
-  "no": 903,
-  "file": "903.mp3",
+  "no": 901,
+  "file": "901.mp3",
   "keys": [
    "bonus"
   ],
@@ -8144,8 +8126,8 @@
   "text": "This is what happens on the hill."
  },
  {
-  "no": 904,
-  "file": "904.mp3",
+  "no": 902,
+  "file": "902.mp3",
   "keys": [
    "bonus"
   ],
@@ -8153,8 +8135,8 @@
   "text": "A ball rolls every way."
  },
  {
-  "no": 905,
-  "file": "905.mp3",
+  "no": 903,
+  "file": "903.mp3",
   "keys": [
    "bonus"
   ],
@@ -8162,8 +8144,8 @@
   "text": "A box is flat, so it does not roll."
  },
  {
-  "no": 906,
-  "file": "906.mp3",
+  "no": 904,
+  "file": "904.mp3",
   "keys": [
    "bonus"
   ],
@@ -8171,8 +8153,8 @@
   "text": "A cylinder rolls when it lies down."
  },
  {
-  "no": 907,
-  "file": "907.mp3",
+  "no": 905,
+  "file": "905.mp3",
   "keys": [
    "bonus"
   ],
@@ -8180,8 +8162,8 @@
   "text": "You solved all five shape puzzles! Well done."
  },
  {
-  "no": 908,
-  "file": "908.mp3",
+  "no": 906,
+  "file": "906.mp3",
   "keys": [
    "bonus"
   ],
@@ -8189,8 +8171,8 @@
   "text": "Next time the shape puzzles are a little harder."
  },
  {
-  "no": 909,
-  "file": "909.mp3",
+  "no": 907,
+  "file": "907.mp3",
   "keys": [
    "bonus"
   ],
@@ -8198,8 +8180,8 @@
   "text": "Duckling Path"
  },
  {
-  "no": 910,
-  "file": "910.mp3",
+  "no": 908,
+  "file": "908.mp3",
   "keys": [
    "bonus"
   ],
@@ -8207,8 +8189,8 @@
   "text": "Put down the arrows one by one, then press Go."
  },
  {
-  "no": 911,
-  "file": "911.mp3",
+  "no": 909,
+  "file": "909.mp3",
   "keys": [
    "bonus"
   ],
@@ -8216,8 +8198,8 @@
   "text": "Put down arrows so the duckling can walk to the pond."
  },
  {
-  "no": 912,
-  "file": "912.mp3",
+  "no": 910,
+  "file": "910.mp3",
   "keys": [
    "bonus"
   ],
@@ -8225,8 +8207,8 @@
   "text": "Put down arrows to get the apple first, then the pond."
  },
  {
-  "no": 913,
-  "file": "913.mp3",
+  "no": 911,
+  "file": "911.mp3",
   "keys": [
    "bonus"
   ],
@@ -8234,8 +8216,8 @@
   "text": "Footprints will show how far each arrow goes."
  },
  {
-  "no": 914,
-  "file": "914.mp3",
+  "no": 912,
+  "file": "912.mp3",
   "keys": [
    "bonus"
   ],
@@ -8243,8 +8225,8 @@
   "text": "The duckling follows your arrows."
  },
  {
-  "no": 915,
-  "file": "915.mp3",
+  "no": 913,
+  "file": "913.mp3",
   "keys": [
    "bonus"
   ],
@@ -8252,8 +8234,8 @@
   "text": "Let’s walk it together this time."
  },
  {
-  "no": 916,
-  "file": "916.mp3",
+  "no": 914,
+  "file": "914.mp3",
   "keys": [
    "bonus"
   ],
@@ -8261,8 +8243,8 @@
   "text": "The way is blocked here. Try another arrow from here."
  },
  {
-  "no": 917,
-  "file": "917.mp3",
+  "no": 915,
+  "file": "915.mp3",
   "keys": [
    "bonus"
   ],
@@ -8270,8 +8252,8 @@
   "text": "Not at the pond yet. Put down more arrows."
  },
  {
-  "no": 918,
-  "file": "918.mp3",
+  "no": 916,
+  "file": "916.mp3",
   "keys": [
    "bonus"
   ],
@@ -8279,8 +8261,8 @@
   "text": "You walked past the pond. Take some arrows away."
  },
  {
-  "no": 919,
-  "file": "919.mp3",
+  "no": 917,
+  "file": "917.mp3",
   "keys": [
    "bonus"
   ],
@@ -8288,8 +8270,8 @@
   "text": "The apple is still there. Walk over the apple first."
  },
  {
-  "no": 920,
-  "file": "920.mp3",
+  "no": 918,
+  "file": "918.mp3",
   "keys": [
    "bonus"
   ],
@@ -8297,8 +8279,8 @@
   "text": "You found all five paths! Great work."
  },
  {
-  "no": 921,
-  "file": "921.mp3",
+  "no": 919,
+  "file": "919.mp3",
   "keys": [
    "bonus"
   ],
@@ -8306,8 +8288,8 @@
   "text": "Next time the paths will be a little harder."
  },
  {
-  "no": 922,
-  "file": "922.mp3",
+  "no": 920,
+  "file": "920.mp3",
   "keys": [
    "bonus"
   ],
@@ -8315,8 +8297,8 @@
   "text": "Number Apples"
  },
  {
-  "no": 923,
-  "file": "923.mp3",
+  "no": 921,
+  "file": "921.mp3",
   "keys": [
    "bonus"
   ],
@@ -8324,8 +8306,8 @@
   "text": "Listen to the number, then tap the apple that has it."
  },
  {
-  "no": 924,
-  "file": "924.mp3",
+  "no": 922,
+  "file": "922.mp3",
   "keys": [
    "bonus"
   ],
@@ -8333,8 +8315,8 @@
   "text": "Listen, then find the apple with that number."
  },
  {
-  "no": 925,
-  "file": "925.mp3",
+  "no": 923,
+  "file": "923.mp3",
   "keys": [
    "bonus"
   ],
@@ -8342,8 +8324,8 @@
   "text": "You picked all five number apples! Great work."
  },
  {
-  "no": 926,
-  "file": "926.mp3",
+  "no": 924,
+  "file": "924.mp3",
   "keys": [
    "bonus"
   ],
@@ -8351,8 +8333,8 @@
   "text": "Next time the numbers will be a little harder."
  },
  {
-  "no": 927,
-  "file": "927.mp3",
+  "no": 925,
+  "file": "925.mp3",
   "keys": [
    "bonus"
   ],
@@ -8360,8 +8342,8 @@
   "text": "Matching Wings"
  },
  {
-  "no": 928,
-  "file": "928.mp3",
+  "no": 926,
+  "file": "926.mp3",
   "keys": [
    "bonus"
   ],
@@ -8369,8 +8351,8 @@
   "text": "Look at one wing and make the other wing match."
  },
  {
-  "no": 929,
-  "file": "929.mp3",
+  "no": 927,
+  "file": "927.mp3",
   "keys": [
    "bonus"
   ],
@@ -8378,8 +8360,8 @@
   "text": "Decorate the empty wing so both wings match when they fold."
  },
  {
-  "no": 930,
-  "file": "930.mp3",
+  "no": 928,
+  "file": "928.mp3",
   "keys": [
    "bonus"
   ],
@@ -8387,8 +8369,8 @@
   "text": "Decorate the bottom so it looks like a reflection in water."
  },
  {
-  "no": 931,
-  "file": "931.mp3",
+  "no": 929,
+  "file": "929.mp3",
   "keys": [
    "bonus"
   ],
@@ -8396,8 +8378,8 @@
   "text": "Here is one to start. Begin with the marks near the middle."
  },
  {
-  "no": 932,
-  "file": "932.mp3",
+  "no": 930,
+  "file": "930.mp3",
   "keys": [
    "bonus"
   ],
@@ -8405,8 +8387,8 @@
   "text": "The marked squares do not match. Where would they land when it folds?"
  },
  {
-  "no": 933,
-  "file": "933.mp3",
+  "no": 931,
+  "file": "931.mp3",
   "keys": [
    "bonus"
   ],
@@ -8414,8 +8396,8 @@
   "text": "The wings match when they fold."
  },
  {
-  "no": 934,
-  "file": "934.mp3",
+  "no": 932,
+  "file": "932.mp3",
   "keys": [
    "bonus"
   ],
@@ -8423,8 +8405,8 @@
   "text": "It looks just like a reflection."
  },
  {
-  "no": 935,
-  "file": "935.mp3",
+  "no": 933,
+  "file": "933.mp3",
   "keys": [
    "bonus"
   ],
@@ -8432,8 +8414,8 @@
   "text": "You matched all five! Great work."
  },
  {
-  "no": 936,
-  "file": "936.mp3",
+  "no": 934,
+  "file": "934.mp3",
   "keys": [
    "bonus"
   ],
@@ -8441,8 +8423,8 @@
   "text": "Next time the patterns will be a little harder."
  },
  {
-  "no": 937,
-  "file": "937.mp3",
+  "no": 935,
+  "file": "935.mp3",
   "keys": [
    "bonus"
   ],
@@ -8450,8 +8432,8 @@
   "text": "Picture Table"
  },
  {
-  "no": 938,
-  "file": "938.mp3",
+  "no": 936,
+  "file": "936.mp3",
   "keys": [
    "bonus"
   ],
@@ -8459,8 +8441,8 @@
   "text": "Look up for the shape. Look across for the color."
  },
  {
-  "no": 939,
-  "file": "939.mp3",
+  "no": 937,
+  "file": "937.mp3",
   "keys": [
    "bonus"
   ],
@@ -8468,8 +8450,8 @@
   "text": "Which picture goes in the gap? Look across, then look up and down."
  },
  {
-  "no": 940,
-  "file": "940.mp3",
+  "no": 938,
+  "file": "938.mp3",
   "keys": [
    "bonus"
   ],
@@ -8477,8 +8459,8 @@
   "text": "Look at the bright squares. What is the same across? What is the same up and down?"
  },
  {
-  "no": 941,
-  "file": "941.mp3",
+  "no": 939,
+  "file": "939.mp3",
   "keys": [
    "bonus"
   ],
@@ -8486,8 +8468,8 @@
   "text": "The color is the same across. Which shape is missing in that row?"
  },
  {
-  "no": 942,
-  "file": "942.mp3",
+  "no": 940,
+  "file": "940.mp3",
   "keys": [
    "bonus"
   ],
@@ -8495,8 +8477,8 @@
   "text": "The color matches across, and the shape matches up and down."
  },
  {
-  "no": 943,
-  "file": "943.mp3",
+  "no": 941,
+  "file": "941.mp3",
   "keys": [
    "bonus"
   ],
@@ -8504,8 +8486,8 @@
   "text": "The color matches across, and each row has all three shapes."
  },
  {
-  "no": 944,
-  "file": "944.mp3",
+  "no": 942,
+  "file": "942.mp3",
   "keys": [
    "bonus"
   ],
@@ -8513,8 +8495,8 @@
   "text": "You filled all five gaps! Great work."
  },
  {
-  "no": 945,
-  "file": "945.mp3",
+  "no": 943,
+  "file": "943.mp3",
   "keys": [
    "bonus"
   ],
@@ -8522,8 +8504,8 @@
   "text": "Next time the tables will be a little harder."
  },
  {
-  "no": 946,
-  "file": "946.mp3",
+  "no": 944,
+  "file": "944.mp3",
   "keys": [
    "bonus"
   ],
@@ -8531,8 +8513,8 @@
   "text": "Missing Piece"
  },
  {
-  "no": 947,
-  "file": "947.mp3",
+  "no": 945,
+  "file": "945.mp3",
   "keys": [
    "bonus"
   ],
@@ -8540,8 +8522,8 @@
   "text": "Look at the gap in the wall and pick the piece that fits."
  },
  {
-  "no": 948,
-  "file": "948.mp3",
+  "no": 946,
+  "file": "946.mp3",
   "keys": [
    "bonus"
   ],
@@ -8549,8 +8531,8 @@
   "text": "Which piece fits the gap in the wall?"
  },
  {
-  "no": 949,
-  "file": "949.mp3",
+  "no": 947,
+  "file": "947.mp3",
   "keys": [
    "bonus"
   ],
@@ -8558,8 +8540,8 @@
   "text": "One piece fits if you turn it. Which one?"
  },
  {
-  "no": 950,
-  "file": "950.mp3",
+  "no": 948,
+  "file": "948.mp3",
   "keys": [
    "bonus"
   ],
@@ -8567,8 +8549,8 @@
   "text": "Trace the gap with your finger, then find the same shape."
  },
  {
-  "no": 951,
-  "file": "951.mp3",
+  "no": 949,
+  "file": "949.mp3",
   "keys": [
    "bonus"
   ],
@@ -8576,8 +8558,8 @@
   "text": "I turned all the pieces for you. Now find the same shape as the gap."
  },
  {
-  "no": 952,
-  "file": "952.mp3",
+  "no": 950,
+  "file": "950.mp3",
   "keys": [
    "bonus"
   ],
@@ -8585,8 +8567,8 @@
   "text": "It fits the gap perfectly."
  },
  {
-  "no": 953,
-  "file": "953.mp3",
+  "no": 951,
+  "file": "951.mp3",
   "keys": [
    "bonus"
   ],
@@ -8594,8 +8576,8 @@
   "text": "Turn it, and it fits the gap perfectly."
  },
  {
-  "no": 954,
-  "file": "954.mp3",
+  "no": 952,
+  "file": "952.mp3",
   "keys": [
    "bonus"
   ],
@@ -8603,8 +8585,8 @@
   "text": "You found all five pieces! Great work."
  },
  {
-  "no": 955,
-  "file": "955.mp3",
+  "no": 953,
+  "file": "953.mp3",
   "keys": [
    "bonus"
   ],
@@ -8612,8 +8594,8 @@
   "text": "Next time the pieces will be a little harder."
  },
  {
-  "no": 956,
-  "file": "956.mp3",
+  "no": 954,
+  "file": "954.mp3",
   "keys": [
    "bonus"
   ],
@@ -8621,8 +8603,8 @@
   "text": "Fair Pie Slices"
  },
  {
-  "no": 957,
-  "file": "957.mp3",
+  "no": 955,
+  "file": "955.mp3",
   "keys": [
    "bonus"
   ],
@@ -8630,8 +8612,8 @@
   "text": "Look at the size of the pieces and pick the pie cut fairly."
  },
  {
-  "no": 958,
-  "file": "958.mp3",
+  "no": 956,
+  "file": "956.mp3",
   "keys": [
    "bonus"
   ],
@@ -8639,8 +8621,8 @@
   "text": "Which pie is cut fairly for two?"
  },
  {
-  "no": 959,
-  "file": "959.mp3",
+  "no": 957,
+  "file": "957.mp3",
   "keys": [
    "bonus"
   ],
@@ -8648,8 +8630,8 @@
   "text": "Which pie is cut fairly for three?"
  },
  {
-  "no": 960,
-  "file": "960.mp3",
+  "no": 958,
+  "file": "958.mp3",
   "keys": [
    "bonus"
   ],
@@ -8657,8 +8639,8 @@
   "text": "Which pie is cut fairly for four?"
  },
  {
-  "no": 961,
-  "file": "961.mp3",
+  "no": 959,
+  "file": "959.mp3",
   "keys": [
    "bonus"
   ],
@@ -8666,8 +8648,8 @@
   "text": "Which pie has exactly half left?"
  },
  {
-  "no": 962,
-  "file": "962.mp3",
+  "no": 960,
+  "file": "960.mp3",
   "keys": [
    "bonus"
   ],
@@ -8675,8 +8657,8 @@
   "text": "I moved the pieces apart a little. Are they all the same size?"
  },
  {
-  "no": 963,
-  "file": "963.mp3",
+  "no": 961,
+  "file": "961.mp3",
   "keys": [
    "bonus"
   ],
@@ -8684,8 +8666,8 @@
   "text": "I drew a line through the middle. Find the pie that fills just one side."
  },
  {
-  "no": 964,
-  "file": "964.mp3",
+  "no": 962,
+  "file": "962.mp3",
   "keys": [
    "bonus"
   ],
@@ -8693,8 +8675,8 @@
   "text": "Both pieces are the same size. One piece is a half."
  },
  {
-  "no": 965,
-  "file": "965.mp3",
+  "no": 963,
+  "file": "963.mp3",
   "keys": [
    "bonus"
   ],
@@ -8702,8 +8684,8 @@
   "text": "All three pieces are the same size."
  },
  {
-  "no": 966,
-  "file": "966.mp3",
+  "no": 964,
+  "file": "964.mp3",
   "keys": [
    "bonus"
   ],
@@ -8711,8 +8693,8 @@
   "text": "All four pieces are the same size."
  },
  {
-  "no": 967,
-  "file": "967.mp3",
+  "no": 965,
+  "file": "965.mp3",
   "keys": [
    "bonus"
   ],
@@ -8720,8 +8702,8 @@
   "text": "What is left is as big as what was eaten. That is exactly half."
  },
  {
-  "no": 968,
-  "file": "968.mp3",
+  "no": 966,
+  "file": "966.mp3",
   "keys": [
    "bonus"
   ],
@@ -8729,8 +8711,8 @@
   "text": "You found all five pies! Great work."
  },
  {
-  "no": 969,
-  "file": "969.mp3",
+  "no": 967,
+  "file": "967.mp3",
   "keys": [
    "bonus"
   ],
@@ -8738,8 +8720,8 @@
   "text": "Next time the pies will be a little harder."
  },
  {
-  "no": 970,
-  "file": "970.mp3",
+  "no": 968,
+  "file": "968.mp3",
   "keys": [
    "bonus"
   ],
@@ -8747,8 +8729,8 @@
   "text": "Ruler Reading"
  },
  {
-  "no": 971,
-  "file": "971.mp3",
+  "no": 969,
+  "file": "969.mp3",
   "keys": [
    "bonus"
   ],
@@ -8756,8 +8738,8 @@
   "text": "Count the one cm hops to find how long it is."
  },
  {
-  "no": 972,
-  "file": "972.mp3",
+  "no": 970,
+  "file": "970.mp3",
   "keys": [
    "bonus"
   ],
@@ -8765,8 +8747,8 @@
   "text": "How many cm longer is the long ribbon than the short one?"
  },
  {
-  "no": 973,
-  "file": "973.mp3",
+  "no": 971,
+  "file": "971.mp3",
   "keys": [
    "bonus"
   ],
@@ -8774,8 +8756,8 @@
   "text": "Count the one cm hops from the start to the end."
  },
  {
-  "no": 974,
-  "file": "974.mp3",
+  "no": 972,
+  "file": "972.mp3",
   "keys": [
    "bonus"
   ],
@@ -8783,8 +8765,8 @@
   "text": "Count the one cm hops for the longer part only."
  },
  {
-  "no": 975,
-  "file": "975.mp3",
+  "no": 973,
+  "file": "973.mp3",
   "keys": [
    "bonus"
   ],
@@ -8792,8 +8774,8 @@
   "text": "You found all five lengths! Great work."
  },
  {
-  "no": 976,
-  "file": "976.mp3",
+  "no": 974,
+  "file": "974.mp3",
   "keys": [
    "bonus"
   ],
@@ -8801,8 +8783,8 @@
   "text": "Next time the lengths will be a little harder."
  },
  {
-  "no": 977,
-  "file": "977.mp3",
+  "no": 975,
+  "file": "975.mp3",
   "keys": [
    "bonus"
   ],
@@ -8810,8 +8792,8 @@
   "text": "Apple Train…"
  },
  {
-  "no": 978,
-  "file": "978.mp3",
+  "no": 976,
+  "file": "976.mp3",
   "keys": [
    "bonus"
   ],
@@ -8819,8 +8801,8 @@
   "text": "Two, four, six, eight. Each car is two more, so ten comes next."
  },
  {
-  "no": 979,
-  "file": "979.mp3",
+  "no": 977,
+  "file": "977.mp3",
   "keys": [
    "bonus"
   ],
@@ -8828,8 +8810,8 @@
   "text": "The numbers on the train follow a rule. Which number goes in the empty car?"
  },
  {
-  "no": 980,
-  "file": "980.mp3",
+  "no": 978,
+  "file": "978.mp3",
   "keys": [
    "bonus"
   ],
@@ -8837,8 +8819,8 @@
   "text": "See how much the number changes from car to car. It is always the same."
  },
  {
-  "no": 981,
-  "file": "981.mp3",
+  "no": 979,
+  "file": "979.mp3",
   "keys": [
    "bonus"
   ],
@@ -8846,8 +8828,8 @@
   "text": "You filled all five trains! Great work."
  },
  {
-  "no": 982,
-  "file": "982.mp3",
+  "no": 980,
+  "file": "980.mp3",
   "keys": [
    "bonus"
   ],
@@ -8855,8 +8837,8 @@
   "text": "Next time the trains will be a little harder."
  },
  {
-  "no": 983,
-  "file": "983.mp3",
+  "no": 981,
+  "file": "981.mp3",
   "keys": [
    "bonus"
   ],
@@ -8864,8 +8846,8 @@
   "text": "Number Cards"
  },
  {
-  "no": 984,
-  "file": "984.mp3",
+  "no": 982,
+  "file": "982.mp3",
   "keys": [
    "bonus"
   ],
@@ -8873,8 +8855,8 @@
   "text": "To make the biggest number, put the big card first. Seven and three make seventy-three!"
  },
  {
-  "no": 985,
-  "file": "985.mp3",
+  "no": 983,
+  "file": "983.mp3",
   "keys": [
    "bonus"
   ],
@@ -8882,8 +8864,8 @@
   "text": "Pick two cards and make the biggest number."
  },
  {
-  "no": 986,
-  "file": "986.mp3",
+  "no": 984,
+  "file": "984.mp3",
   "keys": [
    "bonus"
   ],
@@ -8891,8 +8873,8 @@
   "text": "Pick two cards and make the smallest number."
  },
  {
-  "no": 987,
-  "file": "987.mp3",
+  "no": 985,
+  "file": "985.mp3",
   "keys": [
    "bonus"
   ],
@@ -8900,8 +8882,8 @@
   "text": "The first card tells how many long bars you get. More long bars make a bigger number."
  },
  {
-  "no": 988,
-  "file": "988.mp3",
+  "no": 986,
+  "file": "986.mp3",
   "keys": [
    "bonus"
   ],
@@ -8909,8 +8891,8 @@
   "text": "The first card tells how many long bars you get. Fewer long bars make a smaller number."
  },
  {
-  "no": 989,
-  "file": "989.mp3",
+  "no": 987,
+  "file": "987.mp3",
   "keys": [
    "bonus"
   ],
@@ -8918,8 +8900,8 @@
   "text": "The first card is just right. Try another card after it."
  },
  {
-  "no": 990,
-  "file": "990.mp3",
+  "no": 988,
+  "file": "988.mp3",
   "keys": [
    "bonus"
   ],
@@ -8927,8 +8909,8 @@
   "text": "With zero first there are no long bars at all. Try another card."
  },
  {
-  "no": 991,
-  "file": "991.mp3",
+  "no": 989,
+  "file": "989.mp3",
   "keys": [
    "bonus"
   ],
@@ -8936,8 +8918,8 @@
   "text": "You made all five numbers! Great work."
  },
  {
-  "no": 992,
-  "file": "992.mp3",
+  "no": 990,
+  "file": "990.mp3",
   "keys": [
    "bonus"
   ],
@@ -8945,8 +8927,8 @@
   "text": "Next time there will be more cards."
  },
  {
-  "no": 993,
-  "file": "993.mp3",
+  "no": 991,
+  "file": "991.mp3",
   "keys": [
    "bonus"
   ],
@@ -8954,8 +8936,8 @@
   "text": "Start at the round dot."
  },
  {
-  "no": 994,
-  "file": "994.mp3",
+  "no": 992,
+  "file": "992.mp3",
   "keys": [
    "bonus"
   ],
@@ -8963,8 +8945,8 @@
   "text": "One long bar is ten."
  },
  {
-  "no": 995,
-  "file": "995.mp3",
+  "no": 993,
+  "file": "993.mp3",
   "keys": [
    "bonus"
   ],
@@ -8972,8 +8954,8 @@
   "text": "Have a good look, then put some in the basket."
  },
  {
-  "no": 996,
-  "file": "996.mp3",
+  "no": 994,
+  "file": "994.mp3",
   "keys": [
    "bonus"
   ],
@@ -8981,8 +8963,8 @@
   "text": "Count the empty spots."
  },
  {
-  "no": 997,
-  "file": "997.mp3",
+  "no": 995,
+  "file": "995.mp3",
   "keys": [
    "bonus"
   ],
@@ -8990,8 +8972,8 @@
   "text": "Turn the hands."
  },
  {
-  "no": 998,
-  "file": "998.mp3",
+  "no": 996,
+  "file": "996.mp3",
   "keys": [
    "bonus"
   ],
@@ -8999,8 +8981,8 @@
   "text": "This time it does not start at zero."
  },
  {
-  "no": 999,
-  "file": "999.mp3",
+  "no": 997,
+  "file": "997.mp3",
   "keys": [
    "bonus"
   ],
@@ -9008,8 +8990,8 @@
   "text": "Which apple is it?"
  },
  {
-  "no": 1000,
-  "file": "1000.mp3",
+  "no": 998,
+  "file": "998.mp3",
   "keys": [
    "bonus"
   ],
@@ -9017,8 +8999,8 @@
   "text": "Each car is one more."
  },
  {
-  "no": 1001,
-  "file": "1001.mp3",
+  "no": 999,
+  "file": "999.mp3",
   "keys": [
    "bonus"
   ],
@@ -9026,8 +9008,8 @@
   "text": "Each car is two more."
  },
  {
-  "no": 1002,
-  "file": "1002.mp3",
+  "no": 1000,
+  "file": "1000.mp3",
   "keys": [
    "bonus"
   ],
@@ -9035,8 +9017,8 @@
   "text": "Each car is three more."
  },
  {
-  "no": 1003,
-  "file": "1003.mp3",
+  "no": 1001,
+  "file": "1001.mp3",
   "keys": [
    "bonus"
   ],
@@ -9044,8 +9026,8 @@
   "text": "Each car is four more."
  },
  {
-  "no": 1004,
-  "file": "1004.mp3",
+  "no": 1002,
+  "file": "1002.mp3",
   "keys": [
    "bonus"
   ],
@@ -9053,8 +9035,8 @@
   "text": "Each car is five more."
  },
  {
-  "no": 1005,
-  "file": "1005.mp3",
+  "no": 1003,
+  "file": "1003.mp3",
   "keys": [
    "bonus"
   ],
@@ -9062,8 +9044,8 @@
   "text": "Each car is six more."
  },
  {
-  "no": 1006,
-  "file": "1006.mp3",
+  "no": 1004,
+  "file": "1004.mp3",
   "keys": [
    "bonus"
   ],
@@ -9071,8 +9053,8 @@
   "text": "Each car is ten more."
  },
  {
-  "no": 1007,
-  "file": "1007.mp3",
+  "no": 1005,
+  "file": "1005.mp3",
   "keys": [
    "bonus"
   ],
@@ -9080,8 +9062,8 @@
   "text": "Each car is one less."
  },
  {
-  "no": 1008,
-  "file": "1008.mp3",
+  "no": 1006,
+  "file": "1006.mp3",
   "keys": [
    "bonus"
   ],
@@ -9089,8 +9071,8 @@
   "text": "Each car is two less."
  },
  {
-  "no": 1009,
-  "file": "1009.mp3",
+  "no": 1007,
+  "file": "1007.mp3",
   "keys": [
    "bonus"
   ],
@@ -9098,8 +9080,8 @@
   "text": "Each car is three less."
  },
  {
-  "no": 1010,
-  "file": "1010.mp3",
+  "no": 1008,
+  "file": "1008.mp3",
   "keys": [
    "bonus"
   ],
@@ -9107,8 +9089,8 @@
   "text": "Each car is five less."
  },
  {
-  "no": 1011,
-  "file": "1011.mp3",
+  "no": 1009,
+  "file": "1009.mp3",
   "keys": [
    "bonus"
   ],
@@ -9116,8 +9098,8 @@
   "text": "Each car is ten less."
  },
  {
-  "no": 1012,
-  "file": "1012.mp3",
+  "no": 1010,
+  "file": "1010.mp3",
   "keys": [
    "bonus"
   ],
@@ -9125,8 +9107,8 @@
   "text": "Pick two cards and make the number closest to thirty."
  },
  {
-  "no": 1013,
-  "file": "1013.mp3",
+  "no": 1011,
+  "file": "1011.mp3",
   "keys": [
    "bonus"
   ],
@@ -9134,8 +9116,8 @@
   "text": "Pick two cards and make the number closest to forty."
  },
  {
-  "no": 1014,
-  "file": "1014.mp3",
+  "no": 1012,
+  "file": "1012.mp3",
   "keys": [
    "bonus"
   ],
@@ -9143,8 +9125,8 @@
   "text": "Pick two cards and make the number closest to fifty."
  },
  {
-  "no": 1015,
-  "file": "1015.mp3",
+  "no": 1013,
+  "file": "1013.mp3",
   "keys": [
    "bonus"
   ],
@@ -9152,8 +9134,8 @@
   "text": "Pick two cards and make the number closest to sixty."
  },
  {
-  "no": 1016,
-  "file": "1016.mp3",
+  "no": 1014,
+  "file": "1014.mp3",
   "keys": [
    "bonus"
   ],
@@ -9161,8 +9143,8 @@
   "text": "Pick two cards and make the number closest to seventy."
  },
  {
-  "no": 1017,
-  "file": "1017.mp3",
+  "no": 1015,
+  "file": "1015.mp3",
   "keys": [
    "bonus"
   ],
@@ -9170,8 +9152,8 @@
   "text": "Pick two cards and make the number closest to eighty."
  },
  {
-  "no": 1018,
-  "file": "1018.mp3",
+  "no": 1016,
+  "file": "1016.mp3",
   "keys": [
    "bonus"
   ],
@@ -9179,8 +9161,8 @@
   "text": "How many cm long is the pencil?"
  },
  {
-  "no": 1019,
-  "file": "1019.mp3",
+  "no": 1017,
+  "file": "1017.mp3",
   "keys": [
    "bonus"
   ],
@@ -9188,8 +9170,8 @@
   "text": "How many cm long is the ribbon?"
  },
  {
-  "no": 1020,
-  "file": "1020.mp3",
+  "no": 1018,
+  "file": "1018.mp3",
   "keys": [
    "bonus"
   ],

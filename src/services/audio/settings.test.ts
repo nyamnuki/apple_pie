@@ -33,4 +33,14 @@ describe('설정 저장 옮기기', () => {
     expect(parseSettings({ textSize: 'huge', reduceMotion: 'yes' }).textSize).toBe('normal');
     expect(parseSettings({ textSize: 'huge', reduceMotion: 'yes' }).reduceMotion).toBe(false);
   });
+
+  it('없앤 읽어 주는 빠르기는 버리고 다른 설정은 그대로 둔다', () => {
+    const old = { sound: false, voice: false, slowVoice: true, textSize: 'large', leftHand: true, breakMinutes: 0 };
+    const { slowVoice, ...rest } = old;
+    expect(slowVoice).toBe(true);
+    expect(parseSettings(old)).toEqual(parseSettings(rest));
+    expect(parseSettings(old)).not.toHaveProperty('slowVoice');
+    expect(parseSettings(old).textSize).toBe('large');
+    expect(parseSettings(old).leftHand).toBe(true);
+  });
 });
