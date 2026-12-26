@@ -71,6 +71,9 @@ function shuffle<T>(list: readonly T[], rand: () => number): T[] {
 
 const clampStage = (s: number) => Math.max(0, Math.min(MAX_STAGE, Math.round(s)));
 
+// 단계마다 나오는 이야기의 종류
+const KINDS: Kind[][] = [['add', 'away'], ['add', 'both', 'away'], ['add', 'both', 'away', 'more', 'grew']];
+
 // 단계마다 이야기 다섯: 더하기와 빼기가 둘 셋으로 섞이게
 function kindsOf(stage: number, rand: () => number): Kind[] {
   if (stage === 0) return shuffle<Kind>(['add', 'add', 'away', 'away', rand() < 0.5 ? 'add' : 'away'], rand);
@@ -79,16 +82,34 @@ function kindsOf(stage: number, rand: () => number): Kind[] {
 }
 
 // 두 수: 단계 0 은 10까지, 그 뒤는 20까지. 비교하는 이야기는 하나씩 짝지어 볼 수 있게 한 줄(10)까지만
+// 더하기는 합의 범위, 빼기는 큰 수의 범위
+const isPlus = (kind: Kind) => kind === 'add' || kind === 'both';
+function spanOf(kind: Kind, stage: number): [number, number] {
+  if (isPlus(kind)) return stage === 0 ? [6, 10] : [11, 20];
+  if (kind === 'more') return [7, 10];
+  return stage === 0 ? [5, 10] : [9, 18];
+}
+// 큰 수(또는 합)에 맞는 작은 수의 끝 (2부터)
+const smallTop = (kind: Kind, big: number) => Math.min(9, isPlus(kind) ? Math.floor((big - 1) / 2) : big - 1);
+const pairOf = (kind: Kind, big: number, b: number): [number, number] => [isPlus(kind) ? big - b : big, b];
 function numbers(kind: Kind, stage: number, rand: () => number): [number, number] {
-  const top = stage === 0 || kind === 'more' ? 10 : 20;
-  const low = stage === 0 ? 4 : kind === 'more' ? 6 : 8;
-  if (kind === 'add' || kind === 'both') {
-    const sum = between(rand, stage === 0 ? 6 : 11, top);
-    const b = between(rand, 2, Math.min(9, Math.floor((sum - 1) / 2)));
-    return [sum - b, b];
+  const big = between(rand, ...spanOf(kind, stage));
+  return pairOf(kind, big, between(rand, 2, smallTop(kind, big)));
+}
+// 이 이야기에 나올 수 있는 두 수 모두 (녹음할 문장을 빠짐없이 모을 때: data/voice/bonusLines.ts)
+export function storyPairs(tale: TaleId): [number, number][] {
+  const kind = TALES[tale].kind;
+  const out = new Map<string, [number, number]>();
+  for (let stage = 0; stage <= MAX_STAGE; stage++) {
+    if (!KINDS[stage].includes(kind)) continue;
+    const [low, top] = spanOf(kind, stage);
+    for (let big = low; big <= top; big++)
+      for (let b = 2; b <= smallTop(kind, big); b++) {
+        const pair = pairOf(kind, big, b);
+        if (isPlus(kind) || pair[0] - b !== b) out.set(pair.join(), pair); // 답이 작은 수와 같은 빼기는 내지 않는다
+      }
   }
-  const a = between(rand, low + 1, stage === 0 || kind === 'more' ? top : 18);
-  return [a, between(rand, 2, Math.min(9, a - 1))];
+  return [...out.values()];
 }
 
 export function storyRounds(stage: number, rand: () => number = Math.random): StoryRound[] {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_STAGE, ROUNDS, TALES, answerOf, exprId, nextStage, opOf, parseStage, pictureOf, rightExpr, sameExpr, storyRounds, type StoryRound } from './story';
+import { MAX_STAGE, ROUNDS, TALES, answerOf, exprId, nextStage, opOf, parseStage, pictureOf, rightExpr, sameExpr, storyPairs, storyRounds, type StoryRound } from './story';
 import { ko } from '../../i18n/locales/ko';
 import { en } from '../../i18n/locales/en';
 
@@ -22,6 +22,11 @@ describe('이야기 셈', () => {
       expect(answerOf(r)).toBeLessThanOrEqual(stage === 0 ? 10 : 20);
       if (kindOf(r) === 'more') expect(r.a).toBeLessThanOrEqual(10); // 한 줄에 하나씩 짝지어 볼 수 있게
     }
+  });
+
+  it('나오는 두 수는 모두 녹음할 짝(storyPairs) 안에 있다', () => {
+    const pairs = Object.fromEntries((Object.keys(TALES) as (keyof typeof TALES)[]).map((id) => [id, new Set(storyPairs(id).map(String))]));
+    for (let stage = 0; stage <= MAX_STAGE; stage++) for (const r of many(stage)) expect(pairs[r.tale].has(`${r.a},${r.b}`), `${r.tale} ${r.a} ${r.b}`).toBe(true);
   });
 
   it('한 번에 다섯 이야기, 더하기와 빼기가 섞이고, 이야기가 잇달아 같지 않다', () => {

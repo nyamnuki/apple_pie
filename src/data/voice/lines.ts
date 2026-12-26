@@ -50,7 +50,7 @@ export function voiceLines(locale: Locale): string[] {
         }
   }
 
-  for (const key of ['math.checking', 'math.checkingCount', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.foundTogether', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello', 'ledger.demo.warm', 'reward.cheer1', 'say.cheer2', 'reward.cheer3', 'reward.meetRoom', 'reward.meetMap', 'check.ask', 'check.intro', 'check.opened', 'check.stay'])
+  for (const key of ['math.checking', 'math.checkingCount', 'math.guessRight', 'math.guessGood', 'math.tryAgain', 'math.foundTogether', 'math.completeTitle', 'math.chooseLesson', 'workshop.intro', 'breaks.body', 'daily.stamp', 'room.lightOn', 'room.lightOff', 'room.photoFailed', 'ledger.joined', 'ledger.empty', 'ledger.emptyHint', 'ledger.hello', 'ledger.demo.warm', 'reward.cheer1', 'say.cheer2', 'reward.cheer3', 'reward.meetRoom', 'reward.meetMap', 'check.ask', 'check.intro', 'check.opened', 'check.stay'])
     add(t(key));
   for (const r of REGIONS) add(t(`regions.intro.${r.id}`));
   // 간식점: 루루의 말 (접시에 올린 간식 수마다)

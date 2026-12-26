@@ -129,6 +129,8 @@ export function collectEnglishDraft(): EnglishLine[] {
   for (const key of ['numberBoard.title', 'numberBoard.intro', 'numberBoard.ask', 'numberBoard.hint', 'numberBoard.filled', 'numberBoard.rule', 'numberBoard.done', 'numberBoard.moreNext']) add(key, t(key), t(key));
   for (const key of ['evenPonds.title', 'evenPonds.intro', 'evenPonds.ask', 'evenPonds.more', 'evenPonds.hint', 'evenPonds.same', 'evenPonds.halves', 'evenPonds.done', 'evenPonds.moreNext']) add(key, t(key), t(key));
   for (const key of ['fillBaskets.title', 'fillBaskets.intro', 'fillBaskets.ask', 'fillBaskets.askShare', 'fillBaskets.groups', 'fillBaskets.size', 'fillBaskets.hint', 'fillBaskets.hintShare', 'fillBaskets.same', 'fillBaskets.meaning', 'fillBaskets.done', 'fillBaskets.moreNext']) add(key, t(key), t(key));
+  // 방 사진을 저장하지 못했을 때 (2026-12-26)
+  add('room.photoFailed', t('room.photoFailed'), t('room.photoFailed'));
   // 나머지 보너스 놀이 (2026-12-26)
   for (const line of bonusLines('en', t)) add('bonus', line, line);
 
