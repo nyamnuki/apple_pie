@@ -109,7 +109,7 @@ for (const game of GAMES)
     await expect.poll(async () => (await heard(page)).endsWith(`${shown} ${shown}`)).toBe(true);
   });
 
-test('한국어 기기 음성이 없어도 녹음된 이름과 안내는 들리고, 녹음이 없는 이야기에는 소리 없는 스피커를 두지 않는다', async ({ page }) => {
+test('한국어 기기 음성이 없어도 녹음된 이름과 안내, 이야기 셈의 이야기까지 모두 녹음으로 들린다', async ({ page }) => {
   await village(page, /^바람 언덕/, ['en-US']);
   const card = page.locator('[data-story-open]');
   await card.getByRole('button', { name: ko.a11y.hear }).click();
@@ -117,8 +117,11 @@ test('한국어 기기 음성이 없어도 녹음된 이름과 안내는 들리�
   await card.locator('button').first().click();
   await page.locator('[data-example-start]').click();
   await expect(page.locator('[data-story-board]')).toBeVisible();
-  await expect(page.locator('[data-story-board]').getByRole('button', { name: ko.a11y.hear })).toHaveCount(0);
-  await expect.poll(async () => (await heard(page)).endsWith(said(ko.story.ask))).toBe(true);
+  const story = said((await page.locator('[data-story-text]').textContent())!.trim());
+  await expect.poll(() => times(page, story)).toBe(1);
+  await expect.poll(() => times(page, said(ko.story.ask))).toBe(1);
+  await page.locator('[data-story-board]').getByRole('button', { name: ko.a11y.hear }).click();
+  await expect.poll(() => times(page, story)).toBe(2);
   await expect(reader(page)).toBeVisible();
   expect((await log(page)).filter((e) => e.startsWith('tts:'))).toEqual([]);
 });

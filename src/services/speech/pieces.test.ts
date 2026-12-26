@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { translate } from '../../i18n/translate';
-import { allRecorded, pieces, sentences } from './pieces';
+import { allRecorded, canHear, pieces, sentences } from './pieces';
 import { speak, stopSpeaking } from './speech';
 
 const hint = translate('ko', 'ruler.hint');
@@ -23,6 +23,13 @@ describe('문장마다 녹음 찾기', () => {
     expect(allRecorded(`맞아요! ${hint}`, 'ko')).toBe(true);
     expect(allRecorded(`맞아요! ${exact}`, 'ko')).toBe(false);
     expect(allRecorded(' ', 'ko')).toBe(false);
+  });
+
+  it('녹음이 없는 문장이 있는 글에는 기기 음성이 있을 때만 스피커를 둔다 (눌러도 조용한 단추가 없게)', () => {
+    expect(canHear(hint, 'ko', true, false)).toBe(true);
+    expect(canHear(hint, 'ko', false, false)).toBe(false);
+    expect(canHear(`맞아요! ${exact}`, 'ko', true, false)).toBe(false);
+    expect(canHear(`맞아요! ${exact}`, 'ko', true, true)).toBe(true);
   });
 });
 

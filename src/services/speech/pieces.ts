@@ -37,3 +37,6 @@ export function pieces(text: string, locale: Locale): Piece[] {
 
 // 기기 음성 없이도 이 글을 모두 읽을 수 있는지
 export const allRecorded = (text: string, locale: Locale): boolean => text.trim() !== '' && pieces(text, locale).every((p) => p.url !== null);
+
+// 이 글을 소리로 들려줄 수 있는지: 모두 녹음되어 있으면 소리만 나면 되고, 녹음이 없는 문장이 있으면 그 언어의 기기 음성이 있어야 한다
+export const canHear = (text: string, locale: Locale, speakable: boolean, deviceVoice: boolean): boolean => (allRecorded(text, locale) ? speakable : deviceVoice);
