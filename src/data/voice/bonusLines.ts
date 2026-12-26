@@ -1,11 +1,13 @@
 import { sinoWord } from '../../features/hearNumber/hearNumber';
+import { TALES, storyPairs, type TaleId } from '../../features/story/story';
 import type { Locale } from '../../i18n/types';
 import { sentences } from '../../services/speech/pieces';
 
 // ===== 보너스 놀이의 녹음할 문장 (2026-12-26) =====
 // 말풍선은 보이는 글을 문장마다 녹음에서 찾고, 녹음이 없는 문장만 기기 음성으로 읽는다 (services/speech/pieces.ts).
 // 그래서 늘 같은 문장은 모두 녹음하고, 수가 들어가 끝없이 바뀌는 문장은 그 안에서 늘 같은 문장만 녹음한다.
-// 녹음하지 않는 것: '이야기 셈'의 이야기, 답을 말해 주는 문장('블록은 모두 7개예요.'), 낼 값이나 시작하는 수가 바뀌는 물음
+// '이야기 셈'은 나올 수 있는 두 수마다 이야기를 문장으로 나누어 모두 녹음한다.
+// 녹음하지 않는 것: 답을 말해 주는 문장('블록은 모두 7개예요.'), 낼 값이나 시작하는 수가 바뀌는 물음
 
 const KEYS: Record<string, string> = {
   tenPairs: 'intro100 empty100 many100 done100',
@@ -47,5 +49,6 @@ export function bonusLines(locale: Locale, t: (key: string, vars?: Record<string
   for (const thing of ['pencil', 'ribbon', 'twig']) out.push(...sentences(t('ruler.askShift', { thing: t(`ruler.thing.${thing}`) })), t('ruler.ask', { thing: t(`ruler.thing.${thing}`) }));
   // '번호 사과 따기'의 두 가지 읽는 법 가운데 이십삼 쪽 (스물셋은 세는 수로 이미 있다). 문제에 나오는 수만: 0이 없고 두 숫자가 다르다
   if (locale === 'ko') for (let n = 21; n <= 98; n++) if (n % 10 !== 0 && n % 11 !== 0) out.push(sinoWord(n));
+  for (const tale of Object.keys(TALES) as TaleId[]) for (const [a, b] of storyPairs(tale)) out.push(...sentences(t(`story.tales.${tale}`, { a, b })));
   return [...new Set(out)];
 }
