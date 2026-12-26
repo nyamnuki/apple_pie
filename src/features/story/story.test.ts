@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { MAX_STAGE, ROUNDS, TALES, answerOf, exprId, nextStage, opOf, parseStage, pictureOf, rightExpr, sameExpr, storyPairs, storyRounds, type StoryRound } from './story';
 import { ko } from '../../i18n/locales/ko';
 import { en } from '../../i18n/locales/en';
+import { translate } from '../../i18n/translate';
+import { allRecorded } from '../../services/speech/pieces';
 
 const many = (stage: number, n = 400): StoryRound[] => Array.from({ length: n }, () => storyRounds(stage)).flat();
 const kindOf = (r: StoryRound) => TALES[r.tale].kind;
@@ -27,6 +29,17 @@ describe('이야기 셈', () => {
   it('나오는 두 수는 모두 녹음할 짝(storyPairs) 안에 있다', () => {
     const pairs = Object.fromEntries((Object.keys(TALES) as (keyof typeof TALES)[]).map((id) => [id, new Set(storyPairs(id).map(String))]));
     for (let stage = 0; stage <= MAX_STAGE; stage++) for (const r of many(stage)) expect(pairs[r.tale].has(`${r.a},${r.b}`), `${r.tale} ${r.a} ${r.b}`).toBe(true);
+  });
+
+  it('나올 수 있는 이야기는 한국어와 영어 모두 처음부터 끝까지 녹음되어 있다 (이야기 가운데서 목소리가 바뀌지 않게)', () => {
+    const missing: string[] = [];
+    for (const locale of ['ko', 'en'] as const)
+      for (const tale of Object.keys(TALES) as (keyof typeof TALES)[])
+        for (const [a, b] of storyPairs(tale)) {
+          const text = translate(locale, `story.tales.${tale}`, { a, b });
+          if (!allRecorded(text, locale)) missing.push(text);
+        }
+    expect(missing).toEqual([]);
   });
 
   it('한 번에 다섯 이야기, 더하기와 빼기가 섞이고, 이야기가 잇달아 같지 않다', () => {
