@@ -19,7 +19,7 @@ import { ROUNDS, START, boxOf, drag, guided, nextStage, nudge, readStage, stroke
 
 const MEADOW = 'bg-gradient-to-b from-petal/50 via-cream to-wheat';
 // 0은 녹음된 수 이름이 없다 → 조용히 (한 놀이 안에서 목소리가 바뀌지 않게)
-const nameOf = (n: number, locale: 'ko' | 'en') => (n === 0 ? [] : [countWord(n, locale)]);
+const nameOf = (n: number, locale: 'ko' | 'en') => [countWord(n, locale)];
 
 export default function TraceScreen({ onBack }: { onBack: () => void }) {
   const { t, formatNumber } = useI18n();
@@ -161,7 +161,7 @@ function Digit({ n, index, dotted, onBack, onNext }: { n: number; index: number;
   };
 
   const text = done ? t(n >= 10 ? 'trace.rightTens' : 'trace.right', { n: name }) : index === 0 ? t('trace.intro') : t('trace.ask', { n: name });
-  const say = done ? [t('math.rightPrefix'), ...nameOf(n, locale)] : nameOf(n, locale);
+  const say = done ? [t('math.rightPrefix')] : nameOf(n, locale);
 
   return (
     <AppShell background={MEADOW} fit>

@@ -7,7 +7,7 @@ import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw } from '../../components/icons';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
-import { countWord, preloadNumbers, speakNumber } from '../../services/speech/speech';
+import { preloadNumbers, speakNumber } from '../../services/speech/speech';
 import { useCanSpeak } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
@@ -190,8 +190,7 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
   const plus = round.op === '+';
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
   const text = done ? `${prefix} ${t('blocks.exact', { n: num(answer) })}` : said ? t(`blocks.${said}`) : merged ? t('blocks.merged') : hinted ? t(regroups(round) ? (plus ? 'blocks.hintCarry' : 'blocks.hintBorrow') : plus ? 'blocks.hintPlus' : 'blocks.hintMinus') : t(plus ? 'blocks.askPlus' : 'blocks.askMinus');
-  const answerWord = countWord(answer, locale);
-  const say = done ? [prefix, answerWord] : said ? [t('math.tryAgain')] : [];
+  const say = done ? [prefix] : said ? [t('math.tryAgain')] : [];
 
   return (
     <AppShell background={CAVE} fit>
@@ -204,7 +203,7 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={(hinted || index === 0) && tries === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), answerWord]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={(hinted || index === 0) && tries === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), t('blocks.exact', { n: num(answer) })]} />
         </div>
         <section data-blocks-board={`${tray.tens}:${tray.ones}`} data-blocks-state={done ?? 'open'} className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <Sum round={round} total={done ? answer : null} />

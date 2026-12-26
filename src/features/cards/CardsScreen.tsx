@@ -204,7 +204,7 @@ function Making({ round, fresh, index, total, onBack, onNext }: { round: CardsRo
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble dense waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong ? 'cheer' : 'thinking'} text={text} asked={said === 'zero' || (hinted && tries === 0) || fresh} tapReads say={done ? [prefix] : wrong ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble dense waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong ? 'cheer' : 'thinking'} text={text} asked={said === 'zero' || (hinted && tries === 0) || fresh} tapReads say={done ? [prefix] : wrong ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), t(`cards.exact.${round.goal}`, { n: num(right), target })]} />
         </div>
         <section data-cards-board={JSON.stringify(round)} data-cards-state={done ?? 'open'} className="flex min-h-[110px] flex-1 items-center justify-center gap-3 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="group" aria-label={t('cards.a11y.places')} className={`flex shrink-0 gap-2 ${done === 'found' ? 'animate-hop' : ''}`}>

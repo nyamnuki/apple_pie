@@ -46,14 +46,21 @@ export function fewest(price: number, kinds: number[]): number[] {
 export type Verdict = 'right' | 'under' | 'over';
 export const judge = (coins: number[], price: number): Verdict => (sumOf(coins) === price ? 'right' : sumOf(coins) < price ? 'under' : 'over');
 
-export function coinRounds(stage: number, rand: () => number = Math.random): CoinRound[] {
+function pricesOf(stage: number): number[] {
   const { kinds, min, max, most } = STAGES[clampStage(stage)];
-  const pick = <T>(list: T[]) => list.splice(Math.floor(rand() * list.length), 1)[0];
   const prices: number[] = [];
   for (let p = min; p <= max; p += 10) {
     const n = fewest(p, kinds).length;
     if (n <= most && n >= 2) prices.push(p);
   }
+  return prices;
+}
+// 나올 수 있는 값 모두 (녹음할 목록)
+export const coinPrices = (): number[] => [...new Set(STAGES.flatMap((_, stage) => pricesOf(stage)))];
+
+export function coinRounds(stage: number, rand: () => number = Math.random): CoinRound[] {
+  const pick = <T>(list: T[]) => list.splice(Math.floor(rand() * list.length), 1)[0];
+  const prices = pricesOf(stage);
   const items: CoinItem[] = [...COIN_ITEMS];
   return Array.from({ length: ROUNDS }, () => ({ price: pick(prices), item: pick(items) }));
 }

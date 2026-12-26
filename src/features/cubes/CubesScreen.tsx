@@ -6,7 +6,6 @@ import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
-import { countWord } from '../../services/speech/speech';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
@@ -59,7 +58,7 @@ export default function CubesScreen({ onBack }: { onBack: () => void }) {
           {/* 오늘 센 더미 다섯 개 */}
           <ul data-cubes-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (
-              <li key={i} aria-label={t('cubes.exact', { n: num(totalOf(r.pile)) })} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-1 text-xl font-bold">
+              <li key={i} aria-label={t('cubes.a11y.total', { n: num(totalOf(r.pile)) })} className="flex items-center gap-2 rounded-2xl border-2 border-bark/15 bg-cream px-3 py-1 text-xl font-bold">
                 <PileArt pile={r.pile} width={64} height={52} />
                 {num(totalOf(r.pile))}
               </li>
@@ -109,7 +108,7 @@ function CubesExample({ onBack, onStart }: { onBack: () => void; onStart: () => 
 }
 
 function Counting({ round, fresh, index, onBack, onNext }: { round: CubeRound; fresh: boolean; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
-  const { t, locale, formatNumber: num } = useI18n();
+  const { t, formatNumber: num } = useI18n();
   const { play } = useSound();
   const [wrong, setWrong] = useState<string[]>([]);
   const [hinted, setHinted] = useState(false); // 자리마다 쌓인 수를 적거나 윗면을 칠해 준다
@@ -134,8 +133,7 @@ function Counting({ round, fresh, index, onBack, onNext }: { round: CubeRound; f
   const helped = hinted || wrong.length > 0 || done !== null;
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
   const text = done ? `${prefix} ${count ? t('cubes.exact', { n: num(total) }) : t('cubes.exactTop')}` : helped ? t(count ? 'cubes.hint' : 'cubes.hintTop') : t(count ? 'cubes.ask' : 'cubes.askTop');
-  const answerWord = countWord(total, locale);
-  const say = done ? (count ? [prefix, answerWord] : [prefix]) : wrong.length > 0 ? [t('math.tryAgain')] : [];
+  const say = done ? [prefix] : wrong.length > 0 ? [t('math.tryAgain')] : [];
 
   return (
     <AppShell background={FIELD} fit>
@@ -148,7 +146,7 @@ function Counting({ round, fresh, index, onBack, onNext }: { round: CubeRound; f
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), answerWord]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), t('cubes.exact', { n: num(total) })]} />
         </div>
         <section
           data-cubes-board={round.pile.map((c) => c.join('')).join('/')}

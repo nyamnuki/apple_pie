@@ -7,7 +7,6 @@ import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
 import { assetUrl } from '../../data/assets/assetRegistry';
 import { useSound } from '../../services/audio/SoundProvider';
-import { countWord } from '../../services/speech/speech';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
@@ -59,7 +58,7 @@ export default function CoverScreen({ onBack }: { onBack: () => void }) {
           {/* 오늘 가른 수 다섯 개 */}
           <ul data-cover-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (
-              <li key={i} aria-label={t('cover.whole', { a: r.shown, b: answerOf(r), n: r.total })} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
+              <li key={i} aria-label={t('cover.a11y.sum', { a: r.shown, b: answerOf(r), n: r.total })} className="rounded-2xl border-2 border-bark/15 bg-cream p-1">
                 <svg viewBox="36 0 128 56" width="96" height="42" aria-hidden="true">
                   <Bond total={r.total} shown={r.shown} hidden={answerOf(r)} />
                 </svg>
@@ -109,7 +108,7 @@ function CoverExample({ onBack, onStart }: { onBack: () => void; onStart: () => 
 }
 
 function Covered({ round, index, onBack, onNext }: { round: CoverRound; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
-  const { t, locale, formatNumber } = useI18n();
+  const { t, formatNumber } = useI18n();
   const { play } = useSound();
   const [covered, setCovered] = useState(false); // 바구니에 담았는지 (담기 전에는 모두 보인다)
   const [wrong, setWrong] = useState<number[]>([]);
@@ -133,9 +132,10 @@ function Covered({ round, index, onBack, onNext }: { round: CoverRound; index: n
   };
 
   const whole = t('cover.whole', { a: num(round.shown), b: num(answer), n: num(round.total) });
+  const total = t('cover.total', { n: num(round.total) });
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
-  const text = done ? `${prefix} ${whole}` : !covered ? t('cover.look', { n: num(round.total) }) : hinted ? t('cover.hint') : wrong.length > 0 ? t('cover.again', { n: num(round.total) }) : t('cover.ask');
-  const say = done ? [prefix] : wrong.length > 0 ? [t('math.tryAgain')] : covered ? [] : [countWord(round.total, locale)];
+  const text = done ? `${prefix} ${whole}` : !covered ? t('cover.look', { total }) : hinted ? t('cover.hint') : wrong.length > 0 ? t('cover.again', { n: num(round.total) }) : t('cover.ask');
+  const say = done ? [prefix] : wrong.length > 0 ? [t('math.tryAgain')] : covered || index === 0 ? [] : [total];
   const slots = hinted || wrong.length > 0;
 
   return (
@@ -149,7 +149,7 @@ function Covered({ round, index, onBack, onNext }: { round: CoverRound; index: n
           {covered && !done && !slots && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted} tapReads brief={!covered && index > 0} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || (!covered && index === 0)} tapReads brief={!covered && index > 0} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), whole]} />
         </div>
         <section className="flex min-h-[170px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div
