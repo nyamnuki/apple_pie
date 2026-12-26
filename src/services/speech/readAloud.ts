@@ -10,6 +10,7 @@ const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 export function numberWords(n: number): string {
   if (Number.isInteger(n) && n > 100 && n < 1000 && n % 100 === 0) return `${ONES[n / 100]} hundred`; // 500 (동전)
+  if (Number.isInteger(n) && n > 100 && n < 1000) return `${ONES[Math.floor(n / 100)]} hundred ${numberWords(n % 100)}`; // 130 (동전)
   if (!Number.isInteger(n) || n < 0 || n > 100) return String(n);
   if (n < 20) return ONES[n];
   if (n === 100) return 'one hundred';
@@ -26,6 +27,8 @@ export function spellNumbers(text: string): string {
     .replace(/\s+=\s+/g, ' equals ')
     .replace(/\s+-\s+/g, ' minus ')
     .replace(/times Sign/g, 'times sign')
+    // 시각: 3:00 → three o’clock, 3:05 → three oh five, 3:20 → three twenty
+    .replace(/\b(\d{1,2}):(\d\d)\b/g, (_m, h: string, m: string) => `${numberWords(Number(h))} ${m === '00' ? 'o’clock' : m[0] === '0' ? `oh ${numberWords(Number(m))}` : numberWords(Number(m))}`)
     .replace(/[ ]{2,}/g, ' ')
     .trim();
   let out = spoken.replace(/\d+/g, (raw, offset: number) => {

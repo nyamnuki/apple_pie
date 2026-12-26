@@ -6,6 +6,8 @@ import { sentences } from '../../services/speech/pieces';
 // ===== 보너스 놀이의 녹음할 문장 (2026-12-26) =====
 // 말풍선은 보이는 글을 문장마다 녹음에서 찾고, 녹음이 없는 문장만 기기 음성으로 읽는다 (services/speech/pieces.ts).
 // 그래서 늘 같은 문장은 모두 녹음하고, 수가 들어가 끝없이 바뀌는 문장은 그 안에서 늘 같은 문장만 녹음한다.
+// 수를 짧은 문장으로 따로 세운 글('길이를 알아냈어요. 5cm예요!')은 수 문장도 나올 수 있는 수마다 녹음해 이어 붙인다 (JOINED, 2026-12-27).
+// 수만 있는 문장('7!')은 세는 수의 녹음을 쓴다 (clips.ts). 수를 바꾸면 bonusLines.test.ts 가 녹음이 빠진 문장을 알려 준다.
 // '이야기 셈'은 나올 수 있는 두 수마다 이야기를 문장으로 나누어 모두 녹음한다.
 // 녹음하지 않는 것: 답을 말해 주는 문장('블록은 모두 7개예요.'), 낼 값이나 시작하는 수가 바뀌는 물음
 
@@ -35,6 +37,8 @@ const KEYS: Record<string, string> = {
 };
 // 수가 들어가는 글: 그 안의 늘 같은 문장만
 const PARTLY = ['trace.ask', 'trace.rightTens', 'dots.more', 'dots.moreSkip', 'cover.look', 'cover.again', 'setClock.ask', 'setClock.askLater', 'ruler.askShift', 'hearNumber.hint'];
+// 수까지 이어 붙여 읽는 글: 아직 한국어만 (영어는 녹음하면서 글을 함께 고친다)
+const JOINED = ['frog.bigger', 'blocks.exact', 'cards.exact.big', 'cards.exact.small', 'cards.hint.near', 'ruler.exact', 'ruler.exactMore'];
 const TRAIN_UP = [1, 2, 3, 4, 5, 6, 10]; // 사과 기차가 뛰는 만큼 (train.ts)
 const TRAIN_DOWN = [1, 2, 3, 5, 10];
 const NEAR_TARGETS = [30, 40, 50, 60, 70, 80]; // 가장 가까이 갈 수 (cards.ts)
@@ -46,6 +50,13 @@ export function bonusLines(locale: Locale, t: (key: string, vars?: Record<string
   for (const n of TRAIN_UP) out.push(t('train.up', { n }));
   for (const n of TRAIN_DOWN) out.push(t('train.down', { n }));
   for (const target of NEAR_TARGETS) out.push(t('cards.ask.near', { target }));
+  if (locale === 'ko') {
+    const parts = [...JOINED.map((key) => t(key)), ...NEAR_TARGETS.map((target) => t('cards.exact.near', { target }))];
+    for (let n = 3; n <= 10; n++) parts.push(t('ruler.exact', { n }));
+    for (let n = 2; n <= 5; n++) parts.push(t('ruler.exactMore', { n }));
+    // 채우지 않은 자리({…})가 남은 문장은 뺀다
+    out.push(...parts.flatMap(sentences).filter((s) => !s.includes('{')));
+  }
   for (const thing of ['pencil', 'ribbon', 'twig']) out.push(...sentences(t('ruler.askShift', { thing: t(`ruler.thing.${thing}`) })), t('ruler.ask', { thing: t(`ruler.thing.${thing}`) }));
   // '번호 사과 따기'의 두 가지 읽는 법 가운데 이십삼 쪽 (스물셋은 세는 수로 이미 있다). 문제에 나오는 수만: 0이 없고 두 숫자가 다르다
   if (locale === 'ko') for (let n = 21; n <= 98; n++) if (n % 10 !== 0 && n % 11 !== 0) out.push(sinoWord(n));
