@@ -11,26 +11,33 @@ import { MATH_ITEMS } from '../../data/math/items';
 import { getLesson } from '../../data/math/lessons';
 import { useGame } from '../../app/GameProvider';
 import { useSound } from '../../services/audio/SoundProvider';
-import { useI18n } from '../../i18n';
+import { useI18n, type TranslationKey } from '../../i18n';
+import { sceneVars } from '../math/answers';
+import { spokenPart } from '../math/speech';
 import type { MathLesson } from '../../types/math';
 import { newDeck, nextProblem, poolOf, practiceGroups, REST_EVERY, type Deck, type PracticeKind } from './practice';
 
 const TONES = ['bg-apricot/70', 'bg-sky/70', 'bg-petal/70', 'bg-sun/60', 'bg-lavender/70'];
 
 // 마음껏 풀기: 종류를 고르면 설명 없이 문제가 바로, 그만할 때까지 이어진다 (규칙은 practice.ts).
-// 열 문제마다, 또는 '그만하기'를 누르면 더 할지 쉴지 물어본다. ← 는 언제나 내 방으로.
+// 긴 이야기 대신 짧은 질문만, 맞히면 저절로 다음 문제 (ProblemScreen quick).
+// 스무 문제마다, 또는 '그만하기'를 누르면 더 할지 쉴지 물어본다. ← 는 언제나 내 방으로.
 export default function PracticeScreen({ onBack }: { onBack: () => void }) {
-  const { t, formatNumber } = useI18n();
+  const { t, tKey, formatNumber } = useI18n();
   const { game } = useGame();
   const { mathLevel } = useSound();
   const [groups] = useState(() => practiceGroups(game.completedLessons));
-  const [now, setNow] = useState<{ deck: Deck; lesson: MathLesson } | null>(null);
+  const [now, setNow] = useState<{ deck: Deck; lesson: MathLesson; quiet: boolean } | null>(null);
   const [solved, setSolved] = useState(0); // 이 화면에서 푼 문제 = 모은 사과
   const [turn, setTurn] = useState(0); // 문제마다 새로 시작하게
   const [resting, setResting] = useState(false);
 
-  const draw = (deck: Deck) => {
-    setNow(nextProblem(deck, mathLevel, (id) => game.lessonStats[id]?.boost ?? 0));
+  const varsOf = (lesson: MathLesson) => sceneVars(lesson.apply, formatNumber, tKey);
+  const asked = (lesson: MathLesson) => spokenPart(lesson.id, 'apply', varsOf(lesson), (key, v) => t(key as TranslationKey, v));
+  // before: 바로 앞 문제. 소리 내어 읽을 질문이 똑같으면 다시 읽지 않는다
+  const draw = (deck: Deck, before?: MathLesson) => {
+    const next = nextProblem(deck, mathLevel, (id) => game.lessonStats[id]?.boost ?? 0);
+    setNow({ ...next, quiet: before !== undefined && asked(before) === asked(next.lesson) });
     setTurn((n) => n + 1);
     setResting(false);
   };
@@ -56,7 +63,7 @@ export default function PracticeScreen({ onBack }: { onBack: () => void }) {
           <div className="my-4 [@media(max-height:500px)]:my-2" data-practice-rest={solved}>
             <div aria-hidden="true" className="mx-auto flex max-w-[280px] flex-wrap items-center justify-center gap-1 [@media(max-height:500px)]:max-w-none">
               {Array.from({ length: row }, (_, i) => (
-                <AssetIcon key={i} path={apple.assetPath} emoji={apple.emoji} size={44} />
+                <AssetIcon key={i} path={apple.assetPath} emoji={apple.emoji} size={row > 10 ? 34 : 44} />
               ))}
             </div>
             <p className="mt-2 text-center text-xl font-bold">{t('practice.apples', { n: formatNumber(solved) })}</p>
@@ -107,12 +114,13 @@ export default function PracticeScreen({ onBack }: { onBack: () => void }) {
           </BigButton>
         )}
         nextLabel={t('math.next')}
+        quick={{ question: t(`practice.short.${now.lesson.id}` as TranslationKey, varsOf(now.lesson)), quiet: now.quiet }}
         onBack={onBack}
         onNext={() => {
           const n = solved + 1;
           setSolved(n);
           if (n % REST_EVERY === 0) setResting(true);
-          else draw(now.deck);
+          else draw(now.deck, now.lesson);
         }}
       />
     );

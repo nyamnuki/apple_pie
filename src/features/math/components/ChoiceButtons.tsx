@@ -56,7 +56,7 @@ export default function ChoiceButtons({ choices, scene, tried = [], chosen = nul
               label
             )}
             {isTried && <X size={24} strokeWidth={3} aria-hidden className="absolute right-2 top-2" />}
-            {isChosen && <Check size={28} strokeWidth={3} aria-hidden className="absolute right-2 top-2" />}
+            {isChosen && <Check size={numeric ? 22 : 28} strokeWidth={3} aria-hidden className={`absolute ${numeric ? 'right-1 top-0.5' : 'right-2 top-2'}`} />}
           </button>
         );
       })}

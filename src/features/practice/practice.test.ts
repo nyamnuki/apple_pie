@@ -1,3 +1,4 @@
+import { en } from '../../i18n/locales/en';
 import { describe, expect, it } from 'vitest';
 import { LESSONS, getLesson } from '../../data/math/lessons';
 import { answerOf } from '../math/answers';
@@ -41,6 +42,10 @@ describe('마음껏 풀기', () => {
       expect(new Set(got.slice(mix.length).map((l) => l.id)).size).toBe(mix.length);
       expect(got[mix.length].area).not.toBe(got[mix.length - 1].area);
     }
+  });
+
+  it('문제가 나오는 놀이마다 짧은 질문이 있다', () => {
+    expect(Object.keys(en.practice.short).sort()).toEqual([...poolOf(practiceGroups(ALL), 'mix')].sort());
   });
 
   it('한 종류만 고르면 그 종류만 나온다', () => {

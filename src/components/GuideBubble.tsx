@@ -19,6 +19,7 @@ interface Props {
   tapReads?: boolean; // say 에 짧은 말만 있고 글의 나머지에는 수가 바뀌는 문장이 섞여 있다: 짧은 말 다음에 나머지를 잇고, 스피커를 누르면 보이는 글을 모두 읽는다 (녹음이 없는 문장은 기기 음성으로)
   asked?: boolean; // 꼭 들어야 하는 말 (누른 힌트, 묻는 것이 바뀐 문제): say 가 비어 있으면 스피커를 누르지 않아도 보이는 글을 읽는다
   brief?: boolean; // 앞 문제와 같은 안내라 녹음된 말만 저절로 읽고 나머지는 잇지 않는다 (스피커를 누르면 모두 읽는다)
+  quiet?: boolean; // 저절로 읽지 않는다 (앞 문제와 똑같은 질문). 스피커를 누르면 읽는다
   soon?: string[]; // 이 화면에서 다음에 할 수 있는 말: 녹음을 미리 받아 두어 답을 누르자마자 말하게
   bounce?: 'cheer'; // 맞혔을 때 한 번 폴짝 (약 1초). 움직임 줄이기에서는 움직이지 않는다.
   summary?: boolean; // 아주 큰 글씨: 놀이판 위 한 줄만. 긴 말은 스피커가 읽는다
@@ -31,7 +32,7 @@ interface Props {
 // 캐릭터의 말풍선. 상황에 맞는 표정을 함께 보여준다.
 // 화면 읽기 프로그램이 바뀐 말을 읽어 주도록 aria-live 를 쓴다.
 // 스피커 버튼을 누르면 소리 내어 읽어 주고, 설정의 '읽어 주기'가 켜져 있으면 말이 바뀔 때마다 자동으로 읽는다.
-export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, tapReads = false, asked = false, brief = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, daily }: Props) {
+export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, tapReads = false, asked = false, brief = false, quiet = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, daily }: Props) {
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted, textSize } = useSound();
   const summary = short || (inPlay && textSize === 'xlarge');
@@ -65,8 +66,9 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
       // 같은 날 다시 들어온 화면의 첫 안내는 조용히 (스피커 버튼으로 다시 듣는다)
       if (daily && !firstTimeToday(`${daily}:${locale}`)) return;
     }
+    if (quiet) return;
     speak(spokenKey.split('\n'), locale, rest);
-    // daily 는 화면마다 그대로라 뺐다
+    // daily 는 화면마다 그대로라 뺐다. quiet 는 말이 바뀔 때의 값만 본다
   }, [spokenKey, rest, locale, voiceOn, interacted, speakable]); // eslint-disable-line
   const soonKey = (soon ?? []).join('\n');
   useEffect(() => {

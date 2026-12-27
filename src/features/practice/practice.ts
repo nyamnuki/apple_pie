@@ -12,7 +12,7 @@ import type { LessonId, MathArea, MathLesson } from '../../types/math';
 //  - 고른 놀이를 한 바퀴 다 낸 뒤에 다시 섞는다. 섞을 때 같은 종류가 잇달아 나오지 않게
 //  - 최근에 나온 문제와 똑같은 문제는 되도록 피한다 (문제 수가 적은 놀이는 가장 오래된 것부터)
 
-export const REST_EVERY = 10; // 몇 문제마다 '더 할까요, 쉴까요?' 를 물어보는지
+export const REST_EVERY = 20; // 몇 문제마다 '더 할까요, 쉴까요?' 를 물어보는지
 const SEEN_MAX = 60;
 const TRIES = 16;
 

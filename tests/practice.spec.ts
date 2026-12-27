@@ -21,18 +21,21 @@ async function openRoom(page: Page, completed: string[], locale: 'en' | 'ko' = '
 
 const choices = (page: Page) => page.getByRole('group', { name: /^(Answer choices|답 고르기)$/ }).getByRole('button');
 
-// 문제 하나: '다음'이 나올 때까지 힌트와 답을 눌러 푼다
-async function solveOne(page: Page) {
-  const next = page.getByRole('button', { name: en.math.next, exact: true });
-  const end = Date.now() + 25_000; // 틀리면 같이 해 보기 시범까지 기다린다
-  while (Date.now() < end && !(await next.isVisible())) {
-    await page.evaluate(() => {
-      const open = [...document.querySelectorAll<HTMLButtonElement>('[role=group] button:not([disabled]), [data-play-board] button:not([disabled])')].filter((b) => b.getClientRects().length > 0);
-      open[Math.floor(Math.random() * open.length)]?.click();
-    });
-    await page.waitForTimeout(80);
-  }
-  await expect(next).toBeVisible({ timeout: 20_000 });
+// n 번째 사과를 얻을 때까지 아무거나 누른다. 같이 찾은 답일 때만 '다음'이 나온다
+async function solveUntil(page: Page, n: number) {
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const next = [...document.querySelectorAll<HTMLButtonElement>('main button')].find((b) => b.innerText.trim() === 'Next');
+          const open = [...document.querySelectorAll<HTMLButtonElement>('[role=group] button:not([disabled]), [data-play-board] button:not([disabled])')].filter((b) => b.getClientRects().length > 0);
+          const count = Number(document.querySelector('[data-practice-apples]')?.getAttribute('data-practice-apples') ?? document.querySelector('[data-practice-rest]')?.getAttribute('data-practice-rest'));
+          (next ?? open[Math.floor(Math.random() * open.length)])?.click();
+          return count;
+        }),
+      { timeout: 90_000 * Math.max(1, n / 5), intervals: [80] },
+    )
+    .toBeGreaterThanOrEqual(n);
 }
 
 test('놀이를 끝내기 전에는 마음껏 풀기 단추가 없다', async ({ page }) => {
@@ -49,26 +52,20 @@ test('끝낸 놀이의 종류만 고를 수 있고, ← 는 내 방으로 간다
   await expect(page.locator('[data-practice-open]')).toBeVisible();
 });
 
-test('열 문제를 풀면 더 할지 물어보고, 더 풀기·그만하기·다른 문제 고르기가 되며 저장은 그대로다', async ({ page }) => {
+test('스무 문제를 풀면 더 할지 물어보고, 더 풀기·그만하기·다른 문제 고르기가 되며 저장은 그대로다', async ({ page }) => {
   test.setTimeout(240_000);
   const problems = collectProblems(page);
   await openRoom(page, ['counting1', 'patterns1']);
   const before = JSON.stringify((await readSave(page)).game);
   await page.locator('[data-practice-open]').click();
   await page.locator('[data-practice-kind="patterns"]').click();
-  for (let i = 1; i <= 10; i++) {
-    await expect(page.locator('[data-practice-apples]')).toHaveAttribute('data-practice-apples', String(i - 1));
-    await solveOne(page);
-    await expect(page.locator('[data-practice-apples]')).toHaveAttribute('data-practice-apples', String(i));
-    await page.getByRole('button', { name: en.math.next, exact: true }).click();
-  }
-  await expect(page.locator('[data-practice-rest="10"]')).toBeVisible();
+  await solveUntil(page, 20);
+  await expect(page.locator('[data-practice-rest="20"]')).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText(en.practice.rest)).toBeVisible();
-  // 더 풀기 → 하나 맞히고 바로 그만하기: 그 문제도 센다
   await page.getByRole('button', { name: en.practice.more }).click();
-  await solveOne(page);
+  await expect(page.locator('[data-play-board]')).toBeVisible();
   await page.getByRole('button', { name: en.practice.stop, exact: true }).click();
-  await expect(page.locator('[data-practice-rest="11"]')).toBeVisible();
+  await expect(page.locator('[data-practice-rest="20"]')).toBeVisible();
   await page.getByRole('button', { name: en.practice.other }).click();
   await page.locator('[data-practice-kind="mix"]').click();
   await expect(choices(page).first()).toBeVisible();
@@ -76,6 +73,23 @@ test('열 문제를 풀면 더 할지 물어보고, 더 풀기·그만하기·�
   await expect(page.locator('[data-practice-open]')).toBeVisible();
   expect(JSON.stringify((await readSave(page)).game)).toBe(before);
   expect(problems).toEqual([]);
+});
+
+// 맞히면 설명도 '다음'도 없이 바로 다음 문제. 바로 '그만하기'를 눌러도 그 문제까지 센다
+test('짧은 질문만 나오고, 맞히면 저절로 다음 문제로 넘어간다', async ({ page }) => {
+  await openRoom(page, ['addition1']);
+  await page.locator('[data-practice-open]').click();
+  await page.locator('[data-practice-kind="addition"]').click();
+  const question = page.getByText(/^\d+ \+ \d+ = \?$/);
+  for (let i = 1; i <= 4; i++) {
+    const [a, b] = (await question.innerText()).match(/\d+/g)!.map(Number);
+    await choices(page).filter({ hasText: new RegExp(`^${a + b}$`) }).click();
+    await expect(page.locator('[data-practice-apples]')).toHaveAttribute('data-practice-apples', String(i));
+    await expect(page.getByRole('button', { name: en.math.next, exact: true })).toHaveCount(0);
+    if (i < 4) await expect(question).toBeVisible();
+  }
+  await page.getByRole('button', { name: en.practice.stop, exact: true }).click();
+  await expect(page.locator('[data-practice-rest="4"]')).toBeVisible();
 });
 
 // 두 번 틀려 직접 해 보기를 끝낸 뒤 또 틀리면, 시범이 끝까지 돌고 답이 나와야 한다 (바구니에서 시범이 멈추던 문제)
