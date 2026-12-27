@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import * as blocks from '../../features/blocks/blocks';
 import * as cards from '../../features/cards/cards';
+import * as cubes from '../../features/cubes/cubes';
+import * as dots from '../../features/dots/dots';
 import * as frog from '../../features/frog/frog';
 import * as ruler from '../../features/ruler/ruler';
 import { translate } from '../../i18n/translate';
@@ -17,6 +19,11 @@ function texts(): Set<string> {
   play(frog.MAX_STAGE, frog.frogRounds, (r) => [frog.signOf(r) === '=' ? t('frog.same') : t('frog.bigger', { n: Math.max(frog.valueOf(r.a), frog.valueOf(r.b)) })]);
   play(blocks.MAX_STAGE, blocks.blockRounds, (r) => [t('blocks.exact', { n: blocks.answerOf(r) })]);
   play(cards.MAX_STAGE, cards.cardsRounds, (r) => ['ask', 'hint', 'exact'].map((k) => t(`cards.${k}.${r.goal}`, { target: r.target, n: cards.answer(r) })));
+  play(dots.MAX_STAGE, dots.dotRounds, (r) => [
+    t(r.step > 1 ? 'dots.askSkip' : 'dots.ask', { n: r.start, step: r.step }),
+    ...Array.from({ length: dots.lengthOf(r) - 1 }, (_, i) => t(r.step > 1 ? 'dots.moreSkip' : 'dots.more', { n: dots.numberAt(r, i), step: r.step })),
+  ]);
+  play(cubes.MAX_STAGE, cubes.cubeRounds, (r) => (r.ask === 'top' ? [] : [t('cubes.exact', { n: cubes.totalOf(r.pile) })]));
   play(ruler.MAX_STAGE, ruler.rulerRounds, (r) => [t(r.other > 0 ? 'ruler.exactMore' : 'ruler.exact', { n: ruler.answer(r) })]);
   return out;
 }

@@ -727,6 +727,7 @@ export const en = {
     moreNext: 'Next time there are more cubes.',
     a11y: {
       pile: 'A pile of cubes drawn at an angle',
+      total: 'There are {n} cubes.',
       top: 'Shape from above {n}',
     },
   },
