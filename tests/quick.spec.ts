@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { startApp, seed, makeSave, goToRegion, readSave } from './helpers';
+import { startApp, seed, makeSave, goToRegion, readSave, expectTried } from './helpers';
 import { en } from '../src/i18n/locales/en';
 
 // 반짝 세기 (점을 잠깐 보고 몇 개인지): 도토리 마을 놀이 목록 아래 보너스 놀이
@@ -74,7 +74,7 @@ test('틀리면 다시 봐야 고를 수 있고, 두 번 틀리면 같이 찾는
   await expect(choice(page, n)).toBeDisabled(); // 다시 보기 전에는 고를 수 없다
   const again = await lookAndCount(page, 'again');
   expect(again).toBe(n);
-  await expect(choice(page, wrongs[0])).toBeDisabled();
+  await expectTried(choice(page, wrongs[0]));
   await choice(page, wrongs[1]).click();
   await expect(page.getByText(en.quick.together.replace('{n}', String(n)))).toBeVisible();
   await expect(page.locator(`[data-quick-n="${n}"]`)).toBeVisible();

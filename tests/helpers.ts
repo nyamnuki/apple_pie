@@ -1,4 +1,4 @@
-import { expect, type Page, type BrowserContext } from '@playwright/test';
+import { expect, type Locator, type Page, type BrowserContext } from '@playwright/test';
 import { lessonForPlay } from '../src/features/math/variation';
 import { answerOf } from '../src/features/math/answers';
 import { getLesson } from '../src/data/math/lessons';
@@ -156,4 +156,20 @@ export async function savedStats(page: Page, id: LessonId, play = 0): Promise<{ 
     const s = JSON.parse(localStorage.getItem('mathTown.save') ?? '{}')?.game?.lessonStats?.[lessonId];
     return { boost: s?.boost ?? 0, recent: s?.recent ?? [] };
   }, id);
+}
+
+// 이미 골라 본 답: 흐리지 않은 크림색 단추에 진한 갈색 글자, 그리고 ✕ (벌이 아니라 골라 봤다는 표시)
+export async function expectTried(button: Locator) {
+  await expect(button).toBeDisabled();
+  await expect(button.locator('[data-tried-mark]')).toBeVisible();
+  await expect
+    .poll(() =>
+      button.evaluate((el) => {
+        let opacity = 1;
+        for (let e: Element | null = el; e; e = e.parentElement) opacity *= Number(getComputedStyle(e).opacity);
+        const s = getComputedStyle(el);
+        return { opacity, background: s.backgroundColor, color: s.color };
+      }),
+    )
+    .toEqual({ opacity: 1, background: 'rgb(255, 245, 223)', color: 'rgb(89, 72, 60)' });
 }
