@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import SpeakButton from '../../components/SpeakButton';
@@ -217,12 +218,15 @@ function Telling({ round, index, showFirst, onBack, onNext }: { round: StoryRoun
             <div role="group" aria-label={t(chosen ? 'story.a11y.answers' : 'story.a11y.exprs')} className="grid grid-cols-2 gap-2">
               {chosen
                 ? round.answers.map((n) => (
-                    <BigButton key={n} variant="soft" className={`min-w-0 !text-2xl ${LOW}`} data-story-answer={n} disabled={wrongAnswers.includes(n)} onClick={() => pickAnswer(n)}>
+                    <BigButton key={n} variant="soft" className={`min-w-0 !text-2xl ${LOW} ${wrongAnswers.includes(n) ? TRIED : ''}`} data-story-answer={n} disabled={wrongAnswers.includes(n)} onClick={() => pickAnswer(n)}>
+                      {wrongAnswers.includes(n) && <TriedMark />}
                       {num(n)}
                     </BigButton>
                   ))
-                : round.exprs.map((e) => (
-                    <BigButton key={exprId(e)} variant="soft" className={`min-w-0 !px-2 !text-2xl ${LOW}`} data-story-choice={exprId(e)} disabled={wrongExprs.includes(exprId(e))} onClick={() => pickExpr(e)}>
+                : /* 식에는 취소선을 긋지 않는다: 빼기 기호와 겹쳐 식을 읽을 수 없다. ✕ 로만 */
+                  round.exprs.map((e) => (
+                    <BigButton key={exprId(e)} variant="soft" className={`min-w-0 !px-2 !text-2xl ${LOW} ${wrongExprs.includes(exprId(e)) ? `${TRIED} !no-underline` : ''}`} data-story-choice={exprId(e)} disabled={wrongExprs.includes(exprId(e))} onClick={() => pickExpr(e)}>
+                      {wrongExprs.includes(exprId(e)) && <TriedMark />}
                       {exprText(e)}
                     </BigButton>
                   ))}

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { startApp, seed, makeSave, goToRegion, readSave, collectProblems } from './helpers';
+import { startApp, seed, makeSave, goToRegion, readSave, collectProblems, expectTried } from './helpers';
 import { en } from '../src/i18n/locales/en';
 
 // 개구리 입은 어느 쪽?: 햇살 들판 놀이 목록 맨 아래의 덤 놀이
@@ -77,7 +77,7 @@ test('두 자리 수: 힌트를 누르면 10개 막대가 나오고, 두 번 틀
   await page.screenshot({ path: info.outputPath('frog-bars.png') });
   const [first, second] = wrongs(await answer(page));
   await choice(page, first).click();
-  await expect(choice(page, first)).toBeDisabled();
+  await expectTried(choice(page, first));
   await expect(board(page)).toHaveAttribute('data-frog-state', 'open');
   await choice(page, second).click();
   await expect(board(page)).toHaveAttribute('data-frog-state', 'together');
