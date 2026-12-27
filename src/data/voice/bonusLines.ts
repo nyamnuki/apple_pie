@@ -10,7 +10,6 @@ import { sentences } from '../../services/speech/pieces';
 // ===== 보너스 놀이의 녹음할 문장 (2026-12-26) =====
 // 말풍선은 보이는 글을 문장마다 녹음에서 찾고, 녹음이 없는 문장만 기기 음성으로 읽는다 (services/speech/pieces.ts).
 // 그래서 수가 바뀌는 글은 수를 짧은 문장으로 따로 세운다: '길이를 알아냈어요. 5cm예요!' (2026-12-27)
-// '시계 맞추기'만 아직이다: 시각마다 녹음이 다 차면 글을 함께 고친다
 // 늘 같은 문장은 한 번만, 수 문장은 나올 수 있는 수마다 녹음해 이어 붙인다. 수만 있는 문장('7!')은 세는 수의 녹음을 쓴다 (clips.ts).
 // '이야기 셈'은 나올 수 있는 두 수마다 이야기를 문장으로 나누어 모두 녹음한다.
 // 새 글을 쓰거나 나오는 수를 바꾸면 bonusLines.test.ts 가 녹음이 빠진 문장을 알려 준다
@@ -40,7 +39,7 @@ const KEYS: Record<string, string> = {
   cards: 'title example ask.big ask.small hint.big hint.small front zero done moreNext',
 };
 // 수가 들어가는 글: 그 안의 늘 같은 문장만
-const PARTLY = ['trace.ask', 'trace.right', 'trace.rightTens', 'dots.ask', 'dots.more', 'cover.again', 'cover.whole', 'coins.ask', 'coins.exact', 'frog.bigger', 'setClock.ask', 'setClock.askLater', 'graph.allIs', 'blocks.exact', 'cubes.exact', 'cards.exact.big', 'cards.exact.small', 'cards.hint.near', 'ruler.askShift', 'ruler.exact', 'ruler.exactMore', 'hearNumber.hint'];
+const PARTLY = ['trace.ask', 'trace.right', 'trace.rightTens', 'dots.ask', 'dots.more', 'cover.again', 'cover.whole', 'coins.ask', 'coins.exact', 'frog.bigger', 'setClock.ask', 'graph.allIs', 'blocks.exact', 'cubes.exact', 'cards.exact.big', 'cards.exact.small', 'cards.hint.near', 'ruler.askShift', 'ruler.exact', 'ruler.exactMore', 'hearNumber.hint'];
 const TRAIN_UP = [1, 2, 3, 4, 5, 6, 10]; // 사과 기차가 뛰는 만큼 (train.ts)
 const TRAIN_DOWN = [1, 2, 3, 5, 10];
 const DOT_STEPS = [2, 5, 10]; // 점 잇기에서 뛰어 세는 만큼 (dots.ts)
@@ -68,7 +67,9 @@ export function bonusLines(locale: Locale, t: (key: string, vars?: Record<string
   for (const kind of KINDS) parts.push(t('graph.mostIs', { x: t(itemNameKey(kind)) }), t('graph.leastIs', { x: t(itemNameKey(kind)) }));
   for (const n of range(3, 10)) parts.push(t('ruler.exact', { n }));
   for (const n of range(2, 5)) parts.push(t('ruler.exactMore', { n }));
-  parts.push(t('cover.look', { total: t('cover.total', { n: 5 }) }));
+  for (const h of range(1, 12)) for (const m of range(0, 11)) parts.push(m === 0 ? t('setClock.nowHour', { h }) : m === 6 ? t('setClock.nowHalf', { h }) : t('setClock.nowMinute', { h, m: locale === 'ko' ? m * 5 : String(m * 5).padStart(2, '0') }));
+  for (const wait of [t('setClock.waitMinutes', { m: 30 }), t('setClock.waitHour'), t('setClock.waitHours', { h: 2 })]) parts.push(t('setClock.askLater', { now: t('setClock.nowHour', { h: 3 }), wait }));
+  parts.push(t('setClock.exact', { now: t('setClock.nowHour', { h: 3 }) }), t('cover.look', { total: t('cover.total', { n: 5 }) }));
   for (const dir of DIRS) for (const n of range(1, 4)) parts.push(`${t(`duckWalk.go.${dir}`, { n })}!`);
   for (const n of range(5, LONGEST)) parts.push(`${t('duckWalk.steps', { n })}!`);
   out.push(locale === 'ko' ? '영' : '0'); // 숫자 따라 그리기의 0
