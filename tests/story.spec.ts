@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { startApp, seed, makeSave, goToRegion, readSave, collectProblems } from './helpers';
+import { startApp, seed, makeSave, goToRegion, readSave, collectProblems, expectTried } from './helpers';
 import { en } from '../src/i18n/locales/en';
 import { TALES, answerOf, exprId, rightExpr, type StoryRound, type TaleId } from '../src/features/story/story';
 
@@ -80,7 +80,8 @@ test('틀리면 그림과 어떤 이야기인지 알려 주고, 두 번 틀리�
   const kind = TALES[r.tale].kind;
   const about = kind === 'add' || kind === 'both' ? en.story.isPlus : kind === 'away' ? en.story.isMinus : en.story.isGap;
   await expect(page.getByText(about)).toBeVisible();
-  await expect(page.locator(`[data-story-choice="${wrongs[0]}"]`)).toBeDisabled();
+  await expectTried(page.locator(`[data-story-choice="${wrongs[0]}"]`));
+  await expect(page.locator(`[data-story-choice="${wrongs[0]}"]`)).toHaveCSS('text-decoration-line', 'none'); // 빼기 기호를 가리지 않게
   await pickExpr(page, wrongs[1]);
   await expect(page.locator('[data-story-expr]')).toHaveAttribute('data-story-expr', right); // 맞는 식을 보여 준다
   const answers = (await page.locator('[data-story-answer]').evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-story-answer'))))).filter((n) => n !== answerOf(r));

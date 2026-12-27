@@ -20,7 +20,7 @@ const STAGE_TONE: Record<(typeof STAGES)[number], string> = {
   apply: 'sage',
 };
 
-// 잎사귀 하나 (지난 단계: 제 색으로 칠함 / 지금: 크게 진하게 칠하고 굵은 테두리 / 남은 단계: 제 색을 옅게, 흐린 테두리)
+// 잎사귀 하나 (지난 단계: 제 색으로 칠함 / 지금: 크게 진하게 칠하고 굵은 테두리 / 남은 단계: 제 색을 옅게, 가는 테두리)
 function LeafStep({ state, tone }: { state: 'done' | 'now' | 'todo'; tone: string }) {
   const size = state === 'now' ? 26 : 18;
   return (
@@ -29,7 +29,7 @@ function LeafStep({ state, tone }: { state: 'done' | 'now' | 'todo'; tone: strin
         d="M3 21 C3 10 10 3 21 3 C21 14 14 21 3 21 Z"
         fill={`rgb(var(--color-${tone}))`}
         fillOpacity={state === 'todo' ? 0.3 : state === 'done' ? 0.75 : 1}
-        stroke={state === 'todo' ? 'rgb(89 72 60 / 0.35)' : '#6B5444'}
+        stroke={state === 'todo' ? 'rgb(89 72 60 / 0.7)' : '#6B5444'}
         strokeWidth={state === 'now' ? 2 : 1.6}
         strokeLinejoin="round"
       />

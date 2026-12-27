@@ -16,6 +16,7 @@ function iconOf(id: SkillId) {
 }
 
 // '내가 할 수 있게 된 것': 아이가 보는 그림 지도. 해 본 것은 불이 켜지고, 다 끝낸 것은 리본이 붙는다.
+// 아직 안 해 본 것은 점선 테두리로만 알린다 (그림을 흐리게 하면 무엇인지 알아보기 어렵다).
 // 누르면 그 한 줄을 읽어 준다 (녹음이 없으면 기기 목소리). 점수·순위는 없다.
 export default function GrowthMap() {
   const { t, locale } = useI18n();
@@ -38,9 +39,9 @@ export default function GrowthMap() {
                 type="button"
                 aria-label={lineOf(id, status)}
                 onClick={() => speak(lineOf(id, status), locale)}
-                className={`relative flex min-h-[88px] w-full flex-col items-center justify-center gap-1 rounded-2xl border-2 px-1 py-2 text-center active:translate-y-0.5 ${lit ? 'border-[#E0A93B] bg-[#FFF4D6] shadow-pop-sm' : 'border-dashed border-bark/30 bg-white/50'}`}
+                className={`relative flex min-h-[88px] w-full flex-col items-center justify-center gap-1 rounded-2xl border-2 px-1 py-2 text-center active:translate-y-0.5 ${lit ? 'border-[#E0A93B] bg-[#FFF4D6] shadow-pop-sm' : 'border-dashed border-bark/60 bg-white/50'}`}
               >
-                <span className={lit ? '' : 'opacity-40 grayscale'} aria-hidden="true">
+                <span aria-hidden="true">
                   {icon && <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={40} />}
                 </span>
                 <span className="min-w-0 max-w-full text-base font-bold leading-tight [overflow-wrap:anywhere]" aria-hidden="true">

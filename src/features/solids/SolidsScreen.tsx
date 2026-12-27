@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
@@ -178,8 +179,9 @@ function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidR
         aria-pressed={ask === 'find' ? on : undefined}
         disabled={off}
         onClick={() => tapThing(id)}
-        className={`flex min-h-0 min-w-0 items-center justify-center rounded-2xl border-4 p-0.5 transition-colors ${on ? 'border-moss bg-sage/40' : off ? 'border-transparent opacity-40' : 'border-bark/10 bg-cream'} ${className}`}
+        className={`flex min-h-0 min-w-0 items-center justify-center rounded-2xl border-4 p-0.5 transition-colors ${on ? 'border-moss bg-sage/40' : off ? `border-bark/10 ${TRIED}` : 'border-bark/10 bg-cream'} ${className}`}
       >
+        {off && <TriedMark picture />}
         <ThingArt id={id} className="h-full w-full" />
       </button>
     );
@@ -231,7 +233,8 @@ function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidR
             <div role="group" aria-label={t('math.a11y.choicesLabel')} className="grid grid-cols-3 gap-2">
               {ask === 'part'
                 ? round.shapes.map((s) => (
-                    <BigButton key={s} variant="soft" className={`min-w-0 !px-1 !py-1 ${wrong.includes(s) ? 'opacity-50' : ''}`} disabled={wrong.includes(s)} aria-label={t(`solids.names.${s}`)} data-solids-shape={s} onClick={() => tapShape(s)}>
+                    <BigButton key={s} variant="soft" className={`min-w-0 !px-1 !py-1 ${wrong.includes(s) ? TRIED : ''}`} disabled={wrong.includes(s)} aria-label={t(`solids.names.${s}`)} data-solids-shape={s} onClick={() => tapShape(s)}>
+                      {wrong.includes(s) && <TriedMark picture />}
                       <PlainArt solid={s} className="h-[min(84px,13vh)] min-h-[48px] w-full" />
                     </BigButton>
                   ))

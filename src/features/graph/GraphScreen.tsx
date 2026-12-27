@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw } from '../../components/icons';
@@ -257,7 +258,8 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
           ) : ready ? (
             <div role="group" aria-label={t('math.a11y.choicesLabel')} className="flex gap-2">
               {choices.map((c) => (
-                <BigButton key={c} size="lg" variant="soft" className={`min-w-0 flex-1 !px-1 !py-1 ${wrong.includes(c) ? 'opacity-40' : ''}`} disabled={wrong.includes(c)} aria-label={isPick(round.ask) ? name(c) : undefined} data-graph-choice={c} onClick={() => choose(c)}>
+                <BigButton key={c} size="lg" variant="soft" className={`min-w-0 flex-1 !px-1 !py-1 ${wrong.includes(c) ? TRIED : ''}`} disabled={wrong.includes(c)} aria-label={isPick(round.ask) ? name(c) : undefined} data-graph-choice={c} onClick={() => choose(c)}>
+                  {wrong.includes(c) && <TriedMark />}
                   {isPick(round.ask) ? <Thing kind={c} size={40} /> : num(c)}
                 </BigButton>
               ))}

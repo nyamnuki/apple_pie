@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
@@ -222,7 +223,8 @@ function Listening({ round, index, total, onBack, onNext }: { round: HearRound; 
               const on = done !== null && x === n;
               const off = wrong.includes(x);
               return (
-                <button key={x} type="button" data-hear-pick={x} aria-label={num(x)} disabled={off} onClick={() => pick(x)} className={`flex min-h-[52px] min-w-0 items-center justify-center rounded-3xl border-4 p-0.5 transition-colors ${on ? 'border-moss bg-cream' : 'border-transparent'} ${off ? 'opacity-40' : ''}`}>
+                <button key={x} type="button" data-hear-pick={x} aria-label={num(x)} disabled={off} onClick={() => pick(x)} className={`flex min-h-[52px] min-w-0 items-center justify-center rounded-3xl border-4 p-0.5 transition-colors ${on ? 'border-moss bg-cream' : 'border-transparent'} ${off ? TRIED : ''}`}>
+                  {off && <TriedMark picture />}
                   <NumberApple n={num(x)} />
                 </button>
               );

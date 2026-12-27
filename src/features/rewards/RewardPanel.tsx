@@ -231,7 +231,8 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             </BigButton>
           </div>
         )}
-        <BigButton size="lg" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={onWorkshop}>
+        {/* 진한 나무색은 한 화면에 하나: 짧은 확인을 권할 때는 그 단추가 가장 중요하므로 공방은 초록으로 */}
+        <BigButton variant={onCheck ? 'sage' : 'primary'} size="lg" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={onWorkshop}>
           <Hammer size={28} aria-hidden />
           {canMake ? t('reward.canMake', { name: canMake }) : t('reward.goWorkshop')}
         </BigButton>
