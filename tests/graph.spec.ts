@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { startApp, seed, makeSave, goToRegion, readSave, collectProblems } from './helpers';
+import { startApp, seed, makeSave, goToRegion, readSave, collectProblems, expectTried } from './helpers';
 import { en } from '../src/i18n/locales/en';
 
 // 과수원 그래프: 사과 과수원 놀이 목록 맨 아래의 덤 놀이
@@ -109,7 +109,7 @@ test('하나 빼기, 틀린 줄만 비우고 줄 세우기, 두 번 틀리면 �
   const values = await page.locator('[data-graph-choice]').evaluateAll((list) => list.map((b) => Number(b.getAttribute('data-graph-choice'))));
   const [first, second] = values.filter((v) => v !== answer);
   await page.locator(`[data-graph-choice="${first}"]`).click();
-  await expect(page.locator(`[data-graph-choice="${first}"]`)).toBeDisabled();
+  await expectTried(page.locator(`[data-graph-choice="${first}"]`));
   await page.locator(`[data-graph-choice="${second}"]`).click();
   await expect(board(page)).toHaveAttribute('data-graph-state', 'together');
 });

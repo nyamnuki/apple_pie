@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { startApp, seed, makeSave, goToRegion, readSave, collectProblems } from './helpers';
+import { startApp, seed, makeSave, goToRegion, readSave, collectProblems, expectTried } from './helpers';
 import { en } from '../src/i18n/locales/en';
 import { THINGS, type Solid, type ThingId } from '../src/features/solids/solids';
 
@@ -106,7 +106,7 @@ test('찾는 문제에서 두 번 틀리면 남은 것을 모두 보여 준다',
   const all = await things(page);
   const wrong = all.filter((id) => THINGS[id] !== solid);
   await tap(page, wrong[0]);
-  await expect(page.locator(`[data-solids-thing="${wrong[0]}"]`)).toBeDisabled();
+  await expectTried(page.locator(`[data-solids-thing="${wrong[0]}"]`));
   await tap(page, wrong[1]);
   await expect(page.locator('[data-solids-found]')).toHaveCount(all.length - wrong.length);
   await expect(board(page)).toHaveAttribute('data-solids-state', 'together');

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { seed, makeSave, readSave, collectProblems } from './helpers';
+import { seed, makeSave, readSave, collectProblems, expectTried } from './helpers';
 import { GAMES, OPEN, openBonus } from './bonusGames';
 import { ko } from '../src/i18n/locales/ko';
 import { sinoWord } from '../src/features/hearNumber/hearNumber';
@@ -55,7 +55,7 @@ test('틀리면 10막대와 낱개를 보여 주고, 두 번 틀리면 같이 �
   const wrong = (await picks(page)).filter((x) => x !== n);
   expect(wrong).toContain((n % 10) * 10 + Math.floor(n / 10));
   await pick(page, wrong[0]);
-  await expect(page.locator(`[data-hear-pick="${wrong[0]}"]`)).toBeDisabled();
+  await expectTried(page.locator(`[data-hear-pick="${wrong[0]}"]`));
   await expect(page.locator('[data-hear-rods]')).toHaveAttribute('data-hear-rods', `${Math.floor(n / 10)}:${n % 10}`);
   await expect(page.getByText(ko.hearNumber.hint.replace('{t}', String(Math.floor(n / 10))).replace('{o}', String(n % 10)))).toBeVisible();
   await pick(page, wrong[1]);

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { startApp, seed, makeSave, goToRegion, readSave, collectProblems } from './helpers';
+import { startApp, seed, makeSave, goToRegion, readSave, collectProblems, expectTried } from './helpers';
 import { en } from '../src/i18n/locales/en';
 
 // 바구니 속 도토리(수 가르기): 달빛 숲 놀이 목록 맨 아래의 덤 놀이
@@ -83,7 +83,7 @@ test('틀리면 전체만큼의 칸이 나오고, 두 번 틀리면 바구니에
   const [first, second] = await wrongOnes(page, answer);
   await choice(page, first).click();
   await expect(page.locator('[data-cover-slot]')).toHaveCount(answer); // 빈칸의 수가 바구니 속 도토리
-  await expect(choice(page, first)).toBeDisabled();
+  await expectTried(choice(page, first));
   await page.screenshot({ path: info.outputPath('cover-slots.png') });
   await choice(page, second).click();
   await expect(board(page)).toHaveAttribute('data-cover-state', 'done');

@@ -51,9 +51,8 @@ describe('시계 맞추기', () => {
   it('정각과 30분은 모두 녹음된 목소리가 있다', () => {
     for (const locale of ['ko', 'en'] as const)
       for (let h = 1; h <= 12; h++)
-        for (const key of ['setClock.sayHour', 'setClock.sayHalf'] as const) {
-          const hourWord = translate(locale, `hourWords.h${h}` as 'hourWords.h1');
-          expect(clipUrl(translate(locale, key, { hourWord }), locale), `${locale} ${h}`).not.toBeNull();
+        for (const key of ['setClock.nowHour', 'setClock.nowHalf'] as const) {
+          expect(clipUrl(translate(locale, key, { h }), locale), `${locale} ${h}`).not.toBeNull();
         }
   });
 

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { startApp, seed, makeSave, goToRegion, readSave, collectProblems } from './helpers';
+import { startApp, seed, makeSave, goToRegion, readSave, collectProblems, expectTried } from './helpers';
 import { en } from '../src/i18n/locales/en';
 import { ko } from '../src/i18n/locales/ko';
 
@@ -74,7 +74,7 @@ test('틀리면 옆과 위아래 수를 짚어 주고, 두 번 틀리면 같이 
   await choice(page, wrong[0]).click();
   await expect(talk(page)).toHaveText(en.numberBoard.hint);
   expect(await page.locator('[data-board-lit]').count()).toBeGreaterThanOrEqual(2);
-  await expect(choice(page, wrong[0])).toBeDisabled();
+  await expectTried(choice(page, wrong[0]));
   await choice(page, wrong[1]).click();
   await expect(talk(page)).toHaveText(`${en.math.foundTogether} ${en.numberBoard.rule}`);
   await expect(page.locator('[data-board-blank]')).toHaveText(String(n));

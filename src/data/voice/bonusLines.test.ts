@@ -38,8 +38,9 @@ function texts(locale: Locale, t: T): Set<string> {
   ]);
   play(coins.MAX_STAGE, coins.coinRounds, (r) => [t('coins.ask', { price: won(r.price) }), t('coins.exact', { price: won(r.price) })]);
   play(frog.MAX_STAGE, frog.frogRounds, (r) => [frog.signOf(r) === '=' ? t('frog.same') : t('frog.bigger', { n: Math.max(frog.valueOf(r.a), frog.valueOf(r.b)) })]);
+  // '시계 맞추기'는 아직 한국어만
   const now = (c: clock.Time) => (c.minute === 0 ? t('setClock.nowHour', { h: c.hour }) : c.minute === 30 ? t('setClock.nowHalf', { h: c.hour }) : t('setClock.nowMinute', { h: c.hour, m: locale === 'ko' ? c.minute : String(c.minute).padStart(2, '0') }));
-  play(clock.MAX_STAGE, clock.clockRounds, (c) => {
+  if (locale === 'ko') play(clock.MAX_STAGE, clock.clockRounds, (c) => {
     const wait = c.after === undefined ? '' : c.after < 60 ? t('setClock.waitMinutes', { m: c.after }) : c.after === 60 ? t('setClock.waitHour') : t('setClock.waitHours', { h: c.after / 60 });
     return [wait ? t('setClock.askLater', { now: now(clock.startOf(c)), wait }) : t('setClock.ask', { now: now(c) }), t('setClock.exact', { now: now(c) })];
   });
