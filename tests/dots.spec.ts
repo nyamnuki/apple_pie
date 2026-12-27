@@ -80,7 +80,7 @@ test('5씩 뛰어 센다. 차례가 아닌 수는 이어지지 않고, 두 번 �
   expect(stranger).toBeTruthy();
   await dot(page, stranger).click();
   await expect(board(page)).toHaveAttribute('data-dots-linked', '1');
-  await expect(page.getByText('Find the number that is 5 more than 5.')).toBeVisible();
+  await expect(page.getByText('5! Find the number that is 5 more.')).toBeVisible();
   await dot(page, 20).click();
   await expect(dot(page, 10)).toHaveAttribute('data-dot-glow', '');
   await dot(page, 5).click(); // 이미 이은 점은 눌러도 그대로
