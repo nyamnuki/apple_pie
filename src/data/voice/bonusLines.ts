@@ -38,9 +38,10 @@ const KEYS: Record<string, string> = {
 // 수가 들어가는 글: 그 안의 늘 같은 문장만
 const PARTLY = ['trace.ask', 'trace.rightTens', 'dots.more', 'dots.moreSkip', 'cover.look', 'cover.again', 'setClock.ask', 'setClock.askLater', 'ruler.askShift', 'hearNumber.hint'];
 // 수까지 이어 붙여 읽는 글: 아직 한국어만 (영어는 녹음하면서 글을 함께 고친다)
-const JOINED = ['frog.bigger', 'blocks.exact', 'cards.exact.big', 'cards.exact.small', 'cards.hint.near', 'ruler.exact', 'ruler.exactMore'];
+const JOINED = ['dots.ask', 'dots.more', 'frog.bigger', 'blocks.exact', 'cards.exact.big', 'cards.exact.small', 'cards.hint.near', 'ruler.exact', 'ruler.exactMore'];
 const TRAIN_UP = [1, 2, 3, 4, 5, 6, 10]; // 사과 기차가 뛰는 만큼 (train.ts)
 const TRAIN_DOWN = [1, 2, 3, 5, 10];
+const DOT_STEPS = [2, 5, 10]; // 점 잇기에서 뛰어 세는 만큼 (dots.ts)
 const NEAR_TARGETS = [30, 40, 50, 60, 70, 80]; // 가장 가까이 갈 수 (cards.ts)
 
 export function bonusLines(locale: Locale, t: (key: string, vars?: Record<string, string | number>) => string): string[] {
@@ -52,6 +53,8 @@ export function bonusLines(locale: Locale, t: (key: string, vars?: Record<string
   for (const target of NEAR_TARGETS) out.push(t('cards.ask.near', { target }));
   if (locale === 'ko') {
     const parts = [...JOINED.map((key) => t(key)), ...NEAR_TARGETS.map((target) => t('cards.exact.near', { target }))];
+    for (const step of DOT_STEPS) parts.push(t('dots.askSkip', { step }), t('dots.moreSkip', { step }));
+    for (let n = 3; n <= 18; n++) parts.push(t('cubes.exact', { n }));
     for (let n = 3; n <= 10; n++) parts.push(t('ruler.exact', { n }));
     for (let n = 2; n <= 5; n++) parts.push(t('ruler.exactMore', { n }));
     // 채우지 않은 자리({…})가 남은 문장은 뺀다
