@@ -27,9 +27,9 @@ const dot = (page: Page, n: number) => page.locator(`[data-dot="${n}"]`);
 
 // 이 판의 처음 수와 뛰는 수는 안내 문장에서 읽는다
 async function rule(page: Page) {
-  const text = (await page.getByText(/^Start at \d+/).first().textContent())!;
+  const text = (await page.getByText(/^\d+! Start here/).first().textContent())!;
   const picture = (await board(page).getAttribute('data-dots-board')) as PictureId;
-  return { start: Number(/Start at (\d+)/.exec(text)![1]), step: Number(/count by (\d+)s/.exec(text)?.[1] ?? 1), length: PICTURES[picture].length };
+  return { start: Number(/^(\d+)!/.exec(text)![1]), step: Number(/add (\d+) each time/.exec(text)?.[1] ?? 1), length: PICTURES[picture].length };
 }
 async function finishPicture(page: Page) {
   const { start, step, length } = await rule(page);
@@ -80,7 +80,7 @@ test('5씩 뛰어 센다. 차례가 아닌 수는 이어지지 않고, 두 번 �
   expect(stranger).toBeTruthy();
   await dot(page, stranger).click();
   await expect(board(page)).toHaveAttribute('data-dots-linked', '1');
-  await expect(page.getByText('Find the number that is 5 more than 5.')).toBeVisible();
+  await expect(page.getByText('5! Find the number that is 5 more.')).toBeVisible();
   await dot(page, 20).click();
   await expect(dot(page, 10)).toHaveAttribute('data-dot-glow', '');
   await dot(page, 5).click(); // 이미 이은 점은 눌러도 그대로
