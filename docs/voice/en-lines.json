@@ -2211,7 +2211,8 @@
   "no": 245,
   "file": "245.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is ten o’clock!"
@@ -2238,7 +2239,8 @@
   "no": 248,
   "file": "248.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is twelve o’clock!"
@@ -2265,7 +2267,8 @@
   "no": 251,
   "file": "251.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is six o’clock!"
@@ -2292,7 +2295,8 @@
   "no": 254,
   "file": "254.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is seven o’clock!"
@@ -2319,7 +2323,8 @@
   "no": 257,
   "file": "257.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is two o’clock!"
@@ -2346,7 +2351,8 @@
   "no": 260,
   "file": "260.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is nine o’clock!"
@@ -2373,7 +2379,8 @@
   "no": 263,
   "file": "263.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is three o’clock!"
@@ -2400,7 +2407,8 @@
   "no": 266,
   "file": "266.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is four o’clock!"
@@ -2427,7 +2435,8 @@
   "no": 269,
   "file": "269.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is five o’clock!"
@@ -2454,7 +2463,8 @@
   "no": 272,
   "file": "272.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is eleven o’clock!"
@@ -2481,7 +2491,8 @@
   "no": 275,
   "file": "275.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is one o’clock!"
@@ -2508,7 +2519,8 @@
   "no": 278,
   "file": "278.mp3",
   "keys": [
-   "math.foundTogether+clock1"
+   "math.foundTogether+clock1",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is eight o’clock!"
@@ -2598,7 +2610,8 @@
   "no": 288,
   "file": "288.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is two thirty!"
@@ -2625,7 +2638,8 @@
   "no": 291,
   "file": "291.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is seven thirty!"
@@ -2652,7 +2666,8 @@
   "no": 294,
   "file": "294.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is ten thirty!"
@@ -2679,7 +2694,8 @@
   "no": 297,
   "file": "297.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is one thirty!"
@@ -2706,7 +2722,8 @@
   "no": 300,
   "file": "300.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is five thirty!"
@@ -2733,7 +2750,8 @@
   "no": 303,
   "file": "303.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is four thirty!"
@@ -2760,7 +2778,8 @@
   "no": 306,
   "file": "306.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is nine thirty!"
@@ -2787,7 +2806,8 @@
   "no": 309,
   "file": "309.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is three thirty!"
@@ -2814,7 +2834,8 @@
   "no": 312,
   "file": "312.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is eleven thirty!"
@@ -2841,7 +2862,8 @@
   "no": 315,
   "file": "315.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is eight thirty!"
@@ -2868,7 +2890,8 @@
   "no": 318,
   "file": "318.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is twelve thirty!"
@@ -2895,7 +2918,8 @@
   "no": 321,
   "file": "321.mp3",
   "keys": [
-   "math.foundTogether+clock2"
+   "math.foundTogether+clock2",
+   "bonus"
   ],
   "display": "We found it together!",
   "text": "It is six thirty!"
@@ -9049,8 +9073,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Turn the hands.",
-  "text": "Turn the hands."
+  "display": "Turn the hands to set the clock.",
+  "text": "Turn the hands to set the clock."
  },
  {
   "no": 1005,
@@ -15862,8 +15886,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Here are the acorns.",
-  "text": "Here are the acorns."
+  "display": "1:05!",
+  "text": "One oh five!"
  },
  {
   "no": 1762,
@@ -15871,8 +15895,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Have a good look, then put some in the basket.",
-  "text": "Have a good look, then put some in the basket."
+  "display": "1:10!",
+  "text": "One ten!"
  },
  {
   "no": 1763,
@@ -15880,8 +15904,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Left 1!",
-  "text": "Left one!"
+  "display": "1:15!",
+  "text": "One fifteen!"
  },
  {
   "no": 1764,
@@ -15889,8 +15913,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Left 2!",
-  "text": "Left two!"
+  "display": "1:20!",
+  "text": "One twenty!"
  },
  {
   "no": 1765,
@@ -15898,8 +15922,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Left 3!",
-  "text": "Left three!"
+  "display": "1:25!",
+  "text": "One twenty-five!"
  },
  {
   "no": 1766,
@@ -15907,8 +15931,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Left 4!",
-  "text": "Left four!"
+  "display": "1:35!",
+  "text": "One thirty-five!"
  },
  {
   "no": 1767,
@@ -15916,8 +15940,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Up 1!",
-  "text": "Up one!"
+  "display": "1:40!",
+  "text": "One forty!"
  },
  {
   "no": 1768,
@@ -15925,8 +15949,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Up 2!",
-  "text": "Up two!"
+  "display": "1:45!",
+  "text": "One forty-five!"
  },
  {
   "no": 1769,
@@ -15934,8 +15958,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Up 3!",
-  "text": "Up three!"
+  "display": "1:50!",
+  "text": "One fifty!"
  },
  {
   "no": 1770,
@@ -15943,8 +15967,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Up 4!",
-  "text": "Up four!"
+  "display": "1:55!",
+  "text": "One fifty-five!"
  },
  {
   "no": 1771,
@@ -15952,8 +15976,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Down 1!",
-  "text": "Down one!"
+  "display": "2:05!",
+  "text": "Two oh five!"
  },
  {
   "no": 1772,
@@ -15961,8 +15985,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Down 2!",
-  "text": "Down two!"
+  "display": "2:10!",
+  "text": "Two ten!"
  },
  {
   "no": 1773,
@@ -15970,8 +15994,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Down 3!",
-  "text": "Down three!"
+  "display": "2:15!",
+  "text": "Two fifteen!"
  },
  {
   "no": 1774,
@@ -15979,8 +16003,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Down 4!",
-  "text": "Down four!"
+  "display": "2:20!",
+  "text": "Two twenty!"
  },
  {
   "no": 1775,
@@ -15988,8 +16012,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Right 1!",
-  "text": "Right one!"
+  "display": "2:25!",
+  "text": "Two twenty-five!"
  },
  {
   "no": 1776,
@@ -15997,8 +16021,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Right 2!",
-  "text": "Right two!"
+  "display": "2:35!",
+  "text": "Two thirty-five!"
  },
  {
   "no": 1777,
@@ -16006,8 +16030,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Right 3!",
-  "text": "Right three!"
+  "display": "2:40!",
+  "text": "Two forty!"
  },
  {
   "no": 1778,
@@ -16015,8 +16039,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Right 4!",
-  "text": "Right four!"
+  "display": "2:45!",
+  "text": "Two forty-five!"
  },
  {
   "no": 1779,
@@ -16024,8 +16048,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "5 steps!",
-  "text": "Five steps!"
+  "display": "2:50!",
+  "text": "Two fifty!"
  },
  {
   "no": 1780,
@@ -16033,8 +16057,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "6 steps!",
-  "text": "Six steps!"
+  "display": "2:55!",
+  "text": "Two fifty-five!"
  },
  {
   "no": 1781,
@@ -16042,8 +16066,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "7 steps!",
-  "text": "Seven steps!"
+  "display": "3:05!",
+  "text": "Three oh five!"
  },
  {
   "no": 1782,
@@ -16051,8 +16075,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 steps!",
-  "text": "Eight steps!"
+  "display": "3:10!",
+  "text": "Three ten!"
  },
  {
   "no": 1783,
@@ -16060,8 +16084,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 steps!",
-  "text": "Nine steps!"
+  "display": "3:15!",
+  "text": "Three fifteen!"
  },
  {
   "no": 1784,
@@ -16069,8 +16093,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 steps!",
-  "text": "Ten steps!"
+  "display": "3:20!",
+  "text": "Three twenty!"
  },
  {
   "no": 1785,
@@ -16078,12 +16102,1137 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 steps!",
-  "text": "Eleven steps!"
+  "display": "3:25!",
+  "text": "Three twenty-five!"
  },
  {
   "no": 1786,
   "file": "1786.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "3:35!",
+  "text": "Three thirty-five!"
+ },
+ {
+  "no": 1787,
+  "file": "1787.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "3:40!",
+  "text": "Three forty!"
+ },
+ {
+  "no": 1788,
+  "file": "1788.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "3:45!",
+  "text": "Three forty-five!"
+ },
+ {
+  "no": 1789,
+  "file": "1789.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "3:50!",
+  "text": "Three fifty!"
+ },
+ {
+  "no": 1790,
+  "file": "1790.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "3:55!",
+  "text": "Three fifty-five!"
+ },
+ {
+  "no": 1791,
+  "file": "1791.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:05!",
+  "text": "Four oh five!"
+ },
+ {
+  "no": 1792,
+  "file": "1792.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:10!",
+  "text": "Four ten!"
+ },
+ {
+  "no": 1793,
+  "file": "1793.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:15!",
+  "text": "Four fifteen!"
+ },
+ {
+  "no": 1794,
+  "file": "1794.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:20!",
+  "text": "Four twenty!"
+ },
+ {
+  "no": 1795,
+  "file": "1795.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:25!",
+  "text": "Four twenty-five!"
+ },
+ {
+  "no": 1796,
+  "file": "1796.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:35!",
+  "text": "Four thirty-five!"
+ },
+ {
+  "no": 1797,
+  "file": "1797.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:40!",
+  "text": "Four forty!"
+ },
+ {
+  "no": 1798,
+  "file": "1798.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:45!",
+  "text": "Four forty-five!"
+ },
+ {
+  "no": 1799,
+  "file": "1799.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:50!",
+  "text": "Four fifty!"
+ },
+ {
+  "no": 1800,
+  "file": "1800.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4:55!",
+  "text": "Four fifty-five!"
+ },
+ {
+  "no": 1801,
+  "file": "1801.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:05!",
+  "text": "Five oh five!"
+ },
+ {
+  "no": 1802,
+  "file": "1802.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:10!",
+  "text": "Five ten!"
+ },
+ {
+  "no": 1803,
+  "file": "1803.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:15!",
+  "text": "Five fifteen!"
+ },
+ {
+  "no": 1804,
+  "file": "1804.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:20!",
+  "text": "Five twenty!"
+ },
+ {
+  "no": 1805,
+  "file": "1805.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:25!",
+  "text": "Five twenty-five!"
+ },
+ {
+  "no": 1806,
+  "file": "1806.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:35!",
+  "text": "Five thirty-five!"
+ },
+ {
+  "no": 1807,
+  "file": "1807.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:40!",
+  "text": "Five forty!"
+ },
+ {
+  "no": 1808,
+  "file": "1808.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:45!",
+  "text": "Five forty-five!"
+ },
+ {
+  "no": 1809,
+  "file": "1809.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:50!",
+  "text": "Five fifty!"
+ },
+ {
+  "no": 1810,
+  "file": "1810.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5:55!",
+  "text": "Five fifty-five!"
+ },
+ {
+  "no": 1811,
+  "file": "1811.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:05!",
+  "text": "Six oh five!"
+ },
+ {
+  "no": 1812,
+  "file": "1812.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:10!",
+  "text": "Six ten!"
+ },
+ {
+  "no": 1813,
+  "file": "1813.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:15!",
+  "text": "Six fifteen!"
+ },
+ {
+  "no": 1814,
+  "file": "1814.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:20!",
+  "text": "Six twenty!"
+ },
+ {
+  "no": 1815,
+  "file": "1815.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:25!",
+  "text": "Six twenty-five!"
+ },
+ {
+  "no": 1816,
+  "file": "1816.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:35!",
+  "text": "Six thirty-five!"
+ },
+ {
+  "no": 1817,
+  "file": "1817.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:40!",
+  "text": "Six forty!"
+ },
+ {
+  "no": 1818,
+  "file": "1818.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:45!",
+  "text": "Six forty-five!"
+ },
+ {
+  "no": 1819,
+  "file": "1819.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:50!",
+  "text": "Six fifty!"
+ },
+ {
+  "no": 1820,
+  "file": "1820.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6:55!",
+  "text": "Six fifty-five!"
+ },
+ {
+  "no": 1821,
+  "file": "1821.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:05!",
+  "text": "Seven oh five!"
+ },
+ {
+  "no": 1822,
+  "file": "1822.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:10!",
+  "text": "Seven ten!"
+ },
+ {
+  "no": 1823,
+  "file": "1823.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:15!",
+  "text": "Seven fifteen!"
+ },
+ {
+  "no": 1824,
+  "file": "1824.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:20!",
+  "text": "Seven twenty!"
+ },
+ {
+  "no": 1825,
+  "file": "1825.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:25!",
+  "text": "Seven twenty-five!"
+ },
+ {
+  "no": 1826,
+  "file": "1826.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:35!",
+  "text": "Seven thirty-five!"
+ },
+ {
+  "no": 1827,
+  "file": "1827.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:40!",
+  "text": "Seven forty!"
+ },
+ {
+  "no": 1828,
+  "file": "1828.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:45!",
+  "text": "Seven forty-five!"
+ },
+ {
+  "no": 1829,
+  "file": "1829.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:50!",
+  "text": "Seven fifty!"
+ },
+ {
+  "no": 1830,
+  "file": "1830.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7:55!",
+  "text": "Seven fifty-five!"
+ },
+ {
+  "no": 1831,
+  "file": "1831.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:05!",
+  "text": "Eight oh five!"
+ },
+ {
+  "no": 1832,
+  "file": "1832.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:10!",
+  "text": "Eight ten!"
+ },
+ {
+  "no": 1833,
+  "file": "1833.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:15!",
+  "text": "Eight fifteen!"
+ },
+ {
+  "no": 1834,
+  "file": "1834.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:20!",
+  "text": "Eight twenty!"
+ },
+ {
+  "no": 1835,
+  "file": "1835.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:25!",
+  "text": "Eight twenty-five!"
+ },
+ {
+  "no": 1836,
+  "file": "1836.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:35!",
+  "text": "Eight thirty-five!"
+ },
+ {
+  "no": 1837,
+  "file": "1837.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:40!",
+  "text": "Eight forty!"
+ },
+ {
+  "no": 1838,
+  "file": "1838.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:45!",
+  "text": "Eight forty-five!"
+ },
+ {
+  "no": 1839,
+  "file": "1839.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:50!",
+  "text": "Eight fifty!"
+ },
+ {
+  "no": 1840,
+  "file": "1840.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8:55!",
+  "text": "Eight fifty-five!"
+ },
+ {
+  "no": 1841,
+  "file": "1841.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:05!",
+  "text": "Nine oh five!"
+ },
+ {
+  "no": 1842,
+  "file": "1842.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:10!",
+  "text": "Nine ten!"
+ },
+ {
+  "no": 1843,
+  "file": "1843.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:15!",
+  "text": "Nine fifteen!"
+ },
+ {
+  "no": 1844,
+  "file": "1844.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:20!",
+  "text": "Nine twenty!"
+ },
+ {
+  "no": 1845,
+  "file": "1845.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:25!",
+  "text": "Nine twenty-five!"
+ },
+ {
+  "no": 1846,
+  "file": "1846.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:35!",
+  "text": "Nine thirty-five!"
+ },
+ {
+  "no": 1847,
+  "file": "1847.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:40!",
+  "text": "Nine forty!"
+ },
+ {
+  "no": 1848,
+  "file": "1848.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:45!",
+  "text": "Nine forty-five!"
+ },
+ {
+  "no": 1849,
+  "file": "1849.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:50!",
+  "text": "Nine fifty!"
+ },
+ {
+  "no": 1850,
+  "file": "1850.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9:55!",
+  "text": "Nine fifty-five!"
+ },
+ {
+  "no": 1851,
+  "file": "1851.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:05!",
+  "text": "Ten oh five!"
+ },
+ {
+  "no": 1852,
+  "file": "1852.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:10!",
+  "text": "Ten ten!"
+ },
+ {
+  "no": 1853,
+  "file": "1853.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:15!",
+  "text": "Ten fifteen!"
+ },
+ {
+  "no": 1854,
+  "file": "1854.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:20!",
+  "text": "Ten twenty!"
+ },
+ {
+  "no": 1855,
+  "file": "1855.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:25!",
+  "text": "Ten twenty-five!"
+ },
+ {
+  "no": 1856,
+  "file": "1856.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:35!",
+  "text": "Ten thirty-five!"
+ },
+ {
+  "no": 1857,
+  "file": "1857.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:40!",
+  "text": "Ten forty!"
+ },
+ {
+  "no": 1858,
+  "file": "1858.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:45!",
+  "text": "Ten forty-five!"
+ },
+ {
+  "no": 1859,
+  "file": "1859.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:50!",
+  "text": "Ten fifty!"
+ },
+ {
+  "no": 1860,
+  "file": "1860.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10:55!",
+  "text": "Ten fifty-five!"
+ },
+ {
+  "no": 1861,
+  "file": "1861.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:05!",
+  "text": "Eleven oh five!"
+ },
+ {
+  "no": 1862,
+  "file": "1862.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:10!",
+  "text": "Eleven ten!"
+ },
+ {
+  "no": 1863,
+  "file": "1863.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:15!",
+  "text": "Eleven fifteen!"
+ },
+ {
+  "no": 1864,
+  "file": "1864.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:20!",
+  "text": "Eleven twenty!"
+ },
+ {
+  "no": 1865,
+  "file": "1865.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:25!",
+  "text": "Eleven twenty-five!"
+ },
+ {
+  "no": 1866,
+  "file": "1866.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:35!",
+  "text": "Eleven thirty-five!"
+ },
+ {
+  "no": 1867,
+  "file": "1867.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:40!",
+  "text": "Eleven forty!"
+ },
+ {
+  "no": 1868,
+  "file": "1868.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:45!",
+  "text": "Eleven forty-five!"
+ },
+ {
+  "no": 1869,
+  "file": "1869.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:50!",
+  "text": "Eleven fifty!"
+ },
+ {
+  "no": 1870,
+  "file": "1870.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11:55!",
+  "text": "Eleven fifty-five!"
+ },
+ {
+  "no": 1871,
+  "file": "1871.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:05!",
+  "text": "Twelve oh five!"
+ },
+ {
+  "no": 1872,
+  "file": "1872.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:10!",
+  "text": "Twelve ten!"
+ },
+ {
+  "no": 1873,
+  "file": "1873.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:15!",
+  "text": "Twelve fifteen!"
+ },
+ {
+  "no": 1874,
+  "file": "1874.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:20!",
+  "text": "Twelve twenty!"
+ },
+ {
+  "no": 1875,
+  "file": "1875.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:25!",
+  "text": "Twelve twenty-five!"
+ },
+ {
+  "no": 1876,
+  "file": "1876.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:35!",
+  "text": "Twelve thirty-five!"
+ },
+ {
+  "no": 1877,
+  "file": "1877.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:40!",
+  "text": "Twelve forty!"
+ },
+ {
+  "no": 1878,
+  "file": "1878.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:45!",
+  "text": "Twelve forty-five!"
+ },
+ {
+  "no": 1879,
+  "file": "1879.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:50!",
+  "text": "Twelve fifty!"
+ },
+ {
+  "no": 1880,
+  "file": "1880.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12:55!",
+  "text": "Twelve fifty-five!"
+ },
+ {
+  "no": 1881,
+  "file": "1881.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "What time will it be 30 minutes later?",
+  "text": "What time will it be thirty minutes later?"
+ },
+ {
+  "no": 1882,
+  "file": "1882.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Turn the hands.",
+  "text": "Turn the hands."
+ },
+ {
+  "no": 1883,
+  "file": "1883.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "What time will it be 1 hour later?",
+  "text": "What time will it be one hour later?"
+ },
+ {
+  "no": 1884,
+  "file": "1884.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "What time will it be 2 hours later?",
+  "text": "What time will it be two hours later?"
+ },
+ {
+  "no": 1885,
+  "file": "1885.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "You set the clock just right.",
+  "text": "You set the clock just right."
+ },
+ {
+  "no": 1886,
+  "file": "1886.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Here are the acorns.",
+  "text": "Here are the acorns."
+ },
+ {
+  "no": 1887,
+  "file": "1887.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Have a good look, then put some in the basket.",
+  "text": "Have a good look, then put some in the basket."
+ },
+ {
+  "no": 1888,
+  "file": "1888.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Left 1!",
+  "text": "Left one!"
+ },
+ {
+  "no": 1889,
+  "file": "1889.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Left 2!",
+  "text": "Left two!"
+ },
+ {
+  "no": 1890,
+  "file": "1890.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Left 3!",
+  "text": "Left three!"
+ },
+ {
+  "no": 1891,
+  "file": "1891.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Left 4!",
+  "text": "Left four!"
+ },
+ {
+  "no": 1892,
+  "file": "1892.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Up 1!",
+  "text": "Up one!"
+ },
+ {
+  "no": 1893,
+  "file": "1893.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Up 2!",
+  "text": "Up two!"
+ },
+ {
+  "no": 1894,
+  "file": "1894.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Up 3!",
+  "text": "Up three!"
+ },
+ {
+  "no": 1895,
+  "file": "1895.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Up 4!",
+  "text": "Up four!"
+ },
+ {
+  "no": 1896,
+  "file": "1896.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Down 1!",
+  "text": "Down one!"
+ },
+ {
+  "no": 1897,
+  "file": "1897.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Down 2!",
+  "text": "Down two!"
+ },
+ {
+  "no": 1898,
+  "file": "1898.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Down 3!",
+  "text": "Down three!"
+ },
+ {
+  "no": 1899,
+  "file": "1899.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Down 4!",
+  "text": "Down four!"
+ },
+ {
+  "no": 1900,
+  "file": "1900.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Right 1!",
+  "text": "Right one!"
+ },
+ {
+  "no": 1901,
+  "file": "1901.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Right 2!",
+  "text": "Right two!"
+ },
+ {
+  "no": 1902,
+  "file": "1902.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Right 3!",
+  "text": "Right three!"
+ },
+ {
+  "no": 1903,
+  "file": "1903.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Right 4!",
+  "text": "Right four!"
+ },
+ {
+  "no": 1904,
+  "file": "1904.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5 steps!",
+  "text": "Five steps!"
+ },
+ {
+  "no": 1905,
+  "file": "1905.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6 steps!",
+  "text": "Six steps!"
+ },
+ {
+  "no": 1906,
+  "file": "1906.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7 steps!",
+  "text": "Seven steps!"
+ },
+ {
+  "no": 1907,
+  "file": "1907.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8 steps!",
+  "text": "Eight steps!"
+ },
+ {
+  "no": 1908,
+  "file": "1908.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9 steps!",
+  "text": "Nine steps!"
+ },
+ {
+  "no": 1909,
+  "file": "1909.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10 steps!",
+  "text": "Ten steps!"
+ },
+ {
+  "no": 1910,
+  "file": "1910.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11 steps!",
+  "text": "Eleven steps!"
+ },
+ {
+  "no": 1911,
+  "file": "1911.mp3",
   "keys": [
    "bonus"
   ],
