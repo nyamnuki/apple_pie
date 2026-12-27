@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test, expect, type Page } from '@playwright/test';
 import { startApp, seed, makeSave, goToRegion } from './helpers';
 import { ko } from '../src/i18n/locales/ko';
-import { deviceText } from '../src/services/speech/deviceText';
+import { deviceText, koNumberName } from '../src/services/speech/deviceText';
 
 // 덤 놀이의 안내: 문장마다 녹음이 있으면 녹음으로, 녹음이 없는 것만 기기 음성으로 읽는다.
 // 무엇이 들렸는지는 녹음(파일 → 문장)과 기기 음성을 나온 차례대로 이어 붙인 글로 본다
@@ -85,7 +85,8 @@ async function village(page: Page, region: RegExp, voices: string[]) {
   await page.evaluate(() => (window as unknown as { __heard: string[] }).__heard.splice(0));
 }
 // 기기 음성은 수와 기호를 말로 풀어 읽는다 (5개 → 다섯 개)
-const said = (text: string) => deviceText(text, 'ko');
+// 수만 있는 문장('7!')은 세는 수의 녹음('일곱')으로 들린다
+const said = (text: string) => deviceText(text, 'ko').replace(/(^| )(\d+)[.!](?= |$)/g, (_m, lead: string, n: string) => lead + koNumberName(Number(n)));
 const log = (page: Page) => page.evaluate(() => (window as unknown as { __heard: string[] }).__heard);
 const heard = async (page: Page) =>
   (await log(page)).map((e) => (e.startsWith('tts:') ? e.slice(4) : said(lineOf.get(e.split('/').at(-1)!) ?? `모르는 녹음 ${e}`))).join(' ');
