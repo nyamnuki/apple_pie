@@ -4,7 +4,8 @@ import { allRecorded, canHear, pieces, sentences } from './pieces';
 import { speak, stopSpeaking } from './speech';
 
 const hint = translate('ko', 'ruler.hint');
-const exact = translate('ko', 'ruler.exact', { n: '5' });
+const exact = '이 문장은 녹음하지 않았어요.'; // 녹음이 없는 문장
+const joined = translate('ko', 'ruler.exact', { n: '5' }); // 수가 바뀌는 글: 조각마다 녹음이 있다
 
 describe('문장마다 녹음 찾기', () => {
   it('글을 문장으로 나눈다', () => {
@@ -23,6 +24,12 @@ describe('문장마다 녹음 찾기', () => {
     expect(allRecorded(`맞아요! ${hint}`, 'ko')).toBe(true);
     expect(allRecorded(`맞아요! ${exact}`, 'ko')).toBe(false);
     expect(allRecorded(' ', 'ko')).toBe(false);
+    expect(pieces(joined, 'ko').map((p) => [p.text, p.url !== null])).toEqual([
+      ['길이를 알아냈어요.', true],
+      ['5cm예요!', true],
+      ['1cm씩 세었어요.', true],
+      ['5번이에요!', true],
+    ]);
   });
 
   it('녹음이 없는 문장이 있는 글에는 기기 음성이 있을 때만 스피커를 둔다 (눌러도 조용한 단추가 없게)', () => {

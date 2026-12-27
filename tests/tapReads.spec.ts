@@ -4,7 +4,7 @@ import { startApp, seed, makeSave, goToRegion } from './helpers';
 import { ko } from '../src/i18n/locales/ko';
 import { deviceText } from '../src/services/speech/deviceText';
 
-// 덤 놀이의 안내: 문장마다 녹음이 있으면 녹음으로, 수가 바뀌는 문장처럼 녹음이 없는 것만 기기 음성으로 읽는다.
+// 덤 놀이의 안내: 문장마다 녹음이 있으면 녹음으로, 녹음이 없는 것만 기기 음성으로 읽는다.
 // 무엇이 들렸는지는 녹음(파일 → 문장)과 기기 음성을 나온 차례대로 이어 붙인 글로 본다
 const koClips = JSON.parse(readFileSync(new URL('../src/data/voice/ko.json', import.meta.url), 'utf8')) as Record<string, string>;
 const lineOf = new Map(Object.entries(koClips).map(([line, file]) => [file, line]));
@@ -192,9 +192,9 @@ test('틀리면 다시 어떻게 하는지, 맞히면 왜 맞았는지까지 이
   await page.locator(`[data-ruler-pick="${picks.find((n) => n !== len)}"]`).click();
   await expect.poll(() => ends(`${ko.math.tryAgain} ${ko.ruler.hint}`)).toBe(true);
   await page.locator(`[data-ruler-pick="${len}"]`).click();
-  // 수가 바뀌는 문장만 기기 음성이다
+  // 수가 바뀌는 문장도 조각마다 녹음되어 있어 기기 음성이 섞이지 않는다
   await expect.poll(() => ends(`${ko.math.rightPrefix} ${ko.ruler.exact.replaceAll('{n}', String(len))}`)).toBe(true);
-  expect((await log(page)).at(-1)).toMatch(/^tts:/);
+  expect((await log(page)).filter((e) => e.startsWith('tts:'))).toEqual([]);
   expect(await times(page, said(ko.ruler.hint))).toBe(1);
 });
 

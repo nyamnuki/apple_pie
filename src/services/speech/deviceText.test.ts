@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deviceText, koCounting } from './deviceText';
+import { deviceText, koCounting, koNumberName, koSino, koSpoken } from './deviceText';
 
 describe('기기 음성으로 읽을 글', () => {
   it('세는 단위 앞의 수는 우리말로 읽는다', () => {
@@ -35,8 +35,21 @@ describe('기기 음성으로 읽을 글', () => {
     expect(deviceText('어느 쪽일까요? 3 + 2', 'ko')).toBe('어느 쪽일까요? 3 더하기 2');
   });
 
+  it('녹음할 글은 남은 수까지 모두 말로 쓴다', () => {
+    expect([0, 1, 4, 10, 23, 40, 99].map(koNumberName)).toEqual(['영', '하나', '넷', '열', '스물셋', '마흔', '아흔아홉']);
+    expect([0, 5, 10, 15, 20, 100, 110, 130, 505].map(koSino)).toEqual(['영', '오', '십', '십오', '이십', '백', '백십', '백삼십', '오백오']);
+    expect(koSpoken('5cm예요!')).toBe('오 센티미터예요!');
+    expect(koSpoken('3번이에요!')).toBe('세 번이에요!');
+    expect(koSpoken('3시 20분이에요!')).toBe('세 시 이십 분이에요!');
+    expect(koSpoken('130원!')).toBe('백삼십 원!');
+    expect(koSpoken('30에 가장 가까운 수를 만들었어요.')).toBe('삼십에 가장 가까운 수를 만들었어요.');
+    expect(koSpoken('7!')).toBe('일곱!');
+  });
+
   it('영어는 수와 기호를 단어로', () => {
     expect(deviceText('Yes! 7 + 5 = 12', 'en')).toBe('Yes! Seven plus five equals twelve');
     expect(deviceText('9 − 4', 'en')).toBe('Nine minus four');
+    expect(deviceText('130 won', 'en')).toBe('One hundred thirty won');
+    expect(['3:00', '3:05', '3:20'].map((x) => deviceText(`It is ${x}!`, 'en'))).toEqual(['It is three o’clock!', 'It is three oh five!', 'It is three twenty!']);
   });
 });
