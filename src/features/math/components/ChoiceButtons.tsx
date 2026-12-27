@@ -22,6 +22,8 @@ export default function ChoiceButtons({ choices, scene, tried = [], chosen = nul
   const labelOf = useAnswerLabel(scene);
   const numeric = typeof choices[0] === 'number';
   const items = isItem(choices[0]);
+  // 긴 낱말(영어 mushrooms·blueberries)이 있는 글자 답: 좁은 폰에서 낱말이 버튼 밖으로 나가지 않게 셋 다 조금 작게, 여백도 줄인다
+  const longWord = !numeric && !items && choices.some((c) => /[^\s]{9,}/.test(labelOf(c)));
 
   return (
     // 높이가 낮은 가로 화면: 버튼을 낮추고 시각 보기도 한 줄에 (두 줄이면 아래 줄이 화면 밖으로 잘린다)
@@ -41,16 +43,16 @@ export default function ChoiceButtons({ choices, scene, tried = [], chosen = nul
             disabled={isTried || chosen !== null || locked}
             onClick={() => onChoose(c)}
             aria-label={isTried ? t('math.a11y.triedChoice', { choice: label }) : label}
-            className={`relative flex min-h-[72px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:335px)]:!min-h-[48px] [@media(min-height:501px)_and_(max-height:700px)]:min-h-[60px] items-center justify-center gap-2 rounded-3xl ${items && choices.length > 3 ? 'px-1' : numeric ? 'px-3' : 'px-3 max-[359px]:px-1.5'} py-2 font-bold shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${
+            className={`relative flex min-h-[72px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:335px)]:!min-h-[48px] [@media(min-height:501px)_and_(max-height:700px)]:min-h-[60px] items-center justify-center gap-2 rounded-3xl ${items && choices.length > 3 ? 'px-1 [@media(min-height:501px)_and_(max-height:600px)]:!py-0.5' : longWord ? 'px-1' : 'px-3'} py-2 font-bold shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${
               // 비교 문제 답(글자)은 좁은 폰에서도 한 줄에 3개가 들어가도록 조금 작게, 필요하면 두 줄
-              numeric ? 'text-4xl' : items ? 'text-xl' : 'text-lg leading-tight sm:text-xl'
+              numeric ? 'text-4xl' : items ? 'text-xl' : longWord ? 'text-[min(1.05rem,4.1vw)] leading-tight' : 'text-lg leading-tight sm:text-xl'
             } ${isChosen ? 'bg-sage ring-4 ring-wood' : 'bg-cream'} ${isTried ? 'opacity-40 shadow-none line-through' : locked && !isChosen ? 'opacity-60 shadow-none' : ''}`}
           >
-            {/* 물건 답은 그림 + 작은 이름 (한 줄에 넷이면 양옆 여백을 줄인다: 좁은 폰 영어에서 Mushroom 이 잘리지 않게) */}
+            {/* 물건 답은 그림 + 작은 이름 (한 줄에 넷이면 양옆 여백을 줄이고 긴 이름은 작게: 좁은 폰 영어에서 Mushroom 이 잘리지 않게) */}
             {isItem(c) ? (
-              <span className="flex flex-col items-center">
+              <span className={`flex flex-col items-center ${choices.length > 3 ? '[@media(min-height:501px)_and_(max-height:600px)]:leading-tight [@media(min-height:501px)_and_(max-height:600px)]:[&>:first-child]:-my-0.5' : ''}`}>
                 <AssetIcon path={MATH_ITEMS[c].assetPath} emoji={MATH_ITEMS[c].emoji} size={44} />
-                <span className="text-[min(1rem,4.6vw)]">{label}</span>
+                <span className={choices.length > 3 && label.length > 7 ? 'text-[min(0.85rem,3.3vw)]' : 'text-[min(1rem,4.6vw)]'}>{label}</span>
               </span>
             ) : (
               label
