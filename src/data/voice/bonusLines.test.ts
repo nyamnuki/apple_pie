@@ -47,11 +47,6 @@ function texts(locale: Locale, t: T): Set<string> {
   play(blocks.MAX_STAGE, blocks.blockRounds, (r) => [t('blocks.exact', { n: blocks.answerOf(r) })]);
   play(cubes.MAX_STAGE, cubes.cubeRounds, (r) => [r.ask === 'top' ? null : t('cubes.exact', { n: cubes.totalOf(r.pile) })]);
   play(cards.MAX_STAGE, cards.cardsRounds, (r) => ['ask', 'hint', 'exact'].map((k) => t(`cards.${k}.${r.goal}`, { target: r.target, n: cards.answer(r) })));
-  play(dots.MAX_STAGE, dots.dotRounds, (r) => [
-    t(r.step > 1 ? 'dots.askSkip' : 'dots.ask', { n: r.start, step: r.step }),
-    ...Array.from({ length: dots.lengthOf(r) - 1 }, (_, i) => t(r.step > 1 ? 'dots.moreSkip' : 'dots.more', { n: dots.numberAt(r, i), step: r.step })),
-  ]);
-  play(cubes.MAX_STAGE, cubes.cubeRounds, (r) => (r.ask === 'top' ? [] : [t('cubes.exact', { n: cubes.totalOf(r.pile) })]));
   play(ruler.MAX_STAGE, ruler.rulerRounds, (r) => [t(r.other > 0 ? 'ruler.exactMore' : 'ruler.exact', { n: ruler.answer(r) })]);
   play(train.MAX_STAGE, train.trainRounds, (r) => [t(train.stepOf(r) > 0 ? 'train.up' : 'train.down', { n: Math.abs(train.stepOf(r)) })]);
   play(walk.MAX_STAGE, walk.walkRounds, (r) => {
