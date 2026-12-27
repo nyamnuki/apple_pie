@@ -1,6 +1,7 @@
 import type { Locale } from '../../i18n/types';
 import koClips from '../../data/voice/ko.json';
 import enClips from '../../data/voice/en.json';
+import { koSpoken } from './deviceText';
 import { readAloud } from './readAloud';
 
 // ===== 녹음해 둔 목소리 (ElevenLabs, 루루 목소리) =====
@@ -18,18 +19,20 @@ const MANIFEST: Partial<Record<Locale, Record<string, string>>> = {
 // 목록의 열쇠: 빈칸을 하나로 맞춘 문장
 export const lineKey = (text: string) => text.replace(/\s+/g, ' ').trim();
 
-// 영어 녹음은 수를 단어로 적어 둔다 (7 → Seven.). 그 글이 목록에 없으면 없는 것이다.
+// 수는 말로 풀어 찾는다. 수만 있는 문장('7!')은 세는 수의 녹음을 쓴다: 일곱, Seven.
+//  - 영어는 수를 단어로 적어 둔다 (7 → Seven.)
+//  - 한국어는 화면 글 그대로 적어 두고, 없으면 같은 말의 녹음을 찾는다 ('3시예요!' → '세 시예요!')
 export function clipLookupKey(text: string, locale: Locale): string {
   const key = lineKey(text);
-  if (locale !== 'en') return key;
-  return readAloud(key);
+  const alone = /^(\d+)[.!]$/.exec(key)?.[1];
+  return locale === 'en' ? readAloud(alone ?? key) : koSpoken(alone ?? key);
 }
 
 export function clipUrl(text: string, locale: Locale): string | null {
   const manifest = MANIFEST[locale];
   if (!manifest) return null;
   const key = lineKey(text);
-  const file = manifest[key] || (locale === 'en' ? manifest[clipLookupKey(text, locale)] : '');
+  const file = manifest[key] || manifest[clipLookupKey(text, locale)];
   return file ? `./voice/${locale}/${file}` : null;
 }
 

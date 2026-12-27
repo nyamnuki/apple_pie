@@ -1,6 +1,6 @@
 import type { Locale } from '../../i18n/types';
 import { clipUrl, hasClips, isPlayingClip, playClips, preloadClips, stopClips } from './clips';
-import { deviceText } from './deviceText';
+import { deviceText, koNumberName } from './deviceText';
 import { pickVoice } from './pickVoice';
 import { pieces, type Piece } from './pieces';
 import { readAloud } from './readAloud';
@@ -119,10 +119,8 @@ function playFrom(list: Piece[], from: number, s: SpeechSynthesis | null, locale
 }
 
 // 물건을 셀 때 쓰는 말: 한국어는 '하나, 둘, 셋…' (1~99). 영어는 녹음과 같은 단어 (7 → Seven.).
-const KO_ONES = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'];
-const KO_TENS = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
 export function countWord(n: number, locale: Locale): string {
-  if (locale === 'ko' && Number.isInteger(n) && n >= 1 && n <= 99) return KO_TENS[Math.floor(n / 10)] + KO_ONES[n % 10];
+  if (locale === 'ko') return koNumberName(n);
   if (locale === 'en' && Number.isInteger(n) && n >= 1 && n <= 100) return readAloud(String(n));
   return String(n);
 }

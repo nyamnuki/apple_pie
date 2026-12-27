@@ -213,7 +213,8 @@ function Reading({ round, fresh, index, total, onBack, onNext }: { round: RulerR
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
   const thing = t(`ruler.thing.${round.thing}`);
   const ask = two ? t('ruler.askMore') : t(round.start > 0 ? 'ruler.askShift' : 'ruler.ask', { thing });
-  const text = done ? `${prefix} ${t(two ? 'ruler.exactMore' : 'ruler.exact', { n: num(right) })}` : helped ? t(two ? 'ruler.hintMore' : 'ruler.hint') : ask;
+  const exact = t(two ? 'ruler.exactMore' : 'ruler.exact', { n: num(right) });
+  const text = done ? `${prefix} ${exact}` : helped ? t(two ? 'ruler.hintMore' : 'ruler.hint') : ask;
   const say = done ? [prefix] : wrong.length > 0 ? [t('math.tryAgain')] : [];
   const label = two ? t('ruler.a11y.two', { a: num(round.len), b: num(round.other) }) : t('ruler.a11y.one', { thing, a: num(round.start), b: num(round.start + round.len) });
 
@@ -228,7 +229,7 @@ function Reading({ round, fresh, index, total, onBack, onNext }: { round: RulerR
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble dense waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble dense waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), exact]} />
         </div>
         <section data-ruler-board={JSON.stringify(round)} data-ruler-state={done ?? 'open'} className="flex min-h-[150px] flex-1 items-center justify-center overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div className={`h-full max-h-[260px] w-full max-w-[620px] ${done === 'found' ? 'animate-hop' : ''}`}>
