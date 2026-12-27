@@ -107,6 +107,7 @@ export function collectEnglishDraft(): EnglishLine[] {
   for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done', 'basket.title']) add(key, t(key), t(key));
   for (const key of ['world.hint', 'stickers.title', 'inventory.title']) add(key, t(key), t(key));
   add('daily.title', t('daily.title'), t('daily.title'));
+  for (const key of ['practice.title', 'practice.pick', 'practice.mix', 'practice.rest', ...SKILL_GROUPS.filter((g) => g.id !== 'chain').map((g) => `parent.skills.${g.id}`)]) add(key, t(key), t(key));
   for (const g of SKILL_GROUPS)
     for (const status of ['done', 'practicing', 'later'] as const) {
       const line = t(`growth.${status}`, { skill: t(`parent.skills.${g.id}`) });

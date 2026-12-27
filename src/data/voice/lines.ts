@@ -71,6 +71,9 @@ export function voiceLines(locale: Locale): string[] {
   }
   // 처음 화면 안내, 섞어 풀기 바구니 (오늘의 놀이 버튼의 이름 듣기도 '골고루 바구니')
   for (const key of ['firstVisit.workshop', 'firstVisit.decorate', 'firstVisit.festival', 'basket.done', 'basket.title']) add(t(key));
+  // 마음껏 풀기: 종류 이름 듣기, 쉬어 갈지 묻는 말
+  for (const key of ['practice.title', 'practice.pick', 'practice.mix', 'practice.rest']) add(t(key));
+  for (const g of SKILL_GROUPS) if (g.id !== 'chain') add(t(`parent.skills.${g.id}`));
   // 하루 한 번 자동 안내 (useDailyRead: 녹음이 있어야 읽는다): 큰 지도, 스티커 도감, 가방
   for (const key of ['world.hint', 'stickers.title', 'inventory.title']) add(t(key));
   // 반짝 세기: 루루의 말 (수가 들어간 화면 글은 소리로 읽지 않고 '맞아요!' 등 짧은 말만)

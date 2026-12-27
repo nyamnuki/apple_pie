@@ -1,4 +1,4 @@
-import { MapFold, Sofa, Settings, Hammer, Backpack, BookHeart, Check, Question, Camera, Chest } from '../../components/icons';
+import { Puzzle, MapFold, Sofa, Settings, Hammer, Backpack, BookHeart, Check, Question, Camera, Chest } from '../../components/icons';
 import AppShell from '../../components/AppShell';
 import BigButton, { type Variant } from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
@@ -27,6 +27,7 @@ import SpeakButton from '../../components/SpeakButton';
 import type { TodayPick } from '../math/todayPick';
 import AssetIcon from '../../components/AssetIcon';
 import { MATH_ITEMS } from '../../data/math/items';
+import { practiceReady } from '../practice/practice';
 import { basketDoneToday, basketReady, isBasketDay } from '../basket/basket';
 import { dateKey } from '../../utils/dates';
 import { unseenOutfits, unseenStickers } from '../stickers/newStickers';
@@ -36,6 +37,7 @@ interface Props {
   today?: TodayPick | null; // 오늘의 놀이 (끝낸 놀이가 있는 아이). 누르면 바로 첫 장면
   onToday?: (pick: TodayPick) => void;
   onDaily?: () => void; // 오늘의 문제 (끝낸 놀이에서 한 문제, 하루 한 번 도장)
+  onPractice?: () => void; // 마음껏 풀기 (끝낸 놀이의 문제를 원하는 만큼)
   onBasket?: () => void; // 골고루 바구니 (끝낸 놀이를 섞어서 몇 문제)
   onBonus?: (region: RegionId, screen: BonusScreen) => void; // 덤 놀이를 내 방에서 바로 (바구니 단추 자리가 빌 때)
   onPlay: () => void;
@@ -49,7 +51,7 @@ interface Props {
 }
 
 // 내 방(홈) 화면: 지금 꾸며진 방을 보여주고, 놀이하기·방 꾸미기로 갈 수 있다.
-export default function RoomScreen({ today, onToday, onDaily, onBasket, onBonus, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
+export default function RoomScreen({ today, onToday, onDaily, onPractice, onBasket, onBonus, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
   const { t, tKey, locale, formatNumber } = useI18n();
   const { layout } = useRoom();
   const { game } = useGame();
@@ -113,7 +115,7 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onBonus,
     setNote(off ? 'room.lightOff' : 'room.lightOn');
     play.place();
   };
-  // 오늘의 문제·골고루 바구니: 큰 지도에서 옮겨 와 오늘의 놀이 아래 작은 단추 두 개로 (2026-12-18 의견, 지도를 크게)
+  // 오늘의 문제·마음껏 풀기·골고루 바구니: 오늘의 놀이 아래 작은 단추로 (2026-12-18 의견, 지도를 크게)
   const now = new Date();
   const dailyDone = game.dailyDone.includes(dateKey(now));
   const showDaily = Boolean(onDaily) && game.completedLessons.length > 0;
@@ -123,6 +125,9 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onBonus,
   const showBasket = basketOpen && !basketDone && !(today && isBasketDay(today, game.completedLessons));
   // 바구니 단추 자리가 비면(오늘 채웠거나 오늘의 놀이가 바구니인 날) 덤 놀이 하나를 바로 열게: 마을 목록 맨 아래까지 찾아가지 않아도
   const extra = onBonus && basketOpen && !showBasket ? roomBonus(today ? getLesson(today.lessonId).region : 'acornVillage', game.completedLessons, game.startRegion) : null;
+  const showPractice = Boolean(onPractice) && practiceReady(game.completedLessons);
+  // 셋이면 낮은 화면에서 한 줄에 셋: 그림을 작게 (키 큰 화면은 한 줄에 하나씩)
+  const three = [showDaily, showPractice, showBasket || extra].filter(Boolean).length > 2;
   const counting = Boolean(quiz && (quiz.solved || quiz.tried.length > 0)); // 한 번 답하면 같이 세어 본다
   // 소리로 읽을 글: 가구·마을 이름이 들어가는 안내는 이름을 뺀 짧은 문장 (녹음된 목소리로 읽기 위해)
   const SAY_TIP: Record<string, string> = { 'room.tips.newRegion': 'say.room.newRegion', 'room.tips.place': 'say.room.place', 'room.tips.canCraft': 'say.room.canCraft', 'room.tips.bonus': 'say.room.bonus' };
@@ -218,8 +223,8 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onBonus,
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
             {/* 키 큰 세로 화면: 단추마다 한 줄, 옆에 이름 듣기 (글을 아직 못 읽는 아이). 낮은 화면은 자리가 없어 한 줄에 둘, 이름 듣기 없이 */}
-            {(showDaily || showBasket || extra) && (
-              <div className="flex flex-col gap-2 [@media(max-height:739px)]:flex-row [@media(max-height:739px)]:gap-3" data-room-extras="">
+            {(showDaily || showPractice || showBasket || extra) && (
+              <div className={`flex flex-col gap-2 [@media(max-height:739px)]:flex-row [@media(max-height:739px)]:gap-3 ${three ? (textSize === 'normal' ? THREE_BESIDE : THREE_ABOVE) : ''}`} data-room-extras="">
                 {showDaily && (
                   <div className="flex min-w-0 flex-1 items-center gap-2">
                     <SmallButton
@@ -235,6 +240,23 @@ export default function RoomScreen({ today, onToday, onDaily, onBasket, onBonus,
                       }
                     />
                     <SpeakButton text={t('daily.title')} className={EXTRA_SPEAK} />
+                  </div>
+                )}
+                {showPractice && (
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                    <SmallButton
+                      onClick={onPractice!}
+                      tone="bg-sage/60"
+                      data-practice-open=""
+                      label={t('practice.title')}
+                      aria-label={`${t('practice.title')}: ${t('practice.line')}`}
+                      icon={
+                        <span className="flex h-8 w-8 items-center justify-center">
+                          <Puzzle size={28} aria-hidden />
+                        </span>
+                      }
+                    />
+                    <SpeakButton text={t('practice.title')} className={EXTRA_SPEAK} />
                   </div>
                 )}
                 {showBasket && (
@@ -307,7 +329,7 @@ function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant;
   return (
     <BigButton
       variant={variant}
-      className="relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2 [@media(max-height:400px)]:!flex-col [@media(max-height:400px)]:!gap-0.5 [@media(max-height:400px)]:!py-1 [@media(max-height:400px)]:!text-sm [@media(max-height:400px)]:[&>svg]:h-6 [@media(max-height:400px)]:[&>svg]:w-6"
+      className="relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!px-0 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2 [@media(max-height:400px)]:!flex-col [@media(max-height:400px)]:!gap-0.5 [@media(max-height:400px)]:!py-1 [@media(max-height:400px)]:!text-sm [@media(max-height:400px)]:[&>svg]:h-6 [@media(max-height:400px)]:[&>svg]:w-6"
       onClick={onClick}
       aria-label={badge ? `${label}, ${badge.label}` : undefined}
     >
@@ -322,15 +344,24 @@ function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant;
   );
 }
 
+// 낮은 화면에서 작은 단추가 셋일 때: 그림을 작게 글자 옆에 두어, 둘일 때와 줄 높이가 같게 (메뉴가 아래로 밀리지 않게).
+// 글씨를 키웠거나 아주 좁은 폰에서는 글자 자리가 모자라 그림을 글자 위에 (거기서는 원래 화면을 밀어 본다)
+// 그림은 zoom 대신 scale 과 음수 여백으로 줄인다: 사파리의 zoom 은 rem 크기를 줄이지 않아 이름이 잘린다
+const THREE_BESIDE =
+  '[@media(max-height:739px)]:!gap-2 [@media(max-height:739px)]:[&_[data-small]]:justify-center [@media(max-height:739px)]:[&_[data-small]]:!gap-1 [@media(max-height:739px)]:[&_[data-small]]:!px-1 [@media(max-height:739px)]:[&_[data-small]]:!py-0.5 [@media(max-height:739px)]:[&_[data-small]]:text-sm [@media(max-height:739px)]:[&_[data-small]]:leading-tight [@media(max-height:739px)]:[&_[data-small]>:first-child]:-mx-1.5 [@media(max-height:739px)]:[&_[data-small]>:first-child]:-my-1.5 [@media(max-height:739px)]:[&_[data-small]>:first-child]:scale-[0.6] [@media(max-height:739px)_and_(max-width:359px)]:[&_[data-small]]:flex-col [@media(max-height:739px)_and_(max-width:359px)]:[&_[data-small]]:!gap-0 [@media(max-height:739px)_and_(max-width:359px)]:[&_[data-small]]:text-center';
+const THREE_ABOVE =
+  '[@media(max-height:739px)]:!gap-2 [@media(max-height:739px)]:[&_[data-small]]:justify-center [@media(max-height:739px)]:[&_[data-small]]:!gap-1 [@media(max-height:739px)]:[&_[data-small]]:!px-1 [@media(max-height:739px)]:[&_[data-small]]:!py-0.5 [@media(max-height:739px)]:[&_[data-small]]:text-sm [@media(max-height:739px)]:[&_[data-small]]:leading-tight [@media(max-height:739px)]:[&_[data-small]>:first-child]:-m-1 [@media(max-height:739px)]:[&_[data-small]>:first-child]:scale-75 [@media(max-height:739px)]:[&_[data-small]]:flex-col [@media(max-height:739px)]:[&_[data-small]]:!gap-0 [@media(max-height:739px)]:[&_[data-small]]:text-center';
+
 // 작은 단추 옆 이름 듣기: 낮은 화면에서는 자리가 없어 숨김
 const EXTRA_SPEAK = 'bg-cream/90 [@media(max-height:739px)]:hidden';
 
 // 오늘의 놀이 아래 작은 단추 (오늘의 문제·골고루 바구니): 그림 + 이름 한 줄. 자세한 상태는 소리·읽기 이름으로.
 // 색은 들어가면 보이는 길 표시 방울과 같다 (오늘의 문제 해님색, 바구니 꽃잎색: src/app/trail.tsx)
-function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: () => void; label: string; tone: string; icon: ReactNode; badge?: string; 'aria-label': string; 'data-daily'?: string; 'data-basket-open'?: string; 'data-room-bonus'?: string }) {
+function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: () => void; label: string; tone: string; icon: ReactNode; badge?: string; 'aria-label': string; 'data-daily'?: string; 'data-basket-open'?: string; 'data-practice-open'?: string; 'data-room-bonus'?: string }) {
   return (
     <button
       type="button"
+      data-small=""
       onClick={onClick}
       className={`relative flex min-h-[52px] [@media(max-height:400px)]:min-h-[48px] [@media(max-height:400px)]:py-0 min-w-0 flex-1 items-center gap-2 rounded-2xl border-2 border-bark/15 ${tone} px-2.5 py-1 text-left text-base font-bold leading-tight shadow-pop-sm active:translate-y-0.5`}
       {...rest}

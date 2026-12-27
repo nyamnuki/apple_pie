@@ -38,6 +38,7 @@ const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
 const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
 const SnackShopScreen = lazy(() => import('../features/snack/SnackShopScreen'));
 const BasketScreen = lazy(() => import('../features/basket/BasketScreen'));
+const PracticeScreen = lazy(() => import('../features/practice/PracticeScreen'));
 const QuickLookScreen = lazy(() => import('../features/quick/QuickLookScreen'));
 const TenPairsScreen = lazy(() => import('../features/tenPairs/TenPairsScreen'));
 const StarLineScreen = lazy(() => import('../features/starLine/StarLineScreen'));
@@ -244,6 +245,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         if (lessonFrom === 'festival') return [...map, festival, play];
         return [...map, village(getLesson(lessonId).region), play];
       }
+      case 'practice':
+        return [...room, { area: 'practice', labelKey: 'practice.title' }];
       case 'basket':
         return after(basketFrom, { area: 'basket', labelKey: 'basket.title' });
       case 'quick':
@@ -331,6 +334,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'workshop':
       case 'stickers':
       case 'inventory':
+      case 'practice':
         return () => setScreen('room');
       case 'ledger':
         return () => setScreen(ledgerFrom);
@@ -406,6 +410,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             onToday={(pick) => openToday(pick, 'room')}
             onDaily={() => setScreen('daily')}
             onBasket={() => openBasket('room')}
+            onPractice={() => setScreen('practice')}
             onBonus={(region, bonus) => {
               setRegionId(region); // ← 는 한 칸씩: 그 마을의 놀이 목록으로
               setScreen(bonus);
@@ -562,6 +567,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return <WorkshopScreen onBack={() => setScreen('room')} onDecorate={() => setScreen('decorate')} />;
       case 'daily':
         return <DailyScreen onBack={() => setScreen('room')} />;
+      case 'practice':
+        return <PracticeScreen onBack={() => setScreen('room')} />;
       case 'basket':
         return <BasketScreen onComplete={() => setFinished(true)} onBack={() => leaveLesson(() => setScreen(basketFrom))} />;
       case 'quick':
