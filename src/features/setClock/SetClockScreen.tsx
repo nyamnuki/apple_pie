@@ -7,6 +7,7 @@ import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw, RotateCw } from '../../components/icons';
 import HintButton from '../math/components/HintButton';
 import { useSound } from '../../services/audio/SoundProvider';
+import { allRecorded } from '../../services/speech/pieces';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import { noteBonusScore, wantsExample } from '../bonus/score';
@@ -102,7 +103,9 @@ function useTimeParts(time: Time) {
   const hour = t('setClock.hour', { h: formatNumber(time.hour) });
   // 한국어는 '3시', '3시 5분', 영어는 '3:00', '3:05'
   const minute = locale === 'ko' && time.minute === 0 ? '' : t('setClock.minute', { m: locale === 'ko' ? time.minute : String(time.minute).padStart(2, '0') });
-  return { hour, minute, text: `${hour}${minute}` };
+  // 시각만 말하는 한 문장: '3시 20분이에요!'. 한국어 글은 이 문장을 그대로 쓰고, 영어 글은 시각 녹음이 다 차면 함께 고친다 (아직 'to 3:20.')
+  const now = time.minute === 0 ? t('setClock.nowHour', { h: formatNumber(time.hour) }) : time.minute === 30 ? t('setClock.nowHalf', { h: formatNumber(time.hour) }) : t('setClock.nowMinute', { h: formatNumber(time.hour), m: locale === 'ko' ? time.minute : String(time.minute).padStart(2, '0') });
+  return { hour, minute, text: `${hour}${minute}`, now, inText: locale === 'ko' ? now : `${hour}${minute}` };
 }
 function TimeText({ time }: { time: Time }) {
   const { hour, minute } = useTimeParts(time);
@@ -133,7 +136,7 @@ function ClockExample({ onBack, onStart }: { onBack: () => void; onStart: () => 
 }
 
 function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: number; index: number; onBack: () => void; onNext: (firstTry: boolean) => void }) {
-  const { t, formatNumber: num } = useI18n();
+  const { t, locale, formatNumber: num } = useI18n();
   const { play } = useSound();
   const step = minuteStep(stage);
   const from = startOf(want);
@@ -197,11 +200,12 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
   const shown = useTimeParts(now);
   const start = useTimeParts(from);
   const wait = want.after === undefined ? '' : want.after < 60 ? t('setClock.waitMinutes', { m: num(want.after) }) : want.after === 60 ? t('setClock.waitHour') : t('setClock.waitHours', { h: num(want.after / 60) });
-  const hourWord = t(`hourWords.h${want.hour as 1}`);
-  const spoken = want.minute === 0 ? [t('setClock.sayHour', { hourWord })] : want.minute === 30 ? [t('setClock.sayHalf', { hourWord })] : [];
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
-  const text = done ? `${prefix} ${t('setClock.exact', { time: target.text })}` : said ? t(said === 'swap' ? 'setClock.swap' : `setClock.${said}Again`) : hinted ? t(`setClock.hint${stage as 0 | 1 | 2 | 3}`) : later ? t('setClock.askLater', { time: start.text, wait }) : t('setClock.ask', { time: target.text });
-  const say = done ? [prefix, ...spoken] : said ? [t('math.tryAgain')] : hinted || later ? [] : spoken; // '1시간 뒤' 문제는 답을 먼저 말하지 않는다
+  const exact = t('setClock.exact', { now: target.inText });
+  const text = done ? `${prefix} ${exact}` : said ? t(said === 'swap' ? 'setClock.swap' : `setClock.${said}Again`) : hinted ? t(`setClock.hint${stage as 0 | 1 | 2 | 3}`) : later ? t('setClock.askLater', { now: start.inText, wait }) : t('setClock.ask', { now: target.inText });
+  // 첫 문제와 '1시간 뒤' 문제는 묻는 말을 모두, 나머지는 몇 시인지만 저절로 읽는다
+  const whole = index === 0 || later || hinted;
+  const say = done ? (!allRecorded(exact, locale) && allRecorded(target.now, locale) ? [prefix, target.now] : [prefix]) : said ? [t('math.tryAgain')] : whole || !allRecorded(target.now, locale) ? [] : [target.now];
 
   const stepper = (hand: Hand, by: number) => (
     <div role="group" aria-label={t(`setClock.a11y.${hand}`)} className="flex min-w-0 flex-1 items-center justify-between rounded-3xl bg-cream/80 p-[2px] ring-2 ring-bark/10">
@@ -227,7 +231,7 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={hinted && tries === 0} tapReads={(later && !done) || spoken.length === 0 || said !== null || hinted} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), ...spoken]} />
+          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={whole} tapReads brief={!done && said === null && !whole} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), exact, target.now]} />
         </div>
         <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 [@media(max-height:500px)]:flex-row">
           {/* 맞출 시각 */}
