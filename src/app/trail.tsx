@@ -39,6 +39,7 @@ export type Area =
   | 'snack'
   | 'daily'
   | 'basket'
+  | 'practice'
   | 'quick'
   | 'tenPairs'
   | 'starLine'
@@ -94,6 +95,7 @@ export const AREA_TONE: Record<Area, string> = {
   snack: 'bg-coral',
   daily: 'bg-sun',
   basket: 'bg-petal',
+  practice: 'bg-sage',
   quick: 'bg-sky',
   tenPairs: 'bg-apricot',
   starLine: 'bg-lavender',
@@ -142,6 +144,7 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   snack: (p) => <Cookie {...p} />,
   daily: (p) => <Question {...p} />,
   basket: (p) => <Basket {...p} />,
+  practice: (p) => <Puzzle {...p} />,
   quick: (p) => <Star {...p} />,
   tenPairs: (p) => <Puzzle {...p} />,
   starLine: (p) => <Star {...p} />,

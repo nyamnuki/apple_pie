@@ -382,6 +382,17 @@ export const en = {
     progress: 'Apple {n} / {total}',
     done: 'Your basket is full! You mixed up lots of different games.',
   },
+  practice: {
+    title: 'More problems',
+    line: 'Solve as many as you like from games you finished',
+    pick: 'What would you like to solve?',
+    mix: 'Mix them up',
+    apples: 'Apples picked: {n}',
+    stop: 'Stop',
+    rest: 'Great work! Do you want to keep going, or take a little rest?',
+    more: 'Keep going',
+    other: 'Pick another kind',
+  },
   quick: {
     gift: 'You got a gift!',
     title: 'Quick Look',

@@ -144,7 +144,8 @@ function Question({
           <GuideBubble dense waiting={!attempt.solved} inPlay compact speaker="lulu" expression={attempt.solved ? 'happy' : 'thinking'} text={text} say={say} soon={attempt.solved ? [] : [sayPart('correct'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} />
         </div>
         <PlayBoard scene={lesson.apply}>
-          <SceneField scene={lesson.apply} mode={applyMode(attempt)} selfCount={!attempt.solved && attempt.level < 2} onDone={!attempt.solved && attempt.level >= 2 ? () => act({ type: 'helpDone' }) : undefined} />
+          {/* 직접 해 보기 → 같이 해 보기로 넘어갈 때 장면을 새로 연다 (안 그러면 이미 끝난 장면으로 남아 시범이 끝나지 않는다) */}
+          <SceneField key={`${attempt.level >= 2 ? attempt.level : 0}-${attempt.solved}`} scene={lesson.apply} mode={applyMode(attempt)} selfCount={!attempt.solved && attempt.level < 2} onDone={!attempt.solved && attempt.level >= 2 ? () => act({ type: 'helpDone' }) : undefined} />
         </PlayBoard>
         <div className="min-w-0 [grid-area:controls]">
           {attempt.solved ? (
