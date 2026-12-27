@@ -27,9 +27,9 @@ const dot = (page: Page, n: number) => page.locator(`[data-dot="${n}"]`);
 
 // 이 판의 처음 수와 뛰는 수는 안내 문장에서 읽는다
 async function rule(page: Page) {
-  const text = (await page.getByText(/^Start at \d+/).first().textContent())!;
+  const text = (await page.getByText(/^\d+! Start here/).first().textContent())!;
   const picture = (await board(page).getAttribute('data-dots-board')) as PictureId;
-  return { start: Number(/Start at (\d+)/.exec(text)![1]), step: Number(/count by (\d+)s/.exec(text)?.[1] ?? 1), length: PICTURES[picture].length };
+  return { start: Number(/^(\d+)!/.exec(text)![1]), step: Number(/add (\d+) each time/.exec(text)?.[1] ?? 1), length: PICTURES[picture].length };
 }
 async function finishPicture(page: Page) {
   const { start, step, length } = await rule(page);

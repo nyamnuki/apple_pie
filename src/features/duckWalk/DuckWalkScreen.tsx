@@ -191,7 +191,7 @@ function Walking({ round, fresh, index, total, onBack, onNext }: { round: WalkRo
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
   // 걸어온 길을 말로: 많이 꺾었으면 모두 몇 칸인지만
   const runs = runsOf(dirs);
-  const way = runs.length > 4 ? t('duckWalk.steps', { n: num(dirs.length) }) : runs.map((r) => t(`duckWalk.go.${r.dir}`, { n: num(r.n) })).join(', ');
+  const way = runs.length > 4 ? t('duckWalk.steps', { n: num(dirs.length) }) : runs.map((r) => t(`duckWalk.go.${r.dir}`, { n: num(r.n) })).join('! ');
   const text = done ? `${prefix} ${way}!` : said ? t(`duckWalk.stop.${said}`) : going ? t(going.together ? 'duckWalk.together' : 'duckWalk.going') : hinted && tries === 0 ? t('duckWalk.hint') : t(round.apple >= 0 ? 'duckWalk.askApple' : 'duckWalk.ask');
   const say = done ? [prefix] : said ? [t('math.tryAgain')] : [];
 

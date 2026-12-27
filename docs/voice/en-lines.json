@@ -8941,8 +8941,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Start at the round dot.",
-  "text": "Start at the round dot."
+  "display": "Here is the next number.",
+  "text": "Here is the next number."
  },
  {
   "no": 993,
@@ -8950,8 +8950,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "One long bar is 10.",
-  "text": "One long bar is ten."
+  "display": "Start at the round dot.",
+  "text": "Start at the round dot."
  },
  {
   "no": 994,
@@ -8959,8 +8959,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Have a good look, then put some in the basket.",
-  "text": "Have a good look, then put some in the basket."
+  "display": "Lovely writing.",
+  "text": "Lovely writing."
  },
  {
   "no": 995,
@@ -8968,8 +8968,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Count the empty spots.",
-  "text": "Count the empty spots."
+  "display": "One long bar is 10.",
+  "text": "One long bar is ten."
  },
  {
   "no": 996,
@@ -8977,8 +8977,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Turn the hands.",
-  "text": "Turn the hands."
+  "display": "Start here and tap the dots in order.",
+  "text": "Start here and tap the dots in order."
  },
  {
   "no": 997,
@@ -8986,8 +8986,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "This time it does not start at 0.",
-  "text": "This time it does not start at zero."
+  "display": "Find the number right after it.",
+  "text": "Find the number right after it."
  },
  {
   "no": 998,
@@ -8995,8 +8995,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Which apple is it?",
-  "text": "Which apple is it?"
+  "display": "This is how many there were.",
+  "text": "This is how many there were."
  },
  {
   "no": 999,
@@ -9004,8 +9004,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 1 more.",
-  "text": "Each car is one more."
+  "display": "Count the empty spots.",
+  "text": "Count the empty spots."
  },
  {
   "no": 1000,
@@ -9013,8 +9013,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 2 more.",
-  "text": "Each car is two more."
+  "display": "All together…",
+  "text": "All together…"
  },
  {
   "no": 1001,
@@ -9022,8 +9022,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 3 more.",
-  "text": "Each car is three more."
+  "display": "Add coins to make exactly that much.",
+  "text": "Add coins to make exactly that much."
  },
  {
   "no": 1002,
@@ -9031,8 +9031,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 4 more.",
-  "text": "Each car is four more."
+  "display": "That is exactly right.",
+  "text": "That is exactly right."
  },
  {
   "no": 1003,
@@ -9040,8 +9040,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 5 more.",
-  "text": "Each car is five more."
+  "display": "The mouth opens to the bigger number.",
+  "text": "The mouth opens to the bigger number."
  },
  {
   "no": 1004,
@@ -9049,8 +9049,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 6 more.",
-  "text": "Each car is six more."
+  "display": "Turn the hands.",
+  "text": "Turn the hands."
  },
  {
   "no": 1005,
@@ -9058,8 +9058,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 10 more.",
-  "text": "Each car is ten more."
+  "display": "Here is the answer.",
+  "text": "Here is the answer."
  },
  {
   "no": 1006,
@@ -9067,8 +9067,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 1 less.",
-  "text": "Each car is one less."
+  "display": "That is the biggest number.",
+  "text": "That is the biggest number."
  },
  {
   "no": 1007,
@@ -9076,8 +9076,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 2 less.",
-  "text": "Each car is two less."
+  "display": "That is the smallest number.",
+  "text": "That is the smallest number."
  },
  {
   "no": 1008,
@@ -9085,8 +9085,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 3 less.",
-  "text": "Each car is three less."
+  "display": "Make a number just below it and one just above.",
+  "text": "Make a number just below it and one just above."
  },
  {
   "no": 1009,
@@ -9094,8 +9094,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 5 less.",
-  "text": "Each car is five less."
+  "display": "Which is closer?",
+  "text": "Which is closer?"
  },
  {
   "no": 1010,
@@ -9103,8 +9103,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Each car is 10 less.",
-  "text": "Each car is ten less."
+  "display": "This time it does not start at 0.",
+  "text": "This time it does not start at zero."
  },
  {
   "no": 1011,
@@ -9112,8 +9112,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Pick two cards and make the number closest to 30.",
-  "text": "Pick two cards and make the number closest to thirty."
+  "display": "This is how long it is.",
+  "text": "This is how long it is."
  },
  {
   "no": 1012,
@@ -9121,8 +9121,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Pick two cards and make the number closest to 40.",
-  "text": "Pick two cards and make the number closest to forty."
+  "display": "We counted 1 cm hops.",
+  "text": "We counted one cm hops."
  },
  {
   "no": 1013,
@@ -9130,8 +9130,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Pick two cards and make the number closest to 50.",
-  "text": "Pick two cards and make the number closest to fifty."
+  "display": "Look at the long ribbon.",
+  "text": "Look at the long ribbon."
  },
  {
   "no": 1014,
@@ -9139,8 +9139,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Pick two cards and make the number closest to 60.",
-  "text": "Pick two cards and make the number closest to sixty."
+  "display": "Which apple is it?",
+  "text": "Which apple is it?"
  },
  {
   "no": 1015,
@@ -9148,8 +9148,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Pick two cards and make the number closest to 70.",
-  "text": "Pick two cards and make the number closest to seventy."
+  "display": "Each car is 1 more.",
+  "text": "Each car is one more."
  },
  {
   "no": 1016,
@@ -9157,8 +9157,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Pick two cards and make the number closest to 80.",
-  "text": "Pick two cards and make the number closest to eighty."
+  "display": "Each car is 2 more.",
+  "text": "Each car is two more."
  },
  {
   "no": 1017,
@@ -9166,8 +9166,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many cm long is the pencil?",
-  "text": "How many cm long is the pencil?"
+  "display": "Each car is 3 more.",
+  "text": "Each car is three more."
  },
  {
   "no": 1018,
@@ -9175,8 +9175,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many cm long is the ribbon?",
-  "text": "How many cm long is the ribbon?"
+  "display": "Each car is 4 more.",
+  "text": "Each car is four more."
  },
  {
   "no": 1019,
@@ -9184,8 +9184,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many cm long is the twig?",
-  "text": "How many cm long is the twig?"
+  "display": "Each car is 5 more.",
+  "text": "Each car is five more."
  },
  {
   "no": 1020,
@@ -9193,8 +9193,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 4 apples.",
-  "text": "There are four apples."
+  "display": "Each car is 6 more.",
+  "text": "Each car is six more."
  },
  {
   "no": 1021,
@@ -9202,8 +9202,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We pick 2 more.",
-  "text": "We pick two more."
+  "display": "Each car is 10 more.",
+  "text": "Each car is ten more."
  },
  {
   "no": 1022,
@@ -9211,8 +9211,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many are there now?",
-  "text": "How many are there now?"
+  "display": "Each car is 1 less.",
+  "text": "Each car is one less."
  },
  {
   "no": 1023,
@@ -9220,8 +9220,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 5 apples.",
-  "text": "There are five apples."
+  "display": "Each car is 2 less.",
+  "text": "Each car is two less."
  },
  {
   "no": 1024,
@@ -9229,8 +9229,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We pick 3 more.",
-  "text": "We pick three more."
+  "display": "Each car is 3 less.",
+  "text": "Each car is three less."
  },
  {
   "no": 1025,
@@ -9238,8 +9238,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 apples.",
-  "text": "There are six apples."
+  "display": "Each car is 5 less.",
+  "text": "Each car is five less."
  },
  {
   "no": 1026,
@@ -9247,8 +9247,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 apples.",
-  "text": "There are seven apples."
+  "display": "Each car is 10 less.",
+  "text": "Each car is ten less."
  },
  {
   "no": 1027,
@@ -9256,8 +9256,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We pick 4 more.",
-  "text": "We pick four more."
+  "display": "Pick two cards and make the number closest to 30.",
+  "text": "Pick two cards and make the number closest to thirty."
  },
  {
   "no": 1028,
@@ -9265,8 +9265,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 apples.",
-  "text": "There are eight apples."
+  "display": "Pick two cards and make the number closest to 40.",
+  "text": "Pick two cards and make the number closest to forty."
  },
  {
   "no": 1029,
@@ -9274,8 +9274,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 apples.",
-  "text": "There are nine apples."
+  "display": "Pick two cards and make the number closest to 50.",
+  "text": "Pick two cards and make the number closest to fifty."
  },
  {
   "no": 1030,
@@ -9283,8 +9283,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We pick 5 more.",
-  "text": "We pick five more."
+  "display": "Pick two cards and make the number closest to 60.",
+  "text": "Pick two cards and make the number closest to sixty."
  },
  {
   "no": 1031,
@@ -9292,8 +9292,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 apples.",
-  "text": "There are ten apples."
+  "display": "Pick two cards and make the number closest to 70.",
+  "text": "Pick two cards and make the number closest to seventy."
  },
  {
   "no": 1032,
@@ -9301,8 +9301,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 apples.",
-  "text": "There are eleven apples."
+  "display": "Pick two cards and make the number closest to 80.",
+  "text": "Pick two cards and make the number closest to eighty."
  },
  {
   "no": 1033,
@@ -9310,8 +9310,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We pick 6 more.",
-  "text": "We pick six more."
+  "display": "0",
+  "text": "Zero."
  },
  {
   "no": 1034,
@@ -9319,8 +9319,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 apples.",
-  "text": "There are twelve apples."
+  "display": "How many cm long is the pencil?",
+  "text": "How many cm long is the pencil?"
  },
  {
   "no": 1035,
@@ -9328,8 +9328,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 apples.",
-  "text": "There are thirteen apples."
+  "display": "How many cm long is the ribbon?",
+  "text": "How many cm long is the ribbon?"
  },
  {
   "no": 1036,
@@ -9337,8 +9337,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We pick 7 more.",
-  "text": "We pick seven more."
+  "display": "How many cm long is the twig?",
+  "text": "How many cm long is the twig?"
  },
  {
   "no": 1037,
@@ -9346,8 +9346,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 apples.",
-  "text": "There are fourteen apples."
+  "display": "There are 4 apples.",
+  "text": "There are four apples."
  },
  {
   "no": 1038,
@@ -9355,8 +9355,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 apples.",
-  "text": "There are fifteen apples."
+  "display": "We pick 2 more.",
+  "text": "We pick two more."
  },
  {
   "no": 1039,
@@ -9364,8 +9364,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We pick 8 more.",
-  "text": "We pick eight more."
+  "display": "How many are there now?",
+  "text": "How many are there now?"
  },
  {
   "no": 1040,
@@ -9373,8 +9373,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 apples.",
-  "text": "There are sixteen apples."
+  "display": "There are 5 apples.",
+  "text": "There are five apples."
  },
  {
   "no": 1041,
@@ -9382,8 +9382,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 apples.",
-  "text": "There are seventeen apples."
+  "display": "We pick 3 more.",
+  "text": "We pick three more."
  },
  {
   "no": 1042,
@@ -9391,8 +9391,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We pick 9 more.",
-  "text": "We pick nine more."
+  "display": "There are 6 apples.",
+  "text": "There are six apples."
  },
  {
   "no": 1043,
@@ -9400,8 +9400,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 18 apples.",
-  "text": "There are eighteen apples."
+  "display": "There are 7 apples.",
+  "text": "There are seven apples."
  },
  {
   "no": 1044,
@@ -9409,8 +9409,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 4 birds.",
-  "text": "There are four birds."
+  "display": "We pick 4 more.",
+  "text": "We pick four more."
  },
  {
   "no": 1045,
@@ -9418,8 +9418,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "2 more birds come.",
-  "text": "Two more birds come."
+  "display": "There are 8 apples.",
+  "text": "There are eight apples."
  },
  {
   "no": 1046,
@@ -9427,8 +9427,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 5 birds.",
-  "text": "There are five birds."
+  "display": "There are 9 apples.",
+  "text": "There are nine apples."
  },
  {
   "no": 1047,
@@ -9436,8 +9436,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "3 more birds come.",
-  "text": "Three more birds come."
+  "display": "We pick 5 more.",
+  "text": "We pick five more."
  },
  {
   "no": 1048,
@@ -9445,8 +9445,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 birds.",
-  "text": "There are six birds."
+  "display": "There are 10 apples.",
+  "text": "There are ten apples."
  },
  {
   "no": 1049,
@@ -9454,8 +9454,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 birds.",
-  "text": "There are seven birds."
+  "display": "There are 11 apples.",
+  "text": "There are eleven apples."
  },
  {
   "no": 1050,
@@ -9463,8 +9463,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "4 more birds come.",
-  "text": "Four more birds come."
+  "display": "We pick 6 more.",
+  "text": "We pick six more."
  },
  {
   "no": 1051,
@@ -9472,8 +9472,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 birds.",
-  "text": "There are eight birds."
+  "display": "There are 12 apples.",
+  "text": "There are twelve apples."
  },
  {
   "no": 1052,
@@ -9481,8 +9481,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 birds.",
-  "text": "There are nine birds."
+  "display": "There are 13 apples.",
+  "text": "There are thirteen apples."
  },
  {
   "no": 1053,
@@ -9490,8 +9490,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "5 more birds come.",
-  "text": "Five more birds come."
+  "display": "We pick 7 more.",
+  "text": "We pick seven more."
  },
  {
   "no": 1054,
@@ -9499,8 +9499,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 birds.",
-  "text": "There are ten birds."
+  "display": "There are 14 apples.",
+  "text": "There are fourteen apples."
  },
  {
   "no": 1055,
@@ -9508,8 +9508,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 birds.",
-  "text": "There are eleven birds."
+  "display": "There are 15 apples.",
+  "text": "There are fifteen apples."
  },
  {
   "no": 1056,
@@ -9517,8 +9517,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "6 more birds come.",
-  "text": "Six more birds come."
+  "display": "We pick 8 more.",
+  "text": "We pick eight more."
  },
  {
   "no": 1057,
@@ -9526,8 +9526,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 birds.",
-  "text": "There are twelve birds."
+  "display": "There are 16 apples.",
+  "text": "There are sixteen apples."
  },
  {
   "no": 1058,
@@ -9535,8 +9535,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 birds.",
-  "text": "There are thirteen birds."
+  "display": "There are 17 apples.",
+  "text": "There are seventeen apples."
  },
  {
   "no": 1059,
@@ -9544,8 +9544,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "7 more birds come.",
-  "text": "Seven more birds come."
+  "display": "We pick 9 more.",
+  "text": "We pick nine more."
  },
  {
   "no": 1060,
@@ -9553,8 +9553,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 birds.",
-  "text": "There are fourteen birds."
+  "display": "There are 18 apples.",
+  "text": "There are eighteen apples."
  },
  {
   "no": 1061,
@@ -9562,8 +9562,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 birds.",
-  "text": "There are fifteen birds."
+  "display": "There are 4 birds.",
+  "text": "There are four birds."
  },
  {
   "no": 1062,
@@ -9571,8 +9571,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 more birds come.",
-  "text": "Eight more birds come."
+  "display": "2 more birds come.",
+  "text": "Two more birds come."
  },
  {
   "no": 1063,
@@ -9580,8 +9580,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 birds.",
-  "text": "There are sixteen birds."
+  "display": "There are 5 birds.",
+  "text": "There are five birds."
  },
  {
   "no": 1064,
@@ -9589,8 +9589,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 birds.",
-  "text": "There are seventeen birds."
+  "display": "3 more birds come.",
+  "text": "Three more birds come."
  },
  {
   "no": 1065,
@@ -9598,8 +9598,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 more birds come.",
-  "text": "Nine more birds come."
+  "display": "There are 6 birds.",
+  "text": "There are six birds."
  },
  {
   "no": 1066,
@@ -9607,8 +9607,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 18 birds.",
-  "text": "There are eighteen birds."
+  "display": "There are 7 birds.",
+  "text": "There are seven birds."
  },
  {
   "no": 1067,
@@ -9616,8 +9616,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 daisies and 2 sunflowers are in bloom.",
-  "text": "Nine daisies and two sunflowers are in bloom."
+  "display": "4 more birds come.",
+  "text": "Four more birds come."
  },
  {
   "no": 1068,
@@ -9625,8 +9625,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many flowers are there?",
-  "text": "How many flowers are there?"
+  "display": "There are 8 birds.",
+  "text": "There are eight birds."
  },
  {
   "no": 1069,
@@ -9634,8 +9634,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 daisies and 3 sunflowers are in bloom.",
-  "text": "Eight daisies and three sunflowers are in bloom."
+  "display": "There are 9 birds.",
+  "text": "There are nine birds."
  },
  {
   "no": 1070,
@@ -9643,8 +9643,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "7 daisies and 4 sunflowers are in bloom.",
-  "text": "Seven daisies and four sunflowers are in bloom."
+  "display": "5 more birds come.",
+  "text": "Five more birds come."
  },
  {
   "no": 1071,
@@ -9652,8 +9652,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "6 daisies and 5 sunflowers are in bloom.",
-  "text": "Six daisies and five sunflowers are in bloom."
+  "display": "There are 10 birds.",
+  "text": "There are ten birds."
  },
  {
   "no": 1072,
@@ -9661,8 +9661,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 daisies and 2 sunflowers are in bloom.",
-  "text": "Ten daisies and two sunflowers are in bloom."
+  "display": "There are 11 birds.",
+  "text": "There are eleven birds."
  },
  {
   "no": 1073,
@@ -9670,8 +9670,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 daisies and 3 sunflowers are in bloom.",
-  "text": "Nine daisies and three sunflowers are in bloom."
+  "display": "6 more birds come.",
+  "text": "Six more birds come."
  },
  {
   "no": 1074,
@@ -9679,8 +9679,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 daisies and 4 sunflowers are in bloom.",
-  "text": "Eight daisies and four sunflowers are in bloom."
+  "display": "There are 12 birds.",
+  "text": "There are twelve birds."
  },
  {
   "no": 1075,
@@ -9688,8 +9688,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "7 daisies and 5 sunflowers are in bloom.",
-  "text": "Seven daisies and five sunflowers are in bloom."
+  "display": "There are 13 birds.",
+  "text": "There are thirteen birds."
  },
  {
   "no": 1076,
@@ -9697,8 +9697,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 daisies and 2 sunflowers are in bloom.",
-  "text": "Eleven daisies and two sunflowers are in bloom."
+  "display": "7 more birds come.",
+  "text": "Seven more birds come."
  },
  {
   "no": 1077,
@@ -9706,8 +9706,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 daisies and 3 sunflowers are in bloom.",
-  "text": "Ten daisies and three sunflowers are in bloom."
+  "display": "There are 14 birds.",
+  "text": "There are fourteen birds."
  },
  {
   "no": 1078,
@@ -9715,8 +9715,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 daisies and 4 sunflowers are in bloom.",
-  "text": "Nine daisies and four sunflowers are in bloom."
+  "display": "There are 15 birds.",
+  "text": "There are fifteen birds."
  },
  {
   "no": 1079,
@@ -9724,8 +9724,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 daisies and 5 sunflowers are in bloom.",
-  "text": "Eight daisies and five sunflowers are in bloom."
+  "display": "8 more birds come.",
+  "text": "Eight more birds come."
  },
  {
   "no": 1080,
@@ -9733,8 +9733,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "7 daisies and 6 sunflowers are in bloom.",
-  "text": "Seven daisies and six sunflowers are in bloom."
+  "display": "There are 16 birds.",
+  "text": "There are sixteen birds."
  },
  {
   "no": 1081,
@@ -9742,8 +9742,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "12 daisies and 2 sunflowers are in bloom.",
-  "text": "Twelve daisies and two sunflowers are in bloom."
+  "display": "There are 17 birds.",
+  "text": "There are seventeen birds."
  },
  {
   "no": 1082,
@@ -9751,8 +9751,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 daisies and 3 sunflowers are in bloom.",
-  "text": "Eleven daisies and three sunflowers are in bloom."
+  "display": "9 more birds come.",
+  "text": "Nine more birds come."
  },
  {
   "no": 1083,
@@ -9760,8 +9760,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 daisies and 4 sunflowers are in bloom.",
-  "text": "Ten daisies and four sunflowers are in bloom."
+  "display": "There are 18 birds.",
+  "text": "There are eighteen birds."
  },
  {
   "no": 1084,
@@ -9769,8 +9769,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 daisies and 5 sunflowers are in bloom.",
-  "text": "Nine daisies and five sunflowers are in bloom."
+  "display": "9 daisies and 2 sunflowers are in bloom.",
+  "text": "Nine daisies and two sunflowers are in bloom."
  },
  {
   "no": 1085,
@@ -9778,8 +9778,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 daisies and 6 sunflowers are in bloom.",
-  "text": "Eight daisies and six sunflowers are in bloom."
+  "display": "How many flowers are there?",
+  "text": "How many flowers are there?"
  },
  {
   "no": 1086,
@@ -9787,8 +9787,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "13 daisies and 2 sunflowers are in bloom.",
-  "text": "Thirteen daisies and two sunflowers are in bloom."
+  "display": "8 daisies and 3 sunflowers are in bloom.",
+  "text": "Eight daisies and three sunflowers are in bloom."
  },
  {
   "no": 1087,
@@ -9796,8 +9796,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "12 daisies and 3 sunflowers are in bloom.",
-  "text": "Twelve daisies and three sunflowers are in bloom."
+  "display": "7 daisies and 4 sunflowers are in bloom.",
+  "text": "Seven daisies and four sunflowers are in bloom."
  },
  {
   "no": 1088,
@@ -9805,8 +9805,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 daisies and 4 sunflowers are in bloom.",
-  "text": "Eleven daisies and four sunflowers are in bloom."
+  "display": "6 daisies and 5 sunflowers are in bloom.",
+  "text": "Six daisies and five sunflowers are in bloom."
  },
  {
   "no": 1089,
@@ -9814,8 +9814,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 daisies and 5 sunflowers are in bloom.",
-  "text": "Ten daisies and five sunflowers are in bloom."
+  "display": "10 daisies and 2 sunflowers are in bloom.",
+  "text": "Ten daisies and two sunflowers are in bloom."
  },
  {
   "no": 1090,
@@ -9823,8 +9823,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 daisies and 6 sunflowers are in bloom.",
-  "text": "Nine daisies and six sunflowers are in bloom."
+  "display": "9 daisies and 3 sunflowers are in bloom.",
+  "text": "Nine daisies and three sunflowers are in bloom."
  },
  {
   "no": 1091,
@@ -9832,8 +9832,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 daisies and 7 sunflowers are in bloom.",
-  "text": "Eight daisies and seven sunflowers are in bloom."
+  "display": "8 daisies and 4 sunflowers are in bloom.",
+  "text": "Eight daisies and four sunflowers are in bloom."
  },
  {
   "no": 1092,
@@ -9841,8 +9841,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "14 daisies and 2 sunflowers are in bloom.",
-  "text": "Fourteen daisies and two sunflowers are in bloom."
+  "display": "7 daisies and 5 sunflowers are in bloom.",
+  "text": "Seven daisies and five sunflowers are in bloom."
  },
  {
   "no": 1093,
@@ -9850,8 +9850,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "13 daisies and 3 sunflowers are in bloom.",
-  "text": "Thirteen daisies and three sunflowers are in bloom."
+  "display": "11 daisies and 2 sunflowers are in bloom.",
+  "text": "Eleven daisies and two sunflowers are in bloom."
  },
  {
   "no": 1094,
@@ -9859,8 +9859,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "12 daisies and 4 sunflowers are in bloom.",
-  "text": "Twelve daisies and four sunflowers are in bloom."
+  "display": "10 daisies and 3 sunflowers are in bloom.",
+  "text": "Ten daisies and three sunflowers are in bloom."
  },
  {
   "no": 1095,
@@ -9868,8 +9868,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 daisies and 5 sunflowers are in bloom.",
-  "text": "Eleven daisies and five sunflowers are in bloom."
+  "display": "9 daisies and 4 sunflowers are in bloom.",
+  "text": "Nine daisies and four sunflowers are in bloom."
  },
  {
   "no": 1096,
@@ -9877,8 +9877,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 daisies and 6 sunflowers are in bloom.",
-  "text": "Ten daisies and six sunflowers are in bloom."
+  "display": "8 daisies and 5 sunflowers are in bloom.",
+  "text": "Eight daisies and five sunflowers are in bloom."
  },
  {
   "no": 1097,
@@ -9886,8 +9886,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 daisies and 7 sunflowers are in bloom.",
-  "text": "Nine daisies and seven sunflowers are in bloom."
+  "display": "7 daisies and 6 sunflowers are in bloom.",
+  "text": "Seven daisies and six sunflowers are in bloom."
  },
  {
   "no": 1098,
@@ -9895,8 +9895,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "15 daisies and 2 sunflowers are in bloom.",
-  "text": "Fifteen daisies and two sunflowers are in bloom."
+  "display": "12 daisies and 2 sunflowers are in bloom.",
+  "text": "Twelve daisies and two sunflowers are in bloom."
  },
  {
   "no": 1099,
@@ -9904,8 +9904,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "14 daisies and 3 sunflowers are in bloom.",
-  "text": "Fourteen daisies and three sunflowers are in bloom."
+  "display": "11 daisies and 3 sunflowers are in bloom.",
+  "text": "Eleven daisies and three sunflowers are in bloom."
  },
  {
   "no": 1100,
@@ -9913,8 +9913,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "13 daisies and 4 sunflowers are in bloom.",
-  "text": "Thirteen daisies and four sunflowers are in bloom."
+  "display": "10 daisies and 4 sunflowers are in bloom.",
+  "text": "Ten daisies and four sunflowers are in bloom."
  },
  {
   "no": 1101,
@@ -9922,8 +9922,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "12 daisies and 5 sunflowers are in bloom.",
-  "text": "Twelve daisies and five sunflowers are in bloom."
+  "display": "9 daisies and 5 sunflowers are in bloom.",
+  "text": "Nine daisies and five sunflowers are in bloom."
  },
  {
   "no": 1102,
@@ -9931,8 +9931,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 daisies and 6 sunflowers are in bloom.",
-  "text": "Eleven daisies and six sunflowers are in bloom."
+  "display": "8 daisies and 6 sunflowers are in bloom.",
+  "text": "Eight daisies and six sunflowers are in bloom."
  },
  {
   "no": 1103,
@@ -9940,8 +9940,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 daisies and 7 sunflowers are in bloom.",
-  "text": "Ten daisies and seven sunflowers are in bloom."
+  "display": "13 daisies and 2 sunflowers are in bloom.",
+  "text": "Thirteen daisies and two sunflowers are in bloom."
  },
  {
   "no": 1104,
@@ -9949,8 +9949,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 daisies and 8 sunflowers are in bloom.",
-  "text": "Nine daisies and eight sunflowers are in bloom."
+  "display": "12 daisies and 3 sunflowers are in bloom.",
+  "text": "Twelve daisies and three sunflowers are in bloom."
  },
  {
   "no": 1105,
@@ -9958,8 +9958,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "16 daisies and 2 sunflowers are in bloom.",
-  "text": "Sixteen daisies and two sunflowers are in bloom."
+  "display": "11 daisies and 4 sunflowers are in bloom.",
+  "text": "Eleven daisies and four sunflowers are in bloom."
  },
  {
   "no": 1106,
@@ -9967,8 +9967,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "15 daisies and 3 sunflowers are in bloom.",
-  "text": "Fifteen daisies and three sunflowers are in bloom."
+  "display": "10 daisies and 5 sunflowers are in bloom.",
+  "text": "Ten daisies and five sunflowers are in bloom."
  },
  {
   "no": 1107,
@@ -9976,8 +9976,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "14 daisies and 4 sunflowers are in bloom.",
-  "text": "Fourteen daisies and four sunflowers are in bloom."
+  "display": "9 daisies and 6 sunflowers are in bloom.",
+  "text": "Nine daisies and six sunflowers are in bloom."
  },
  {
   "no": 1108,
@@ -9985,8 +9985,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "13 daisies and 5 sunflowers are in bloom.",
-  "text": "Thirteen daisies and five sunflowers are in bloom."
+  "display": "8 daisies and 7 sunflowers are in bloom.",
+  "text": "Eight daisies and seven sunflowers are in bloom."
  },
  {
   "no": 1109,
@@ -9994,8 +9994,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "12 daisies and 6 sunflowers are in bloom.",
-  "text": "Twelve daisies and six sunflowers are in bloom."
+  "display": "14 daisies and 2 sunflowers are in bloom.",
+  "text": "Fourteen daisies and two sunflowers are in bloom."
  },
  {
   "no": 1110,
@@ -10003,8 +10003,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 daisies and 7 sunflowers are in bloom.",
-  "text": "Eleven daisies and seven sunflowers are in bloom."
+  "display": "13 daisies and 3 sunflowers are in bloom.",
+  "text": "Thirteen daisies and three sunflowers are in bloom."
  },
  {
   "no": 1111,
@@ -10012,8 +10012,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 daisies and 8 sunflowers are in bloom.",
-  "text": "Ten daisies and eight sunflowers are in bloom."
+  "display": "12 daisies and 4 sunflowers are in bloom.",
+  "text": "Twelve daisies and four sunflowers are in bloom."
  },
  {
   "no": 1112,
@@ -10021,8 +10021,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "17 daisies and 2 sunflowers are in bloom.",
-  "text": "Seventeen daisies and two sunflowers are in bloom."
+  "display": "11 daisies and 5 sunflowers are in bloom.",
+  "text": "Eleven daisies and five sunflowers are in bloom."
  },
  {
   "no": 1113,
@@ -10030,8 +10030,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "16 daisies and 3 sunflowers are in bloom.",
-  "text": "Sixteen daisies and three sunflowers are in bloom."
+  "display": "10 daisies and 6 sunflowers are in bloom.",
+  "text": "Ten daisies and six sunflowers are in bloom."
  },
  {
   "no": 1114,
@@ -10039,8 +10039,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "15 daisies and 4 sunflowers are in bloom.",
-  "text": "Fifteen daisies and four sunflowers are in bloom."
+  "display": "9 daisies and 7 sunflowers are in bloom.",
+  "text": "Nine daisies and seven sunflowers are in bloom."
  },
  {
   "no": 1115,
@@ -10048,8 +10048,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "14 daisies and 5 sunflowers are in bloom.",
-  "text": "Fourteen daisies and five sunflowers are in bloom."
+  "display": "15 daisies and 2 sunflowers are in bloom.",
+  "text": "Fifteen daisies and two sunflowers are in bloom."
  },
  {
   "no": 1116,
@@ -10057,8 +10057,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "13 daisies and 6 sunflowers are in bloom.",
-  "text": "Thirteen daisies and six sunflowers are in bloom."
+  "display": "14 daisies and 3 sunflowers are in bloom.",
+  "text": "Fourteen daisies and three sunflowers are in bloom."
  },
  {
   "no": 1117,
@@ -10066,8 +10066,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "12 daisies and 7 sunflowers are in bloom.",
-  "text": "Twelve daisies and seven sunflowers are in bloom."
+  "display": "13 daisies and 4 sunflowers are in bloom.",
+  "text": "Thirteen daisies and four sunflowers are in bloom."
  },
  {
   "no": 1118,
@@ -10075,8 +10075,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 daisies and 8 sunflowers are in bloom.",
-  "text": "Eleven daisies and eight sunflowers are in bloom."
+  "display": "12 daisies and 5 sunflowers are in bloom.",
+  "text": "Twelve daisies and five sunflowers are in bloom."
  },
  {
   "no": 1119,
@@ -10084,8 +10084,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 daisies and 9 sunflowers are in bloom.",
-  "text": "Ten daisies and nine sunflowers are in bloom."
+  "display": "11 daisies and 6 sunflowers are in bloom.",
+  "text": "Eleven daisies and six sunflowers are in bloom."
  },
  {
   "no": 1120,
@@ -10093,8 +10093,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "18 daisies and 2 sunflowers are in bloom.",
-  "text": "Eighteen daisies and two sunflowers are in bloom."
+  "display": "10 daisies and 7 sunflowers are in bloom.",
+  "text": "Ten daisies and seven sunflowers are in bloom."
  },
  {
   "no": 1121,
@@ -10102,8 +10102,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "17 daisies and 3 sunflowers are in bloom.",
-  "text": "Seventeen daisies and three sunflowers are in bloom."
+  "display": "9 daisies and 8 sunflowers are in bloom.",
+  "text": "Nine daisies and eight sunflowers are in bloom."
  },
  {
   "no": 1122,
@@ -10111,8 +10111,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "16 daisies and 4 sunflowers are in bloom.",
-  "text": "Sixteen daisies and four sunflowers are in bloom."
+  "display": "16 daisies and 2 sunflowers are in bloom.",
+  "text": "Sixteen daisies and two sunflowers are in bloom."
  },
  {
   "no": 1123,
@@ -10120,8 +10120,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "15 daisies and 5 sunflowers are in bloom.",
-  "text": "Fifteen daisies and five sunflowers are in bloom."
+  "display": "15 daisies and 3 sunflowers are in bloom.",
+  "text": "Fifteen daisies and three sunflowers are in bloom."
  },
  {
   "no": 1124,
@@ -10129,8 +10129,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "14 daisies and 6 sunflowers are in bloom.",
-  "text": "Fourteen daisies and six sunflowers are in bloom."
+  "display": "14 daisies and 4 sunflowers are in bloom.",
+  "text": "Fourteen daisies and four sunflowers are in bloom."
  },
  {
   "no": 1125,
@@ -10138,8 +10138,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "13 daisies and 7 sunflowers are in bloom.",
-  "text": "Thirteen daisies and seven sunflowers are in bloom."
+  "display": "13 daisies and 5 sunflowers are in bloom.",
+  "text": "Thirteen daisies and five sunflowers are in bloom."
  },
  {
   "no": 1126,
@@ -10147,8 +10147,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "12 daisies and 8 sunflowers are in bloom.",
-  "text": "Twelve daisies and eight sunflowers are in bloom."
+  "display": "12 daisies and 6 sunflowers are in bloom.",
+  "text": "Twelve daisies and six sunflowers are in bloom."
  },
  {
   "no": 1127,
@@ -10156,8 +10156,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 daisies and 9 sunflowers are in bloom.",
-  "text": "Eleven daisies and nine sunflowers are in bloom."
+  "display": "11 daisies and 7 sunflowers are in bloom.",
+  "text": "Eleven daisies and seven sunflowers are in bloom."
  },
  {
   "no": 1128,
@@ -10165,8 +10165,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 apples and 2 pears.",
-  "text": "There are nine apples and two pears."
+  "display": "10 daisies and 8 sunflowers are in bloom.",
+  "text": "Ten daisies and eight sunflowers are in bloom."
  },
  {
   "no": 1129,
@@ -10174,8 +10174,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many fruits are there?",
-  "text": "How many fruits are there?"
+  "display": "17 daisies and 2 sunflowers are in bloom.",
+  "text": "Seventeen daisies and two sunflowers are in bloom."
  },
  {
   "no": 1130,
@@ -10183,8 +10183,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 apples and 3 pears.",
-  "text": "There are eight apples and three pears."
+  "display": "16 daisies and 3 sunflowers are in bloom.",
+  "text": "Sixteen daisies and three sunflowers are in bloom."
  },
  {
   "no": 1131,
@@ -10192,8 +10192,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 apples and 4 pears.",
-  "text": "There are seven apples and four pears."
+  "display": "15 daisies and 4 sunflowers are in bloom.",
+  "text": "Fifteen daisies and four sunflowers are in bloom."
  },
  {
   "no": 1132,
@@ -10201,8 +10201,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 apples and 5 pears.",
-  "text": "There are six apples and five pears."
+  "display": "14 daisies and 5 sunflowers are in bloom.",
+  "text": "Fourteen daisies and five sunflowers are in bloom."
  },
  {
   "no": 1133,
@@ -10210,8 +10210,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 apples and 2 pears.",
-  "text": "There are ten apples and two pears."
+  "display": "13 daisies and 6 sunflowers are in bloom.",
+  "text": "Thirteen daisies and six sunflowers are in bloom."
  },
  {
   "no": 1134,
@@ -10219,8 +10219,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 apples and 3 pears.",
-  "text": "There are nine apples and three pears."
+  "display": "12 daisies and 7 sunflowers are in bloom.",
+  "text": "Twelve daisies and seven sunflowers are in bloom."
  },
  {
   "no": 1135,
@@ -10228,8 +10228,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 apples and 4 pears.",
-  "text": "There are eight apples and four pears."
+  "display": "11 daisies and 8 sunflowers are in bloom.",
+  "text": "Eleven daisies and eight sunflowers are in bloom."
  },
  {
   "no": 1136,
@@ -10237,8 +10237,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 apples and 5 pears.",
-  "text": "There are seven apples and five pears."
+  "display": "10 daisies and 9 sunflowers are in bloom.",
+  "text": "Ten daisies and nine sunflowers are in bloom."
  },
  {
   "no": 1137,
@@ -10246,8 +10246,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 apples and 2 pears.",
-  "text": "There are eleven apples and two pears."
+  "display": "18 daisies and 2 sunflowers are in bloom.",
+  "text": "Eighteen daisies and two sunflowers are in bloom."
  },
  {
   "no": 1138,
@@ -10255,8 +10255,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 apples and 3 pears.",
-  "text": "There are ten apples and three pears."
+  "display": "17 daisies and 3 sunflowers are in bloom.",
+  "text": "Seventeen daisies and three sunflowers are in bloom."
  },
  {
   "no": 1139,
@@ -10264,8 +10264,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 apples and 4 pears.",
-  "text": "There are nine apples and four pears."
+  "display": "16 daisies and 4 sunflowers are in bloom.",
+  "text": "Sixteen daisies and four sunflowers are in bloom."
  },
  {
   "no": 1140,
@@ -10273,8 +10273,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 apples and 5 pears.",
-  "text": "There are eight apples and five pears."
+  "display": "15 daisies and 5 sunflowers are in bloom.",
+  "text": "Fifteen daisies and five sunflowers are in bloom."
  },
  {
   "no": 1141,
@@ -10282,8 +10282,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 apples and 6 pears.",
-  "text": "There are seven apples and six pears."
+  "display": "14 daisies and 6 sunflowers are in bloom.",
+  "text": "Fourteen daisies and six sunflowers are in bloom."
  },
  {
   "no": 1142,
@@ -10291,8 +10291,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 apples and 2 pears.",
-  "text": "There are twelve apples and two pears."
+  "display": "13 daisies and 7 sunflowers are in bloom.",
+  "text": "Thirteen daisies and seven sunflowers are in bloom."
  },
  {
   "no": 1143,
@@ -10300,8 +10300,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 apples and 3 pears.",
-  "text": "There are eleven apples and three pears."
+  "display": "12 daisies and 8 sunflowers are in bloom.",
+  "text": "Twelve daisies and eight sunflowers are in bloom."
  },
  {
   "no": 1144,
@@ -10309,8 +10309,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 apples and 4 pears.",
-  "text": "There are ten apples and four pears."
+  "display": "11 daisies and 9 sunflowers are in bloom.",
+  "text": "Eleven daisies and nine sunflowers are in bloom."
  },
  {
   "no": 1145,
@@ -10318,8 +10318,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 apples and 5 pears.",
-  "text": "There are nine apples and five pears."
+  "display": "There are 9 apples and 2 pears.",
+  "text": "There are nine apples and two pears."
  },
  {
   "no": 1146,
@@ -10327,8 +10327,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 apples and 6 pears.",
-  "text": "There are eight apples and six pears."
+  "display": "How many fruits are there?",
+  "text": "How many fruits are there?"
  },
  {
   "no": 1147,
@@ -10336,8 +10336,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 apples and 2 pears.",
-  "text": "There are thirteen apples and two pears."
+  "display": "There are 8 apples and 3 pears.",
+  "text": "There are eight apples and three pears."
  },
  {
   "no": 1148,
@@ -10345,8 +10345,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 apples and 3 pears.",
-  "text": "There are twelve apples and three pears."
+  "display": "There are 7 apples and 4 pears.",
+  "text": "There are seven apples and four pears."
  },
  {
   "no": 1149,
@@ -10354,8 +10354,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 apples and 4 pears.",
-  "text": "There are eleven apples and four pears."
+  "display": "There are 6 apples and 5 pears.",
+  "text": "There are six apples and five pears."
  },
  {
   "no": 1150,
@@ -10363,8 +10363,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 apples and 5 pears.",
-  "text": "There are ten apples and five pears."
+  "display": "There are 10 apples and 2 pears.",
+  "text": "There are ten apples and two pears."
  },
  {
   "no": 1151,
@@ -10372,8 +10372,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 apples and 6 pears.",
-  "text": "There are nine apples and six pears."
+  "display": "There are 9 apples and 3 pears.",
+  "text": "There are nine apples and three pears."
  },
  {
   "no": 1152,
@@ -10381,8 +10381,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 apples and 7 pears.",
-  "text": "There are eight apples and seven pears."
+  "display": "There are 8 apples and 4 pears.",
+  "text": "There are eight apples and four pears."
  },
  {
   "no": 1153,
@@ -10390,8 +10390,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 apples and 2 pears.",
-  "text": "There are fourteen apples and two pears."
+  "display": "There are 7 apples and 5 pears.",
+  "text": "There are seven apples and five pears."
  },
  {
   "no": 1154,
@@ -10399,8 +10399,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 apples and 3 pears.",
-  "text": "There are thirteen apples and three pears."
+  "display": "There are 11 apples and 2 pears.",
+  "text": "There are eleven apples and two pears."
  },
  {
   "no": 1155,
@@ -10408,8 +10408,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 apples and 4 pears.",
-  "text": "There are twelve apples and four pears."
+  "display": "There are 10 apples and 3 pears.",
+  "text": "There are ten apples and three pears."
  },
  {
   "no": 1156,
@@ -10417,8 +10417,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 apples and 5 pears.",
-  "text": "There are eleven apples and five pears."
+  "display": "There are 9 apples and 4 pears.",
+  "text": "There are nine apples and four pears."
  },
  {
   "no": 1157,
@@ -10426,8 +10426,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 apples and 6 pears.",
-  "text": "There are ten apples and six pears."
+  "display": "There are 8 apples and 5 pears.",
+  "text": "There are eight apples and five pears."
  },
  {
   "no": 1158,
@@ -10435,8 +10435,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 apples and 7 pears.",
-  "text": "There are nine apples and seven pears."
+  "display": "There are 7 apples and 6 pears.",
+  "text": "There are seven apples and six pears."
  },
  {
   "no": 1159,
@@ -10444,8 +10444,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 apples and 2 pears.",
-  "text": "There are fifteen apples and two pears."
+  "display": "There are 12 apples and 2 pears.",
+  "text": "There are twelve apples and two pears."
  },
  {
   "no": 1160,
@@ -10453,8 +10453,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 apples and 3 pears.",
-  "text": "There are fourteen apples and three pears."
+  "display": "There are 11 apples and 3 pears.",
+  "text": "There are eleven apples and three pears."
  },
  {
   "no": 1161,
@@ -10462,8 +10462,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 apples and 4 pears.",
-  "text": "There are thirteen apples and four pears."
+  "display": "There are 10 apples and 4 pears.",
+  "text": "There are ten apples and four pears."
  },
  {
   "no": 1162,
@@ -10471,8 +10471,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 apples and 5 pears.",
-  "text": "There are twelve apples and five pears."
+  "display": "There are 9 apples and 5 pears.",
+  "text": "There are nine apples and five pears."
  },
  {
   "no": 1163,
@@ -10480,8 +10480,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 apples and 6 pears.",
-  "text": "There are eleven apples and six pears."
+  "display": "There are 8 apples and 6 pears.",
+  "text": "There are eight apples and six pears."
  },
  {
   "no": 1164,
@@ -10489,8 +10489,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 apples and 7 pears.",
-  "text": "There are ten apples and seven pears."
+  "display": "There are 13 apples and 2 pears.",
+  "text": "There are thirteen apples and two pears."
  },
  {
   "no": 1165,
@@ -10498,8 +10498,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 apples and 8 pears.",
-  "text": "There are nine apples and eight pears."
+  "display": "There are 12 apples and 3 pears.",
+  "text": "There are twelve apples and three pears."
  },
  {
   "no": 1166,
@@ -10507,8 +10507,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 apples and 2 pears.",
-  "text": "There are sixteen apples and two pears."
+  "display": "There are 11 apples and 4 pears.",
+  "text": "There are eleven apples and four pears."
  },
  {
   "no": 1167,
@@ -10516,8 +10516,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 apples and 3 pears.",
-  "text": "There are fifteen apples and three pears."
+  "display": "There are 10 apples and 5 pears.",
+  "text": "There are ten apples and five pears."
  },
  {
   "no": 1168,
@@ -10525,8 +10525,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 apples and 4 pears.",
-  "text": "There are fourteen apples and four pears."
+  "display": "There are 9 apples and 6 pears.",
+  "text": "There are nine apples and six pears."
  },
  {
   "no": 1169,
@@ -10534,8 +10534,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 apples and 5 pears.",
-  "text": "There are thirteen apples and five pears."
+  "display": "There are 8 apples and 7 pears.",
+  "text": "There are eight apples and seven pears."
  },
  {
   "no": 1170,
@@ -10543,8 +10543,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 apples and 6 pears.",
-  "text": "There are twelve apples and six pears."
+  "display": "There are 14 apples and 2 pears.",
+  "text": "There are fourteen apples and two pears."
  },
  {
   "no": 1171,
@@ -10552,8 +10552,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 apples and 7 pears.",
-  "text": "There are eleven apples and seven pears."
+  "display": "There are 13 apples and 3 pears.",
+  "text": "There are thirteen apples and three pears."
  },
  {
   "no": 1172,
@@ -10561,8 +10561,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 apples and 8 pears.",
-  "text": "There are ten apples and eight pears."
+  "display": "There are 12 apples and 4 pears.",
+  "text": "There are twelve apples and four pears."
  },
  {
   "no": 1173,
@@ -10570,8 +10570,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 apples and 2 pears.",
-  "text": "There are seventeen apples and two pears."
+  "display": "There are 11 apples and 5 pears.",
+  "text": "There are eleven apples and five pears."
  },
  {
   "no": 1174,
@@ -10579,8 +10579,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 apples and 3 pears.",
-  "text": "There are sixteen apples and three pears."
+  "display": "There are 10 apples and 6 pears.",
+  "text": "There are ten apples and six pears."
  },
  {
   "no": 1175,
@@ -10588,8 +10588,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 apples and 4 pears.",
-  "text": "There are fifteen apples and four pears."
+  "display": "There are 9 apples and 7 pears.",
+  "text": "There are nine apples and seven pears."
  },
  {
   "no": 1176,
@@ -10597,8 +10597,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 apples and 5 pears.",
-  "text": "There are fourteen apples and five pears."
+  "display": "There are 15 apples and 2 pears.",
+  "text": "There are fifteen apples and two pears."
  },
  {
   "no": 1177,
@@ -10606,8 +10606,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 apples and 6 pears.",
-  "text": "There are thirteen apples and six pears."
+  "display": "There are 14 apples and 3 pears.",
+  "text": "There are fourteen apples and three pears."
  },
  {
   "no": 1178,
@@ -10615,8 +10615,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 apples and 7 pears.",
-  "text": "There are twelve apples and seven pears."
+  "display": "There are 13 apples and 4 pears.",
+  "text": "There are thirteen apples and four pears."
  },
  {
   "no": 1179,
@@ -10624,8 +10624,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 apples and 8 pears.",
-  "text": "There are eleven apples and eight pears."
+  "display": "There are 12 apples and 5 pears.",
+  "text": "There are twelve apples and five pears."
  },
  {
   "no": 1180,
@@ -10633,8 +10633,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 apples and 9 pears.",
-  "text": "There are ten apples and nine pears."
+  "display": "There are 11 apples and 6 pears.",
+  "text": "There are eleven apples and six pears."
  },
  {
   "no": 1181,
@@ -10642,8 +10642,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 18 apples and 2 pears.",
-  "text": "There are eighteen apples and two pears."
+  "display": "There are 10 apples and 7 pears.",
+  "text": "There are ten apples and seven pears."
  },
  {
   "no": 1182,
@@ -10651,8 +10651,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 apples and 3 pears.",
-  "text": "There are seventeen apples and three pears."
+  "display": "There are 9 apples and 8 pears.",
+  "text": "There are nine apples and eight pears."
  },
  {
   "no": 1183,
@@ -10660,8 +10660,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 apples and 4 pears.",
-  "text": "There are sixteen apples and four pears."
+  "display": "There are 16 apples and 2 pears.",
+  "text": "There are sixteen apples and two pears."
  },
  {
   "no": 1184,
@@ -10669,8 +10669,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 apples and 5 pears.",
-  "text": "There are fifteen apples and five pears."
+  "display": "There are 15 apples and 3 pears.",
+  "text": "There are fifteen apples and three pears."
  },
  {
   "no": 1185,
@@ -10678,8 +10678,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 apples and 6 pears.",
-  "text": "There are fourteen apples and six pears."
+  "display": "There are 14 apples and 4 pears.",
+  "text": "There are fourteen apples and four pears."
  },
  {
   "no": 1186,
@@ -10687,8 +10687,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 apples and 7 pears.",
-  "text": "There are thirteen apples and seven pears."
+  "display": "There are 13 apples and 5 pears.",
+  "text": "There are thirteen apples and five pears."
  },
  {
   "no": 1187,
@@ -10696,8 +10696,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 apples and 8 pears.",
-  "text": "There are twelve apples and eight pears."
+  "display": "There are 12 apples and 6 pears.",
+  "text": "There are twelve apples and six pears."
  },
  {
   "no": 1188,
@@ -10705,8 +10705,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 apples and 9 pears.",
-  "text": "There are eleven apples and nine pears."
+  "display": "There are 11 apples and 7 pears.",
+  "text": "There are eleven apples and seven pears."
  },
  {
   "no": 1189,
@@ -10714,8 +10714,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 5 cookies.",
-  "text": "There are five cookies."
+  "display": "There are 10 apples and 8 pears.",
+  "text": "There are ten apples and eight pears."
  },
  {
   "no": 1190,
@@ -10723,8 +10723,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We eat 2 of them.",
-  "text": "We eat two of them."
+  "display": "There are 17 apples and 2 pears.",
+  "text": "There are seventeen apples and two pears."
  },
  {
   "no": 1191,
@@ -10732,8 +10732,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many are left?",
-  "text": "How many are left?"
+  "display": "There are 16 apples and 3 pears.",
+  "text": "There are sixteen apples and three pears."
  },
  {
   "no": 1192,
@@ -10741,8 +10741,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We eat 3 of them.",
-  "text": "We eat three of them."
+  "display": "There are 15 apples and 4 pears.",
+  "text": "There are fifteen apples and four pears."
  },
  {
   "no": 1193,
@@ -10750,8 +10750,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We eat 4 of them.",
-  "text": "We eat four of them."
+  "display": "There are 14 apples and 5 pears.",
+  "text": "There are fourteen apples and five pears."
  },
  {
   "no": 1194,
@@ -10759,8 +10759,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 cookies.",
-  "text": "There are six cookies."
+  "display": "There are 13 apples and 6 pears.",
+  "text": "There are thirteen apples and six pears."
  },
  {
   "no": 1195,
@@ -10768,8 +10768,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We eat 5 of them.",
-  "text": "We eat five of them."
+  "display": "There are 12 apples and 7 pears.",
+  "text": "There are twelve apples and seven pears."
  },
  {
   "no": 1196,
@@ -10777,8 +10777,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 cookies.",
-  "text": "There are seven cookies."
+  "display": "There are 11 apples and 8 pears.",
+  "text": "There are eleven apples and eight pears."
  },
  {
   "no": 1197,
@@ -10786,8 +10786,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We eat 6 of them.",
-  "text": "We eat six of them."
+  "display": "There are 10 apples and 9 pears.",
+  "text": "There are ten apples and nine pears."
  },
  {
   "no": 1198,
@@ -10795,8 +10795,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 cookies.",
-  "text": "There are eight cookies."
+  "display": "There are 18 apples and 2 pears.",
+  "text": "There are eighteen apples and two pears."
  },
  {
   "no": 1199,
@@ -10804,8 +10804,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We eat 7 of them.",
-  "text": "We eat seven of them."
+  "display": "There are 17 apples and 3 pears.",
+  "text": "There are seventeen apples and three pears."
  },
  {
   "no": 1200,
@@ -10813,8 +10813,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 cookies.",
-  "text": "There are nine cookies."
+  "display": "There are 16 apples and 4 pears.",
+  "text": "There are sixteen apples and four pears."
  },
  {
   "no": 1201,
@@ -10822,8 +10822,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We eat 8 of them.",
-  "text": "We eat eight of them."
+  "display": "There are 15 apples and 5 pears.",
+  "text": "There are fifteen apples and five pears."
  },
  {
   "no": 1202,
@@ -10831,8 +10831,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 cookies.",
-  "text": "There are ten cookies."
+  "display": "There are 14 apples and 6 pears.",
+  "text": "There are fourteen apples and six pears."
  },
  {
   "no": 1203,
@@ -10840,8 +10840,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We eat 9 of them.",
-  "text": "We eat nine of them."
+  "display": "There are 13 apples and 7 pears.",
+  "text": "There are thirteen apples and seven pears."
  },
  {
   "no": 1204,
@@ -10849,8 +10849,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 cookies.",
-  "text": "There are eleven cookies."
+  "display": "There are 12 apples and 8 pears.",
+  "text": "There are twelve apples and eight pears."
  },
  {
   "no": 1205,
@@ -10858,8 +10858,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 cookies.",
-  "text": "There are twelve cookies."
+  "display": "There are 11 apples and 9 pears.",
+  "text": "There are eleven apples and nine pears."
  },
  {
   "no": 1206,
@@ -10867,8 +10867,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 cookies.",
-  "text": "There are thirteen cookies."
+  "display": "There are 5 cookies.",
+  "text": "There are five cookies."
  },
  {
   "no": 1207,
@@ -10876,8 +10876,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 cookies.",
-  "text": "There are fourteen cookies."
+  "display": "We eat 2 of them.",
+  "text": "We eat two of them."
  },
  {
   "no": 1208,
@@ -10885,8 +10885,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 cookies.",
-  "text": "There are fifteen cookies."
+  "display": "How many are left?",
+  "text": "How many are left?"
  },
  {
   "no": 1209,
@@ -10894,8 +10894,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 cookies.",
-  "text": "There are sixteen cookies."
+  "display": "We eat 3 of them.",
+  "text": "We eat three of them."
  },
  {
   "no": 1210,
@@ -10903,8 +10903,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 cookies.",
-  "text": "There are seventeen cookies."
+  "display": "We eat 4 of them.",
+  "text": "We eat four of them."
  },
  {
   "no": 1211,
@@ -10912,8 +10912,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 18 cookies.",
-  "text": "There are eighteen cookies."
+  "display": "There are 6 cookies.",
+  "text": "There are six cookies."
  },
  {
   "no": 1212,
@@ -10921,8 +10921,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 5 ducks.",
-  "text": "There are five ducks."
+  "display": "We eat 5 of them.",
+  "text": "We eat five of them."
  },
  {
   "no": 1213,
@@ -10930,8 +10930,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "2 ducks go home.",
-  "text": "Two ducks go home."
+  "display": "There are 7 cookies.",
+  "text": "There are seven cookies."
  },
  {
   "no": 1214,
@@ -10939,8 +10939,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "3 ducks go home.",
-  "text": "Three ducks go home."
+  "display": "We eat 6 of them.",
+  "text": "We eat six of them."
  },
  {
   "no": 1215,
@@ -10948,8 +10948,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "4 ducks go home.",
-  "text": "Four ducks go home."
+  "display": "There are 8 cookies.",
+  "text": "There are eight cookies."
  },
  {
   "no": 1216,
@@ -10957,8 +10957,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 ducks.",
-  "text": "There are six ducks."
+  "display": "We eat 7 of them.",
+  "text": "We eat seven of them."
  },
  {
   "no": 1217,
@@ -10966,8 +10966,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "5 ducks go home.",
-  "text": "Five ducks go home."
+  "display": "There are 9 cookies.",
+  "text": "There are nine cookies."
  },
  {
   "no": 1218,
@@ -10975,8 +10975,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 ducks.",
-  "text": "There are seven ducks."
+  "display": "We eat 8 of them.",
+  "text": "We eat eight of them."
  },
  {
   "no": 1219,
@@ -10984,8 +10984,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "6 ducks go home.",
-  "text": "Six ducks go home."
+  "display": "There are 10 cookies.",
+  "text": "There are ten cookies."
  },
  {
   "no": 1220,
@@ -10993,8 +10993,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 ducks.",
-  "text": "There are eight ducks."
+  "display": "We eat 9 of them.",
+  "text": "We eat nine of them."
  },
  {
   "no": 1221,
@@ -11002,8 +11002,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "7 ducks go home.",
-  "text": "Seven ducks go home."
+  "display": "There are 11 cookies.",
+  "text": "There are eleven cookies."
  },
  {
   "no": 1222,
@@ -11011,8 +11011,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 ducks.",
-  "text": "There are nine ducks."
+  "display": "There are 12 cookies.",
+  "text": "There are twelve cookies."
  },
  {
   "no": 1223,
@@ -11020,8 +11020,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 ducks go home.",
-  "text": "Eight ducks go home."
+  "display": "There are 13 cookies.",
+  "text": "There are thirteen cookies."
  },
  {
   "no": 1224,
@@ -11029,8 +11029,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 ducks.",
-  "text": "There are ten ducks."
+  "display": "There are 14 cookies.",
+  "text": "There are fourteen cookies."
  },
  {
   "no": 1225,
@@ -11038,8 +11038,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 ducks go home.",
-  "text": "Nine ducks go home."
+  "display": "There are 15 cookies.",
+  "text": "There are fifteen cookies."
  },
  {
   "no": 1226,
@@ -11047,8 +11047,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 ducks.",
-  "text": "There are eleven ducks."
+  "display": "There are 16 cookies.",
+  "text": "There are sixteen cookies."
  },
  {
   "no": 1227,
@@ -11056,8 +11056,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 ducks.",
-  "text": "There are twelve ducks."
+  "display": "There are 17 cookies.",
+  "text": "There are seventeen cookies."
  },
  {
   "no": 1228,
@@ -11065,8 +11065,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 ducks.",
-  "text": "There are thirteen ducks."
+  "display": "There are 18 cookies.",
+  "text": "There are eighteen cookies."
  },
  {
   "no": 1229,
@@ -11074,8 +11074,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 ducks.",
-  "text": "There are fourteen ducks."
+  "display": "There are 5 ducks.",
+  "text": "There are five ducks."
  },
  {
   "no": 1230,
@@ -11083,8 +11083,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 ducks.",
-  "text": "There are fifteen ducks."
+  "display": "2 ducks go home.",
+  "text": "Two ducks go home."
  },
  {
   "no": 1231,
@@ -11092,8 +11092,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 ducks.",
-  "text": "There are sixteen ducks."
+  "display": "3 ducks go home.",
+  "text": "Three ducks go home."
  },
  {
   "no": 1232,
@@ -11101,8 +11101,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 ducks.",
-  "text": "There are seventeen ducks."
+  "display": "4 ducks go home.",
+  "text": "Four ducks go home."
  },
  {
   "no": 1233,
@@ -11110,8 +11110,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 18 ducks.",
-  "text": "There are eighteen ducks."
+  "display": "There are 6 ducks.",
+  "text": "There are six ducks."
  },
  {
   "no": 1234,
@@ -11119,8 +11119,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 7 acorns and Momo has 2.",
-  "text": "Lulu has seven acorns and Momo has two."
+  "display": "5 ducks go home.",
+  "text": "Five ducks go home."
  },
  {
   "no": 1235,
@@ -11128,8 +11128,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many more does Lulu have?",
-  "text": "How many more does Lulu have?"
+  "display": "There are 7 ducks.",
+  "text": "There are seven ducks."
  },
  {
   "no": 1236,
@@ -11137,8 +11137,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 7 acorns and Momo has 3.",
-  "text": "Lulu has seven acorns and Momo has three."
+  "display": "6 ducks go home.",
+  "text": "Six ducks go home."
  },
  {
   "no": 1237,
@@ -11146,8 +11146,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 7 acorns and Momo has 4.",
-  "text": "Lulu has seven acorns and Momo has four."
+  "display": "There are 8 ducks.",
+  "text": "There are eight ducks."
  },
  {
   "no": 1238,
@@ -11155,8 +11155,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 7 acorns and Momo has 5.",
-  "text": "Lulu has seven acorns and Momo has five."
+  "display": "7 ducks go home.",
+  "text": "Seven ducks go home."
  },
  {
   "no": 1239,
@@ -11164,8 +11164,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 7 acorns and Momo has 6.",
-  "text": "Lulu has seven acorns and Momo has six."
+  "display": "There are 9 ducks.",
+  "text": "There are nine ducks."
  },
  {
   "no": 1240,
@@ -11173,8 +11173,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 8 acorns and Momo has 2.",
-  "text": "Lulu has eight acorns and Momo has two."
+  "display": "8 ducks go home.",
+  "text": "Eight ducks go home."
  },
  {
   "no": 1241,
@@ -11182,8 +11182,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 8 acorns and Momo has 3.",
-  "text": "Lulu has eight acorns and Momo has three."
+  "display": "There are 10 ducks.",
+  "text": "There are ten ducks."
  },
  {
   "no": 1242,
@@ -11191,8 +11191,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 8 acorns and Momo has 5.",
-  "text": "Lulu has eight acorns and Momo has five."
+  "display": "9 ducks go home.",
+  "text": "Nine ducks go home."
  },
  {
   "no": 1243,
@@ -11200,8 +11200,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 8 acorns and Momo has 6.",
-  "text": "Lulu has eight acorns and Momo has six."
+  "display": "There are 11 ducks.",
+  "text": "There are eleven ducks."
  },
  {
   "no": 1244,
@@ -11209,8 +11209,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 8 acorns and Momo has 7.",
-  "text": "Lulu has eight acorns and Momo has seven."
+  "display": "There are 12 ducks.",
+  "text": "There are twelve ducks."
  },
  {
   "no": 1245,
@@ -11218,8 +11218,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 9 acorns and Momo has 2.",
-  "text": "Lulu has nine acorns and Momo has two."
+  "display": "There are 13 ducks.",
+  "text": "There are thirteen ducks."
  },
  {
   "no": 1246,
@@ -11227,8 +11227,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 9 acorns and Momo has 3.",
-  "text": "Lulu has nine acorns and Momo has three."
+  "display": "There are 14 ducks.",
+  "text": "There are fourteen ducks."
  },
  {
   "no": 1247,
@@ -11236,8 +11236,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 9 acorns and Momo has 4.",
-  "text": "Lulu has nine acorns and Momo has four."
+  "display": "There are 15 ducks.",
+  "text": "There are fifteen ducks."
  },
  {
   "no": 1248,
@@ -11245,8 +11245,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 9 acorns and Momo has 5.",
-  "text": "Lulu has nine acorns and Momo has five."
+  "display": "There are 16 ducks.",
+  "text": "There are sixteen ducks."
  },
  {
   "no": 1249,
@@ -11254,8 +11254,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 9 acorns and Momo has 6.",
-  "text": "Lulu has nine acorns and Momo has six."
+  "display": "There are 17 ducks.",
+  "text": "There are seventeen ducks."
  },
  {
   "no": 1250,
@@ -11263,8 +11263,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 9 acorns and Momo has 7.",
-  "text": "Lulu has nine acorns and Momo has seven."
+  "display": "There are 18 ducks.",
+  "text": "There are eighteen ducks."
  },
  {
   "no": 1251,
@@ -11272,8 +11272,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 9 acorns and Momo has 8.",
-  "text": "Lulu has nine acorns and Momo has eight."
+  "display": "Lulu has 7 acorns and Momo has 2.",
+  "text": "Lulu has seven acorns and Momo has two."
  },
  {
   "no": 1252,
@@ -11281,8 +11281,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 10 acorns and Momo has 2.",
-  "text": "Lulu has ten acorns and Momo has two."
+  "display": "How many more does Lulu have?",
+  "text": "How many more does Lulu have?"
  },
  {
   "no": 1253,
@@ -11290,8 +11290,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 10 acorns and Momo has 3.",
-  "text": "Lulu has ten acorns and Momo has three."
+  "display": "Lulu has 7 acorns and Momo has 3.",
+  "text": "Lulu has seven acorns and Momo has three."
  },
  {
   "no": 1254,
@@ -11299,8 +11299,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 10 acorns and Momo has 4.",
-  "text": "Lulu has ten acorns and Momo has four."
+  "display": "Lulu has 7 acorns and Momo has 4.",
+  "text": "Lulu has seven acorns and Momo has four."
  },
  {
   "no": 1255,
@@ -11308,8 +11308,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 10 acorns and Momo has 6.",
-  "text": "Lulu has ten acorns and Momo has six."
+  "display": "Lulu has 7 acorns and Momo has 5.",
+  "text": "Lulu has seven acorns and Momo has five."
  },
  {
   "no": 1256,
@@ -11317,8 +11317,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 10 acorns and Momo has 7.",
-  "text": "Lulu has ten acorns and Momo has seven."
+  "display": "Lulu has 7 acorns and Momo has 6.",
+  "text": "Lulu has seven acorns and Momo has six."
  },
  {
   "no": 1257,
@@ -11326,8 +11326,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 10 acorns and Momo has 8.",
-  "text": "Lulu has ten acorns and Momo has eight."
+  "display": "Lulu has 8 acorns and Momo has 2.",
+  "text": "Lulu has eight acorns and Momo has two."
  },
  {
   "no": 1258,
@@ -11335,8 +11335,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu has 10 acorns and Momo has 9.",
-  "text": "Lulu has ten acorns and Momo has nine."
+  "display": "Lulu has 8 acorns and Momo has 3.",
+  "text": "Lulu has eight acorns and Momo has three."
  },
  {
   "no": 1259,
@@ -11344,8 +11344,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 kites and 2 windmills.",
-  "text": "There are seven kites and two windmills."
+  "display": "Lulu has 8 acorns and Momo has 5.",
+  "text": "Lulu has eight acorns and Momo has five."
  },
  {
   "no": 1260,
@@ -11353,8 +11353,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many more kites are there?",
-  "text": "How many more kites are there?"
+  "display": "Lulu has 8 acorns and Momo has 6.",
+  "text": "Lulu has eight acorns and Momo has six."
  },
  {
   "no": 1261,
@@ -11362,8 +11362,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 kites and 3 windmills.",
-  "text": "There are seven kites and three windmills."
+  "display": "Lulu has 8 acorns and Momo has 7.",
+  "text": "Lulu has eight acorns and Momo has seven."
  },
  {
   "no": 1262,
@@ -11371,8 +11371,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 kites and 4 windmills.",
-  "text": "There are seven kites and four windmills."
+  "display": "Lulu has 9 acorns and Momo has 2.",
+  "text": "Lulu has nine acorns and Momo has two."
  },
  {
   "no": 1263,
@@ -11380,8 +11380,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 kites and 5 windmills.",
-  "text": "There are seven kites and five windmills."
+  "display": "Lulu has 9 acorns and Momo has 3.",
+  "text": "Lulu has nine acorns and Momo has three."
  },
  {
   "no": 1264,
@@ -11389,8 +11389,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 kites and 6 windmills.",
-  "text": "There are seven kites and six windmills."
+  "display": "Lulu has 9 acorns and Momo has 4.",
+  "text": "Lulu has nine acorns and Momo has four."
  },
  {
   "no": 1265,
@@ -11398,8 +11398,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 kites and 2 windmills.",
-  "text": "There are eight kites and two windmills."
+  "display": "Lulu has 9 acorns and Momo has 5.",
+  "text": "Lulu has nine acorns and Momo has five."
  },
  {
   "no": 1266,
@@ -11407,8 +11407,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 kites and 3 windmills.",
-  "text": "There are eight kites and three windmills."
+  "display": "Lulu has 9 acorns and Momo has 6.",
+  "text": "Lulu has nine acorns and Momo has six."
  },
  {
   "no": 1267,
@@ -11416,8 +11416,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 kites and 5 windmills.",
-  "text": "There are eight kites and five windmills."
+  "display": "Lulu has 9 acorns and Momo has 7.",
+  "text": "Lulu has nine acorns and Momo has seven."
  },
  {
   "no": 1268,
@@ -11425,8 +11425,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 kites and 6 windmills.",
-  "text": "There are eight kites and six windmills."
+  "display": "Lulu has 9 acorns and Momo has 8.",
+  "text": "Lulu has nine acorns and Momo has eight."
  },
  {
   "no": 1269,
@@ -11434,8 +11434,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 kites and 7 windmills.",
-  "text": "There are eight kites and seven windmills."
+  "display": "Lulu has 10 acorns and Momo has 2.",
+  "text": "Lulu has ten acorns and Momo has two."
  },
  {
   "no": 1270,
@@ -11443,8 +11443,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 kites and 2 windmills.",
-  "text": "There are nine kites and two windmills."
+  "display": "Lulu has 10 acorns and Momo has 3.",
+  "text": "Lulu has ten acorns and Momo has three."
  },
  {
   "no": 1271,
@@ -11452,8 +11452,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 kites and 3 windmills.",
-  "text": "There are nine kites and three windmills."
+  "display": "Lulu has 10 acorns and Momo has 4.",
+  "text": "Lulu has ten acorns and Momo has four."
  },
  {
   "no": 1272,
@@ -11461,8 +11461,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 kites and 4 windmills.",
-  "text": "There are nine kites and four windmills."
+  "display": "Lulu has 10 acorns and Momo has 6.",
+  "text": "Lulu has ten acorns and Momo has six."
  },
  {
   "no": 1273,
@@ -11470,8 +11470,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 kites and 5 windmills.",
-  "text": "There are nine kites and five windmills."
+  "display": "Lulu has 10 acorns and Momo has 7.",
+  "text": "Lulu has ten acorns and Momo has seven."
  },
  {
   "no": 1274,
@@ -11479,8 +11479,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 kites and 6 windmills.",
-  "text": "There are nine kites and six windmills."
+  "display": "Lulu has 10 acorns and Momo has 8.",
+  "text": "Lulu has ten acorns and Momo has eight."
  },
  {
   "no": 1275,
@@ -11488,8 +11488,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 kites and 7 windmills.",
-  "text": "There are nine kites and seven windmills."
+  "display": "Lulu has 10 acorns and Momo has 9.",
+  "text": "Lulu has ten acorns and Momo has nine."
  },
  {
   "no": 1276,
@@ -11497,8 +11497,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 kites and 8 windmills.",
-  "text": "There are nine kites and eight windmills."
+  "display": "There are 7 kites and 2 windmills.",
+  "text": "There are seven kites and two windmills."
  },
  {
   "no": 1277,
@@ -11506,8 +11506,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 kites and 2 windmills.",
-  "text": "There are ten kites and two windmills."
+  "display": "How many more kites are there?",
+  "text": "How many more kites are there?"
  },
  {
   "no": 1278,
@@ -11515,8 +11515,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 kites and 3 windmills.",
-  "text": "There are ten kites and three windmills."
+  "display": "There are 7 kites and 3 windmills.",
+  "text": "There are seven kites and three windmills."
  },
  {
   "no": 1279,
@@ -11524,8 +11524,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 kites and 4 windmills.",
-  "text": "There are ten kites and four windmills."
+  "display": "There are 7 kites and 4 windmills.",
+  "text": "There are seven kites and four windmills."
  },
  {
   "no": 1280,
@@ -11533,8 +11533,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 kites and 6 windmills.",
-  "text": "There are ten kites and six windmills."
+  "display": "There are 7 kites and 5 windmills.",
+  "text": "There are seven kites and five windmills."
  },
  {
   "no": 1281,
@@ -11542,8 +11542,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 kites and 7 windmills.",
-  "text": "There are ten kites and seven windmills."
+  "display": "There are 7 kites and 6 windmills.",
+  "text": "There are seven kites and six windmills."
  },
  {
   "no": 1282,
@@ -11551,8 +11551,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 kites and 8 windmills.",
-  "text": "There are ten kites and eight windmills."
+  "display": "There are 8 kites and 2 windmills.",
+  "text": "There are eight kites and two windmills."
  },
  {
   "no": 1283,
@@ -11560,8 +11560,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 kites and 9 windmills.",
-  "text": "There are ten kites and nine windmills."
+  "display": "There are 8 kites and 3 windmills.",
+  "text": "There are eight kites and three windmills."
  },
  {
   "no": 1284,
@@ -11569,8 +11569,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 2 shells.",
-  "text": "There are two shells."
+  "display": "There are 8 kites and 5 windmills.",
+  "text": "There are eight kites and five windmills."
  },
  {
   "no": 1285,
@@ -11578,8 +11578,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 9.",
-  "text": "We find some more, and now there are nine."
+  "display": "There are 8 kites and 6 windmills.",
+  "text": "There are eight kites and six windmills."
  },
  {
   "no": 1286,
@@ -11587,8 +11587,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many did we find?",
-  "text": "How many did we find?"
+  "display": "There are 8 kites and 7 windmills.",
+  "text": "There are eight kites and seven windmills."
  },
  {
   "no": 1287,
@@ -11596,8 +11596,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 3 shells.",
-  "text": "There are three shells."
+  "display": "There are 9 kites and 2 windmills.",
+  "text": "There are nine kites and two windmills."
  },
  {
   "no": 1288,
@@ -11605,8 +11605,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 4 shells.",
-  "text": "There are four shells."
+  "display": "There are 9 kites and 3 windmills.",
+  "text": "There are nine kites and three windmills."
  },
  {
   "no": 1289,
@@ -11614,8 +11614,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 5 shells.",
-  "text": "There are five shells."
+  "display": "There are 9 kites and 4 windmills.",
+  "text": "There are nine kites and four windmills."
  },
  {
   "no": 1290,
@@ -11623,8 +11623,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 shells.",
-  "text": "There are six shells."
+  "display": "There are 9 kites and 5 windmills.",
+  "text": "There are nine kites and five windmills."
  },
  {
   "no": 1291,
@@ -11632,8 +11632,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 shells.",
-  "text": "There are seven shells."
+  "display": "There are 9 kites and 6 windmills.",
+  "text": "There are nine kites and six windmills."
  },
  {
   "no": 1292,
@@ -11641,8 +11641,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 shells.",
-  "text": "There are eight shells."
+  "display": "There are 9 kites and 7 windmills.",
+  "text": "There are nine kites and seven windmills."
  },
  {
   "no": 1293,
@@ -11650,8 +11650,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 10.",
-  "text": "We find some more, and now there are ten."
+  "display": "There are 9 kites and 8 windmills.",
+  "text": "There are nine kites and eight windmills."
  },
  {
   "no": 1294,
@@ -11659,8 +11659,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 shells.",
-  "text": "There are nine shells."
+  "display": "There are 10 kites and 2 windmills.",
+  "text": "There are ten kites and two windmills."
  },
  {
   "no": 1295,
@@ -11668,8 +11668,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 11.",
-  "text": "We find some more, and now there are eleven."
+  "display": "There are 10 kites and 3 windmills.",
+  "text": "There are ten kites and three windmills."
  },
  {
   "no": 1296,
@@ -11677,8 +11677,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 12.",
-  "text": "We find some more, and now there are twelve."
+  "display": "There are 10 kites and 4 windmills.",
+  "text": "There are ten kites and four windmills."
  },
  {
   "no": 1297,
@@ -11686,8 +11686,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 13.",
-  "text": "We find some more, and now there are thirteen."
+  "display": "There are 10 kites and 6 windmills.",
+  "text": "There are ten kites and six windmills."
  },
  {
   "no": 1298,
@@ -11695,8 +11695,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 14.",
-  "text": "We find some more, and now there are fourteen."
+  "display": "There are 10 kites and 7 windmills.",
+  "text": "There are ten kites and seven windmills."
  },
  {
   "no": 1299,
@@ -11704,8 +11704,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 15.",
-  "text": "We find some more, and now there are fifteen."
+  "display": "There are 10 kites and 8 windmills.",
+  "text": "There are ten kites and eight windmills."
  },
  {
   "no": 1300,
@@ -11713,8 +11713,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 16.",
-  "text": "We find some more, and now there are sixteen."
+  "display": "There are 10 kites and 9 windmills.",
+  "text": "There are ten kites and nine windmills."
  },
  {
   "no": 1301,
@@ -11722,8 +11722,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 17.",
-  "text": "We find some more, and now there are seventeen."
+  "display": "There are 2 shells.",
+  "text": "There are two shells."
  },
  {
   "no": 1302,
@@ -11731,8 +11731,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We find some more, and now there are 18.",
-  "text": "We find some more, and now there are eighteen."
+  "display": "We find some more, and now there are 9.",
+  "text": "We find some more, and now there are nine."
  },
  {
   "no": 1303,
@@ -11740,8 +11740,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 2 mushrooms.",
-  "text": "There are two mushrooms."
+  "display": "How many did we find?",
+  "text": "How many did we find?"
  },
  {
   "no": 1304,
@@ -11749,8 +11749,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 9.",
-  "text": "More grow, and now there are nine."
+  "display": "There are 3 shells.",
+  "text": "There are three shells."
  },
  {
   "no": 1305,
@@ -11758,8 +11758,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many more grew?",
-  "text": "How many more grew?"
+  "display": "There are 4 shells.",
+  "text": "There are four shells."
  },
  {
   "no": 1306,
@@ -11767,8 +11767,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 3 mushrooms.",
-  "text": "There are three mushrooms."
+  "display": "There are 5 shells.",
+  "text": "There are five shells."
  },
  {
   "no": 1307,
@@ -11776,8 +11776,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 4 mushrooms.",
-  "text": "There are four mushrooms."
+  "display": "There are 6 shells.",
+  "text": "There are six shells."
  },
  {
   "no": 1308,
@@ -11785,8 +11785,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 5 mushrooms.",
-  "text": "There are five mushrooms."
+  "display": "There are 7 shells.",
+  "text": "There are seven shells."
  },
  {
   "no": 1309,
@@ -11794,8 +11794,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 mushrooms.",
-  "text": "There are six mushrooms."
+  "display": "There are 8 shells.",
+  "text": "There are eight shells."
  },
  {
   "no": 1310,
@@ -11803,8 +11803,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 mushrooms.",
-  "text": "There are seven mushrooms."
+  "display": "We find some more, and now there are 10.",
+  "text": "We find some more, and now there are ten."
  },
  {
   "no": 1311,
@@ -11812,8 +11812,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 mushrooms.",
-  "text": "There are eight mushrooms."
+  "display": "There are 9 shells.",
+  "text": "There are nine shells."
  },
  {
   "no": 1312,
@@ -11821,8 +11821,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 10.",
-  "text": "More grow, and now there are ten."
+  "display": "We find some more, and now there are 11.",
+  "text": "We find some more, and now there are eleven."
  },
  {
   "no": 1313,
@@ -11830,8 +11830,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 mushrooms.",
-  "text": "There are nine mushrooms."
+  "display": "We find some more, and now there are 12.",
+  "text": "We find some more, and now there are twelve."
  },
  {
   "no": 1314,
@@ -11839,8 +11839,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 11.",
-  "text": "More grow, and now there are eleven."
+  "display": "We find some more, and now there are 13.",
+  "text": "We find some more, and now there are thirteen."
  },
  {
   "no": 1315,
@@ -11848,8 +11848,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 12.",
-  "text": "More grow, and now there are twelve."
+  "display": "We find some more, and now there are 14.",
+  "text": "We find some more, and now there are fourteen."
  },
  {
   "no": 1316,
@@ -11857,8 +11857,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 13.",
-  "text": "More grow, and now there are thirteen."
+  "display": "We find some more, and now there are 15.",
+  "text": "We find some more, and now there are fifteen."
  },
  {
   "no": 1317,
@@ -11866,8 +11866,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 14.",
-  "text": "More grow, and now there are fourteen."
+  "display": "We find some more, and now there are 16.",
+  "text": "We find some more, and now there are sixteen."
  },
  {
   "no": 1318,
@@ -11875,8 +11875,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 15.",
-  "text": "More grow, and now there are fifteen."
+  "display": "We find some more, and now there are 17.",
+  "text": "We find some more, and now there are seventeen."
  },
  {
   "no": 1319,
@@ -11884,8 +11884,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 16.",
-  "text": "More grow, and now there are sixteen."
+  "display": "We find some more, and now there are 18.",
+  "text": "We find some more, and now there are eighteen."
  },
  {
   "no": 1320,
@@ -11893,8 +11893,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 17.",
-  "text": "More grow, and now there are seventeen."
+  "display": "There are 2 mushrooms.",
+  "text": "There are two mushrooms."
  },
  {
   "no": 1321,
@@ -11902,8 +11902,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "More grow, and now there are 18.",
-  "text": "More grow, and now there are eighteen."
+  "display": "More grow, and now there are 9.",
+  "text": "More grow, and now there are nine."
  },
  {
   "no": 1322,
@@ -11911,8 +11911,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 4 stars.",
-  "text": "There are four stars."
+  "display": "How many more grew?",
+  "text": "How many more grew?"
  },
  {
   "no": 1323,
@@ -11920,8 +11920,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Then 2 more come out.",
-  "text": "Then two more come out."
+  "display": "There are 3 mushrooms.",
+  "text": "There are three mushrooms."
  },
  {
   "no": 1324,
@@ -11929,8 +11929,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many stars are there now?",
-  "text": "How many stars are there now?"
+  "display": "There are 4 mushrooms.",
+  "text": "There are four mushrooms."
  },
  {
   "no": 1325,
@@ -11938,8 +11938,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 5 stars.",
-  "text": "There are five stars."
+  "display": "There are 5 mushrooms.",
+  "text": "There are five mushrooms."
  },
  {
   "no": 1326,
@@ -11947,8 +11947,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Then 3 more come out.",
-  "text": "Then three more come out."
+  "display": "There are 6 mushrooms.",
+  "text": "There are six mushrooms."
  },
  {
   "no": 1327,
@@ -11956,8 +11956,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 stars.",
-  "text": "There are six stars."
+  "display": "There are 7 mushrooms.",
+  "text": "There are seven mushrooms."
  },
  {
   "no": 1328,
@@ -11965,8 +11965,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 stars.",
-  "text": "There are seven stars."
+  "display": "There are 8 mushrooms.",
+  "text": "There are eight mushrooms."
  },
  {
   "no": 1329,
@@ -11974,8 +11974,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Then 4 more come out.",
-  "text": "Then four more come out."
+  "display": "More grow, and now there are 10.",
+  "text": "More grow, and now there are ten."
  },
  {
   "no": 1330,
@@ -11983,8 +11983,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 stars.",
-  "text": "There are eight stars."
+  "display": "There are 9 mushrooms.",
+  "text": "There are nine mushrooms."
  },
  {
   "no": 1331,
@@ -11992,8 +11992,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 stars.",
-  "text": "There are nine stars."
+  "display": "More grow, and now there are 11.",
+  "text": "More grow, and now there are eleven."
  },
  {
   "no": 1332,
@@ -12001,8 +12001,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Then 5 more come out.",
-  "text": "Then five more come out."
+  "display": "More grow, and now there are 12.",
+  "text": "More grow, and now there are twelve."
  },
  {
   "no": 1333,
@@ -12010,8 +12010,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 stars.",
-  "text": "There are ten stars."
+  "display": "More grow, and now there are 13.",
+  "text": "More grow, and now there are thirteen."
  },
  {
   "no": 1334,
@@ -12019,8 +12019,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 stars.",
-  "text": "There are eleven stars."
+  "display": "More grow, and now there are 14.",
+  "text": "More grow, and now there are fourteen."
  },
  {
   "no": 1335,
@@ -12028,8 +12028,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Then 6 more come out.",
-  "text": "Then six more come out."
+  "display": "More grow, and now there are 15.",
+  "text": "More grow, and now there are fifteen."
  },
  {
   "no": 1336,
@@ -12037,8 +12037,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 stars.",
-  "text": "There are twelve stars."
+  "display": "More grow, and now there are 16.",
+  "text": "More grow, and now there are sixteen."
  },
  {
   "no": 1337,
@@ -12046,8 +12046,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 stars.",
-  "text": "There are thirteen stars."
+  "display": "More grow, and now there are 17.",
+  "text": "More grow, and now there are seventeen."
  },
  {
   "no": 1338,
@@ -12055,8 +12055,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Then 7 more come out.",
-  "text": "Then seven more come out."
+  "display": "More grow, and now there are 18.",
+  "text": "More grow, and now there are eighteen."
  },
  {
   "no": 1339,
@@ -12064,8 +12064,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 stars.",
-  "text": "There are fourteen stars."
+  "display": "There are 4 stars.",
+  "text": "There are four stars."
  },
  {
   "no": 1340,
@@ -12073,8 +12073,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 stars.",
-  "text": "There are fifteen stars."
+  "display": "Then 2 more come out.",
+  "text": "Then two more come out."
  },
  {
   "no": 1341,
@@ -12082,8 +12082,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Then 8 more come out.",
-  "text": "Then eight more come out."
+  "display": "How many stars are there now?",
+  "text": "How many stars are there now?"
  },
  {
   "no": 1342,
@@ -12091,8 +12091,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 stars.",
-  "text": "There are sixteen stars."
+  "display": "There are 5 stars.",
+  "text": "There are five stars."
  },
  {
   "no": 1343,
@@ -12100,8 +12100,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 stars.",
-  "text": "There are seventeen stars."
+  "display": "Then 3 more come out.",
+  "text": "Then three more come out."
  },
  {
   "no": 1344,
@@ -12109,8 +12109,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Then 9 more come out.",
-  "text": "Then nine more come out."
+  "display": "There are 6 stars.",
+  "text": "There are six stars."
  },
  {
   "no": 1345,
@@ -12118,8 +12118,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 18 stars.",
-  "text": "There are eighteen stars."
+  "display": "There are 7 stars.",
+  "text": "There are seven stars."
  },
  {
   "no": 1346,
@@ -12127,8 +12127,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 4 blueberries.",
-  "text": "The basket has four blueberries."
+  "display": "Then 4 more come out.",
+  "text": "Then four more come out."
  },
  {
   "no": 1347,
@@ -12136,8 +12136,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "2 more go in.",
-  "text": "Two more go in."
+  "display": "There are 8 stars.",
+  "text": "There are eight stars."
  },
  {
   "no": 1348,
@@ -12145,8 +12145,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many are in it now?",
-  "text": "How many are in it now?"
+  "display": "There are 9 stars.",
+  "text": "There are nine stars."
  },
  {
   "no": 1349,
@@ -12154,8 +12154,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 5 blueberries.",
-  "text": "The basket has five blueberries."
+  "display": "Then 5 more come out.",
+  "text": "Then five more come out."
  },
  {
   "no": 1350,
@@ -12163,8 +12163,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "3 more go in.",
-  "text": "Three more go in."
+  "display": "There are 10 stars.",
+  "text": "There are ten stars."
  },
  {
   "no": 1351,
@@ -12172,8 +12172,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 6 blueberries.",
-  "text": "The basket has six blueberries."
+  "display": "There are 11 stars.",
+  "text": "There are eleven stars."
  },
  {
   "no": 1352,
@@ -12181,8 +12181,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 7 blueberries.",
-  "text": "The basket has seven blueberries."
+  "display": "Then 6 more come out.",
+  "text": "Then six more come out."
  },
  {
   "no": 1353,
@@ -12190,8 +12190,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "4 more go in.",
-  "text": "Four more go in."
+  "display": "There are 12 stars.",
+  "text": "There are twelve stars."
  },
  {
   "no": 1354,
@@ -12199,8 +12199,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 8 blueberries.",
-  "text": "The basket has eight blueberries."
+  "display": "There are 13 stars.",
+  "text": "There are thirteen stars."
  },
  {
   "no": 1355,
@@ -12208,8 +12208,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 9 blueberries.",
-  "text": "The basket has nine blueberries."
+  "display": "Then 7 more come out.",
+  "text": "Then seven more come out."
  },
  {
   "no": 1356,
@@ -12217,8 +12217,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "5 more go in.",
-  "text": "Five more go in."
+  "display": "There are 14 stars.",
+  "text": "There are fourteen stars."
  },
  {
   "no": 1357,
@@ -12226,8 +12226,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 10 blueberries.",
-  "text": "The basket has ten blueberries."
+  "display": "There are 15 stars.",
+  "text": "There are fifteen stars."
  },
  {
   "no": 1358,
@@ -12235,8 +12235,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 11 blueberries.",
-  "text": "The basket has eleven blueberries."
+  "display": "Then 8 more come out.",
+  "text": "Then eight more come out."
  },
  {
   "no": 1359,
@@ -12244,8 +12244,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "6 more go in.",
-  "text": "Six more go in."
+  "display": "There are 16 stars.",
+  "text": "There are sixteen stars."
  },
  {
   "no": 1360,
@@ -12253,8 +12253,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 12 blueberries.",
-  "text": "The basket has twelve blueberries."
+  "display": "There are 17 stars.",
+  "text": "There are seventeen stars."
  },
  {
   "no": 1361,
@@ -12262,8 +12262,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 13 blueberries.",
-  "text": "The basket has thirteen blueberries."
+  "display": "Then 9 more come out.",
+  "text": "Then nine more come out."
  },
  {
   "no": 1362,
@@ -12271,8 +12271,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "7 more go in.",
-  "text": "Seven more go in."
+  "display": "There are 18 stars.",
+  "text": "There are eighteen stars."
  },
  {
   "no": 1363,
@@ -12280,8 +12280,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 14 blueberries.",
-  "text": "The basket has fourteen blueberries."
+  "display": "The basket has 4 blueberries.",
+  "text": "The basket has four blueberries."
  },
  {
   "no": 1364,
@@ -12289,8 +12289,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 15 blueberries.",
-  "text": "The basket has fifteen blueberries."
+  "display": "2 more go in.",
+  "text": "Two more go in."
  },
  {
   "no": 1365,
@@ -12298,8 +12298,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 more go in.",
-  "text": "Eight more go in."
+  "display": "How many are in it now?",
+  "text": "How many are in it now?"
  },
  {
   "no": 1366,
@@ -12307,8 +12307,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 16 blueberries.",
-  "text": "The basket has sixteen blueberries."
+  "display": "The basket has 5 blueberries.",
+  "text": "The basket has five blueberries."
  },
  {
   "no": 1367,
@@ -12316,8 +12316,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 17 blueberries.",
-  "text": "The basket has seventeen blueberries."
+  "display": "3 more go in.",
+  "text": "Three more go in."
  },
  {
   "no": 1368,
@@ -12325,8 +12325,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 more go in.",
-  "text": "Nine more go in."
+  "display": "The basket has 6 blueberries.",
+  "text": "The basket has six blueberries."
  },
  {
   "no": 1369,
@@ -12334,8 +12334,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The basket has 18 blueberries.",
-  "text": "The basket has eighteen blueberries."
+  "display": "The basket has 7 blueberries.",
+  "text": "The basket has seven blueberries."
  },
  {
   "no": 1370,
@@ -12343,8 +12343,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 frogs and 2 fish in the pond.",
-  "text": "There are nine frogs and two fish in the pond."
+  "display": "4 more go in.",
+  "text": "Four more go in."
  },
  {
   "no": 1371,
@@ -12352,8 +12352,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many animals is that?",
-  "text": "How many animals is that?"
+  "display": "The basket has 8 blueberries.",
+  "text": "The basket has eight blueberries."
  },
  {
   "no": 1372,
@@ -12361,8 +12361,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 frogs and 3 fish in the pond.",
-  "text": "There are eight frogs and three fish in the pond."
+  "display": "The basket has 9 blueberries.",
+  "text": "The basket has nine blueberries."
  },
  {
   "no": 1373,
@@ -12370,8 +12370,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 frogs and 4 fish in the pond.",
-  "text": "There are seven frogs and four fish in the pond."
+  "display": "5 more go in.",
+  "text": "Five more go in."
  },
  {
   "no": 1374,
@@ -12379,8 +12379,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 frogs and 5 fish in the pond.",
-  "text": "There are six frogs and five fish in the pond."
+  "display": "The basket has 10 blueberries.",
+  "text": "The basket has ten blueberries."
  },
  {
   "no": 1375,
@@ -12388,8 +12388,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 frogs and 2 fish in the pond.",
-  "text": "There are ten frogs and two fish in the pond."
+  "display": "The basket has 11 blueberries.",
+  "text": "The basket has eleven blueberries."
  },
  {
   "no": 1376,
@@ -12397,8 +12397,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 frogs and 3 fish in the pond.",
-  "text": "There are nine frogs and three fish in the pond."
+  "display": "6 more go in.",
+  "text": "Six more go in."
  },
  {
   "no": 1377,
@@ -12406,8 +12406,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 frogs and 4 fish in the pond.",
-  "text": "There are eight frogs and four fish in the pond."
+  "display": "The basket has 12 blueberries.",
+  "text": "The basket has twelve blueberries."
  },
  {
   "no": 1378,
@@ -12415,8 +12415,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 frogs and 5 fish in the pond.",
-  "text": "There are seven frogs and five fish in the pond."
+  "display": "The basket has 13 blueberries.",
+  "text": "The basket has thirteen blueberries."
  },
  {
   "no": 1379,
@@ -12424,8 +12424,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 frogs and 2 fish in the pond.",
-  "text": "There are eleven frogs and two fish in the pond."
+  "display": "7 more go in.",
+  "text": "Seven more go in."
  },
  {
   "no": 1380,
@@ -12433,8 +12433,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 frogs and 3 fish in the pond.",
-  "text": "There are ten frogs and three fish in the pond."
+  "display": "The basket has 14 blueberries.",
+  "text": "The basket has fourteen blueberries."
  },
  {
   "no": 1381,
@@ -12442,8 +12442,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 frogs and 4 fish in the pond.",
-  "text": "There are nine frogs and four fish in the pond."
+  "display": "The basket has 15 blueberries.",
+  "text": "The basket has fifteen blueberries."
  },
  {
   "no": 1382,
@@ -12451,8 +12451,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 frogs and 5 fish in the pond.",
-  "text": "There are eight frogs and five fish in the pond."
+  "display": "8 more go in.",
+  "text": "Eight more go in."
  },
  {
   "no": 1383,
@@ -12460,8 +12460,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 frogs and 6 fish in the pond.",
-  "text": "There are seven frogs and six fish in the pond."
+  "display": "The basket has 16 blueberries.",
+  "text": "The basket has sixteen blueberries."
  },
  {
   "no": 1384,
@@ -12469,8 +12469,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 frogs and 2 fish in the pond.",
-  "text": "There are twelve frogs and two fish in the pond."
+  "display": "The basket has 17 blueberries.",
+  "text": "The basket has seventeen blueberries."
  },
  {
   "no": 1385,
@@ -12478,8 +12478,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 frogs and 3 fish in the pond.",
-  "text": "There are eleven frogs and three fish in the pond."
+  "display": "9 more go in.",
+  "text": "Nine more go in."
  },
  {
   "no": 1386,
@@ -12487,8 +12487,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 frogs and 4 fish in the pond.",
-  "text": "There are ten frogs and four fish in the pond."
+  "display": "The basket has 18 blueberries.",
+  "text": "The basket has eighteen blueberries."
  },
  {
   "no": 1387,
@@ -12496,8 +12496,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 frogs and 5 fish in the pond.",
-  "text": "There are nine frogs and five fish in the pond."
+  "display": "There are 9 frogs and 2 fish in the pond.",
+  "text": "There are nine frogs and two fish in the pond."
  },
  {
   "no": 1388,
@@ -12505,8 +12505,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 frogs and 6 fish in the pond.",
-  "text": "There are eight frogs and six fish in the pond."
+  "display": "How many animals is that?",
+  "text": "How many animals is that?"
  },
  {
   "no": 1389,
@@ -12514,8 +12514,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 frogs and 2 fish in the pond.",
-  "text": "There are thirteen frogs and two fish in the pond."
+  "display": "There are 8 frogs and 3 fish in the pond.",
+  "text": "There are eight frogs and three fish in the pond."
  },
  {
   "no": 1390,
@@ -12523,8 +12523,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 frogs and 3 fish in the pond.",
-  "text": "There are twelve frogs and three fish in the pond."
+  "display": "There are 7 frogs and 4 fish in the pond.",
+  "text": "There are seven frogs and four fish in the pond."
  },
  {
   "no": 1391,
@@ -12532,8 +12532,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 frogs and 4 fish in the pond.",
-  "text": "There are eleven frogs and four fish in the pond."
+  "display": "There are 6 frogs and 5 fish in the pond.",
+  "text": "There are six frogs and five fish in the pond."
  },
  {
   "no": 1392,
@@ -12541,8 +12541,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 frogs and 5 fish in the pond.",
-  "text": "There are ten frogs and five fish in the pond."
+  "display": "There are 10 frogs and 2 fish in the pond.",
+  "text": "There are ten frogs and two fish in the pond."
  },
  {
   "no": 1393,
@@ -12550,8 +12550,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 frogs and 6 fish in the pond.",
-  "text": "There are nine frogs and six fish in the pond."
+  "display": "There are 9 frogs and 3 fish in the pond.",
+  "text": "There are nine frogs and three fish in the pond."
  },
  {
   "no": 1394,
@@ -12559,8 +12559,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 frogs and 7 fish in the pond.",
-  "text": "There are eight frogs and seven fish in the pond."
+  "display": "There are 8 frogs and 4 fish in the pond.",
+  "text": "There are eight frogs and four fish in the pond."
  },
  {
   "no": 1395,
@@ -12568,8 +12568,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 frogs and 2 fish in the pond.",
-  "text": "There are fourteen frogs and two fish in the pond."
+  "display": "There are 7 frogs and 5 fish in the pond.",
+  "text": "There are seven frogs and five fish in the pond."
  },
  {
   "no": 1396,
@@ -12577,8 +12577,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 frogs and 3 fish in the pond.",
-  "text": "There are thirteen frogs and three fish in the pond."
+  "display": "There are 11 frogs and 2 fish in the pond.",
+  "text": "There are eleven frogs and two fish in the pond."
  },
  {
   "no": 1397,
@@ -12586,8 +12586,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 frogs and 4 fish in the pond.",
-  "text": "There are twelve frogs and four fish in the pond."
+  "display": "There are 10 frogs and 3 fish in the pond.",
+  "text": "There are ten frogs and three fish in the pond."
  },
  {
   "no": 1398,
@@ -12595,8 +12595,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 frogs and 5 fish in the pond.",
-  "text": "There are eleven frogs and five fish in the pond."
+  "display": "There are 9 frogs and 4 fish in the pond.",
+  "text": "There are nine frogs and four fish in the pond."
  },
  {
   "no": 1399,
@@ -12604,8 +12604,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 frogs and 6 fish in the pond.",
-  "text": "There are ten frogs and six fish in the pond."
+  "display": "There are 8 frogs and 5 fish in the pond.",
+  "text": "There are eight frogs and five fish in the pond."
  },
  {
   "no": 1400,
@@ -12613,8 +12613,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 frogs and 7 fish in the pond.",
-  "text": "There are nine frogs and seven fish in the pond."
+  "display": "There are 7 frogs and 6 fish in the pond.",
+  "text": "There are seven frogs and six fish in the pond."
  },
  {
   "no": 1401,
@@ -12622,8 +12622,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 frogs and 2 fish in the pond.",
-  "text": "There are fifteen frogs and two fish in the pond."
+  "display": "There are 12 frogs and 2 fish in the pond.",
+  "text": "There are twelve frogs and two fish in the pond."
  },
  {
   "no": 1402,
@@ -12631,8 +12631,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 frogs and 3 fish in the pond.",
-  "text": "There are fourteen frogs and three fish in the pond."
+  "display": "There are 11 frogs and 3 fish in the pond.",
+  "text": "There are eleven frogs and three fish in the pond."
  },
  {
   "no": 1403,
@@ -12640,8 +12640,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 frogs and 4 fish in the pond.",
-  "text": "There are thirteen frogs and four fish in the pond."
+  "display": "There are 10 frogs and 4 fish in the pond.",
+  "text": "There are ten frogs and four fish in the pond."
  },
  {
   "no": 1404,
@@ -12649,8 +12649,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 frogs and 5 fish in the pond.",
-  "text": "There are twelve frogs and five fish in the pond."
+  "display": "There are 9 frogs and 5 fish in the pond.",
+  "text": "There are nine frogs and five fish in the pond."
  },
  {
   "no": 1405,
@@ -12658,8 +12658,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 frogs and 6 fish in the pond.",
-  "text": "There are eleven frogs and six fish in the pond."
+  "display": "There are 8 frogs and 6 fish in the pond.",
+  "text": "There are eight frogs and six fish in the pond."
  },
  {
   "no": 1406,
@@ -12667,8 +12667,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 frogs and 7 fish in the pond.",
-  "text": "There are ten frogs and seven fish in the pond."
+  "display": "There are 13 frogs and 2 fish in the pond.",
+  "text": "There are thirteen frogs and two fish in the pond."
  },
  {
   "no": 1407,
@@ -12676,8 +12676,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 frogs and 8 fish in the pond.",
-  "text": "There are nine frogs and eight fish in the pond."
+  "display": "There are 12 frogs and 3 fish in the pond.",
+  "text": "There are twelve frogs and three fish in the pond."
  },
  {
   "no": 1408,
@@ -12685,8 +12685,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 frogs and 2 fish in the pond.",
-  "text": "There are sixteen frogs and two fish in the pond."
+  "display": "There are 11 frogs and 4 fish in the pond.",
+  "text": "There are eleven frogs and four fish in the pond."
  },
  {
   "no": 1409,
@@ -12694,8 +12694,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 frogs and 3 fish in the pond.",
-  "text": "There are fifteen frogs and three fish in the pond."
+  "display": "There are 10 frogs and 5 fish in the pond.",
+  "text": "There are ten frogs and five fish in the pond."
  },
  {
   "no": 1410,
@@ -12703,8 +12703,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 frogs and 4 fish in the pond.",
-  "text": "There are fourteen frogs and four fish in the pond."
+  "display": "There are 9 frogs and 6 fish in the pond.",
+  "text": "There are nine frogs and six fish in the pond."
  },
  {
   "no": 1411,
@@ -12712,8 +12712,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 frogs and 5 fish in the pond.",
-  "text": "There are thirteen frogs and five fish in the pond."
+  "display": "There are 8 frogs and 7 fish in the pond.",
+  "text": "There are eight frogs and seven fish in the pond."
  },
  {
   "no": 1412,
@@ -12721,8 +12721,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 frogs and 6 fish in the pond.",
-  "text": "There are twelve frogs and six fish in the pond."
+  "display": "There are 14 frogs and 2 fish in the pond.",
+  "text": "There are fourteen frogs and two fish in the pond."
  },
  {
   "no": 1413,
@@ -12730,8 +12730,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 frogs and 7 fish in the pond.",
-  "text": "There are eleven frogs and seven fish in the pond."
+  "display": "There are 13 frogs and 3 fish in the pond.",
+  "text": "There are thirteen frogs and three fish in the pond."
  },
  {
   "no": 1414,
@@ -12739,8 +12739,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 frogs and 8 fish in the pond.",
-  "text": "There are ten frogs and eight fish in the pond."
+  "display": "There are 12 frogs and 4 fish in the pond.",
+  "text": "There are twelve frogs and four fish in the pond."
  },
  {
   "no": 1415,
@@ -12748,8 +12748,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 frogs and 2 fish in the pond.",
-  "text": "There are seventeen frogs and two fish in the pond."
+  "display": "There are 11 frogs and 5 fish in the pond.",
+  "text": "There are eleven frogs and five fish in the pond."
  },
  {
   "no": 1416,
@@ -12757,8 +12757,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 frogs and 3 fish in the pond.",
-  "text": "There are sixteen frogs and three fish in the pond."
+  "display": "There are 10 frogs and 6 fish in the pond.",
+  "text": "There are ten frogs and six fish in the pond."
  },
  {
   "no": 1417,
@@ -12766,8 +12766,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 frogs and 4 fish in the pond.",
-  "text": "There are fifteen frogs and four fish in the pond."
+  "display": "There are 9 frogs and 7 fish in the pond.",
+  "text": "There are nine frogs and seven fish in the pond."
  },
  {
   "no": 1418,
@@ -12775,8 +12775,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 frogs and 5 fish in the pond.",
-  "text": "There are fourteen frogs and five fish in the pond."
+  "display": "There are 15 frogs and 2 fish in the pond.",
+  "text": "There are fifteen frogs and two fish in the pond."
  },
  {
   "no": 1419,
@@ -12784,8 +12784,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 frogs and 6 fish in the pond.",
-  "text": "There are thirteen frogs and six fish in the pond."
+  "display": "There are 14 frogs and 3 fish in the pond.",
+  "text": "There are fourteen frogs and three fish in the pond."
  },
  {
   "no": 1420,
@@ -12793,8 +12793,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 frogs and 7 fish in the pond.",
-  "text": "There are twelve frogs and seven fish in the pond."
+  "display": "There are 13 frogs and 4 fish in the pond.",
+  "text": "There are thirteen frogs and four fish in the pond."
  },
  {
   "no": 1421,
@@ -12802,8 +12802,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 frogs and 8 fish in the pond.",
-  "text": "There are eleven frogs and eight fish in the pond."
+  "display": "There are 12 frogs and 5 fish in the pond.",
+  "text": "There are twelve frogs and five fish in the pond."
  },
  {
   "no": 1422,
@@ -12811,8 +12811,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 frogs and 9 fish in the pond.",
-  "text": "There are ten frogs and nine fish in the pond."
+  "display": "There are 11 frogs and 6 fish in the pond.",
+  "text": "There are eleven frogs and six fish in the pond."
  },
  {
   "no": 1423,
@@ -12820,8 +12820,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 18 frogs and 2 fish in the pond.",
-  "text": "There are eighteen frogs and two fish in the pond."
+  "display": "There are 10 frogs and 7 fish in the pond.",
+  "text": "There are ten frogs and seven fish in the pond."
  },
  {
   "no": 1424,
@@ -12829,8 +12829,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 frogs and 3 fish in the pond.",
-  "text": "There are seventeen frogs and three fish in the pond."
+  "display": "There are 9 frogs and 8 fish in the pond.",
+  "text": "There are nine frogs and eight fish in the pond."
  },
  {
   "no": 1425,
@@ -12838,8 +12838,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 frogs and 4 fish in the pond.",
-  "text": "There are sixteen frogs and four fish in the pond."
+  "display": "There are 16 frogs and 2 fish in the pond.",
+  "text": "There are sixteen frogs and two fish in the pond."
  },
  {
   "no": 1426,
@@ -12847,8 +12847,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 frogs and 5 fish in the pond.",
-  "text": "There are fifteen frogs and five fish in the pond."
+  "display": "There are 15 frogs and 3 fish in the pond.",
+  "text": "There are fifteen frogs and three fish in the pond."
  },
  {
   "no": 1427,
@@ -12856,8 +12856,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 frogs and 6 fish in the pond.",
-  "text": "There are fourteen frogs and six fish in the pond."
+  "display": "There are 14 frogs and 4 fish in the pond.",
+  "text": "There are fourteen frogs and four fish in the pond."
  },
  {
   "no": 1428,
@@ -12865,8 +12865,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 frogs and 7 fish in the pond.",
-  "text": "There are thirteen frogs and seven fish in the pond."
+  "display": "There are 13 frogs and 5 fish in the pond.",
+  "text": "There are thirteen frogs and five fish in the pond."
  },
  {
   "no": 1429,
@@ -12874,8 +12874,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 frogs and 8 fish in the pond.",
-  "text": "There are twelve frogs and eight fish in the pond."
+  "display": "There are 12 frogs and 6 fish in the pond.",
+  "text": "There are twelve frogs and six fish in the pond."
  },
  {
   "no": 1430,
@@ -12883,8 +12883,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 frogs and 9 fish in the pond.",
-  "text": "There are eleven frogs and nine fish in the pond."
+  "display": "There are 11 frogs and 7 fish in the pond.",
+  "text": "There are eleven frogs and seven fish in the pond."
  },
  {
   "no": 1431,
@@ -12892,8 +12892,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 butterflies and 2 ladybugs.",
-  "text": "There are nine butterflies and two ladybugs."
+  "display": "There are 10 frogs and 8 fish in the pond.",
+  "text": "There are ten frogs and eight fish in the pond."
  },
  {
   "no": 1432,
@@ -12901,8 +12901,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many is that in all?",
-  "text": "How many is that in all?"
+  "display": "There are 17 frogs and 2 fish in the pond.",
+  "text": "There are seventeen frogs and two fish in the pond."
  },
  {
   "no": 1433,
@@ -12910,8 +12910,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 butterflies and 3 ladybugs.",
-  "text": "There are eight butterflies and three ladybugs."
+  "display": "There are 16 frogs and 3 fish in the pond.",
+  "text": "There are sixteen frogs and three fish in the pond."
  },
  {
   "no": 1434,
@@ -12919,8 +12919,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 butterflies and 4 ladybugs.",
-  "text": "There are seven butterflies and four ladybugs."
+  "display": "There are 15 frogs and 4 fish in the pond.",
+  "text": "There are fifteen frogs and four fish in the pond."
  },
  {
   "no": 1435,
@@ -12928,8 +12928,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 butterflies and 5 ladybugs.",
-  "text": "There are six butterflies and five ladybugs."
+  "display": "There are 14 frogs and 5 fish in the pond.",
+  "text": "There are fourteen frogs and five fish in the pond."
  },
  {
   "no": 1436,
@@ -12937,8 +12937,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 butterflies and 2 ladybugs.",
-  "text": "There are ten butterflies and two ladybugs."
+  "display": "There are 13 frogs and 6 fish in the pond.",
+  "text": "There are thirteen frogs and six fish in the pond."
  },
  {
   "no": 1437,
@@ -12946,8 +12946,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 butterflies and 3 ladybugs.",
-  "text": "There are nine butterflies and three ladybugs."
+  "display": "There are 12 frogs and 7 fish in the pond.",
+  "text": "There are twelve frogs and seven fish in the pond."
  },
  {
   "no": 1438,
@@ -12955,8 +12955,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 butterflies and 4 ladybugs.",
-  "text": "There are eight butterflies and four ladybugs."
+  "display": "There are 11 frogs and 8 fish in the pond.",
+  "text": "There are eleven frogs and eight fish in the pond."
  },
  {
   "no": 1439,
@@ -12964,8 +12964,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 butterflies and 5 ladybugs.",
-  "text": "There are seven butterflies and five ladybugs."
+  "display": "There are 10 frogs and 9 fish in the pond.",
+  "text": "There are ten frogs and nine fish in the pond."
  },
  {
   "no": 1440,
@@ -12973,8 +12973,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 butterflies and 2 ladybugs.",
-  "text": "There are eleven butterflies and two ladybugs."
+  "display": "There are 18 frogs and 2 fish in the pond.",
+  "text": "There are eighteen frogs and two fish in the pond."
  },
  {
   "no": 1441,
@@ -12982,8 +12982,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 butterflies and 3 ladybugs.",
-  "text": "There are ten butterflies and three ladybugs."
+  "display": "There are 17 frogs and 3 fish in the pond.",
+  "text": "There are seventeen frogs and three fish in the pond."
  },
  {
   "no": 1442,
@@ -12991,8 +12991,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 butterflies and 4 ladybugs.",
-  "text": "There are nine butterflies and four ladybugs."
+  "display": "There are 16 frogs and 4 fish in the pond.",
+  "text": "There are sixteen frogs and four fish in the pond."
  },
  {
   "no": 1443,
@@ -13000,8 +13000,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 butterflies and 5 ladybugs.",
-  "text": "There are eight butterflies and five ladybugs."
+  "display": "There are 15 frogs and 5 fish in the pond.",
+  "text": "There are fifteen frogs and five fish in the pond."
  },
  {
   "no": 1444,
@@ -13009,8 +13009,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 butterflies and 6 ladybugs.",
-  "text": "There are seven butterflies and six ladybugs."
+  "display": "There are 14 frogs and 6 fish in the pond.",
+  "text": "There are fourteen frogs and six fish in the pond."
  },
  {
   "no": 1445,
@@ -13018,8 +13018,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 butterflies and 2 ladybugs.",
-  "text": "There are twelve butterflies and two ladybugs."
+  "display": "There are 13 frogs and 7 fish in the pond.",
+  "text": "There are thirteen frogs and seven fish in the pond."
  },
  {
   "no": 1446,
@@ -13027,8 +13027,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 butterflies and 3 ladybugs.",
-  "text": "There are eleven butterflies and three ladybugs."
+  "display": "There are 12 frogs and 8 fish in the pond.",
+  "text": "There are twelve frogs and eight fish in the pond."
  },
  {
   "no": 1447,
@@ -13036,8 +13036,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 butterflies and 4 ladybugs.",
-  "text": "There are ten butterflies and four ladybugs."
+  "display": "There are 11 frogs and 9 fish in the pond.",
+  "text": "There are eleven frogs and nine fish in the pond."
  },
  {
   "no": 1448,
@@ -13045,8 +13045,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 butterflies and 5 ladybugs.",
-  "text": "There are nine butterflies and five ladybugs."
+  "display": "There are 9 butterflies and 2 ladybugs.",
+  "text": "There are nine butterflies and two ladybugs."
  },
  {
   "no": 1449,
@@ -13054,8 +13054,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 butterflies and 6 ladybugs.",
-  "text": "There are eight butterflies and six ladybugs."
+  "display": "How many is that in all?",
+  "text": "How many is that in all?"
  },
  {
   "no": 1450,
@@ -13063,8 +13063,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 butterflies and 2 ladybugs.",
-  "text": "There are thirteen butterflies and two ladybugs."
+  "display": "There are 8 butterflies and 3 ladybugs.",
+  "text": "There are eight butterflies and three ladybugs."
  },
  {
   "no": 1451,
@@ -13072,8 +13072,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 butterflies and 3 ladybugs.",
-  "text": "There are twelve butterflies and three ladybugs."
+  "display": "There are 7 butterflies and 4 ladybugs.",
+  "text": "There are seven butterflies and four ladybugs."
  },
  {
   "no": 1452,
@@ -13081,8 +13081,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 butterflies and 4 ladybugs.",
-  "text": "There are eleven butterflies and four ladybugs."
+  "display": "There are 6 butterflies and 5 ladybugs.",
+  "text": "There are six butterflies and five ladybugs."
  },
  {
   "no": 1453,
@@ -13090,8 +13090,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 butterflies and 5 ladybugs.",
-  "text": "There are ten butterflies and five ladybugs."
+  "display": "There are 10 butterflies and 2 ladybugs.",
+  "text": "There are ten butterflies and two ladybugs."
  },
  {
   "no": 1454,
@@ -13099,8 +13099,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 butterflies and 6 ladybugs.",
-  "text": "There are nine butterflies and six ladybugs."
+  "display": "There are 9 butterflies and 3 ladybugs.",
+  "text": "There are nine butterflies and three ladybugs."
  },
  {
   "no": 1455,
@@ -13108,8 +13108,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 butterflies and 7 ladybugs.",
-  "text": "There are eight butterflies and seven ladybugs."
+  "display": "There are 8 butterflies and 4 ladybugs.",
+  "text": "There are eight butterflies and four ladybugs."
  },
  {
   "no": 1456,
@@ -13117,8 +13117,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 butterflies and 2 ladybugs.",
-  "text": "There are fourteen butterflies and two ladybugs."
+  "display": "There are 7 butterflies and 5 ladybugs.",
+  "text": "There are seven butterflies and five ladybugs."
  },
  {
   "no": 1457,
@@ -13126,8 +13126,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 butterflies and 3 ladybugs.",
-  "text": "There are thirteen butterflies and three ladybugs."
+  "display": "There are 11 butterflies and 2 ladybugs.",
+  "text": "There are eleven butterflies and two ladybugs."
  },
  {
   "no": 1458,
@@ -13135,8 +13135,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 butterflies and 4 ladybugs.",
-  "text": "There are twelve butterflies and four ladybugs."
+  "display": "There are 10 butterflies and 3 ladybugs.",
+  "text": "There are ten butterflies and three ladybugs."
  },
  {
   "no": 1459,
@@ -13144,8 +13144,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 butterflies and 5 ladybugs.",
-  "text": "There are eleven butterflies and five ladybugs."
+  "display": "There are 9 butterflies and 4 ladybugs.",
+  "text": "There are nine butterflies and four ladybugs."
  },
  {
   "no": 1460,
@@ -13153,8 +13153,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 butterflies and 6 ladybugs.",
-  "text": "There are ten butterflies and six ladybugs."
+  "display": "There are 8 butterflies and 5 ladybugs.",
+  "text": "There are eight butterflies and five ladybugs."
  },
  {
   "no": 1461,
@@ -13162,8 +13162,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 butterflies and 7 ladybugs.",
-  "text": "There are nine butterflies and seven ladybugs."
+  "display": "There are 7 butterflies and 6 ladybugs.",
+  "text": "There are seven butterflies and six ladybugs."
  },
  {
   "no": 1462,
@@ -13171,8 +13171,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 butterflies and 2 ladybugs.",
-  "text": "There are fifteen butterflies and two ladybugs."
+  "display": "There are 12 butterflies and 2 ladybugs.",
+  "text": "There are twelve butterflies and two ladybugs."
  },
  {
   "no": 1463,
@@ -13180,8 +13180,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 butterflies and 3 ladybugs.",
-  "text": "There are fourteen butterflies and three ladybugs."
+  "display": "There are 11 butterflies and 3 ladybugs.",
+  "text": "There are eleven butterflies and three ladybugs."
  },
  {
   "no": 1464,
@@ -13189,8 +13189,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 butterflies and 4 ladybugs.",
-  "text": "There are thirteen butterflies and four ladybugs."
+  "display": "There are 10 butterflies and 4 ladybugs.",
+  "text": "There are ten butterflies and four ladybugs."
  },
  {
   "no": 1465,
@@ -13198,8 +13198,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 butterflies and 5 ladybugs.",
-  "text": "There are twelve butterflies and five ladybugs."
+  "display": "There are 9 butterflies and 5 ladybugs.",
+  "text": "There are nine butterflies and five ladybugs."
  },
  {
   "no": 1466,
@@ -13207,8 +13207,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 butterflies and 6 ladybugs.",
-  "text": "There are eleven butterflies and six ladybugs."
+  "display": "There are 8 butterflies and 6 ladybugs.",
+  "text": "There are eight butterflies and six ladybugs."
  },
  {
   "no": 1467,
@@ -13216,8 +13216,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 butterflies and 7 ladybugs.",
-  "text": "There are ten butterflies and seven ladybugs."
+  "display": "There are 13 butterflies and 2 ladybugs.",
+  "text": "There are thirteen butterflies and two ladybugs."
  },
  {
   "no": 1468,
@@ -13225,8 +13225,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 butterflies and 8 ladybugs.",
-  "text": "There are nine butterflies and eight ladybugs."
+  "display": "There are 12 butterflies and 3 ladybugs.",
+  "text": "There are twelve butterflies and three ladybugs."
  },
  {
   "no": 1469,
@@ -13234,8 +13234,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 butterflies and 2 ladybugs.",
-  "text": "There are sixteen butterflies and two ladybugs."
+  "display": "There are 11 butterflies and 4 ladybugs.",
+  "text": "There are eleven butterflies and four ladybugs."
  },
  {
   "no": 1470,
@@ -13243,8 +13243,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 butterflies and 3 ladybugs.",
-  "text": "There are fifteen butterflies and three ladybugs."
+  "display": "There are 10 butterflies and 5 ladybugs.",
+  "text": "There are ten butterflies and five ladybugs."
  },
  {
   "no": 1471,
@@ -13252,8 +13252,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 butterflies and 4 ladybugs.",
-  "text": "There are fourteen butterflies and four ladybugs."
+  "display": "There are 9 butterflies and 6 ladybugs.",
+  "text": "There are nine butterflies and six ladybugs."
  },
  {
   "no": 1472,
@@ -13261,8 +13261,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 butterflies and 5 ladybugs.",
-  "text": "There are thirteen butterflies and five ladybugs."
+  "display": "There are 8 butterflies and 7 ladybugs.",
+  "text": "There are eight butterflies and seven ladybugs."
  },
  {
   "no": 1473,
@@ -13270,8 +13270,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 butterflies and 6 ladybugs.",
-  "text": "There are twelve butterflies and six ladybugs."
+  "display": "There are 14 butterflies and 2 ladybugs.",
+  "text": "There are fourteen butterflies and two ladybugs."
  },
  {
   "no": 1474,
@@ -13279,8 +13279,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 butterflies and 7 ladybugs.",
-  "text": "There are eleven butterflies and seven ladybugs."
+  "display": "There are 13 butterflies and 3 ladybugs.",
+  "text": "There are thirteen butterflies and three ladybugs."
  },
  {
   "no": 1475,
@@ -13288,8 +13288,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 butterflies and 8 ladybugs.",
-  "text": "There are ten butterflies and eight ladybugs."
+  "display": "There are 12 butterflies and 4 ladybugs.",
+  "text": "There are twelve butterflies and four ladybugs."
  },
  {
   "no": 1476,
@@ -13297,8 +13297,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 butterflies and 2 ladybugs.",
-  "text": "There are seventeen butterflies and two ladybugs."
+  "display": "There are 11 butterflies and 5 ladybugs.",
+  "text": "There are eleven butterflies and five ladybugs."
  },
  {
   "no": 1477,
@@ -13306,8 +13306,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 butterflies and 3 ladybugs.",
-  "text": "There are sixteen butterflies and three ladybugs."
+  "display": "There are 10 butterflies and 6 ladybugs.",
+  "text": "There are ten butterflies and six ladybugs."
  },
  {
   "no": 1478,
@@ -13315,8 +13315,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 butterflies and 4 ladybugs.",
-  "text": "There are fifteen butterflies and four ladybugs."
+  "display": "There are 9 butterflies and 7 ladybugs.",
+  "text": "There are nine butterflies and seven ladybugs."
  },
  {
   "no": 1479,
@@ -13324,8 +13324,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 butterflies and 5 ladybugs.",
-  "text": "There are fourteen butterflies and five ladybugs."
+  "display": "There are 15 butterflies and 2 ladybugs.",
+  "text": "There are fifteen butterflies and two ladybugs."
  },
  {
   "no": 1480,
@@ -13333,8 +13333,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 butterflies and 6 ladybugs.",
-  "text": "There are thirteen butterflies and six ladybugs."
+  "display": "There are 14 butterflies and 3 ladybugs.",
+  "text": "There are fourteen butterflies and three ladybugs."
  },
  {
   "no": 1481,
@@ -13342,8 +13342,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 butterflies and 7 ladybugs.",
-  "text": "There are twelve butterflies and seven ladybugs."
+  "display": "There are 13 butterflies and 4 ladybugs.",
+  "text": "There are thirteen butterflies and four ladybugs."
  },
  {
   "no": 1482,
@@ -13351,8 +13351,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 butterflies and 8 ladybugs.",
-  "text": "There are eleven butterflies and eight ladybugs."
+  "display": "There are 12 butterflies and 5 ladybugs.",
+  "text": "There are twelve butterflies and five ladybugs."
  },
  {
   "no": 1483,
@@ -13360,8 +13360,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 butterflies and 9 ladybugs.",
-  "text": "There are ten butterflies and nine ladybugs."
+  "display": "There are 11 butterflies and 6 ladybugs.",
+  "text": "There are eleven butterflies and six ladybugs."
  },
  {
   "no": 1484,
@@ -13369,8 +13369,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 18 butterflies and 2 ladybugs.",
-  "text": "There are eighteen butterflies and two ladybugs."
+  "display": "There are 10 butterflies and 7 ladybugs.",
+  "text": "There are ten butterflies and seven ladybugs."
  },
  {
   "no": 1485,
@@ -13378,8 +13378,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 butterflies and 3 ladybugs.",
-  "text": "There are seventeen butterflies and three ladybugs."
+  "display": "There are 9 butterflies and 8 ladybugs.",
+  "text": "There are nine butterflies and eight ladybugs."
  },
  {
   "no": 1486,
@@ -13387,8 +13387,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 butterflies and 4 ladybugs.",
-  "text": "There are sixteen butterflies and four ladybugs."
+  "display": "There are 16 butterflies and 2 ladybugs.",
+  "text": "There are sixteen butterflies and two ladybugs."
  },
  {
   "no": 1487,
@@ -13396,8 +13396,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 butterflies and 5 ladybugs.",
-  "text": "There are fifteen butterflies and five ladybugs."
+  "display": "There are 15 butterflies and 3 ladybugs.",
+  "text": "There are fifteen butterflies and three ladybugs."
  },
  {
   "no": 1488,
@@ -13405,8 +13405,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 butterflies and 6 ladybugs.",
-  "text": "There are fourteen butterflies and six ladybugs."
+  "display": "There are 14 butterflies and 4 ladybugs.",
+  "text": "There are fourteen butterflies and four ladybugs."
  },
  {
   "no": 1489,
@@ -13414,8 +13414,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 butterflies and 7 ladybugs.",
-  "text": "There are thirteen butterflies and seven ladybugs."
+  "display": "There are 13 butterflies and 5 ladybugs.",
+  "text": "There are thirteen butterflies and five ladybugs."
  },
  {
   "no": 1490,
@@ -13423,8 +13423,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 butterflies and 8 ladybugs.",
-  "text": "There are twelve butterflies and eight ladybugs."
+  "display": "There are 12 butterflies and 6 ladybugs.",
+  "text": "There are twelve butterflies and six ladybugs."
  },
  {
   "no": 1491,
@@ -13432,8 +13432,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 butterflies and 9 ladybugs.",
-  "text": "There are eleven butterflies and nine ladybugs."
+  "display": "There are 11 butterflies and 7 ladybugs.",
+  "text": "There are eleven butterflies and seven ladybugs."
  },
  {
   "no": 1492,
@@ -13441,8 +13441,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 5 owls in the tree.",
-  "text": "There are five owls in the tree."
+  "display": "There are 10 butterflies and 8 ladybugs.",
+  "text": "There are ten butterflies and eight ladybugs."
  },
  {
   "no": 1493,
@@ -13450,8 +13450,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "2 fly away.",
-  "text": "Two fly away."
+  "display": "There are 17 butterflies and 2 ladybugs.",
+  "text": "There are seventeen butterflies and two ladybugs."
  },
  {
   "no": 1494,
@@ -13459,8 +13459,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "3 fly away.",
-  "text": "Three fly away."
+  "display": "There are 16 butterflies and 3 ladybugs.",
+  "text": "There are sixteen butterflies and three ladybugs."
  },
  {
   "no": 1495,
@@ -13468,8 +13468,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "4 fly away.",
-  "text": "Four fly away."
+  "display": "There are 15 butterflies and 4 ladybugs.",
+  "text": "There are fifteen butterflies and four ladybugs."
  },
  {
   "no": 1496,
@@ -13477,8 +13477,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 6 owls in the tree.",
-  "text": "There are six owls in the tree."
+  "display": "There are 14 butterflies and 5 ladybugs.",
+  "text": "There are fourteen butterflies and five ladybugs."
  },
  {
   "no": 1497,
@@ -13486,8 +13486,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "5 fly away.",
-  "text": "Five fly away."
+  "display": "There are 13 butterflies and 6 ladybugs.",
+  "text": "There are thirteen butterflies and six ladybugs."
  },
  {
   "no": 1498,
@@ -13495,8 +13495,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 owls in the tree.",
-  "text": "There are seven owls in the tree."
+  "display": "There are 12 butterflies and 7 ladybugs.",
+  "text": "There are twelve butterflies and seven ladybugs."
  },
  {
   "no": 1499,
@@ -13504,8 +13504,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "6 fly away.",
-  "text": "Six fly away."
+  "display": "There are 11 butterflies and 8 ladybugs.",
+  "text": "There are eleven butterflies and eight ladybugs."
  },
  {
   "no": 1500,
@@ -13513,8 +13513,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 owls in the tree.",
-  "text": "There are eight owls in the tree."
+  "display": "There are 10 butterflies and 9 ladybugs.",
+  "text": "There are ten butterflies and nine ladybugs."
  },
  {
   "no": 1501,
@@ -13522,8 +13522,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "7 fly away.",
-  "text": "Seven fly away."
+  "display": "There are 18 butterflies and 2 ladybugs.",
+  "text": "There are eighteen butterflies and two ladybugs."
  },
  {
   "no": 1502,
@@ -13531,8 +13531,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 owls in the tree.",
-  "text": "There are nine owls in the tree."
+  "display": "There are 17 butterflies and 3 ladybugs.",
+  "text": "There are seventeen butterflies and three ladybugs."
  },
  {
   "no": 1503,
@@ -13540,8 +13540,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 fly away.",
-  "text": "Eight fly away."
+  "display": "There are 16 butterflies and 4 ladybugs.",
+  "text": "There are sixteen butterflies and four ladybugs."
  },
  {
   "no": 1504,
@@ -13549,8 +13549,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 owls in the tree.",
-  "text": "There are ten owls in the tree."
+  "display": "There are 15 butterflies and 5 ladybugs.",
+  "text": "There are fifteen butterflies and five ladybugs."
  },
  {
   "no": 1505,
@@ -13558,8 +13558,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 fly away.",
-  "text": "Nine fly away."
+  "display": "There are 14 butterflies and 6 ladybugs.",
+  "text": "There are fourteen butterflies and six ladybugs."
  },
  {
   "no": 1506,
@@ -13567,8 +13567,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 11 owls in the tree.",
-  "text": "There are eleven owls in the tree."
+  "display": "There are 13 butterflies and 7 ladybugs.",
+  "text": "There are thirteen butterflies and seven ladybugs."
  },
  {
   "no": 1507,
@@ -13576,8 +13576,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 12 owls in the tree.",
-  "text": "There are twelve owls in the tree."
+  "display": "There are 12 butterflies and 8 ladybugs.",
+  "text": "There are twelve butterflies and eight ladybugs."
  },
  {
   "no": 1508,
@@ -13585,8 +13585,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 13 owls in the tree.",
-  "text": "There are thirteen owls in the tree."
+  "display": "There are 11 butterflies and 9 ladybugs.",
+  "text": "There are eleven butterflies and nine ladybugs."
  },
  {
   "no": 1509,
@@ -13594,8 +13594,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 14 owls in the tree.",
-  "text": "There are fourteen owls in the tree."
+  "display": "There are 5 owls in the tree.",
+  "text": "There are five owls in the tree."
  },
  {
   "no": 1510,
@@ -13603,8 +13603,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 15 owls in the tree.",
-  "text": "There are fifteen owls in the tree."
+  "display": "2 fly away.",
+  "text": "Two fly away."
  },
  {
   "no": 1511,
@@ -13612,8 +13612,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 16 owls in the tree.",
-  "text": "There are sixteen owls in the tree."
+  "display": "3 fly away.",
+  "text": "Three fly away."
  },
  {
   "no": 1512,
@@ -13621,8 +13621,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 17 owls in the tree.",
-  "text": "There are seventeen owls in the tree."
+  "display": "4 fly away.",
+  "text": "Four fly away."
  },
  {
   "no": 1513,
@@ -13630,8 +13630,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 18 owls in the tree.",
-  "text": "There are eighteen owls in the tree."
+  "display": "There are 6 owls in the tree.",
+  "text": "There are six owls in the tree."
  },
  {
   "no": 1514,
@@ -13639,8 +13639,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "5 candles are lit.",
-  "text": "Five candles are lit."
+  "display": "5 fly away.",
+  "text": "Five fly away."
  },
  {
   "no": 1515,
@@ -13648,8 +13648,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The wind blows out 2.",
-  "text": "The wind blows out two."
+  "display": "There are 7 owls in the tree.",
+  "text": "There are seven owls in the tree."
  },
  {
   "no": 1516,
@@ -13657,8 +13657,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many are still lit?",
-  "text": "How many are still lit?"
+  "display": "6 fly away.",
+  "text": "Six fly away."
  },
  {
   "no": 1517,
@@ -13666,8 +13666,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The wind blows out 3.",
-  "text": "The wind blows out three."
+  "display": "There are 8 owls in the tree.",
+  "text": "There are eight owls in the tree."
  },
  {
   "no": 1518,
@@ -13675,8 +13675,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The wind blows out 4.",
-  "text": "The wind blows out four."
+  "display": "7 fly away.",
+  "text": "Seven fly away."
  },
  {
   "no": 1519,
@@ -13684,8 +13684,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "6 candles are lit.",
-  "text": "Six candles are lit."
+  "display": "There are 9 owls in the tree.",
+  "text": "There are nine owls in the tree."
  },
  {
   "no": 1520,
@@ -13693,8 +13693,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The wind blows out 5.",
-  "text": "The wind blows out five."
+  "display": "8 fly away.",
+  "text": "Eight fly away."
  },
  {
   "no": 1521,
@@ -13702,8 +13702,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "7 candles are lit.",
-  "text": "Seven candles are lit."
+  "display": "There are 10 owls in the tree.",
+  "text": "There are ten owls in the tree."
  },
  {
   "no": 1522,
@@ -13711,8 +13711,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The wind blows out 6.",
-  "text": "The wind blows out six."
+  "display": "9 fly away.",
+  "text": "Nine fly away."
  },
  {
   "no": 1523,
@@ -13720,8 +13720,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "8 candles are lit.",
-  "text": "Eight candles are lit."
+  "display": "There are 11 owls in the tree.",
+  "text": "There are eleven owls in the tree."
  },
  {
   "no": 1524,
@@ -13729,8 +13729,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The wind blows out 7.",
-  "text": "The wind blows out seven."
+  "display": "There are 12 owls in the tree.",
+  "text": "There are twelve owls in the tree."
  },
  {
   "no": 1525,
@@ -13738,8 +13738,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "9 candles are lit.",
-  "text": "Nine candles are lit."
+  "display": "There are 13 owls in the tree.",
+  "text": "There are thirteen owls in the tree."
  },
  {
   "no": 1526,
@@ -13747,8 +13747,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The wind blows out 8.",
-  "text": "The wind blows out eight."
+  "display": "There are 14 owls in the tree.",
+  "text": "There are fourteen owls in the tree."
  },
  {
   "no": 1527,
@@ -13756,8 +13756,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "10 candles are lit.",
-  "text": "Ten candles are lit."
+  "display": "There are 15 owls in the tree.",
+  "text": "There are fifteen owls in the tree."
  },
  {
   "no": 1528,
@@ -13765,8 +13765,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "The wind blows out 9.",
-  "text": "The wind blows out nine."
+  "display": "There are 16 owls in the tree.",
+  "text": "There are sixteen owls in the tree."
  },
  {
   "no": 1529,
@@ -13774,8 +13774,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "11 candles are lit.",
-  "text": "Eleven candles are lit."
+  "display": "There are 17 owls in the tree.",
+  "text": "There are seventeen owls in the tree."
  },
  {
   "no": 1530,
@@ -13783,8 +13783,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "12 candles are lit.",
-  "text": "Twelve candles are lit."
+  "display": "There are 18 owls in the tree.",
+  "text": "There are eighteen owls in the tree."
  },
  {
   "no": 1531,
@@ -13792,8 +13792,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "13 candles are lit.",
-  "text": "Thirteen candles are lit."
+  "display": "5 candles are lit.",
+  "text": "Five candles are lit."
  },
  {
   "no": 1532,
@@ -13801,8 +13801,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "14 candles are lit.",
-  "text": "Fourteen candles are lit."
+  "display": "The wind blows out 2.",
+  "text": "The wind blows out two."
  },
  {
   "no": 1533,
@@ -13810,8 +13810,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "15 candles are lit.",
-  "text": "Fifteen candles are lit."
+  "display": "How many are still lit?",
+  "text": "How many are still lit?"
  },
  {
   "no": 1534,
@@ -13819,8 +13819,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "16 candles are lit.",
-  "text": "Sixteen candles are lit."
+  "display": "The wind blows out 3.",
+  "text": "The wind blows out three."
  },
  {
   "no": 1535,
@@ -13828,8 +13828,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "17 candles are lit.",
-  "text": "Seventeen candles are lit."
+  "display": "The wind blows out 4.",
+  "text": "The wind blows out four."
  },
  {
   "no": 1536,
@@ -13837,8 +13837,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "18 candles are lit.",
-  "text": "Eighteen candles are lit."
+  "display": "6 candles are lit.",
+  "text": "Six candles are lit."
  },
  {
   "no": 1537,
@@ -13846,8 +13846,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu found 7 gems.",
-  "text": "Lulu found seven gems."
+  "display": "The wind blows out 5.",
+  "text": "The wind blows out five."
  },
  {
   "no": 1538,
@@ -13855,8 +13855,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Momo found 2.",
-  "text": "Momo found two."
+  "display": "7 candles are lit.",
+  "text": "Seven candles are lit."
  },
  {
   "no": 1539,
@@ -13864,8 +13864,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many more did Lulu find?",
-  "text": "How many more did Lulu find?"
+  "display": "The wind blows out 6.",
+  "text": "The wind blows out six."
  },
  {
   "no": 1540,
@@ -13873,8 +13873,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Momo found 3.",
-  "text": "Momo found three."
+  "display": "8 candles are lit.",
+  "text": "Eight candles are lit."
  },
  {
   "no": 1541,
@@ -13882,8 +13882,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Momo found 4.",
-  "text": "Momo found four."
+  "display": "The wind blows out 7.",
+  "text": "The wind blows out seven."
  },
  {
   "no": 1542,
@@ -13891,8 +13891,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Momo found 5.",
-  "text": "Momo found five."
+  "display": "9 candles are lit.",
+  "text": "Nine candles are lit."
  },
  {
   "no": 1543,
@@ -13900,8 +13900,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Momo found 6.",
-  "text": "Momo found six."
+  "display": "The wind blows out 8.",
+  "text": "The wind blows out eight."
  },
  {
   "no": 1544,
@@ -13909,8 +13909,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu found 8 gems.",
-  "text": "Lulu found eight gems."
+  "display": "10 candles are lit.",
+  "text": "Ten candles are lit."
  },
  {
   "no": 1545,
@@ -13918,8 +13918,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Momo found 7.",
-  "text": "Momo found seven."
+  "display": "The wind blows out 9.",
+  "text": "The wind blows out nine."
  },
  {
   "no": 1546,
@@ -13927,8 +13927,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu found 9 gems.",
-  "text": "Lulu found nine gems."
+  "display": "11 candles are lit.",
+  "text": "Eleven candles are lit."
  },
  {
   "no": 1547,
@@ -13936,8 +13936,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Momo found 8.",
-  "text": "Momo found eight."
+  "display": "12 candles are lit.",
+  "text": "Twelve candles are lit."
  },
  {
   "no": 1548,
@@ -13945,8 +13945,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Lulu found 10 gems.",
-  "text": "Lulu found ten gems."
+  "display": "13 candles are lit.",
+  "text": "Thirteen candles are lit."
  },
  {
   "no": 1549,
@@ -13954,8 +13954,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Momo found 9.",
-  "text": "Momo found nine."
+  "display": "14 candles are lit.",
+  "text": "Fourteen candles are lit."
  },
  {
   "no": 1550,
@@ -13963,8 +13963,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 leaves and 2 snails.",
-  "text": "There are seven leaves and two snails."
+  "display": "15 candles are lit.",
+  "text": "Fifteen candles are lit."
  },
  {
   "no": 1551,
@@ -13972,8 +13972,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many more leaves than snails are there?",
-  "text": "How many more leaves than snails are there?"
+  "display": "16 candles are lit.",
+  "text": "Sixteen candles are lit."
  },
  {
   "no": 1552,
@@ -13981,8 +13981,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 leaves and 3 snails.",
-  "text": "There are seven leaves and three snails."
+  "display": "17 candles are lit.",
+  "text": "Seventeen candles are lit."
  },
  {
   "no": 1553,
@@ -13990,8 +13990,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 leaves and 4 snails.",
-  "text": "There are seven leaves and four snails."
+  "display": "18 candles are lit.",
+  "text": "Eighteen candles are lit."
  },
  {
   "no": 1554,
@@ -13999,8 +13999,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 leaves and 5 snails.",
-  "text": "There are seven leaves and five snails."
+  "display": "Lulu found 7 gems.",
+  "text": "Lulu found seven gems."
  },
  {
   "no": 1555,
@@ -14008,8 +14008,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 7 leaves and 6 snails.",
-  "text": "There are seven leaves and six snails."
+  "display": "Momo found 2.",
+  "text": "Momo found two."
  },
  {
   "no": 1556,
@@ -14017,8 +14017,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 leaves and 2 snails.",
-  "text": "There are eight leaves and two snails."
+  "display": "How many more did Lulu find?",
+  "text": "How many more did Lulu find?"
  },
  {
   "no": 1557,
@@ -14026,8 +14026,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 leaves and 3 snails.",
-  "text": "There are eight leaves and three snails."
+  "display": "Momo found 3.",
+  "text": "Momo found three."
  },
  {
   "no": 1558,
@@ -14035,8 +14035,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 leaves and 5 snails.",
-  "text": "There are eight leaves and five snails."
+  "display": "Momo found 4.",
+  "text": "Momo found four."
  },
  {
   "no": 1559,
@@ -14044,8 +14044,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 leaves and 6 snails.",
-  "text": "There are eight leaves and six snails."
+  "display": "Momo found 5.",
+  "text": "Momo found five."
  },
  {
   "no": 1560,
@@ -14053,8 +14053,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 8 leaves and 7 snails.",
-  "text": "There are eight leaves and seven snails."
+  "display": "Momo found 6.",
+  "text": "Momo found six."
  },
  {
   "no": 1561,
@@ -14062,8 +14062,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 leaves and 2 snails.",
-  "text": "There are nine leaves and two snails."
+  "display": "Lulu found 8 gems.",
+  "text": "Lulu found eight gems."
  },
  {
   "no": 1562,
@@ -14071,8 +14071,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 leaves and 3 snails.",
-  "text": "There are nine leaves and three snails."
+  "display": "Momo found 7.",
+  "text": "Momo found seven."
  },
  {
   "no": 1563,
@@ -14080,8 +14080,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 leaves and 4 snails.",
-  "text": "There are nine leaves and four snails."
+  "display": "Lulu found 9 gems.",
+  "text": "Lulu found nine gems."
  },
  {
   "no": 1564,
@@ -14089,8 +14089,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 leaves and 5 snails.",
-  "text": "There are nine leaves and five snails."
+  "display": "Momo found 8.",
+  "text": "Momo found eight."
  },
  {
   "no": 1565,
@@ -14098,8 +14098,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 leaves and 6 snails.",
-  "text": "There are nine leaves and six snails."
+  "display": "Lulu found 10 gems.",
+  "text": "Lulu found ten gems."
  },
  {
   "no": 1566,
@@ -14107,8 +14107,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 leaves and 7 snails.",
-  "text": "There are nine leaves and seven snails."
+  "display": "Momo found 9.",
+  "text": "Momo found nine."
  },
  {
   "no": 1567,
@@ -14116,8 +14116,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 9 leaves and 8 snails.",
-  "text": "There are nine leaves and eight snails."
+  "display": "There are 7 leaves and 2 snails.",
+  "text": "There are seven leaves and two snails."
  },
  {
   "no": 1568,
@@ -14125,8 +14125,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 leaves and 2 snails.",
-  "text": "There are ten leaves and two snails."
+  "display": "How many more leaves than snails are there?",
+  "text": "How many more leaves than snails are there?"
  },
  {
   "no": 1569,
@@ -14134,8 +14134,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 leaves and 3 snails.",
-  "text": "There are ten leaves and three snails."
+  "display": "There are 7 leaves and 3 snails.",
+  "text": "There are seven leaves and three snails."
  },
  {
   "no": 1570,
@@ -14143,8 +14143,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 leaves and 4 snails.",
-  "text": "There are ten leaves and four snails."
+  "display": "There are 7 leaves and 4 snails.",
+  "text": "There are seven leaves and four snails."
  },
  {
   "no": 1571,
@@ -14152,8 +14152,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 leaves and 6 snails.",
-  "text": "There are ten leaves and six snails."
+  "display": "There are 7 leaves and 5 snails.",
+  "text": "There are seven leaves and five snails."
  },
  {
   "no": 1572,
@@ -14161,8 +14161,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 leaves and 7 snails.",
-  "text": "There are ten leaves and seven snails."
+  "display": "There are 7 leaves and 6 snails.",
+  "text": "There are seven leaves and six snails."
  },
  {
   "no": 1573,
@@ -14170,8 +14170,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 leaves and 8 snails.",
-  "text": "There are ten leaves and eight snails."
+  "display": "There are 8 leaves and 2 snails.",
+  "text": "There are eight leaves and two snails."
  },
  {
   "no": 1574,
@@ -14179,8 +14179,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There are 10 leaves and 9 snails.",
-  "text": "There are ten leaves and nine snails."
+  "display": "There are 8 leaves and 3 snails.",
+  "text": "There are eight leaves and three snails."
  },
  {
   "no": 1575,
@@ -14188,8 +14188,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There were 2 fish.",
-  "text": "There were two fish."
+  "display": "There are 8 leaves and 5 snails.",
+  "text": "There are eight leaves and five snails."
  },
  {
   "no": 1576,
@@ -14197,8 +14197,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 9.",
-  "text": "Some more came, and now there are nine."
+  "display": "There are 8 leaves and 6 snails.",
+  "text": "There are eight leaves and six snails."
  },
  {
   "no": 1577,
@@ -14206,8 +14206,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many more came?",
-  "text": "How many more came?"
+  "display": "There are 8 leaves and 7 snails.",
+  "text": "There are eight leaves and seven snails."
  },
  {
   "no": 1578,
@@ -14215,8 +14215,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There were 3 fish.",
-  "text": "There were three fish."
+  "display": "There are 9 leaves and 2 snails.",
+  "text": "There are nine leaves and two snails."
  },
  {
   "no": 1579,
@@ -14224,8 +14224,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There were 4 fish.",
-  "text": "There were four fish."
+  "display": "There are 9 leaves and 3 snails.",
+  "text": "There are nine leaves and three snails."
  },
  {
   "no": 1580,
@@ -14233,8 +14233,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There were 5 fish.",
-  "text": "There were five fish."
+  "display": "There are 9 leaves and 4 snails.",
+  "text": "There are nine leaves and four snails."
  },
  {
   "no": 1581,
@@ -14242,8 +14242,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There were 6 fish.",
-  "text": "There were six fish."
+  "display": "There are 9 leaves and 5 snails.",
+  "text": "There are nine leaves and five snails."
  },
  {
   "no": 1582,
@@ -14251,8 +14251,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There were 7 fish.",
-  "text": "There were seven fish."
+  "display": "There are 9 leaves and 6 snails.",
+  "text": "There are nine leaves and six snails."
  },
  {
   "no": 1583,
@@ -14260,8 +14260,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There were 8 fish.",
-  "text": "There were eight fish."
+  "display": "There are 9 leaves and 7 snails.",
+  "text": "There are nine leaves and seven snails."
  },
  {
   "no": 1584,
@@ -14269,8 +14269,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 10.",
-  "text": "Some more came, and now there are ten."
+  "display": "There are 9 leaves and 8 snails.",
+  "text": "There are nine leaves and eight snails."
  },
  {
   "no": 1585,
@@ -14278,8 +14278,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "There were 9 fish.",
-  "text": "There were nine fish."
+  "display": "There are 10 leaves and 2 snails.",
+  "text": "There are ten leaves and two snails."
  },
  {
   "no": 1586,
@@ -14287,8 +14287,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 11.",
-  "text": "Some more came, and now there are eleven."
+  "display": "There are 10 leaves and 3 snails.",
+  "text": "There are ten leaves and three snails."
  },
  {
   "no": 1587,
@@ -14296,8 +14296,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 12.",
-  "text": "Some more came, and now there are twelve."
+  "display": "There are 10 leaves and 4 snails.",
+  "text": "There are ten leaves and four snails."
  },
  {
   "no": 1588,
@@ -14305,8 +14305,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 13.",
-  "text": "Some more came, and now there are thirteen."
+  "display": "There are 10 leaves and 6 snails.",
+  "text": "There are ten leaves and six snails."
  },
  {
   "no": 1589,
@@ -14314,8 +14314,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 14.",
-  "text": "Some more came, and now there are fourteen."
+  "display": "There are 10 leaves and 7 snails.",
+  "text": "There are ten leaves and seven snails."
  },
  {
   "no": 1590,
@@ -14323,8 +14323,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 15.",
-  "text": "Some more came, and now there are fifteen."
+  "display": "There are 10 leaves and 8 snails.",
+  "text": "There are ten leaves and eight snails."
  },
  {
   "no": 1591,
@@ -14332,8 +14332,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 16.",
-  "text": "Some more came, and now there are sixteen."
+  "display": "There are 10 leaves and 9 snails.",
+  "text": "There are ten leaves and nine snails."
  },
  {
   "no": 1592,
@@ -14341,8 +14341,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 17.",
-  "text": "Some more came, and now there are seventeen."
+  "display": "There were 2 fish.",
+  "text": "There were two fish."
  },
  {
   "no": 1593,
@@ -14350,8 +14350,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "Some more came, and now there are 18.",
-  "text": "Some more came, and now there are eighteen."
+  "display": "Some more came, and now there are 9.",
+  "text": "Some more came, and now there are nine."
  },
  {
   "no": 1594,
@@ -14359,8 +14359,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We had 2 pebbles.",
-  "text": "We had two pebbles."
+  "display": "How many more came?",
+  "text": "How many more came?"
  },
  {
   "no": 1595,
@@ -14368,8 +14368,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We found more, and now there are 9.",
-  "text": "We found more, and now there are nine."
+  "display": "There were 3 fish.",
+  "text": "There were three fish."
  },
  {
   "no": 1596,
@@ -14377,8 +14377,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "How many more?",
-  "text": "How many more?"
+  "display": "There were 4 fish.",
+  "text": "There were four fish."
  },
  {
   "no": 1597,
@@ -14386,8 +14386,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We had 3 pebbles.",
-  "text": "We had three pebbles."
+  "display": "There were 5 fish.",
+  "text": "There were five fish."
  },
  {
   "no": 1598,
@@ -14395,8 +14395,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We had 4 pebbles.",
-  "text": "We had four pebbles."
+  "display": "There were 6 fish.",
+  "text": "There were six fish."
  },
  {
   "no": 1599,
@@ -14404,8 +14404,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We had 5 pebbles.",
-  "text": "We had five pebbles."
+  "display": "There were 7 fish.",
+  "text": "There were seven fish."
  },
  {
   "no": 1600,
@@ -14413,8 +14413,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We had 6 pebbles.",
-  "text": "We had six pebbles."
+  "display": "There were 8 fish.",
+  "text": "There were eight fish."
  },
  {
   "no": 1601,
@@ -14422,8 +14422,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We had 7 pebbles.",
-  "text": "We had seven pebbles."
+  "display": "Some more came, and now there are 10.",
+  "text": "Some more came, and now there are ten."
  },
  {
   "no": 1602,
@@ -14431,8 +14431,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We had 8 pebbles.",
-  "text": "We had eight pebbles."
+  "display": "There were 9 fish.",
+  "text": "There were nine fish."
  },
  {
   "no": 1603,
@@ -14440,8 +14440,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We found more, and now there are 10.",
-  "text": "We found more, and now there are ten."
+  "display": "Some more came, and now there are 11.",
+  "text": "Some more came, and now there are eleven."
  },
  {
   "no": 1604,
@@ -14449,8 +14449,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We had 9 pebbles.",
-  "text": "We had nine pebbles."
+  "display": "Some more came, and now there are 12.",
+  "text": "Some more came, and now there are twelve."
  },
  {
   "no": 1605,
@@ -14458,8 +14458,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We found more, and now there are 11.",
-  "text": "We found more, and now there are eleven."
+  "display": "Some more came, and now there are 13.",
+  "text": "Some more came, and now there are thirteen."
  },
  {
   "no": 1606,
@@ -14467,8 +14467,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We found more, and now there are 12.",
-  "text": "We found more, and now there are twelve."
+  "display": "Some more came, and now there are 14.",
+  "text": "Some more came, and now there are fourteen."
  },
  {
   "no": 1607,
@@ -14476,8 +14476,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We found more, and now there are 13.",
-  "text": "We found more, and now there are thirteen."
+  "display": "Some more came, and now there are 15.",
+  "text": "Some more came, and now there are fifteen."
  },
  {
   "no": 1608,
@@ -14485,8 +14485,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We found more, and now there are 14.",
-  "text": "We found more, and now there are fourteen."
+  "display": "Some more came, and now there are 16.",
+  "text": "Some more came, and now there are sixteen."
  },
  {
   "no": 1609,
@@ -14494,8 +14494,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We found more, and now there are 15.",
-  "text": "We found more, and now there are fifteen."
+  "display": "Some more came, and now there are 17.",
+  "text": "Some more came, and now there are seventeen."
  },
  {
   "no": 1610,
@@ -14503,8 +14503,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We found more, and now there are 16.",
-  "text": "We found more, and now there are sixteen."
+  "display": "Some more came, and now there are 18.",
+  "text": "Some more came, and now there are eighteen."
  },
  {
   "no": 1611,
@@ -14512,8 +14512,8 @@
   "keys": [
    "bonus"
   ],
-  "display": "We found more, and now there are 17.",
-  "text": "We found more, and now there are seventeen."
+  "display": "We had 2 pebbles.",
+  "text": "We had two pebbles."
  },
  {
   "no": 1612,
@@ -14521,7 +14521,1573 @@
   "keys": [
    "bonus"
   ],
+  "display": "We found more, and now there are 9.",
+  "text": "We found more, and now there are nine."
+ },
+ {
+  "no": 1613,
+  "file": "1613.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "How many more?",
+  "text": "How many more?"
+ },
+ {
+  "no": 1614,
+  "file": "1614.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We had 3 pebbles.",
+  "text": "We had three pebbles."
+ },
+ {
+  "no": 1615,
+  "file": "1615.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We had 4 pebbles.",
+  "text": "We had four pebbles."
+ },
+ {
+  "no": 1616,
+  "file": "1616.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We had 5 pebbles.",
+  "text": "We had five pebbles."
+ },
+ {
+  "no": 1617,
+  "file": "1617.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We had 6 pebbles.",
+  "text": "We had six pebbles."
+ },
+ {
+  "no": 1618,
+  "file": "1618.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We had 7 pebbles.",
+  "text": "We had seven pebbles."
+ },
+ {
+  "no": 1619,
+  "file": "1619.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We had 8 pebbles.",
+  "text": "We had eight pebbles."
+ },
+ {
+  "no": 1620,
+  "file": "1620.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We found more, and now there are 10.",
+  "text": "We found more, and now there are ten."
+ },
+ {
+  "no": 1621,
+  "file": "1621.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We had 9 pebbles.",
+  "text": "We had nine pebbles."
+ },
+ {
+  "no": 1622,
+  "file": "1622.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We found more, and now there are 11.",
+  "text": "We found more, and now there are eleven."
+ },
+ {
+  "no": 1623,
+  "file": "1623.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We found more, and now there are 12.",
+  "text": "We found more, and now there are twelve."
+ },
+ {
+  "no": 1624,
+  "file": "1624.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We found more, and now there are 13.",
+  "text": "We found more, and now there are thirteen."
+ },
+ {
+  "no": 1625,
+  "file": "1625.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We found more, and now there are 14.",
+  "text": "We found more, and now there are fourteen."
+ },
+ {
+  "no": 1626,
+  "file": "1626.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We found more, and now there are 15.",
+  "text": "We found more, and now there are fifteen."
+ },
+ {
+  "no": 1627,
+  "file": "1627.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We found more, and now there are 16.",
+  "text": "We found more, and now there are sixteen."
+ },
+ {
+  "no": 1628,
+  "file": "1628.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "We found more, and now there are 17.",
+  "text": "We found more, and now there are seventeen."
+ },
+ {
+  "no": 1629,
+  "file": "1629.mp3",
+  "keys": [
+   "bonus"
+  ],
   "display": "We found more, and now there are 18.",
   "text": "We found more, and now there are eighteen."
+ },
+ {
+  "no": 1630,
+  "file": "1630.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "This is closest to 30.",
+  "text": "This is closest to thirty."
+ },
+ {
+  "no": 1631,
+  "file": "1631.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "This is closest to 40.",
+  "text": "This is closest to forty."
+ },
+ {
+  "no": 1632,
+  "file": "1632.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "This is closest to 50.",
+  "text": "This is closest to fifty."
+ },
+ {
+  "no": 1633,
+  "file": "1633.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "This is closest to 60.",
+  "text": "This is closest to sixty."
+ },
+ {
+  "no": 1634,
+  "file": "1634.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "This is closest to 70.",
+  "text": "This is closest to seventy."
+ },
+ {
+  "no": 1635,
+  "file": "1635.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "This is closest to 80.",
+  "text": "This is closest to eighty."
+ },
+ {
+  "no": 1636,
+  "file": "1636.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Start here and add 2 each time.",
+  "text": "Start here and add two each time."
+ },
+ {
+  "no": 1637,
+  "file": "1637.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Find the number that is 2 more.",
+  "text": "Find the number that is two more."
+ },
+ {
+  "no": 1638,
+  "file": "1638.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Start here and add 5 each time.",
+  "text": "Start here and add five each time."
+ },
+ {
+  "no": 1639,
+  "file": "1639.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Find the number that is 5 more.",
+  "text": "Find the number that is five more."
+ },
+ {
+  "no": 1640,
+  "file": "1640.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Start here and add 10 each time.",
+  "text": "Start here and add ten each time."
+ },
+ {
+  "no": 1641,
+  "file": "1641.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Find the number that is 10 more.",
+  "text": "Find the number that is ten more."
+ },
+ {
+  "no": 1642,
+  "file": "1642.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "1 and…",
+  "text": "One and…"
+ },
+ {
+  "no": 1643,
+  "file": "1643.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "2 and…",
+  "text": "Two and…"
+ },
+ {
+  "no": 1644,
+  "file": "1644.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "3 and…",
+  "text": "Three and…"
+ },
+ {
+  "no": 1645,
+  "file": "1645.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4 and…",
+  "text": "Four and…"
+ },
+ {
+  "no": 1646,
+  "file": "1646.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5 and…",
+  "text": "Five and…"
+ },
+ {
+  "no": 1647,
+  "file": "1647.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6 and…",
+  "text": "Six and…"
+ },
+ {
+  "no": 1648,
+  "file": "1648.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7 and…",
+  "text": "Seven and…"
+ },
+ {
+  "no": 1649,
+  "file": "1649.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8 and…",
+  "text": "Eight and…"
+ },
+ {
+  "no": 1650,
+  "file": "1650.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9 and…",
+  "text": "Nine and…"
+ },
+ {
+  "no": 1651,
+  "file": "1651.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10 and…",
+  "text": "Ten and…"
+ },
+ {
+  "no": 1652,
+  "file": "1652.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "20 won!",
+  "text": "Twenty won!"
+ },
+ {
+  "no": 1653,
+  "file": "1653.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "30 won!",
+  "text": "Thirty won!"
+ },
+ {
+  "no": 1654,
+  "file": "1654.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "40 won!",
+  "text": "Forty won!"
+ },
+ {
+  "no": 1655,
+  "file": "1655.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "50 won!",
+  "text": "Fifty won!"
+ },
+ {
+  "no": 1656,
+  "file": "1656.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "60 won!",
+  "text": "Sixty won!"
+ },
+ {
+  "no": 1657,
+  "file": "1657.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "70 won!",
+  "text": "Seventy won!"
+ },
+ {
+  "no": 1658,
+  "file": "1658.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "80 won!",
+  "text": "Eighty won!"
+ },
+ {
+  "no": 1659,
+  "file": "1659.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "90 won!",
+  "text": "Ninety won!"
+ },
+ {
+  "no": 1660,
+  "file": "1660.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "100 won!",
+  "text": "One hundred won!"
+ },
+ {
+  "no": 1661,
+  "file": "1661.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "110 won!",
+  "text": "One hundred ten won!"
+ },
+ {
+  "no": 1662,
+  "file": "1662.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "120 won!",
+  "text": "One hundred twenty won!"
+ },
+ {
+  "no": 1663,
+  "file": "1663.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "130 won!",
+  "text": "One hundred thirty won!"
+ },
+ {
+  "no": 1664,
+  "file": "1664.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "140 won!",
+  "text": "One hundred forty won!"
+ },
+ {
+  "no": 1665,
+  "file": "1665.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "150 won!",
+  "text": "One hundred fifty won!"
+ },
+ {
+  "no": 1666,
+  "file": "1666.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "160 won!",
+  "text": "One hundred sixty won!"
+ },
+ {
+  "no": 1667,
+  "file": "1667.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "170 won!",
+  "text": "One hundred seventy won!"
+ },
+ {
+  "no": 1668,
+  "file": "1668.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "180 won!",
+  "text": "One hundred eighty won!"
+ },
+ {
+  "no": 1669,
+  "file": "1669.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "190 won!",
+  "text": "One hundred ninety won!"
+ },
+ {
+  "no": 1670,
+  "file": "1670.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "200 won!",
+  "text": "Two hundred won!"
+ },
+ {
+  "no": 1671,
+  "file": "1671.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "210 won!",
+  "text": "Two hundred ten won!"
+ },
+ {
+  "no": 1672,
+  "file": "1672.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "220 won!",
+  "text": "Two hundred twenty won!"
+ },
+ {
+  "no": 1673,
+  "file": "1673.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "230 won!",
+  "text": "Two hundred thirty won!"
+ },
+ {
+  "no": 1674,
+  "file": "1674.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "240 won!",
+  "text": "Two hundred forty won!"
+ },
+ {
+  "no": 1675,
+  "file": "1675.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "250 won!",
+  "text": "Two hundred fifty won!"
+ },
+ {
+  "no": 1676,
+  "file": "1676.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "260 won!",
+  "text": "Two hundred sixty won!"
+ },
+ {
+  "no": 1677,
+  "file": "1677.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "270 won!",
+  "text": "Two hundred seventy won!"
+ },
+ {
+  "no": 1678,
+  "file": "1678.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "280 won!",
+  "text": "Two hundred eighty won!"
+ },
+ {
+  "no": 1679,
+  "file": "1679.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "290 won!",
+  "text": "Two hundred ninety won!"
+ },
+ {
+  "no": 1680,
+  "file": "1680.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "300 won!",
+  "text": "Three hundred won!"
+ },
+ {
+  "no": 1681,
+  "file": "1681.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "310 won!",
+  "text": "Three hundred ten won!"
+ },
+ {
+  "no": 1682,
+  "file": "1682.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "320 won!",
+  "text": "Three hundred twenty won!"
+ },
+ {
+  "no": 1683,
+  "file": "1683.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "330 won!",
+  "text": "Three hundred thirty won!"
+ },
+ {
+  "no": 1684,
+  "file": "1684.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "340 won!",
+  "text": "Three hundred forty won!"
+ },
+ {
+  "no": 1685,
+  "file": "1685.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "350 won!",
+  "text": "Three hundred fifty won!"
+ },
+ {
+  "no": 1686,
+  "file": "1686.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "360 won!",
+  "text": "Three hundred sixty won!"
+ },
+ {
+  "no": 1687,
+  "file": "1687.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "370 won!",
+  "text": "Three hundred seventy won!"
+ },
+ {
+  "no": 1688,
+  "file": "1688.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "380 won!",
+  "text": "Three hundred eighty won!"
+ },
+ {
+  "no": 1689,
+  "file": "1689.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "510 won!",
+  "text": "Five hundred ten won!"
+ },
+ {
+  "no": 1690,
+  "file": "1690.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "520 won!",
+  "text": "Five hundred twenty won!"
+ },
+ {
+  "no": 1691,
+  "file": "1691.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "530 won!",
+  "text": "Five hundred thirty won!"
+ },
+ {
+  "no": 1692,
+  "file": "1692.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "540 won!",
+  "text": "Five hundred forty won!"
+ },
+ {
+  "no": 1693,
+  "file": "1693.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "550 won!",
+  "text": "Five hundred fifty won!"
+ },
+ {
+  "no": 1694,
+  "file": "1694.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "560 won!",
+  "text": "Five hundred sixty won!"
+ },
+ {
+  "no": 1695,
+  "file": "1695.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "570 won!",
+  "text": "Five hundred seventy won!"
+ },
+ {
+  "no": 1696,
+  "file": "1696.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "580 won!",
+  "text": "Five hundred eighty won!"
+ },
+ {
+  "no": 1697,
+  "file": "1697.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "590 won!",
+  "text": "Five hundred ninety won!"
+ },
+ {
+  "no": 1698,
+  "file": "1698.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "600 won!",
+  "text": "Six hundred won!"
+ },
+ {
+  "no": 1699,
+  "file": "1699.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "610 won!",
+  "text": "Six hundred ten won!"
+ },
+ {
+  "no": 1700,
+  "file": "1700.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "620 won!",
+  "text": "Six hundred twenty won!"
+ },
+ {
+  "no": 1701,
+  "file": "1701.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "630 won!",
+  "text": "Six hundred thirty won!"
+ },
+ {
+  "no": 1702,
+  "file": "1702.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "640 won!",
+  "text": "Six hundred forty won!"
+ },
+ {
+  "no": 1703,
+  "file": "1703.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "650 won!",
+  "text": "Six hundred fifty won!"
+ },
+ {
+  "no": 1704,
+  "file": "1704.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "660 won!",
+  "text": "Six hundred sixty won!"
+ },
+ {
+  "no": 1705,
+  "file": "1705.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "670 won!",
+  "text": "Six hundred seventy won!"
+ },
+ {
+  "no": 1706,
+  "file": "1706.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "680 won!",
+  "text": "Six hundred eighty won!"
+ },
+ {
+  "no": 1707,
+  "file": "1707.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "690 won!",
+  "text": "Six hundred ninety won!"
+ },
+ {
+  "no": 1708,
+  "file": "1708.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "700 won!",
+  "text": "Seven hundred won!"
+ },
+ {
+  "no": 1709,
+  "file": "1709.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "710 won!",
+  "text": "Seven hundred ten won!"
+ },
+ {
+  "no": 1710,
+  "file": "1710.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "720 won!",
+  "text": "Seven hundred twenty won!"
+ },
+ {
+  "no": 1711,
+  "file": "1711.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "730 won!",
+  "text": "Seven hundred thirty won!"
+ },
+ {
+  "no": 1712,
+  "file": "1712.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "740 won!",
+  "text": "Seven hundred forty won!"
+ },
+ {
+  "no": 1713,
+  "file": "1713.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "750 won!",
+  "text": "Seven hundred fifty won!"
+ },
+ {
+  "no": 1714,
+  "file": "1714.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "760 won!",
+  "text": "Seven hundred sixty won!"
+ },
+ {
+  "no": 1715,
+  "file": "1715.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "770 won!",
+  "text": "Seven hundred seventy won!"
+ },
+ {
+  "no": 1716,
+  "file": "1716.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "780 won!",
+  "text": "Seven hundred eighty won!"
+ },
+ {
+  "no": 1717,
+  "file": "1717.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "800 won!",
+  "text": "Eight hundred won!"
+ },
+ {
+  "no": 1718,
+  "file": "1718.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "810 won!",
+  "text": "Eight hundred ten won!"
+ },
+ {
+  "no": 1719,
+  "file": "1719.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "820 won!",
+  "text": "Eight hundred twenty won!"
+ },
+ {
+  "no": 1720,
+  "file": "1720.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "830 won!",
+  "text": "Eight hundred thirty won!"
+ },
+ {
+  "no": 1721,
+  "file": "1721.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "850 won!",
+  "text": "Eight hundred fifty won!"
+ },
+ {
+  "no": 1722,
+  "file": "1722.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "860 won!",
+  "text": "Eight hundred sixty won!"
+ },
+ {
+  "no": 1723,
+  "file": "1723.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "870 won!",
+  "text": "Eight hundred seventy won!"
+ },
+ {
+  "no": 1724,
+  "file": "1724.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "900 won!",
+  "text": "Nine hundred won!"
+ },
+ {
+  "no": 1725,
+  "file": "1725.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "910 won!",
+  "text": "Nine hundred ten won!"
+ },
+ {
+  "no": 1726,
+  "file": "1726.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "920 won!",
+  "text": "Nine hundred twenty won!"
+ },
+ {
+  "no": 1727,
+  "file": "1727.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "950 won!",
+  "text": "Nine hundred fifty won!"
+ },
+ {
+  "no": 1728,
+  "file": "1728.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "960 won!",
+  "text": "Nine hundred sixty won!"
+ },
+ {
+  "no": 1729,
+  "file": "1729.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The difference is 2.",
+  "text": "The difference is two."
+ },
+ {
+  "no": 1730,
+  "file": "1730.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The difference is 3.",
+  "text": "The difference is three."
+ },
+ {
+  "no": 1731,
+  "file": "1731.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The difference is 4.",
+  "text": "The difference is four."
+ },
+ {
+  "no": 1732,
+  "file": "1732.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The difference is 5.",
+  "text": "The difference is five."
+ },
+ {
+  "no": 1733,
+  "file": "1733.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The most: Apple!",
+  "text": "The most: Apple!"
+ },
+ {
+  "no": 1734,
+  "file": "1734.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The fewest: Apple!",
+  "text": "The fewest: Apple!"
+ },
+ {
+  "no": 1735,
+  "file": "1735.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The most: Pear!",
+  "text": "The most: Pear!"
+ },
+ {
+  "no": 1736,
+  "file": "1736.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The fewest: Pear!",
+  "text": "The fewest: Pear!"
+ },
+ {
+  "no": 1737,
+  "file": "1737.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The most: Blueberry!",
+  "text": "The most: Blueberry!"
+ },
+ {
+  "no": 1738,
+  "file": "1738.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The fewest: Blueberry!",
+  "text": "The fewest: Blueberry!"
+ },
+ {
+  "no": 1739,
+  "file": "1739.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The most: Acorn!",
+  "text": "The most: Acorn!"
+ },
+ {
+  "no": 1740,
+  "file": "1740.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "The fewest: Acorn!",
+  "text": "The fewest: Acorn!"
+ },
+ {
+  "no": 1741,
+  "file": "1741.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "3 cm!",
+  "text": "Three cm!"
+ },
+ {
+  "no": 1742,
+  "file": "1742.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "3 hops!",
+  "text": "Three hops!"
+ },
+ {
+  "no": 1743,
+  "file": "1743.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4 cm!",
+  "text": "Four cm!"
+ },
+ {
+  "no": 1744,
+  "file": "1744.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4 hops!",
+  "text": "Four hops!"
+ },
+ {
+  "no": 1745,
+  "file": "1745.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5 cm!",
+  "text": "Five cm!"
+ },
+ {
+  "no": 1746,
+  "file": "1746.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5 hops!",
+  "text": "Five hops!"
+ },
+ {
+  "no": 1747,
+  "file": "1747.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6 cm!",
+  "text": "Six cm!"
+ },
+ {
+  "no": 1748,
+  "file": "1748.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6 hops!",
+  "text": "Six hops!"
+ },
+ {
+  "no": 1749,
+  "file": "1749.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7 cm!",
+  "text": "Seven cm!"
+ },
+ {
+  "no": 1750,
+  "file": "1750.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7 hops!",
+  "text": "Seven hops!"
+ },
+ {
+  "no": 1751,
+  "file": "1751.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8 cm!",
+  "text": "Eight cm!"
+ },
+ {
+  "no": 1752,
+  "file": "1752.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8 hops!",
+  "text": "Eight hops!"
+ },
+ {
+  "no": 1753,
+  "file": "1753.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9 cm!",
+  "text": "Nine cm!"
+ },
+ {
+  "no": 1754,
+  "file": "1754.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9 hops!",
+  "text": "Nine hops!"
+ },
+ {
+  "no": 1755,
+  "file": "1755.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10 cm!",
+  "text": "Ten cm!"
+ },
+ {
+  "no": 1756,
+  "file": "1756.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10 hops!",
+  "text": "Ten hops!"
+ },
+ {
+  "no": 1757,
+  "file": "1757.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "2 cm longer!",
+  "text": "Two cm longer!"
+ },
+ {
+  "no": 1758,
+  "file": "1758.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "3 cm longer!",
+  "text": "Three cm longer!"
+ },
+ {
+  "no": 1759,
+  "file": "1759.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "4 cm longer!",
+  "text": "Four cm longer!"
+ },
+ {
+  "no": 1760,
+  "file": "1760.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5 cm longer!",
+  "text": "Five cm longer!"
+ },
+ {
+  "no": 1761,
+  "file": "1761.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Here are the acorns.",
+  "text": "Here are the acorns."
+ },
+ {
+  "no": 1762,
+  "file": "1762.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Have a good look, then put some in the basket.",
+  "text": "Have a good look, then put some in the basket."
+ },
+ {
+  "no": 1763,
+  "file": "1763.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Left 1!",
+  "text": "Left one!"
+ },
+ {
+  "no": 1764,
+  "file": "1764.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Left 2!",
+  "text": "Left two!"
+ },
+ {
+  "no": 1765,
+  "file": "1765.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Left 3!",
+  "text": "Left three!"
+ },
+ {
+  "no": 1766,
+  "file": "1766.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Left 4!",
+  "text": "Left four!"
+ },
+ {
+  "no": 1767,
+  "file": "1767.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Up 1!",
+  "text": "Up one!"
+ },
+ {
+  "no": 1768,
+  "file": "1768.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Up 2!",
+  "text": "Up two!"
+ },
+ {
+  "no": 1769,
+  "file": "1769.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Up 3!",
+  "text": "Up three!"
+ },
+ {
+  "no": 1770,
+  "file": "1770.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Up 4!",
+  "text": "Up four!"
+ },
+ {
+  "no": 1771,
+  "file": "1771.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Down 1!",
+  "text": "Down one!"
+ },
+ {
+  "no": 1772,
+  "file": "1772.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Down 2!",
+  "text": "Down two!"
+ },
+ {
+  "no": 1773,
+  "file": "1773.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Down 3!",
+  "text": "Down three!"
+ },
+ {
+  "no": 1774,
+  "file": "1774.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Down 4!",
+  "text": "Down four!"
+ },
+ {
+  "no": 1775,
+  "file": "1775.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Right 1!",
+  "text": "Right one!"
+ },
+ {
+  "no": 1776,
+  "file": "1776.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Right 2!",
+  "text": "Right two!"
+ },
+ {
+  "no": 1777,
+  "file": "1777.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Right 3!",
+  "text": "Right three!"
+ },
+ {
+  "no": 1778,
+  "file": "1778.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "Right 4!",
+  "text": "Right four!"
+ },
+ {
+  "no": 1779,
+  "file": "1779.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "5 steps!",
+  "text": "Five steps!"
+ },
+ {
+  "no": 1780,
+  "file": "1780.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "6 steps!",
+  "text": "Six steps!"
+ },
+ {
+  "no": 1781,
+  "file": "1781.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "7 steps!",
+  "text": "Seven steps!"
+ },
+ {
+  "no": 1782,
+  "file": "1782.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "8 steps!",
+  "text": "Eight steps!"
+ },
+ {
+  "no": 1783,
+  "file": "1783.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "9 steps!",
+  "text": "Nine steps!"
+ },
+ {
+  "no": 1784,
+  "file": "1784.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "10 steps!",
+  "text": "Ten steps!"
+ },
+ {
+  "no": 1785,
+  "file": "1785.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "11 steps!",
+  "text": "Eleven steps!"
+ },
+ {
+  "no": 1786,
+  "file": "1786.mp3",
+  "keys": [
+   "bonus"
+  ],
+  "display": "12 steps!",
+  "text": "Twelve steps!"
  }
 ]
