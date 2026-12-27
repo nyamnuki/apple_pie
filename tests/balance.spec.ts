@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { startApp, seed, makeSave, goToRegion, readSave, collectProblems } from './helpers';
+import { startApp, seed, makeSave, goToRegion, readSave, collectProblems, expectTried } from './helpers';
 import { en } from '../src/i18n/locales/en';
 import { ko } from '../src/i18n/locales/ko';
 
@@ -76,7 +76,7 @@ test('틀린 수를 올리면 저울이 기울어 알려 주고, 두 번 틀리�
   await choice(page, total).click();
   await expect(state(page)).toHaveAttribute('data-balance-state', 'right');
   await expect(talk(page)).toHaveText(en.balance.heavy);
-  await expect(choice(page, total)).toBeDisabled();
+  await expectTried(choice(page, total));
   const ns = await page.locator('[data-balance-choice]').evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-balance-choice'))));
   await choice(page, ns.find((n) => n !== answer && n !== total)!).click();
   await expect(talk(page)).toHaveText(`${en.math.foundTogether} ${en.balance.same} ${en.balance.meaning}`);

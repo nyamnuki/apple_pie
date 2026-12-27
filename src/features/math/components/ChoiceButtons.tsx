@@ -1,4 +1,5 @@
-import { Check, X } from '../../../components/icons';
+import { Check } from '../../../components/icons';
+import TriedMark, { TRIED } from '../../../components/TriedMark';
 import AssetIcon from '../../../components/AssetIcon';
 import { MATH_ITEMS, itemManyKey, itemNameKey } from '../../../data/math/items';
 import { useI18n } from '../../../i18n';
@@ -10,7 +11,7 @@ const isTime = (c: MathAnswer) => typeof c === 'string' && /^\d{1,2}:\d\d$/.test
 interface Props {
   choices: MathAnswer[];
   scene?: MathScene; // 이 선택지의 장면 (비교 문제는 두 묶음의 물건 이름을 버튼에 쓴다)
-  tried?: MathAnswer[]; // 이미 고른 오답 (흐리게 + ✕)
+  tried?: MathAnswer[]; // 이미 고른 오답 (취소선 + ✕, 흐리게 하지 않는다)
   chosen?: MathAnswer | null; // 맞힌 답 (✓)
   locked?: boolean; // 잠시 고를 수 없음 (직접 해 보기·같이 해 보기를 끝내야 다시 고른다)
   onChoose: (answer: MathAnswer) => void;
@@ -45,8 +46,8 @@ export default function ChoiceButtons({ choices, scene, tried = [], chosen = nul
             aria-label={isTried ? t('math.a11y.triedChoice', { choice: label }) : label}
             className={`relative flex min-h-[72px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:335px)]:!min-h-[48px] [@media(min-height:501px)_and_(max-height:700px)]:min-h-[60px] items-center justify-center gap-2 rounded-3xl ${items && choices.length > 3 ? 'px-1 [@media(min-height:501px)_and_(max-height:600px)]:!py-0.5' : longWord ? 'px-1' : 'px-3'} py-2 font-bold shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${
               // 비교 문제 답(글자)은 좁은 폰에서도 한 줄에 3개가 들어가도록 조금 작게, 필요하면 두 줄
-              numeric ? 'text-4xl' : items ? 'text-xl' : longWord ? 'text-[min(1.05rem,4.1vw)] leading-tight' : 'text-lg leading-tight sm:text-xl'
-            } ${isChosen ? 'bg-sage ring-4 ring-wood' : 'bg-cream'} ${isTried ? 'opacity-40 shadow-none line-through' : locked && !isChosen ? 'opacity-60 shadow-none' : ''}`}
+              numeric ? `text-4xl ${isTried ? "[html[data-text='xlarge']_&]:text-3xl" : ''}` : items ? 'text-xl' : longWord ? 'text-[min(1.05rem,4.1vw)] leading-tight' : 'text-lg leading-tight sm:text-xl'
+            } ${isChosen ? 'bg-sage ring-4 ring-wood' : 'bg-cream'} ${isTried ? TRIED : locked && !isChosen ? 'opacity-60 shadow-none' : ''}`}
           >
             {/* 물건 답은 그림 + 작은 이름 (한 줄에 넷이면 양옆 여백을 줄이고 긴 이름은 작게: 좁은 폰 영어에서 Mushroom 이 잘리지 않게) */}
             {isItem(c) ? (
@@ -57,7 +58,7 @@ export default function ChoiceButtons({ choices, scene, tried = [], chosen = nul
             ) : (
               label
             )}
-            {isTried && <X size={24} strokeWidth={3} aria-hidden className="absolute right-2 top-2" />}
+            {isTried && <TriedMark picture={items} />}
             {isChosen && <Check size={numeric ? 22 : 28} strokeWidth={3} aria-hidden className={`absolute ${numeric ? 'right-1 top-0.5' : 'right-2 top-2'}`} />}
           </button>
         );

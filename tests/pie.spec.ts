@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { seed, makeSave, readSave, collectProblems } from './helpers';
+import { seed, makeSave, readSave, collectProblems, expectTried } from './helpers';
 import { GAMES, OPEN, openBonus } from './bonusGames';
 import { ko } from '../src/i18n/locales/ko';
 import type { PieRound } from '../src/features/pie/pie';
@@ -49,7 +49,7 @@ test('반만 남은 파이: 틀리면 가운데에 줄을 긋고, 두 번 틀리
   await pick(page, wrong[0]).click();
   await expect(page.getByText(ko.pie.hintHalf)).toBeVisible();
   await expect(board(page)).toHaveAttribute('data-pie-hinted', '');
-  await expect(pick(page, wrong[0])).toBeDisabled();
+  await expectTried(pick(page, wrong[0]));
   await pick(page, wrong[1]).click();
   await expect(board(page)).toHaveAttribute('data-pie-state', 'together');
 });

@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
@@ -164,7 +165,8 @@ function Counting({ round, fresh, index, onBack, onNext }: { round: CubeRound; f
           ) : count ? (
             <div role="group" aria-label={t('math.a11y.choicesLabel')} className="grid grid-cols-4 gap-2">
               {round.counts.map((c) => (
-                <BigButton key={c} size="lg" variant="soft" className={`!px-1 !text-[min(1.875rem,8.5vw,32px)] ${wrong.includes(String(c)) ? 'line-through' : ''}`} disabled={wrong.includes(String(c))} aria-label={num(c)} data-cubes-choice={c} onClick={() => choose(String(c))}>
+                <BigButton key={c} size="lg" variant="soft" className={`!px-1 !text-[min(1.875rem,8.5vw,32px)] ${wrong.includes(String(c)) ? TRIED : ''}`} disabled={wrong.includes(String(c))} aria-label={num(c)} data-cubes-choice={c} onClick={() => choose(String(c))}>
+                  {wrong.includes(String(c)) && <TriedMark />}
                   {num(c)}
                 </BigButton>
               ))}
@@ -172,7 +174,8 @@ function Counting({ round, fresh, index, onBack, onNext }: { round: CubeRound; f
           ) : (
             <div role="group" aria-label={t('math.a11y.choicesLabel')} className="grid grid-cols-3 gap-2">
               {round.tops.map((b, i) => (
-                <BigButton key={b} variant="soft" className={`min-w-0 !px-1 !py-1 ${wrong.includes(b) ? 'opacity-50' : ''}`} disabled={wrong.includes(b)} aria-label={t('cubes.a11y.top', { n: num(i + 1) })} data-cubes-choice={b} onClick={() => choose(b)}>
+                <BigButton key={b} variant="soft" className={`min-w-0 !px-1 !py-1 ${wrong.includes(b) ? TRIED : ''}`} disabled={wrong.includes(b)} aria-label={t('cubes.a11y.top', { n: num(i + 1) })} data-cubes-choice={b} onClick={() => choose(b)}>
+                  {wrong.includes(b) && <TriedMark picture />}
                   <TopArt base={b} />
                 </BigButton>
               ))}

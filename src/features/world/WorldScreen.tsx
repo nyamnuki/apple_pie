@@ -129,11 +129,14 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
     (r: number, smooth: boolean) => {
       const el = sceneRef.current;
       if (!el) return;
-      const top = Math.max(0, (r + 0.5) * TILE * scale - el.clientHeight * 0.55);
+      let top = Math.max(0, (r + 0.5) * TILE * scale - el.clientHeight * 0.55);
+      // 마을 문 앞에 멈추면 집 위 이름표까지 보이게 조금 위로 (낮은 화면에서 이름표가 지도 창 밖으로 밀리지 않게). 루루 발은 늘 보이게
+      const at = route.current.length ? undefined : placeAt(map, tileRef.current);
+      if (at?.kind === 'village') top = Math.min(top, Math.max(at.rect.r * TILE * scale, (r + 1) * TILE * scale + 4 - el.clientHeight, 0));
       if (typeof el.scrollTo === 'function') el.scrollTo({ top, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
       else el.scrollTop = top;
     },
-    [scale, reduceMotion],
+    [scale, reduceMotion, map],
   );
   useLayoutEffect(() => {
     follow(tileRef.current.r, false);
@@ -398,15 +401,20 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
               if (p.kind !== 'village') return null;
               const locked = lockedPlace(p);
               const prog = regionProgress(p.region, game.completedLessons);
+              // 이름표는 집 가운데에. 아주 큰 글씨처럼 이름표가 넓으면 지도 끝에서 멈추고 안쪽으로 늘어난다 (safe center: 넘치면 시작 쪽에 맞춤)
+              const mid = px((p.rect.c + p.rect.w / 2) * TILE);
+              const right = mid > px(WIDTH) / 2;
+              const half = (right ? px(WIDTH) - mid : mid) - 2;
               return (
                 <span
                   key={`plate-${p.id}`}
                   aria-hidden="true"
                   className="pointer-events-none absolute z-[4] flex justify-center"
-                  style={{ left: px(p.rect.c * TILE), top: px(p.rect.r * TILE) + 4, width: px(p.rect.w * TILE) }}
+                  style={{ left: mid - half, top: px(p.rect.r * TILE) + 4, width: half * 2, justifyContent: 'safe center', direction: right ? 'rtl' : 'ltr' }}
                 >
                   <span
                     data-plate-for={p.region}
+                    dir="ltr"
                     className={`flex items-center gap-1 whitespace-nowrap rounded-lg border-2 px-2 py-0.5 text-base font-bold leading-snug shadow ${locked ? 'border-[#5a4a5a] bg-[#e6e1ee] text-[#3e3346]' : 'border-[#3b2a1e] bg-[#fff4dc] text-[#3b2a1e]'}`}
                   >
                     {locked && <Lock size={14} />}
@@ -468,7 +476,8 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
             <span data-lulu={`${tile.c},${tile.r}`} data-at={here?.id} data-walking={moving ? '' : undefined} className="contents">
               <Standing url={luluSrc} w={LULU_W} h={LULU_H} x={lx} y={ly} scale={scale} z={6} />
             </span>
-            {here && (
+            {/* 마을 문 앞에서는 말풍선을 빼고 (집 위 이름표와 아래 안내 칸에 이미 이름이 있다), 이름표가 없는 가게·천막·집에서만 */}
+            {here && here.kind !== 'village' && (
               <span
                 data-bubble={here.id}
                 aria-hidden="true"

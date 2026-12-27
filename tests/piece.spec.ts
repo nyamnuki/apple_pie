@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { seed, makeSave, readSave, collectProblems } from './helpers';
+import { seed, makeSave, readSave, collectProblems, expectTried } from './helpers';
 import { GAMES, OPEN, openBonus } from './bonusGames';
 import { ko } from '../src/i18n/locales/ko';
 
@@ -49,7 +49,7 @@ test('돌아간 조각: 힌트를 누르면 모두 돌려 주고, 두 번 틀리
   const answer = await right(page);
   const wrong = [0, 1, 2, 3].filter((i) => i !== answer);
   await pick(page, wrong[0]).click();
-  await expect(pick(page, wrong[0])).toBeDisabled();
+  await expectTried(pick(page, wrong[0]));
   await pick(page, wrong[1]).click();
   await expect(board(page)).toHaveAttribute('data-piece-state', 'together');
 });

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { seed, makeSave, readSave, collectProblems } from './helpers';
+import { seed, makeSave, readSave, collectProblems, expectTried } from './helpers';
 import { GAMES, OPEN, openBonus } from './bonusGames';
 import { ko } from '../src/i18n/locales/ko';
 import { answer, stepOf, type TrainRound } from '../src/features/train/train';
@@ -52,7 +52,7 @@ test('힌트를 누르면 칸 사이에 얼마나 바뀌는지 나오고, 두 �
   await expect(page.locator('[data-train-hop]').first()).toHaveText(`${step > 0 ? '+' : '-'}${Math.abs(step)}`);
   const wrong = r.picks.filter((n) => n !== answer(r));
   await pick(page, wrong[0]).click();
-  await expect(pick(page, wrong[0])).toBeDisabled();
+  await expectTried(pick(page, wrong[0]));
   await pick(page, wrong[1]).click();
   await expect(board(page)).toHaveAttribute('data-train-state', 'together');
   await expect(page.locator('[data-train-car="?"]')).toHaveCount(0);

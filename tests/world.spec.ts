@@ -26,7 +26,9 @@ test('처음 지도: 도트 지도가 깔리고, 루루는 지금 할 마을(도
   await toWorld(page);
   await expect(page.locator('img[data-world-art]')).toBeVisible();
   await expect(lulu(page)).toHaveAttribute('data-at', 'village-acornVillage');
-  await expect(page.locator('[data-bubble="village-acornVillage"]')).toHaveText('Acorn Village');
+  // 마을 이름은 집 위 이름표와 아래 안내 칸에만, 루루 머리 위에는 또 쓰지 않는다
+  await expect(page.locator('[data-plate-for="acornVillage"]')).toContainText('Acorn Village');
+  await expect(page.locator('[data-bubble]')).toHaveCount(0);
   await expect(page.locator('[data-topics="acornVillage"]')).toBeVisible(); // 이 마을에서 배우는 것
   await expect(page.getByRole('button', { name: 'Go in' })).toBeVisible();
   await expect(page.locator('[data-world] button[data-current]')).toHaveAttribute('data-place', 'village-acornVillage');

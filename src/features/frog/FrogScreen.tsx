@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
@@ -173,7 +174,8 @@ function Compare({ round, stage, index, onBack, onNext }: { round: FrogRound; st
           ) : (
             <div role="group" aria-label={t('math.a11y.choicesLabel')} className="grid grid-cols-3 gap-2">
               {SIGNS.map((s) => (
-                <BigButton key={s} size="lg" variant="soft" className={`!px-1 !py-1 ${wrong.includes(s) ? 'opacity-40' : ''}`} disabled={wrong.includes(s)} aria-label={t(`frog.a11y.${SIGN_KEY[s]}`)} data-frog-choice={s} onClick={() => choose(s)}>
+                <BigButton key={s} size="lg" variant="soft" className={`!px-1 !py-1 ${wrong.includes(s) ? TRIED : ''}`} disabled={wrong.includes(s)} aria-label={t(`frog.a11y.${SIGN_KEY[s]}`)} data-frog-choice={s} onClick={() => choose(s)}>
+                  {wrong.includes(s) && <TriedMark picture />}
                   <SignArt sign={s} size={52} />
                 </BigButton>
               ))}

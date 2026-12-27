@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw, Star } from '../../components/icons';
@@ -188,11 +189,12 @@ function Round({ round, index, onBack, onNext }: { round: QuickRound; index: num
                       key={c}
                       size="lg"
                       variant="soft"
-                      className={`!px-2 !text-3xl ${tried ? 'line-through' : ''}`}
+                      className={`!px-2 !text-3xl ${tried ? TRIED : ''}`}
                       disabled={phase !== 'ask' || mustLook || tried}
                       aria-label={formatNumber(c)}
                       onClick={() => choose(c)}
                     >
+                      {tried && <TriedMark />}
                       {formatNumber(c)}
                     </BigButton>
                   );
