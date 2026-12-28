@@ -89,7 +89,7 @@ test('상자가 든 백업 파일을 되살려도 모두 그대로이고, 어른
 const SIZES = [[320, 568], [375, 553], [390, 664], [390, 844], [430, 932], [568, 320], [750, 340], [844, 390], [932, 430], [768, 1024], [1024, 768]] as const;
 for (const locale of ['ko', 'en'] as const)
   for (const textSize of ['normal', 'large', 'xlarge'] as const)
-    test(`내 방 단추 다섯 개가 빈칸 없이 놓인다 (${locale}, 글씨 ${textSize})`, async ({ page, context }, info) => {
+    test(`내 방 단추 다섯 개가 빈칸 없이 놓인다 (${locale}, 글씨 ${textSize})`, async ({ page, context }) => {
       await context.addInitScript((size) => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: size })), textSize);
       await seed(context, { save: oldSave(), locale });
       await page.goto('/');
@@ -115,6 +115,5 @@ for (const locale of ['ko', 'en'] as const)
           expect(b.cut, `${where} 잘린 글 ${b.name}`).toBe(false);
           expect(Math.min(b.width, b.height), `${where} 누르는 크기 ${b.name}`).toBeGreaterThanOrEqual(47.5);
         }
-        await page.screenshot({ path: info.outputPath(`room-${locale}-${textSize}-${width}x${height}.png`) });
       }
     });
