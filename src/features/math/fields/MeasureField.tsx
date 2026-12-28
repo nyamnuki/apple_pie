@@ -79,7 +79,7 @@ export default function MeasureField({ scene, mode, onDone }: { scene: Scene; mo
         {mode === 'static' ? <Block x={0} n={formatNumber(1)} /> : order.slice(0, placed).map((i) => <Block key={i} x={i * CELL} n={formatNumber(i + 1)} />)}
       </svg>
       {mode === 'interactive' && placed < scene.length && (
-        <BigButton variant="sage" onClick={() => pick(placed)} aria-label={t('math.a11y.addBlock')}>
+        <BigButton variant="sun" onClick={() => pick(placed)} aria-label={t('math.a11y.addBlock')}>
           <Plus size={26} strokeWidth={3} aria-hidden />
           <svg viewBox="0 0 40 34" width="34" height="30" aria-hidden="true">
             <rect x="2" y="2" width="36" height="30" rx="6" fill="#F5D0AD" stroke="#6B5444" strokeOpacity="0.6" strokeWidth="2" />

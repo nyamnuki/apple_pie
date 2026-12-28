@@ -344,7 +344,7 @@ export default function DecorateScreen({ onBack, initialPick = null }: { onBack:
               <FurnitureTray layout={layout} owned={game.furniture} onPick={pick} />
               {/* 모두 치우기 (한 번 더 묻기) → 치운 뒤에는 되돌리기 */}
               {undo?.cleared ? (
-                <BigButton variant="sage" onClick={restore}>
+                <BigButton variant="sun" onClick={restore}>
                   <RotateCcw size={24} aria-hidden />
                   {t('decorate.undoClear')}
                 </BigButton>

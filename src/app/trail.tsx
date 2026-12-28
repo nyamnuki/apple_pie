@@ -93,7 +93,7 @@ export const AREA_TONE: Record<Area, string> = {
   snack: 'bg-coral',
   daily: 'bg-sun',
   basket: 'bg-petal',
-  practice: 'bg-sage',
+  practice: 'bg-mist',
   quick: 'bg-sky',
   tenPairs: 'bg-apricot',
   starLine: 'bg-lavender',

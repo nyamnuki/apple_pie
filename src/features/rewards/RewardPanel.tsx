@@ -215,7 +215,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         )}
         {firstTown && onSeeRoom && onSeeMap && (
           <div className="grid grid-cols-2 gap-2">
-            <BigButton variant="sage" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onSeeRoom}>
+            <BigButton variant="apricot" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onSeeRoom}>
               <Sofa size={24} aria-hidden />
               {t('reward.seeRoom')}
             </BigButton>
@@ -225,13 +225,14 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             </BigButton>
           </div>
         )}
-        {/* 진한 나무색은 한 화면에 하나: 짧은 확인을 권할 때는 그 단추가 가장 중요하므로 공방은 초록으로 */}
-        <BigButton variant={onCheck ? 'sage' : 'primary'} size="lg" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={onWorkshop}>
+        {/* 진한 나무색은 한 화면에 하나: 짧은 확인을 권할 때는 그 단추가 가장 중요하므로 공방은 제 구역 색(산호)으로.
+            나머지 단추도 가는 곳의 색: 내 방 살구, 지도 초록, 다음 놀이 라벤더 */}
+        <BigButton variant={onCheck ? 'coral' : 'primary'} size="lg" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={onWorkshop}>
           <Hammer size={28} aria-hidden />
           {canMake ? t('reward.canMake', { name: canMake }) : t('reward.goWorkshop')}
         </BigButton>
         {next && (
-          <BigButton variant="sage" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={next.onClick}>
+          <BigButton variant="lavender" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={next.onClick}>
             <Play size={24} aria-hidden />
             {t('reward.nextGame', { title: next.title })}
           </BigButton>

@@ -61,7 +61,7 @@ export default function ClockField({ scene, mode, onDone }: { scene: Scene; mode
         <circle cx="100" cy="100" r="7" fill="#F5D0AD" stroke="#6B5444" strokeWidth="2" />
       </svg>
       {mode === 'interactive' && k < steps && (
-        <BigButton variant="sage" onClick={() => pick(k)} aria-label={t(scene.half ? 'math.a11y.turnMinute' : 'math.a11y.turnHour')}>
+        <BigButton variant="sun" onClick={() => pick(k)} aria-label={t(scene.half ? 'math.a11y.turnMinute' : 'math.a11y.turnHour')}>
           <RotateCw size={30} aria-hidden />
         </BigButton>
       )}
