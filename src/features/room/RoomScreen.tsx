@@ -296,9 +296,9 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
             )}
             {/* 버튼은 모두 64px 이상, 아이콘은 크게 글자는 조금 작게 (1-3, 1-4).
                 갈 곳마다 제 색과 그림: 들어가면 머리말 아래 길 표시 방울과 화면 바탕이 같은 색이다 (src/app/trail.tsx).
-                다섯 개라 '놀이하기'가 두 칸을 차지한다: 둘씩이면 1+2+2, 셋씩이면 2칸짜리+1 다음 3. 어느 쪽도 빈칸이 없다 */}
-            <nav className={`grid grid-cols-2 gap-3 [&>:first-child]:col-span-2 ${textSize === 'xlarge' ? '' : MENU_IN_THREES}`}>
-              <NavButton variant="sage" onClick={onPlay} icon={<MapFold size={32} aria-hidden />} label={t('menu.play')} />
+                가장 많이 누르는 '놀이하기'는 첫 줄에 길게, 나머지 네 개는 그 아래 같은 크기로 (2026-12-28 의견) */}
+            <nav className={`grid grid-cols-2 gap-3 ${textSize === 'xlarge' ? '' : `${MENU_IN_FOURS} ${FOUR_LABEL}`}`}>
+              <NavButton wide variant="sage" onClick={onPlay} icon={<MapFold size={32} aria-hidden />} label={t('menu.play')} />
               <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} badge={badgeOf(toPlace, 'room.badge.place')} />
               <NavButton variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} badge={badgeOf(toMake, 'room.badge.make')} />
               <NavButton variant="sky" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
@@ -317,18 +317,25 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
   );
 }
 
-// 아주 크지 않은 세로 화면에서는 다섯 단추를 셋씩 두 줄로(놀이하기는 두 칸): 둘씩 세 줄이면 아래 단추가 화면 밖으로 밀리고 방도 작아진다
-// (주소창이 있는 아이폰 사파리는 390×664). 옆으로 돌린 폰(높이 340 안팎)도 셋씩. 아주 큰 글씨나 아주 좁은 화면은 이름이 안 들어가서 그대로 둘씩
-const MENU_IN_THREES = '[@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:grid-cols-3 [@media(max-height:400px)]:grid-cols-3 [@media(max-height:400px)]:!gap-1 [@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:gap-2';
+// 아주 크지 않은 세로 화면과 옆으로 돌린 폰(높이 340 안팎)에서는 놀이하기 아래 네 단추를 한 줄에: 둘씩 두 줄이면 아래 단추가 화면 밖으로 밀리고 방도 작아진다
+// (주소창이 있는 아이폰 사파리는 390×664). 키 큰 화면, 아주 큰 글씨, 아주 좁은 화면은 둘씩 두 줄. 어느 쪽이든 네 단추의 크기는 서로 같다
+const MENU_IN_FOURS = '[@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:grid-cols-4 [@media(max-height:400px)]:grid-cols-4 [@media(max-height:400px)]:!gap-1 [@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:gap-2';
+// 한 줄에 넷일 때: 칸이 좁아 글자를 조금 작게 하고, 긴 이름은 두 줄까지
+const FOUR_LABEL = '[@media(min-width:360px)_and_(max-width:599px)_and_(min-height:501px)_and_(max-height:839px)]:[&>button:not(:first-child)]:!text-sm [@media(min-width:360px)_and_(max-width:599px)_and_(min-height:501px)_and_(max-height:839px)]:[&>button:not(:first-child)]:!px-0 [@media(min-width:360px)_and_(max-width:599px)_and_(min-height:501px)_and_(max-height:839px)]:[&>button:not(:first-child)]:!leading-[1.1]';
+
+const WIDE_NAV = 'relative col-span-full !min-h-[64px] !gap-3 !py-2 !text-xl [@media(max-height:700px)]:!py-1 [@media(max-height:400px)]:!text-lg';
+const SQUARE_NAV =
+  'relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!px-0 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2 [@media(max-height:400px)]:!flex-col [@media(max-height:400px)]:!gap-0.5 [@media(max-height:400px)]:!py-1 [@media(max-height:400px)]:!text-sm [@media(max-height:400px)]:[&>svg]:h-6 [@media(max-height:400px)]:[&>svg]:w-6';
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
 // badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
+// wide: 한 줄을 다 쓰는 단추 (놀이하기). 그림과 글자를 나란히, 글자를 조금 크게
 // 단추 안쪽 귀퉁이에 둔다 (밖으로 삐져나오면 좁은 화면에서 단추 글자가 잘린 것처럼 넘친다)
-function NavButton({ variant, onClick, icon, label, badge }: { variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
+function NavButton({ variant, onClick, icon, label, badge, wide = false }: { wide?: boolean; variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
   return (
     <BigButton
       variant={variant}
-      className="relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!px-0 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2 [@media(max-height:400px)]:!flex-col [@media(max-height:400px)]:!gap-0.5 [@media(max-height:400px)]:!py-1 [@media(max-height:400px)]:!text-sm [@media(max-height:400px)]:[&>svg]:h-6 [@media(max-height:400px)]:[&>svg]:w-6"
+      className={wide ? WIDE_NAV : SQUARE_NAV}
       onClick={onClick}
       aria-label={badge ? `${label}, ${badge.label}` : undefined}
     >
