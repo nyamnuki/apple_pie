@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { startApp, seed, makeSave, goToRegion, readSave, collectProblems, expectTried } from './helpers';
 import { en } from '../src/i18n/locales/en';
+import { ko } from '../src/i18n/locales/ko';
 import { TALES, answerOf, exprId, rightExpr, type StoryRound, type TaleId } from '../src/features/story/story';
 
 // 이야기 셈: 바람 언덕 놀이 목록 맨 아래의 덤 놀이
@@ -14,13 +15,14 @@ const setup = (context: Context, stage: number | null = null) =>
     if (s !== null) localStorage.setItem('mathTown.story', JSON.stringify({ stage: s }));
   }, stage);
 
-async function openStory(page: Page) {
+async function openStory(page: Page, locale: 'en' | 'ko' = 'en') {
+  const text = locale === 'ko' ? ko : en;
   await page.goto('/');
   await startApp(page);
-  await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await goToRegion(page, /^Windy Hill/);
-  await page.locator('[data-story-open]').getByRole('button', { name: new RegExp(en.story.title) }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.story.title);
+  await page.getByRole('button', { name: text.menu.play, exact: true }).click();
+  await goToRegion(page, new RegExp(`^${text.regions.windyHill}`));
+  await page.locator('[data-story-open]').getByRole('button', { name: new RegExp(text.story.title) }).first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.story.title);
 }
 const board = (page: Page) => page.locator('[data-story-board]');
 const round = async (page: Page) => {
@@ -116,7 +118,7 @@ for (const [width, height] of [
     expect(look.cell).toBeGreaterThan(14);
   });
 
-// 식이 두 줄이 되면 단추가 화면 아래로 밀렸다 (2026-12-28: '10 + 7'처럼 두 자리 수가 든 식). 단계마다 다섯 판을 끝까지 풀면서 본다
+// 식이 두 줄이 되면 단추가 화면 아래로 밀렸다 (2026-12-28: '10 + 7'처럼 두 자리 수가 든 식. 한국어 화면에서는 빼기 기호가 더 넓다). 단계마다 다섯 판을 끝까지 풀면서 본다
 for (const [width, height] of [
   [320, 568],
   [320, 640],
@@ -126,12 +128,12 @@ for (const [width, height] of [
   for (const stage of [0, 1, 2])
     test(`아주 큰 글씨에서도 식은 한 줄이고 단추가 화면 안에 다 보인다 ${width}x${height} 단계 ${stage}`, async ({ page, context }) => {
       await page.setViewportSize({ width, height });
-      await seed(context, { save: makeSave({ completedLessons: OPEN }) });
+      await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
       await context.addInitScript((s) => {
         localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: 'xlarge' }));
         localStorage.setItem('mathTown.story', JSON.stringify({ stage: s }));
       }, stage);
-      await openStory(page);
+      await openStory(page, 'ko');
       const problems = (where: string) =>
         page.evaluate((w) => {
           const found: string[] = [];
@@ -161,7 +163,7 @@ for (const [width, height] of [
         found.push(...(await problems(`${i + 1}판 답`)));
         await pickAnswer(page, answerOf(r));
         found.push(...(await problems(`${i + 1}판 끝`)));
-        await page.getByRole('button', { name: i === 4 ? 'Finish' : 'Next', exact: true }).click();
+        await page.getByRole('button', { name: i === 4 ? ko.math.finish : ko.math.next, exact: true }).click();
       }
       expect(found).toEqual([]);
     });
