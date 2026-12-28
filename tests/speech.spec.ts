@@ -335,6 +335,8 @@ for (const locale of ['ko', 'en'] as const)
         await seed(context, { save: makeSave({ resources: { acorn: 9, apple: 9 }, completedLessons: done }), locale });
         await page.goto('/');
         await startApp(page);
+        // 홈 화면 앱은 아래에 홈 막대 자리(34px)가 더 있다. 검사용 브라우저에는 없어서 넣어 준다
+        await page.addStyleTag({ content: '.safe-pad { padding-bottom: calc(34px + 1rem) !important; }' });
         const small = page.locator('[data-room-extras] [data-small]');
         await expect(small).toHaveCount(done === EXTRA_TWO ? 2 : 3);
         const column = done === EXTRA_THREE && textSize === 'xlarge';
@@ -362,6 +364,6 @@ for (const locale of ['ko', 'en'] as const)
             }
           }
           // 보통 글씨: 맨 아래 메뉴까지 밀지 않고 다 보인다
-          if (textSize === 'normal') expect(await page.locator('nav.grid button').last().evaluate((e) => e.getBoundingClientRect().bottom), `${where} 메뉴 아래 끝`).toBeLessThanOrEqual(height);
+          if (textSize === 'normal') expect(await page.locator('nav.grid button').last().evaluate((e) => e.getBoundingClientRect().bottom), `${where} 메뉴 아래 끝`).toBeLessThanOrEqual(height - 34);
         }
       });

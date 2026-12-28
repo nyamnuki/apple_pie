@@ -178,7 +178,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
               />
             )}
           </div>
-          <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:839px)]:min-h-[190px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
+          <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:839px)]:min-h-[160px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
             {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
             <ZoomableRoom className="min-h-0 w-full flex-1">
               <div ref={roomRef} className="h-full w-full">
