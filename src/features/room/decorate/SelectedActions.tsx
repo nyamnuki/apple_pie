@@ -49,12 +49,12 @@ export default function SelectedActions({ def, onMove, onTurn, onPutAway, onDone
         </div>
       )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 [@media(max-height:500px)]:grid-cols-2">
-        <BigButton variant="sage" onClick={onMove}>
+        <BigButton variant="sky" onClick={onMove}>
           <Move size={26} aria-hidden />
           {t('decorate.move')}
         </BigButton>
         {onTurn && (
-          <BigButton variant="sage" onClick={onTurn}>
+          <BigButton variant="lavender" onClick={onTurn}>
             <RotateCw size={26} aria-hidden />
             {t('decorate.turn')}
           </BigButton>

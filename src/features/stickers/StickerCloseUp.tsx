@@ -66,7 +66,7 @@ export default function StickerCloseUp({ list, index, onIndex, onClose }: Props)
             {t('stickers.from', { region: tKey(getRegion(sticker.region).nameKey) })}
           </p>
           {speakable && (
-            <BigButton variant="sage" onClick={() => speak(name, locale)}>
+            <BigButton variant="apricot" onClick={() => speak(name, locale)}>
               <Volume2 size={26} aria-hidden />
               {t('stickers.hear')}
             </BigButton>

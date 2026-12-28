@@ -105,7 +105,7 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onPlac
           <Hammer size={24} aria-hidden />
           {t('menu.workshop')}
         </BigButton>
-        <BigButton variant="sage" onClick={onDecorate}>
+        <BigButton variant="petal" onClick={onDecorate}>
           <Sofa size={24} aria-hidden />
           {t('menu.decorate')}
         </BigButton>

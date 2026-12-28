@@ -20,4 +20,9 @@ describe('색 이름', () => {
     }
     expect([...missing]).toEqual([]);
   });
+
+  it('초록 버튼은 지도로 가는 곳에만 (맞힌 답의 초록과 헷갈리지 않게)', () => {
+    const green = files('src').flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/<(?:BigButton|NavButton)[^>]*?variant=(?:"sage"|\{[^}]*'sage'[^}]*\})[\s\S]*?onClick=\{(\w+)/g)].map((m) => m[1]));
+    expect(green.sort()).toEqual(['onPlay', 'onSeeMap']);
+  });
 });

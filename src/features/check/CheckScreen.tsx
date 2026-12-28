@@ -71,7 +71,7 @@ export default function CheckScreen({ onRoom, onMap }: { onRoom: () => void; onM
               {t('reward.seeMap')}
             </BigButton>
           )}
-          <BigButton variant={passed ? 'soft' : 'sage'} size="lg" onClick={onRoom}>
+          <BigButton variant={passed ? 'soft' : 'apricot'} size="lg" onClick={onRoom}>
             {t('reward.seeRoom')}
           </BigButton>
         </div>

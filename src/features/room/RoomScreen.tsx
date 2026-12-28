@@ -249,7 +249,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                   <div className="flex min-w-0 flex-1 items-stretch">
                     <SmallButton
                       onClick={onPractice!}
-                      tone="bg-sage/60"
+                      tone="bg-mist"
                       data-practice-open=""
                       label={t('practice.title')}
                       aria-label={`${t('practice.title')}: ${t('practice.line')}`}

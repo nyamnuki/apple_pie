@@ -76,7 +76,7 @@ export default function HopsField({ scene, mode, onDone }: { scene: Scene; mode:
         </g>
       </svg>
       {mode === 'interactive' && done < steps && (
-        <BigButton variant="sage" onClick={() => pick(done)} aria-label={t('math.a11y.hop')}>
+        <BigButton variant="sun" onClick={() => pick(done)} aria-label={t('math.a11y.hop')}>
           <svg viewBox="0 0 40 24" width="44" height="26" aria-hidden="true" style={{ transform: dir < 0 ? 'scaleX(-1)' : undefined }}>
             <path d="M4 20 Q20 -4 36 20" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
             <path d="M30 14 l6 6 l2 -8" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />

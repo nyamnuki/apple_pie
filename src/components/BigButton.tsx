@@ -38,8 +38,8 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 // 아이가 누르기 쉬운 큰 버튼 (높이 최소 64px, 개선 프롬프트 1-4). 누르면 살짝 내려간다.
-// 쓰임: primary(진한 나무색) = 그 화면에서 가장 중요한 한 가지 / sage(초록) = 놀이·이동 / soft(크림) = 그만두기·뒤로 같은 보조 동작
-// sun·sky·petal·lavender·apricot·coral = 그 버튼이 가는 구역의 색 (src/app/trail.tsx 의 AREA_TONE)
+// 쓰임: primary(진한 나무색) = 그 화면에서 가장 중요한 한 가지 / sage(초록) = 지도로 가는 단추만 (맞힌 답의 초록이 흐려지지 않게, 2026-12-29 의견) / soft(크림) = 그만두기·뒤로 같은 보조 동작
+// sun·sky·petal·lavender·apricot·coral = 그 버튼이 가는 구역의 색 (src/app/trail.tsx 의 AREA_TONE). 놀이 속 '직접 해 보기' 단추는 그 단계 잎과 같은 sun, 이름 듣기는 apricot
 export default function BigButton({ variant = 'primary', size = 'md', className = '', children, ...rest }: Props) {
   return (
     <button
