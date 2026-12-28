@@ -66,8 +66,8 @@ test('놓을 수 없는 칸을 누르면 저절로 놓지 않고, 옆 빈 칸을
   await page.getByRole('button', { name: 'Put it here' }).click();
   await expect(guide(page)).toHaveText('Nice! It fits just right.');
   await expect(page.locator('[data-ghost]')).toHaveCount(0);
-  await page.waitForTimeout(300);
-  expect((await readSave(page)).room.placed.find((p: { furnitureId: string }) => p.furnitureId === 'toyChest')).toMatchObject({ gx: 0, gy: 3 });
+  // 앱은 0.3초 뒤에 저장한다: 똑같이 0.3초만 기다리면 느린 컴퓨터에서 어긋나므로 저장될 때까지 본다
+  await expect.poll(async () => (await readSave(page)).room.placed.find((p: { furnitureId: string }) => p.furnitureId === 'toyChest')).toMatchObject({ gx: 0, gy: 3 });
 });
 
 test('권한 자리 대신 다른 빈 칸을 누르면 그 칸에 놓는다, 그만두기는 아무것도 바꾸지 않는다', async ({ page, context }) => {

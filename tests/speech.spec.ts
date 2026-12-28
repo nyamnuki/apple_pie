@@ -287,7 +287,7 @@ test('읽어 주는 빠르기는 설정에 없고, 천천히로 저장된 폰도
   expect((await clips(page)).every((c) => c.rate === 1)).toBe(true);
 });
 
-test('내 방 작은 단추 세 개(오늘의 문제·마음껏 풀기·골고루 바구니): 키 큰 화면은 한 줄씩 이름 듣기, 낮은 화면은 한 줄에 셋', async ({ page, context }) => {
+test('내 방 작은 단추 세 개(오늘의 문제·마음껏 풀기·골고루 바구니): 한 줄에 셋, 키 큰 화면은 단추 안에 이름 듣기', async ({ page, context }) => {
   await page.setViewportSize({ width: 412, height: 839 });
   await mockSpeech(context);
   await mockClips(context);
@@ -301,10 +301,11 @@ test('내 방 작은 단추 세 개(오늘의 문제·마음껏 풀기·골고�
   const extras = page.locator('[data-room-extras]');
   await expect(extras.locator('[data-daily]')).toBeVisible();
   await expect(extras.locator('[data-basket-open]')).toBeVisible();
-  // 키 큰 세로 화면: 단추가 위아래로, 저마다 옆에 이름 듣기
+  // 키 큰 세로 화면: 한 줄에 나란히, 저마다 안에 이름 듣기
   const dailyBox = (await extras.locator('[data-daily]').boundingBox())!;
   const basketBox = (await extras.locator('[data-basket-open]').boundingBox())!;
-  expect(basketBox.y).toBeGreaterThan(dailyBox.y + dailyBox.height - 1);
+  expect(Math.abs(basketBox.y - dailyBox.y)).toBeLessThan(2);
+  expect(basketBox.x).toBeGreaterThan(dailyBox.x + dailyBox.width);
   const hear = extras.getByRole('button', { name: '이름 듣기' });
   await expect(hear).toHaveCount(3);
   await hear.last().click();
@@ -320,3 +321,49 @@ test('내 방 작은 단추 세 개(오늘의 문제·마음껏 풀기·골고�
   const p2 = (await extras.locator('[data-practice-open]').boundingBox())!;
   expect(Math.abs(d2.y - p2.y)).toBeLessThan(2);
 });
+
+// 네이선의 아이폰: 390×844 에서 위 상태 막대를 뺀 797 (홈 화면에 추가한 앱). 여기서 작은 단추가 한 줄씩이라 길고, 아래 메뉴가 화면 밖으로 밀렸다
+const EXTRA_TWO = ['counting1', 'comparing1'];
+const EXTRA_THREE = ['counting1', 'addition1', 'subtraction1', 'difference1'];
+for (const locale of ['ko', 'en'] as const)
+  for (const done of [EXTRA_TWO, EXTRA_THREE])
+    for (const textSize of ['normal', 'large', 'xlarge'] as const)
+      test(`홈 화면 앱 크기의 내 방: 작은 단추 ${done === EXTRA_TWO ? '둘' : '셋'}이 나란하고 이름 듣기가 글을 가리지 않는다 (${locale}, 글씨 ${textSize})`, async ({ page, context }) => {
+        await mockSpeech(context);
+        await mockClips(context);
+        await context.addInitScript((size) => localStorage.setItem('mathTown.settings', JSON.stringify({ sound: false, music: false, voice: true, breakMinutes: 0, reduceMotion: true, textSize: size })), textSize);
+        await seed(context, { save: makeSave({ resources: { acorn: 9, apple: 9 }, completedLessons: done }), locale });
+        await page.goto('/');
+        await startApp(page);
+        // 홈 화면 앱은 아래에 홈 막대 자리(34px)가 더 있다. 검사용 브라우저에는 없어서 넣어 준다
+        await page.addStyleTag({ content: '.safe-pad { padding-bottom: calc(34px + 1rem) !important; }' });
+        const small = page.locator('[data-room-extras] [data-small]');
+        await expect(small).toHaveCount(done === EXTRA_TWO ? 2 : 3);
+        const column = done === EXTRA_THREE && textSize === 'xlarge';
+        for (const [width, height] of [[360, 760], [375, 768], [390, 797], [393, 793], [430, 873], [768, 1000]] as const) {
+          await page.setViewportSize({ width, height });
+          const where = `${width}×${height}`;
+          const items = await page.locator('[data-room-extras] > div').evaluateAll((els) =>
+            els.map((el) => {
+              const r = (e: Element) => (({ left, right, top, bottom }) => ({ left, right, top, bottom }))(e.getBoundingClientRect());
+              const button = el.querySelector('[data-small]')!;
+              const [icon, label] = [...button.children];
+              const range = document.createRange();
+              range.selectNodeContents(label);
+              const over = (e: Element) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2;
+              return { button: r(button), icon: r(icon), label: (({ left, right, top, bottom }) => ({ left, right, top, bottom }))(range.getBoundingClientRect()), hear: r(el.querySelector('button:not([data-small])')!), cut: over(button) || over(label), name: (label as HTMLElement).innerText };
+            }),
+          );
+          for (const it of items) {
+            expect(it.cut, `${where} 잘린 글 ${it.name}`).toBe(false);
+            expect(it.hear.right, `${where} 이름 듣기가 단추 안에 ${it.name}`).toBeLessThanOrEqual(it.button.right + 1);
+            for (const part of [it.icon, it.label]) expect(part.right <= it.hear.left + 1 || part.top >= it.hear.bottom - 2, `${where} 이름 듣기가 가림 ${it.name} ${JSON.stringify(it)}`).toBe(true);
+            if (!column) {
+              expect(Math.abs(it.button.top - items[0].button.top), `${where} 한 줄 ${it.name}`).toBeLessThan(2);
+              expect(Math.abs(it.button.right - it.button.left - (items[0].button.right - items[0].button.left)), `${where} 같은 너비 ${it.name}`).toBeLessThan(2);
+            }
+          }
+          // 한국어 보통 글씨: 맨 아래 메뉴까지 밀지 않고 다 보인다 (영어는 안내가 길어 좁은 폰에서 조금 밀 수 있다)
+          if (textSize === 'normal' && locale === 'ko') expect(await page.locator('nav.grid button').last().evaluate((e) => e.getBoundingClientRect().bottom), `${where} 메뉴 아래 끝`).toBeLessThanOrEqual(height - 34);
+        }
+      });

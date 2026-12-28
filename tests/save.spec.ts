@@ -63,7 +63,8 @@ test('일부만 이상한 저장본: 이상한 부분만 버린다', async ({ pa
     },
   });
   await page.goto('/');
-  await page.waitForTimeout(600);
+  // 앱이 고친 것을 저장할 때까지 (느린 컴퓨터에서는 0.6초로 모자란다)
+  await expect.poll(async () => (await readSave(page)).game.resources).toEqual({ goldenAcorn: 2 });
   await expect(page.getByRole('status')).toHaveCount(0);
   const s = await readSave(page);
   expect(s.game.resources).toEqual({ goldenAcorn: 2 });

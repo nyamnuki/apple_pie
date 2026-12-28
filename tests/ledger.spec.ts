@@ -85,11 +85,11 @@ test('상자가 든 백업 파일을 되살려도 모두 그대로이고, 어른
   expect(game).toMatchObject({ resources, furniture, stickers, completedLessons, ledger });
 });
 
-// 다섯 단추: '놀이하기'가 두 칸이라 줄마다 왼쪽 끝부터 오른쪽 끝까지 빈칸이 없다
-const SIZES = [[320, 568], [375, 553], [390, 664], [390, 844], [430, 932], [568, 320], [750, 340], [844, 390], [932, 430], [768, 1024], [1024, 768]] as const;
+// 다섯 단추: '놀이하기'가 첫 줄을 다 쓰고, 나머지 네 개는 그 아래 같은 크기로 (한 줄에 넷 또는 둘씩 두 줄)
+const SIZES = [[320, 568], [390, 797], [360, 640], [360, 740], [375, 553], [390, 664], [390, 844], [430, 932], [568, 320], [750, 340], [844, 390], [932, 430], [768, 1024], [1024, 768]] as const;
 for (const locale of ['ko', 'en'] as const)
   for (const textSize of ['normal', 'large', 'xlarge'] as const)
-    test(`내 방 단추 다섯 개가 빈칸 없이 놓인다 (${locale}, 글씨 ${textSize})`, async ({ page, context }) => {
+    test(`내 방 단추: 놀이하기는 한 줄, 나머지 넷은 같은 크기 (${locale}, 글씨 ${textSize})`, async ({ page, context }) => {
       await context.addInitScript((size) => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: size })), textSize);
       await seed(context, { save: oldSave(), locale });
       await page.goto('/');
@@ -110,7 +110,11 @@ for (const locale of ['ko', 'en'] as const)
           expect(Math.abs(row[row.length - 1].right - nav.right), `${where} 오른쪽 끝 ${row[row.length - 1].name}`).toBeLessThan(2);
           for (const b of row) expect(Math.abs(b.height - row[0].height), `${where} 줄 높이 ${b.name}`).toBeLessThan(2);
         }
-        expect([[1, 2, 2], [2, 3]], where).toContainEqual([...rows.values()].map((r) => r.length));
+        expect([[1, 2, 2], [1, 4]], where).toContainEqual([...rows.values()].map((r) => r.length));
+        for (const b of boxes.slice(1)) {
+          expect(Math.abs(b.width - boxes[1].width), `${where} 너비 ${b.name}`).toBeLessThan(2);
+          expect(Math.abs(b.height - boxes[1].height), `${where} 높이 ${b.name}`).toBeLessThan(2);
+        }
         for (const b of boxes) {
           expect(b.cut, `${where} 잘린 글 ${b.name}`).toBe(false);
           expect(Math.min(b.width, b.height), `${where} 누르는 크기 ${b.name}`).toBeGreaterThanOrEqual(47.5);
