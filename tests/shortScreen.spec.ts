@@ -11,13 +11,13 @@ test.beforeEach(async ({ context }) => {
 });
 
 for (const [locale, width, height] of [['ko', 390, 664], ['en', 390, 664], ['ko', 375, 553], ['en', 375, 553], ['ko', 750, 340], ['en', 750, 340]] as const)
-  test(`아이폰 사파리 크기에서 내 방 메뉴 여섯 개가 밀지 않아도 다 보인다 ${locale} ${width}×${height}`, async ({ page, context }) => {
+  test(`아이폰 사파리 크기에서 내 방 메뉴 다섯 개가 밀지 않아도 다 보인다 ${locale} ${width}×${height}`, async ({ page, context }) => {
     await page.setViewportSize({ width, height });
     await seed(context, { save: makeSave({ completedLessons: ALL }), locale });
     await page.goto('/');
     await startApp(page);
     const menu = page.locator('nav.grid button');
-    await expect(menu).toHaveCount(6);
+    await expect(menu).toHaveCount(5);
     for (const box of await menu.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))) {
       expect(box.bottom, `메뉴 아래 끝 / ${height}`).toBeLessThanOrEqual(height);
       expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(63.5);

@@ -57,7 +57,7 @@ export type MathScene =
   | { kind: 'array'; item: MathItemId; rows: number; cols: number }
   // 곱하기 표시: 같은 수 묶기와 같은 그림 위에 groups × size 를 보여 준다. 외우지 않고 그림을 센다
   | { kind: 'times'; item: MathItemId; groups: number; size: number }
-  // 연습 사슬: boxes 개의 보물 상자. change 번 상자의 재료를 바꾸면 그 상자부터 도장이 안 맞는다.
+  // 연습 사슬: boxes 개의 상자. change 번 상자의 재료를 바꾸면 그 상자부터 도장이 안 맞는다.
   // ask 'which' 는 어떤 상자를 바꾸었는지, 'howMany' 는 안 맞는 도장이 몇 개인지.
   // look 은 살펴보기에서 '상자 번호 N'으로 가리키는 칸.
   | { kind: 'chain'; boxes: number; change: number; look: number; ask: 'which' | 'howMany' };

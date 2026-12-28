@@ -32,7 +32,6 @@ const SettingsScreen = lazy(() => import('../features/settings/SettingsScreen'))
 const WorkshopScreen = lazy(() => import('../features/workshop/WorkshopScreen'));
 const InventoryScreen = lazy(() => import('../features/inventory/InventoryScreen'));
 const StickerBookScreen = lazy(() => import('../features/stickers/StickerBookScreen'));
-const LedgerScreen = lazy(() => import('../features/ledger/LedgerScreen'));
 const ParentGate = lazy(() => import('../features/settings/ParentGate'));
 const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
 const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
@@ -97,7 +96,6 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   const [directStart, setDirectStart] = useState(false);
   const [regionId, setRegionId] = useState<RegionId>('acornVillage');
   const [placeFirst, setPlaceFirst] = useState<string | null>(null); // 가방에서 고른 가구 (꾸미기에서 바로 놓기)
-  const [ledgerFrom, setLedgerFrom] = useState<Screen>('room');
   const [basketFrom, setBasketFrom] = useState<Screen>('room'); // 복습 바구니를 어디서 열었는지
   const [shopId, setShopId] = useState<SnackShopId>('acornSnacks'); // 들른 간식가게
   // 큰 지도: 돌아올 때 루루가 설 문 앞 (마을·가게·천막·집)
@@ -167,10 +165,6 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     setRegionId(getLesson(pick.lessonId).region);
     setScreen('lesson');
   };
-  const openLedger = (from: Screen) => {
-    setLedgerFrom(from);
-    setScreen('ledger');
-  };
 
   const openSettings = (from: Screen) => {
     setSettingsFrom(from);
@@ -212,7 +206,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     const map: Crumb[] = [...room, { area: 'map', labelKey: 'map.title' }];
     const village = (id: RegionId): Crumb => ({ area: 'village', labelKey: getRegion(id).nameKey as TranslationKey, region: id });
     const festival: Crumb = { area: 'festival', labelKey: 'festival.title' };
-    // 여러 곳에서 여는 화면(설정·보물 상자·바구니): 연 화면의 길 뒤에 붙인다
+    // 여러 곳에서 여는 화면(설정·바구니): 연 화면의 길 뒤에 붙인다
     const after = (from: Screen, c: Crumb): Crumb[] => (depth > 3 || from === s ? [start, c] : [...trailFor(from, depth + 1), c]);
     switch (s) {
       case 'title':
@@ -305,8 +299,6 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return [...map, village(regionId), { area: 'story', labelKey: 'story.title' }];
       case 'blocks':
         return [...map, village(regionId), { area: 'blocks', labelKey: 'blocks.title' }];
-      case 'ledger':
-        return after(ledgerFrom, { area: 'ledger', labelKey: 'ledger.title' });
       case 'settings':
         return after(settingsFrom, { area: 'settings', labelKey: 'settings.title' });
       case 'parentGate':
@@ -336,8 +328,6 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'inventory':
       case 'practice':
         return () => setScreen('room');
-      case 'ledger':
-        return () => setScreen(ledgerFrom);
       case 'basket':
         return () => setScreen(basketFrom);
       case 'quick':
@@ -420,7 +410,6 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             onWorkshop={() => setScreen('workshop')}
             onInventory={() => setScreen('inventory')}
             onStickers={() => setScreen('stickers')}
-            onLedger={() => openLedger('room')}
             onSettings={() => openSettings('room')}
             onBack={() => setScreen('title')}
           />
@@ -635,7 +624,6 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             onBack={() => setScreen('room')}
             onWorkshop={() => setScreen('workshop')}
             onDecorate={() => setScreen('decorate')}
-            onLedger={() => openLedger('inventory')}
             onPlace={(id) => {
               setPlaceFirst(id);
               setScreen('decorate');
@@ -649,8 +637,6 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             onBack={() => toWorld(`shop-${shopId}`)}
           />
         );
-      case 'ledger':
-        return <LedgerScreen onBack={() => setScreen(ledgerFrom)} />;
     }
   }
 }

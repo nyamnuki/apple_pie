@@ -18,7 +18,6 @@ describe('배경 음악 곡 고르기', () => {
     expect(trackFor('workshop', null)).toBe('room');
     expect(trackFor('inventory', null)).toBe('room');
     expect(trackFor('stickers', null)).toBe('room');
-    expect(trackFor('ledger', null)).toBe('room');
 
     expect(trackFor('math', 'moonlightForest')).toBe('night');
     expect(trackFor('lesson', 'moonlightForest')).toBe('night');

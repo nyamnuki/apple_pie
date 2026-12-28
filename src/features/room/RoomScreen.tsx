@@ -1,4 +1,4 @@
-import { Puzzle, MapFold, Sofa, Settings, Hammer, Backpack, BookHeart, Check, Question, Camera, Chest } from '../../components/icons';
+import { Puzzle, MapFold, Sofa, Settings, Hammer, Backpack, BookHeart, Check, Question, Camera } from '../../components/icons';
 import AppShell from '../../components/AppShell';
 import BigButton, { type Variant } from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
@@ -45,13 +45,12 @@ interface Props {
   onWorkshop: () => void;
   onInventory: () => void;
   onStickers: () => void;
-  onLedger: () => void;
   onSettings: () => void;
   onBack: () => void;
 }
 
 // 내 방(홈) 화면: 지금 꾸며진 방을 보여주고, 놀이하기·방 꾸미기로 갈 수 있다.
-export default function RoomScreen({ today, onToday, onDaily, onPractice, onBasket, onBonus, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onLedger, onSettings, onBack }: Props) {
+export default function RoomScreen({ today, onToday, onDaily, onPractice, onBasket, onBonus, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onSettings, onBack }: Props) {
   const { t, tKey, locale, formatNumber } = useI18n();
   const { layout } = useRoom();
   const { game } = useGame();
@@ -147,7 +146,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
 
       <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row">
         <div className="relative flex flex-1 flex-col [@media(max-height:500px)]:min-h-0">
-          {/* 루루가 지금 하면 좋은 것을 알려 준다. 낮은 화면(아이폰 SE, 옆으로 돌린 폰)은 메뉴 여섯 개가 다 보이는 게 먼저라
+          {/* 루루가 지금 하면 좋은 것을 알려 준다. 낮은 화면(아이폰 SE, 옆으로 돌린 폰)은 메뉴 다섯 개가 다 보이는 게 먼저라
               방 그림 아래쪽에 겹쳐 띄우고, 누르면 치운다. 읽어 주기를 꺼도 안내를 볼 수 있게 (숨기지 않는다).
               질문할 때는 세는 물건을 가리지 않게 겹치지 않는다 (낮은 가로 화면은 답 단추 위에 질문이 있다) */}
           <div
@@ -296,10 +295,10 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
               </div>
             )}
             {/* 버튼은 모두 64px 이상, 아이콘은 크게 글자는 조금 작게 (1-3, 1-4).
-                갈 곳마다 제 색과 그림: 들어가면 머리말 아래 길 표시 방울과 화면 바탕이 같은 색이다 (src/app/trail.tsx) */}
-            <nav className={`grid grid-cols-2 gap-3 ${textSize === 'xlarge' ? '' : MENU_IN_THREES}`}>
+                갈 곳마다 제 색과 그림: 들어가면 머리말 아래 길 표시 방울과 화면 바탕이 같은 색이다 (src/app/trail.tsx).
+                다섯 개라 '놀이하기'가 두 칸을 차지한다: 둘씩이면 1+2+2, 셋씩이면 2칸짜리+1 다음 3. 어느 쪽도 빈칸이 없다 */}
+            <nav className={`grid grid-cols-2 gap-3 [&>:first-child]:col-span-2 ${textSize === 'xlarge' ? '' : MENU_IN_THREES}`}>
               <NavButton variant="sage" onClick={onPlay} icon={<MapFold size={32} aria-hidden />} label={t('menu.play')} />
-              <NavButton variant="sun" onClick={onLedger} icon={<Chest size={32} aria-hidden />} label={t('menu.ledger')} />
               <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} badge={badgeOf(toPlace, 'room.badge.place')} />
               <NavButton variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} badge={badgeOf(toMake, 'room.badge.make')} />
               <NavButton variant="sky" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
@@ -318,7 +317,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
   );
 }
 
-// 아주 크지 않은 세로 화면에서는 여섯 단추를 셋씩 두 줄로: 둘씩 세 줄이면 아래 단추가 화면 밖으로 밀리고 방도 작아진다
+// 아주 크지 않은 세로 화면에서는 다섯 단추를 셋씩 두 줄로(놀이하기는 두 칸): 둘씩 세 줄이면 아래 단추가 화면 밖으로 밀리고 방도 작아진다
 // (주소창이 있는 아이폰 사파리는 390×664). 옆으로 돌린 폰(높이 340 안팎)도 셋씩. 아주 큰 글씨나 아주 좁은 화면은 이름이 안 들어가서 그대로 둘씩
 const MENU_IN_THREES = '[@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:grid-cols-3 [@media(max-height:400px)]:grid-cols-3 [@media(max-height:400px)]:!gap-1 [@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:gap-2';
 

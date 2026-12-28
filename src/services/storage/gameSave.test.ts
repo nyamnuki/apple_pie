@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { BACKUP_APP, BACKUP_KEY, SAVE_KEY, SCHEMA_VERSION, backupText, loadGame, parseSave, readSavedAt, saveGame } from './gameSave';
 import { createInitialGameState } from '../../app/gameState';
 import { LEDGER_KEPT, nextLedgerBlock, verifyLedger, type LedgerBlock } from '../../features/ledger/necklace';
+import { STICKERS } from '../../data/stickers/stickers';
 import { DEFAULT_LAYOUT } from '../../features/room/roomState';
 
 // 저장·불러오기·복구·버전 변환. 브라우저 저장소(localStorage)를 메모리로 흉내 낸다.
@@ -249,6 +250,26 @@ describe('도토리 장부 저장', () => {
     ]);
     expect(verifyLedger(r.game.ledger)).toEqual([]);
     expect(JSON.stringify(r.game.ledger)).not.toContain('stamp');
+  });
+
+  // 보물 상자 화면을 뺀 뒤에도(2026-12-28) 상자가 든 예전 저장본과 백업 파일에서 아무것도 사라지지 않는다
+  it('상자가 든 저장본과 백업을 불러와도 재료·가구·스티커·끝낸 놀이·장부가 그대로다', () => {
+    const old = {
+      ...createInitialGameState(),
+      resources: { acorn: 5, apple: 1, goldenAcorn: 2 },
+      furniture: { ...createInitialGameState().furniture, toyChest: 1 },
+      completedLessons: ['counting1' as const, 'addition1' as const],
+      stickers: STICKERS.slice(0, 3).map((s) => s.id),
+      dailyDone: ['2026-10-26'],
+      playDays: { '2026-10-26': 1, '2026-10-27': 1 },
+      ledger: grown(),
+    };
+    const file = { savedAt: 'x', game: old, room: DEFAULT_LAYOUT };
+    for (const schemaVersion of [5, SCHEMA_VERSION]) {
+      put({ ...file, schemaVersion });
+      expect(loadGame()).toEqual({ game: old, room: DEFAULT_LAYOUT, status: 'loaded' });
+      expect(parseSave(JSON.stringify({ ...file, schemaVersion, app: BACKUP_APP }))).toEqual({ game: old, room: DEFAULT_LAYOUT });
+    }
   });
 
   it('너무 긴 파일은 사슬의 시작 쪽만 남긴다', () => {

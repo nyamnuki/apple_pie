@@ -28,7 +28,7 @@ export function weekGlance(game: Pick<GameState, 'playDays' | 'completedLessons'
   const from = dateKey(week[0].date); // 지난 7일의 첫날
   const inWeek = (d: string) => d >= from;
 
-  // 놀이마다 처음 끝낸 날 (보물 상자 장부. 장부가 생기기 전에 끝낸 놀이는 날짜를 모르니 지난 일로 본다)
+  // 놀이마다 처음 끝낸 날 (끝낸 놀이 장부. 장부가 생기기 전에 끝낸 놀이는 날짜를 모르니 지난 일로 본다)
   const firstDone = new Map<LessonId, string>();
   for (const b of game.ledger) if (!firstDone.has(b.lessonId)) firstDone.set(b.lessonId, b.date);
 

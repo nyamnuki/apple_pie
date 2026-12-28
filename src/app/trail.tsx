@@ -8,7 +8,6 @@ import {
   Basket,
   BookHeart,
   Check,
-  Chest,
   ChevronRight,
   Cookie,
   Flag,
@@ -73,7 +72,6 @@ export type Area =
   | 'workshop'
   | 'inventory'
   | 'stickers'
-  | 'ledger'
   | 'settings'
   | 'parent'
   | 'wrapUp';
@@ -129,7 +127,6 @@ export const AREA_TONE: Record<Area, string> = {
   workshop: 'bg-coral',
   inventory: 'bg-sky',
   stickers: 'bg-lavender',
-  ledger: 'bg-sun',
   settings: 'bg-wheat',
   parent: 'bg-wheat',
   wrapUp: 'bg-lavender',
@@ -178,7 +175,6 @@ const AREA_ICON: Record<Exclude<Area, 'village'>, (p: { size: number }) => React
   workshop: (p) => <Hammer {...p} />,
   inventory: (p) => <Backpack {...p} />,
   stickers: (p) => <BookHeart {...p} />,
-  ledger: (p) => <Chest {...p} />,
   settings: (p) => <Settings {...p} />,
   parent: (p) => <ShieldCheck {...p} />,
   wrapUp: (p) => <Moon {...p} />,

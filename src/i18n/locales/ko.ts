@@ -15,7 +15,6 @@ export const ko: Messages = {
     workshop: '공방',
     inventory: '내 가방',
     stickers: '스티커 도감',
-    ledger: '보물 상자',
     back: '뒤로',
   },
   // 오늘의 놀이: 타이틀·방에서 한 번 눌러 바로 첫 문제로
@@ -1884,13 +1883,8 @@ export const ko: Messages = {
     newPet: '새 친구가 방에 왔어요: {name}!',
     newOutfit: '루루 옷장에 새 옷: {name}! 스티커 도감에서 입혀 봐요.',
   },
+  // '구슬 목걸이' 놀이(chain1)의 말
   ledger: {
-    title: '보물 상자',
-    empty: '아직 보물 상자가 없어요.',
-    emptyHint: '문제를 풀어 상자를 열어요.',
-    hello: '상자마다 구슬이 하나씩 늘어요.',
-    joined: '새 상자가 왔어요! 목걸이에 구슬 하나를 더 달았어요.',
-    count: '보물 상자 {n}개',
     boxNumber: '{n}번 상자',
     necklace: '구슬 {n}개 목걸이',
     demo: {
@@ -2074,9 +2068,6 @@ export const ko: Messages = {
     easyReadOff: '영어 화면은 원래 글씨예요',
     privacyTitle: '개인정보',
     privacyBody: '셈셈마을에는 광고와 결제가 없고, 개인정보를 수집하지 않아요. 진행 상황은 이 기기에만 저장돼요.',
-    ledgerTitle: '보물 상자와 구슬 목걸이',
-    ledgerBody:
-      '놀이를 하나 끝내면 보물 상자가 하나 늘고, 상자마다 구슬 목걸이가 있어요. 새 상자는 앞 상자의 목걸이를 그대로 가져와서, 이번에 가장 많이 받은 재료의 구슬을 끝에 하나 더 달아요. 그래서 앞 상자를 조용히 바꾸면 그 뒤 목걸이가 모두 맞지 않게 돼요. 기록을 이렇게 이어 두는 생각을 사람들은 블록체인이라고 불러요(진짜 블록체인은 구슬 대신 해시라는 숫자를 써요). 사고파는 것이 아니에요. 상자는 동전이 아니고, 이 기기에만 남아요. 바람 언덕의 구슬 목걸이 놀이에서 앞 상자를 바꾸어 보고, 뒤 목걸이가 안 맞는 것을 살펴봐요. 그 연습 상자는 이 기기에 저장된 기록이 아니에요.',
     progressTitle: '진행 상황',
     lessonsDone: '끝낸 수학 놀이: {total}개 중 {n}개',
     furnitureOwned: '가진 가구: {n}개',
@@ -2144,7 +2135,7 @@ export const ko: Messages = {
     restoreYes: '네, 되살릴게요',
     restoreDone: '파일에서 진행 상황을 되살렸어요.',
     resetTitle: '진행 상황 지우기',
-    resetBody: '모은 재료, 가구, 방 꾸미기, 놀이 기록, 놀이 시간, 보물 상자를 모두 지워요. 언어 설정은 그대로 남아요.',
+    resetBody: '모은 재료, 가구, 방 꾸미기, 놀이 기록, 놀이 시간을 모두 지워요. 언어 설정은 그대로 남아요.',
     resetButton: '진행 상황 모두 지우기',
     resetWarning: '정말 지울까요? 지우면 되돌릴 수 없어요.',
     resetConfirm: '네, 지울게요',

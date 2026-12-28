@@ -65,7 +65,6 @@ export function trackFor(screen: Screen, region: RegionId | null): TrackId | nul
     case 'workshop':
     case 'inventory':
     case 'stickers':
-    case 'ledger':
       return 'room';
     case 'settings':
     case 'parentGate':

@@ -83,24 +83,23 @@ describe('아이 화면 문구', () => {
     return out;
   };
 
-  it('블록체인이라는 말은 어른 설명에만 있고, 돈으로 사고파는 것이 아니라고 적는다', () => {
+  it('아이 화면에는 블록체인이라는 말이 없다', () => {
     for (const tree of [en.ledger, en.menu, en.reward, ko.ledger, ko.menu, ko.reward]) {
       for (const s of texts(tree)) {
         expect(s.toLowerCase()).not.toContain('blockchain');
         expect(s).not.toContain('블록체인');
       }
     }
-    expect(en.parent.ledgerBody.toLowerCase()).toContain('blockchain');
-    expect(en.parent.ledgerBody.toLowerCase()).toContain('no money');
-    expect(ko.parent.ledgerBody).toContain('블록체인');
-    expect(ko.parent.ledgerBody).not.toMatch(/blockchain/i);
-    expect(ko.parent.ledgerBody).toContain('사고파');
+  });
+
+  it('보물 상자라는 말이 어디에도 없다 (2026-12-28 에 뺌)', () => {
+    for (const s of [...texts(ko), ...texts(en)]) expect(s, s).not.toMatch(/보물 ?상자|treasure box/i);
   });
 
   it('아이 화면에는 장부·도장·사슬 같은 낯선 낱말이 없다', () => {
-    const kid = [...texts(ko.ledger), ko.menu.ledger, ...texts(ko.lessons.chain1), ko.regions.intro.moonlightForest, ko.regions.intro.windyHill];
+    const kid = [...texts(ko.ledger), ...texts(ko.lessons.chain1), ko.regions.intro.moonlightForest, ko.regions.intro.windyHill];
     for (const s of kid) expect(s, s).not.toMatch(/장부|도장|사슬/);
-    const kidEn = [...texts(en.ledger), en.menu.ledger, ...texts(en.lessons.chain1)];
+    const kidEn = [...texts(en.ledger), ...texts(en.lessons.chain1)];
     for (const s of kidEn) expect(s, s).not.toMatch(/ledger|stamp|chain/i);
   });
 });
