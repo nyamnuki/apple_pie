@@ -61,8 +61,8 @@ test('놀이: 칸에 놓기와 곱하기 표시 (한국어)', async ({ page, con
   await page.getByRole('button', { name: '뒤로 가기' }).click();
   await page.getByRole('button', { name: '그만하기' }).click();
   await page.getByRole('button', { name: /곱하기 표시/ }).click();
-  await expect(page.locator('[data-times-sign]')).toHaveText('2 × 3');
-  await expect(guide(page)).toHaveText('바구니 두 개에 사과가 세 개씩 있어요. 이것은 2 × 3이에요.');
+  await expect(page.locator('[data-times-sign]')).toHaveText('3 × 2');
+  await expect(guide(page)).toHaveText('사과가 세 개씩 바구니 두 개에 있어요. 이것은 3 × 2예요.');
   await page.getByRole('button', { name: '다음' }).click();
   const basket = page.getByRole('button', { name: '3개씩인 바구니 세기' });
   await expect(basket).toHaveCount(2);

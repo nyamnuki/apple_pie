@@ -115,3 +115,53 @@ for (const [width, height] of [
     expect(look.inside).toBe(true);
     expect(look.cell).toBeGreaterThan(14);
   });
+
+// 식이 두 줄이 되면 단추가 화면 아래로 밀렸다 (2026-12-28: '10 + 7'처럼 두 자리 수가 든 식). 단계마다 다섯 판을 끝까지 풀면서 본다
+for (const [width, height] of [
+  [320, 568],
+  [320, 640],
+  [360, 640],
+  [375, 553],
+] as const)
+  for (const stage of [0, 1, 2])
+    test(`아주 큰 글씨에서도 식은 한 줄이고 단추가 화면 안에 다 보인다 ${width}x${height} 단계 ${stage}`, async ({ page, context }) => {
+      await page.setViewportSize({ width, height });
+      await seed(context, { save: makeSave({ completedLessons: OPEN }) });
+      await context.addInitScript((s) => {
+        localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: 'xlarge' }));
+        localStorage.setItem('mathTown.story', JSON.stringify({ stage: s }));
+      }, stage);
+      await openStory(page);
+      const problems = (where: string) =>
+        page.evaluate((w) => {
+          const found: string[] = [];
+          for (const el of document.querySelectorAll<HTMLElement>('main button')) {
+            const r = el.getBoundingClientRect();
+            if (!r.width) continue;
+            const name = `${w} ${(el.getAttribute('aria-label') || el.innerText).trim()}`;
+            if (r.bottom > innerHeight + 1 || r.right > innerWidth + 1) found.push(`화면 밖 ${name} ${Math.round(r.bottom)}/${innerHeight}`);
+            if (el.scrollWidth > el.clientWidth + 1) found.push(`글자 잘림 ${name}`);
+            if (!el.hasAttribute('data-story-choice')) continue;
+            const text = document.createRange();
+            text.selectNodeContents(el);
+            if (text.getBoundingClientRect().height > parseFloat(getComputedStyle(el).fontSize) * 1.9) found.push(`두 줄 ${name}`);
+          }
+          return found;
+        }, where);
+      const found: string[] = [];
+      for (let i = 0; i < 5; i++) {
+        await expect(page.locator('[data-story-progress]')).toHaveAttribute('data-story-progress', String(i + 1));
+        const r = await round(page);
+        found.push(...(await problems(`${i + 1}판 식`)));
+        if (i % 2 === 0) {
+          await page.locator('[data-hint-button]').click();
+          found.push(...(await problems(`${i + 1}판 힌트`)));
+        }
+        await pickExpr(page, exprId(rightExpr(r)));
+        found.push(...(await problems(`${i + 1}판 답`)));
+        await pickAnswer(page, answerOf(r));
+        found.push(...(await problems(`${i + 1}판 끝`)));
+        await page.getByRole('button', { name: i === 4 ? 'Finish' : 'Next', exact: true }).click();
+      }
+      expect(found).toEqual([]);
+    });

@@ -73,7 +73,7 @@ test('놀이: 다음에 올 것은? (규칙 찾기)', async ({ page, context }) 
   await expect(sayNext.first()).toBeVisible();
   while (await sayNext.count()) await sayNext.first().click();
   await choices.getByRole('button', { name: 'Acorn' }).click();
-  await expect(guide(page)).toHaveText('Yes! The pattern starts again, so next comes: Acorn!');
+  await expect(guide(page)).toHaveText('Yes! Keep the pattern going, and next comes: Acorn!');
 
   await page.getByRole('button', { name: 'Finish' }).click();
   await expect(page.getByRole('img', { name: 'Glow Branch +2' })).toBeVisible();

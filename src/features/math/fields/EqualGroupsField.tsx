@@ -7,7 +7,7 @@ import { scaledPx, usePlayScale } from './PlayScale';
 import type { MathItemId } from '../../../types/math';
 
 // 같은 수씩 담긴 바구니. 바구니를 누르면 그 수만큼 이어 센다 (2, 4, 6… / 3, 6, 9…).
-// showSign: 곱하기 표시(groups × size)를 그림 위에 같이 보여 준다. 답은 여전히 그림을 세어 구한다.
+// showSign: 곱하기 표시를 그림 위에 같이 보여 준다 (차례는 언어마다: 한국어 '한 묶음의 수 × 묶음 수', 영어 '묶음 수 × 한 묶음의 수'). 답은 여전히 그림을 세어 구한다.
 export default function EqualGroupsField({
   scene,
   mode,
@@ -31,7 +31,7 @@ export default function EqualGroupsField({
     <div className="flex w-full max-w-full flex-col items-center gap-3">
       {showSign && (
         <p data-times-sign className="rounded-full bg-cream/90 px-4 py-1 text-3xl font-bold text-wood [@media(max-height:500px)]:text-2xl" aria-label={t('math.a11y.timesSign', { groups: formatNumber(scene.groups), size: formatNumber(scene.size) })}>
-          {formatNumber(scene.groups)} × {formatNumber(scene.size)}
+          {t('math.timesExpr', { groups: formatNumber(scene.groups), size: formatNumber(scene.size) })}
         </p>
       )}
       <div className="flex max-w-full flex-wrap items-center justify-center gap-2">

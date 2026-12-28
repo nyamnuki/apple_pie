@@ -85,3 +85,26 @@ describe('sceneVars (문장 속 숫자)', () => {
     expect(sceneVars({ kind: 'count', item: 'apple', total: 1000 }, (n) => new Intl.NumberFormat('en').format(n)).total).toBe('1,000');
   });
 });
+
+describe('곱하기 표시의 차례', () => {
+  const text = (locale: 'ko' | 'en', part: string, groups: number, size: number, item: 'acorn' | 'flower' = 'acorn') =>
+    translate(locale, `lessons.times1.${part}`, sceneVars({ kind: 'times', item, groups, size }, String, (k) => translate(locale, k)));
+
+  it('한국어는 한 묶음의 수 × 묶음 수, 영어는 묶음 수 × 한 묶음의 수. 식과 글이 같은 그림을 말한다', () => {
+    expect(text('ko', 'predict', 2, 3)).toBe('3 × 2, 도토리가 3개씩 바구니 2개에 있어요. 모두 몇 개일 것 같아요?');
+    expect(text('en', 'predict', 2, 3)).toBe('2 × 3. There are 2 baskets with 3 acorns in each. How many acorns do you think there are?');
+    for (const locale of ['ko', 'en'] as const) {
+      const expr = translate(locale, 'math.timesExpr', { groups: 2, size: 5 });
+      expect(expr).toBe(locale === 'ko' ? '5 × 2' : '2 × 5');
+      for (const part of ['predict', 'apply']) expect(text(locale, part, 2, 5)).toContain(expr);
+      expect(translate(locale, 'practice.short.times1', { groups: 2, size: 5 })).toContain(expr);
+      expect(translate(locale, 'math.a11y.timesSign', { groups: 2, size: 5 }).match(/\d/g)!.join(' × ')).toBe(expr);
+    }
+  });
+
+  it('꽃은 송이로 세고, 영어는 하나일 때 모양이 바뀐다', () => {
+    expect(text('ko', 'predict', 2, 3, 'flower')).toContain('꽃이 3송이씩 바구니 2개에');
+    expect(text('en', 'predict', 1, 5)).toContain('There is 1 basket with 5 acorns in it.');
+    expect(text('en', 'predict', 3, 1)).toContain('There are 3 baskets with 1 acorn in each.');
+  });
+});

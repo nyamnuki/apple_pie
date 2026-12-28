@@ -50,7 +50,7 @@
 | 정답 | 맞아요! 짝이 없는 만큼 더 많아요. | Yes! That's how many more. |
 | **다음에 올 것은?** 예상·해 보기 | 되풀이되는 규칙을 봐요. 다음엔 무엇이 올까요? | Look at the repeating pattern. What comes next? |
 | 확인 | 되풀이되는 부분을 처음부터 다시 말해 봐요… 다음이 보여요! | Say the repeating part again from the start… now you can see what comes next! |
-| 정답 | 맞아요! 규칙이 다시 시작돼요. | Yes! The pattern starts again. |
+| 정답 | 맞아요! 규칙을 이어 가면 알 수 있어요. | Yes! Keep the pattern going, and you know what comes next. |
 | **줄을 선 친구들** (첫 번째~다섯 번째 모두 녹음) | 이 줄을 봐요. 앞에서 두 번째는 누구일까요? … | Look at this line. Who is number two from the front? … |
 | **도형 찾기** (세모·네모 따로 녹음) | 이번엔 세모를 찾아봐요. 세모는 몇 개일 것 같아요? … | Now find the triangles. How many do you think there are? … |
 | 확인 | 세모를 세어 볼게요… 돌아가 있는 것도 세모예요! | Let's count the triangles… even the turned ones are triangles! |

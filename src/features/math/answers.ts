@@ -142,8 +142,22 @@ export function sceneVars(scene: MathScene, formatNumber: (n: number) => string,
         total: formatNumber(scene.items.length),
       };
     case 'equalGroups':
-    case 'times':
-      return { ...vars, ...itemWords('item', scene.item, tr), groups: formatNumber(scene.groups), size: formatNumber(scene.size) };
+    case 'times': {
+      const words: Record<string, string> = {
+        ...itemWords('item', scene.item, tr),
+        groups: formatNumber(scene.groups),
+        size: formatNumber(scene.size),
+        thing: tr(scene.size === 1 ? itemOneKey(scene.item) : itemManyKey(scene.item)),
+      };
+      const fill = (key: string) => tr(key).replace(/\{(\w+)\}/g, (slot, name: string) => words[name] ?? slot);
+      // groupsOne, sizeOne: 영어에서 하나일 때 모양이 바뀌는 말 ('is 1 basket', '5 acorns in it')
+      return {
+        ...vars,
+        ...words,
+        groupsOne: fill(`math.baskets.${scene.groups === 1 ? 'one' : 'many'}`),
+        sizeOne: fill(`math.baskets.${scene.groups === 1 ? 'inOne' : 'inEach'}`),
+      };
+    }
     case 'array':
       return { ...vars, ...itemWords('item', scene.item, tr), rows: formatNumber(scene.rows), cols: formatNumber(scene.cols) };
     case 'chain':
