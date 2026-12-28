@@ -376,7 +376,6 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
           newOutfit={earned.newOutfit}
           completedRegion={earned.regionComplete ? lesson.region : null}
           levelUp={earned.levelUp}
-          chain={game.ledger.length > 0 && game.ledger[game.ledger.length - 1].lessonId === lesson.id ? game.ledger[game.ledger.length - 1] : null}
           canMake={canMakeName}
           stickerElsewhere={stickerElsewhere}
           giftLeft={earned.sticker && gift ? gift.need - gift.have : null}

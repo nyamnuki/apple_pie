@@ -14,7 +14,6 @@ export const en = {
     workshop: 'Workshop',
     inventory: 'My Bag',
     stickers: 'Sticker Book',
-    ledger: 'Treasure Boxes',
     back: 'Back',
   },
   // Today's game: one tap from the title or room straight into the first problem
@@ -1868,13 +1867,8 @@ export const en = {
     newPet: 'A new friend came to your room: {name}!',
     newOutfit: "New in Lulu's closet: {name}! Try it on in the Sticker Book.",
   },
+  // '구슬 목걸이' 놀이(chain1)의 말
   ledger: {
-    title: 'Treasure Boxes',
-    empty: 'No treasure boxes yet.',
-    emptyHint: 'Solve a problem to open the first box.',
-    hello: 'Every box adds one more bead.',
-    joined: 'A new box! One more bead on the necklace.',
-    count: 'Treasure boxes: {n}',
     boxNumber: 'Box {n}',
     necklace: 'Necklace with {n} beads',
     demo: {
@@ -2057,9 +2051,6 @@ export const en = {
     easyReadOff: 'English screens use the usual font',
     privacyTitle: 'Privacy',
     privacyBody: 'Math Town has no ads and no purchases, and it does not collect personal data. Progress is saved only on this device.',
-    ledgerTitle: 'Treasure boxes and bead necklaces',
-    ledgerBody:
-      'Each finished game adds one treasure box, and every box has a bead necklace. A new box takes the necklace from the box before it and adds one bead at the end, for the material it gave the most of. So if an earlier box were quietly changed, every necklace after it would no longer match. Linking records this way is the idea people call a blockchain (a real blockchain uses a computed value called a hash instead of beads). No money is involved. The boxes are not coins, and nothing here is bought, sold, or traded. It all stays on this device. In the Bead Necklace game on Windy Hill, you can change an earlier box and watch the later necklaces stop matching. Those practice boxes are not the record saved on this device.',
     progressTitle: 'Progress',
     lessonsDone: 'Math games finished: {n} of {total}',
     furnitureOwned: 'Furniture owned: {n}',
@@ -2127,7 +2118,7 @@ export const en = {
     restoreYes: 'Yes, restore',
     restoreDone: 'Progress was restored from the file.',
     resetTitle: 'Erase progress',
-    resetBody: 'Erase all materials, furniture, room decorations, game records, play time, and the treasure boxes. The language setting stays the same.',
+    resetBody: 'Erase all materials, furniture, room decorations, game records, and play time. The language setting stays the same.',
     resetButton: 'Erase all progress',
     resetWarning: 'Are you sure? This cannot be undone.',
     resetConfirm: 'Yes, erase',

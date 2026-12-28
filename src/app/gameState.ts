@@ -49,7 +49,7 @@ export interface GameState {
   dailyDone: string[]; // 오늘의 문제를 푼 날짜 ('2026-10-26', 기기 날짜)
   outfit: Outfit; // 루루가 입은 모자·스카프 (스티커로 열림)
   playDays: Record<string, number>; // 날짜('2026-10-26', 기기 날짜)별 끝낸 놀이 수 (최근 60일, 어른 설정 '이번 주 놀이')
-  ledger: LedgerBlock[]; // 끝낸 놀이마다 보물 상자 하나 (도토리 사슬 장부). 없는 날은 적지 않는다.
+  ledger: LedgerBlock[]; // 끝낸 놀이마다 한 칸 (날짜·놀이·받은 재료). 화면에는 보이지 않고, 처음 끝낸 날을 아는 데 쓴다 (weekGlance.ts)
   startRegion: RegionId | null; // 어른이 고른 시작 마을. 그 마을까지 연다. 없으면 놀이 기록으로만 연다.
   festivalMedals: RegionId[]; // 천하제일 수학대회에서 받은 무대 메달 (마을 하나에 메달 하나, 마을 순서대로)
 }

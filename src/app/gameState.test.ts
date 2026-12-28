@@ -149,7 +149,7 @@ describe('놀이 기록 (부모 화면)', () => {
 });
 
 describe('도토리 장부', () => {
-  it('놀이를 끝내면 보물 상자 하나가 붙고 목걸이에 구슬 하나가 늘며, 다시 하면 그 뒤에 이어진다', () => {
+  it('놀이를 끝내면 장부에 한 칸이 붙고, 다시 하면 그 뒤에 이어진다', () => {
     const s = gameReducer(createInitialGameState(), finish(counting));
     expect(s.ledger).toHaveLength(1);
     expect(s.ledger[0]).toMatchObject({

@@ -11,14 +11,12 @@ export default function Necklace({
   size = 28,
   max = 8,
   wrong,
-  fresh = false,
   className = '',
 }: {
   beads: readonly Bead[];
   size?: number;
   max?: number; // 보여 줄 구슬 수 (최근 것부터)
   wrong?: ReadonlySet<number>; // 맞지 않는 구슬 자리 (1부터)
-  fresh?: boolean; // 마지막 구슬이 막 꿰어진 모습
   className?: string;
 }) {
   const { t, tKey, formatNumber } = useI18n();
@@ -43,7 +41,6 @@ export default function Necklace({
       {shown.map((bead, i) => {
         const position = hidden + i + 1;
         const bad = wrong?.has(position) ?? false;
-        const last = position === beads.length;
         const def = getResource(bead);
         return (
           <span
@@ -53,7 +50,7 @@ export default function Necklace({
             data-bead-wrong={bad ? '1' : undefined}
             className={`relative z-[1] inline-flex shrink-0 items-center justify-center rounded-full border-2 ${
               bad ? 'border-dashed border-[#C2493A] ring-2 ring-[#E0796B]' : 'border-bark/60'
-            } ${last && fresh ? 'animate-join motion-reduce:animate-none' : ''}`}
+            }`}
             style={{ width: size + 4, height: size + 4, background: def.placeholder.color }}
           >
             <AssetIcon path={def.assetPath} emoji={def.placeholder.emoji} size={size - 4} />

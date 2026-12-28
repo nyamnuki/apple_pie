@@ -113,14 +113,14 @@ test('골고루 바구니: 직접 해 본 뒤 또 틀려도 같이 해 보기 �
   await expect(page.getByRole('button', { name: en.math.next, exact: true })).toBeVisible();
 });
 
-// 작은 단추가 셋이어도 메뉴 여섯 개가 밀지 않고 다 보인다 (shortScreen.spec.ts 와 같은 크기)
+// 작은 단추가 셋이어도 메뉴 다섯 개가 밀지 않고 다 보인다 (shortScreen.spec.ts 와 같은 크기)
 for (const [locale, width, height] of [['ko', 390, 664], ['en', 390, 664], ['ko', 375, 553], ['en', 375, 553], ['ko', 750, 340], ['en', 750, 340]] as const)
   test(`작은 단추가 셋일 때도 내 방 메뉴가 다 보인다 ${locale} ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await openRoom(page, ALL.slice(0, 4), locale);
     await expect(page.locator('[data-room-extras] [data-small]')).toHaveCount(3);
     const menu = page.locator('nav.grid button');
-    await expect(menu).toHaveCount(6);
+    await expect(menu).toHaveCount(5);
     for (const box of await menu.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))) expect(box.bottom).toBeLessThanOrEqual(height + 1);
   });
 

@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 import { startApp, seed, makeSave, readSave, playCountingApples, goToRegion } from './helpers';
 import { nextLedgerBlock, type LedgerBlock } from '../src/features/ledger/necklace';
 
+// 보물 상자 화면을 뺀 뒤 (2026-12-28): 상자가 든 예전 기록은 그대로 남고, 화면에는 보이지 않는다.
 function sampleLedger(): LedgerBlock[] {
   let blocks: LedgerBlock[] = [];
   blocks = [...blocks, nextLedgerBlock(blocks, { date: '2026-10-26', lessonId: 'counting1', materials: { acorn: 3, apple: 1, goldenAcorn: 1 } })];
@@ -11,143 +11,109 @@ function sampleLedger(): LedgerBlock[] {
   return blocks;
 }
 
-function saveWith(ledger: LedgerBlock[]) {
+// 보물 상자가 있던 때(버전 5)의 저장본: 재료, 가구, 스티커, 끝낸 놀이, 상자 셋
+function oldSave() {
   const base = makeSave({
     resources: { acorn: 5, apple: 1, goldenAcorn: 1, glowBranch: 2, moonDew: 1 },
+    furniture: { leafBed: 1, petalRug: 1, mushroomLamp: 1, flowerPot: 1, toyChest: 1 },
     completedLessons: ['counting1', 'addition1', 'patterns1'],
   });
-  return { ...base, schemaVersion: 5, game: { ...base.game, ledger } };
+  return { ...base, schemaVersion: 5, game: { ...base.game, stickers: ['apple', 'acorn'], ledger: sampleLedger() } };
 }
 
-async function fits(page: Page, where: string) {
-  const issues = await page.evaluate(() => {
-    const found: string[] = [];
-    const scroller = document.querySelector('main')?.parentElement;
-    if (scroller && scroller.scrollWidth > scroller.clientWidth + 1) found.push('가로 넘침');
-    if (document.documentElement.scrollWidth > innerWidth + 1) found.push('문서 넘침');
-    for (const el of document.querySelectorAll<HTMLElement>('button')) {
-      const r = el.getBoundingClientRect();
-      if (!r.width) continue;
-      const name = (el.getAttribute('aria-label') || el.innerText).trim().slice(0, 24);
-      if (r.width < 47.5 || r.height < 47.5) found.push(`작은 버튼 ${name} ${Math.round(r.width)}x${Math.round(r.height)}`);
-    }
-    return found;
-  });
-  expect(issues, where).toEqual([]);
+const BOX = /보물 ?상자|treasure box/i;
+const noBox = async (page: Page, where: string) => {
+  const words = await page.evaluate(() => document.body.innerText + ' ' + [...document.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')).join(' '));
+  expect(words, where).not.toMatch(BOX);
+};
+
+async function passGate(page: Page, submit: string) {
+  for (let i = 0; i < 2; i++) {
+    const q = await page.locator('[aria-live="polite"]').textContent();
+    const [a, b] = (q ?? '').match(/\d+/g)!.map(Number);
+    for (const d of String(a * b)) await page.locator('.grid-cols-3').getByRole('button', { name: d, exact: true }).click();
+    await page.getByRole('button', { name: submit }).click();
+  }
 }
 
-async function shot(page: Page, name: string) {
-  const dir = process.env.SHOT_DIR;
-  if (!dir) return;
-  await page.screenshot({ path: `${dir}/${name}.png`, animations: 'disabled' });
-}
-
-test('보물 상자: 있는 상자만 날짜별로 보여주고, 목걸이는 상자마다 구슬이 하나씩 늘며, 휴대폰·아이패드에서 넘치지 않는다', async ({ page, context }) => {
+test('상자가 든 예전 기록: 화면에는 보물 상자가 없고, 놀이를 더 해도 재료·가구·스티커·끝낸 놀이·장부가 그대로 남는다', async ({ page, context }) => {
   test.setTimeout(90_000);
-  await seed(context, { save: saveWith(sampleLedger()) });
+  const old = oldSave();
+  await seed(context, { save: old });
   await page.goto('/');
+  await expect(page.getByRole('status')).toHaveCount(0); // '새로 시작' 안내가 없다
   await startApp(page);
-  await page.getByRole('button', { name: 'Treasure Boxes' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Treasure Boxes');
-  await expect(page.getByText('Treasure boxes: 3')).toBeVisible();
-  await expect(page.locator('[data-ledger-date]')).toHaveCount(2);
-  await expect(page.locator('[data-ledger-date="2026-10-26"] [data-ledger-block]')).toHaveCount(2);
-  await expect(page.locator('[data-ledger-date="2026-10-27"] [data-ledger-block]')).toHaveCount(1);
-  const first = page.locator('[data-ledger-block="1"]');
-  await expect(first).toHaveAttribute('aria-label', 'Box 1');
-  await expect(first.getByRole('img', { name: 'Acorn 3' })).toBeVisible();
-  await expect(first.getByRole('img', { name: 'Sweet Apple 1' })).toBeVisible();
-  await expect(page.locator('[data-ledger-block="3"]').getByRole('img', { name: 'Glow Branch 2' })).toBeVisible();
-  // 구슬은 상자에서 가장 많이 받은 재료 하나. 목걸이는 앞 상자 구슬을 이어 받는다
-  await expect(first.locator('[data-necklace]')).toHaveAttribute('data-necklace', 'acorn');
-  await expect(page.locator('[data-ledger-block="2"] [data-necklace]')).toHaveAttribute('data-necklace', 'acorn,acorn');
-  await expect(page.locator('[data-ledger-block="3"] [data-necklace]')).toHaveAttribute('data-necklace', 'acorn,acorn,glowBranch');
-  const kid = await page.locator('main').innerText();
-  expect(kid.toLowerCase()).not.toContain('blockchain');
-  expect(kid.toLowerCase()).not.toMatch(/ledger|stamp|chain/);
-
-  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-  const serious = axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id);
-  expect(serious).toEqual([]);
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await fits(page, 'phone');
-  await shot(page, 'ledger_phone');
-  await page.setViewportSize({ width: 1024, height: 768 });
-  await fits(page, 'ipad');
-  await shot(page, 'ledger_ipad');
-
-  // 가방에서도 같은 화면으로 들어간다
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Go back' }).click();
+  await noBox(page, '내 방');
   await page.getByRole('button', { name: 'My Bag' }).click();
-  await page.getByRole('button', { name: 'Treasure Boxes' }).click();
-  await expect(page.locator('[data-ledger-block="3"]')).toHaveAttribute('aria-label', 'Box 3');
-});
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('My Bag');
+  await expect(page.locator('[data-from="acorn"]')).toBeVisible();
+  await noBox(page, '내 가방');
+  await page.getByRole('button', { name: 'Go back' }).click();
 
-test('보상 화면에서 새 보물 상자가 오고, 목걸이에 구슬 하나가 더 달린다', async ({ page, context }) => {
-  test.setTimeout(90_000);
-  await seed(context, { save: makeSave() });
-  await page.goto('/');
-  await startApp(page);
   await page.getByRole('button', { name: 'Play' }).click();
   await goToRegion(page, /^Acorn Village/);
   await playCountingApples(page);
-  const chain = page.locator('[data-chain-attach]');
-  await expect(chain).toBeVisible();
-  await expect(chain).toContainText('A new box! One more bead on the necklace.');
-  await expect(chain.locator('[data-necklace]')).toHaveAttribute('data-necklace', 'acorn');
-  expect((await page.locator('main').innerText()).toLowerCase()).not.toContain('blockchain');
+  // 보상 화면: 받은 재료는 그대로 보이고 상자와 목걸이는 없다
+  await expect(page.locator('[aria-labelledby="reward-got"]')).toBeVisible();
+  await expect(page.locator('[data-necklace]')).toHaveCount(0);
+  await noBox(page, '보상 화면');
 
-  if (process.env.SHOT_DIR) {
-    await chain.locator('.animate-join').evaluate((el) => {
-      const node = el as HTMLElement;
-      node.style.animationDelay = '-0.82s';
-      node.style.animationPlayState = 'paused';
-    });
-    const client = await page.context().newCDPSession(page);
-    const { data } = await client.send('Page.captureScreenshot', { format: 'png' });
-    const { writeFileSync } = await import('node:fs');
-    writeFileSync(`${process.env.SHOT_DIR}/reward_chain_phone.png`, Buffer.from(data, 'base64'));
-  }
-
-  await expect.poll(async () => (await readSave(page))?.game?.ledger?.length ?? 0).toBe(1);
-  const save = await readSave(page);
-  expect(save.schemaVersion).toBe(6);
-  expect(save.game.ledger[0].lessonId).toBe('counting1');
-  expect(save.game.ledger[0].materials).toMatchObject({ acorn: 3, apple: 1, goldenAcorn: 1 });
-  expect(save.game.ledger[0].bead).toBe('acorn');
-  expect(save.game.ledger[0]).not.toHaveProperty('stamp');
+  await expect.poll(async () => (await readSave(page))?.game?.ledger?.length ?? 0).toBe(4);
+  const { game } = await readSave(page);
+  expect(game.ledger.slice(0, 3)).toEqual(old.game.ledger);
+  expect(game.ledger[3]).toMatchObject({ index: 4, lessonId: 'counting1' });
+  expect(game.furniture).toEqual(old.game.furniture);
+  expect(game.stickers.slice(0, 2)).toEqual(['apple', 'acorn']);
+  expect(game.completedLessons).toEqual(['counting1', 'addition1', 'patterns1']);
+  for (const [id, n] of Object.entries(old.game.resources)) expect(game.resources[id], id).toBeGreaterThanOrEqual(n as number);
 });
 
-async function answer(page: Page, correct: boolean, submit: string) {
-  const q = await page.locator('[aria-live="polite"]').textContent();
-  const [a, b] = (q ?? '').match(/\d+/g)!.map(Number);
-  for (const d of String(correct ? a * b : a * b + 1)) await page.locator('.grid-cols-3').getByRole('button', { name: d, exact: true }).click();
-  await page.getByRole('button', { name: submit }).click();
-}
-
-test('빈 보물 상자 화면은 빈 날을 그리지 않고, 블록체인이라는 말은 어른 화면에만 있다', async ({ page, context }) => {
-  test.setTimeout(90_000);
+test('상자가 든 백업 파일을 되살려도 모두 그대로이고, 어른 설정에도 보물 상자가 없다', async ({ page, context }) => {
   await seed(context, { save: makeSave(), locale: 'ko' });
   await page.goto('/');
-  await startApp(page);
-  await page.getByRole('button', { name: '보물 상자' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('보물 상자');
-  await expect(page.getByText(/아직 보물 상자가 없어요\./)).toBeVisible();
-  await expect(page.locator('[data-ledger-date]')).toHaveCount(0);
-  await expect(page.locator('[data-ledger-block]')).toHaveCount(0);
-  const kid = await page.locator('main').innerText();
-  expect(kid).not.toContain('블록체인');
-  expect(kid.toLowerCase()).not.toContain('blockchain');
-
-  await page.getByRole('button', { name: '뒤로' }).click();
   await page.getByRole('button', { name: '설정 열기' }).click();
   await page.getByRole('button', { name: '어른 전용' }).click();
-  await answer(page, true, '답 확인');
-  await answer(page, true, '답 확인');
-  await expect(page.getByRole('heading', { name: '보물 상자와 구슬 목걸이' })).toBeVisible();
-  await page.getByRole('heading', { name: '보물 상자와 구슬 목걸이' }).click();
-  await expect(page.getByText('블록체인', { exact: false })).toBeVisible();
-  await expect(page.getByText('사고파는 것이 아니에요.')).toBeVisible();
+  await passGate(page, '답 확인');
+  const file = { ...oldSave(), app: 'math-town' };
+  await page.getByTestId('restore-file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
+  await page.getByRole('button', { name: '네, 되살릴게요' }).click();
+  await expect(page.getByText('파일에서 진행 상황을 되살렸어요.')).toBeVisible();
+  await noBox(page, '어른 설정');
+  await expect.poll(async () => (await readSave(page))?.game?.ledger?.length ?? 0).toBe(3);
+  const { game } = await readSave(page);
+  const { resources, furniture, stickers, completedLessons, ledger } = file.game;
+  expect(game).toMatchObject({ resources, furniture, stickers, completedLessons, ledger });
 });
+
+// 다섯 단추: '놀이하기'가 두 칸이라 줄마다 왼쪽 끝부터 오른쪽 끝까지 빈칸이 없다
+const SIZES = [[320, 568], [375, 553], [390, 664], [390, 844], [430, 932], [568, 320], [750, 340], [844, 390], [932, 430], [768, 1024], [1024, 768]] as const;
+for (const locale of ['ko', 'en'] as const)
+  for (const textSize of ['normal', 'large', 'xlarge'] as const)
+    test(`내 방 단추 다섯 개가 빈칸 없이 놓인다 (${locale}, 글씨 ${textSize})`, async ({ page, context }) => {
+      await context.addInitScript((size) => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: size })), textSize);
+      await seed(context, { save: oldSave(), locale });
+      await page.goto('/');
+      await startApp(page);
+      const menu = page.locator('nav.grid');
+      await expect(menu.locator('button')).toHaveCount(5);
+      for (const [width, height] of SIZES) {
+        await page.setViewportSize({ width, height });
+        const where = `${width}×${height}`;
+        const { nav, boxes } = await menu.evaluate((el) => {
+          const rect = (e: Element) => (({ left, right, top, width: w, height: h }) => ({ left, right, top, width: w, height: h }))(e.getBoundingClientRect());
+          return { nav: rect(el), boxes: [...el.querySelectorAll('button')].map((b) => ({ ...rect(b), name: b.innerText.trim(), cut: b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1 })) };
+        });
+        const rows = new Map<number, typeof boxes>();
+        for (const b of boxes) rows.set(Math.round(b.top), [...(rows.get(Math.round(b.top)) ?? []), b]);
+        for (const row of rows.values()) {
+          expect(Math.abs(row[0].left - nav.left), `${where} 왼쪽 끝 ${row[0].name}`).toBeLessThan(2);
+          expect(Math.abs(row[row.length - 1].right - nav.right), `${where} 오른쪽 끝 ${row[row.length - 1].name}`).toBeLessThan(2);
+          for (const b of row) expect(Math.abs(b.height - row[0].height), `${where} 줄 높이 ${b.name}`).toBeLessThan(2);
+        }
+        expect([[1, 2, 2], [2, 3]], where).toContainEqual([...rows.values()].map((r) => r.length));
+        for (const b of boxes) {
+          expect(b.cut, `${where} 잘린 글 ${b.name}`).toBe(false);
+          expect(Math.min(b.width, b.height), `${where} 누르는 크기 ${b.name}`).toBeGreaterThanOrEqual(47.5);
+        }
+      }
+    });

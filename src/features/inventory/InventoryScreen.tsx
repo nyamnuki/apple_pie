@@ -1,4 +1,4 @@
-import { Hammer, Sofa, Chest } from '../../components/icons';
+import { Hammer, Sofa } from '../../components/icons';
 import { useDailyRead } from '../../services/speech/useDailyRead';
 import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
@@ -18,12 +18,11 @@ interface Props {
   onBack: () => void;
   onWorkshop: () => void;
   onDecorate: () => void;
-  onLedger: () => void;
   onPlace: (furnitureId: string) => void; // 가구를 누르면 꾸미기로 가서 바로 놓기
 }
 
 // 인벤토리: 모은 재료와 가진 가구를 한눈에 본다
-export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedger, onPlace }: Props) {
+export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onPlace }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   useDailyRead('inventory', [t('inventory.title')]);
   const { game } = useGame();
@@ -47,11 +46,6 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onLedg
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('inventory.title')} onBack={onBack} />
-
-      <BigButton variant="sage" className="mb-4 w-full" onClick={onLedger}>
-        <Chest size={26} aria-hidden />
-        {t('menu.ledger')}
-      </BigButton>
 
       <section aria-labelledby="inv-materials" className="storybook-card mb-5 rounded-3xl p-5">
         <h2 id="inv-materials" className="mb-3 text-2xl font-bold">

@@ -95,10 +95,10 @@ test('길 표시: 낮은 가로 화면에서는 머리말 줄 안에 작게, 방
     await expect(trail).toHaveAttribute('data-trail', 'title>room');
     // 낮은 가로 화면: 길 표시가 머리말(header) 안에. 세로 화면: 머리말 아래 따로 한 줄
     expect(await trail.evaluate((el) => Boolean(el.closest('header')))).toBe(vp.height < 500);
-    // 방 메뉴 버튼 6개의 바탕색이 모두 다르다
+    // 방 메뉴 버튼 5개의 바탕색이 모두 다르다
     const colors = await page.locator('nav button').evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
-    expect(colors).toHaveLength(6);
-    expect(new Set(colors).size).toBe(6);
+    expect(colors).toHaveLength(5);
+    expect(new Set(colors).size).toBe(5);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await context.close();
   }
@@ -160,7 +160,7 @@ test('방 메뉴와 오늘의 놀이 버튼은 64px 이상, 두 언어 · 좁은
           return { name: (el.getAttribute('aria-label') || (el as HTMLElement).innerText).trim().slice(0, 20), h: Math.round(r.height), clipped: el.scrollWidth > el.clientWidth + 1 };
         }),
       );
-      expect(sizes.length, `${locale} ${vp.width}`).toBe(7);
+      expect(sizes.length, `${locale} ${vp.width}`).toBe(6);
       for (const s of sizes) {
         expect(s.h, `${locale} ${vp.width}x${vp.height} ${s.name}`).toBeGreaterThanOrEqual(63.5);
         expect(s.clipped, `${locale} ${vp.width}x${vp.height} ${s.name}`).toBe(false);

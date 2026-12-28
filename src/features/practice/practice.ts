@@ -22,7 +22,7 @@ export interface PracticeGroup {
   lessons: LessonId[];
 }
 
-// 고를 수 있는 종류: 끝낸 놀이가 있는 것만. 구슬 목걸이는 보물 상자 화면과 이어져 있어 뺀다 (바구니와 같음)
+// 고를 수 있는 종류: 끝낸 놀이가 있는 것만. 구슬 목걸이는 상자를 직접 바꾸어 보는 놀이라 뺀다 (바구니와 같음)
 export function practiceGroups(completed: readonly LessonId[]): PracticeGroup[] {
   return SKILL_GROUPS.filter((g) => g.id !== 'chain')
     .map((g) => ({ id: g.id, lessons: LESSONS.filter((l) => (g.areas as readonly MathArea[]).includes(l.area) && completed.includes(l.id)).map((l) => l.id) }))
