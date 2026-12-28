@@ -426,7 +426,7 @@ export const LESSONS: MathLesson[] = [
     area: 'multiplying',
     region: 'appleOrchard',
     icon: 'cookie',
-    // 같은 그림 위에 2 × 3. 표시를 본 뒤에도 바구니를 세어 답을 구한다
+    // 같은 그림 위에 곱하기 표시 (한국어 3 × 2, 영어 2 × 3). 표시를 본 뒤에도 바구니를 세어 답을 구한다
     explore: { kind: 'times', item: 'apple', groups: 2, size: 3 }, // 6
     predict: { kind: 'times', item: 'pear', groups: 3, size: 4 }, // 12 (7 은 더한 실수)
     predictChoices: [3, 4, 7, 12],

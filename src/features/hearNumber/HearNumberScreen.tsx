@@ -187,8 +187,8 @@ function Listening({ round, index, total, onBack, onNext }: { round: HearRound; 
   const parts = { t: num(Math.floor(n / 10)), o: num(n % 10) };
   const prefix = t(done === 'together' ? 'math.foundTogether' : 'math.rightPrefix');
   const text = done ? `${prefix} ${t('hearNumber.exact', { n: num(n), ...parts })}` : helped ? t('hearNumber.hint', parts) : t('hearNumber.ask');
-  // 틀리면 수를 한 번 더 들려준다
-  const say = done ? [prefix, word] : wrong.length > 0 ? [t('math.tryAgain'), word] : [word];
+  // 도와줄 때: 수를 한 번 더 들려주고, 막대 그림 보는 법도 읽어 준다 (글을 못 읽는 아이도 힌트를 듣게)
+  const say = done ? [prefix, word] : [...(wrong.length > 0 ? [t('math.tryAgain')] : []), word, ...(helped ? [t('hearNumber.hintSay')] : [])];
 
   return (
     <AppShell background={ORCHARD} fit>

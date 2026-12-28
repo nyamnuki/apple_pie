@@ -78,7 +78,9 @@ for (const vp of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
     await page.getByRole('button', { name: /장난감 상자/ }).click();
     await page.getByRole('button', { name: '바닥 3번째 줄 1번째 칸' }).click({ force: true });
     await expect(page.getByRole('button', { name: '여기에 놓기' })).toBeVisible();
-    await page.waitForTimeout(400); // 버튼이 톡 나타나는 효과가 끝난 뒤 크기를 잰다
+    // 버튼이 톡 나타나는 효과가 끝난 뒤 크기를 잰다 (느린 기계에서는 0.4초로 모자라 커지는 중에 재기도 했다)
+    await page.getByRole('button', { name: '여기에 놓기' }).evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    await page.waitForTimeout(100);
     await check(page, 'suggest');
     // 버튼이 화면 안에 다 보인다 (가로 화면에서 아래로 잘리지 않음)
     const box = await page.getByRole('button', { name: '그만두기' }).boundingBox();

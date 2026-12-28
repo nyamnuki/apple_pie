@@ -336,7 +336,7 @@ describe('몇 번째 확인 문장', () => {
     // 뒤에서 셀 때는 문장도 뒤에서
     const back = { ...scene, from: 'back' };
     const say = (locale: 'ko' | 'en', part: string) => translate(locale, `lessons.ordinal1.${part}`, sceneVars(back as never, String, (k) => translate(locale, k)));
-    expect(say('ko', 'apply')).toBe('이 줄에서 뒤에서 2번째는 누구일까요?');
+    expect(say('ko', 'apply')).toBe('이 줄을 봐요. 뒤에서 2번째는 누구일까요?');
     expect(say('ko', 'hint1')).toBe('맨 뒤부터 봐요. 맨 뒤가 1번째예요.');
     expect(say('en', 'apply')).toBe('Who is number 2 from the back of this line?');
   });

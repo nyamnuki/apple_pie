@@ -197,6 +197,9 @@ export const en = {
       moreSeen: "Let's make pairs… Some {more} are left over. There are more {more}!",
       moreRight: 'Yes! Some {more} are left over, so there are more {more}.',
     },
+    timesExpr: '{groups} × {size}', // 영어는 묶음 수 × 한 묶음의 수 (3 in each of 2 baskets is 2 × 3)
+    // 바구니가 하나일 때와 여럿일 때: 'is 1 basket with 5 acorns in it' / 'are 3 baskets with 1 acorn in each'
+    baskets: { one: 'is {groups} basket', many: 'are {groups} baskets', inOne: '{size} {thing} in it', inEach: '{size} {thing} in each' },
     title: 'Math Play',
     played: 'Played',
     firstTryStar: 'First-try star',
@@ -891,8 +894,9 @@ export const en = {
     line: 'Listen, then find the apple with that number',
     example: 'Listen to the number, then tap the apple that has it.',
     ask: 'Listen, then find the apple with that number.',
-    hint: 'It has {t} tens and {o} ones. Which apple is it?',
-    exact: 'It is {n}: {t} tens and {o} ones.',
+    hint: 'Tens: {t}. Ones: {o}. Which apple is it?',
+    hintSay: 'One long bar is 10. Which apple is it?', // 소리로는 수를 다시 들려주고 막대 그림 보는 법만 (둘 다 녹음이 있다)
+    exact: 'It is {n}! Tens: {t}. Ones: {o}.',
     done: 'You picked all five number apples! Great work.',
     moreNext: 'Next time the numbers will be a little harder.',
   },
@@ -1302,7 +1306,7 @@ export const en = {
         predict: 'Look at the repeating pattern. What comes next?',
         verify: 'Say the repeating part again from the start… now you can see what comes next!',
         apply: 'Look at the repeating pattern. What comes next?',
-        correct: 'Yes! The pattern starts again.',
+        correct: 'Yes! Keep the pattern going, and you know what comes next.',
       },
       ordinal1: {
         predict: 'Look at this line. Who is {nthWord} from the {end}?',
@@ -1512,7 +1516,7 @@ export const en = {
       hint1: '{patternHint}',
       hint2: 'Tap each one and say its name. Where does the pattern start again?',
       hint3: "Let's say the pattern together.",
-      correct: 'Yes! The pattern starts again, so next comes: {next}!',
+      correct: 'Yes! Keep the pattern going, and next comes: {next}!',
     },
     ordinal1: {
       title: 'Who Is in Line?',
@@ -1743,7 +1747,7 @@ export const en = {
       observe: 'Two baskets, with 3 apples in each. This is 2 × 3.',
       manipulate: 'Tap each basket. Count on by threes!',
       manipulateDone: 'Three, six! 2 × 3 is six.',
-      predict: '{groups} × {size}. There are {groups} baskets with {size} {item} in each. How many {item} do you think there are?',
+      predict: '{groups} × {size}. There {groupsOne} with {sizeOne}. How many {item} do you think there are?',
       verify: "Let's count the picture… there are {answer} {item}.",
       discover: 'The × sign tells you to gather the same number, that many times. You can always count the picture. You do not have to remember a times table.',
       apply: 'Count the picture for {groups} × {size}. How many {item} are there?',

@@ -688,8 +688,8 @@
   "keys": [
    "lessons.patterns1.correct"
   ],
-  "display": "Yes! The pattern starts again, so next comes: Acorn!",
-  "text": "Yes! The pattern starts again."
+  "display": "Yes! Keep the pattern going, and next comes: Acorn!",
+  "text": "Yes! Keep the pattern going, and you know what comes next."
  },
  {
   "no": 77,
@@ -698,7 +698,7 @@
    "math.foundTogether+patterns1"
   ],
   "display": "We found it together!",
-  "text": "The pattern starts again."
+  "text": "Keep the pattern going, and you know what comes next."
  },
  {
   "no": 78,

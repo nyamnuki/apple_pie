@@ -221,3 +221,22 @@ test('이야기 셈은 들어야 풀 수 있어서 이야기를 저절로 읽고
   await page.locator('[data-story-board]').getByRole('button', { name: ko.a11y.hear }).click();
   await expect.poll(() => times(page, story)).toBe(2);
 });
+
+// 번호 사과 따기는 화면 글(10이 몇 개, 낱개가 몇 개) 대신 수를 다시 들려주고 막대 그림 보는 법을 읽는다. 기기 음성이 없어도 모두 녹음으로
+test('hearNumber: 힌트를 누르거나 틀리면 수를 다시 들려주고 도움말까지 녹음으로 읽는다', async ({ page }) => {
+  await village(page, /^사과 과수원/, ['en-US']);
+  await page.evaluate(() => localStorage.setItem('mathTown.hearNumber', JSON.stringify({ stage: 0 }))); // 푸는 모습은 건너뛴다
+  await page.locator('[data-hear-number-open] button').first().click();
+  const board = page.locator('[data-hear-board]');
+  await expect(board).toBeVisible();
+  const n = Number(await board.getAttribute('data-hear-board'));
+  const word = koNumberName(n);
+  await expect.poll(() => heard(page)).toBe(word);
+  await page.locator('[data-hint-button]').click();
+  const help = said(ko.hearNumber.hintSay);
+  await expect.poll(() => heard(page)).toBe(`${word} ${word} ${help}`);
+  const wrong = (await page.locator('[data-hear-pick]').evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-hear-pick'))))).find((x) => x !== n)!;
+  await page.locator(`[data-hear-pick="${wrong}"]`).click();
+  await expect.poll(() => heard(page)).toBe(`${word} ${word} ${help} ${said(ko.math.tryAgain)} ${word} ${help}`);
+  expect((await log(page)).filter((e) => e.startsWith('tts:'))).toEqual([]);
+});

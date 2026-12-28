@@ -223,9 +223,9 @@ function Telling({ round, index, showFirst, onBack, onNext }: { round: StoryRoun
                       {num(n)}
                     </BigButton>
                   ))
-                : /* 식에는 취소선을 긋지 않는다: 빼기 기호와 겹쳐 식을 읽을 수 없다. ✕ 로만 */
+                : /* 식은 두 줄이 되면 단추가 화면 아래로 밀린다: 아주 큰 글씨 + 좁은 화면에서는 덜 키우고 한 줄로. 식에는 취소선을 긋지 않는다: 빼기 기호와 겹쳐 식을 읽을 수 없다. ✕ 로만 */
                   round.exprs.map((e) => (
-                    <BigButton key={exprId(e)} variant="soft" className={`min-w-0 !px-2 !text-2xl ${LOW} ${wrongExprs.includes(exprId(e)) ? `${TRIED} !no-underline` : ''}`} data-story-choice={exprId(e)} disabled={wrongExprs.includes(exprId(e))} onClick={() => pickExpr(e)}>
+                    <BigButton key={exprId(e)} variant="soft" className={`min-w-0 whitespace-nowrap !px-2 !text-[min(1.5rem,7.5vw)] ${LOW} ${wrongExprs.includes(exprId(e)) ? `${TRIED} !no-underline` : ''}`} data-story-choice={exprId(e)} disabled={wrongExprs.includes(exprId(e))} onClick={() => pickExpr(e)}>
                       {wrongExprs.includes(exprId(e)) && <TriedMark />}
                       {exprText(e)}
                     </BigButton>

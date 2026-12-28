@@ -39,7 +39,7 @@ const KEYS: Record<string, string> = {
   cards: 'title example ask.big ask.small hint.big hint.small front zero done moreNext',
 };
 // 수가 들어가는 글: 그 안의 늘 같은 문장만
-const PARTLY = ['trace.ask', 'trace.right', 'trace.rightTens', 'dots.ask', 'dots.more', 'cover.again', 'cover.whole', 'coins.ask', 'coins.exact', 'frog.bigger', 'setClock.ask', 'graph.allIs', 'blocks.exact', 'cubes.exact', 'cards.exact.big', 'cards.exact.small', 'cards.hint.near', 'ruler.askShift', 'ruler.exact', 'ruler.exactMore', 'hearNumber.hint'];
+const PARTLY = ['trace.ask', 'trace.right', 'trace.rightTens', 'dots.ask', 'dots.more', 'cover.again', 'cover.whole', 'coins.ask', 'coins.exact', 'frog.bigger', 'setClock.ask', 'graph.allIs', 'blocks.exact', 'cubes.exact', 'cards.exact.big', 'cards.exact.small', 'cards.hint.near', 'ruler.askShift', 'ruler.exact', 'ruler.exactMore', 'hearNumber.hint', 'hearNumber.hintSay'];
 const TRAIN_UP = [1, 2, 3, 4, 5, 6, 10]; // 사과 기차가 뛰는 만큼 (train.ts)
 const TRAIN_DOWN = [1, 2, 3, 5, 10];
 const DOT_STEPS = [2, 5, 10]; // 점 잇기에서 뛰어 세는 만큼 (dots.ts)
