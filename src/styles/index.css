@@ -539,3 +539,50 @@ html[data-easy-read]:not([lang='ko']) button {
 [data-tap-rest] {
   pointer-events: none;
 }
+
+/* ===== 내 방 작은 단추 (오늘의 문제·마음껏 풀기·골고루 바구니): 키 큰 화면 =====
+   단추를 한 줄에 나란히 두고, 이름 듣기는 단추 안 오른쪽에 겹쳐 둔다 (단추 안에 단추를 넣을 수는 없어서 자리만 겹친다).
+   낮은 화면(739px 이하)은 이름 듣기 없이: RoomScreen.tsx 의 THREE_BESIDE·THREE_ABOVE */
+@media (min-height: 740px) {
+  [data-room-extras='column'] {
+    flex-direction: column;
+  }
+  [data-room-extras] > div {
+    position: relative;
+  }
+  [data-room-extras] > div > button:not([data-small]) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0.25rem;
+    margin-block: auto;
+  }
+  [data-room-extras] > div:has(> button + button) > [data-small] {
+    padding-right: 3.5rem;
+  }
+}
+/* 이름을 아래 줄에: 위에 그림과 이름 듣기, 아래에 이름. 폭이 넉넉한 태블릿은 옆으로 그대로 */
+@media (min-height: 740px) and (max-width: 599px) {
+  [data-room-extras='tile'] > div > [data-small] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem 0.375rem 0.375rem;
+  }
+  [data-room-extras='tile'] > div:has(> button + button) > [data-small] {
+    padding-right: 0.375rem;
+  }
+  [data-room-extras='tile'][data-many] > div > [data-small] {
+    font-size: 0.875rem;
+  }
+  [data-room-extras='tile'] > div > [data-small] > :last-child {
+    width: 100%;
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+  [data-room-extras='tile'] > div > button:not([data-small]) {
+    top: 0.25rem;
+    bottom: auto;
+    margin: 0;
+  }
+}

@@ -127,6 +127,9 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
   const showPractice = Boolean(onPractice) && practiceReady(game.completedLessons);
   // 셋이면 낮은 화면에서 한 줄에 셋: 그림을 작게 (키 큰 화면은 한 줄에 하나씩)
   const three = [showDaily, showPractice, showBasket || extra].filter(Boolean).length > 2;
+  // 키 큰 화면에서 작은 단추를 놓는 모양. line: 그림·이름·이름 듣기를 옆으로, tile: 이름을 아래 줄에 (단추가 셋이거나, 글씨가 크거나, 낱말이 긴 영어),
+  // column: 아주 큰 글씨로 셋이면 한 줄에 하나씩 (나란히 두면 이름이 안 들어간다)
+  const extrasFit = three && textSize === 'xlarge' ? 'column' : !three && textSize === 'normal' && locale === 'ko' ? 'line' : 'tile';
   const counting = Boolean(quiz && (quiz.solved || quiz.tried.length > 0)); // 한 번 답하면 같이 세어 본다
   // 소리로 읽을 글: 가구·마을 이름이 들어가는 안내는 이름을 뺀 짧은 문장 (녹음된 목소리로 읽기 위해)
   const SAY_TIP: Record<string, string> = { 'room.tips.newRegion': 'say.room.newRegion', 'room.tips.place': 'say.room.place', 'room.tips.canCraft': 'say.room.canCraft', 'room.tips.bonus': 'say.room.bonus' };
@@ -175,7 +178,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
               />
             )}
           </div>
-          <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
+          <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:839px)]:min-h-[190px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
             {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
             <ZoomableRoom className="min-h-0 w-full flex-1">
               <div ref={roomRef} className="h-full w-full">
@@ -221,11 +224,12 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
             {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
-            {/* 키 큰 세로 화면: 단추마다 한 줄, 옆에 이름 듣기 (글을 아직 못 읽는 아이). 낮은 화면은 자리가 없어 한 줄에 둘, 이름 듣기 없이 */}
+            {/* 한 줄에 나란히 (2026-12-28 의견: 한 줄에 하나씩이면 가로로 너무 길다). 키 큰 화면은 단추 안에 이름 듣기 (글을 아직 못 읽는 아이),
+                낮은 화면은 자리가 없어 이름 듣기 없이. 놓는 모양은 src/styles/index.css 의 [data-room-extras] */}
             {(showDaily || showPractice || showBasket || extra) && (
-              <div className={`flex flex-col gap-2 [@media(max-height:739px)]:flex-row [@media(max-height:739px)]:gap-3 ${three ? (textSize === 'normal' ? THREE_BESIDE : THREE_ABOVE) : ''}`} data-room-extras="">
+              <div className={`flex gap-2 [@media(max-height:739px)]:gap-3 ${three ? (textSize === 'normal' ? THREE_BESIDE : THREE_ABOVE) : ''}`} data-room-extras={extrasFit} data-many={three ? '' : undefined}>
                 {showDaily && (
-                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <div className="flex min-w-0 flex-1 items-stretch">
                     <SmallButton
                       onClick={onDaily!}
                       tone="bg-sun/70"
@@ -242,7 +246,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                   </div>
                 )}
                 {showPractice && (
-                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <div className="flex min-w-0 flex-1 items-stretch">
                     <SmallButton
                       onClick={onPractice!}
                       tone="bg-sage/60"
@@ -259,7 +263,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                   </div>
                 )}
                 {showBasket && (
-                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <div className="flex min-w-0 flex-1 items-stretch">
                     <SmallButton
                       onClick={onBasket!}
                       tone="bg-petal/70"
@@ -276,7 +280,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                   </div>
                 )}
                 {extra && (
-                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <div className="flex min-w-0 flex-1 items-stretch">
                     <SmallButton
                       onClick={() => onBonus!(extra.region, extra.screen)}
                       tone="bg-lavender/70"
@@ -358,7 +362,7 @@ const THREE_BESIDE =
 const THREE_ABOVE =
   '[@media(max-height:739px)]:!gap-2 [@media(max-height:739px)]:[&_[data-small]]:justify-center [@media(max-height:739px)]:[&_[data-small]]:!gap-1 [@media(max-height:739px)]:[&_[data-small]]:!px-1 [@media(max-height:739px)]:[&_[data-small]]:!py-0.5 [@media(max-height:739px)]:[&_[data-small]]:text-sm [@media(max-height:739px)]:[&_[data-small]]:leading-tight [@media(max-height:739px)]:[&_[data-small]>:first-child]:-m-1 [@media(max-height:739px)]:[&_[data-small]>:first-child]:scale-75 [@media(max-height:739px)]:[&_[data-small]]:flex-col [@media(max-height:739px)]:[&_[data-small]]:!gap-0 [@media(max-height:739px)]:[&_[data-small]]:text-center';
 
-// 작은 단추 옆 이름 듣기: 낮은 화면에서는 자리가 없어 숨김
+// 작은 단추 안 이름 듣기: 낮은 화면에서는 자리가 없어 숨김
 const EXTRA_SPEAK = 'bg-cream/90 [@media(max-height:739px)]:hidden';
 
 // 오늘의 놀이 아래 작은 단추 (오늘의 문제·골고루 바구니): 그림 + 이름 한 줄. 자세한 상태는 소리·읽기 이름으로.
