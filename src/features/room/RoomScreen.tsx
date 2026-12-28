@@ -147,7 +147,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
         }
       />
 
-      <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:701px)_and_(max-height:799px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row">
         <div className="relative flex flex-1 flex-col [@media(max-height:500px)]:min-h-0">
           {/* 루루가 지금 하면 좋은 것을 알려 준다. 낮은 화면(아이폰 SE, 옆으로 돌린 폰)은 메뉴 다섯 개가 다 보이는 게 먼저라
               방 그림 아래쪽에 겹쳐 띄우고, 누르면 치운다. 읽어 주기를 꺼도 안내를 볼 수 있게 (숨기지 않는다).
@@ -178,7 +178,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
               />
             )}
           </div>
-          <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:839px)]:min-h-[160px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
+          <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:899px)]:min-h-[150px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
             {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
             <ZoomableRoom className="min-h-0 w-full flex-1">
               <div ref={roomRef} className="h-full w-full">
@@ -220,7 +220,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
             </BigButton>
           </div>
         ) : (
-          <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:!gap-1.5 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:!p-0.5 [@media(max-height:500px)]:[justify-content:safe_center]">
+          <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:701px)_and_(max-height:799px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:!gap-1.5 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:!p-0.5 [@media(max-height:500px)]:[justify-content:safe_center]">
             {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
@@ -322,10 +322,10 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
 }
 
 // 아주 크지 않은 세로 화면과 옆으로 돌린 폰(높이 340 안팎)에서는 놀이하기 아래 네 단추를 한 줄에: 둘씩 두 줄이면 아래 단추가 화면 밖으로 밀리고 방도 작아진다
-// (주소창이 있는 아이폰 사파리는 390×664). 키 큰 화면, 아주 큰 글씨, 아주 좁은 화면은 둘씩 두 줄. 어느 쪽이든 네 단추의 크기는 서로 같다
-const MENU_IN_FOURS = '[@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:grid-cols-4 [@media(max-height:400px)]:grid-cols-4 [@media(max-height:400px)]:!gap-1 [@media(min-width:360px)_and_(min-height:501px)_and_(max-height:839px)]:gap-2';
+// (주소창이 있는 아이폰 사파리는 390×664, 홈 화면 앱은 797~873). 태블릿처럼 키 큰 화면, 아주 큰 글씨, 아주 좁은 화면은 둘씩 두 줄. 어느 쪽이든 네 단추의 크기는 서로 같다
+const MENU_IN_FOURS = '[@media(min-width:360px)_and_(min-height:501px)_and_(max-height:899px)]:grid-cols-4 [@media(max-height:400px)]:grid-cols-4 [@media(max-height:400px)]:!gap-1 [@media(min-width:360px)_and_(min-height:501px)_and_(max-height:899px)]:gap-2';
 // 한 줄에 넷일 때: 칸이 좁아 글자를 조금 작게 하고, 긴 이름은 두 줄까지
-const FOUR_LABEL = '[@media(min-width:360px)_and_(max-width:599px)_and_(min-height:501px)_and_(max-height:839px)]:[&>button:not(:first-child)]:!text-sm [@media(min-width:360px)_and_(max-width:599px)_and_(min-height:501px)_and_(max-height:839px)]:[&>button:not(:first-child)]:!px-0 [@media(min-width:360px)_and_(max-width:599px)_and_(min-height:501px)_and_(max-height:839px)]:[&>button:not(:first-child)]:!leading-[1.1]';
+const FOUR_LABEL = '[@media(min-width:360px)_and_(max-width:599px)_and_(min-height:501px)_and_(max-height:899px)]:[&>button:not(:first-child)]:!text-sm [@media(min-width:360px)_and_(max-width:599px)_and_(min-height:501px)_and_(max-height:899px)]:[&>button:not(:first-child)]:!px-0 [@media(min-width:360px)_and_(max-width:599px)_and_(min-height:501px)_and_(max-height:899px)]:[&>button:not(:first-child)]:!leading-[1.1]';
 
 const WIDE_NAV = 'relative col-span-full !min-h-[64px] !gap-3 !py-2 !text-xl [@media(max-height:700px)]:!py-1 [@media(max-height:400px)]:!text-lg';
 const SQUARE_NAV =
