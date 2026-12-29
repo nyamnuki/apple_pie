@@ -138,6 +138,7 @@ for (const [width, height] of [
   });
 
 // ===== 누르려던 점이 눌리는지 (2026-12-29) =====
+// 점이 가장 붙는 곳은 너비 320 폰이다: 이웃까지 45px, 아주 큰 글씨면 42px (너비 375·390 폰은 55~62px).
 // 그림 아홉 개를 폰 화면 크기마다 모두 열어, 놀이판 곳곳을 짚어 본다: 언제나 손가락에서 가장 가까운 점이 받는다.
 // 섞는 난수를 이 값으로 묶어 두면 첫 그림과 둘째 그림이 정해진다. 둘째 그림은 첫 그림을 다 이어야 나온다
 const ORDER: { rand: number; pictures: PictureId[] }[] = [
@@ -170,14 +171,6 @@ const wrongTaps = (page: Page) =>
         if (first.d < 30 ? hit !== first.n : first.d > 33 && hit !== null) out.push(`${first.n}에서 ${Math.round(first.d)}px, 다음은 ${second.n}(${Math.round(second.d)}px): ${hit}`);
       }
     return out;
-  });
-
-// 잰 값: 그림 칸의 너비, 가장 가까운 두 점의 거리, 48px 동그라미였다면 겹쳤을 짝의 수
-const crowd = (page: Page) =>
-  page.evaluate(() => {
-    const at = [...document.querySelectorAll('[data-dot-face]')].map((e) => e.getBoundingClientRect()).map((r) => [r.x + r.width / 2, r.y + r.height / 2]);
-    const gaps = at.flatMap((a, i) => at.slice(i + 1).map((b) => Math.hypot(a[0] - b[0], a[1] - b[1])));
-    return `칸 ${Math.round(document.querySelector('[data-dots-board] [role="group"]')!.getBoundingClientRect().width)} 거리 ${Math.min(...gaps).toFixed(1)} 겹침 ${gaps.filter((g) => g < 48).length}`;
   });
 
 for (const [width, height, textSize] of [
@@ -215,7 +208,6 @@ for (const [width, height, textSize] of [
         if (!seen.has(picture)) {
           seen.add(picture);
           await expect.poll(() => wrongTaps(page), { message: picture }).toEqual([]);
-          console.log(`[점 자리] ${width}x${height} ${textSize} ${picture} ${await crowd(page)}`);
           // 시작할 점을 가장 가까운 이웃 쪽으로 치우쳐 눌러도 그 점이 이어진다
           const { start } = await rule(page);
           const at = await page.evaluate((n) => {

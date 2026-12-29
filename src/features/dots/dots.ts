@@ -13,7 +13,7 @@ export interface Spot {
 }
 export const BOX = { w: 200, h: 140 };
 export const EDGE = 17; // 점은 칸 가장자리에서 이만큼 안쪽에 (단추가 잘리지 않게)
-export const APART = 34; // 점 사이: 좁은 폰(칸 너비 284px)에서도 48px 단추가 겹치지 않게
+export const APART = 34; // 점 사이: 너비 375 폰(칸 너비 323px)에서 55px. 더 좁은 폰에서는 tapCells 가 누르는 자리를 나눈다
 export const ROUNDS = 3;
 export const MAX_STAGE = 3;
 export const DOTS_KEY = 'mathTown.dots';
