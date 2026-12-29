@@ -186,7 +186,7 @@ function Ordering({ round, fresh, index, onBack, onNext }: { round: SizeRound; f
           <p data-sizes-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
             {t('quick.progress', { n: num(index + 1), total: num(ROUNDS) })}
           </p>
-          {!done && !helped && <HintButton onHint={() => setHinted(true)} />}
+          {!done && !helped && <HintButton aside onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
           <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : misses > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={done ? [prefix] : misses > 0 ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />

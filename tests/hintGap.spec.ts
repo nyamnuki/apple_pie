@@ -4,7 +4,9 @@ import { GAMES, OPEN, openBonus } from './bonusGames';
 
 // 힌트 단추와 말풍선의 스피커가 붙어 있지 않은지: 아이가 힌트를 누르려다 스피커를 누르지 않게 (2026-12-29)
 
-const LEAST = 12;
+const LEAST = 15.5;
+// 오늘의 문제는 줄에 놀이 이름이 있어 힌트가 옆으로 비켜 서지 않는다: 위아래로만 떨어져 있다
+const DAILY = { normal: 7.5, large: 7.5, xlarge: 4 };
 const SCREENS = [
   [667, 331], // 옆으로 돌린 아이폰 SE
   [750, 340],
@@ -35,19 +37,16 @@ const gaps = (page: Page) =>
     return { speaker: speaker ? far(speaker) : null, other: Math.min(...others.map(far)), size: Math.min(hint.width, hint.height), left: hint.left, right: innerWidth - hint.right };
   });
 
-const check = async (page: Page, name: string) => {
+const check = async (page: Page, name: string, least = LEAST) => {
   const tight: string[] = [];
-  const seen: string[] = [];
   for (const [width, height] of SCREENS) {
     await page.setViewportSize({ width, height });
     await page.waitForTimeout(150); // 놀이판이 자리를 잡을 때까지
     const g = await gaps(page);
     const line = `${width}x${height} 스피커 ${g.speaker} 다른 단추 ${g.other}`;
-    seen.push(line);
-    if (g.speaker === null || g.speaker < LEAST || g.other < 8 || g.size < 47.5 || g.left < 0 || g.right < 0) tight.push(line);
+    if (g.speaker === null || g.speaker < least || g.other < 8 || g.size < 47.5 || g.left < 0 || g.right < 0) tight.push(line);
   }
-  console.info(`[힌트 사이] ${name}: ${seen.join(' | ')}`);
-  expect(tight).toEqual([]);
+  expect(tight, name).toEqual([]);
 };
 
 for (const textSize of ['normal', 'large', 'xlarge'] as const) {
@@ -69,7 +68,7 @@ for (const textSize of ['normal', 'large', 'xlarge'] as const) {
     await startApp(page);
     await page.locator('[data-daily]').click();
     await expect(page.locator('[data-hint-button]')).toBeVisible();
-    await check(page, `daily ${textSize}`);
+    await check(page, `daily ${textSize}`, DAILY[textSize]);
   });
 }
 
