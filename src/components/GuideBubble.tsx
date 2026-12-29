@@ -97,12 +97,13 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
           {(long || side) && readable && <span aria-hidden="true" className={`float-right hidden h-11 w-11 ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:block' : ''} ${side ? '[@media(max-height:400px)]:block' : ''}`} />}
           {text}
         </p>
+        {/* 한 줄 말풍선(아주 큰 글씨)은 스피커와 키가 같다: 아래에 붙여 위로 삐져나와 힌트와 가까워지지 않게 */}
         {readable && (
           <button
             type="button"
             onClick={() => speak(onTap, locale)}
             aria-label={t('a11y.readAloud')}
-            className={`absolute bottom-1.5 right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5 ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:bottom-auto [@media(min-height:501px)_and_(max-height:700px)]:top-1 [@media(min-height:501px)_and_(max-height:700px)]:right-1' : ''} ${side ? '[@media(max-height:400px)]:bottom-auto [@media(max-height:400px)]:right-1 [@media(max-height:400px)]:top-1' : ''}`}
+            className={`absolute ${summary ? 'bottom-0' : 'bottom-1.5'} right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5 ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:bottom-auto [@media(min-height:501px)_and_(max-height:700px)]:top-1 [@media(min-height:501px)_and_(max-height:700px)]:right-1' : ''} ${side ? '[@media(max-height:400px)]:bottom-auto [@media(max-height:400px)]:right-1 [@media(max-height:400px)]:top-1' : ''}`}
           >
             <Volume2 size={26} aria-hidden />
           </button>
