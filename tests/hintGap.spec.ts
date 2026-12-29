@@ -6,7 +6,7 @@ import { GAMES, OPEN, openBonus } from './bonusGames';
 
 const LEAST = 15.5;
 // 오늘의 문제는 줄에 놀이 이름이 있어 힌트가 옆으로 비켜 서지 않는다: 위아래로만 떨어져 있다
-const DAILY = { normal: 7.5, large: 7.5, xlarge: 4 };
+const DAILY = 7.5;
 const SCREENS = [
   [667, 331], // 옆으로 돌린 아이폰 SE
   [750, 340],
@@ -56,6 +56,7 @@ for (const textSize of ['normal', 'large', 'xlarge'] as const) {
         await withVoice(page);
         await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
         await openBonus(page, game, { textSize });
+        if (game.id === 'cover') await page.locator('[data-cover-now]').click(); // 바구니에 넣은 뒤에 힌트가 나온다
         await expect(page.locator('[data-hint-button]')).toBeVisible();
         await check(page, `${game.id} ${textSize}`);
       });
@@ -68,7 +69,7 @@ for (const textSize of ['normal', 'large', 'xlarge'] as const) {
     await startApp(page);
     await page.locator('[data-daily]').click();
     await expect(page.locator('[data-hint-button]')).toBeVisible();
-    await check(page, `daily ${textSize}`, DAILY[textSize]);
+    await check(page, `daily ${textSize}`, DAILY);
   });
 }
 
