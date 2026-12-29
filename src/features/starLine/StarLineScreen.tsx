@@ -163,13 +163,13 @@ function Round({ n, line, index, onBack, onNext }: { n: number; line: StarStage;
             </BigButton>
           ) : (
             <div className="flex gap-3">
-              <BigButton variant="sky" className="!px-2 min-w-[56px]" aria-label={t('starLine.a11y.left')} onClick={() => nudge(-1)}>
+              <BigButton variant="sky" className="!px-2 min-w-[56px] [@media(min-width:360px)_and_(min-height:501px)]:min-w-[64px]" aria-label={t('starLine.a11y.left')} onClick={() => nudge(-1)}>
                 <ArrowLeft size={28} strokeWidth={3} aria-hidden />
               </BigButton>
               <BigButton size="lg" className="min-w-0 flex-1 !px-2 !text-[min(1.5rem,6.5vw)]" disabled={pos === null} data-star-hang="" onClick={hang}>
                 {t('starLine.hang')}
               </BigButton>
-              <BigButton variant="sky" className="!px-2 min-w-[56px]" aria-label={t('starLine.a11y.right')} onClick={() => nudge(1)}>
+              <BigButton variant="sky" className="!px-2 min-w-[56px] [@media(min-width:360px)_and_(min-height:501px)]:min-w-[64px]" aria-label={t('starLine.a11y.right')} onClick={() => nudge(1)}>
                 <ArrowRight size={28} strokeWidth={3} aria-hidden />
               </BigButton>
             </div>

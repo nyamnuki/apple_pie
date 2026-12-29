@@ -171,7 +171,7 @@ function Picture({ round, index, onBack, onNext }: { round: Round; index: number
         aria-label={t(on ? 'dots.a11y.linked' : 'dots.a11y.dot', { n: name(n) })}
         onClick={() => press(n)}
         style={{ left: at.x * scale - DOT / 2, top: at.y * scale - DOT / 2, width: DOT, height: DOT }}
-        className={`absolute flex touch-none items-center justify-center rounded-full text-xl font-bold leading-none text-bark ${shaken?.n === n ? 'animate-shake' : ''}`}
+        className={`tap absolute flex touch-none items-center justify-center rounded-full text-xl font-bold leading-none text-bark ${shaken?.n === n ? 'animate-shake' : ''}`}
       >
         {lit && <span aria-hidden="true" className="absolute inset-0 animate-pulse rounded-full bg-sun" />}
         <span className={`relative flex h-10 w-10 items-center justify-center rounded-full border-[3px] text-[1.15rem] ${on ? 'border-bark/60 bg-apricot' : lit ? 'border-bark/70 bg-cream' : 'border-bark/35 bg-cream'}`}>{name(n)}</span>

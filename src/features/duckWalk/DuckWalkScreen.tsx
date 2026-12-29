@@ -229,16 +229,16 @@ function Walking({ round, fresh, index, total, onBack, onNext }: { round: WalkRo
             <div className="grid gap-2">
               <div role="group" aria-label={t('duckWalk.a11y.arrows')} className="grid grid-cols-4 gap-2">
                 {DIRS.map((d) => (
-                  <BigButton key={d} variant="soft" className="!min-h-[52px] min-w-0 !px-0 !py-0 [@media(max-height:500px)]:!min-h-[48px]" disabled={going !== null || dirs.length >= LONGEST} aria-label={t(`duckWalk.a11y.${d}`)} data-walk-arrow={d} onClick={() => edit([...dirs, d])}>
+                  <BigButton key={d} variant="soft" className="!min-h-[52px] [@media(min-height:701px)]:!min-h-[64px] min-w-0 !px-0 !py-0 [@media(max-height:500px)]:!min-h-[48px]" disabled={going !== null || dirs.length >= LONGEST} aria-label={t(`duckWalk.a11y.${d}`)} data-walk-arrow={d} onClick={() => edit([...dirs, d])}>
                     <ArrowArt dir={d} className="h-9 w-9" />
                   </BigButton>
                 ))}
               </div>
               <div className="flex gap-2">
-                <BigButton variant="soft" className="!min-h-[52px] !w-[64px] shrink-0 !px-0 !py-0 [@media(max-height:500px)]:!min-h-[48px]" disabled={going !== null || dirs.length === 0} aria-label={t('duckWalk.a11y.undo')} data-walk-undo="" onClick={() => edit(dirs.slice(0, -1))}>
+                <BigButton variant="soft" className="!min-h-[52px] [@media(min-height:701px)]:!min-h-[64px] !w-[64px] shrink-0 !px-0 !py-0 [@media(max-height:500px)]:!min-h-[48px]" disabled={going !== null || dirs.length === 0} aria-label={t('duckWalk.a11y.undo')} data-walk-undo="" onClick={() => edit(dirs.slice(0, -1))}>
                   <RotateCcw size={26} aria-hidden />
                 </BigButton>
-                <BigButton variant="apricot" className="!min-h-[52px] min-w-0 flex-1 !py-0 [@media(max-height:500px)]:!min-h-[48px]" disabled={going !== null || said !== null || dirs.length === 0} data-walk-go="" onClick={() => setGoing({ dirs, at: 0, together: false })}>
+                <BigButton variant="apricot" className="!min-h-[52px] [@media(min-height:701px)]:!min-h-[64px] min-w-0 flex-1 !py-0 [@media(max-height:500px)]:!min-h-[48px]" disabled={going !== null || said !== null || dirs.length === 0} data-walk-go="" onClick={() => setGoing({ dirs, at: 0, together: false })}>
                   {t('duckWalk.start')}
                 </BigButton>
               </div>

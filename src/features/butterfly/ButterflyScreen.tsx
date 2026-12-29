@@ -125,7 +125,7 @@ function Wings({ round, mine, off = [], onTap, label }: { round: WingRound; mine
         {mine.map((m, i) => {
           const look = `${cell} ${off.includes(i) ? 'outline-dashed outline-[3px] -outline-offset-[3px] outline-bark bg-coral/50' : tone(round.way === 'side' ? i + (round.cols % 2 === 0 ? 1 : 0) : i + (round.rows % 2 === 0 ? 1 : 0))}`;
           return onTap ? (
-            <button key={i} type="button" data-wing-cell={i} data-wing-mark={m} data-wing-off={off.includes(i) ? '' : undefined} aria-label={label?.(i)} onClick={() => onTap(i)} className={look}>
+            <button key={i} type="button" data-wing-cell={i} data-wing-mark={m} data-wing-off={off.includes(i) ? '' : undefined} aria-label={label?.(i)} onClick={() => onTap(i)} className={`tap ${look}`}>
               <MarkArt mark={m} />
             </button>
           ) : (
