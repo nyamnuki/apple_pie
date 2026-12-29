@@ -139,6 +139,10 @@
   button {
     @apply font-title;
   }
+  /* 모든 단추: 손을 떼면 눌림이 천천히 풀린다 (아래 '눌린 느낌') */
+  button {
+    transition: transform 160ms ease-out, filter 160ms ease-out;
+  }
   img {
     -webkit-user-drag: none;
     pointer-events: none;
@@ -533,6 +537,23 @@ html[data-easy-read]:not([lang='ko']) button {
       'guide field'
       'controls field';
   }
+}
+
+/* ===== 눌린 느낌 =====
+   짧게 톡 눌러도 눌린 것이 보이게: 누르는 순간 바로(0초) 조금 어두워지고, 손을 떼면 천천히 돌아온다.
+   내려가거나 작아지는 움직임은 바로 하지 않고 천천히 둔다: 단추가 바로 움직이면 가장자리를 누른 손가락이
+   단추 밖에 놓이게 되어 누른 것이 사라진다 (tests/moonlight.spec.ts '친구 바로 옆 틈').
+   .tap: 그림 카드처럼 내려가는 그림자가 없는 평평한 단추. 자리와 크기는 그대로 두고 안쪽에 나무색 테두리를 두른다. */
+button:active:not(:disabled) {
+  filter: brightness(0.88);
+  transition-duration: 100ms, 0s; /* transform, filter 차례 */
+}
+.tap {
+  transition: filter 160ms ease-out, box-shadow 160ms ease-out;
+}
+.tap:active:not(:disabled) {
+  box-shadow: inset 0 0 0 3px rgb(var(--color-wood) / 0.7);
+  transition-duration: 0s;
 }
 
 /* 방금 누른 자리에 새로 나온 단추는 잠깐 손가락을 받지 않는다 (src/app/tapRest.ts) */

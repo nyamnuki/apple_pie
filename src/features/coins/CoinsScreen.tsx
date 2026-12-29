@@ -205,7 +205,7 @@ function Purse({ round, stage, index, onBack, onNext }: { round: CoinRound; stag
             <div className="grid gap-2">
               <div role="group" aria-label={t('coins.a11y.kinds')} className="flex gap-2">
                 {kinds.map((k) => (
-                  <BigButton key={k} variant="soft" className="!min-h-[56px] min-w-0 flex-1 !px-0 !py-0 [@media(max-height:335px)]:!min-h-[48px]" aria-label={t('coins.a11y.add', { coin: won(k) })} data-coin-add={k} onClick={() => add(k)}>
+                  <BigButton key={k} variant="soft" className="!min-h-[56px] [@media(min-height:701px)]:!min-h-[64px] min-w-0 flex-1 !px-0 !py-0 [@media(max-height:335px)]:!min-h-[48px]" aria-label={t('coins.a11y.add', { coin: won(k) })} data-coin-add={k} onClick={() => add(k)}>
                     <svg viewBox="-25 -25 50 50" width="50" height="50" aria-hidden="true">
                       <Coin kind={k} />
                     </svg>

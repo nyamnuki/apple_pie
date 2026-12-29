@@ -24,7 +24,7 @@ export default function HintButton({ onHint, slim = false, wide = false }: Props
     <BigButton
       variant="sun"
       data-hint-button={still ? 'still' : ''}
-      className={`shrink-0 !min-h-[48px] min-w-[48px] !px-3 !py-1 !text-base ${slim ? '-my-2' : ''} ${still ? 'hint-still' : ''}`}
+      className={`shrink-0 !min-h-[48px] min-w-[48px] !px-3 !py-1 !text-base ${slim ? '-my-2 [@media(min-height:701px)]:-my-1 [@media(min-height:701px)]:!min-h-[56px] [@media(min-height:701px)]:min-w-[56px]' : ''} ${still ? 'hint-still' : ''}`}
       aria-label={t('math.a11y.hint')}
       onClick={onHint}
     >

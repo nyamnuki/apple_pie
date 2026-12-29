@@ -218,12 +218,12 @@ function Listening({ round, index, total, onBack, onNext }: { round: HearRound; 
               {(helped || done) && <TensAndOnes n={n} />}
             </div>
           )}
-          <div role="group" aria-label={t('math.a11y.choicesLabel')} className={`grid min-h-0 w-full max-w-[460px] flex-1 grid-rows-2 gap-1.5 ${round.picks.length > 4 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+          <div role="group" aria-label={t('math.a11y.choicesLabel')} className={`grid min-h-0 w-full max-w-[460px] flex-1 grid-rows-2 gap-2 ${round.picks.length > 4 ? 'grid-cols-3' : 'grid-cols-2'}`}>
             {round.picks.map((x) => {
               const on = done !== null && x === n;
               const off = wrong.includes(x);
               return (
-                <button key={x} type="button" data-hear-pick={x} aria-label={num(x)} disabled={off} onClick={() => pick(x)} className={`flex min-h-[52px] min-w-0 items-center justify-center rounded-3xl border-4 p-0.5 transition-colors ${on ? 'border-moss bg-cream' : 'border-transparent'} ${off ? TRIED : ''}`}>
+                <button key={x} type="button" data-hear-pick={x} aria-label={num(x)} disabled={off} onClick={() => pick(x)} className={`tap flex min-h-[52px] min-w-0 items-center justify-center rounded-3xl border-4 p-0.5 ${on ? 'border-moss bg-cream' : 'border-transparent'} ${off ? TRIED : ''}`}>
                   {off && <TriedMark picture />}
                   <NumberApple n={num(x)} />
                 </button>

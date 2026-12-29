@@ -186,7 +186,7 @@ function Ordering({ round, fresh, index, onBack, onNext }: { round: SizeRound; f
           <p data-sizes-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
             {t('quick.progress', { n: num(index + 1), total: num(ROUNDS) })}
           </p>
-          {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
+          {!done && !helped && <HintButton onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
           <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : misses > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={done ? [prefix] : misses > 0 ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
@@ -211,7 +211,7 @@ function Ordering({ round, fresh, index, onBack, onNext }: { round: SizeRound; f
                   disabled={on || done !== null}
                   aria-label={on ? t('sizes.a11y.placed', { i: num(i + 1), n: num(at + 1) }) : t('sizes.a11y.item', { i: num(i + 1) })}
                   onClick={() => press(i)}
-                  className={`relative flex min-h-[48px] min-w-0 flex-1 rounded-2xl border-2 p-1 ${on ? 'border-wood bg-sun/50' : 'border-bark/25 bg-cream shadow-pop-sm'}`}
+                  className={`tap relative flex min-h-[48px] min-w-0 flex-1 rounded-2xl border-2 p-1 ${on ? 'border-wood bg-sun/50' : 'border-bark/25 bg-cream shadow-pop-sm'}`}
                 >
                   <span key={shaken?.i === i ? shaken.time : 0} className={`flex min-h-0 min-w-0 flex-1 ${shaken?.i === i ? 'animate-shake' : ''}`}>
                     <Picture kind={kind} item={item} mark={i} helped={helped} />

@@ -24,7 +24,7 @@ export default function WatchAgain({ scene, before, after, onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-bark/40 p-4" onClick={(e) => e.target === e.currentTarget && onClose()} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
       <div role="dialog" aria-modal="true" aria-labelledby="watch-title" className="storybook-card relative flex max-h-full w-full max-w-lg flex-col gap-3 overflow-y-auto rounded-[2rem] p-5">
-        <button ref={closeRef} type="button" onClick={onClose} aria-label={t('math.close')} className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full bg-cream shadow-pop-sm">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label={t('math.close')} className="tap absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full bg-cream shadow-pop-sm">
           <X size={26} aria-hidden />
         </button>
         <h2 id="watch-title" className="pr-14 text-2xl font-bold">
