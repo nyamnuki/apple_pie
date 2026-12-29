@@ -29,23 +29,7 @@ for (const game of GAMES) {
   });
 }
 
-// 눌러 둔 채로 본 모습 (누르는 순간 바로: 옮겨 가는 시간 0초)
-async function pressed(page: Page, sel: string) {
-  const button = page.locator(sel).first();
-  await expect(button).toBeEnabled();
-  const box = (await button.boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  const look = () => button.evaluate((el) => ({ filter: getComputedStyle(el).filter, transform: getComputedStyle(el).transform }));
-  await expect.poll(look).toEqual({ filter: 'none', transform: 'none' });
-  await page.mouse.down();
-  const down = await look();
-  // 단추 밖에서 떼서 답을 고르지는 않는다
-  await page.mouse.move(2, 2);
-  await page.mouse.up();
-  await expect.poll(look).toEqual({ filter: 'none', transform: 'none' });
-  return down;
-}
-
+const REST = { filter: 'none', transform: 'none' };
 const PRESS = [
   { id: 'pie', sel: '[data-pie-pick]', flat: true },
   { id: 'piece', sel: '[data-piece-pick]', flat: true },
@@ -64,8 +48,23 @@ for (const { id, sel, flat } of PRESS)
     test(`눌리면 바로 보인다: ${id}${reduceMotion ? ' (움직임 줄이기)' : ''}`, async ({ page, context }) => {
       await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
       await openBonus(page, GAMES.find((g) => g.id === id)!, { reduceMotion });
-      const down = await pressed(page, sel);
-      expect(down.filter).toBe('brightness(0.9)');
-      if (flat && reduceMotion) expect(down.transform).toBe('none');
-      else expect(down.transform).not.toBe('none');
+      const button = page.locator(sel).first();
+      await expect(button).toBeEnabled();
+      const box = (await button.boundingBox())!;
+      const look = () => button.evaluate((el) => ({ filter: getComputedStyle(el).filter, transform: getComputedStyle(el).transform }));
+      const ring = () => button.evaluate((el) => getComputedStyle(el).boxShadow.includes('inset') && getComputedStyle(el).boxShadow.includes('3px'));
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await expect.poll(look).toEqual(REST);
+      await page.mouse.down();
+      // 누르자마자 (기다리지 않고) 어두워져 있다
+      expect((await look()).filter).toBe('brightness(0.88)');
+      if (flat) {
+        // 그림 카드는 안쪽 테두리. 자리와 크기는 그대로라 가장자리를 눌러도 누른 것이 사라지지 않는다
+        expect(await ring()).toBe(true);
+        expect((await look()).transform).toBe('none');
+      } else await expect.poll(async () => (await look()).transform).not.toBe('none');
+      // 단추 밖에서 떼서 답을 고르지는 않는다. 떼면 제 모습으로 돌아온다
+      await page.mouse.move(2, 2);
+      await page.mouse.up();
+      await expect.poll(look).toEqual(REST);
     });
