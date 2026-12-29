@@ -12,13 +12,13 @@ import { useCanSpeak } from '../../services/speech/useCanSpeak';
 import { useI18n } from '../../i18n';
 import { noteBonus } from '../wrapUp/dayLog';
 import PictureArt, { points } from './PictureArt';
-import { BOX, PICTURES, ROUNDS, dotRounds, lengthOf, nextStage, numberAt, readStage, writeStage, type Round, type Spot } from './dots';
+import { BOX, PICTURES, ROUNDS, dotRounds, lengthOf, nextStage, numberAt, readStage, tapCells, writeStage, type Round } from './dots';
 
 // 점 이어 그림 그리기 (dots.ts). 바람 언덕 놀이 목록 아래에서 연다.
 // 안내 문장은 글로만 보이고, 소리는 이미 녹음된 말(수 이름, '맞아요!')만 쓴다. 글을 못 읽어도 시작할 점은 반짝여서 안다.
 
 const SKY = 'bg-gradient-to-b from-sky/50 via-cream to-wheat';
-const DOT = 48; // 점 단추의 크기
+const DOT = 48; // 반짝이는 빛의 크기. 손가락으로 죽 그을 때 이만큼 가까이 가면 이어진다
 
 export default function DotsScreen({ onBack }: { onBack: () => void }) {
   const { t } = useI18n();
@@ -140,13 +140,17 @@ function Picture({ round, index, onBack, onNext }: { round: Round; index: number
     return () => ro.disconnect();
   }, []);
 
+  // 점마다 누르는 자리: 이웃한 점과 겹치지 않게 한가운데에서 나눈다 (dots.ts)
+  const cells = useMemo(() => tapCells([...spots, ...round.extras.map((e) => e.at)].map((q) => ({ x: q.x * scale, y: q.y * scale })), { w: BOX.w * scale, h: BOX.h * scale }), [spots, round, scale]);
+  const closest = Math.min(...cells.map((c) => c.apart)); // 큰 글씨에서도 보이는 동그라미끼리 겹치지 않게
+
   // 손가락을 떼지 않고 다음 점까지 그어도 이어진다 (엉뚱한 점을 지나가는 것은 틀린 것으로 치지 않는다)
   const sheet = useRef<HTMLDivElement>(null);
   const slide = (e: PointerEvent<HTMLDivElement>) => {
     if (e.buttons === 0 || linkedNow.current >= total || !sheet.current) return;
     const r = sheet.current.getBoundingClientRect();
     const q = spots[linkedNow.current];
-    if (Math.hypot(e.clientX - r.left - q.x * scale, e.clientY - r.top - q.y * scale) < DOT / 2) link();
+    if (Math.hypot(e.clientX - r.left - q.x * scale, e.clientY - r.top - q.y * scale) < Math.min(DOT, cells[linkedNow.current].apart) / 2) link();
   };
 
   const name = (n: number) => formatNumber(n);
@@ -158,9 +162,10 @@ function Picture({ round, index, onBack, onNext }: { round: Round; index: number
       ? t(skip ? 'dots.moreSkip' : 'dots.more', { n: name(before), step: name(round.step) })
       : t(skip ? 'dots.askSkip' : 'dots.ask', { n: name(round.start), step: name(round.step) });
 
-  const dot = (at: Spot, n: number, i: number | null) => {
-    const on = i !== null && i < linked;
+  const dot = (n: number, i: number) => {
+    const on = i < linked; // 차례에 없는 수는 맨 뒤에 있어 이어지지 않는다
     const lit = glow && i === linked;
+    const { left, top, width, height, at, shape } = cells[i];
     return (
       <button
         key={n}
@@ -170,11 +175,20 @@ function Picture({ round, index, onBack, onNext }: { round: Round; index: number
         data-dot-glow={lit ? '' : undefined}
         aria-label={t(on ? 'dots.a11y.linked' : 'dots.a11y.dot', { n: name(n) })}
         onClick={() => press(n)}
-        style={{ left: at.x * scale - DOT / 2, top: at.y * scale - DOT / 2, width: DOT, height: DOT }}
-        className={`tap absolute flex touch-none items-center justify-center rounded-full text-xl font-bold leading-none text-bark ${shaken?.n === n ? 'animate-shake' : ''}`}
+        style={{ left, top, width, height, clipPath: `polygon(${shape.map((v) => `${v.x.toFixed(2)}px ${v.y.toFixed(2)}px`).join(', ')})` }}
+        className="tap tap-cell absolute touch-none font-bold leading-none text-bark"
       >
-        {lit && <span aria-hidden="true" className="absolute inset-0 animate-pulse rounded-full bg-sun" />}
-        <span className={`relative flex h-10 w-10 items-center justify-center rounded-full border-[3px] text-[1.15rem] ${on ? 'border-bark/60 bg-apricot' : lit ? 'border-bark/70 bg-cream' : 'border-bark/35 bg-cream'}`}>{name(n)}</span>
+        {lit && <span aria-hidden="true" className="absolute animate-pulse rounded-full bg-sun" style={{ left: at.x - DOT / 2, top: at.y - DOT / 2, width: DOT, height: DOT }} />}
+        {/* 가운데 맞춤은 겉 상자가, 흔들림은 안의 동그라미가: 누르는 자리는 흔들려도 그대로다 */}
+        <span className="absolute flex h-0 w-0 items-center justify-center" style={{ left: at.x, top: at.y }}>
+          <span
+            data-dot-face=""
+            style={{ width: `min(2.5rem, ${closest - 1}px)`, height: `min(2.5rem, ${closest - 1}px)`, fontSize: `min(1.15rem, ${closest / 2}px)` }}
+            className={`tap-face flex shrink-0 items-center justify-center rounded-full border-[3px] ${on ? 'border-bark/60 bg-apricot' : lit ? 'border-bark/70 bg-cream' : 'border-bark/35 bg-cream'} ${shaken?.n === n ? 'animate-shake' : ''}`}
+          >
+            {name(n)}
+          </span>
+        </span>
       </button>
     );
   };
@@ -198,8 +212,7 @@ function Picture({ round, index, onBack, onNext }: { round: Round; index: number
               <svg viewBox={`0 0 ${BOX.w} ${BOX.h}`} width={BOX.w * scale} height={BOX.h * scale} aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-visible ${done ? 'animate-pop' : ''}`}>
                 {done ? <PictureArt id={round.picture} /> : linked > 1 && <polyline data-dots-line="" points={points(spots.slice(0, linked))} fill="none" stroke="#C65F55" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />}
               </svg>
-              {!done && spots.map((q, i) => dot(q, numberAt(round, i), i))}
-              {!done && round.extras.map((e) => dot(e.at, e.n, null))}
+              {!done && [...spots.map((_, i) => numberAt(round, i)), ...round.extras.map((e) => e.n)].map(dot)}
             </div>
           </div>
         </section>

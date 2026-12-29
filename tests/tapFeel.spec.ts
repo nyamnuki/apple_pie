@@ -37,13 +37,13 @@ const PRESS = [
   { id: 'hearNumber', sel: '[data-hear-pick]', flat: true },
   { id: 'sizes', sel: '[data-sizes-item]:enabled', flat: true },
   { id: 'butterfly', sel: '[data-wing-cell]', flat: true },
-  { id: 'dots', sel: '[data-dot]', flat: true },
+  { id: 'dots', sel: '[data-dot]', flat: true, face: '[data-dot-face]' }, // 테두리는 보이는 동그라미에
   { id: 'cards', sel: '[data-cards-pick]', flat: false },
   { id: 'coins', sel: '[data-coin-add]', flat: false },
   { id: 'ruler', sel: '[data-ruler-pick]', flat: false },
-] as const;
+] as { id: string; sel: string; flat: boolean; face?: string }[];
 
-for (const { id, sel, flat } of PRESS)
+for (const { id, sel, flat, face } of PRESS)
   for (const reduceMotion of [false, true])
     test(`눌리면 바로 보인다: ${id}${reduceMotion ? ' (움직임 줄이기)' : ''}`, async ({ page, context }) => {
       await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
@@ -52,7 +52,7 @@ for (const { id, sel, flat } of PRESS)
       await expect(button).toBeEnabled();
       const box = (await button.boundingBox())!;
       const look = () => button.evaluate((el) => ({ filter: getComputedStyle(el).filter, transform: getComputedStyle(el).transform }));
-      const ring = () => button.evaluate((el) => getComputedStyle(el).boxShadow.includes('inset') && getComputedStyle(el).boxShadow.includes('3px'));
+      const ring = () => (face ? button.locator(face) : button).evaluate((el) => getComputedStyle(el).boxShadow.includes('inset') && getComputedStyle(el).boxShadow.includes('3px'));
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await expect.poll(look).toEqual(REST);
       await page.mouse.down();
