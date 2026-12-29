@@ -555,6 +555,24 @@ button:active:not(:disabled) {
   box-shadow: inset 0 0 0 3px rgb(var(--color-wood) / 0.7);
   transition-duration: 0s;
 }
+/* .tap-cell: 누르는 자리가 보이는 동그라미보다 넓은 단추 (점 이어 그림 그리기). 테두리는 보이는 동그라미(.tap-face)에 두른다 */
+.tap-face {
+  transition: box-shadow 160ms ease-out;
+}
+.tap-cell:active:not(:disabled) {
+  box-shadow: none;
+}
+.tap-cell:active:not(:disabled) > * > .tap-face {
+  box-shadow: inset 0 0 0 3px rgb(var(--color-wood) / 0.7);
+  transition-duration: 0s;
+}
+.tap-cell:focus-visible {
+  outline: none;
+}
+.tap-cell:focus-visible > * > .tap-face {
+  outline: 4px solid rgb(var(--color-wood));
+  outline-offset: -3px;
+}
 
 /* 방금 누른 자리에 새로 나온 단추는 잠깐 손가락을 받지 않는다 (src/app/tapRest.ts) */
 [data-tap-rest] {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APART, BOX, EDGE, MAX_STAGE, PICTURES, PICTURE_IDS, dotRounds, freeSpots, lengthOf, nextStage, numberAt, parseStage } from './dots';
+import { APART, BOX, EDGE, MAX_STAGE, PICTURES, PICTURE_IDS, dotRounds, freeSpots, lengthOf, nextStage, numberAt, parseStage, tapCells, TAP, type TapCell } from './dots';
 import { clipUrl } from '../../services/speech/clips';
 import { countWord } from '../../services/speech/speech';
 
@@ -23,6 +23,39 @@ describe('점 이어 그림 그리기', () => {
       for (const b of spots.slice(i + 1)) expect(gap(a, b), `${id} ${i} ${JSON.stringify([a, b])}`).toBeGreaterThanOrEqual(APART - 0.2);
     }
     for (let seed = 1; seed < 40; seed++) expect(freeSpots(id, 3, seeded(seed)).length, `${id} 빈자리`).toBeGreaterThanOrEqual(1);
+  });
+
+  // 이 자리를 누르면 손가락을 받는 점들
+  const hits = (cells: TapCell[], x: number, y: number) =>
+    cells.flatMap((c, i) => {
+      const [px, py] = [x - c.left, y - c.top];
+      if (px < 0 || py < 0 || px > c.width || py > c.height) return [];
+      return c.shape.every((a, k) => {
+        const b = c.shape[(k + 1) % c.shape.length];
+        return (b.x - a.x) * (py - a.y) - (b.y - a.y) * (px - a.x) >= 0;
+      })
+        ? [i]
+        : [];
+    });
+
+  // 낮은 폰(1.2배)부터 태블릿(3배)까지: 두 점이 함께 눌리는 자리가 없고, 늘 손가락에서 가장 가까운 점이 눌린다
+  it.each(PICTURE_IDS)('%s: 누르는 자리가 겹치지 않고 가장 가까운 점의 것이다', (id) => {
+    for (const scale of [1.2, 1.42, 1.77, 3]) {
+      const box = { w: BOX.w * scale, h: BOX.h * scale };
+      const spots = [...PICTURES[id], ...freeSpots(id, 3, seeded(7))].map((q) => ({ x: q.x * scale, y: q.y * scale }));
+      const cells = tapCells(spots, box);
+      const bad: string[] = [];
+      for (let x = 0.5; x < box.w; x += 2)
+        for (let y = 0.5; y < box.h; y += 2) {
+          const [first, second] = spots.map((q, i) => ({ i, d: Math.hypot(q.x - x, q.y - y) })).sort((a, b) => a.d - b.d);
+          if (second.d - first.d < 0.01) continue; // 꼭 한가운데
+          const hit = hits(cells, x, y);
+          const want = first.d < TAP / 2 - 1 ? [first.i] : first.d > TAP / 2 ? [] : hit.slice(0, 1);
+          if (hit.join() !== want.join()) bad.push(`${scale}배 (${x}, ${y}) ${hit.join()} 대신 ${want.join()}`);
+        }
+      expect(bad).toEqual([]);
+      for (const c of cells) expect(Math.min(c.width, c.height), '단추의 크기').toBeGreaterThanOrEqual(48);
+    }
   });
 
   it('단계마다 세는 법이 다르고, 차례에 없는 수는 정말 차례에 없다', () => {

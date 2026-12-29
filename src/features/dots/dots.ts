@@ -41,6 +41,68 @@ export const PICTURES: Record<PictureId, readonly Spot[]> = {
 };
 export const PICTURE_IDS = Object.keys(PICTURES) as PictureId[];
 
+// ===== 누르는 자리 =====
+// 점마다 둘레의 빈 곳까지 넓게 누를 수 있게 하되, 이웃한 점과는 꼭 한가운데에서 나눈다:
+// 어디를 눌러도 손가락에서 가장 가까운 점이 눌리고, 두 점의 자리가 겹치는 일이 없다.
+export const TAP = 64; // 둘레가 비어 있을 때 누르는 동그라미의 지름
+const TAP_LEAST = 48; // 칸 가장자리에 있는 점의 단추도 이보다 작아지지 않는다
+const SIDES = 24; // 동그라미를 이만큼 모난 도형으로 자른다
+
+export interface TapCell {
+  left: number; // 단추 상자의 자리와 크기 (px)
+  top: number;
+  width: number;
+  height: number;
+  at: Spot; // 상자 안에서 점의 한가운데
+  shape: Spot[]; // 상자 안에서 손가락을 받는 자리 (볼록한 도형)
+  apart: number; // 가장 가까운 점까지의 거리
+}
+
+// 화면에 놓인 점들(px)과 그림 칸의 크기(px) → 점마다 누르는 자리
+export function tapCells(spots: readonly Spot[], box: { w: number; h: number }): TapCell[] {
+  const r = TAP / 2;
+  // 그림 칸 밖으로는 나가지 않게
+  const reach = (toEdge: number) => Math.max(TAP_LEAST / 2, Math.min(r, toEdge));
+  return spots.map((p, i) => {
+    let shape: Spot[] = Array.from({ length: SIDES }, (_, k) => ({ x: r * Math.cos((k * 2 * Math.PI) / SIDES), y: r * Math.sin((k * 2 * Math.PI) / SIDES) }));
+    let apart = Infinity;
+    for (const [j, q] of spots.entries()) {
+      if (j === i) continue;
+      const d = { x: q.x - p.x, y: q.y - p.y };
+      apart = Math.min(apart, Math.hypot(d.x, d.y));
+      shape = nearSide(shape, d);
+    }
+    const left = reach(p.x);
+    const top = reach(p.y);
+    return {
+      left: p.x - left,
+      top: p.y - top,
+      width: left + reach(box.w - p.x),
+      height: top + reach(box.h - p.y),
+      at: { x: left, y: top },
+      shape: shape.map((v) => ({ x: v.x + left, y: v.y + top })),
+      apart,
+    };
+  });
+}
+// 볼록한 도형에서 (0,0) 이 d 보다 가까운 쪽만 남긴다
+function nearSide(shape: Spot[], d: Spot): Spot[] {
+  const half = (d.x * d.x + d.y * d.y) / 2;
+  const over = (v: Spot) => v.x * d.x + v.y * d.y - half; // 0 보다 크면 d 에 더 가깝다
+  const out: Spot[] = [];
+  for (const [i, a] of shape.entries()) {
+    const b = shape[(i + 1) % shape.length];
+    const oa = over(a);
+    const ob = over(b);
+    if (oa <= 0) out.push(a);
+    if (oa < 0 !== ob < 0 && oa !== ob) {
+      const t = oa / (oa - ob);
+      if (t > 0 && t < 1) out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    }
+  }
+  return out;
+}
+
 export interface Round {
   picture: PictureId;
   start: number;
