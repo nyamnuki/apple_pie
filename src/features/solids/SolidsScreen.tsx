@@ -179,7 +179,7 @@ function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidR
         aria-pressed={ask === 'find' ? on : undefined}
         disabled={off}
         onClick={() => tapThing(id)}
-        className={`flex min-h-0 min-w-0 items-center justify-center rounded-2xl border-4 p-0.5 transition-colors ${on ? 'border-moss bg-sage/40' : off ? `border-bark/10 ${TRIED}` : 'border-bark/10 bg-cream'} ${className}`}
+        className={`tap flex min-h-0 min-w-0 items-center justify-center rounded-2xl border-4 p-0.5 ${on ? 'border-moss bg-sage/40' : off ? `border-bark/10 ${TRIED}` : 'border-bark/10 bg-cream'} ${className}`}
       >
         {off && <TriedMark picture />}
         <ThingArt id={id} className="h-full w-full" />
@@ -207,7 +207,7 @@ function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidR
           className="flex min-h-[150px] flex-1 items-center justify-center overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0"
         >
           {ask === 'find' ? (
-            <div role="group" aria-label={asking} className={`grid h-full max-h-[420px] w-full max-w-[520px] grid-rows-2 gap-1.5 ${round.things.length > 6 ? 'grid-cols-4' : 'grid-cols-3'}`}>
+            <div role="group" aria-label={asking} className={`grid h-full max-h-[420px] w-full max-w-[520px] grid-rows-2 gap-2 ${round.things.length > 6 ? 'grid-cols-4' : 'grid-cols-3'}`}>
               {round.things.map((id) => card(id, 'h-full w-full'))}
             </div>
           ) : ask === 'like' ? (

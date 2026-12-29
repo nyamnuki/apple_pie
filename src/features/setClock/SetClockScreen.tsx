@@ -17,6 +17,8 @@ import { ROUNDS, SET_CLOCK_KEY, START, clockRounds, hourAngle, judge, minuteAngl
 // 시계 맞추기 (setClock.ts). 무지개 호수 놀이 목록 아래에서 연다.
 // 소리는 이미 녹음된 말만 쓴다: 정각과 30분은 시각을 말해 주고, 5분 단위 시각은 글로만 (스피커를 누르면 기기 음성)
 
+// 하나씩 바꾸는 단추: 두 묶음이 나란히 들어가는 폭에서는 더 넓게, 키 큰 화면에서는 더 높게
+const STEP = '!min-h-[52px] !w-[48px] shrink-0 !px-0 !py-0 [@media(min-width:360px)_and_(min-height:501px)]:!w-[56px] [@media(min-height:701px)]:!min-h-[60px] [@media(max-height:600px)]:!min-h-[48px]';
 const LAKE = 'bg-gradient-to-b from-lavender/55 via-cream to-wheat';
 // 짧은바늘과 '몇 시', 긴바늘과 '몇 분'은 같은 색
 const SHORT = '#B0432F';
@@ -208,7 +210,7 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
   const stepper = (hand: Hand, by: number) => (
     <div role="group" aria-label={t(`setClock.a11y.${hand}`)} className="flex min-w-0 flex-1 items-center justify-between rounded-3xl bg-cream/80 p-[2px] ring-2 ring-bark/10">
       {([-1, 1] as const).map((d) => (
-        <BigButton key={d} variant="soft" className={`!min-h-[48px] !w-[48px] shrink-0 !px-0 !py-0 ${d === 1 ? 'order-3' : ''}`} aria-label={t(`setClock.a11y.${d === 1 ? 'forward' : 'back'}`)} data-clock-turn={`${hand}${d === 1 ? '+' : '-'}`} onClick={() => move(hand === 'hour' ? turnHour(now, d) : turnMinute(now, d * by, later))}>
+        <BigButton key={d} variant="soft" className={`${STEP} ${d === 1 ? 'order-3' : ''}`} aria-label={t(`setClock.a11y.${d === 1 ? 'forward' : 'back'}`)} data-clock-turn={`${hand}${d === 1 ? '+' : '-'}`} onClick={() => move(hand === 'hour' ? turnHour(now, d) : turnMinute(now, d * by, later))}>
           {d === 1 ? <RotateCw size={26} aria-hidden /> : <RotateCcw size={26} aria-hidden />}
         </BigButton>
       ))}

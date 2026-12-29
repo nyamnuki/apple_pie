@@ -214,7 +214,7 @@ function Choosing({ round, fresh, index, total, onBack, onNext }: { round: PieRo
               const off = wrong.includes(i);
               const here = done !== null && i === round.right;
               return (
-                <button key={i} type="button" data-pie-pick={i} aria-label={t('pie.a11y.pick', { n: num(i + 1) })} disabled={off || done !== null} onClick={() => pick(i)} className={`min-h-0 min-w-0 rounded-3xl border-4 bg-cream p-1 ${here ? `border-moss ${done === 'found' ? 'animate-hop' : ''}` : `border-bark/20 ${off ? TRIED : done ? 'opacity-40' : ''}`}`}>
+                <button key={i} type="button" data-pie-pick={i} aria-label={t('pie.a11y.pick', { n: num(i + 1) })} disabled={off || done !== null} onClick={() => pick(i)} className={`tap min-h-0 min-w-0 rounded-3xl border-4 bg-cream p-1 ${here ? `border-moss ${done === 'found' ? 'animate-hop' : ''}` : `border-bark/20 ${off ? TRIED : done ? 'opacity-40' : ''}`}`}>
                   {off && <TriedMark picture />}
                   <PieArt pie={c} apart={open && !half} line={open && half} />
                 </button>

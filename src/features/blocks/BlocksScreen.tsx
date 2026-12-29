@@ -229,7 +229,7 @@ function Building({ round, index, showFirst, onBack, onNext }: { round: BlockRou
                 ))}
               </div>
               <div className="flex gap-2">
-                <BigButton variant="soft" className={`!w-[56px] shrink-0 !px-0 !py-0 ${LOW}`} aria-label={t('blocks.a11y.undo')} data-blocks-undo="" disabled={added.length === 0} onClick={undo}>
+                <BigButton variant="soft" className={`!w-[56px] [@media(min-width:360px)_and_(min-height:501px)]:!w-[64px] shrink-0 !px-0 !py-0 ${LOW}`} aria-label={t('blocks.a11y.undo')} data-blocks-undo="" disabled={added.length === 0} onClick={undo}>
                   <RotateCcw size={26} aria-hidden />
                 </BigButton>
                 {/* 틀린 뒤에는 고치기 전까지 누를 수 없다: 연달아 두 번 눌러도 한 번 틀린 것 */}

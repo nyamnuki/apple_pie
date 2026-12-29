@@ -67,6 +67,8 @@ export default {
         flash: 'flash 0.5s ease-out both',
         nudge: 'nudge 1.1s ease-in-out infinite',
       },
+      // 눌린 단추가 돌아올 때 어두워진 것도 함께 천천히 (index.css '눌린 느낌')
+      transitionProperty: { transform: 'transform, filter' },
       boxShadow: {
         // 눌리는 느낌의 입체 버튼 그림자
         // 눌리는 느낌의 입체 버튼: 아래 그림자 + 위쪽 안쪽의 빛 한 줄 (손으로 만질 수 있을 것 같은 느낌)

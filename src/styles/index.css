@@ -139,6 +139,10 @@
   button {
     @apply font-title;
   }
+  /* 모든 단추: 손을 떼면 눌림이 천천히 풀린다 (아래 '눌린 느낌') */
+  button {
+    transition: transform 160ms ease-out, filter 160ms ease-out;
+  }
   img {
     -webkit-user-drag: none;
     pointer-events: none;
@@ -533,6 +537,27 @@ html[data-easy-read]:not([lang='ko']) button {
       'guide field'
       'controls field';
   }
+}
+
+/* ===== 눌린 느낌 =====
+   짧게 톡 눌러도 눌린 것이 보이게: 누르는 순간 바로 조금 어두워지고 내려가며(0초), 손을 떼면 천천히 돌아온다.
+   (들어갈 때도 천천히면, 아이가 빨리 톡 누를 때 거의 움직이기 전에 끝난다)
+   .tap: 그림 카드처럼 내려가는 그림자가 없던 평평한 단추. 눌리면 살짝 작아진다. */
+button:active:not(:disabled) {
+  filter: brightness(0.9);
+  transition-duration: 0s;
+}
+.tap:active:not(:disabled) {
+  transform: scale(0.94);
+}
+/* 움직임 줄이기: 크기는 그대로 두고 어두워지는 것으로만 알린다 */
+@media (prefers-reduced-motion: reduce) {
+  .tap:active:not(:disabled) {
+    transform: none;
+  }
+}
+html[data-reduce-motion] .tap:active:not(:disabled) {
+  transform: none;
 }
 
 /* 방금 누른 자리에 새로 나온 단추는 잠깐 손가락을 받지 않는다 (src/app/tapRest.ts) */

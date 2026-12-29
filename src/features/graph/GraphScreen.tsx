@@ -268,7 +268,7 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
             <div className="grid gap-2">
               <div role="group" aria-label={t('graph.a11y.add')} className="flex gap-2">
                 {built.map((n, k) => (
-                  <BigButton key={k} variant="soft" className="!min-h-[56px] min-w-0 flex-1 !px-0 !py-0 [@media(max-height:700px)]:!min-h-[48px]" disabled={n >= TOP} aria-label={t('graph.a11y.addOne', { name: name(k), n: num(n) })} data-graph-add={k} onClick={() => add(k)}>
+                  <BigButton key={k} variant="soft" className="min-w-0 flex-1 !px-0 !py-0 [@media(min-height:501px)_and_(max-height:700px)]:!min-h-[52px] [@media(max-height:500px)]:!min-h-[48px]" disabled={n >= TOP} aria-label={t('graph.a11y.addOne', { name: name(k), n: num(n) })} data-graph-add={k} onClick={() => add(k)}>
                     <span className="flex items-center justify-center gap-[2px]">
                       <Thing kind={k} size={30} />
                       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
@@ -279,7 +279,7 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
                 ))}
               </div>
               <div className="flex gap-2">
-                <BigButton variant="soft" className={`!w-[56px] shrink-0 !px-0 !py-0 ${LOW}`} aria-label={t('graph.a11y.undo')} data-graph-undo="" disabled={added.length === 0} onClick={undo}>
+                <BigButton variant="soft" className={`!w-[56px] [@media(min-width:360px)_and_(min-height:501px)]:!w-[64px] shrink-0 !px-0 !py-0 ${LOW}`} aria-label={t('graph.a11y.undo')} data-graph-undo="" disabled={added.length === 0} onClick={undo}>
                   <RotateCcw size={26} aria-hidden />
                 </BigButton>
                 <BigButton variant="apricot" className={`min-w-0 flex-1 ${LOW}`} data-graph-check="" disabled={built.some((n) => n === 0)} onClick={check}>
