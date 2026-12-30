@@ -141,7 +141,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
                 <StampCard filled={game.dailyDone.length % STAMPS_PER_GOLDEN} />
               </div>
             )}
-            <BigButton size="lg" className="w-full [html[data-text=xlarge]_&]:!px-3 [html[data-text=xlarge]_&]:!py-1 [html[data-text=xlarge]_&]:!text-lg [@media(max-height:400px)]:!min-h-[48px] [@media(max-height:400px)]:!py-1 [@media(min-height:501px)_and_(max-height:760px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:760px)]:!py-1" onClick={onBack}>
+            <BigButton size="lg" className="w-full [html[data-text=xlarge]_&]:!px-3 [html[data-text=xlarge]_&]:!py-1 [html[data-text=xlarge]_&]:!text-lg [@media(max-height:400px)]:!min-h-[48px] [@media(max-height:400px)]:!py-1 [@media(min-height:501px)_and_(max-height:760px)]:!min-h-[56px] [@media(min-height:501px)_and_(max-height:760px)]:!px-3 [@media(min-height:501px)_and_(max-height:760px)]:!py-1" onClick={onBack}>
               {t('daily.back')}
             </BigButton>
           </div>
@@ -158,7 +158,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
 function StampCard({ filled }: { filled: number }) {
   const acorn = getResource('goldenAcorn');
   return (
-    <div aria-hidden="true" data-stamp-card className="flex items-center gap-2 [@media(max-height:600px)]:hidden">
+    <div aria-hidden="true" data-stamp-card className="flex items-center gap-2 [@media(max-height:600px)]:hidden [@media(max-width:340px)]:hidden">
       {Array.from({ length: STAMPS_PER_GOLDEN }, (_, i) => (
         <span
           key={i}
