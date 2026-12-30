@@ -63,6 +63,27 @@ async function fits(page: Page, least = 100) {
   await page.setViewportSize({ width: 390, height: 844 });
 }
 
+// 첫 놀이 뒤에는 단추가 가장 많다. 그래도 받은 재료는 밀지 않아도 다 보인다 (2026-12-31: 작은 폰에서는 칭찬 글만 보이고 재료는 하나도 안 보였다).
+// 세로로 든 작은 폰의 영어 아주 큰 글씨는 단추 글이 길어 자리가 모자란다: 재료까지 보이고 보너스는 밀어서 본다
+async function seesGot(page: Page, way: Way) {
+  for (const [width, height] of [[320, 568], [375, 667], [430, 932], ...SIZES] as const) {
+    await page.setViewportSize({ width, height });
+    const tight = way.locale === 'en' && way.text === 'xlarge' && height > 500 && height < 750;
+    await expect(async () => {
+      const cut = await page.evaluate((onlyRewards) => {
+        const middle = document.querySelector<HTMLElement>('[data-end-scroll]')!;
+        middle.scrollTop = 0;
+        const box = middle.getBoundingClientRect();
+        const chips = [...document.querySelectorAll(`[aria-labelledby="reward-got"] ${onlyRewards ? '.reward-fly ' : ''}[role="img"]`)];
+        if (chips.length < (onlyRewards ? 2 : 3)) return ['재료가 없음'];
+        return chips.filter((c) => c.getBoundingClientRect().bottom > box.bottom + 1 || c.getBoundingClientRect().top < box.top - 1).map((c) => `${c.getAttribute('aria-label')} ${Math.round(c.getBoundingClientRect().bottom - box.top)}/${Math.round(box.height)}`);
+      }, tight);
+      expect(cut, `${width}x${height} 안 보이는 재료`).toEqual([]);
+    }).toPass({ timeout: 5000 });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+}
+
 async function open(page: Page, way: Way, completed: readonly string[], more: { stickers?: string[]; resources?: object; store?: Record<string, unknown> } = {}) {
   const save = makeSave({ completedLessons: [...completed], resources: more.resources });
   await seed(page.context(), { save: { ...save, game: { ...save.game, stickers: more.stickers ?? [] } }, locale: way.locale });
@@ -99,6 +120,7 @@ for (const way of WAYS) {
     await page.getByRole('button', { name: words(way).menu.start, exact: true }).click();
     await toReward(page, way);
     await fits(page, way.text === 'normal' ? 100 : 60); // 단추가 가장 많은 화면
+    await seesGot(page, way);
     await page.getByRole('button', { name: words(way).check.yes, exact: true }).click();
     await fits(page);
   });
