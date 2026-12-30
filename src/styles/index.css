@@ -76,6 +76,9 @@
   /* 글자·버튼용 진한 나무색: Oak Wood 는 크림색 글자와 대비가 2.95 로 부족해서
      글자를 올리는 곳에만 이 색을 쓴다 (대비 4.6). 방·가구 그림은 원래 Oak Wood 그대로. */
   --color-wood: 148 101 57;      /* Deep Oak     #946539 */
+  /* 나무색 글씨(text-wood)는 한 단계 더 진하게 (2026-12-29): 위의 단추색은 크림 위에서만 4.6 이고
+     밀·하늘·살구·꽃분홍 바탕에서는 3 안팎이라 작은 글씨가 흐렸다. 이 색은 산호까지 모두 4.5 이상 (초록 바탕에는 쓰지 않는다) */
+  --color-wood-ink: 112 72 38;   /* Oak Ink      #704826 */
 }
 
 /* ===== 터치 최적화 공통 규칙 ===== */
@@ -181,6 +184,10 @@
     background-position: right 10px top 6px;
     border: 2px solid rgb(var(--color-text) / 0.1);
     box-shadow: 0 6px 18px -10px rgb(var(--color-text) / 0.35), inset 0 2px 0 rgb(255 255 255 / 0.6);
+  }
+  /* 그림(그림자) 위에 얹은 '?' 같은 글자: 크림색 테두리를 둘러 뒤 그림이 진해도 읽힌다 */
+  .text-halo {
+    text-shadow: 0 0 0 rgb(var(--color-cream)), 1.5px 0 0 rgb(var(--color-cream)), -1.5px 0 0 rgb(var(--color-cream)), 0 1.5px 0 rgb(var(--color-cream)), 0 -1.5px 0 rgb(var(--color-cream)), 0 0 4px rgb(var(--color-cream));
   }
   /* 글자를 고르고 복사할 수 있는 안내 영역 (버튼 글자는 계속 선택되지 않는다) */
   .selectable {

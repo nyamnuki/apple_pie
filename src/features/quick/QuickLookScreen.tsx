@@ -288,7 +288,7 @@ function TenFrame({ filled, y = 0 }: { filled: number; y?: number }) {
 function Cover({ asking }: { asking: boolean }) {
   return (
     <div aria-hidden="true" data-quick-cover="" className="flex h-40 w-40 items-center justify-center rounded-[2rem] border-4 border-dashed border-bark/25 bg-sage/40 [@media(max-height:500px)]:h-28 [@media(max-height:500px)]:w-28">
-      {asking ? <span className="text-6xl font-bold text-bark/70">?</span> : <Star size={64} className="text-wood/70" />}
+      {asking ? <span className="text-6xl font-bold text-bark/85">?</span> : <Star size={64} className="text-wood/70" />}
     </div>
   );
 }

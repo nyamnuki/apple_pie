@@ -44,7 +44,7 @@ export default function GiftBar({ stickerCount }: { stickerCount: number }) {
         >
           {p.gift.kind === 'pet' ? <PetArt id={p.gift.id} /> : <OutfitArt id={p.gift.id} />}
         </svg>
-        <span className="absolute text-2xl font-bold text-bark">?</span>
+        <span className="text-halo absolute text-2xl font-bold text-bark">?</span>
       </span>
     </div>
   );

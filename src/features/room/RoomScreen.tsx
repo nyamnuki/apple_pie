@@ -237,7 +237,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                       label={t('daily.title')}
                       aria-label={[t('daily.title'), dailyDone ? `: ${t('daily.doneToday')}` : ''].join('')}
                       icon={
-                        <span className={`flex h-8 w-8 items-center justify-center rounded-full border-[3px] ${dailyDone ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark/60'}`}>
+                        <span className={`flex h-8 w-8 items-center justify-center rounded-full border-[3px] ${dailyDone ? 'rotate-[-8deg] border-wood text-wood' : 'border-dashed border-bark/40 text-bark'}`}>
                           {dailyDone ? <Check size={18} strokeWidth={3} /> : <span className="text-lg font-bold leading-none">?</span>}
                         </span>
                       }

@@ -123,7 +123,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
                 <span className="opacity-30 brightness-0">
                   <AssetIcon path={comingSticker.art} emoji={stickerEmoji(comingSticker.art)} size={26} />
                 </span>
-                <span className="absolute text-sm font-bold text-bark">?</span>
+                <span className="text-halo absolute text-sm font-bold text-bark">?</span>
               </span>
             )}
             <span aria-hidden="true" className="text-sm font-semibold text-bark">

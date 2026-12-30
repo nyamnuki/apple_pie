@@ -18,7 +18,7 @@ export default function EquationLine({ eq, size = 'md' }: { eq: Equation; size?:
       <span>{formatNumber(eq.b)}</span>
       <span aria-hidden="true">=</span>
       {eq.c === null ? (
-        <span className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl border-4 border-dashed border-oak/60 px-1 text-2xl text-oak">?</span>
+        <span className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl border-4 border-dashed border-oak/60 px-1 text-2xl text-wood">?</span>
       ) : (
         <span className="animate-pop rounded-xl bg-apricot/80 px-2">{formatNumber(eq.c)}</span>
       )}
