@@ -247,16 +247,33 @@ for (const lesson of LESSONS)
 
 for (const game of GAMES)
   test(`또렷한 글씨: 보너스 놀이 ${game.id}`, async ({ page, context }) => {
-    test.setTimeout(150_000);
+    test.setTimeout(170_000);
     await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
     const found: string[] = [];
     await openBonus(page, game);
     found.push(...(await faintAlong(page, `${game.id} 단계 ${game.stage}`, { ms: 22_000, leave: LEAVE })));
-    // 나머지 단계는 처음 모습만: 단계마다 놓이는 것이 다르다
+    // 나머지 단계는 처음 모습만: 단계마다 놓이는 것이 다르다.
+    // 여는 때마다 처음 온 아이로 (seed 가 다시 심게): 앞에서 마구 눌러 틀린 기록이 남아 있으면 놀이 대신 보기가 나온다
+    const again = () => page.evaluate(() => sessionStorage.clear());
     for (let stage = 0; stage <= game.last; stage++) {
       if (stage === game.stage) continue;
+      await again();
       await openBonus(page, { ...game, stage });
       found.push(...(await faintText(page, `${game.id} 단계 ${stage}`)));
+    }
+    // 처음 해 보는 아이에게 먼저 나오는 보기: 장면이 바뀌는 동안 새 글씨가 나올 때마다
+    await again();
+    await context.addInitScript((key) => localStorage.removeItem(key), game.key);
+    await page.goto('/');
+    await startApp(page);
+    await page.getByRole('button', { name: ko.menu.play, exact: true }).click();
+    await goToRegion(page, new RegExp(`^${ko.regions[game.region]}`));
+    await page.locator(`${game.open} button`).first().click();
+    await expect(page.locator(`${game.field}, [data-example]`).first()).toBeVisible();
+    const seen = new Set<string>();
+    for (const end = Date.now() + 8_000; Date.now() < end; await page.waitForTimeout(300)) {
+      found.push(...(await faintText(page, `${game.id} 보기`, seen)));
+      if (!(await page.locator('[data-example]').count())) break;
     }
     expect([...new Set(found)]).toEqual([]);
   });

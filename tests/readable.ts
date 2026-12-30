@@ -146,6 +146,8 @@ export async function faintText(page: Page, screen: string, seen?: Set<string>):
   }
   fresh.forEach((s) => seen?.add(s.sig));
   for (const r of readings) if (r.ratio > 0 && r.ratio < 4.5) console.info(`[글씨 대비] ${screen} | ${r.ratio} (기준 ${r.need}) | ${r.size}px | ${r.ink} / ${r.paper} | ${r.text} | ${r.where}`);
+  // 가려졌거나 배경과 같은 색이라 한 점도 안 보이는 글씨: 실패로 세지는 않고 기록만 (대개 말풍선 뒤에 있다)
+  for (const r of readings) if (r.ratio === 0) console.info(`[안 보이는 글씨] ${screen} | ${r.text} | ${r.where}`);
   return [...new Set(readings.filter(faint).map((r) => `${screen}: '${r.text}' ${r.ratio} < ${r.need} (${r.size}px, ${r.ink} / ${r.paper}) ${r.where}`))];
 }
 
