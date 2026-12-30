@@ -12,7 +12,7 @@ interface Props {
   withName?: boolean; // 그림 아래에 재료 이름을 작게 (그림만으로는 어떤 재료인지 알기 어려운 곳)
 }
 
-// 재료 아이콘 + 숫자. 모자라면 점선 테두리와 흐린 글자로 표시한다 (색만으로 구분하지 않음).
+// 재료 아이콘 + 숫자. 모자라면 점선 테두리로 표시한다 (글자는 흐리게 하지 않는다: 색 바탕 위의 작은 숫자라 읽기 어려웠다).
 export default function ResourceChip({ id, amount, need, prefix = '', size = 'md', withName = false }: Props) {
   const { t, tKey, formatNumber } = useI18n();
   const def = getResource(id);
@@ -42,10 +42,10 @@ export default function ResourceChip({ id, amount, need, prefix = '', size = 'md
           </svg>
         )}
       </span>
-      <span className={`font-bold tabular-nums ${big ? 'text-2xl' : 'text-lg'} ${lacking ? 'text-bark/85' : ''}`}>
+      <span className={`font-bold tabular-nums ${big ? 'text-2xl' : 'text-lg'}`}>
         {prefix}
         {formatNumber(amount)}
-        {need !== undefined && <span className="text-bark/85"> / {formatNumber(need)}</span>}
+        {need !== undefined && <span> / {formatNumber(need)}</span>}
       </span>
       </span>
       {/* 재료 이름 (그림만으로는 구분하기 어려운 곳에서만 보여 준다) */}

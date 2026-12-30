@@ -22,6 +22,8 @@ export default {
         lavender: v('lavender'),
         bark: v('text'),
       },
+      // 나무색 글씨는 단추 바탕(bg-wood)보다 한 단계 진하다 (index.css --color-wood-ink)
+      textColor: { wood: v('wood-ink') },
       fontFamily: {
         // 본문: 영문 Nunito, 한글 나눔스퀘어라운드 Regular (index.css 에서 불러온다)
         display: ['Nunito', 'NanumSquareRound', 'system-ui', 'sans-serif'],

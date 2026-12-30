@@ -42,6 +42,7 @@ const spots = (page: Page): Promise<Spot[]> =>
       const text = (node.textContent ?? '').trim();
       const el = node.parentElement;
       if (!el || !/[\p{L}\p{N}?!+×÷=<>−-]/u.test(text) || el.closest('.sr-only, script, style, noscript')) continue;
+      if (el.closest('[data-stamped="false"]')) continue; // 아직 안 해 본 덤 놀이의 옅은 그림 속 숫자: 읽을 글이 아니라 그림이다
       const s = getComputedStyle(el);
       if (s.visibility !== 'visible') continue;
       // 글씨가 보이는 칸: 화면과, 넘친 것을 자르는 바깥 칸들 안쪽만

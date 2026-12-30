@@ -96,6 +96,8 @@ export default function CardsScreen({ onBack }: { onBack: () => void }) {
   return <Making key={`${game}-${index}`} round={rounds[index]} fresh={isNewAsk(rounds, index, askOf)} index={index} total={num(ROUNDS)} onBack={onBack} onNext={finishRound} />;
 }
 
+// 이미 놓은 카드: 흐리게 지우지 않고 빈자리처럼 평평한 점선으로. 어떤 수였는지는 계속 읽힌다
+const USED = '!bg-cream/40 !shadow-none outline-dashed outline-2 outline-bark/40 outline-offset-[-5px]';
 const CARD = 'flex items-center justify-center rounded-2xl font-bold leading-none';
 // 놓는 자리 둘: 앞자리(긴 막대)와 뒷자리(낱개). 수를 놓으면 아래 판에 그만큼 보인다
 const trayFor = (put: readonly (number | null)[]) => ({ tens: put[0] ?? 0, ones: put[1] ?? 0 });
@@ -121,7 +123,7 @@ function CardsExample({ onBack, onStart }: { onBack: () => void; onStart: () => 
       </div>
       <div className="mt-1 flex shrink-0 justify-center gap-2">
         {SHOWN.map((n) => (
-          <span key={n} className={`${CARD} h-12 w-12 border-2 border-bark/20 bg-cream text-2xl ${put.includes(n) ? 'opacity-30' : ''}`}>
+          <span key={n} className={`${CARD} h-12 w-12 border-2 text-2xl ${put.includes(n) ? 'border-dashed border-bark/40 bg-cream/40 text-bark/80' : 'border-bark/20 bg-cream'}`}>
             {num(n)}
           </span>
         ))}
@@ -237,7 +239,7 @@ function Making({ round, fresh, index, total, onBack, onNext }: { round: CardsRo
                 {round.cards.map((n) => {
                   const off = full || put.includes(n);
                   return (
-                    <button key={n} type="button" data-cards-pick={n} aria-label={num(n)} disabled={off} onClick={() => place(n)} className={`${CARD} min-h-[64px] min-w-0 max-w-[96px] flex-1 bg-sun text-4xl text-bark shadow-pop active:translate-y-1 active:shadow-pop-sm [@media(max-height:335px)]:!min-h-[52px] ${off ? 'opacity-40 shadow-none' : ''}`}>
+                    <button key={n} type="button" data-cards-pick={n} aria-label={num(n)} disabled={off} onClick={() => place(n)} className={`${CARD} min-h-[64px] min-w-0 max-w-[96px] flex-1 bg-sun text-4xl text-bark shadow-pop active:translate-y-1 active:shadow-pop-sm [@media(max-height:335px)]:!min-h-[52px] ${off ? USED : ''}`}>
                       {num(n)}
                     </button>
                   );

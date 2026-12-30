@@ -74,7 +74,7 @@ test('또렷한 글씨: 처음 온 아이, 망가진 저장 안내', async ({ pa
 });
 
 test('또렷한 글씨: 꾸미기, 공방, 가방, 스티커 도감과 옷장', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000); // 긴 화면을 여러 번 찍는다
   const found: string[] = [];
   const see = async (screen: string) => found.push(...(await faintText(page, screen)));
   await open(page, { save: played(9), stickers: STICKERS });
@@ -90,9 +90,10 @@ test('또렷한 글씨: 꾸미기, 공방, 가방, 스티커 도감과 옷장', 
   await back(page);
   await nav(page, ko.menu.workshop).click();
   await see('공방');
+  const seen = new Set<string>();
   for (const tab of await page.locator('main button[aria-pressed], main [role="tab"], main [role="radio"]').all()) {
     await tab.click();
-    await see('공방 갈래');
+    found.push(...(await faintText(page, '공방 갈래', seen)));
   }
   found.push(...(await faintAlong(page, '공방에서 만들기', { ms: 6_000, leave: LEAVE, within: 'main li button:not([disabled])' })));
   await page.goto('/');
@@ -118,7 +119,7 @@ test('또렷한 글씨: 재료와 스티커가 아직 없는 가방·공방·도
 });
 
 test('또렷한 글씨: 설정과 어른 화면', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   const found: string[] = [];
   const see = async (screen: string) => found.push(...(await faintText(page, screen)));
   await page.setViewportSize({ width: 412, height: 6000 });

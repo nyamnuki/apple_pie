@@ -17,6 +17,9 @@ interface Props {
   onChoose: (answer: MathAnswer) => void;
 }
 
+// 아직(또는 이제) 누를 수 없는 답: 단추째 흐리게 하지 않고 바탕만 옅고 평평하게. 글자는 그대로 진해서 계속 읽을 수 있다 (물건 그림만 조금 옅게)
+const RESTING = '!bg-cream/50 !shadow-none [&_img]:opacity-60';
+
 // 큰 답 버튼들. 상태를 색만이 아니라 ✓ / ✕ 표시로도 알려준다.
 export default function ChoiceButtons({ choices, scene, tried = [], chosen = null, locked = false, onChoose }: Props) {
   const { t } = useI18n();
@@ -47,7 +50,7 @@ export default function ChoiceButtons({ choices, scene, tried = [], chosen = nul
             className={`relative flex min-h-[72px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:335px)]:!min-h-[48px] [@media(min-height:501px)_and_(max-height:700px)]:min-h-[60px] items-center justify-center gap-2 rounded-3xl ${items && choices.length > 3 ? 'px-1 [@media(min-height:501px)_and_(max-height:600px)]:!py-0.5' : longWord ? 'px-1' : 'px-3'} py-2 font-bold shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${
               // 비교 문제 답(글자)은 좁은 폰에서도 한 줄에 3개가 들어가도록 조금 작게, 필요하면 두 줄
               numeric ? `text-4xl ${isTried ? "[html[data-text='xlarge']_&]:text-3xl" : ''}` : items ? 'text-xl' : longWord ? 'text-[min(1.05rem,4.1vw)] leading-tight' : 'text-lg leading-tight sm:text-xl'
-            } ${isChosen ? 'bg-sage ring-4 ring-wood' : 'bg-cream'} ${isTried ? TRIED : locked && !isChosen ? 'opacity-60 shadow-none' : ''}`}
+            } ${isChosen ? 'bg-sage ring-4 ring-wood' : 'bg-cream'} ${isTried ? TRIED : locked && !isChosen ? RESTING : ''}`}
           >
             {/* 물건 답은 그림 + 작은 이름 (한 줄에 넷이면 양옆 여백을 줄이고 긴 이름은 작게: 좁은 폰 영어에서 Mushroom 이 잘리지 않게) */}
             {isItem(c) ? (

@@ -37,7 +37,7 @@ export default function WrapUpScreen({ onStop, onMore }: { onStop: () => void; o
         <div className="relative">
           <GuideBubble speaker="lulu" expression="happy" text={line} />
           {/* 하품: 작은 Z (저녁·밤에만. 움직임 줄이기면 가만히) */}
-          {mood.sleepy && <span data-wrap-sleepy aria-hidden="true" className="pointer-events-none absolute left-14 top-0 animate-bob text-lg font-bold text-wood/80">
+          {mood.sleepy && <span data-wrap-sleepy aria-hidden="true" className="pointer-events-none absolute left-14 top-0 animate-bob text-lg font-bold text-wood">
             z<span className="text-sm">z</span>
           </span>}
         </div>

@@ -162,10 +162,13 @@ export default function WorkshopScreen({ onBack, onDecorate }: { onBack: () => v
           const affordable = !locked && canAfford(game.resources, cost);
           const owned = game.furniture[def.id] ?? 0;
           return (
-            <li key={def.id} className={`storybook-card flex flex-col gap-3 rounded-3xl p-5 ${locked ? 'opacity-80' : ''}`}>
+            <li key={def.id} className="storybook-card flex flex-col gap-3 rounded-3xl p-5">
               <div className="flex items-center gap-3">
                 <span className="relative">
-                  <AssetThumb def={def} size={64} />
+                  {/* 아직 못 만드는 가구: 그림만 옅게 (글씨까지 흐리면 재료 이름을 읽기 어렵다) */}
+                  <span className={locked ? 'block opacity-70' : 'block'}>
+                    <AssetThumb def={def} size={64} />
+                  </span>
                   {locked && (
                     <span className="absolute -bottom-1 -right-1 rounded-full bg-bark p-1 text-cream">
                       <Lock size={16} aria-hidden />

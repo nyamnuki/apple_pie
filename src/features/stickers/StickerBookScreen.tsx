@@ -121,10 +121,10 @@ export default function StickerBookScreen({ onBack }: { onBack: () => void }) {
                           <span className="opacity-30 brightness-0">
                             <AssetIcon path={s.art} emoji={stickerEmoji(s.art)} size={56} />
                           </span>
-                          <span className="absolute text-3xl font-bold text-bark/70">?</span>
+                          <span className="text-halo absolute text-3xl font-bold text-bark">?</span>
                         </span>
                       ) : (
-                        <span aria-hidden="true" className="text-3xl font-bold text-bark/40">
+                        <span aria-hidden="true" className="text-3xl font-bold text-bark/75">
                           ?
                         </span>
                       )}
