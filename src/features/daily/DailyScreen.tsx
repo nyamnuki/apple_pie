@@ -121,7 +121,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
         {solved ? (
           <div className="flex flex-col items-center gap-3 [@media(max-height:400px)]:gap-1.5 [@media(min-height:501px)_and_(max-height:760px)]:gap-1.5">
             {/* 오늘의 도장. 낮은 세로 화면(주소창이 있는 아이폰 사파리)에서는 돌아가는 단추가 화면 밖으로 밀리지 않게 낮춘다. 낮은 가로 화면에서는 더 낮추고, 다음 선물 안내는 뺀다. 황금 도토리를 받는 날에는 가장 낮은 세로 화면(SE)에서도 도장 줄을 뺀다 (글이 긴 영어). 아주 큰 글씨는 낮은 세로 화면에서도 뺀다.
-                360×740 같은 작은 안드로이드 폰도 낮은 화면으로 친다 (단추 아래가 7px 잘렸다). 아주 큰 글씨에서는 긴 폰에서도 다음 선물 안내를 빼고 단추 글씨를 줄인다 (단추가 200px 가까이 밀려 났다) */}
+                360×740 같은 작은 안드로이드 폰도 낮은 화면으로 친다 (단추 아래가 7px 잘렸다). 조금 큰 글씨에서는 도장 판을, 아주 큰 글씨에서는 다음 선물 안내를 긴 폰에서도 빼고 단추 글씨를 줄인다 (단추가 200px 가까이 밀려 났다) */}
             <div role="status" className={`flex animate-pop items-center gap-3 rounded-3xl bg-apricot/70 px-5 py-3 [html[data-text=xlarge]_&]:px-3 [@media(max-height:400px)]:py-1 [@media(min-height:501px)_and_(max-height:760px)]:py-1.5 ${justSolved && goldenForStamp(game.dailyDone.length) ? `[@media(max-height:400px)]:hidden [@media(min-height:501px)_and_(max-height:600px)]:hidden ${big ? '[@media(min-height:501px)_and_(max-height:760px)]:hidden' : ''}` : ''}`}>
               <span className="flex h-14 w-14 rotate-[-8deg] items-center justify-center rounded-full border-4 border-wood text-wood [@media(max-height:400px)]:h-9 [@media(max-height:400px)]:w-9 [@media(min-height:501px)_and_(max-height:760px)]:h-10 [@media(min-height:501px)_and_(max-height:760px)]:w-10">
                 <Check size={30} strokeWidth={3} aria-hidden />
@@ -158,7 +158,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
 function StampCard({ filled }: { filled: number }) {
   const acorn = getResource('goldenAcorn');
   return (
-    <div aria-hidden="true" data-stamp-card className="flex items-center gap-2 [@media(max-height:600px)]:hidden [@media(max-width:340px)]:hidden">
+    <div aria-hidden="true" data-stamp-card className="flex items-center gap-2 [@media(max-height:600px)]:hidden [@media(max-width:340px)]:hidden [@media(max-height:900px)]:[html[data-text=large]_&]:hidden">
       {Array.from({ length: STAMPS_PER_GOLDEN }, (_, i) => (
         <span
           key={i}
