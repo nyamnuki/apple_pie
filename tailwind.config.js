@@ -80,5 +80,6 @@ export default {
       },
     },
   },
-  plugins: [],
+  // 눌린 모양은 [data-pressed] 에도 똑같이 (아이폰에서 이어 누를 때: src/app/noLoupe.ts)
+  plugins: [({ addVariant }) => addVariant('active', ['&:active', '&[data-pressed]'])],
 };
