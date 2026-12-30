@@ -49,8 +49,8 @@ export default function EvenPondsScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={LAKE} fit>
         <ScreenHeader title={t('evenPonds.title')} onBack={onBack} />
-        <GuideBubble speaker="doto" expression="happy" bounce="cheer" text={`${t('evenPonds.done')}${result.up ? ` ${t('evenPonds.moreNext')}` : ''}`} say={[t('evenPonds.done'), ...(result.up ? [t('evenPonds.moreNext')] : [])]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="doto" expression="happy" bounce="cheer" text={`${t('evenPonds.done')}${result.up ? ` ${t('evenPonds.moreNext')}` : ''}`} say={[t('evenPonds.done'), ...(result.up ? [t('evenPonds.moreNext')] : [])]} />
           {/* 오늘 똑같게 만든 다섯 판 */}
           <ul className="my-4 grid gap-1 self-center text-2xl font-bold" data-pond-summary="">
             {rounds.map((r, i) => (

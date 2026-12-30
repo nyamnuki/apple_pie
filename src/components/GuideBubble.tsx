@@ -26,13 +26,14 @@ interface Props {
   inPlay?: boolean; // 문제를 푸는 화면의 말풍선: 아주 큰 글씨 설정이면 저절로 summary (놀이판과 보기가 화면 밖으로 밀리지 않게)
   waiting?: boolean; // 아이가 할 차례: 한동안 가만히 있으면 이 말을 한 번 더 읽는다 (useStill.ts)
   dense?: boolean; // 수업, 오늘의 문제, 바구니, 짧은 확인, 카드가 많은 놀이: 낮은 가로 화면(옆으로 돌린 아이폰 SE)에서 말풍선을 더 작게
+  end?: boolean; // 놀이가 끝난 화면: 세로 화면의 아주 큰 글씨에서 친구를 작게 하고 스피커를 위로 올려 글이 넓게 흐르게 (좁은 폰에서 한 줄에 두 글자씩 놓이던 것)
   daily?: string; // 화면 이름: 들어올 때의 첫 안내는 그날 한 번만 저절로 읽는다 (그 뒤 바뀌는 말은 그대로 읽는다)
 }
 
 // 캐릭터의 말풍선. 상황에 맞는 표정을 함께 보여준다.
 // 화면 읽기 프로그램이 바뀐 말을 읽어 주도록 aria-live 를 쓴다.
 // 스피커 버튼을 누르면 소리 내어 읽어 주고, 설정의 '읽어 주기'가 켜져 있으면 말이 바뀔 때마다 자동으로 읽는다.
-export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, tapReads = false, asked = false, brief = false, quiet = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, daily }: Props) {
+export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, tapReads = false, asked = false, brief = false, quiet = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, end = false, daily }: Props) {
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted, textSize } = useSound();
   const summary = short || (inPlay && textSize === 'xlarge');
@@ -41,6 +42,7 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   // 수업과 오늘의 문제를 낮은 가로 화면(옆으로 돌린 아이폰 SE)에서 볼 때: 말풍선이 오른쪽 반에만 있어서 글이 조금만 길어도 답 단추가 밀린다.
   // 스피커를 위로 올리고 글자를 줄이고, 더 길면 옆의 친구 그림을 뺀다 (상대 친구 그림은 바로 위 줄에 그대로 있다)
   const side = dense && !summary && text.length > 18;
+  const wide = end && !summary;
   const speakable = useCanSpeak(locale);
 
   // 저절로 읽을 말. 아이가 화면을 한 번 누른 뒤부터 (브라우저 규칙)
@@ -89,12 +91,12 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   return (
     <div className={`flex items-start gap-3 ${side ? '[@media(max-height:400px)]:!gap-1.5' : ''}`}>
       {/* 기쁘거나 놀랄 때 한 번 폴짝 (표정이 바뀔 때마다 다시) */}
-      <span key={`${expression}-${bounce ?? ''}`} className={`${bounce === 'cheer' && !summary ? 'animate-cheer-hop' : expression === 'happy' || expression === 'surprised' ? 'animate-hop' : ''} ${side ? (text.length > 36 ? '[@media(max-height:400px)]:hidden' : '[@media(max-height:400px)]:[zoom:0.67]') : ''}`}>
+      <span key={`${expression}-${bounce ?? ''}`} className={`${bounce === 'cheer' && !summary ? 'animate-cheer-hop' : expression === 'happy' || expression === 'surprised' ? 'animate-hop' : ''} ${side ? (text.length > 36 ? '[@media(max-height:400px)]:hidden' : '[@media(max-height:400px)]:[zoom:0.67]') : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:[zoom:0.67]' : ''}`}>
         <Character id={speaker} expression={expression} size={summary ? 48 : compact ? 58 : 72} bob />
       </span>
       <div className={`storybook-card relative min-w-0 flex-1 rounded-3xl rounded-tl-none ${summary ? 'min-h-[48px]' : 'min-h-[3.5rem]'}`}>
-        <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`${summary ? 'pl-4' : 'pl-5'} font-semibold ${summary ? 'truncate py-2.5 text-xl' : compact ? 'py-3 text-lg leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:700px)]:text-base [@media(min-height:501px)_and_(max-height:700px)]:leading-snug' : 'py-4 text-xl leading-snug [@media(max-height:400px)]:py-2 [@media(max-height:400px)]:text-lg [@media(max-height:400px)]:leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2.5 [@media(min-height:501px)_and_(max-height:700px)]:text-lg [@media(min-height:501px)_and_(max-height:700px)]:leading-snug'} ${readable ? 'pr-16' : 'pr-12'} ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:!py-2 [@media(min-height:501px)_and_(max-height:700px)]:!pr-3 [@media(min-height:501px)_and_(max-height:600px)]:!text-base [@media(min-height:501px)_and_(max-height:600px)]:!leading-tight' : ''} ${side ? `[@media(max-height:400px)]:!py-2 [@media(max-height:400px)]:!pl-3 [@media(max-height:400px)]:!pr-2 [@media(max-height:400px)]:!leading-tight ${text.length > 60 ? '[@media(max-height:400px)]:!text-[15px]' : '[@media(max-height:400px)]:!text-base'}` : ''}`}>
-          {(long || side) && readable && <span aria-hidden="true" className={`float-right hidden h-11 w-11 ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:block' : ''} ${side ? '[@media(max-height:400px)]:block' : ''}`} />}
+        <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`${summary ? 'pl-4' : 'pl-5'} font-semibold ${summary ? 'truncate py-2.5 text-xl' : compact ? 'py-3 text-lg leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:700px)]:text-base [@media(min-height:501px)_and_(max-height:700px)]:leading-snug' : 'py-4 text-xl leading-snug [@media(max-height:400px)]:py-2 [@media(max-height:400px)]:text-lg [@media(max-height:400px)]:leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2.5 [@media(min-height:501px)_and_(max-height:700px)]:text-lg [@media(min-height:501px)_and_(max-height:700px)]:leading-snug'} ${readable ? 'pr-16' : 'pr-12'} ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:!py-2 [@media(min-height:501px)_and_(max-height:700px)]:!pr-3 [@media(min-height:501px)_and_(max-height:600px)]:!text-base [@media(min-height:501px)_and_(max-height:600px)]:!leading-tight' : ''} ${side ? `[@media(max-height:400px)]:!py-2 [@media(max-height:400px)]:!pl-3 [@media(max-height:400px)]:!pr-2 [@media(max-height:400px)]:!leading-tight ${text.length > 60 ? '[@media(max-height:400px)]:!text-[15px]' : '[@media(max-height:400px)]:!text-base'}` : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:!pl-4 [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:!pr-3 [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:!text-lg' : ''}`}>
+          {(long || side || wide) && readable && <span aria-hidden="true" className={`float-right hidden h-11 w-11 ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:block' : ''} ${side ? '[@media(max-height:400px)]:block' : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:block' : ''}`} />}
           {text}
         </p>
         {/* 한 줄 말풍선(아주 큰 글씨)은 스피커와 키가 같다: 아래에 붙여 위로 삐져나와 힌트와 가까워지지 않게 */}
@@ -103,7 +105,7 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
             type="button"
             onClick={() => speak(onTap, locale)}
             aria-label={t('a11y.readAloud')}
-            className={`absolute ${summary ? 'bottom-0' : 'bottom-1.5'} right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5 ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:bottom-auto [@media(min-height:501px)_and_(max-height:700px)]:top-1 [@media(min-height:501px)_and_(max-height:700px)]:right-1' : ''} ${side ? '[@media(max-height:400px)]:bottom-auto [@media(max-height:400px)]:right-1 [@media(max-height:400px)]:top-1' : ''}`}
+            className={`absolute ${summary ? 'bottom-0' : 'bottom-1.5'} right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5 ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:bottom-auto [@media(min-height:501px)_and_(max-height:700px)]:top-1 [@media(min-height:501px)_and_(max-height:700px)]:right-1' : ''} ${side ? '[@media(max-height:400px)]:bottom-auto [@media(max-height:400px)]:right-1 [@media(max-height:400px)]:top-1' : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:bottom-auto [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:right-1 [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:top-1' : ''}`}
           >
             <Volume2 size={26} aria-hidden />
           </button>

@@ -53,8 +53,8 @@ export default function CardsScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={MEADOW} fit>
         <ScreenHeader title={t('cards.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('cards.done')}${result.up ? ` ${t('cards.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('cards.done')}${result.up ? ` ${t('cards.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 만든 수 다섯 개 */}
           <ul data-cards-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

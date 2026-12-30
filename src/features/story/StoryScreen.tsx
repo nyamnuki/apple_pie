@@ -60,8 +60,8 @@ export default function StoryScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={HILL} fit>
         <ScreenHeader title={t('story.title')} onBack={onBack} />
-        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('story.done')}${result.up ? ` ${t('story.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('story.done')}${result.up ? ` ${t('story.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 푼 이야기 다섯 개의 식 */}
           <ul data-story-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

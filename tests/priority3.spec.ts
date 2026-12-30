@@ -87,7 +87,10 @@ test('놀이 3개를 끝내면 보상 다음에 오늘의 모험 끝. 기본은 
   await expect(stop).toHaveText(/That's all for today/);
   await expect(more).toHaveText(/Play more/);
   const [sy, my] = await Promise.all([stop.boundingBox(), more.boundingBox()]);
-  expect(sy!.y).toBeLessThan(my!.y);
+  // 위에, 낮은 화면(높이 700 이하)에서는 같은 줄의 왼쪽에. 넓이도 더 넓다
+  expect(sy!.y + sy!.x).toBeLessThan(my!.y + my!.x);
+  expect(sy!.y).toBeLessThanOrEqual(my!.y);
+  expect(sy!.width).toBeGreaterThanOrEqual(my!.width);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   for (const [w, h] of [[320, 640], [844, 390]]) {
     await page.setViewportSize({ width: w, height: h });

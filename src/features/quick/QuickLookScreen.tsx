@@ -50,8 +50,8 @@ export default function QuickLookScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat" fit>
         <ScreenHeader title={t('quick.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('quick.done')}${result.up ? ` ${t('quick.moreNext')}` : ''}`} say={[t('quick.done'), ...(result.up ? [t('quick.moreNext')] : [])]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('quick.done')}${result.up ? ` ${t('quick.moreNext')}` : ''}`} say={[t('quick.done'), ...(result.up ? [t('quick.moreNext')] : [])]} />
           <Sparkles filled={ROUNDS} big />
         </BonusEndPicture>
         <BonusEndButtons screen="quick">

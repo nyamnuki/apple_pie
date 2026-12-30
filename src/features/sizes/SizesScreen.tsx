@@ -55,8 +55,8 @@ export default function SizesScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={FOREST} fit>
         <ScreenHeader title={t('sizes.title')} onBack={onBack} />
-        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('sizes.done')}${result.up ? ` ${t('sizes.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('sizes.done')}${result.up ? ` ${t('sizes.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 차례대로 놓은 다섯 줄 */}
           <ul data-sizes-summary="" className="my-4 grid gap-2">
             {rounds.map((r, i) => (

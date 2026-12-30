@@ -59,8 +59,8 @@ export default function HearNumberScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={ORCHARD} fit>
         <ScreenHeader title={t('hearNumber.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('hearNumber.done')}${result.up ? ` ${t('hearNumber.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('hearNumber.done')}${result.up ? ` ${t('hearNumber.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 딴 사과 다섯 개 */}
           <ul data-hear-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r) => (

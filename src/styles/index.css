@@ -312,6 +312,50 @@ html[data-easy-read]:not([lang='ko']) button {
   font-family: 'Atkinson Hyperlegible', sans-serif;
 }
 
+/* 놀이가 끝난 화면의 아래 단추들: 작은 폰, 옆으로 돌린 폰, 아주 큰 글씨에서 단추가 자리를 다 차지해 받은 것이 안 보이지 않게 낮춘다 (가장 작아도 48px) */
+.end-buttons button {
+  min-width: 0;
+}
+@media (min-height: 501px) and (max-height: 700px) {
+  .end-buttons button {
+    min-height: 56px;
+    padding: 0.25rem 0.75rem;
+    font-size: 1.25rem;
+  }
+}
+@media (min-height: 501px) and (max-height: 600px) {
+  .end-buttons button {
+    min-height: 50px;
+    font-size: 1.125rem;
+  }
+}
+@media (max-height: 500px) {
+  .end-buttons button {
+    min-height: 48px;
+    padding: 0.25rem 0.5rem;
+    font-size: 1.0625rem;
+  }
+}
+html[data-text='xlarge'] .end-buttons button {
+  padding: 0.25rem 0.5rem;
+  font-size: 1.125rem;
+  gap: 0.25rem;
+}
+/* 그림이 글자에 밀려 점처럼 작아지지 않게. 가장 좁은 폰의 아주 큰 글씨에서는 그림을 빼고 글자도 덜 키운다 (보통 글씨보다는 크다) */
+html[data-text='xlarge'] .end-buttons button svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+}
+@media (max-width: 340px) {
+  html[data-text='xlarge'] .end-buttons button {
+    font-size: 1rem;
+  }
+  html[data-text='xlarge'] .end-buttons button svg {
+    display: none;
+  }
+}
+
 /* 지도에서 지금 할 마을: 가만히 있어도 보이는 테두리, 움직임을 허용하면 살며시 숨 쉰다 */
 .village-now {
   box-shadow:

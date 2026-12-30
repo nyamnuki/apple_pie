@@ -58,8 +58,8 @@ export default function FrogScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={MEADOW} fit>
         <ScreenHeader title={t('frog.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('frog.done')}${result.up ? ` ${t('frog.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('frog.done')}${result.up ? ` ${t('frog.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 비교한 수 여섯 쌍 */}
           <ul data-frog-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

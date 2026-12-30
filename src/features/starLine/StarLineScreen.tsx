@@ -49,8 +49,8 @@ export default function StarLineScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={SKY} fit>
         <ScreenHeader title={t('starLine.title')} onBack={onBack} />
-        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('starLine.done')}${result.up ? ` ${t('starLine.moreNext')}` : ''}`} say={[t('starLine.done'), ...(result.up ? [t('starLine.moreNext')] : [])]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('starLine.done')}${result.up ? ` ${t('starLine.moreNext')}` : ''}`} say={[t('starLine.done'), ...(result.up ? [t('starLine.moreNext')] : [])]} />
           {/* 오늘 건 별 다섯 개를 한 줄에 (이웃한 별의 숫자가 겹치지 않게 위아래로 번갈아) */}
           <div className="relative my-6 h-44 rounded-[2rem] border-2 border-bark/10 bg-cream/85" data-star-summary="">
             <Line max={max} shown={ticks(max).filter((x) => x.n === 0 || x.n === max)}>

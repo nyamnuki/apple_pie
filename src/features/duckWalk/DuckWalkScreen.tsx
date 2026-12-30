@@ -56,8 +56,8 @@ export default function DuckWalkScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={LAKE} fit>
         <ScreenHeader title={t('duckWalk.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('duckWalk.done')}${result.up ? ` ${t('duckWalk.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('duckWalk.done')}${result.up ? ` ${t('duckWalk.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 찾은 길 다섯 개 */}
           <ul data-walk-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => {
