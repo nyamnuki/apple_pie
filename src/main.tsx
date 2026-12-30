@@ -15,6 +15,7 @@ import WatercolorDefs from './components/art/WatercolorDefs';
 import ArtGallery from './features/dev/ArtGallery';
 import { watchStaleChunks } from './app/staleChunk';
 import { watchTaps } from './app/tapRest';
+import { watchLoupe } from './app/noLoupe';
 
 // 배포된 앱만: 인터넷 없이도 열리도록 서비스 워커를 등록한다 (개발 중에는 하지 않는다)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -30,6 +31,9 @@ watchStaleChunks();
 
 // 연달아 톡톡 눌러도 방금 나온 단추가 바로 눌리지 않게
 watchTaps();
+
+// 아이폰·아이패드: 이어서 누를 때 뜨는 돋보기가 그림을 가리지 않게
+watchLoupe();
 
 // 시작할 때 저장본을 한 번 불러온다 (없거나 망가졌으면 처음 상태)
 function start() {
