@@ -126,7 +126,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
               <span className="flex h-14 w-14 rotate-[-8deg] items-center justify-center rounded-full border-4 border-wood text-wood [@media(max-height:400px)]:h-9 [@media(max-height:400px)]:w-9 [@media(min-height:501px)_and_(max-height:760px)]:h-10 [@media(min-height:501px)_and_(max-height:760px)]:w-10">
                 <Check size={30} strokeWidth={3} aria-hidden />
               </span>
-              <span className="text-xl font-bold [html[data-text=xlarge]_&]:text-lg">
+              <span className="text-xl font-bold [@media(max-width:340px)]:text-lg [html[data-text=xlarge]_&]:text-lg">
                 {t('daily.stamps', { n: formatNumber(game.dailyDone.length) })}
               </span>
             </div>
