@@ -139,6 +139,7 @@ test('또렷한 글씨: 설정과 어른 화면', async ({ page }) => {
   await answer(0);
   await answer(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(ko.parent.title);
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true))); // 접힌 기록과 안내도
   await see('어른 설정');
   found.push(...(await faintAlong(page, '어른 설정 고르기', { ms: 15_000, leave: [...LEAVE, ko.parent.resetConfirm] })));
   expect(found).toEqual([]);

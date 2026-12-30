@@ -44,7 +44,7 @@ const spots = (page: Page): Promise<Spot[]> =>
       if (!el || !/[\p{L}\p{N}?!+×÷=<>−-]/u.test(text) || el.closest('.sr-only, script, style, noscript')) continue;
       if (el.closest('[data-stamped="false"]')) continue; // 아직 안 해 본 덤 놀이의 옅은 그림 속 숫자: 읽을 글이 아니라 그림이다
       const s = getComputedStyle(el);
-      if (s.visibility !== 'visible') continue;
+      if (s.visibility !== 'visible' || !el.checkVisibility({ opacityProperty: true })) continue; // 접힌 칸(details) 속 글씨와 일부러 아직 안 보이는 글씨(opacity 0)도 뺀다
       // 글씨가 보이는 칸: 화면과, 넘친 것을 자르는 바깥 칸들 안쪽만
       let [l, t, r, b] = [0, 0, innerWidth, innerHeight];
       for (let e: Element | null = el; e && e !== document.body; e = e.parentElement) {
@@ -116,7 +116,7 @@ async function measure(page: Page, list: Spot[]): Promise<Reading[]> {
           text: s.text,
           size: s.size,
           need: s.big ? 3 : 4.5,
-          ratio: mid ? Math.round(mid.ratio * 100) / 100 : 0, // 0: 달라진 점이 없다 (다른 것에 가려 안 보인다)
+          ratio: mid ? Math.round(mid.ratio * 100) / 100 : 0, // 0: 달라진 점이 없다 (그림 뒤에 가려졌거나 배경과 같은 색)
           ink: mid ? hex(A.data, mid.i) : '',
           paper: mid ? hex(B.data, mid.i) : '',
           where: s.where,
@@ -129,7 +129,8 @@ async function measure(page: Page, list: Spot[]): Promise<Reading[]> {
 
 // 종이 결 무늬와 그림 압축 때문에 생기는 아주 작은 차이
 const SLACK = 0.05;
-const faint = (r: Reading) => r.ratio > 0 && r.ratio < r.need - SLACK;
+// 한 점도 안 보이는 글씨(0)도 흐린 것으로 친다: 처음 화면의 저장 안내가 배경 그림 뒤에 통째로 가려져 있던 것을 이렇게 찾았다 (2026-12-30)
+const faint = (r: Reading) => r.ratio < r.need - SLACK;
 
 // 지금 화면에서 흐린 글씨. seen 을 주면 이미 잰 모습의 글씨만 있을 때는 건너뛴다 (같은 놀이를 이어서 볼 때)
 export async function faintText(page: Page, screen: string, seen?: Set<string>): Promise<string[]> {
@@ -145,9 +146,7 @@ export async function faintText(page: Page, screen: string, seen?: Set<string>):
     readings = again;
   }
   fresh.forEach((s) => seen?.add(s.sig));
-  for (const r of readings) if (r.ratio > 0 && r.ratio < 4.5) console.info(`[글씨 대비] ${screen} | ${r.ratio} (기준 ${r.need}) | ${r.size}px | ${r.ink} / ${r.paper} | ${r.text} | ${r.where}`);
-  // 가려졌거나 배경과 같은 색이라 한 점도 안 보이는 글씨: 실패로 세지는 않고 기록만 (대개 말풍선 뒤에 있다)
-  for (const r of readings) if (r.ratio === 0) console.info(`[안 보이는 글씨] ${screen} | ${r.text} | ${r.where}`);
+  for (const r of readings) if (r.ratio < 4.5) console.info(`[글씨 대비] ${screen} | ${r.ratio} (기준 ${r.need}) | ${r.size}px | ${r.ink} / ${r.paper} | ${r.text} | ${r.where}`);
   return [...new Set(readings.filter(faint).map((r) => `${screen}: '${r.text}' ${r.ratio} < ${r.need} (${r.size}px, ${r.ink} / ${r.paper}) ${r.where}`))];
 }
 
