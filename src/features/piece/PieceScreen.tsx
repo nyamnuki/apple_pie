@@ -52,8 +52,8 @@ export default function PieceScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={CAVE} fit>
         <ScreenHeader title={t('piece.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('piece.done')}${result.up ? ` ${t('piece.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('piece.done')}${result.up ? ` ${t('piece.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 찾은 조각 다섯 개 */}
           <ul data-piece-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

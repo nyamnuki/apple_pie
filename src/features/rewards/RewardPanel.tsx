@@ -9,6 +9,7 @@ import { getRegion } from '../../data/regions/regions';
 import RegionIcon from '../../components/RegionIcon';
 import { useI18n, type TranslationKey } from '../../i18n';
 import GuideBubble from '../../components/GuideBubble';
+import ScrollPart from '../../components/ScrollPart';
 import type { CharacterId } from '../../data/characters/characters';
 import { ItemArt } from '../../components/art/itemArt';
 import { getSticker } from '../../data/stickers/stickers';
@@ -62,12 +63,13 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
   const spokenCheer = cheer === 'reward.cheer2' ? t('say.cheer2') : t(cheer);
 
   return (
-    // 받은 것은 필요하면 스크롤되고, 다시 하기·공방 버튼은 화면 아래에 고정된다.
-    // 높이가 낮은 가로 화면: 왼쪽 받은 것, 오른쪽 버튼.
-    <div className="flex min-h-0 flex-1 flex-col gap-3 text-center [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:items-stretch [@media(max-height:500px)]:gap-3 min-[800px]:grid min-[800px]:grid-cols-[minmax(0,1fr)_20rem] min-[800px]:items-center min-[800px]:gap-6">
-      <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-3 overflow-y-auto [@media(max-height:500px)]:h-full [@media(max-height:500px)]:flex-none [@media(min-height:780px)]:flex-none [@media(min-height:780px)]:overflow-visible">
+    // 받은 것은 길면 그 안에서만 밀어 보고, 단추는 어느 화면에서나 아래에 늘 보인다 (긴 폰에서도: 예전에는 780px 넘는 폰에서 단추가 화면 밖으로 밀렸다).
+    // 높이가 낮은 가로 화면과 태블릿: 왼쪽 받은 것, 오른쪽 단추. 첫 놀이에는 단추가 많아서 가로 화면에서 단추 쪽을 넓힌다.
+    <div className={`flex min-h-0 flex-1 flex-col gap-3 text-center [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:grid ${firstTown ? '[@media(max-height:500px)]:grid-cols-[2fr_3fr]' : '[@media(max-height:500px)]:grid-cols-2'} [@media(max-height:500px)]:grid-rows-[minmax(0,1fr)] [@media(min-width:800px)_and_(min-height:501px)]:grid [@media(min-width:800px)_and_(min-height:501px)]:grid-cols-[minmax(0,1fr)_20rem] [@media(min-width:800px)_and_(min-height:501px)]:grid-rows-[minmax(0,1fr)] [@media(min-width:800px)_and_(min-height:501px)]:gap-6`}>
+      <ScrollPart className="items-center gap-3 [@media(min-width:800px)_and_(min-height:501px)]:before:mt-auto [@media(min-width:800px)_and_(min-height:501px)]:before:content-[''] [@media(min-width:800px)_and_(min-height:501px)]:after:mb-auto [@media(min-width:800px)_and_(min-height:501px)]:after:content-['']">
         <h2 className="sr-only">{t(cheer)}</h2>
         <GuideBubble
+          end
           speaker={guide}
           expression="happy"
           bounce="cheer"
@@ -205,9 +207,9 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             </div>
           )}
         </section>
-      </div>
+      </ScrollPart>
 
-      <div className="grid w-full shrink-0 gap-2 bg-gradient-to-t from-wheat via-wheat/95 to-transparent pt-1 [@media(max-height:500px)]:content-end">
+      <div className="end-buttons grid w-full shrink-0 grid-cols-1 gap-2 [@media(max-height:500px)]:content-end [@media(min-width:800px)_and_(min-height:501px)]:content-center">
         {onCheck && (
           <BigButton size="lg" onClick={onCheck}>
             {t('check.yes')}
@@ -215,11 +217,11 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         )}
         {firstTown && onSeeRoom && onSeeMap && (
           <div className="grid grid-cols-2 gap-2">
-            <BigButton variant="apricot" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onSeeRoom}>
+            <BigButton variant="apricot" onClick={onSeeRoom}>
               <Sofa size={24} aria-hidden />
               {t('reward.seeRoom')}
             </BigButton>
-            <BigButton variant="sage" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onSeeMap}>
+            <BigButton variant="sage" onClick={onSeeMap}>
               <LayoutGrid size={24} aria-hidden />
               {t('reward.seeMap')}
             </BigButton>
@@ -227,22 +229,24 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         )}
         {/* 진한 나무색은 한 화면에 하나: 짧은 확인을 권할 때는 그 단추가 가장 중요하므로 공방은 제 구역 색(산호)으로.
             나머지 단추도 가는 곳의 색: 내 방 살구, 지도 초록, 다음 놀이 라벤더 */}
-        <BigButton variant={onCheck ? 'coral' : 'primary'} size="lg" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={onWorkshop}>
-          <Hammer size={28} aria-hidden />
-          {canMake ? t('reward.canMake', { name: canMake }) : t('reward.goWorkshop')}
-        </BigButton>
-        {next && (
-          <BigButton variant="lavender" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!py-1 [@media(max-height:500px)]:!text-lg" onClick={next.onClick}>
-            <Play size={24} aria-hidden />
-            {t('reward.nextGame', { title: next.title })}
+        <div className={`grid grid-cols-1 gap-2 ${firstTown ? '[@media(max-height:500px)]:grid-cols-2' : ''}`}>
+          <BigButton variant={onCheck ? 'coral' : 'primary'} size="lg" onClick={onWorkshop}>
+            <Hammer size={28} aria-hidden />
+            {canMake ? t('reward.canMake', { name: canMake }) : t('reward.goWorkshop')}
           </BigButton>
-        )}
+          {next && (
+            <BigButton variant="lavender" onClick={next.onClick}>
+              <Play size={24} aria-hidden />
+              {t('reward.nextGame', { title: next.title })}
+            </BigButton>
+          )}
+        </div>
         <div className="grid grid-cols-2 gap-2">
-          <BigButton variant="soft" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onAgain}>
+          <BigButton variant="soft" onClick={onAgain}>
             <RotateCcw size={24} aria-hidden />
             {t('math.again')}
           </BigButton>
-          <BigButton variant="soft" className="[@media(max-height:500px)]:!min-h-[48px] [@media(max-height:500px)]:!px-2 [@media(max-height:500px)]:!text-base" onClick={onMoreGames}>
+          <BigButton variant="soft" onClick={onMoreGames}>
             <LayoutGrid size={24} aria-hidden />
             {t('math.moreGames')}
           </BigButton>

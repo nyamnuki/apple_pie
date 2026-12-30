@@ -52,8 +52,8 @@ export default function ButterflyScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={FOREST} fit>
         <ScreenHeader title={t('butterfly.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('butterfly.done')}${result.up ? ` ${t('butterfly.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('butterfly.done')}${result.up ? ` ${t('butterfly.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 꾸민 날개 다섯 쌍 */}
           <ul data-wing-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

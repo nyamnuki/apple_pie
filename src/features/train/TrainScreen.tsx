@@ -53,8 +53,8 @@ export default function TrainScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={ORCHARD} fit>
         <ScreenHeader title={t('train.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('train.done')}${result.up ? ` ${t('train.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('train.done')}${result.up ? ` ${t('train.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 채운 기차 다섯 대 */}
           <ul data-train-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

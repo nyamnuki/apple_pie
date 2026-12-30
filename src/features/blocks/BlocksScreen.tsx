@@ -59,8 +59,8 @@ export default function BlocksScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={CAVE} fit>
         <ScreenHeader title={t('blocks.title')} onBack={onBack} />
-        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('blocks.done')}${result.up ? ` ${t('blocks.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('blocks.done')}${result.up ? ` ${t('blocks.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 셈한 다섯 가지 */}
           <ul data-blocks-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

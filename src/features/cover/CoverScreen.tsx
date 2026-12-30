@@ -54,8 +54,8 @@ export default function CoverScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={WOODS} fit>
         <ScreenHeader title={t('cover.title')} onBack={onBack} />
-        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('cover.done')}${result.up ? ` ${t('cover.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('cover.done')}${result.up ? ` ${t('cover.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 가른 수 다섯 개 */}
           <ul data-cover-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

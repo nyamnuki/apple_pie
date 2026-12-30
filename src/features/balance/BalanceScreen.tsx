@@ -49,8 +49,8 @@ export default function BalanceScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={CAVE} fit>
         <ScreenHeader title={t('balance.title')} onBack={onBack} />
-        <GuideBubble speaker="doto" expression="happy" bounce="cheer" text={`${t('balance.done')}${result.up ? ` ${t('balance.moreNext')}` : ''}`} say={[t('balance.done'), ...(result.up ? [t('balance.moreNext')] : [])]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="doto" expression="happy" bounce="cheer" text={`${t('balance.done')}${result.up ? ` ${t('balance.moreNext')}` : ''}`} say={[t('balance.done'), ...(result.up ? [t('balance.moreNext')] : [])]} />
           {/* 오늘 맞춘 식 다섯 개 */}
           <ul className="my-4 grid gap-1 self-center text-2xl font-bold" data-balance-summary="">
             {rounds.map((r, i) => (

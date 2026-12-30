@@ -60,8 +60,8 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={ORCHARD} fit>
         <ScreenHeader title={t('graph.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('graph.done')}${result.up ? ` ${t('graph.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('graph.done')}${result.up ? ` ${t('graph.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 만든 그래프 네 개 */}
           <ul data-graph-summary="" className="my-4 grid grid-cols-2 gap-2">
             {rounds.map((r, i) => (

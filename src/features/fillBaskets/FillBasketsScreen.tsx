@@ -54,8 +54,8 @@ export default function FillBasketsScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={ORCHARD} fit>
         <ScreenHeader title={t('fillBaskets.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('fillBaskets.done')}${result.up ? ` ${t('fillBaskets.moreNext')}` : ''}`} say={[t('fillBaskets.done'), ...(result.up ? [t('fillBaskets.moreNext')] : [])]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('fillBaskets.done')}${result.up ? ` ${t('fillBaskets.moreNext')}` : ''}`} say={[t('fillBaskets.done'), ...(result.up ? [t('fillBaskets.moreNext')] : [])]} />
           {/* 오늘 넣은 다섯 판 */}
           <ul className="my-4 grid gap-1 self-center text-[min(1.5rem,6vw)] font-bold" data-fill-summary="">
             {rounds.map((r, i) => (
