@@ -77,6 +77,33 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
           text={firstTown ? `${t(cheer)} ${t('reward.meetRoom')} ${t('reward.meetMap')}` : t(cheer)}
           say={firstTown ? [spokenCheer, t('reward.meetRoom'), t('reward.meetMap')] : [spokenCheer]}
         />
+        {/* 받은 재료: 이 화면에서 가장 궁금한 것이라 말풍선 바로 아래. 단추가 가장 많은 첫 놀이 뒤의 폰에서는 맨 위에 두어 밀지 않아도 보인다 (index.css .reward-got) */}
+        <section aria-labelledby="reward-got" className={`reward-got ${firstTown ? 'reward-first' : ''} ${bonusEntries.length > 0 ? '!bg-none' : ''} storybook-card h-fit w-full max-w-md self-center rounded-3xl`}>
+          <h3 id="reward-got" className="sr-only">
+            {t('reward.youGot')}
+          </h3>
+          <div className="reward-got-row relative z-[1] flex flex-wrap items-center justify-center">
+            <span className={`reward-bag text-wood ${bonusEntries.length > 0 ? 'hidden' : 'inline-flex'}`} aria-hidden="true">
+              <Backpack size={32} />
+            </span>
+            {bundleEntries(rewards).map(([id, n], i) => (
+              <span key={id} className="reward-fly" style={{ animationDelay: `${i * 120}ms` }}>
+                <ResourceChip id={id} amount={n} prefix="+" size="lg" withName />
+              </span>
+            ))}
+            {bonusEntries.length > 0 && (
+              <div className="reward-bonus animate-rise rounded-2xl border-[3px] border-dashed border-oak/50 bg-cream" style={{ animationDelay: '450ms' }}>
+                <p className="mb-1 text-base font-bold leading-tight text-wood">{t('reward.firstTimeBonus')}</p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {bonusEntries.map(([id, n]) => (
+                    <ResourceChip key={id} id={id} amount={n} prefix="+" size="lg" withName />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
         {/* 그 판에 한 일에 맞는 칭찬 한마디 (과정). 짧은 칭찬과 겹치지 않게 따로. */}
         <p className="text-lg font-semibold text-wood">{t(praise)}</p>
         {/* 같이 놀이한 상대 친구: 깡충 뛰며 한마디 (말풍선 글만. 점수·이기고 지기 없음) */}
@@ -88,32 +115,6 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             <p className="min-w-0 flex-1 rounded-2xl border-2 border-bark/15 bg-white/80 px-4 py-2.5 text-left text-base font-semibold leading-snug">{friend.text}</p>
           </div>
         )}
-
-        <section aria-labelledby="reward-got" className="storybook-card h-fit w-full max-w-md self-center rounded-3xl px-5 py-4">
-          <h3 id="reward-got" className="sr-only">
-            {t('reward.youGot')}
-          </h3>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <span className="reward-bag inline-flex text-wood" aria-hidden="true">
-              <Backpack size={32} />
-            </span>
-            {bundleEntries(rewards).map(([id, n], i) => (
-              <span key={id} className="reward-fly" style={{ animationDelay: `${i * 120}ms` }}>
-                <ResourceChip id={id} amount={n} prefix="+" size="lg" withName />
-              </span>
-            ))}
-          </div>
-          {bonusEntries.length > 0 && (
-            <div className="mt-4 animate-rise rounded-2xl border-4 border-dashed border-oak/50 p-3" style={{ animationDelay: '450ms' }}>
-              <p className="mb-2 text-lg font-bold text-wood">{t('reward.firstTimeBonus')}</p>
-              <div className="flex flex-wrap justify-center gap-3">
-                {bonusEntries.map(([id, n]) => (
-                  <ResourceChip key={id} id={id} amount={n} prefix="+" size="lg" withName />
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
 
         {/* 새 스티커: 살짝 기울어진 흰 테두리 스티커 */}
         {stickerDef && (
@@ -230,7 +231,8 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         )}
         {/* 진한 나무색은 한 화면에 하나: 짧은 확인을 권할 때는 그 단추가 가장 중요하므로 공방은 제 구역 색(산호)으로.
             나머지 단추도 가는 곳의 색: 내 방 살구, 지도 초록, 다음 놀이 라벤더 */}
-        <div className={`grid grid-cols-1 gap-2 ${firstTown ? '[@media(max-height:500px)]:grid-cols-2' : ''}`}>
+        {/* 첫 놀이에는 단추가 가장 많아서, 폰에서는 공방과 다음 놀이를 나란히 둔다 (index.css .end-pair) */}
+        <div className={`grid grid-cols-1 gap-2 ${firstTown && next ? 'end-pair' : ''}`}>
           <BigButton variant={onCheck ? 'coral' : 'primary'} size="lg" onClick={onWorkshop}>
             <Hammer size={28} aria-hidden />
             {canMake ? t('reward.canMake', { name: canMake }) : t('reward.goWorkshop')}
