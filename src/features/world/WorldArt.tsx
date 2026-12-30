@@ -6,6 +6,8 @@ import { paintOpponent, OPPONENT_W, OPPONENT_H, type OpponentId } from './oppone
 // ===== 도트 그림을 화면에 놓기 =====
 // 점 배열(RGBA)을 한 번 그림 주소(PNG)로 바꿔 담아 두고 <img> 로 보여 준다.
 // 확대할 때는 점이 번지지 않게 (pixelated). 1배보다 작게 줄일 때만 부드럽게 줄인다 (점이 빠져 보이지 않게).
+// 크기는 화면의 진짜 점으로 잰다: 아이폰은 한 칸이 진짜 점 2~3개라, 지도를 0.9배로 놓아도 실제로는 2.7배로 키우는 것이다.
+// 예전에는 이때도 부드럽게 늘려서 폰에서 지도가 흐릿했다 (2026-12-30).
 
 const urls = new Map<string, string>();
 
@@ -24,7 +26,8 @@ function toUrl(key: string, data: Uint8ClampedArray, w: number, h: number): stri
   return url;
 }
 
-export const pixelStyle = (scale: number): CSSProperties => ({ imageRendering: scale >= 1 ? 'pixelated' : 'auto' });
+export const isCrisp = (scale: number, dpr: number) => scale * dpr >= 1;
+export const pixelStyle = (scale: number): CSSProperties => ({ imageRendering: isCrisp(scale, typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1) ? 'pixelated' : 'auto' });
 
 // 큰 지도 그림: 처음 한 번 그리는 데 시간이 조금 걸려서, 화면을 먼저 보이고 바로 다음에 그린다
 export function worldUrlNow(): string | null {

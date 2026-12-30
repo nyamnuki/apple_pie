@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { REGIONS } from '../../data/regions/regions';
 import { SNACK_SHOPS } from '../../data/map/route';
 import { COLS, ROWS, fenceIndex, fenceTile, findPath, isWalkable, nearestWalkable, placeAt, same, worldMap } from './worldLayout';
-import { HEIGHT, WIDTH, paintWorld } from './paintWorld';
+import { HEIGHT, WIDTH, doorsteps, isRoadDrawn, paintWorld } from './paintWorld';
+import { isCrisp } from './WorldArt';
 import { TILE } from './pixel';
 import { OPPONENT_H, OPPONENT_OF, OPPONENT_W, paintOpponent } from './opponents';
-import { LULU_H, LULU_W, paintLulu } from './lulu';
+import { LULU_H, LULU_SMILE, LULU_W, paintLulu } from './lulu';
 
 const map = worldMap();
 const home = map.places.find((p) => p.kind === 'home')!;
@@ -78,7 +79,69 @@ describe('셈셈마을 큰 지도', () => {
   });
 });
 
+describe('지도 그림이 한 곳처럼 이어진다 (2026-12-30, 느낌이 이상하다는 말)', () => {
+  it('집에서 나선 길이 끊기지 않고 모든 문 앞과 걷는 칸까지 닿는다', () => {
+    const seen = new Uint8Array(WIDTH * HEIGHT);
+    const start = { x: home.door.c * TILE + 16, y: home.door.r * TILE + 16 };
+    expect(isRoadDrawn(start.x, start.y)).toBe(true);
+    const stack = [start.y * WIDTH + start.x];
+    seen[stack[0]] = 1;
+    while (stack.length) {
+      const i = stack.pop()!;
+      const x = i % WIDTH;
+      const y = (i - x) / WIDTH;
+      for (const [dx, dy] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ]) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= WIDTH || ny >= HEIGHT || seen[ny * WIDTH + nx] || !isRoadDrawn(nx, ny)) continue;
+        seen[ny * WIDTH + nx] = 1;
+        stack.push(ny * WIDTH + nx);
+      }
+    }
+    // 문 앞 자리는 6점 안에 길이 있으면 닿은 것
+    const near = (x: number, y: number, d: number) => {
+      for (let yy = y - d; yy <= y + d; yy++) for (let xx = x - d; xx <= x + d; xx++) if (seen[yy * WIDTH + xx]) return true;
+      return false;
+    };
+    const missed = doorsteps().filter((s) => !near(s.x, s.y, 6)).map((s) => s.id);
+    expect(missed).toEqual([]);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (map.road[r][c]) expect(near(c * TILE + 16, r * TILE + 16, 3), `걷는 칸 ${c},${r}`).toBe(true);
+  });
+
+  it('이정표는 다음 마을 안이 아니라, 그 마을로 오르는 계단 아래 길가에 선다', () => {
+    map.signs.forEach((s, i) => {
+      expect(s.to).toBe(REGIONS[i + 1].id);
+      expect(s.tile.r).toBeGreaterThanOrEqual(map.bandTop(i));
+      expect(Math.abs(s.tile.c - map.roadCol(i))).toBe(1);
+    });
+  });
+
+  it('지도는 화면의 진짜 점보다 작게 줄일 때만 부드럽게 (아이폰에서 흐릿하지 않게)', () => {
+    expect(isCrisp(0.9, 3)).toBe(true);
+    expect(isCrisp(0.9, 2)).toBe(true);
+    expect(isCrisp(1, 1)).toBe(true);
+    expect(isCrisp(0.8, 1)).toBe(false);
+  });
+});
+
 describe('상대 친구와 루루 (도트)', () => {
+  it('루루는 웃는 얼굴: 입꼬리가 입 가운데보다 위', () => {
+    const xs = LULU_SMILE.map(([x]) => x);
+    const ends = LULU_SMILE.filter(([x]) => x === Math.min(...xs) || x === Math.max(...xs));
+    const middle = LULU_SMILE.filter(([x]) => x !== Math.min(...xs) && x !== Math.max(...xs));
+    expect(Math.max(...ends.map(([, y]) => y))).toBeLessThan(Math.min(...middle.map(([, y]) => y)));
+    // 귀 끝이 그림 밖으로 잘리지 않는다: 맨 윗줄에는 짙은 테두리만
+    for (const f of ['down', 'up', 'left', 'right'] as const) {
+      const px = paintLulu(f, 0);
+      for (let x = 0; x < LULU_W; x++) if (px[x * 4 + 3]) expect([px[x * 4], px[x * 4 + 1], px[x * 4 + 2]], `${f} ${x}`).toEqual([46, 32, 24]);
+    }
+  });
+
   it('마을마다 다른 친구가 하나씩', () => {
     const ids = REGIONS.map((r) => OPPONENT_OF[r.id]);
     expect(new Set(ids).size).toBe(REGIONS.length);

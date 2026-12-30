@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { seed, makeSave, readSave, startApp, collectProblems } from './helpers';
+import { LESSONS } from '../src/data/math/lessons';
 import { worldMap, fenceTile, isWalkable, type Tile } from '../src/features/world/worldLayout';
 
 // 셈셈마을 큰 지도 (도트 RPG): 루루가 마을 사이 흙길을 걷고, 마을 대문 앞에 닿으면 들어가 놀이 유형을 고른다.
@@ -228,4 +229,48 @@ test('마을 간판에 이 마을 스티커 몇 장 모았는지와 다음 스�
   await expect(row.locator('[data-hall-next-sticker]')).toHaveAttribute('data-hall-next-sticker', 'acorn');
   await expect(row.locator('.sr-only')).toHaveText('You have 1 of 6 stickers from here. Finish a game to get the next one.');
   expect(problems).toEqual([]);
+});
+
+// 2026-12-30 '지도 느낌이 이상하다': 이름표와 이정표 글자가 집을 덮지 않고, 폰에서 도트 그림이 흐릿하게 늘어나지 않는다
+for (const [width, height] of [
+  [390, 797],
+  [768, 1024],
+] as const) {
+  test(`지도 글자가 집을 덮지 않고 그림은 또렷하다 (${width}x${height})`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 3 });
+    await seed(context, { save: makeSave({ completedLessons: LESSONS.map((l) => l.id) }), locale: 'ko' });
+    const page = await context.newPage();
+    await toWorld(page);
+    const art = page.locator('img[data-world-art]');
+    await expect(art).toHaveCSS('image-rendering', 'pixelated');
+    const map = worldMap();
+    // 작은 집 그림 자리 (paintWorld.ts 의 cottage: 너비 57점, 마을 맨 윗줄에서 36~96점 아래. 굴뚝은 빼고)
+    const homes = map.places.flatMap((p) => (p.kind === 'village' ? [{ id: p.region, x: (p.side === 'left' ? 144 : 208) - 29, y: p.rect.r * 32 + 38 }] : []));
+    const covered = await page.evaluate((homes) => {
+      const img = document.querySelector('img[data-world-art]')!.getBoundingClientRect();
+      const k = img.width / 384;
+      const found: string[] = [];
+      for (const el of document.querySelectorAll<HTMLElement>('[data-plate-for], [data-sign-to]')) {
+        const r = el.getBoundingClientRect();
+        for (const h of homes) {
+          const x = img.left + h.x * k;
+          const y = img.top + h.y * k;
+          const w = Math.min(r.right, x + 58 * k) - Math.max(r.left, x);
+          const v = Math.min(r.bottom, y + 58 * k) - Math.max(r.top, y);
+          if (w > 3 && v > 3) found.push(`${el.innerText.trim()} → ${h.id} 집 ${Math.round(w)}x${Math.round(v)}`);
+        }
+      }
+      return found;
+    }, homes);
+    expect(covered).toEqual([]);
+    await expect(page.locator('[data-sign-to]')).toHaveCount(map.signs.length);
+    await context.close();
+  });
+}
+
+test('아직 못 가는 울타리 너머의 이정표 글자는 띄우지 않는다', async ({ page, context }) => {
+  await seed(context, { save: makeSave(), locale: 'en' });
+  await toWorld(page);
+  await expect(page.locator('[data-sign-to]')).toHaveCount(1);
+  await expect(page.locator('[data-sign-to="moonlightForest"]')).toBeVisible();
 });

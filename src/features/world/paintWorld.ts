@@ -100,55 +100,108 @@ const BIOMES: Biome[] = [
   },
 ];
 
-// 줄(점 단위) → 마을 index. 경계는 부드러운 무늬로 흔들어 섞는다 (2점 덩어리로 미리 계산)
-let biomeGrid: Uint8Array | null = null;
-function biomeIndexAt(map: WorldMap, x: number, y: number): number {
-  const gw = WIDTH >> 1;
-  if (!biomeGrid) {
-    biomeGrid = new Uint8Array(gw * (HEIGHT >> 1));
-    for (let gy = 0; gy < HEIGHT >> 1; gy++) for (let gx = 0; gx < gw; gx++) biomeGrid[gy * gw + gx] = biomeIndexSlow(map, gx * 2, gy * 2);
-  }
-  const gx = Math.min(gw - 1, Math.max(0, x >> 1));
-  const gy = Math.min((HEIGHT >> 1) - 1, Math.max(0, y >> 1));
-  return biomeGrid[gy * gw + gx];
-}
-function biomeIndexSlow(map: WorldMap, x: number, y: number): number {
-  // 마을과 마을 사이는 언덕 벼랑에서 나뉜다 (벼랑 면은 위 마을의 땅)
-  for (let i = 0; i < REGIONS.length; i++) {
-    const top = map.bandTop(i) * TILE;
-    const edge = i < REGIONS.length - 1 ? top + cliffHeight(x, i) : top;
-    if (y >= edge) return i;
-  }
-  return REGIONS.length - 1; // 맨 위 숲
-}
-
 // ===== 계단식 언덕 (2.5D) =====
 // 마을마다 한 단씩 높은 언덕 위에 있다: 아래 마을과 위 마을 사이에 돌 벼랑, 길이 지나는 곳은 돌계단.
-// 출발 광장도 첫 마을보다 한 단 낮다. 벼랑은 아래 마을 맨 윗줄의 위쪽 몇 점에 그린다 (걷는 칸은 그대로).
+// 출발 광장도 첫 마을보다 한 단 낮다. 벼랑은 아래 마을 맨 윗줄 둘레에 그린다 (걷는 칸은 그대로).
+// 자로 그은 줄처럼 보이지 않게 (2026-12-30): 계단 둘레만 칸 줄에 맞추고, 길에서 멀어질수록 언덕처럼 굽이치고
+// 벼랑 높이도 낮은 풀 턱(12점)에서 높은 바위(30점)까지 오르내린다.
 interface Cliff {
-  y: number; // 벼랑 윗선 (점)
+  y: number; // 길이 지나는 곳의 벼랑 윗선 (점)
   upper: number; // 벼랑 위 마을 (땅 색)
+  lower: number; // 벼랑 아래 마을
   col: number; // 길이 지나는 칸 (돌계단)
+  top: Int16Array; // x 마다 벼랑 윗선 (점)
+  h: Int16Array; // x 마다 벼랑 높이 (점)
 }
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const ease = (v: number) => clamp01(v) ** 2 * (3 - 2 * clamp01(v));
+const STAIR_HW = 13; // 돌계단 너비의 절반
 let cliffList: Cliff[] | null = null;
 function cliffs(map: WorldMap): Cliff[] {
   if (cliffList) return cliffList;
+  const make = (y: number, upper: number, lower: number, col: number, from: number, to: number, k: number): Cliff => {
+    const top = new Int16Array(WIDTH);
+    const h = new Int16Array(WIDTH);
+    const mid = col * TILE + 16;
+    for (let x = 0; x < WIDTH; x++) {
+      const xe = x & ~1;
+      const away = ease((Math.abs(xe - mid) - 20) / 44); // 0 = 계단 옆, 1 = 길에서 먼 곳
+      // 위 마을의 가로길이 바로 위에 있는 곳에서는 위로 올라가지 않는다
+      const free = ease(Math.max(from * TILE - 6 - xe, xe - (to + 1) * TILE - 6) / 40);
+      const wave = (smooth(xe, k * 31, 58, 310 + k) - 0.5) * 2 + (smooth(xe, k * 31, 15, 330 + k) - 0.5) * 0.5;
+      const off = away * (wave < 0 ? wave * 20 * free : wave * 7) - free * 7;
+      top[x] = y + 2 * Math.round(off / 2);
+      const tall = 13 + smooth(xe, k * 53, 46, 350 + k) * 17 + (smooth(xe, k * 53, 12, 360 + k) - 0.5) * 4;
+      h[x] = 2 * Math.round((24 * (1 - away) + tall * away) / 2);
+    }
+    return { y, upper, lower, col, top, h };
+  };
   const list: Cliff[] = [];
-  for (let i = 0; i < REGIONS.length - 1; i++) list.push({ y: map.bandTop(i) * TILE, upper: i + 1, col: map.roadCol(i) });
-  list.push({ y: (map.bandTop(0) + BAND) * TILE, upper: 0, col: map.roadCol(0) });
+  const last = REGIONS.length - 1;
+  for (let i = 0; i < last; i++) {
+    const a = map.roadCol(i);
+    const b = map.roadCol(i + 1);
+    list.push(make(map.bandTop(i) * TILE, i + 1, i, a, Math.min(a, b), Math.max(a, b), i));
+  }
+  const c0 = map.roadCol(0);
+  list.push(make((map.bandTop(0) + BAND) * TILE, 0, 0, c0, c0, c0, last));
   cliffList = list;
   return list;
-}
-// 벼랑 높이 (점, 짝수): 20~26, 옆으로 천천히 오르내린다
-function cliffHeight(x: number, k: number): number {
-  const xe = x & ~1;
-  return 20 + 2 * Math.round(smooth(xe, k * 97, 26, 300 + k) * 3);
 }
 
 // 이 점이 벼랑 면(과 그 바로 아래 그늘 2점) 안인지: 풀잎·꽃을 벼랑 위에 그리지 않게
 function inCliff(map: WorldMap, x: number, y: number): boolean {
-  const r = Math.floor(y / TILE);
-  return cliffs(map).some((c, k) => c.y / TILE === r && y - c.y < cliffHeight(x, k) + 2);
+  const xx = Math.max(0, Math.min(WIDTH - 1, Math.round(x)));
+  return cliffs(map).some((c) => y >= c.top[xx] - 1 && y < c.top[xx] + c.h[xx] + 3);
+}
+
+// 줄(점 단위) → 마을 index. 마을은 벼랑에서 나뉜다 (벼랑 면은 위 마을의 땅)
+function biomeIndexAt(map: WorldMap, x: number, y: number): number {
+  const xx = Math.max(0, Math.min(WIDTH - 1, x | 0));
+  const cl = cliffs(map);
+  for (let i = 0; i < REGIONS.length - 1; i++) if (y >= cl[i].top[xx] + cl[i].h[xx]) return i;
+  return REGIONS.length - 1;
+}
+
+const mix = (a: RGB, b: RGB, t: number): RGB => [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
+
+// 땅 색 한 벌: 풀 5단계, 흙 5단계. 이웃 단계 차이를 줄여 잔잔하게 (예전 색은 얼룩이 또렷해 지글거려 보였다)
+interface Ground {
+  grass: RGB[];
+  dirt: RGB[];
+}
+const groundOf = (g: RGB[], d: RGB[]): Ground => ({
+  grass: [g[0], mix(g[1], g[2], 0.35), g[2], mix(g[2], g[3], 0.55), g[4]],
+  dirt: [d[0], d[1], mix(d[1], d[2], 0.55), d[2], mix(d[2], d[3], 0.5)],
+});
+// 마을 i 의 땅이 이웃 마을 j 쪽으로 물드는 정도 (0~MIX_STEPS): 경계에서 색이 뚝 끊기지 않게
+const MIX_STEPS = 6;
+const grounds = new Map<number, Ground>();
+function groundMix(i: number, j: number, step: number): Ground {
+  const key = i * 1000 + j * 10 + step;
+  let g = grounds.get(key);
+  if (!g) {
+    const t = (step / MIX_STEPS) * 0.55;
+    const a = BIOMES[i];
+    const b = BIOMES[j];
+    g = groundOf(a.grass.map((c, k) => mix(c, b.grass[k], t)), a.dirt.map((c, k) => mix(c, b.dirt[k], t)));
+    grounds.set(key, g);
+  }
+  return g;
+}
+const MIX_REACH = 84; // 벼랑에서 이만큼(점) 떨어진 곳까지 물든다
+function groundAt(map: WorldMap, x: number, y: number, i: number): Ground {
+  const cl = cliffs(map);
+  const spread = (d: number) => Math.floor(clamp01(1 - d / MIX_REACH) * MIX_STEPS + smooth(x, y, 9, 61) * 1.6 - 0.8);
+  if (i < REGIONS.length - 1) {
+    const d = y - (cl[i].top[x] + cl[i].h[x]);
+    if (d < MIX_REACH) return groundMix(i, i + 1, Math.max(0, Math.min(MIX_STEPS, spread(d))));
+  }
+  if (i > 0) {
+    const d = cl[i - 1].top[x] - y;
+    if (d >= 0 && d < MIX_REACH) return groundMix(i, i - 1, Math.max(0, Math.min(MIX_STEPS, spread(d))));
+  }
+  return groundMix(i, i, 0);
 }
 
 const B2 = [0, 0.5, 0.75, 0.25]; // 2×2 점 섞기 (두 색 사이를 부드럽게)
@@ -263,102 +316,181 @@ function stairPixel(cv: Canvas, x: number, y: number, yy: number, H: number, sid
   cv.set(x, y, c);
 }
 
+// ===== 길 =====
+// 걷는 칸의 가운데를 이은 선을 굵게 긋고 번지게 해서, 모퉁이와 갈림길이 둥글고 살짝 굽은 흙길로 (2026-12-30).
+// 예전에는 칸을 그대로 칠해서 네모난 관처럼 보이고, 집·천막 앞에서 길이 뚝 끊겼다.
+// 걷는 칸은 그대로이고, 대문 안 오솔길(집·큰 건물·천막 문까지)은 그림일 뿐 걷지는 않는다.
+const ROAD_HW = 13;
+const LANE_HW = 8;
+type Pt = readonly [number, number];
+const midOf = (c: number, r: number): Pt => [c * TILE + 16, r * TILE + 16];
+
+// 마을 i 의 큰 건물 문 앞, 작은 집 문 앞 (점)
+function yardOf(p: Extract<WorldPlace, { kind: 'village' }>) {
+  const y0 = p.rect.r * TILE;
+  return {
+    landmark: [(p.side === 'left' ? 0 : COLS - 3) * TILE + 48, y0 + 118] as Pt,
+    cottage: [p.side === 'left' ? 5 * TILE - 16 : 6 * TILE + 16, y0 + 96] as Pt,
+  };
+}
+
+function roadField(map: WorldMap): Float32Array {
+  const m = new Float32Array(WIDTH * HEIGHT);
+  const stroke = ([ax, ay]: Pt, [bx, by]: Pt, hw: number) => {
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len2 = dx * dx + dy * dy || 1;
+    for (let y = Math.max(0, Math.floor(Math.min(ay, by) - hw)); y <= Math.min(HEIGHT - 1, Math.max(ay, by) + hw); y++)
+      for (let x = Math.max(0, Math.floor(Math.min(ax, bx) - hw)); x <= Math.min(WIDTH - 1, Math.max(ax, bx) + hw); x++) {
+        const t = clamp01(((x + 0.5 - ax) * dx + (y + 0.5 - ay) * dy) / len2);
+        const ex = x + 0.5 - ax - dx * t;
+        const ey = y + 0.5 - ay - dy * t;
+        if (ex * ex + ey * ey <= hw * hw) m[y * WIDTH + x] = 1;
+      }
+  };
+  for (let r = 0; r < ROWS; r++)
+    for (let c = 0; c < COLS; c++) {
+      if (!map.road[r][c]) continue;
+      if (c + 1 < COLS && map.road[r][c + 1]) stroke(midOf(c, r), midOf(c + 1, r), ROAD_HW);
+      if (r + 1 < ROWS && map.road[r + 1][c]) stroke(midOf(c, r), midOf(c, r + 1), ROAD_HW);
+    }
+  for (const p of map.places) {
+    const d = midOf(p.door.c, p.door.r);
+    if (p.kind === 'village') {
+      // 대문 앞은 상대 친구가 서는 자리까지 넓은 마당, 대문 안은 두 집 문 앞까지 오솔길
+      stroke(d, midOf(p.door.c + (p.side === 'left' ? -1 : 1), p.door.r), ROAD_HW);
+      const { landmark, cottage } = yardOf(p);
+      const bend: Pt = [d[0], p.rect.r * TILE + 116];
+      stroke(d, bend, LANE_HW + 2);
+      stroke(bend, landmark, LANE_HW);
+      stroke(bend, [cottage[0], bend[1] - 4], LANE_HW);
+      stroke([cottage[0], bend[1] - 4], cottage, LANE_HW);
+    } else if (p.kind === 'shop') {
+      stroke(d, [p.rect.c * TILE + 32, d[1] - 14], ROAD_HW - 1);
+    } else if (p.kind === 'festival') {
+      stroke(d, [d[0], p.rect.r * TILE + 92], ROAD_HW + 2);
+    } else {
+      stroke(d, [d[0], p.rect.r * TILE + 64], LANE_HW + 1);
+    }
+  }
+  // 번지게 (상자 흐림 두 번): 모퉁이가 둥글어진다
+  const R = 4;
+  const n = R * 2 + 1;
+  const tmp = new Float32Array(m.length);
+  for (let pass = 0; pass < 2; pass++) {
+    for (let y = 0; y < HEIGHT; y++) {
+      let sum = 0;
+      const o = y * WIDTH;
+      for (let x = -R; x <= R; x++) sum += m[o + Math.max(0, x)];
+      for (let x = 0; x < WIDTH; x++) {
+        tmp[o + x] = sum / n;
+        sum += m[o + Math.min(WIDTH - 1, x + R + 1)] - m[o + Math.max(0, x - R)];
+      }
+    }
+    for (let x = 0; x < WIDTH; x++) {
+      let sum = 0;
+      for (let y = -R; y <= R; y++) sum += tmp[Math.max(0, y) * WIDTH + x];
+      for (let y = 0; y < HEIGHT; y++) {
+        m[y * WIDTH + x] = sum / n;
+        sum += tmp[Math.min(HEIGHT - 1, y + R + 1) * WIDTH + x] - tmp[Math.max(0, y - R) * WIDTH + x];
+      }
+    }
+  }
+  return m;
+}
+
 // ===== 땅 =====
 function paintGround(cv: Canvas, map: WorldMap) {
-  const isRoadTile = (c: number, r: number) => map.road[Math.min(ROWS - 1, Math.max(0, r))][Math.min(COLS - 1, Math.max(0, c))];
-  // 흙인지: 2점 덩어리로, 가장자리를 무늬만큼 흔들어 들쭉날쭉하게 (길 폭은 한 칸보다 조금 좁게)
+  const cl = cliffs(map);
+  const field = roadField(map);
+  const at = (x: number, y: number) => field[Math.max(0, Math.min(HEIGHT - 1, y | 0)) * WIDTH + Math.max(0, Math.min(WIDTH - 1, x | 0))];
+  // 계단 둘레에서는 길이 굽지 않게 (계단과 길이 어긋나지 않도록)
+  const calm = new Float32Array(HEIGHT).fill(1);
+  for (const c of cl) for (let y = Math.max(0, c.y - 40); y < Math.min(HEIGHT, c.y + 72); y++) calm[y] = Math.min(calm[y], ease(Math.max(c.y - 4 - y, y - (c.y + 30)) / 36));
+
+  // 흙인지: 2점 덩어리로, 가장자리를 무늬만큼 흔들어 들쭉날쭉하게
   const isDirt = new Uint8Array(WIDTH * HEIGHT);
-  for (let y = 0; y < HEIGHT; y++)
-    for (let x = 0; x < WIDTH; x++) {
-      const bx = x & ~1;
-      const by = y & ~1;
-      const c = Math.floor(bx / TILE);
-      const r = Math.floor(by / TILE);
-      if (!isRoadTile(c, r)) {
-        isDirt[y * WIDTH + x] = 0;
-        continue;
-      }
-      // 길 칸 안: 가장자리가 들쭉날쭉 안쪽으로 (옆에 길이 없는 쪽만)
-      const lx = bx - c * TILE;
-      const ly = by - r * TILE;
-      const bite = 3 + (smooth(bx, by, 7, 17) - 0.5) * 6 + (rnd(bx >> 2, by >> 2, 18) > 0.8 ? 2 : 0);
-      const out = (lx < bite && !isRoadTile(c - 1, r)) || (lx > TILE - 1 - bite && !isRoadTile(c + 1, r)) || (ly < bite && !isRoadTile(c, r - 1)) || (ly > TILE - 1 - bite && !isRoadTile(c, r + 1));
-      isDirt[y * WIDTH + x] = out ? 0 : 1;
+  for (let y = 0; y < HEIGHT; y += 2)
+    for (let x = 0; x < WIDTH; x += 2) {
+      const k = calm[y];
+      const wx = k ? (smooth(x, y, 46, 21) - 0.5) * 17 * k : 0;
+      const wy = k ? (smooth(x, y, 46, 22) - 0.5) * 15 * k : 0;
+      const v = at(x + wx, y + wy);
+      if (v <= 0.25) continue;
+      if (v > 0.47 + (smooth(x, y, 7, 17) - 0.5) * 0.34) for (const o of [0, 1, WIDTH, WIDTH + 1]) isDirt[y * WIDTH + x + o] = 1;
     }
   const dirt = (x: number, y: number): boolean => isDirt[Math.min(HEIGHT - 1, Math.max(0, y)) * WIDTH + Math.min(WIDTH - 1, Math.max(0, x))] === 1;
 
-  // 벼랑이 있는 칸 줄 (줄 번호 → 벼랑 번호)
-  const cl = cliffs(map);
-  const cliffAtRow = new Int8Array(ROWS).fill(-1);
-  cl.forEach((c, k) => (cliffAtRow[c.y / TILE] = k));
-
   for (let y = 0; y < HEIGHT; y++)
     for (let x = 0; x < WIDTH; x++) {
-      const k = cliffAtRow[(y / TILE) | 0];
+      const k = cl.findIndex((c) => y >= c.top[x] && y < c.top[x] + c.h[x]);
       if (k >= 0) {
-        const yy = y - cl[k].y;
-        const H = cliffHeight(x, k);
-        if (yy < H) {
-          if (dirt(x, y)) {
-            let l = 0;
-            while (l < 4 && dirt(x - l - 1, y)) l++;
-            let r = 0;
-            while (r < 4 && dirt(x + r + 1, y)) r++;
-            stairPixel(cv, x, y, yy, H, l, r);
-          } else cliffPixel(cv, x, y, yy, H, BIOMES[cl[k].upper], k);
-          continue;
-        }
+        const yy = y - cl[k].top[x];
+        const H = cl[k].h[x];
+        const side = STAIR_HW - Math.abs(x + 0.5 - (cl[k].col * TILE + 16));
+        if (side > 0) {
+          const left = x < cl[k].col * TILE + 16;
+          stairPixel(cv, x, y, yy, H, left ? side - 0.5 : 9, left ? 9 : side - 0.5);
+        } else cliffPixel(cv, x, y, yy, H, BIOMES[cl[k].upper], k);
+        continue;
       }
-      const pal = BIOMES[biomeIndexAt(map, x, y)];
+      const pal = groundAt(map, x, y, biomeIndexAt(map, x, y));
       if (dirt(x, y)) {
-        // 흙: 밟혀 밝은 가운데 + 얼룩 + 잔 알갱이, 풀 턱 아래는 그늘
-        const patch = smooth(x, y, 12, 5) * 0.7 + smooth(x, y, 4, 6) * 0.3;
-        let i = patch > 0.6 ? 2 : 1;
-        if (patch > 0.74 && dirt(x - 4, y) && dirt(x + 4, y) && dirt(x, y - 4) && dirt(x, y + 4)) i = 3;
-        const r = rnd(x, y, 3);
-        if (r < 0.06) i = Math.max(0, i - 1);
-        else if (r > 0.95) i = Math.min(3, i + 1);
+        // 흙: 밟혀 밝은 길 가운데 + 큰 얼룩 + 드문 알갱이, 풀 턱 아래는 그늘
+        const patch = smooth(x, y, 26, 5) * 0.65 + smooth(x, y, 9, 6) * 0.35;
+        let i = patch > 0.62 ? 4 : patch > 0.36 ? 3 : 2;
+        const r = rnd(x >> 1, y >> 1, 3);
+        if (r < 0.025) i = 1;
+        else if (r > 0.98) i = 4;
         if (!dirt(x, y - 1) || !dirt(x, y - 2)) i = 0;
-        else if (!dirt(x, y - 3) || !dirt(x - 1, y) || !dirt(x + 1, y)) i = Math.min(i, 1);
+        else if (!dirt(x, y - 4) || !dirt(x - 2, y) || !dirt(x + 2, y)) i = Math.min(i, 1);
+        else if (!dirt(x - 4, y) || !dirt(x + 4, y) || !dirt(x, y + 2)) i = Math.min(i, 2);
         cv.set(x, y, pal.dirt[i]);
       } else {
-        // 풀: 완만한 언덕 빛(아주 큰 무늬) + 얼룩, 색과 색 사이는 점을 섞어 부드럽게. 흙 위로 튀어나온 풀 턱
-        const v = smooth(x, y, 72, 77) * 0.36 + smooth(x, y, 16, 7) * 0.4 + smooth(x, y, 6, 9) * 0.24;
-        let i = Math.max(1, Math.min(4, Math.floor(v * 4.6 - 0.25 + bayer(x >> 1, y >> 1))));
-        if (rnd(x, y, 4) < 0.015) i = Math.max(1, i - 1);
+        // 풀: 완만한 언덕 빛(큰 무늬)과 얼룩. 2점 덩어리로만 나눠 점무늬가 지글거리지 않게
+        const bx = x & ~1;
+        const by = y & ~1;
+        const v = smooth(bx, by, 64, 77) * 0.5 + smooth(bx, by, 22, 7) * 0.36 + smooth(bx, by, 7, 9) * 0.14;
+        let i = v > 0.63 ? 3 : v > 0.38 ? 2 : 1;
         if (dirt(x, y + 1)) i = 3;
         else if (dirt(x, y + 2)) i = 4;
-        else if (dirt(x + 1, y) || dirt(x - 1, y) || dirt(x, y - 1)) i = 0;
+        else if (dirt(x, y - 1)) i = 0;
+        else if (dirt(x + 1, y) || dirt(x - 1, y)) i = 0;
         cv.set(x, y, pal.grass[i]);
       }
     }
 
-  // 풀잎 결 (흙 위에는 안 그림)
+  // 풀잎 결: 드문드문 무리 지어 (흙 위에는 안 그림)
   for (let r = 0; r < ROWS; r++)
     for (let c = 0; c < COLS; c++) {
-      for (let k = 0; k < 30; k++) {
+      for (let k = 0; k < 14; k++) {
         const x = c * TILE + (hash(c, r, 500 + k) % TILE);
         const y = r * TILE + (hash(c, r, 600 + k) % TILE);
-        if (dirt(x, y) || dirt(x, y + 2) || dirt(x, y - 3) || inCliff(map, x, y - 3)) continue;
-        const pal = BIOMES[biomeIndexAt(map, x, y)];
-        cv.set(x, y, pal.grass[1]);
-        cv.set(x, y - 1, pal.grass[1]);
-        cv.set(x, y - 2, pal.grass[hash(c, r, 700 + k) % 2 ? 3 : 4]);
+        if (smooth(x, y, 30, 88) < 0.5) continue;
+        if (dirt(x, y) || dirt(x, y + 2) || dirt(x + 1, y - 3) || inCliff(map, x, y - 3)) continue;
+        const pal = groundAt(map, x, y, biomeIndexAt(map, x, y));
+        for (const [dx, h] of [
+          [0, 3],
+          [2, 2],
+        ])
+          for (let j = 0; j < h; j++) cv.set(x + dx, y - j, j === h - 1 ? pal.grass[3] : pal.grass[1]);
       }
-      if (map.road[r][c] && cliffAtRow[r] < 0 && hash(c, r, 31) % 3 === 0) pebbles(cv, c * TILE + 8 + (hash(c, r, 32) % 16), r * TILE + 8 + (hash(c, r, 33) % 16), hash(c, r, 34));
+      if (map.road[r][c] && hash(c, r, 31) % 4 === 0) {
+        const px = c * TILE + 10 + (hash(c, r, 32) % 12);
+        const py = r * TILE + 10 + (hash(c, r, 33) % 12);
+        if (dirt(px - 4, py) && dirt(px + 4, py) && !inCliff(map, px, py)) pebbles(cv, px, py, hash(c, r, 34));
+      }
     }
 
-  // 벼랑 아래 그늘 (위 언덕이 가리는 빛): 벼랑 바로 밑이 가장 어둡고 점점 옅게
-  cl.forEach((c, k) => {
+  // 벼랑 아래 그늘 (위 언덕이 가리는 빛): 벼랑 바로 밑이 가장 어둡고 점점 옅게. 높은 벼랑일수록 길게
+  cl.forEach((c) => {
     for (let x = 0; x < WIDTH; x++) {
-      const y0 = c.y + cliffHeight(x, k);
-      for (let d = 0; d < 8; d++) {
-        const f = d < 2 ? 0.5 : d < 4 ? 0.32 : d < 6 ? 0.18 : bayer(x, d) >= 0.5 ? 0.12 : 0;
-        if (f) darken(cv, x, y0 + d, f);
-      }
+      const y0 = c.top[x] + c.h[x];
+      const reach = Math.max(4, Math.round(c.h[x] / 3));
+      for (let d = 0; d < reach; d++) darken(cv, x, y0 + d, 0.5 * (1 - d / reach));
       // 벼랑 위 가장자리: 해가 드는 언덕 끝은 한 점 밝게
-      const top = c.y - 1;
-      if (!dirt(x, top)) cv.set(x, top, BIOMES[c.upper].grass[4]);
+      const top = c.top[x] - 1;
+      if (Math.abs(x + 0.5 - (c.col * TILE + 16)) > STAIR_HW) cv.set(x, top, BIOMES[c.upper].grass[3]);
     }
   });
   return dirt;
@@ -1318,23 +1450,237 @@ function bigTent(cv: Canvas, x0: number, y0: number) {
   cv.rect(cx + 1, y0 + 57, cx + 3, y0 + 61, STAGE_COLORS[1]);
 }
 
-// 이정표: 나무 말뚝과 화살표 판 (글자는 화면이 얹는다)
-function signpost(cv: Canvas, x0: number, y0: number, right: boolean) {
-  const cx = x0 + 16;
-  cv.ellipse(cx + 3, y0 + 30, 7, 2, C.shadow, 0.3);
-  cv.rect(cx - 1, y0 + 10, cx + 1, y0 + 30, C.wood[2]);
-  cv.rect(cx - 2, y0 + 10, cx - 2, y0 + 30, C.ink);
-  cv.rect(cx + 2, y0 + 10, cx + 2, y0 + 30, C.ink);
-  const dir = right ? 1 : -1;
-  for (let y = y0 + 6; y <= y0 + 15; y++) {
-    const tip = 4 - Math.abs(y - (y0 + 10.5));
-    for (let x = cx - 11; x <= cx + 11; x++) {
-      const lx = (x - cx) * dir;
-      if (lx > 7 + tip) continue;
-      const edgePx = y === y0 + 6 || y === y0 + 15 || lx === -11 || lx >= 7 + tip - 0.5;
-      cv.set(x, y, edgePx ? C.ink : y < y0 + 9 ? C.wood[4] : C.wood[3]);
+// ===== 마을 앞마당 =====
+// 일곱 마을이 다 같은 틀(집 둘 + 대문 + 빈 풀밭)로 보이지 않게, 길로 둘러싸인 빈 풀밭에 그 마을에서 하는 일을 하나씩 (2026-12-30).
+// (cx, by) = 가운데와 땅에 닿는 줄. 너비 110점, 높이 50점 안에 그린다. 누르는 곳이 아니라 풍경이다.
+const APPLES = [C.red[0], C.red[1], C.red[2], C.red[3]];
+
+function crate(cv: Canvas, x: number, y: number, w: number, fill: RGB[]) {
+  // 앞이 보이는 나무 상자, 위에 담긴 것이 봉긋하게
+  for (let k = 0; k < Math.floor((w - 4) / 6); k++) cv.ball(x + 5 + k * 6, y - 13 - (k % 2), 3.6, 3.4, fill);
+  cv.rect(x, y - 12, x + w, y, C.ink);
+  for (const ty of [y - 11, y - 7, y - 3]) {
+    cv.rect(x + 1, ty, x + w - 1, ty + 2, C.wood[3]);
+    cv.rect(x + 1, ty, x + w - 1, ty, C.wood[4]);
+    cv.rect(x + 1, ty + 3, x + w - 1, ty + 3, C.wood[1]);
+  }
+  cv.rect(x + 1, y - 11, x + 3, y - 1, C.wood[2]);
+  cv.rect(x + w - 3, y - 11, x + w - 1, y - 1, C.wood[2]);
+}
+
+// 도토리 마을: 통나무 더미, 도토리 상자, 큰 도토리 두 알
+function acornYard(cv: Canvas, cx: number, by: number) {
+  for (const [dx, dy] of [
+    [-48, 0],
+    [-34, 0],
+    [-20, 0],
+    [-41, -12],
+    [-27, -12],
+    [-34, -24],
+  ]) {
+    cv.ball(cx + dx, by - 7 + dy, 7.4, 7.4, [C.wood[1], C.wood[2], C.wood[2], C.wood[3]]);
+    cv.ball(cx + dx, by - 7 + dy, 5, 5, [C.straw[2], C.straw[4], C.straw[4], C.straw[5]], C.wood[1]);
+    cv.ellipse(cx + dx, by - 7 + dy, 2, 2, C.straw[2]);
+  }
+  const nut = [C.wood[1], C.wood[2], C.wood[3], C.wood[4]];
+  crate(cv, cx - 2, by, 28, nut);
+  for (const [x, y] of [
+    [cx + 40, by - 6],
+    [cx + 52, by - 2],
+  ]) {
+    cv.ball(x, y, 5.5, 6.5, nut);
+    cv.ball(x, y - 5, 6.5, 3.2, [C.wood[0], C.wood[1], C.wood[1], C.wood[2]]);
+    cv.rect(x - 1, y - 10, x, y - 8, C.ink);
+  }
+}
+
+// 달빛 숲: 달이 비치는 작은 연못과 등불 둘
+function moonYard(cv: Canvas, cx: number, by: number) {
+  const w = P('#16264A', '#1E3462', '#2A4A80', '#3E669E');
+  cv.ellipse(cx, by - 16, 37, 17, rgb('#20304A'));
+  cv.ball(cx, by - 16, 35, 15.5, [w[0], w[1], w[1], w[2]], rgb('#101A34'));
+  cv.ellipse(cx - 4, by - 17, 8, 6.5, rgb('#F6EFC4'));
+  cv.ellipse(cx - 1, by - 18, 6, 5, rgb('#FFF9DC'));
+  for (const [x, y, n] of [
+    [cx - 22, by - 12, 9],
+    [cx + 9, by - 11, 13],
+    [cx - 12, by - 6, 12],
+    [cx + 13, by - 22, 9],
+  ])
+    cv.rect(x, y, x + n, y, w[3]);
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2;
+    cv.ball(cx + Math.cos(a) * 37, by - 16 + Math.sin(a) * 17, 3.2, 2.6, P('#3A3E5C', '#525878', '#6E7498', '#9098B8'), rgb('#1A1C30'));
+  }
+  for (const x of [cx - 50, cx + 50]) {
+    cv.ellipse(x + 1, by - 27, 13, 13, rgb('#FFE08A'), 0.16);
+    cv.ellipse(x + 1, by, 11, 4, rgb('#FFE08A'), 0.2);
+    cv.rect(x - 1, by - 24, x + 3, by, C.ink);
+    cv.rect(x, by - 24, x + 2, by - 1, C.wood[2]);
+    cv.rect(x - 4, by - 33, x + 6, by - 22, C.ink);
+    cv.rect(x - 3, by - 31, x + 5, by - 23, rgb('#FFD670'));
+    cv.rect(x - 1, by - 30, x + 2, by - 26, rgb('#FFF8D8'));
+    cv.rect(x - 5, by - 34, x + 7, by - 33, C.ink);
+    cv.rect(x - 2, by - 36, x + 4, by - 35, C.ink);
+  }
+}
+
+// 수정 동굴: 수정을 실은 광차와 철길, 큰 수정 무리
+function mineYard(cv: Canvas, cx: number, by: number) {
+  for (let x = cx - 52; x <= cx + 14; x += 9) cv.rect(x, by - 4, x + 4, by, C.wood[1]);
+  cv.rect(cx - 54, by - 4, cx + 20, by - 3, C.stone[3]);
+  cv.rect(cx - 54, by - 1, cx + 20, by, C.stone[2]);
+  crystal(cv, cx - 28, by - 21, 1.1);
+  crystal(cv, cx - 13, by - 21, 1.3);
+  shape(cv, cx - 40, by - 24, cx - 2, by - 7, (x, y) => y >= by - 24 && y <= by - 7 && Math.abs(x + 0.5 - (cx - 21)) <= 18 - (y - by + 24) * 0.25, (x, y) => (y < by - 21 ? C.stone[3] : (x - cx) % 12 === 0 ? C.stone[0] : x < cx - 26 ? C.stone[2] : C.stone[1]));
+  for (const x of [cx - 30, cx - 12]) cv.ball(x, by - 5, 4.5, 4.5, [C.stone[0], C.stone[1], C.stone[2], C.stone[3]]);
+  crystal(cv, cx + 34, by, 2.2);
+  crystal(cv, cx + 48, by + 2, 1.4);
+  cv.ball(cx + 24, by - 2, 5, 4, C.stone.slice(1, 5));
+}
+
+// 햇살 들판: 줄 맞춰 심은 키 큰 해바라기 밭
+function sunflowerYard(cv: Canvas, cx: number, by: number) {
+  for (let row = 0; row < 2; row++) {
+    const y = by - 20 + row * 20;
+    for (let dy = -4; dy <= 2; dy++) for (let x = cx - 52; x <= cx + 52; x++) if (dy > -4 || x % 3) cv.set(x, y + dy, dy < -2 ? C.straw[3] : dy < 1 ? C.straw[2] : C.straw[1]);
+    for (let k = 0; k < 7; k++) {
+      const x = cx - 45 + k * 15;
+      const top = y - 19 - ((k + row) % 2) * 2;
+      cv.rect(x, top, x + 1, y - 1, rgb('#3E6A22'));
+      for (const [lx, ly] of [
+        [-4, -7],
+        [3, -10],
+      ])
+        cv.ball(x + 1 + lx, y + ly, 3.6, 2, P('#3E6A22', '#52842C', '#689E38'), null);
+      cv.ball(x + 1, top, 6, 6, P('#D89A1E', '#F2C23B', '#F2C23B', '#FFE88A'), rgb('#9A6A14'));
+      cv.ball(x + 1, top, 3, 3, P('#4E3218', '#6E4A26', '#6E4A26', '#94683A'), null);
     }
   }
+}
+
+// 바람 언덕: 바람에 부푼 빨래와 바람개비
+function laundryYard(cv: Canvas, cx: number, by: number) {
+  for (const x of [cx - 50, cx + 26]) {
+    cv.rect(x - 1, by - 40, x + 3, by, C.ink);
+    cv.rect(x, by - 40, x + 2, by - 1, C.wood[3]);
+    cv.rect(x - 5, by - 38, x + 7, by - 36, C.wood[1]);
+  }
+  const lineY = (x: number) => by - 36 + Math.round(4 * (1 - ((x - cx + 11) / 37) ** 2));
+  for (let x = cx - 47; x <= cx + 26; x++) cv.set(x, lineY(x), C.cream);
+  const cloth: [number, number, number, RGB[]][] = [
+    [cx - 43, 20, 23, P('#B8C8D8', '#EEF4F8', '#FFFFFF')],
+    [cx - 19, 15, 17, P('#B05878', '#E98AB0', '#F8B8D0')],
+    [cx, 20, 21, P('#4E7AA0', '#8CB8D8', '#C4DEF0')],
+  ];
+  for (const [x0, w, h, c] of cloth)
+    for (let x = x0; x <= x0 + w; x++) {
+      const bow = Math.round(Math.sin(((x - x0) / w) * Math.PI) * 3);
+      const y0 = lineY(x) + 1;
+      for (let y = y0; y <= y0 + h + bow; y++) {
+        const edge = x === x0 || x === x0 + w || y === y0 + h + bow;
+        const fold = (x - x0 + Math.floor((y - y0) / 5)) % 8;
+        cv.set(x, y, edge ? C.ink : fold < 2 ? c[0] : fold < 5 ? c[1] : c[2]);
+      }
+    }
+  for (const [x, top, c] of [
+    [cx + 42, by - 27, C.red],
+    [cx + 53, by - 19, P('#8A6A10', '#C08A20', '#F2C23B', '#FFE88A')],
+  ] as [number, number, RGB[]][]) {
+    cv.rect(x, top, x + 1, by, C.wood[1]);
+    for (const [dx, dy, k] of [
+      [-3, -3, 3],
+      [3, -3, 2],
+      [3, 3, 1],
+      [-3, 3, 2],
+    ])
+      cv.ball(x + 1 + dx, top + dy, 3.4, 3.4, [c[k], c[k], c[k], c[3]], C.ink);
+    cv.rect(x, top - 1, x + 1, top, C.gold);
+  }
+}
+
+// 무지개 호수: 매어 둔 나룻배와 부들이 자라는 물가
+function boatYard(cv: Canvas, cx: number, by: number) {
+  const water = P('#2E6AA8', '#3E86C4', '#5AA2DA', '#86C2EC');
+  const inPool = (x: number, y: number) => ((x + 0.5 - cx) / (52 + (smooth(x, y, 12, 71) - 0.5) * 8)) ** 2 + ((y + 0.5 - (by - 18)) / (19 + (smooth(x, y, 10, 72) - 0.5) * 5)) ** 2 <= 1;
+  shape(cv, cx - 58, by - 42, cx + 58, by + 6, inPool, (x, y) => (inPool(x, y - 4) ? (y % 7 === 0 && smooth(x, y, 9, 73) > 0.55 ? water[3] : y > by - 12 ? water[2] : water[1]) : water[0]), rgb('#C6B48A'));
+  // 배: 위에서 비스듬히 본 나무 배
+  const bx = cx - 8;
+  const y0 = by - 17;
+  for (let x = bx - 20; x <= bx + 24; x++) darken(cv, x, y0 + 8, 0.35);
+  const hull = (x: number, y: number) => ((x + 0.5 - bx) / 23) ** 2 + ((y + 0.5 - y0) / 8) ** 2 <= 1;
+  shape(cv, bx - 24, y0 - 9, bx + 24, y0 + 9, hull, (_x, y) => (y > y0 + 3 ? C.wood[2] : C.wood[4]));
+  shape(cv, bx - 19, y0 - 7, bx + 19, y0 + 4, (x, y) => ((x + 0.5 - bx) / 18) ** 2 + ((y + 0.5 - (y0 - 1.5)) / 5) ** 2 <= 1, () => C.wood[1]);
+  for (const x of [bx - 8, bx + 5]) cv.rect(x, y0 - 5, x + 3, y0 + 2, C.wood[3]);
+  for (let k = 0; k < 20; k++) cv.rect(bx + 4 + k, y0 + 2 - k, bx + 5 + k, y0 + 2 - k, C.straw[4]);
+  // 연잎과 부들
+  for (const [x, y] of [
+    [cx + 30, by - 11],
+    [cx + 39, by - 21],
+    [cx - 38, by - 25],
+  ]) {
+    cv.ball(x, y, 5.4, 3.4, P('#2E6A2A', '#3E8A38', '#58A64C', '#7CC064'));
+    cv.ball(x + 1, y - 2, 2, 1.8, P('#E070A4', '#F59AC2', '#FFD0E4'), null);
+  }
+  for (const [x, h] of [
+    [cx - 50, 19],
+    [cx - 46, 24],
+    [cx - 42, 17],
+    [cx + 47, 22],
+    [cx + 51, 17],
+  ]) {
+    cv.rect(x, by - 8 - h, x, by - 6, rgb('#2A7054'));
+    cv.rect(x + 2, by - 4 - h, x + 2, by - 6, rgb('#4CA07A'));
+    cv.rect(x - 1, by - 13 - h, x + 1, by - 7 - h, C.wood[1]);
+    cv.set(x - 1, by - 12 - h, C.wood[3]);
+  }
+}
+
+// 사과 과수원: 사과 상자 셋과 손수레
+function appleYard(cv: Canvas, cx: number, by: number) {
+  crate(cv, cx - 52, by, 28, APPLES);
+  crate(cv, cx - 22, by, 28, APPLES);
+  crate(cv, cx - 37, by - 13, 28, APPLES);
+  // 손수레
+  for (let k = 0; k < 5; k++) cv.ball(cx + 22 + k * 6, by - 22 - (k % 2) * 2, 3.8, 3.6, k % 2 ? P('#5A7A1E', '#84A838', '#A8CC54', '#D4EC90') : APPLES);
+  shape(cv, cx + 14, by - 21, cx + 52, by - 7, (x, y) => y >= by - 20 && y <= by - 8 && x >= cx + 16 + (y - by + 20) * 0.4 && x <= cx + 50 - (y - by + 20) * 0.4, (_x, y) => (y < by - 17 ? C.wood[4] : (y - by) % 4 === 0 ? C.wood[1] : C.wood[2]));
+  for (let k = 0; k < 9; k++) cv.rect(cx + 7 + k, by - 25 + Math.round(k * 0.7), cx + 8 + k, by - 24 + Math.round(k * 0.7), C.wood[1]);
+  cv.ball(cx + 37, by - 5, 6, 6, [C.wood[1], C.wood[2], C.wood[2], C.wood[3]]);
+  cv.ball(cx + 37, by - 5, 2, 2, [C.wood[0], C.stone[2], C.stone[2], C.stone[3]], null);
+  cv.rect(cx + 20, by - 8, cx + 21, by, C.ink);
+}
+
+const YARDS = [acornYard, moonYard, mineYard, sunflowerYard, laundryYard, boatYard, appleYard];
+// 마당 가운데 (점): 샛길과 아래 가로길 사이의 빈 풀밭. 첫 마을은 아래 가로길이 없어 조금 더 가운데로
+const yardCenter = (map: WorldMap, i: number): Pt => [i === 0 ? 4.5 * TILE : 6 * TILE, (map.bandTop(i) + 8) * TILE - 8];
+
+// 길 끝(사과 과수원 위)의 큰 사과나무: 길이 그냥 끊기지 않고 나무 밑에서 끝난다
+function grandTree(cv: Canvas, cx: number, by: number, pal: Biome) {
+  for (let y = by - 34; y <= by; y++) {
+    const w = 6 + (y > by - 6 ? y - by + 6 : 0);
+    for (let x = cx - w; x <= cx + w; x++) {
+      const edge = Math.abs(x - cx) === w || y === by;
+      cv.set(x, y, edge ? C.ink : rnd(x, y >> 2, 9) > 0.75 ? C.wood[1] : C.wood[x < cx - 2 ? 3 : x > cx + 2 ? 1 : 2]);
+    }
+  }
+  canopy(cv, clumpsAround(cx, by - 52, 40, 7), pal.leaf, 7);
+  for (let k = 0; k < 17; k++) {
+    const a = k * 2.4;
+    const d = 6 + (k / 17) * 25;
+    cv.ball(cx + Math.cos(a) * d, by - 52 + Math.sin(a) * d * 0.85, 3.6, 3.6, APPLES);
+  }
+}
+
+// 이정표: 나무 말뚝과 '위로' 화살표 판 (계단 바로 아래 길가. 글자는 화면이 얹는다)
+function signpost(cv: Canvas, x0: number, y0: number) {
+  const cx = x0 + 16;
+  cv.rect(cx - 2, y0 + 10, cx + 2, y0 + 30, C.ink);
+  cv.rect(cx - 1, y0 + 10, cx + 1, y0 + 29, C.wood[2]);
+  cv.rect(cx - 9, y0 + 4, cx + 9, y0 + 18, C.ink);
+  cv.rect(cx - 8, y0 + 5, cx + 8, y0 + 17, C.wood[3]);
+  cv.rect(cx - 8, y0 + 5, cx + 8, y0 + 6, C.wood[4]);
+  for (let k = 0; k < 5; k++) cv.rect(cx - k, y0 + 7 + k, cx + k, y0 + 7 + k, C.cream);
+  cv.rect(cx - 1, y0 + 11, cx + 1, y0 + 15, C.cream);
 }
 
 // 대문 옆 낮은 울타리
@@ -1344,9 +1690,34 @@ function villageFence(cv: Canvas, map: WorldMap, p: Extract<WorldPlace, { kind: 
     if (Math.abs(c - p.gate.c) <= 1 || map.road[r][c]) continue;
     fence(cv, c * TILE, r * TILE);
   }
+  // 대문 기둥까지 이어지는 짧은 울타리 (대문만 풀밭에 떠 있지 않게)
+  const gx = p.gate.c * TILE - 16;
+  fence(cv, gx - 16, r * TILE, 22);
+  fence(cv, gx + 58, r * TILE, 22);
 }
 
 let cache: { data: Uint8ClampedArray; dirt: (x: number, y: number) => boolean } | null = null;
+
+// 그림에서 흙길인 점인지 (길이 문 앞에서 끊기지 않는지 테스트로 지킨다)
+export function isRoadDrawn(x: number, y: number): boolean {
+  if (!cache) paintWorld();
+  return cache!.dirt(x, y);
+}
+// 길이 닿아야 하는 문 앞 자리들 (점): 마을마다 큰 건물과 작은 집, 천막, 루루네 집, 간식가게
+export function doorsteps(): { id: string; x: number; y: number }[] {
+  return worldMap().places.flatMap((p) => {
+    if (p.kind === 'village') {
+      const { landmark, cottage } = yardOf(p);
+      return [
+        { id: `${p.id} 큰 건물`, x: landmark[0], y: landmark[1] },
+        { id: `${p.id} 작은 집`, x: cottage[0], y: cottage[1] + 6 },
+      ];
+    }
+    if (p.kind === 'shop') return [{ id: p.id, x: p.rect.c * TILE + 32, y: p.rect.r * TILE + 66 }];
+    const x = p.door.c * TILE + 16;
+    return [{ id: p.id, x, y: p.rect.r * TILE + (p.kind === 'festival' ? 96 : 68) }];
+  });
+}
 
 // 큰 지도 전체 (가로 WIDTH × 세로 HEIGHT, RGBA)
 export function paintWorld(): Uint8ClampedArray {
@@ -1366,6 +1737,12 @@ export function paintWorld(): Uint8ClampedArray {
     if (p.kind === 'village') take(p.door.c - 3, p.door.r, 2, 1); // 상대 친구가 서는 자리
   }
   for (const s of map.signs) take(s.tile.c, s.tile.r, 1, 1);
+  REGIONS.forEach((_, i) => {
+    const [mx, my] = yardCenter(map, i);
+    take(Math.floor((mx - 56) / TILE), Math.floor(my / TILE) - 1, 5, 2);
+  });
+  const end = { c: map.roadCol(REGIONS.length - 1), r: map.bandTop(REGIONS.length - 1) + 4 }; // 길 끝 칸
+  take(end.c - 1, end.r - 3, 3, 3);
   const nearRoad = (c: number, r: number) => {
     for (let y = r - 1; y <= r + 1; y++) for (let x = c - 1; x <= c + 1; x++) if (y >= 0 && y < ROWS && x >= 0 && x < COLS && map.road[y][x]) return true;
     return false;
@@ -1377,8 +1754,11 @@ export function paintWorld(): Uint8ClampedArray {
   for (let r = 0; r < ROWS; r++)
     for (let c = 0; c < COLS; c++) {
       if (map.road[r][c] || taken[r][c]) continue;
-      const pal = BIOMES[biomeIndexAt(map, c * TILE + 16, r * TILE + 16)];
       const h = hash(c, r, 200);
+      // 마을 경계 두 줄 안에서는 이웃 마을 나무도 섞여 자란다 (숲이 줄 하나로 갈리지 않게)
+      const mine = biomeIndexAt(map, c * TILE + 16, r * TILE + 16);
+      const near = hash(c, r, 201) % 10 < 4 ? biomeIndexAt(map, c * TILE + 16, (r + (hash(c, r, 202) % 2 ? 2 : -2)) * TILE + 16) : mine;
+      const pal = BIOMES[near];
       const edge = c === 0 || c === COLS - 1 || r < 2;
       const x0 = c * TILE;
       const y0 = r * TILE;
@@ -1437,10 +1817,21 @@ export function paintWorld(): Uint8ClampedArray {
       items.push({ y: y0 + TILE * 2, draw: () => cottage(cv, hx, y0, P('#2E5A26', '#3E7A38', '#58A04C', '#7CC064'), false) });
     }
   }
+  REGIONS.forEach((_, i) => {
+    const [mx, my] = yardCenter(map, i);
+    // 납작한 물가(달빛 연못, 나루)는 그림자가 없다
+    if (i !== 1 && i !== 5) sb.oval(mx + 4, my + 1, 56, 6, 0.7);
+    items.push({ y: my, draw: () => YARDS[i](cv, mx, my) });
+  });
+  {
+    const tx = end.c * TILE + 16;
+    const ty = end.r * TILE + 2;
+    sb.oval(tx + 14, ty, 44, 11, 0.9);
+    items.push({ y: ty, draw: () => grandTree(cv, tx, ty, BIOMES[REGIONS.length - 1]) });
+  }
   map.signs.forEach((s) => {
-    const right = map.roadCol(REGIONS.findIndex((r) => r.id === s.to)) > s.tile.c;
     sb.cast(s.tile.c * TILE + 14, s.tile.c * TILE + 18, s.tile.r * TILE + 30, 22, 0.8);
-    items.push({ y: s.tile.r * TILE + 30, draw: () => signpost(cv, s.tile.c * TILE, s.tile.r * TILE, right) });
+    items.push({ y: s.tile.r * TILE + 30, draw: () => signpost(cv, s.tile.c * TILE, s.tile.r * TILE) });
   });
   // 그림자를 땅에 먼저 칠하고, 물건은 제 그림자 없이 그린다
   sb.apply(cv);

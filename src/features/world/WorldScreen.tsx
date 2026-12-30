@@ -39,6 +39,12 @@ interface Props {
   basketGoal?: boolean;
 }
 
+// 마을 이름표는 벼랑 위에 걸친다: 집 지붕과 도토리 꼭지를 덮지 않게 마을 맨 윗줄보다 이만큼(점) 위
+const PLATE_UP = 8;
+// 작은 집 벽 끝 (점, 지도 왼쪽 끝부터): 이정표 글자는 여기서 멈춘다. 오른쪽 마을은 거울처럼 놓였지만 집이 SIGN_ODD 만큼 왼쪽
+const SIGN_EDGE = 178;
+const SIGN_ODD = 30;
+
 // 한 칸 걷는 시간 (ms). 먼 길은 조금 빨리 걸어서 어디든 2초 안팎이면 닿는다
 const stepMs = (len: number) => Math.min(130, Math.max(45, Math.round(1800 / Math.max(1, len))));
 
@@ -132,7 +138,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
       let top = Math.max(0, (r + 0.5) * TILE * scale - el.clientHeight * 0.55);
       // 마을 문 앞에 멈추면 집 위 이름표까지 보이게 조금 위로 (낮은 화면에서 이름표가 지도 창 밖으로 밀리지 않게). 루루 발은 늘 보이게
       const at = route.current.length ? undefined : placeAt(map, tileRef.current);
-      if (at?.kind === 'village') top = Math.min(top, Math.max(at.rect.r * TILE * scale, (r + 1) * TILE * scale + 4 - el.clientHeight, 0));
+      if (at?.kind === 'village') top = Math.min(top, Math.max((at.rect.r * TILE - PLATE_UP) * scale - 4, (r + 1) * TILE * scale + 4 - el.clientHeight, 0));
       if (typeof el.scrollTo === 'function') el.scrollTo({ top, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
       else el.scrollTop = top;
     },
@@ -357,16 +363,25 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
               <img src={barrier} alt="" aria-hidden="true" draggable={false} className="pointer-events-none absolute block max-w-none" style={{ left: px(fence.c * TILE + TILE / 2 - BARRIER_W / 2), top: px((fence.r + 1) * TILE - BARRIER_H), width: px(BARRIER_W), height: px(BARRIER_H), zIndex: 3, ...pixelStyle(scale) }} />
             )}
 
-            {/* 이정표 글자 */}
-            {map.signs.map((s) => (
-              <span
-                key={s.to}
-                className="pointer-events-none absolute z-[4] -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-[#3b2a1e] bg-[#f6e7c8] px-1.5 text-sm font-bold leading-snug text-[#3b2a1e] shadow"
-                style={{ left: px(s.tile.c * TILE + TILE / 2), top: px(s.tile.r * TILE) - 20 }}
-              >
-                {t('road.toward', { region: tKey(getRegion(s.to).nameKey) })}
-              </span>
-            ))}
+            {/* 이정표 글자: 팻말 가운데에. 글자가 넓으면 집 쪽 끝을 지붕 앞에서 멈추고 길 쪽으로만 늘어난다.
+                울타리 너머(아직 못 가는 곳)의 이정표 글자는 안개 위에 떠 보이지 않게 뺀다 */}
+            {map.signs.map((s) => {
+              if (fence && s.tile.r <= fence.r) return null;
+              const mid = px(s.tile.c * TILE + TILE / 2);
+              const houseLeft = s.tile.c > COLS / 2; // 집이 왼쪽, 길이 오른쪽
+              const half = Math.abs(mid - px(houseLeft ? SIGN_EDGE : WIDTH - SIGN_EDGE - SIGN_ODD));
+              return (
+                <span
+                  key={s.to}
+                  className="pointer-events-none absolute z-[4] flex"
+                  style={{ left: mid - half, top: px(s.tile.r * TILE) - 22, width: half * 2, justifyContent: 'safe center', direction: houseLeft ? 'ltr' : 'rtl' }}
+                >
+                  <span data-sign-to={s.to} dir="ltr" className="whitespace-nowrap rounded-md border-2 border-[#3b2a1e] bg-[#f6e7c8] px-1.5 text-sm font-bold leading-snug text-[#3b2a1e] shadow">
+                    {t('road.toward', { region: tKey(getRegion(s.to).nameKey) })}
+                  </span>
+                </span>
+              );
+            })}
 
             {/* 장소 버튼: 마을·가게·천막·집 */}
             {places.map((p) => {
@@ -410,7 +425,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
                   key={`plate-${p.id}`}
                   aria-hidden="true"
                   className="pointer-events-none absolute z-[4] flex justify-center"
-                  style={{ left: mid - half, top: px(p.rect.r * TILE) + 4, width: half * 2, justifyContent: 'safe center', direction: right ? 'rtl' : 'ltr' }}
+                  style={{ left: mid - half, top: px(p.rect.r * TILE - PLATE_UP), width: half * 2, justifyContent: 'safe center', direction: right ? 'rtl' : 'ltr' }}
                 >
                   <span
                     data-plate-for={p.region}
