@@ -14,8 +14,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [chromium]
-        shard: [1]
+        include:
+          - { project: chromium, args: "tests/zzEnd.spec.ts --shard=1/3" }
+          - { project: chromium, args: "tests/zzEnd.spec.ts --shard=2/3" }
+          - { project: chromium, args: "tests/zzEnd.spec.ts --shard=3/3" }
+          - { project: iphone, args: "tests/zzEnd.spec.ts -g clock" }
+          - { project: chromium, args: "tests/zzRoom.spec.ts" }
+          - { project: iphone, args: "tests/zzRoom.spec.ts" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,5 +28,5 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: timeout 600 npx playwright install --with-deps chromium webkit
-      - run: npx playwright test --project=${{ matrix.project }} --grep "자리 ko-normal" --retries=0 tests/zzPos.spec.ts
-        env: { VARIANT: "after" }
+      - run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 ${{ matrix.args }}
+        env: { VARIANT: "before" }
