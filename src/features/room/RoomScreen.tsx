@@ -21,6 +21,7 @@ import ChoiceButtons from '../math/components/ChoiceButtons';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSound } from '../../services/audio/SoundProvider';
 import { petsFor } from '../pets/pets';
+import { HEAD_BUTTON } from '../../components/soundSpot';
 import { useI18n } from '../../i18n';
 import TodayButton from '../math/TodayButton';
 import SpeakButton from '../../components/SpeakButton';
@@ -127,9 +128,10 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
   const showPractice = Boolean(onPractice) && practiceReady(game.completedLessons);
   // 셋이면 낮은 화면에서 한 줄에 셋: 그림을 작게 (키 큰 화면은 한 줄에 하나씩)
   const three = [showDaily, showPractice, showBasket || extra].filter(Boolean).length > 2;
+  const big = textSize === 'xlarge'; // 아주 큰 글씨: 글자는 그대로 크게 두고 그림·여백·놓는 모양에서 자리를 아낀다 (index.css 의 .room-xl)
   // 키 큰 화면에서 작은 단추를 놓는 모양. line: 그림·이름·이름 듣기를 옆으로, tile: 이름을 아래 줄에 (단추가 셋이거나, 글씨가 크거나, 낱말이 긴 영어),
-  // column: 아주 큰 글씨로 셋이면 한 줄에 하나씩 (나란히 두면 이름이 안 들어간다)
-  const extrasFit = three && textSize === 'xlarge' ? 'column' : !three && textSize === 'normal' && locale === 'ko' ? 'line' : 'tile';
+  // pairs: 아주 큰 글씨는 앞의 둘을 반씩 나란히, 셋째는 그 아래 한 줄에 (셋을 나란히 두면 이름이 안 들어간다)
+  const extrasFit = big ? 'pairs' : !three && textSize === 'normal' && locale === 'ko' ? 'line' : 'tile';
   const counting = Boolean(quiz && (quiz.solved || quiz.tried.length > 0)); // 한 번 답하면 같이 세어 본다
   // 소리로 읽을 글: 가구·마을 이름이 들어가는 안내는 이름을 뺀 짧은 문장 (녹음된 목소리로 읽기 위해)
   const SAY_TIP: Record<string, string> = { 'room.tips.newRegion': 'say.room.newRegion', 'room.tips.place': 'say.room.place', 'room.tips.canCraft': 'say.room.canCraft', 'room.tips.bonus': 'say.room.bonus' };
@@ -140,14 +142,15 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
       <ScreenHeader
         title={t('room.title')}
         onBack={onBack}
+        snug={big}
         right={
-          <BigButton variant="soft" size="icon" onClick={onSettings} aria-label={t('a11y.openSettings')}>
+          <BigButton variant="soft" size="icon" className={big ? HEAD_BUTTON : ''} onClick={onSettings} aria-label={t('a11y.openSettings')}>
             <Settings size={28} aria-hidden />
           </BigButton>
         }
       />
 
-      <div className="flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:701px)_and_(max-height:799px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row">
+      <div className={`flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:701px)_and_(max-height:799px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row ${big ? 'room-xl' : ''}`}>
         <div className="relative flex flex-1 flex-col [@media(max-height:500px)]:min-h-0">
           {/* 루루가 지금 하면 좋은 것을 알려 준다. 낮은 화면(아이폰 SE, 옆으로 돌린 폰)은 메뉴 다섯 개가 다 보이는 게 먼저라
               방 그림 아래쪽에 겹쳐 띄우고, 누르면 치운다. 읽어 주기를 꺼도 안내를 볼 수 있게 (숨기지 않는다).
@@ -171,6 +174,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
             ) : (
               <GuideBubble
                 compact
+                end
                 daily="room"
                 text={note ? t(note) : tipText}
                 say={[note ? t(note) : tipSay]}
@@ -178,7 +182,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
               />
             )}
           </div>
-          <section className={`relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:899px)]:min-h-[150px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px] ${three && !quiz ? THREE_ROOM : ''}`}>
+          <section data-room-pic="" className={`relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:899px)]:min-h-[150px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px] ${big && !quiz ? BIG_ROOM : three && !quiz ? THREE_ROOM : ''}`}>
             {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
             <ZoomableRoom className="min-h-0 w-full flex-1">
               <div ref={roomRef} className="h-full w-full">
@@ -220,7 +224,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
             </BigButton>
           </div>
         ) : (
-          <div className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:701px)_and_(max-height:799px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:!gap-1.5 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:!p-0.5 [@media(max-height:500px)]:[justify-content:safe_center]">
+          <div data-room-menu="" className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:701px)_and_(max-height:799px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:!gap-1.5 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:!p-0.5 [@media(max-height:500px)]:[justify-content:safe_center]">
             {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
             {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
@@ -301,12 +305,13 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
             {/* 버튼은 모두 64px 이상, 아이콘은 크게 글자는 조금 작게 (1-3, 1-4).
                 갈 곳마다 제 색과 그림: 들어가면 머리말 아래 길 표시 방울과 화면 바탕이 같은 색이다 (src/app/trail.tsx).
                 가장 많이 누르는 '놀이하기'는 첫 줄에 길게, 나머지 네 개는 그 아래 같은 크기로 (2026-12-28 의견) */}
-            <nav className={`grid grid-cols-2 gap-3 ${textSize === 'xlarge' ? '' : `${MENU_IN_FOURS} ${FOUR_LABEL}`}`}>
+            <nav className={`grid grid-cols-2 gap-3 ${big ? '' : `${MENU_IN_FOURS} ${FOUR_LABEL}`}`}>
               <NavButton wide variant="sage" onClick={onPlay} icon={<MapFold size={32} aria-hidden />} label={t('menu.play')} />
-              <NavButton variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} badge={badgeOf(toPlace, 'room.badge.place')} />
-              <NavButton variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} badge={badgeOf(toMake, 'room.badge.make')} />
-              <NavButton variant="sky" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
+              <NavButton big={big} variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} badge={badgeOf(toPlace, 'room.badge.place')} />
+              <NavButton big={big} variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} badge={badgeOf(toMake, 'room.badge.make')} />
+              <NavButton big={big} variant="sky" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
               <NavButton
+                big={big}
                 variant="lavender"
                 onClick={onStickers}
                 icon={<BookHeart size={32} aria-hidden />}
@@ -331,22 +336,27 @@ const WIDE_NAV = 'relative col-span-full !min-h-[64px] !gap-3 !py-2 !text-xl [@m
 const SQUARE_NAV =
   'relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!px-0 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2 [@media(max-height:400px)]:!flex-col [@media(max-height:400px)]:!gap-0.5 [@media(max-height:400px)]:!px-0 [@media(max-height:400px)]:!py-1 [@media(max-height:400px)]:!text-sm [@media(max-height:400px)]:[&>svg]:h-6 [@media(max-height:400px)]:[&>svg]:w-6';
 
+// 아주 큰 글씨의 네 단추: 그림을 글자 왼쪽에 두어 줄을 낮춘다 (그림이 위에 있으면 단추 하나가 100px 를 넘어 아래 줄이 화면 밖으로 밀렸다). 글자 크기는 그대로.
+// 폭 360 미만은 낱말이 긴 영어가 옆으로 안 들어가서 그림을 위에 둔다
+const BIG_NAV = 'relative !min-h-[64px] !gap-1 !px-1 !py-1 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(max-width:359px)]:flex-col';
+
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
 // badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
 // wide: 한 줄을 다 쓰는 단추 (놀이하기). 그림과 글자를 나란히, 글자를 조금 크게
+// 아주 큰 글씨(big)에서는 글자가 단추 폭을 거의 다 써서 수를 위로 조금 올려 글자와 겹치지 않게 한다.
 // 단추 안쪽 귀퉁이에 둔다 (밖으로 삐져나오면 좁은 화면에서 단추 글자가 잘린 것처럼 넘친다)
-function NavButton({ variant, onClick, icon, label, badge, wide = false }: { wide?: boolean; variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
+function NavButton({ variant, onClick, icon, label, badge, wide = false, big = false }: { wide?: boolean; big?: boolean; variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
   return (
     <BigButton
       variant={variant}
-      className={wide ? WIDE_NAV : SQUARE_NAV}
+      className={wide ? WIDE_NAV : big ? BIG_NAV : SQUARE_NAV}
       onClick={onClick}
       aria-label={badge ? `${label}, ${badge.label}` : undefined}
     >
       {icon}
       {label}
       {badge && (
-        <span data-new-badge={badge.n} aria-hidden="true" className="absolute right-1 top-1 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-bark/30 bg-cream px-1.5 text-base font-bold leading-none text-bark shadow-pop-sm">
+        <span data-new-badge={badge.n} aria-hidden="true" className={`absolute flex items-center justify-center rounded-full border-2 border-bark/30 bg-cream font-bold leading-none text-bark shadow-pop-sm ${big ? 'right-0.5 top-[-8px] h-[30px] min-w-[30px] px-1 text-[20px]' : 'right-1 top-1 h-7 min-w-7 px-1.5 text-base'}`}>
           {badge.n}
         </span>
       )}
@@ -364,6 +374,9 @@ const THREE_ABOVE =
 
 // 키 큰 화면에서 작은 단추가 셋이면 단추를 높여(index.css 의 data-many) 이름 듣기가 가운데를 덮지 않게 한다. 그만큼은 방 그림이 조금 내어 준다 (아래 메뉴가 밀리지 않게)
 const THREE_ROOM = '[@media(min-height:740px)_and_(max-height:899px)]:!min-h-[130px] [@media(min-height:900px)_and_(max-width:599px)]:!min-h-[200px]';
+
+// 아주 큰 글씨: 글과 단추가 커진 만큼 세로 폰에서는 방 그림이 조금 내어 준다 (방 안 단추도 .room-xl 에서 56px 로 두어 서로 겹치지 않는다)
+const BIG_ROOM = '[@media(min-height:740px)_and_(max-width:599px)]:!min-h-[130px] [@media(min-height:900px)_and_(max-width:599px)]:!min-h-[150px]';
 
 // 작은 단추 안 이름 듣기: 낮은 화면에서는 자리가 없어 숨김
 const EXTRA_SPEAK = 'bg-cream/90 [@media(max-height:739px)]:hidden';

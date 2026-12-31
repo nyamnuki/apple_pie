@@ -4,13 +4,14 @@ import { LESSONS } from '../src/data/math/lessons';
 
 test.use({ deviceScaleFactor: 2 });
 const V = process.env.VARIANT ?? 'after';
-const SETS = { 둘: ['counting1', 'comparing1'], 셋: ['counting1', 'addition1', 'subtraction1', 'difference1'], 다: LESSONS.map((l) => l.id) };
-const SIZES = [[320, 568], [320, 760], [360, 740], [360, 760], [375, 553], [375, 667], [375, 768], [390, 664], [390, 763], [390, 797], [390, 844], [412, 839], [430, 932], [667, 331], [844, 390], [768, 1024], [1180, 820]] as const;
+const SETS = { 하나: ['counting1'], 둘: ['counting1', 'comparing1'], 셋: ['counting1', 'addition1', 'subtraction1', 'difference1'], 다: LESSONS.map((l) => l.id) };
+const SIZES = [[320, 568], [320, 760], [360, 640], [360, 740], [375, 553], [375, 667], [375, 768], [390, 664], [390, 763], [390, 797], [390, 844], [412, 839], [430, 873], [430, 932], [667, 331], [750, 340], [844, 390], [768, 1024], [1180, 820]] as const;
+const SNAP = ['375x667', '390x797', '390x844', '320x760', '430x932', '667x331', '768x1024'];
 for (const locale of ['ko', 'en'] as const)
   for (const text of ['normal', 'large', 'xlarge'] as const)
     for (const [set, done] of Object.entries(SETS))
       test(`방 ${set} ${locale} ${text}`, async ({ page, context }, info) => {
-        test.setTimeout(150_000);
+        test.setTimeout(200_000);
         await page.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: () => {}, cancel: () => {}, getVoices: () => [{ lang: 'ko-KR' }, { lang: 'en-US' }] } }));
         await seed(context, { save: makeSave({ resources: { acorn: 9, apple: 9 }, completedLessons: done }), locale });
         await context.addInitScript((textSize) => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize })), text);
@@ -21,23 +22,43 @@ for (const locale of ['ko', 'en'] as const)
           await page.waitForTimeout(250);
           const m = await page.evaluate(() => {
             const n = (x: number) => Math.round(x * 10) / 10;
-            const items = [...document.querySelectorAll('[data-room-extras] > div')].map((d) => {
-              const b = d.querySelector('[data-small]')!, h = d.querySelector('button:not([data-small])');
-              const r = b.getBoundingClientRect(), s = h?.getBoundingClientRect();
-              const hit = (fx: number, fy: number) => b.contains(document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy));
-              let free = 0;
-              for (let i = 1; i < 20; i++) for (let j = 1; j < 20; j++) if (hit(i / 20, j / 20)) free++;
-              const l = b.lastElementChild!;
-              return { 이름: (b as HTMLElement).innerText.trim(), 폭: n(r.width), 높이: n(r.height), 가운데: hit(0.5, 0.5), 비율: Math.round((free / 361) * 100), 들: s?.width ? [n(s.left - r.left), n(s.top - r.top), n(s.width)] : null, 잘림: l.scrollWidth > l.clientWidth + 1 || l.scrollHeight > l.clientHeight + 2 };
-            });
-            const nav = [...document.querySelectorAll('nav.grid button')].at(-1)!.getBoundingClientRect();
-            const room = document.querySelector('section')!.getBoundingClientRect();
-            return { items, 메뉴아래: n(nav.bottom - innerHeight), 방: n(room.height) };
+            const box = (e: Element) => e.getBoundingClientRect();
+            const vis = (e: Element) => box(e).width > 0 && box(e).height > 0;
+            const name = (e: Element) => ((e as HTMLElement).innerText?.trim() || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').slice(0, 24);
+            const range = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+            const hits = (a: DOMRect, b: DOMRect) => { const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return w > 1 && h > 1 ? [n(w), n(h)] : null; };
+            const btns = [...document.querySelectorAll('main button')].filter(vis);
+            const over: unknown[] = [];
+            btns.forEach((a, i) => btns.slice(i + 1).forEach((b) => { const h = hits(box(a), box(b)); if (h && !(a.matches('[data-small]') && a.parentElement === b.parentElement)) over.push([name(a), name(b), h]); }));
+            const cut = btns.filter((b) => b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 2 || [...b.querySelectorAll('span')].some((s) => s.scrollWidth > s.clientWidth + 1 && s.clientWidth > 0 && getComputedStyle(s).display !== 'inline')).map((b) => `${name(b)} ${b.scrollWidth}/${b.clientWidth} ${b.scrollHeight}/${b.clientHeight}`);
+            const small = btns.filter((b) => Math.min(box(b).width, box(b).height) < 47.5).map((b) => [name(b), n(box(b).width), n(box(b).height)]);
+            const center = btns.filter((b) => b.matches('[data-small]')).filter((b) => { const r = box(b); const h = b.parentElement!.querySelector('button:not([data-small])'); if (!h || !vis(h)) return false; const s = box(h); const [x, y] = [(r.left + r.right) / 2, (r.top + r.bottom) / 2]; return Math.max(s.left - x, y - s.bottom, s.top - y) < 3; }).map(name);
+            const covered = btns.filter((b) => b.matches('[data-small]')).map((b) => { const h = b.parentElement!.querySelector('button:not([data-small])'); if (!h || !vis(h)) return null; const o = [b.children[0], b.children[1]].map((c, i) => hits(i ? range(c) : box(c), box(h))).filter(Boolean); return o.length ? [name(b), o] : null; }).filter(Boolean);
+            const nav = [...document.querySelectorAll('nav.grid button')];
+            const badge = nav.map((b) => { const d = b.querySelector('[data-new-badge]'); const t = [...b.childNodes].find((c) => c.nodeType === 3)!; const r = document.createRange(); r.selectNodeContents(t); const lines = [...r.getClientRects()]; const o = d && lines.map((l) => hits(l as DOMRect, box(d))).find(Boolean); return o ? [name(b), o] : null; }).filter(Boolean);
+            const h = (s: string) => { const e = document.querySelector(s); return e && vis(e) ? n(box(e).height) : 0; };
+            const sc = document.querySelector('main')!.parentElement!;
+            const menu = nav[0].closest('nav')!.parentElement!;
+            return {
+              밀기: n(sc.scrollHeight - sc.clientHeight), 칸밀기: n(menu.scrollHeight - menu.clientHeight), 메뉴아래: n(box(nav.at(-1)!).bottom - innerHeight), 메뉴위: n(box(nav[0]).top - innerHeight),
+              옆: sc.scrollWidth - sc.clientWidth,
+              높이: { 머리: h('main > div:first-child'), 말: h('[data-room-tip]'), 방: h('main section'), 오늘: h('[data-today]'), 작은: h('[data-room-extras]'), 메뉴: h('nav.grid') },
+              nav: nav.map((b) => `${name(b)} ${n(box(b).width)}x${n(box(b).height)}`), 작은: btns.filter((b) => b.matches('[data-small]')).map((b) => `${name(b)} ${n(box(b).width)}x${n(box(b).height)}`),
+              over, cut, small, center, covered, badge,
+            };
           });
-          console.log(`[방] ${JSON.stringify({ v: V, set, way: `${locale}-${text}`, size: `${width}x${height}`, ...m })}`);
-          if (set === '셋' && ['390x844', '360x740', '390x797'].includes(`${width}x${height}`) && text !== 'xlarge') {
-            const b = await page.screenshot({ type: 'jpeg', quality: 80, scale: 'device' });
-            console.log(`[[SNAP ${V}__room-${info.project.name}__${locale}-${text}__${width}x${height} ${b.toString('base64')}]]`);
+          const size = `${width}x${height}`;
+          console.log(`[방] ${JSON.stringify({ v: V, set, way: `${locale}-${text}`, size, ...m })}`);
+          if (text === 'xlarge' && SNAP.includes(size) && (set === '셋' || (set === '다' && locale === 'en') || set === '둘')) {
+            for (const full of [false, true]) {
+              if (full && !['390x844', '390x797', '320x760'].includes(size)) continue;
+              if (full) await page.setViewportSize({ width, height: height + Math.ceil(Math.max(0, m.밀기)) });
+              if (full && m.밀기 > 0) { await page.setViewportSize({ width, height }); await page.evaluate(() => { const s = document.querySelector('main')!.parentElement!; s.scrollTop = s.scrollHeight; }); }
+              await page.waitForTimeout(150);
+              const b = await page.screenshot({ type: 'jpeg', quality: 80, scale: 'device' });
+              console.log(`[[SNAP ${V}__${set}__${locale}-${text}__${size}${full ? '-end' : ''} ${b.toString('base64')}]]`);
+              await page.evaluate(() => { document.querySelector('main')!.parentElement!.scrollTop = 0; });
+            }
           }
         }
       });
