@@ -14,16 +14,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        side: [after]
-        shard: [1, 2, 3]
+        project: [chromium]
+        shard: [1]
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - run: |
-          if [ "${{ matrix.side }}" = main ]; then git checkout 74bb36a -- src; rm -f src/components/soundSpot.ts; fi
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
-      - run: timeout 600 npx playwright install --with-deps chromium
-      - run: npx playwright test --project=chromium --shard=${{ matrix.shard }}/3 --retries=0 tests/zzFinish.spec.ts
-        env: { VARIANT: "${{ matrix.side }}" }
+      - run: npx tsc --noEmit
+      - run: timeout 600 npx playwright install --with-deps chromium webkit
+      - run: npx playwright test --project=${{ matrix.project }} --grep "자리 ko-normal" --retries=0 tests/zzPos.spec.ts
+        env: { VARIANT: "after" }

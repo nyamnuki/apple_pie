@@ -110,11 +110,13 @@ for (const [locale, text] of WAYS) {
     };
     await page.goto('/');
     await startApp(page);
-    await page.locator('[data-daily]').click();
+    // 내 방의 작은 단추는 왼쪽 위(그림)를 누른다: 큰 글씨에서는 '이름 듣기'가 단추 가운데까지 온다
+    const icon = { position: { x: 12, y: 12 } };
+    await page.locator('[data-daily]').click(icon);
     await expect(page.locator('[data-play-board]')).toBeVisible();
     await check(page, '오늘의 문제');
     await back();
-    await page.locator('[data-practice-open]').click();
+    await page.locator('[data-practice-open]').click(icon);
     await page.locator('[data-practice-kind]').first().click();
     await expect(page.locator('[data-play-board]')).toBeVisible();
     await check(page, '마음껏 풀기');
