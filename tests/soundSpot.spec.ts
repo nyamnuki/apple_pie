@@ -139,8 +139,10 @@ for (const [locale, text] of WAYS) {
       }
       const first = [finish, next, choices, things];
       let done = false;
-      for (const b of first)
-        if (!done && (await b.count())) done = await b.first().click({ timeout: 1000 }).then(() => true, () => false);
+      for (const b of first) {
+        const n = await b.count(); // 이미 센 것도 눌리므로 돌아가며 누른다
+        if (!done && n > 0) done = await b.nth(press % n).click({ timeout: 1000 }).then(() => true, () => false);
+      }
       await page.waitForTimeout(done ? 100 : 400);
     }
     await expect(page.locator('.reward-got')).toBeAttached();
