@@ -23,4 +23,4 @@ jobs:
       - run: npx tsc --noEmit
       - run: timeout 600 npx playwright install --with-deps chromium webkit
       - run: npx playwright test --project=${{ matrix.project }} --retries=0 tests/zzList.spec.ts
-        env: { VARIANT: "before" }
+        env: { VARIANT: "after" }
