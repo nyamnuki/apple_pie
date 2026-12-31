@@ -764,7 +764,11 @@ html[data-text='xlarge'] .end-buttons button svg {
 @media (max-height: 335px) {
   .play-split,
   .lesson-split {
-    row-gap: 5px !important;
+    row-gap: 4px !important;
+  }
+  /* 힌트 단추가 없을 때는 몇 번째인지 적은 줄도 낮춘다 (힌트가 있으면 단추 높이만큼 저절로 늘어난다) */
+  .play-split > :first-child {
+    min-height: 24px !important;
   }
 }
 

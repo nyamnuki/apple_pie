@@ -28,7 +28,7 @@ export const mash = (page: Page, opts: { presses: number; ms: number; leave: str
       const open = () =>
         [...document.querySelectorAll<HTMLButtonElement>('main button:not([disabled])')].filter((b) => {
           const name = b.getAttribute('aria-label') || b.innerText.trim();
-          return b.getClientRects().length > 0 && !leave.includes(name) && !b.closest('header, [data-trail]');
+          return b.getClientRects().length > 0 && !leave.includes(name) && (b.matches('[data-read-aloud]') || !b.closest('header, [data-trail]')); // 소리 단추는 머리말에 있어도 놀이의 단추
         });
       // 화면에 맞지 않는 단추들. 자리를 잡는 중일 수 있어서 조금 뒤에도 그대로인 것만 센다
       const look = () => {
