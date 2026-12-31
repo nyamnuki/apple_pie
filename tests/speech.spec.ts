@@ -358,6 +358,10 @@ for (const locale of ['ko', 'en'] as const)
             expect(it.cut, `${where} 잘린 글 ${it.name}`).toBe(false);
             expect(it.hear.right, `${where} 이름 듣기가 단추 안에 ${it.name}`).toBeLessThanOrEqual(it.button.right + 1);
             for (const part of [it.icon, it.label]) expect(part.right <= it.hear.left + 1 || part.top >= it.hear.bottom - 2, `${where} 이름 듣기가 가림 ${it.name} ${JSON.stringify(it)}`).toBe(true);
+            // 단추 한가운데(아이가 가장 많이 누르는 자리)는 이름 듣기에서 적어도 3px 떨어져 있다
+            const [x, y] = [(it.button.left + it.button.right) / 2, (it.button.top + it.button.bottom) / 2];
+            expect(Math.max(it.hear.left - x, y - it.hear.bottom, it.hear.top - y), `${where} 이름 듣기가 단추 가운데를 덮음 ${it.name} ${JSON.stringify(it)}`).toBeGreaterThanOrEqual(3);
+            expect(it.hear.right - it.hear.left, `${where} 이름 듣기 크기`).toBeGreaterThanOrEqual(47.5);
             if (!column) {
               expect(Math.abs(it.button.top - items[0].button.top), `${where} 한 줄 ${it.name}`).toBeLessThan(2);
               expect(Math.abs(it.button.right - it.button.left - (items[0].button.right - items[0].button.left)), `${where} 같은 너비 ${it.name}`).toBeLessThan(2);
