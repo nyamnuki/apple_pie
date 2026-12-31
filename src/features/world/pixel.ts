@@ -310,17 +310,17 @@ export function bush(cv: Canvas, x0: number, y0: number, pal: Palette, seed: num
   );
 }
 
-export function fence(cv: Canvas, x0: number, y0: number) {
-  cv.rect(x0, y0 + 27, x0 + TILE - 1, y0 + 28, C.shadow, 0.25);
+export function fence(cv: Canvas, x0: number, y0: number, w = TILE) {
+  cv.rect(x0, y0 + 27, x0 + w - 1, y0 + 28, C.shadow, 0.25);
   // 뒤 가로대
   for (const yy of [y0 + 12, y0 + 20]) {
-    cv.rect(x0, yy - 1, x0 + TILE - 1, yy - 1, C.ink);
-    cv.rect(x0, yy, x0 + TILE - 1, yy + 1, C.wood[4]);
-    cv.rect(x0, yy + 2, x0 + TILE - 1, yy + 2, C.wood[2]);
-    cv.rect(x0, yy + 3, x0 + TILE - 1, yy + 3, C.ink);
+    cv.rect(x0, yy - 1, x0 + w - 1, yy - 1, C.ink);
+    cv.rect(x0, yy, x0 + w - 1, yy + 1, C.wood[4]);
+    cv.rect(x0, yy + 2, x0 + w - 1, yy + 2, C.wood[2]);
+    cv.rect(x0, yy + 3, x0 + w - 1, yy + 3, C.ink);
   }
   // 말뚝 (끝이 뾰족)
-  for (let x = x0 + 2; x < x0 + TILE - 2; x += 10) {
+  for (let x = x0 + 2; x < x0 + w - 2; x += 10) {
     cv.rect(x - 1, y0 + 8, x - 1, y0 + 27, C.ink);
     cv.rect(x + 4, y0 + 8, x + 4, y0 + 27, C.ink);
     cv.rect(x, y0 + 8, x + 3, y0 + 27, C.wood[3]);
