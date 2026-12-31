@@ -32,7 +32,7 @@ function parts(facing: 'down' | 'up' | 'side', step: 0 | 1): Part[] {
     const fa = step ? 12 : 10;
     const fb = step ? 17 : 20;
     return [
-      { x: 13, y: 7, rx: 3, ry: 7.5, shades: FUR.slice(0, 3) }, // 뒤 귀
+      { x: 13, y: 8, rx: 3, ry: 7, shades: FUR.slice(0, 3) }, // 뒤 귀
       { x: fa, y: 40 + lift(0), rx: 3.4, ry: 2.4, shades: FUR },
       { x: 7, y: 33, rx: 2.8, ry: 2.6, shades: FUR }, // 꼬리
       { x: 15, y: 33, rx: 8, ry: 8, shades: FUR, line: true },
@@ -40,8 +40,8 @@ function parts(facing: 'down' | 'up' | 'side', step: 0 | 1): Part[] {
       { x: fb, y: 40 + lift(1), rx: 3.4, ry: 2.4, shades: FUR, line: true },
       { x: 19, y: 32, rx: 2.4, ry: 3.4, shades: FUR, line: true }, // 팔
       { x: 15.5, y: 18, rx: 10.5, ry: 9.5, shades: FUR, line: true },
-      { x: 18, y: 6, rx: 3.3, ry: 7.5, shades: FUR, line: true }, // 앞 귀
-      { x: 18.3, y: 7, rx: 1.5, ry: 5.2, shades: PINK },
+      { x: 18, y: 7.5, rx: 3.3, ry: 7.2, shades: FUR, line: true }, // 앞 귀
+      { x: 18.3, y: 8, rx: 1.5, ry: 5, shades: PINK },
     ];
   }
   const back = facing === 'up';
@@ -56,13 +56,21 @@ function parts(facing: 'down' | 'up' | 'side', step: 0 | 1): Part[] {
     { x: 6.5, y: 32, rx: 2.4, ry: 3.4, shades: FUR, line: true },
     { x: 23.5, y: 32, rx: 2.4, ry: 3.4, shades: FUR, line: true },
     { x: 15, y: 18, rx: 11, ry: 9.5, shades: FUR, line: true },
-    { x: 10, y: 6, rx: 3.3, ry: 7.5, shades: FUR, line: true },
-    { x: 20, y: 6, rx: 3.3, ry: 7.5, shades: FUR, line: true },
+    { x: 10, y: 7.5, rx: 3.3, ry: 7.2, shades: FUR, line: true },
+    { x: 20, y: 7.5, rx: 3.3, ry: 7.2, shades: FUR, line: true },
   );
-  if (!back) list.push({ x: 10, y: 7, rx: 1.5, ry: 5.2, shades: PINK }, { x: 20, y: 7, rx: 1.5, ry: 5.2, shades: PINK });
+  if (!back) list.push({ x: 10, y: 8, rx: 1.5, ry: 5, shades: PINK }, { x: 20, y: 8, rx: 1.5, ry: 5, shades: PINK });
   if (back) list.push({ x: 15, y: 38, rx: 2.6, ry: 2.4, shades: FUR, line: true }); // 꼬리
   return list;
 }
+
+// 입 (점 자리): 양 끝이 가운데보다 위
+export const LULU_SMILE: readonly (readonly [number, number])[] = [
+  [13, 22],
+  [14, 23],
+  [15, 23],
+  [16, 22],
+];
 
 const cache = new Map<string, Uint8ClampedArray>();
 
@@ -84,10 +92,8 @@ export function paintLulu(facing: Facing, step: 0 | 1): Uint8ClampedArray {
     }
     cv.rect(7, 23, 8, 23, CHEEK);
     cv.rect(21, 23, 22, 23, CHEEK);
-    cv.set(14, 22, EYE);
-    cv.set(15, 22, EYE);
-    cv.set(13, 23, EYE);
-    cv.set(16, 23, EYE);
+    // 웃는 입: 입꼬리가 위로 (2026-12-30: 거꾸로 그려져 찡그린 얼굴이었다)
+    for (const [x, y] of LULU_SMILE) cv.set(x, y, EYE);
     // 망토 도토리 단추
     cv.rect(14, 30, 15, 31, C.wood[2]);
     cv.rect(14, 29, 15, 29, C.wood[0]);
