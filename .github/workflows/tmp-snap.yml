@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [chromium, iphone]
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,5 +23,5 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: timeout 600 npx playwright install --with-deps chromium webkit
-      - run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3 --retries=0 tests/zzPos.spec.ts
-        env: { VARIANT: "before" }
+      - run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}/5 --retries=0 tests/zzPos.spec.ts tests/soundSpot.spec.ts tests/hintGap.spec.ts
+        env: { VARIANT: "after" }
