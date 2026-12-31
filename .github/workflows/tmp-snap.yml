@@ -1,0 +1,21 @@
+name: tmp-snap
+on:
+  push:
+    branches: [tmp/map-snap]
+permissions:
+  contents: read
+jobs:
+  today:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [iphone, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: timeout 600 npx playwright install --with-deps webkit chromium
+      - run: npx playwright test --project=${{ matrix.p }} --retries=0 tests/resultFit.spec.ts -g "오늘의 문제"
