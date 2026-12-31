@@ -70,7 +70,7 @@ const bubble = (page: Page) =>
   page.evaluate(() => {
     const middle = document.querySelector<HTMLElement>('[data-end-scroll]')!;
     const p = middle.querySelector<HTMLElement>('p[aria-live="polite"]')!;
-    const speaker = p.parentElement!.querySelector('button')?.getBoundingClientRect();
+    const speaker = document.querySelector('[data-read-aloud]')?.getBoundingClientRect();
     const range = document.createRange();
     range.selectNodeContents(p.lastChild!);
     const under = speaker ? [...range.getClientRects()].filter((r) => r.right > speaker.left + 1 && r.left < speaker.right - 1 && r.bottom > speaker.top + 1 && r.top < speaker.bottom - 4).length : 0;

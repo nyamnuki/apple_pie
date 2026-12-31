@@ -163,7 +163,7 @@ export async function faintAlong(page: Page, screen: string, opts: { ms: number;
     const pressed = await page.evaluate(
       ({ pick, leave, within }) => {
         const top = [...document.querySelectorAll('[aria-modal="true"]')].at(-1);
-        const list = [...(top ?? document).querySelectorAll<HTMLButtonElement>(top ? 'button:not([disabled])' : within)].filter((b) => b.getClientRects().length > 0 && !leave.includes(b.getAttribute('aria-label') || b.innerText.trim()) && !b.closest('header, [data-trail]'));
+        const list = [...(top ?? document).querySelectorAll<HTMLButtonElement>(top ? 'button:not([disabled])' : within)].filter((b) => b.getClientRects().length > 0 && !leave.includes(b.getAttribute('aria-label') || b.innerText.trim()) && (b.matches('[data-read-aloud]') || !b.closest('header, [data-trail]')));
         if (!list.length) return false;
         list[Math.floor(pick * list.length)].click();
         return true;
