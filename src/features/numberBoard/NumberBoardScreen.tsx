@@ -49,8 +49,8 @@ export default function NumberBoardScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={HILL} fit>
         <ScreenHeader title={t('numberBoard.title')} onBack={onBack} />
-        <GuideBubble speaker="momo" expression="happy" bounce="cheer" text={`${t('numberBoard.done')}${result.up ? ` ${t('numberBoard.moreNext')}` : ''}`} say={[t('numberBoard.done'), ...(result.up ? [t('numberBoard.moreNext')] : [])]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('numberBoard.done')}${result.up ? ` ${t('numberBoard.moreNext')}` : ''}`} say={[t('numberBoard.done'), ...(result.up ? [t('numberBoard.moreNext')] : [])]} />
           {/* 오늘 찾은 수 다섯 개 */}
           <ul className="my-6 flex flex-wrap justify-center gap-2" data-board-summary="">
             {rounds.map((r) => (

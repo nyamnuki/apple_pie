@@ -42,8 +42,8 @@ export default function TenPairsScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background="bg-gradient-to-b from-apricot/60 via-cream to-wheat" fit>
         <ScreenHeader title={t('tenPairs.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${doneLine}${result.up ? ` ${t('tenPairs.moreNext')}` : ''}`} say={unit > 1 ? [t('math.completeTitle')] : [doneLine, ...(result.up ? [t('tenPairs.moreNext')] : [])]} tapReads={unit > 1} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${doneLine}${result.up ? ` ${t('tenPairs.moreNext')}` : ''}`} say={unit > 1 ? [t('math.completeTitle')] : [doneLine, ...(result.up ? [t('tenPairs.moreNext')] : [])]} tapReads={unit > 1} />
           {/* 오늘 만난 다섯 짝을 한눈에 */}
           <ul className="my-4 grid gap-x-8 gap-y-2 self-center [@media(max-height:500px)]:grid-cols-2" data-ten-summary="">
             {[1, 2, 3, 4, 5].map((b) => (

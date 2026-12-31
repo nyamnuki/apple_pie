@@ -312,6 +312,149 @@ html[data-easy-read]:not([lang='ko']) button {
   font-family: 'Atkinson Hyperlegible', sans-serif;
 }
 
+/* 놀이가 끝난 화면의 아래 단추들: 작은 폰, 옆으로 돌린 폰, 아주 큰 글씨에서 단추가 자리를 다 차지해 받은 것이 안 보이지 않게 낮춘다 (가장 작아도 48px) */
+.end-buttons button {
+  min-width: 0;
+}
+@media (min-height: 501px) and (max-height: 700px) {
+  .end-buttons button {
+    min-height: 56px;
+    padding: 0.25rem 0.75rem;
+    font-size: 1.25rem;
+  }
+}
+@media (min-height: 501px) and (max-height: 600px) {
+  .end-buttons button {
+    min-height: 50px;
+    font-size: 1.125rem;
+  }
+}
+@media (max-height: 500px) {
+  .end-buttons button {
+    min-height: 48px;
+    padding: 0.25rem 0.5rem;
+    font-size: 1.0625rem;
+  }
+}
+html[data-text='xlarge'] .end-buttons button {
+  padding: 0.25rem 0.5rem;
+  font-size: 1.125rem;
+  gap: 0.25rem;
+}
+/* 그림이 글자에 밀려 점처럼 작아지지 않게. 가장 좁은 폰의 아주 큰 글씨에서는 그림을 빼고 글자도 덜 키운다 (보통 글씨보다는 크다) */
+html[data-text='xlarge'] .end-buttons button svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+}
+@media (max-width: 340px) {
+  html[data-text='xlarge'] .end-buttons button {
+    font-size: 1rem;
+  }
+  html[data-text='xlarge'] .end-buttons button svg {
+    display: none;
+  }
+}
+
+/* 첫 놀이 보상: 단추가 여섯이라 폰에서는 공방과 다음 놀이를 나란히 두어, 그만큼 받은 재료가 보이게 한다 (두 줄로 써도 읽히게 글자만 조금 작게) */
+@media (max-width: 799px), (max-height: 500px) {
+  .end-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 799px) and (min-height: 501px) {
+  .end-buttons .end-pair button {
+    min-height: 56px;
+    padding: 0.25rem 0.5rem;
+    font-size: 1.0625rem;
+    gap: 0.375rem;
+  }
+  .end-buttons .end-pair button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+  /* 아주 큰 글씨: 반 칸에 맞게 덜 키운다 (보통 글씨보다는 크다). 그림은 빼서 글자에 자리를 준다 */
+  html[data-text='xlarge'] .end-buttons .end-pair button {
+    padding: 0.25rem;
+    font-size: 0.875rem;
+  }
+  html[data-text='xlarge'] .end-buttons .end-pair button svg {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .end-buttons .end-pair button svg {
+    display: none;
+  }
+}
+
+/* 받은 재료 카드. 처음 해낸 보너스는 재료 옆에 두고, 정말 자리가 없을 때만 다음 줄로 내려간다 (먼저 '처음 해낸 보너스!'를 두 줄로 쓴다).
+   낮은 화면과 첫 놀이 뒤의 폰에서는 여백과 그림을 줄인다. 재료 이름의 글자 크기는 그대로 */
+.reward-got {
+  --got-pad: 0.75rem 1rem;
+  --got-gap: 0.75rem;
+  --got-chip: 0.5rem;
+  --got-icon: 40px;
+  --got-number: 1.5rem;
+  padding: var(--got-pad);
+}
+.reward-got-row {
+  gap: var(--got-gap);
+}
+.reward-bonus {
+  flex: 1 1 min-content;
+  max-width: max-content;
+  padding: var(--got-chip);
+}
+.reward-got [role='img'] {
+  padding-left: var(--got-chip);
+  padding-right: var(--got-chip);
+}
+.reward-got [role='img'] > span:first-child > span:first-child > :first-child {
+  width: var(--got-icon) !important;
+  height: var(--got-icon) !important;
+}
+.reward-got [role='img'] > span:first-child > span:last-child {
+  font-size: var(--got-number);
+  line-height: 1.2;
+}
+@media (max-height: 700px) {
+  .reward-got {
+    --got-pad: 0.5rem;
+    --got-gap: 0.375rem;
+    --got-chip: 0.25rem;
+    --got-icon: 28px;
+    --got-number: 1.25rem;
+  }
+}
+/* 첫 놀이 뒤의 폰: 단추가 가장 많은 화면이라 받은 재료를 맨 위에 (루루의 '모은 것은 내 방에 있어요'가 바로 아래에 이어진다) */
+@media (max-width: 799px), (max-height: 500px) {
+  .reward-first {
+    --got-pad: 0.5rem;
+    --got-gap: 0.375rem;
+    --got-chip: 0.25rem;
+    --got-icon: 28px;
+    --got-number: 1.25rem;
+    order: -1;
+  }
+  /* 아주 큰 글씨: 재료 이름은 그대로 크게 두고 둘레와 숫자만 덜 키운다 */
+  html[data-text='xlarge'] .reward-first {
+    --got-pad: 6px;
+    --got-gap: 6px;
+    --got-chip: 4px;
+    --got-number: 1rem;
+  }
+  html[data-text='xlarge'] .reward-first [role='img'] {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  html[data-text='xlarge'] .reward-first .reward-bonus p {
+    margin-bottom: 2px;
+    font-size: 0.875rem;
+  }
+}
+
 /* 지도에서 지금 할 마을: 가만히 있어도 보이는 테두리, 움직임을 허용하면 살며시 숨 쉰다 */
 .village-now {
   box-shadow:
@@ -501,7 +644,7 @@ html[data-easy-read]:not([lang='ko']) button {
     background-color: #fff4dc;
     box-shadow: inset 0 4px 0 #fffaf0, inset 0 -6px 0 #e3cc9e, 0 6px 0 #3b2a1e;
   }
-  .pixel-btn:active:not(:disabled) {
+  .pixel-btn:is(:active, [data-pressed]):not(:disabled) {
     transform: translateY(5px);
     box-shadow: inset 0 4px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.12), 0 1px 0 #3b2a1e;
   }
@@ -552,14 +695,14 @@ html[data-easy-read]:not([lang='ko']) button {
    내려가거나 작아지는 움직임은 바로 하지 않고 천천히 둔다: 단추가 바로 움직이면 가장자리를 누른 손가락이
    단추 밖에 놓이게 되어 누른 것이 사라진다 (tests/moonlight.spec.ts '친구 바로 옆 틈').
    .tap: 그림 카드처럼 내려가는 그림자가 없는 평평한 단추. 자리와 크기는 그대로 두고 안쪽에 나무색 테두리를 두른다. */
-button:active:not(:disabled) {
+button:is(:active, [data-pressed]):not(:disabled) {
   filter: brightness(0.88);
   transition-duration: 100ms, 0s; /* transform, filter 차례 */
 }
 .tap {
   transition: filter 160ms ease-out, box-shadow 160ms ease-out;
 }
-.tap:active:not(:disabled) {
+.tap:is(:active, [data-pressed]):not(:disabled) {
   box-shadow: inset 0 0 0 3px rgb(var(--color-wood) / 0.7);
   transition-duration: 0s;
 }
@@ -567,10 +710,10 @@ button:active:not(:disabled) {
 .tap-face {
   transition: box-shadow 160ms ease-out;
 }
-.tap-cell:active:not(:disabled) {
+.tap-cell:is(:active, [data-pressed]):not(:disabled) {
   box-shadow: none;
 }
-.tap-cell:active:not(:disabled) > * > .tap-face {
+.tap-cell:is(:active, [data-pressed]):not(:disabled) > * > .tap-face {
   box-shadow: inset 0 0 0 3px rgb(var(--color-wood) / 0.7);
   transition-duration: 0s;
 }

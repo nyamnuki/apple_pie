@@ -2,6 +2,7 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import ScrollPart from '../../components/ScrollPart';
 import BigButton from '../../components/BigButton';
 import ChoiceButtons from '../math/components/ChoiceButtons';
 import PlayBoard from '../math/components/PlayBoard';
@@ -40,10 +41,12 @@ export default function CheckScreen({ onRoom, onMap }: { onRoom: () => void; onM
 
   if (step === 'intro') {
     return (
-      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat">
+      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit>
         <ScreenHeader title={t('check.title')} onBack={onRoom} />
-        <GuideBubble speaker="lulu" expression="thinking" text={`${t('check.ask')} ${t('check.intro')}`} say={[t('check.ask'), t('check.intro')]} />
-        <div className="mt-auto grid gap-2">
+        <ScrollPart>
+          <GuideBubble end speaker="lulu" expression="thinking" text={`${t('check.ask')} ${t('check.intro')}`} say={[t('check.ask'), t('check.intro')]} />
+        </ScrollPart>
+        <div className="end-buttons mt-3 grid shrink-0 gap-2 [@media(max-height:700px)]:mt-2 [@media(max-height:500px)]:grid-cols-2">
           <BigButton size="lg" onClick={() => setStep('ask')}>
             {t('check.yes')}
           </BigButton>
@@ -57,15 +60,18 @@ export default function CheckScreen({ onRoom, onMap }: { onRoom: () => void; onM
 
   if (step === 'result') {
     return (
-      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat">
+      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit>
         <ScreenHeader title={t('check.title')} onBack={onRoom} />
-        <GuideBubble
-          speaker="lulu"
-          expression="happy"
-          text={passed ? t('check.opened') : t('check.stay')}
-          say={[passed ? t('check.opened') : t('check.stay')]}
-        />
-        <div className="mt-auto grid gap-2">
+        <ScrollPart>
+          <GuideBubble
+            end
+            speaker="lulu"
+            expression="happy"
+            text={passed ? t('check.opened') : t('check.stay')}
+            say={[passed ? t('check.opened') : t('check.stay')]}
+          />
+        </ScrollPart>
+        <div className={`end-buttons mt-3 grid shrink-0 gap-2 [@media(max-height:700px)]:mt-2 ${passed ? '[@media(max-height:500px)]:grid-cols-2' : ''}`}>
           {passed && (
             <BigButton size="lg" onClick={onMap}>
               {t('reward.seeMap')}

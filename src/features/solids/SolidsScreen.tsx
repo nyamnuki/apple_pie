@@ -55,8 +55,8 @@ export default function SolidsScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={GRASS} fit>
         <ScreenHeader title={t('solids.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('solids.done')}${result.up ? ` ${t('solids.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('solids.done')}${result.up ? ` ${t('solids.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 찾은 모양 다섯 개 */}
           <ul data-solids-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

@@ -54,8 +54,8 @@ export default function TableScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={VILLAGE} fit>
         <ScreenHeader title={t('table.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('table.done')}${result.up ? ` ${t('table.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('table.done')}${result.up ? ` ${t('table.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 찾은 그림 다섯 개 */}
           <ul data-table-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

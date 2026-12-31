@@ -79,7 +79,7 @@ test('맞히면 녹음한 효과음(ElevenLabs)을 재생한다 (파일은 앱 �
 });
 
 test.describe('배경 음악', () => {
-  // 녹음 루프(loop 가 켜진 버퍼)와, 파일을 받기 전에 대신 나는 코드 음을 센다
+  // 녹음 루프(loop 가 켜진 버퍼)와, 코드로 만든 음(배경 음악에는 쓰지 않는다)을 센다
   test.beforeEach(async ({ context }) => {
     await context.addInitScript(() => {
       const w = window as unknown as { __osc: number; __loops: number; __loopStops: number };
@@ -127,6 +127,7 @@ test.describe('배경 음악', () => {
     const held = await music(page);
     expect(held.loops).toBe(started.loops); // 같은 곡은 다시 시작하지 않고 루프로 이어진다
     expect(held.stops).toBe(0);
+    expect(held.osc).toBe(started.osc); // 코드로 만든 음이 섞이지 않는다
 
     const sw = page.getByRole('switch', { name: 'Music' });
     await expect(sw).toHaveAttribute('aria-checked', 'true');

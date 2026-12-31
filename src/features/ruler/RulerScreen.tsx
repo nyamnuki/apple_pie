@@ -53,8 +53,8 @@ export default function RulerScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={HILL} fit>
         <ScreenHeader title={t('ruler.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('ruler.done')}${result.up ? ` ${t('ruler.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('ruler.done')}${result.up ? ` ${t('ruler.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 알아낸 길이 다섯 개 */}
           <ul data-ruler-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import ScrollPart from '../../components/ScrollPart';
 import BigButton from '../../components/BigButton';
 import AssetIcon from '../../components/AssetIcon';
 import ProblemScreen from '../math/components/ProblemScreen';
@@ -46,11 +47,13 @@ export default function BasketScreen({ onBack, onComplete }: { onBack: () => voi
 
   if (finished) {
     return (
-      <AppShell background="bg-gradient-to-b from-petal/50 via-cream to-wheat">
+      <AppShell background="bg-gradient-to-b from-petal/50 via-cream to-wheat" fit>
         <ScreenHeader title={t('basket.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={t('basket.done')} say={[t('basket.done')]} />
-        <Fruits filled={lessons.length} total={lessons.length} big />
-        <div className="mt-auto grid gap-2">
+        <ScrollPart>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={t('basket.done')} say={[t('basket.done')]} />
+          <Fruits filled={lessons.length} total={lessons.length} big />
+        </ScrollPart>
+        <div className="end-buttons mt-3 grid shrink-0 gap-2 [@media(max-height:700px)]:mt-2">
           <BigButton size="lg" onClick={onBack}>
             {t('math.finish')}
           </BigButton>

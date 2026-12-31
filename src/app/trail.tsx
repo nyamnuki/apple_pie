@@ -193,13 +193,14 @@ export function PathBar({ compact = false, className = '' }: { compact?: boolean
   const trail = useContext(TrailContext);
   const { t } = useI18n();
   if (trail.length < 2) return null;
+  // 아주 큰 글씨에서도 방울은 보통 크기로 (좁은 폰에서 다섯 방울이 화면 옆으로 넘쳤다).
   // 작은 세로 폰(높이 700 이하)에서는 방울을 조금 작게: 아래 버튼이 화면 밖으로 밀리지 않게
-  const big = compact ? 'h-8 w-8' : 'h-10 w-10 [@media(max-height:700px)]:h-7 [@media(max-height:700px)]:w-7';
-  const small = compact ? 'h-6 w-6' : 'h-8 w-8 [@media(max-height:700px)]:h-6 [@media(max-height:700px)]:w-6';
+  const big = compact ? 'h-8 w-8' : 'h-10 w-10 [@media(max-height:700px)]:h-7 [@media(max-height:700px)]:w-7 [html[data-text=xlarge]_&]:h-7 [html[data-text=xlarge]_&]:w-7';
+  const small = compact ? 'h-6 w-6' : 'h-8 w-8 [@media(max-height:700px)]:h-6 [@media(max-height:700px)]:w-6 [html[data-text=xlarge]_&]:h-[1.4rem] [html[data-text=xlarge]_&]:w-[1.4rem]';
   const shrinkIcon = compact ? '' : '[&_svg]:[@media(max-height:700px)]:h-5 [&_svg]:[@media(max-height:700px)]:w-5';
   return (
     <nav aria-label={t('trail.label')} data-trail={trail.map((c) => c.area).join('>')} className={`min-w-0 shrink-0 ${className}`}>
-      <ol className="flex items-center gap-1">
+      <ol className={`flex items-center gap-1 ${compact ? '' : '[html[data-text=xlarge]_&]:gap-0.5'}`}>
         {trail.map((c, i) => {
           const last = i === trail.length - 1;
           const label = t(c.labelKey);

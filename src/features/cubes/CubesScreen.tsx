@@ -54,8 +54,8 @@ export default function CubesScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={FIELD} fit>
         <ScreenHeader title={t('cubes.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('cubes.done')}${result.up ? ` ${t('cubes.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('cubes.done')}${result.up ? ` ${t('cubes.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 센 더미 다섯 개 */}
           <ul data-cubes-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

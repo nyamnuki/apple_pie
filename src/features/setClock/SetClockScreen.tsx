@@ -58,8 +58,8 @@ export default function SetClockScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={LAKE} fit>
         <ScreenHeader title={t('setClock.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('setClock.done')}${result.up ? ` ${t('setClock.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('setClock.done')}${result.up ? ` ${t('setClock.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 맞춘 시계 다섯 개 */}
           <ul data-set-clock-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (

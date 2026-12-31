@@ -54,8 +54,8 @@ export default function CoinsScreen({ onBack }: { onBack: () => void }) {
     return (
       <AppShell background={CAVE} fit>
         <ScreenHeader title={t('coins.title')} onBack={onBack} />
-        <GuideBubble speaker="lulu" expression="happy" bounce="cheer" text={`${t('coins.done')}${result.up ? ` ${t('coins.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
         <BonusEndPicture>
+          <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('coins.done')}${result.up ? ` ${t('coins.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
           {/* 오늘 값을 맞춘 물건 다섯 개 */}
           <ul data-coins-summary="" className="my-4 flex flex-wrap justify-center gap-2">
             {rounds.map((r, i) => (
