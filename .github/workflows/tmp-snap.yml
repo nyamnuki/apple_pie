@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [chromium, iphone]
-        spec: [zzList, villageList]
+        spec: [zzList, villageList, world, layout, today]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -975,3 +975,9 @@ button:is(:active, [data-pressed]):not(:disabled) {
     width: 100%;
   }
 }
+/* 세운 태블릿의 아주 큰 글씨: 두 줄로 나란히 놓으면 이름의 낱말이 중간에서 끊긴다 */
+@media (min-width: 640px) and (max-width: 900px) and (min-height: 501px) {
+  html[data-text='xlarge'] .village-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
