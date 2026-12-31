@@ -339,7 +339,7 @@ for (const locale of ['ko', 'en'] as const)
         await page.addStyleTag({ content: '.safe-pad { padding-bottom: calc(34px + 1rem) !important; }' });
         const small = page.locator('[data-room-extras] [data-small]');
         await expect(small).toHaveCount(done === EXTRA_TWO ? 2 : 3);
-        const column = done === EXTRA_THREE && textSize === 'xlarge';
+        const pairs = done === EXTRA_THREE && textSize === 'xlarge'; // 앞의 둘만 나란히, 셋째는 그 아래 한 줄
         for (const [width, height] of [[360, 760], [375, 768], [390, 797], [393, 793], [430, 873], [768, 1000]] as const) {
           await page.setViewportSize({ width, height });
           const where = `${width}×${height}`;
@@ -362,7 +362,7 @@ for (const locale of ['ko', 'en'] as const)
             const [x, y] = [(it.button.left + it.button.right) / 2, (it.button.top + it.button.bottom) / 2];
             expect(Math.max(it.hear.left - x, y - it.hear.bottom, it.hear.top - y), `${where} 이름 듣기가 단추 가운데를 덮음 ${it.name} ${JSON.stringify(it)}`).toBeGreaterThanOrEqual(3);
             expect(it.hear.right - it.hear.left, `${where} 이름 듣기 크기`).toBeGreaterThanOrEqual(47.5);
-            if (!column) {
+            if (!pairs || it !== items[2]) {
               expect(Math.abs(it.button.top - items[0].button.top), `${where} 한 줄 ${it.name}`).toBeLessThan(2);
               expect(Math.abs(it.button.right - it.button.left - (items[0].button.right - items[0].button.left)), `${where} 같은 너비 ${it.name}`).toBeLessThan(2);
             }
