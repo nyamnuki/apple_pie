@@ -21,6 +21,10 @@ jobs:
           - { project: iphone, args: "tests/zzEnd.spec.ts -g clock" }
           - { project: chromium, args: "tests/zzRoom.spec.ts" }
           - { project: iphone, args: "tests/zzRoom.spec.ts" }
+          - { project: chromium, args: "tests/finishFit.spec.ts" }
+          - { project: iphone, args: "tests/finishFit.spec.ts" }
+          - { project: chromium, args: "tests/speech.spec.ts tests/practice.spec.ts tests/room.spec.ts" }
+          - { project: iphone, args: "tests/speech.spec.ts tests/practice.spec.ts tests/room.spec.ts" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,4 +33,4 @@ jobs:
       - run: npx tsc --noEmit
       - run: timeout 600 npx playwright install --with-deps chromium webkit
       - run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 ${{ matrix.args }}
-        env: { VARIANT: "before" }
+        env: { VARIANT: "after" }

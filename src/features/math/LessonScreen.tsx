@@ -456,7 +456,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
           </section>
 
           {/* 아래 버튼: 단계마다 다르다 */}
-          <div className={`flex flex-col gap-3 [grid-area:controls] [@media(max-height:500px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 ${state.stage === 'observe' || state.stage === 'manipulate' || state.stage === 'discover' ? EQUATION_BESIDE : state.stage === 'verify' ? VERIFY_ROWS : ''}`}>
+          <div className={`flex flex-col gap-3 [grid-area:controls] [@media(max-height:500px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 ${state.stage === 'observe' || state.stage === 'manipulate' || state.stage === 'discover' ? EQUATION_BESIDE : state.stage === 'verify' ? VERIFY_ROWS : celebrate ? `lesson-solved ${equation ? 'lesson-solved-eq' : ''}` : ''}`}>
             {equation && <EquationLine eq={equation} />}
             {state.stage === 'observe' && nextButton(true)}
             {state.stage === 'manipulate' && nextButton(state.manipulated)}

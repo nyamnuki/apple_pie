@@ -178,7 +178,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
               />
             )}
           </div>
-          <section className="relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:899px)]:min-h-[150px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px]">
+          <section className={`relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:899px)]:min-h-[150px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px] ${three && !quiz ? THREE_ROOM : ''}`}>
             {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
             <ZoomableRoom className="min-h-0 w-full flex-1">
               <div ref={roomRef} className="h-full w-full">
@@ -361,6 +361,9 @@ const THREE_BESIDE =
   '[@media(max-height:739px)]:!gap-2 [@media(max-height:739px)]:[&_[data-small]]:justify-center [@media(max-height:739px)]:[&_[data-small]]:!gap-1 [@media(max-height:739px)]:[&_[data-small]]:!px-1 [@media(max-height:739px)]:[&_[data-small]]:!py-0.5 [@media(max-height:739px)]:[&_[data-small]]:text-sm [@media(max-height:739px)]:[&_[data-small]]:leading-tight [@media(max-height:739px)]:[&_[data-small]>:first-child]:-mx-1.5 [@media(max-height:739px)]:[&_[data-small]>:first-child]:-my-1.5 [@media(max-height:739px)]:[&_[data-small]>:first-child]:scale-[0.6] [@media(max-height:739px)_and_(max-width:359px)]:[&_[data-small]]:flex-col [@media(max-height:739px)_and_(max-width:359px)]:[&_[data-small]]:!gap-0 [@media(max-height:739px)_and_(max-width:359px)]:[&_[data-small]]:text-center';
 const THREE_ABOVE =
   '[@media(max-height:739px)]:!gap-2 [@media(max-height:739px)]:[&_[data-small]]:justify-center [@media(max-height:739px)]:[&_[data-small]]:!gap-1 [@media(max-height:739px)]:[&_[data-small]]:!px-1 [@media(max-height:739px)]:[&_[data-small]]:!py-0.5 [@media(max-height:739px)]:[&_[data-small]]:text-sm [@media(max-height:739px)]:[&_[data-small]]:leading-tight [@media(max-height:739px)]:[&_[data-small]>:first-child]:-m-1 [@media(max-height:739px)]:[&_[data-small]>:first-child]:scale-75 [@media(max-height:739px)]:[&_[data-small]]:flex-col [@media(max-height:739px)]:[&_[data-small]]:!gap-0 [@media(max-height:739px)]:[&_[data-small]]:text-center';
+
+// 키 큰 화면에서 작은 단추가 셋이면 단추를 높여(index.css 의 data-many) 이름 듣기가 가운데를 덮지 않게 한다. 그만큼은 방 그림이 조금 내어 준다 (아래 메뉴가 밀리지 않게)
+const THREE_ROOM = '[@media(min-height:740px)_and_(max-height:899px)]:!min-h-[130px] [@media(min-height:900px)_and_(max-width:599px)]:!min-h-[200px]';
 
 // 작은 단추 안 이름 듣기: 낮은 화면에서는 자리가 없어 숨김
 const EXTRA_SPEAK = 'bg-cream/90 [@media(max-height:739px)]:hidden';
