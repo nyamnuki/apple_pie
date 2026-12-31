@@ -124,24 +124,24 @@ for (const [locale, text] of WAYS) {
     await goToRegion(page, new RegExp(`^${w('regions.acornVillage')}`));
     await page.getByRole('button', { name: w(lessonKey('counting1', 'title')) }).first().click();
     await expect(page.locator('[data-play-board]')).toBeVisible();
-    const next = page.getByRole('button', { name: w('math.next'), exact: true });
+    // 보상 화면이 나올 때까지 누를 수 있는 것을 누르고, 안내 글이 바뀔 때마다 두 단추를 본다
+    const next = page.getByRole('button', { name: w('math.next'), exact: true, disabled: false });
+    const finish = page.getByRole('button', { name: w('math.finish'), exact: true, disabled: false });
     const choices = page.getByRole('group', { name: w('math.a11y.choicesLabel') }).locator('button:not([disabled])');
-    const finish = page.getByRole('button', { name: w('math.finish'), exact: true });
-    // 보상 화면이 나올 때까지: 단계가 바뀔 때마다 본다
-    for (let step = 0; step < 14 && !(await page.locator('.reward-got').count()); step++) {
-      await check(page, `수업 ${step}`, [[320, 640], [390, 844], [667, 331]]);
-      await small();
-      if (await finish.count()) await finish.click();
-      else if (await choices.count()) await choices.first().click();
-      else {
-        for (let k = 0; k < 60 && !(await next.isEnabled()); k++) {
-          const thing = page.locator('main [data-play-board] button:not([disabled])');
-          if (await thing.count()) await thing.nth(k % (await thing.count())).click();
-          else await page.waitForTimeout(400);
-        }
-        await next.click();
+    const things = page.locator('main [data-play-board] button:not([disabled])');
+    let said = '';
+    for (let press = 0; press < 150 && !(await page.locator('.reward-got').count()); press++) {
+      const text = (await page.locator('main [aria-live="polite"]').first().textContent()) ?? '';
+      if (text !== said) {
+        said = text;
+        await check(page, `수업: ${text}`, [[320, 640], [390, 844], [667, 331]]);
+        await small();
       }
-      await page.waitForTimeout(300);
+      const first = [finish, next, choices, things];
+      let done = false;
+      for (const b of first)
+        if (!done && (await b.count())) done = await b.first().click({ timeout: 1000 }).then(() => true, () => false);
+      await page.waitForTimeout(done ? 100 : 400);
     }
     await expect(page.locator('.reward-got')).toBeAttached();
     await check(page, '보상 화면');
