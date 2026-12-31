@@ -8,13 +8,13 @@ import { useStill } from '../../../components/useStill';
 interface Props {
   onHint: () => void;
   slim?: boolean; // 줄 높이를 늘리지 않게 위아래 빈틈에 걸친다 (화면을 꽉 채우는 보너스 놀이)
-  aside?: boolean; // 옆으로 돌린 폰에서 머리말의 소리 단추 바로 아래를 비켜 선다 (slim 이면 늘 그렇다)
+  aside?: boolean; // 말풍선의 스피커 바로 위를 비켜 선다 (slim 이면 늘 그렇다)
   wide?: boolean; // 좁은 화면에서도 '힌트' 글자를 보인다 (자리가 넉넉한 줄)
 }
 
-// 옆으로 돌린 폰에서는 힌트 줄이 머리말의 소리 단추(오른쪽 끝, 너비 56 + 여백 16) 바로 아래에 붙는다: 왼쪽으로 비켜 선다.
-// 세로 화면에서는 소리 단추와의 사이에 길 표시 줄이 있어 오른쪽 끝에 그대로 둔다 (tests/hintGap.spec.ts)
-const ASIDE = '[@media(max-height:500px)]:mr-[4.5rem]';
+// 스피커(말풍선 오른쪽 끝, 너비 48 + 여백 8)의 위에서 왼쪽으로 비켜 서는 만큼. 낮은 화면과 아주 큰 글씨에서는 줄 사이가 좁아
+// 힌트가 스피커에 붙거나 겹쳤다 (2px, 아주 큰 글씨는 -8px). 놀이판 자리를 줄이지 않으려고 위아래가 아니라 옆으로 띄운다 (tests/hintGap.spec.ts)
+const ASIDE = '[@media(max-height:700px)]:mr-[4.5rem] [html[data-text=xlarge]_&]:mr-[4.5rem]';
 
 // 틀리기 전에 아이가 스스로 다음 힌트를 보는 단추 (lessonFlow.ts 'hint').
 // 모르는 문제를 찍어서 맞히는 대신 도움을 청하도록: 누를 때마다 살펴보기 → 직접 해 보기 → 같이 해 보기로 한 단계씩.
@@ -29,7 +29,7 @@ export default function HintButton({ onHint, slim = false, aside = slim, wide = 
     <BigButton
       variant="sun"
       data-hint-button={still ? 'still' : ''}
-      className={`shrink-0 !min-h-[48px] min-w-[48px] !px-3 !py-1 !text-base ${slim ? '-my-2 [@media(min-height:701px)]:-my-1 [@media(min-height:701px)]:!min-h-[56px] [@media(min-height:701px)]:min-w-[56px] [@media(max-height:335px)]:!-mb-[5px] [@media(max-height:335px)]:!-mt-[11px]' : ''} ${aside ? ASIDE : ''} ${still ? 'hint-still' : ''}`}
+      className={`shrink-0 !min-h-[48px] min-w-[48px] !px-3 !py-1 !text-base ${slim ? '-my-2 [@media(min-height:701px)]:-my-1 [@media(min-height:701px)]:!min-h-[56px] [@media(min-height:701px)]:min-w-[56px]' : ''} ${aside ? ASIDE : ''} ${still ? 'hint-still' : ''}`}
       aria-label={t('math.a11y.hint')}
       onClick={onHint}
     >

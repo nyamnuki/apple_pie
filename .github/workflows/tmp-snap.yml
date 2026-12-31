@@ -14,14 +14,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [chromium, iphone]
-        shard: [1]
+        project: [chromium]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
       - run: npx tsc --noEmit
-      - run: timeout 600 npx playwright install --with-deps chromium webkit
-      - run: npx playwright test --project=${{ matrix.project }} --grep "자리 ko-normal|수업 처음부터" --retries=0 tests/zzPos.spec.ts tests/soundSpot.spec.ts
+      - run: timeout 600 npx playwright install --with-deps chromium
+      - run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}/4 --retries=0 tests/zzLessonMash.spec.ts
         env: { VARIANT: "after" }

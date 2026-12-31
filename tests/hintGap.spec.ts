@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { seed, makeSave, startApp } from './helpers';
 import { GAMES, OPEN, openBonus } from './bonusGames';
 
-// 힌트 단추와 소리 단추(머리말 오른쪽 끝)가 붙어 있지 않은지: 아이가 힌트를 누르려다 스피커를 누르지 않게 (2026-12-29)
+// 힌트 단추와 말풍선의 스피커가 붙어 있지 않은지: 아이가 힌트를 누르려다 스피커를 누르지 않게 (2026-12-29)
 
 const LEAST = 15.5;
 // 오늘의 문제는 줄에 놀이 이름이 있어 힌트가 옆으로 비켜 서지 않는다: 위아래로만 떨어져 있다
@@ -32,7 +32,7 @@ const gaps = (page: Page) =>
       const r = el.getBoundingClientRect();
       return Math.round(10 * Math.max(r.left - hint.right, hint.left - r.right, r.top - hint.bottom, hint.top - r.bottom)) / 10;
     };
-    const speaker = document.querySelector('[data-read-aloud]');
+    const speaker = document.querySelector('.storybook-card button');
     const others = [...document.querySelectorAll('main button')].filter((b) => b !== speaker && !b.matches('[data-hint-button]') && b.getBoundingClientRect().width);
     return { speaker: speaker ? far(speaker) : null, other: Math.min(...others.map(far)), size: Math.min(hint.width, hint.height), left: hint.left, right: innerWidth - hint.right };
   });

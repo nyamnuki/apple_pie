@@ -456,7 +456,7 @@ html[data-text='xlarge'] .end-buttons button svg {
 }
 
 /* 첫 놀이 뒤의 루루 말풍선: 말이 가장 길고 단추도 가장 많은 화면이라 가장 작은 폰(320×568, 375×553)에서는 말끝이 잘렸다.
-   친구를 조금 작게 하고 말풍선의 여백을 줄인다 (스피커는 머리말에 있어 글이 끝까지 넓게 흐른다) */
+   친구를 조금 작게 하고, 스피커를 오른쪽 위에 두어 글이 그 아래까지 넓게 흐르게 한다. 단추는 48px 아래로 줄이지 않는다 */
 @media (max-height: 700px) {
   .first-scroll {
     gap: 0.5rem;
@@ -487,6 +487,16 @@ html[data-text='xlarge'] .end-buttons button svg {
     padding: 8px 8px 8px 12px !important;
     line-height: 1.25 !important;
   }
+  .first-bubble p > span {
+    display: block;
+    width: calc(3rem - 2px); /* 스피커 단추(3rem)만큼: 큰 글씨 설정에서는 단추도 같이 커진다 */
+    height: calc(3rem - 8px);
+  }
+  .first-bubble button {
+    top: 2px;
+    right: 2px;
+    bottom: auto;
+  }
 }
 
 /* 조금 큰 글씨: 한 단계 높은 폰까지 같은 모양 */
@@ -500,6 +510,16 @@ html[data-text='xlarge'] .end-buttons button svg {
   html[data-text='large'] .first-bubble p {
     padding: 8px 8px 8px 12px !important;
     line-height: 1.25 !important;
+  }
+  html[data-text='large'] .first-bubble p > span {
+    display: block;
+    width: calc(3rem - 2px);
+    height: calc(3rem - 8px);
+  }
+  html[data-text='large'] .first-bubble button {
+    top: 2px;
+    right: 2px;
+    bottom: auto;
   }
 }
 @media (max-width: 799px) and (min-height: 501px) and (max-height: 600px) {
@@ -522,6 +542,12 @@ html[data-text='xlarge'] .end-buttons button svg {
     padding-top: 7px !important;
     font-size: 0.975rem !important;
     line-height: 1.3 !important;
+  }
+  html[data-text='large'] .first-bubble p > span {
+    height: 2.4em; /* 두 줄보다 조금 낮게: 셋째 줄부터는 스피커 아래로 넓게 (딱 두 줄이면 반올림 때문에 셋째 줄도 좁아진다) */
+  }
+  html[data-text='large'] .first-bubble button {
+    top: 0;
   }
 }
 
@@ -757,14 +783,6 @@ html[data-text='xlarge'] .end-buttons button svg {
       'from field'
       'guide field'
       'controls field';
-  }
-}
-
-/* 옆으로 돌린 아이폰 SE (높이 331): 머리말의 소리 단추와 바로 아래 줄 단추 사이를 8px 띄운 만큼, 줄 사이를 좁혀 답 단추가 화면 밖으로 밀리지 않게 */
-@media (max-height: 335px) {
-  .play-split,
-  .lesson-split {
-    row-gap: 5px !important;
   }
 }
 
