@@ -338,7 +338,7 @@ const SQUARE_NAV =
 
 // 아주 큰 글씨의 네 단추: 그림을 글자 왼쪽에 두어 줄을 낮춘다 (그림이 위에 있으면 단추 하나가 100px 를 넘어 아래 줄이 화면 밖으로 밀렸다). 글자 크기는 그대로.
 // 폭 360 미만은 낱말이 긴 영어가 옆으로 안 들어가서 그림을 위에 둔다
-const BIG_NAV = 'relative !min-h-[64px] !gap-1 !px-1 !py-1 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(max-width:359px)]:flex-col';
+const BIG_NAV = 'relative !min-h-[64px] !gap-1 !px-0.5 !py-1 !text-lg !leading-[1.15] [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(max-width:480px)_and_(max-height:839px)]:!leading-[1.15] [&>svg]:shrink-0 [@media(max-width:359px)]:flex-col';
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
 // badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
