@@ -102,58 +102,63 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
-      {/* 마을 이름 간판 (배움터) */}
-      <div className="mb-3 inline-flex items-center gap-2 rounded-xl border-2 border-[#8C6B52]/60 bg-[#F6E3C4]/95 px-3 py-1.5 shadow-[0_3px_0_#B9855A]" data-hall={region.id}>
-        <HallRoof />
-        <span className="min-w-0">
-          <span className="block text-sm font-semibold leading-tight text-bark">{t('hall.caption')}</span>
-          <span className="block text-lg font-bold leading-tight">
-            <RegionIcon id={region.id} size={26} inline /> {tKey(region.nameKey)}
-          </span>
-          {/* 이 마을에서 해 본 놀이: 놀이 수만큼 동그라미, 해 본 놀이는 칠함 (글을 못 읽어도 얼마나 했는지 보인다) */}
-          <span role="img" aria-label={t('hall.progress', { done: formatNumber(done), total: formatNumber(lessons.length) })} data-hall-progress={`${done}/${lessons.length}`} className="mt-1 flex items-center gap-1">
-            {lessons.map((l) => (
-              <span key={l.id} className={`h-3.5 w-3.5 rounded-full border-2 ${game.completedLessons.includes(l.id) ? 'border-bark/70 bg-wood' : 'border-bark/35 bg-cream'}`} />
-            ))}
-          </span>
-          {/* 이 마을 스티커 몇 장 모았는지, 다음 스티커는 그림자로 (놀이를 끝내면 받는다는 걸 미리 보여 준다) */}
-          <span className="mt-1 flex items-center gap-1.5" data-hall-stickers={`${stickersHave}/${regionStickers.length}`}>
-            {comingSticker && (
-              <span aria-hidden="true" className="relative flex h-7 w-7 shrink-0 items-center justify-center" data-hall-next-sticker={comingSticker.id}>
-                <span className="opacity-30 brightness-0">
-                  <AssetIcon path={comingSticker.art} emoji={stickerEmoji(comingSticker.art)} size={26} />
-                </span>
-                <span className="text-halo absolute text-sm font-bold text-bark">?</span>
-              </span>
-            )}
-            <span aria-hidden="true" className="text-sm font-semibold text-bark">
-              {t('hall.stickers', { have: formatNumber(stickersHave), total: formatNumber(regionStickers.length) })}
+      {/* 간판과 안내: 옆으로 돌린 폰에서는 나란히 두어 놀이 단추가 밀지 않아도 보이게 한다 (index.css .village-top) */}
+      <div className="village-top">
+        {/* 마을 이름 간판 (배움터) */}
+        <div className="village-sign inline-flex items-center gap-2 rounded-xl border-2 border-[#8C6B52]/60 bg-[#F6E3C4]/95 px-3 py-1.5 shadow-[0_3px_0_#B9855A]" data-hall={region.id}>
+          <HallRoof />
+          <span className="min-w-0">
+            <span className="block text-sm font-semibold leading-tight text-bark">{t('hall.caption')}</span>
+            <span className="block text-lg font-bold leading-tight">
+              <RegionIcon id={region.id} size={26} inline /> {tKey(region.nameKey)}
             </span>
-            <span className="sr-only">{t(comingSticker ? 'hall.stickersA11y' : 'hall.stickersAll', { have: formatNumber(stickersHave), total: formatNumber(regionStickers.length) })}</span>
+            <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+              {/* 이 마을에서 해 본 놀이: 놀이 수만큼 동그라미, 해 본 놀이는 칠함 (글을 못 읽어도 얼마나 했는지 보인다) */}
+              <span role="img" aria-label={t('hall.progress', { done: formatNumber(done), total: formatNumber(lessons.length) })} data-hall-progress={`${done}/${lessons.length}`} className="flex items-center gap-1">
+                {lessons.map((l) => (
+                  <span key={l.id} className={`h-3.5 w-3.5 rounded-full border-2 ${game.completedLessons.includes(l.id) ? 'border-bark/70 bg-wood' : 'border-bark/35 bg-cream'}`} />
+                ))}
+              </span>
+              {/* 이 마을 스티커 몇 장 모았는지, 다음 스티커는 그림자로 (놀이를 끝내면 받는다는 걸 미리 보여 준다) */}
+              <span className="flex items-center gap-1.5" data-hall-stickers={`${stickersHave}/${regionStickers.length}`}>
+                {comingSticker && (
+                  <span aria-hidden="true" className="relative flex h-7 w-7 shrink-0 items-center justify-center" data-hall-next-sticker={comingSticker.id}>
+                    <span className="opacity-30 brightness-0">
+                      <AssetIcon path={comingSticker.art} emoji={stickerEmoji(comingSticker.art)} size={26} />
+                    </span>
+                    <span className="text-halo absolute text-sm font-bold text-bark">?</span>
+                  </span>
+                )}
+                <span aria-hidden="true" className="text-sm font-semibold text-bark">
+                  {t('hall.stickers', { have: formatNumber(stickersHave), total: formatNumber(regionStickers.length) })}
+                </span>
+                <span className="sr-only">{t(comingSticker ? 'hall.stickersA11y' : 'hall.stickersAll', { have: formatNumber(stickersHave), total: formatNumber(regionStickers.length) })}</span>
+              </span>
+            </span>
           </span>
-        </span>
-      </div>
-      {/* 그 마을 안내 친구의 소개 (자동 읽기를 켜면 소리로도) */}
-      <div className="mb-4">
-        <GuideBubble compact daily={`village-${region.id}`} speaker={GUIDE_OF[region.id]} expression="happy" text={`${t(`regions.intro.${region.id}`)} ${t('math.chooseLesson')}`} say={[t(`regions.intro.${region.id}`), t('math.chooseLesson')]} />
+        </div>
+        {/* 그 마을 안내 친구의 소개 (자동 읽기를 켜면 소리로도) */}
+        <div className="village-bubble min-w-0">
+          <GuideBubble compact end daily={`village-${region.id}`} speaker={GUIDE_OF[region.id]} expression="happy" text={`${t(`regions.intro.${region.id}`)} ${t('math.chooseLesson')}`} say={[t(`regions.intro.${region.id}`), t('math.chooseLesson')]} />
+        </div>
       </div>
 
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="village-list grid grid-cols-1 gap-4 sm:grid-cols-2">
         {lessons.map((lesson, i) => {
           const icon = MATH_ITEMS[lesson.icon];
           const here = lesson.id === startHere;
           return (
-            <li key={lesson.id} className="flex items-center gap-2" data-start-here={here ? '' : undefined}>
+            <li key={lesson.id} className="flex items-center gap-3" data-start-here={here ? '' : undefined}>
               <button
                 type="button"
                 onClick={() => onPick(lesson.id)}
-                className={`flex min-h-[96px] min-w-0 flex-1 items-center gap-4 rounded-3xl bg-cream py-3 pl-3 pr-4 text-left shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${here ? 'ring-4 ring-[#E0A93B] ring-offset-2 ring-offset-cream' : ''}`}
+                className={`game-card flex min-h-[96px] min-w-0 flex-1 items-center gap-4 rounded-3xl bg-cream px-3 py-3 text-left shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${here ? 'ring-4 ring-[#E0A93B]' : ''}`}
               >
                 {/* 그림을 크게, 글자는 조금 작게 (글을 아직 못 읽는 아이는 그림으로 고른다: 개선 프롬프트 1-3) */}
-                <span data-tile="" className={`flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl ${TILE_TONES[i % TILE_TONES.length]}`}>
+                <span data-tile="" className={`game-art flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl ${TILE_TONES[i % TILE_TONES.length]}`}>
                   <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={54} />
                 </span>
-                <span className="min-w-0 flex-1">
+                <span className="game-words min-w-0 flex-1">
                   {/* 다음에 할 놀이: 글자 띠와 테두리 (색만으로 알리지 않게 글자도) */}
                   {here && (
                     <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-[#F2CF5B] px-2 text-sm font-bold text-bark" data-here-badge="">
@@ -185,21 +190,21 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
                   )}
                 </span>
               </button>
-              {/* 놀이 이름 듣기: 카드와 겹치지 않게 카드 옆에 따로 (겹치면 스피커를 눌러도 카드가 눌릴 수 있다) */}
-              <SpeakButton text={t(lessonKey(lesson.id, 'title'))} className="!h-14 !w-14" />
+              {/* 놀이 이름 듣기: 카드와 겹치지 않게 카드 옆에 따로 (겹치면 스피커를 눌러도 카드가 눌릴 수 있다). 사이는 12px, '여기부터' 테두리가 있어도 8px (tests/villageList.spec.ts) */}
+              <SpeakButton text={t(lessonKey(lesson.id, 'title'))} className="game-speak" />
             </li>
           );
         })}
       </ul>
       {/* 덤 놀이 (반짝 세기, 짝 찾아 10 만들기). 놀이 수·스티커·마을 열림과는 관계없다 */}
       {bonuses.map((bonus) => (
-        <div key={bonus.screen} className="mt-4 flex items-center gap-2" {...{ [bonus.mark]: '' }}>
+        <div key={bonus.screen} className="mt-4 flex items-center gap-3" data-bonus-row="" {...{ [bonus.mark]: '' }}>
           <button
             type="button"
             onClick={() => onBonus(bonus.screen)}
-            className={`flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 py-2 pl-3 pr-4 text-left shadow-pop-sm transition-transform active:translate-y-1 ${bonus.tone}`}
+            className={`game-card flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 px-3 py-2 text-left shadow-pop-sm transition-transform active:translate-y-1 ${bonus.tone}`}
           >
-            <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
+            <span className="game-art relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
               <BonusArt screen={bonus.screen} />
               {/* 아직 끝까지 안 해 본 놀이: 그림 칸 위에 '새로' (스티커 도감과 같은 말). 글 옆에 두면 아주 큰 글씨에서 넘친다 */}
               {!bonus.played && (
@@ -208,7 +213,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
                 </span>
               )}
             </span>
-            <span className="min-w-0 flex-1">
+            <span className="game-words min-w-0 flex-1">
               {again === bonus.screen ? (
                 <span data-bonus-again="" className="mb-0.5 inline-block rounded-full border-2 border-bark/40 bg-cream px-2 text-sm font-bold leading-tight text-bark">
                   {t('quick.playAgain')}
@@ -226,7 +231,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
               )}
             </span>
           </button>
-          <SpeakButton text={t(bonus.title)} className="!h-14 !w-14" />
+          <SpeakButton text={t(bonus.title)} className="game-speak" />
         </div>
       ))}
     </AppShell>
