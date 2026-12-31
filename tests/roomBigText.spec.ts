@@ -6,13 +6,15 @@ import { LESSONS } from '../src/data/math/lessons';
 // (2027-01-01: 390×797 에서 436px, 좁은 폰은 900px 넘게 밀어야 했다. 그림·둥근 단추·틈이 글씨를 따라 1.4배가 되어서)
 const SETS = { 둘: ['counting1', 'comparing1'], 셋: ['counting1', 'addition1', 'subtraction1', 'difference1'], 모두: LESSONS.map((l) => l.id) };
 const SIZES = [[320, 760], [360, 640], [360, 760], [375, 553], [375, 667], [390, 664], [390, 797], [390, 844], [412, 839], [430, 932], [768, 1024]] as const;
+// 밀어도 되는 거리(px): 고치기 전에는 한국어 929, 영어 1421 까지 갔다
+const LIMIT = { ko: (w: number) => (w < 360 ? 300 : 250), en: (w: number) => (w < 360 ? 440 : 400) };
 for (const locale of ['ko', 'en'] as const)
   for (const [set, done] of Object.entries(SETS))
     test(`아주 큰 글씨의 내 방: 아래 메뉴가 가깝고 겹치거나 잘린 것이 없다 (${locale}, 끝낸 놀이 ${set})`, async ({ page, context }) => {
       test.setTimeout(120_000);
       await page.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: () => {}, cancel: () => {}, getVoices: () => [{ lang: 'ko-KR' }, { lang: 'en-US' }] } }));
-      await context.addInitScript(() => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: 'xlarge' })));
       await seed(context, { save: makeSave({ resources: { acorn: 9, apple: 9 }, completedLessons: done }), locale });
+      await context.addInitScript(() => localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: 'xlarge' })));
       await page.goto('/');
       await startApp(page);
       for (const [width, height] of SIZES) {
@@ -56,4 +58,3 @@ for (const locale of ['ko', 'en'] as const)
         }).toPass({ timeout: 5000 });
       }
     });
-const LIMIT = { ko: (w: number) => (w < 360 ? 330 : 240), en: (w: number) => (w < 360 ? 520 : 380) };

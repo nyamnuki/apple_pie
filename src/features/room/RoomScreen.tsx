@@ -337,10 +337,10 @@ const SQUARE_NAV =
   'relative !min-h-[64px] flex-col !gap-1 !px-1 !py-2 !text-lg [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(min-height:501px)_and_(max-height:700px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:700px)]:!px-0 [@media(min-height:501px)_and_(max-height:700px)]:!py-1.5 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:h-7 [@media(min-height:501px)_and_(max-height:700px)]:[&>svg]:w-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:!gap-2 [@media(max-height:400px)]:!flex-col [@media(max-height:400px)]:!gap-0.5 [@media(max-height:400px)]:!px-0 [@media(max-height:400px)]:!py-1 [@media(max-height:400px)]:!text-sm [@media(max-height:400px)]:[&>svg]:h-6 [@media(max-height:400px)]:[&>svg]:w-6';
 
 // 아주 큰 글씨의 네 단추: 그림을 글자 왼쪽에 두어 줄을 낮춘다 (그림이 위에 있으면 단추 하나가 100px 를 넘어 아래 줄이 화면 밖으로 밀렸다). 글자 크기는 그대로.
-// 폭 360 미만은 낱말이 긴 영어가 옆으로 안 들어가서 그림을 위에 둔다
+// 폭 360 미만은 옆으로 안 들어가서 그림을 위에 둔다
 const BIG_NAV = 'relative !min-h-[64px] !gap-1 !px-0.5 !py-1 !text-lg !leading-[1.15] [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(max-width:480px)_and_(max-height:839px)]:!leading-[1.15] [&>svg]:shrink-0 [@media(max-width:480px)]:[&>svg]:!h-[26px] [@media(max-width:480px)]:[&>svg]:!w-[26px] [@media(max-width:359px)]:flex-col';
-// 영어 'Workshop'은 글자가 25px 이면 단추 끝까지 닿는다: 키 큰 폰에서도 22px 로 (낮은 폰은 원래 그렇다)
-const BIG_NAV_EN = '[@media(max-width:480px)]:!text-base [@media(max-width:480px)]:!leading-[1.15]';
+// 영어 'Workshop'은 글자가 25px 이면 단추 끝까지 닿는다: 키 큰 폰에서도 22px 로 (낮은 폰은 원래 그렇다). 폭 375 미만은 그림을 위에
+const BIG_NAV_EN = '[@media(max-width:480px)]:!text-base [@media(max-width:480px)]:!leading-[1.15] [@media(max-width:374px)]:flex-col';
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
 // badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
