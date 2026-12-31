@@ -102,7 +102,7 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
       <div className={`storybook-card relative min-w-0 flex-1 rounded-3xl rounded-tl-none ${summary ? 'min-h-[48px]' : 'min-h-[3.5rem]'}`}>
         <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`${summary ? 'pl-4' : 'pl-5'} font-semibold ${summary ? 'truncate py-2.5 text-xl' : compact ? 'py-3 text-lg leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:700px)]:text-base [@media(min-height:501px)_and_(max-height:700px)]:leading-snug' : 'py-4 text-xl leading-snug [@media(max-height:400px)]:py-2 [@media(max-height:400px)]:text-lg [@media(max-height:400px)]:leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2.5 [@media(min-height:501px)_and_(max-height:700px)]:text-lg [@media(min-height:501px)_and_(max-height:700px)]:leading-snug'} ${inside ? 'pr-16' : !spot ? 'pr-12' : summary ? 'pr-9' : 'pr-4'} ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:!py-2 [@media(min-height:501px)_and_(max-height:700px)]:!pr-3 [@media(min-height:501px)_and_(max-height:600px)]:!text-base [@media(min-height:501px)_and_(max-height:600px)]:!leading-tight' : ''} ${side ? `[@media(max-height:400px)]:!py-2 [@media(max-height:400px)]:!pl-3 [@media(max-height:400px)]:!pr-2 [@media(max-height:400px)]:!leading-tight ${text.length > 60 ? '[@media(max-height:400px)]:!text-[15px]' : '[@media(max-height:400px)]:!text-base'}` : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:!pl-4 [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:!pr-3 [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:!text-lg' : ''}`}>
           {/* 스피커가 말풍선 밖에 있으면 오른쪽 위 풀잎만 비켜 간다 (첫 줄만 조금 짧게) */}
-          {spot && !summary && <span aria-hidden="true" className="float-right block h-5 w-5" />}
+          {spot && !summary && <span aria-hidden="true" className="float-right block h-5 w-7" />}
           {(long || side || wide) && inside && <span aria-hidden="true" className={`float-right hidden h-11 w-11 ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:block' : ''} ${side ? '[@media(max-height:400px)]:block' : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:block' : ''}`} />}
           {text}
         </p>
@@ -110,7 +110,7 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
         {spot?.el &&
           readable &&
           createPortal(
-            <button type="button" data-read-aloud="" onClick={() => speak(onTap, locale)} aria-label={t('a11y.readAloud')} className={`flex shrink-0 items-center justify-center rounded-full bg-apricot text-xl text-bark shadow-pop active:translate-y-0.5 ${HEAD_BUTTON}`}>
+            <button type="button" data-read-aloud="" onClick={() => speak(onTap, locale)} aria-label={t('a11y.readAloud')} className={`flex shrink-0 items-center justify-center rounded-full bg-apricot text-xl text-bark shadow-pop ring-2 ring-bark/10 active:translate-y-0.5 ${HEAD_BUTTON}`}>
               <Volume2 size={28} aria-hidden />
             </button>,
             spot.el,
