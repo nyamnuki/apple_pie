@@ -23,6 +23,7 @@ for (const locale of ['ko', 'en'] as const)
           const m = await page.evaluate(() => {
             const n = (x: number) => Math.round(x * 10) / 10;
             const box = (e: Element) => e.getBoundingClientRect();
+            const nav = [...document.querySelectorAll('nav.grid button')];
             const vis = (e: Element) => box(e).width > 0 && box(e).height > 0;
             const name = (e: Element) => ((e as HTMLElement).innerText?.trim() || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').slice(0, 24);
             const range = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
@@ -31,10 +32,10 @@ for (const locale of ['ko', 'en'] as const)
             const over: unknown[] = [];
             btns.forEach((a, i) => btns.slice(i + 1).forEach((b) => { const h = hits(box(a), box(b)); if (h && !(a.matches('[data-small]') && a.parentElement === b.parentElement)) over.push([name(a), name(b), h]); }));
             const cut = btns.filter((b) => b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 2 || [...b.querySelectorAll('span')].some((s) => s.scrollWidth > s.clientWidth + 1 && s.clientWidth > 0 && getComputedStyle(s).display !== 'inline')).map((b) => `${name(b)} ${b.scrollWidth}/${b.clientWidth} ${b.scrollHeight}/${b.clientHeight}`);
+            for (const e of nav) { const g = document.createRange(); g.selectNodeContents([...e.childNodes].find((c) => c.nodeType === 3)!); const [t, b] = [g.getBoundingClientRect(), box(e)]; if (t.right > b.right - 4 || t.left < b.left + 4) cut.push(`끝에 닿음 ${name(e)} ${n(t.left - b.left)} ${n(b.right - t.right)}`); }
             const small = btns.filter((b) => Math.min(box(b).width, box(b).height) < 47.5).map((b) => [name(b), n(box(b).width), n(box(b).height)]);
             const center = btns.filter((b) => b.matches('[data-small]')).filter((b) => { const r = box(b); const h = b.parentElement!.querySelector('button:not([data-small])'); if (!h || !vis(h)) return false; const s = box(h); const [x, y] = [(r.left + r.right) / 2, (r.top + r.bottom) / 2]; return Math.max(s.left - x, y - s.bottom, s.top - y) < 3; }).map(name);
             const covered = btns.filter((b) => b.matches('[data-small]')).map((b) => { const h = b.parentElement!.querySelector('button:not([data-small])'); if (!h || !vis(h)) return null; const o = [b.children[0], b.children[1]].map((c, i) => hits(i ? range(c) : box(c), box(h))).filter(Boolean); return o.length ? [name(b), o] : null; }).filter(Boolean);
-            const nav = [...document.querySelectorAll('nav.grid button')];
             const badge = nav.map((b) => { const d = b.querySelector('[data-new-badge]'); const t = [...b.childNodes].find((c) => c.nodeType === 3)!; const r = document.createRange(); r.selectNodeContents(t); const lines = [...r.getClientRects()]; const o = d && lines.map((l) => hits(l as DOMRect, box(d))).find(Boolean); return o ? [name(b), o] : null; }).filter(Boolean);
             const h = (s: string) => { const e = document.querySelector(s); return e && vis(e) ? n(box(e).height) : 0; };
             const sc = document.querySelector('main')!.parentElement!;

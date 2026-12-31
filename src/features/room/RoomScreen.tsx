@@ -338,7 +338,9 @@ const SQUARE_NAV =
 
 // 아주 큰 글씨의 네 단추: 그림을 글자 왼쪽에 두어 줄을 낮춘다 (그림이 위에 있으면 단추 하나가 100px 를 넘어 아래 줄이 화면 밖으로 밀렸다). 글자 크기는 그대로.
 // 폭 360 미만은 낱말이 긴 영어가 옆으로 안 들어가서 그림을 위에 둔다
-const BIG_NAV = 'relative !min-h-[64px] !gap-1 !px-0.5 !py-1 !text-lg !leading-[1.15] [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(max-width:480px)_and_(max-height:839px)]:!leading-[1.15] [&>svg]:shrink-0 [@media(max-width:359px)]:flex-col';
+const BIG_NAV = 'relative !min-h-[64px] !gap-1 !px-0.5 !py-1 !text-lg !leading-[1.15] [@media(max-width:480px)_and_(max-height:839px)]:!text-base [@media(max-width:480px)_and_(max-height:839px)]:!leading-[1.15] [&>svg]:shrink-0 [@media(max-width:480px)]:[&>svg]:!h-[26px] [@media(max-width:480px)]:[&>svg]:!w-[26px] [@media(max-width:359px)]:flex-col';
+// 영어 'Workshop'은 글자가 25px 이면 단추 끝까지 닿는다: 키 큰 폰에서도 22px 로 (낮은 폰은 원래 그렇다)
+const BIG_NAV_EN = '[@media(max-width:480px)]:!text-base [@media(max-width:480px)]:!leading-[1.15]';
 
 // 방 아래 메뉴 버튼: 세로 화면은 아이콘을 글자 위에 (좁은 폰에서도 글자가 한 줄), 낮은 가로 화면은 옆에 (높이를 아끼려고)
 // badge: 할 것이 생긴 수 (놓을 가구·새로 만들 가구·도감의 새 스티커). 읽기 이름에도 붙는다.
@@ -346,10 +348,11 @@ const BIG_NAV = 'relative !min-h-[64px] !gap-1 !px-0.5 !py-1 !text-lg !leading-[
 // 아주 큰 글씨(big)에서는 글자가 단추 폭을 거의 다 써서 수를 위로 조금 올려 글자와 겹치지 않게 한다.
 // 단추 안쪽 귀퉁이에 둔다 (밖으로 삐져나오면 좁은 화면에서 단추 글자가 잘린 것처럼 넘친다)
 function NavButton({ variant, onClick, icon, label, badge, wide = false, big = false }: { wide?: boolean; big?: boolean; variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
+  const { locale } = useI18n();
   return (
     <BigButton
       variant={variant}
-      className={wide ? WIDE_NAV : big ? BIG_NAV : SQUARE_NAV}
+      className={wide ? WIDE_NAV : big ? `${BIG_NAV} ${locale === 'en' ? BIG_NAV_EN : ''}` : SQUARE_NAV}
       onClick={onClick}
       aria-label={badge ? `${label}, ${badge.label}` : undefined}
     >

@@ -19,7 +19,8 @@ jobs:
           - { project: iphone, v: before, args: "tests/zzRoom.spec.ts" }
           - { project: chromium, v: after, args: "tests/zzRoom.spec.ts" }
           - { project: iphone, v: after, args: "tests/zzRoom.spec.ts" }
-          - { project: chromium, v: after, args: "tests/speech.spec.ts tests/practice.spec.ts tests/room.spec.ts tests/shortScreen.spec.ts tests/comfort.spec.ts tests/today.spec.ts tests/a11y.spec.ts tests/ui.spec.ts" }
+          - { project: chromium, v: after, args: "tests/roomBigText.spec.ts tests/speech.spec.ts" }
+          - { project: iphone, v: after, args: "tests/roomBigText.spec.ts" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

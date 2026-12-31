@@ -944,7 +944,7 @@ button:is(:active, [data-pressed]):not(:disabled) {
   .room-xl [data-room-tip] > div {
     gap: 6px;
   }
-  .room-xl [data-room-tip] p {
+  html .room-xl [data-room-tip] p {
     padding: 8px 10px 8px 14px !important;
     line-height: 1.3 !important;
   }
