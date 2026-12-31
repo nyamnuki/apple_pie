@@ -828,6 +828,9 @@ button:is(:active, [data-pressed]):not(:disabled) {
     bottom: 0;
     right: 0.25rem;
     margin-block: auto;
+    /* 아주 큰 글씨에서 단추보다 커지거나 단추 가운데까지 오지 않게 */
+    width: min(3rem, 56px);
+    height: min(3rem, 56px);
   }
   [data-room-extras] > div:has(> button + button) > [data-small] {
     padding-right: 3.5rem;
@@ -856,6 +859,63 @@ button:is(:active, [data-pressed]):not(:disabled) {
     top: 0.25rem;
     bottom: auto;
     margin: 0;
+  }
+  /* 셋이면 단추가 좁아(99~125px) 이름 듣기가 단추 한가운데를 덮었다: 가운데를 눌러도 놀이가 안 열리고 이름만 읽었다 (2026-12-31).
+     이름 듣기는 위쪽 48px 에만 두고, 단추를 높여 가운데와 이름이 있는 아래쪽을 비운다 (tests/speech.spec.ts) */
+  [data-room-extras='tile'][data-many] > div > [data-small] {
+    min-height: 108px;
+  }
+  [data-room-extras='tile'][data-many] > div > [data-small] > :last-child {
+    margin-block: auto;
+  }
+  [data-room-extras='tile'][data-many] > div > button:not([data-small]) {
+    top: 2px;
+    right: 2px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* ===== 수업의 마지막 문제를 맞힌 뒤 (math/LessonScreen.tsx) =====
+   답 단추 아래에 '끝내기'가 새로 생겨서 낮은 화면에서는 그 아래쪽이 잘렸다 (2026-12-31: 시계 놀이 375x553 에서 6~10px, 옆으로 돌린 폰의 더하기·빼기 4~19px).
+   이미 답한 단추는 더 누르지 않으므로 조금 낮추고, 식이 있으면 '끝내기'와 한 줄에 둔다. '끝내기'의 크기는 그대로 (tests/finishFit.spec.ts) */
+@media (min-height: 501px) and (max-height: 700px) {
+  .lesson-solved [role='group'] > button {
+    min-height: 52px;
+  }
+}
+@media (min-height: 701px) {
+  html[data-text='xlarge'] .lesson-solved [role='group'] > button {
+    min-height: 60px;
+  }
+}
+@media (max-height: 400px) {
+  .lesson-solved [role='group'] > button {
+    min-height: 48px;
+    padding-block: 2px;
+  }
+}
+@media (max-height: 400px), (min-height: 501px) and (max-height: 600px) {
+  .lesson-solved-eq {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+  .lesson-solved-eq > div {
+    display: contents;
+  }
+  .lesson-solved-eq [role='group'] {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .lesson-solved-eq > p {
+    order: 2;
+    flex-shrink: 0;
+  }
+  .lesson-solved-eq > div > button {
+    order: 3;
+    flex: 1;
+    width: auto;
+    padding-inline: 1rem;
   }
 }
 
