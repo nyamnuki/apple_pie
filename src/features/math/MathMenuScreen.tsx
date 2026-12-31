@@ -143,7 +143,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
         </div>
       </div>
 
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <ul className="village-list grid grid-cols-1 gap-4 sm:grid-cols-2">
         {lessons.map((lesson, i) => {
           const icon = MATH_ITEMS[lesson.icon];
           const here = lesson.id === startHere;
