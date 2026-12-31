@@ -19,7 +19,8 @@ const WAYS = [
   { name: ' (아주 큰 글씨)', locale: 'ko', text: 'xlarge' },
   { name: ' (영어 아주 큰 글씨)', locale: 'en', text: 'xlarge' },
 ] as const;
-type Way = (typeof WAYS)[number];
+const LARGE = { name: ' (조금 큰 글씨)', locale: 'ko', text: 'large' } as const;
+type Way = (typeof WAYS)[number] | typeof LARGE;
 const words = (way: Way) => (way.locale === 'ko' ? ko : en);
 
 const issues = (page: Page) =>
@@ -63,6 +64,19 @@ async function fits(page: Page, least = 100) {
   await page.setViewportSize({ width: 390, height: 844 });
 }
 
+// 루루의 말풍선: 밀지 않고 보이는 자리 아래로 내려간 높이와, 스피커 단추에 가린 글 줄 수
+// (2026-12-31: 첫 놀이 뒤 320x568 에서 말끝이 56px, 375x553 에서 11px 잘려 있었다. 아주 큰 글씨에서는 다 들어갈 자리가 없어 밀어서 본다)
+const bubble = (page: Page) =>
+  page.evaluate(() => {
+    const middle = document.querySelector<HTMLElement>('[data-end-scroll]')!;
+    const p = middle.querySelector<HTMLElement>('p[aria-live="polite"]')!;
+    const speaker = p.parentElement!.querySelector('button')?.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(p.lastChild!);
+    const under = speaker ? [...range.getClientRects()].filter((r) => r.right > speaker.left + 1 && r.left < speaker.right - 1 && r.bottom > speaker.top + 1 && r.top < speaker.bottom - 4).length : 0;
+    return { under, hidden: Math.round(p.parentElement!.getBoundingClientRect().bottom - middle.getBoundingClientRect().bottom) };
+  });
+
 // 첫 놀이 뒤에는 단추가 가장 많다. 그래도 받은 재료는 밀지 않아도 다 보인다 (2026-12-31: 작은 폰에서는 칭찬 글만 보이고 재료는 하나도 안 보였다).
 // 세로로 든 작은 폰의 영어 아주 큰 글씨는 단추 글이 길어 자리가 모자란다: 재료까지 보이고 보너스는 밀어서 본다
 async function seesGot(page: Page, way: Way) {
@@ -79,6 +93,10 @@ async function seesGot(page: Page, way: Way) {
         return chips.filter((c) => c.getBoundingClientRect().bottom > box.bottom + 1 || c.getBoundingClientRect().top < box.top - 1).map((c) => `${c.getAttribute('aria-label')} ${Math.round(c.getBoundingClientRect().bottom - box.top)}/${Math.round(box.height)}`);
       }, tight);
       expect(cut, `${width}x${height} 안 보이는 재료`).toEqual([]);
+      const said = await bubble(page);
+      expect(said.under, `${width}x${height} 스피커에 가린 말`).toBe(0);
+      // 조금 큰 글씨: 폭이 좁고 긴 폰(320x640, 360x640, 360x740)은 글자가 더 커져서 말끝만 조금 밀어서 본다
+      if (way.text === 'normal' || (way.text === 'large' && !(width <= 360 && height >= 640))) expect(said.hidden, `${width}x${height} 잘린 말풍선`).toBeLessThanOrEqual(1);
     }).toPass({ timeout: 5000 });
   }
   await page.setViewportSize({ width: 390, height: 844 });
@@ -113,7 +131,7 @@ async function playAcorn(page: Page, way: Way, id: LessonId) {
   await toReward(page, way);
 }
 
-for (const way of WAYS) {
+for (const way of [...WAYS, LARGE])
   test(`끝난 화면 맞춤: 첫 놀이 보상과 짧은 확인${way.name}`, async ({ page }) => {
     test.setTimeout(240_000);
     await open(page, way, []);
@@ -125,6 +143,7 @@ for (const way of WAYS) {
     await fits(page);
   });
 
+for (const way of WAYS) {
   test(`끝난 화면 맞춤: 받은 것이 많은 보상${way.name}`, async ({ page }) => {
     test.setTimeout(240_000);
     await open(page, way, ALL.filter((id) => getLesson(id).region === 'acornVillage' && id !== 'addition1'), { stickers: ['apple', 'acorn'], resources: { acorn: 9, apple: 9 } });

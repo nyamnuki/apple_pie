@@ -66,17 +66,20 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
     // 받은 것은 길면 그 안에서만 밀어 보고, 단추는 어느 화면에서나 아래에 늘 보인다 (긴 폰에서도: 예전에는 780px 넘는 폰에서 단추가 화면 밖으로 밀렸다).
     // 높이가 낮은 가로 화면과 태블릿: 왼쪽 받은 것, 오른쪽 단추. 첫 놀이에는 단추가 많아서 가로 화면에서 단추 쪽을 넓힌다.
     <div className={`flex min-h-0 flex-1 flex-col gap-3 text-center [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:grid ${firstTown ? '[@media(max-height:500px)]:grid-cols-[5fr_6fr]' : '[@media(max-height:500px)]:grid-cols-2'} [@media(max-height:500px)]:grid-rows-[minmax(0,1fr)] [@media(min-width:800px)_and_(min-height:501px)]:grid [@media(min-width:800px)_and_(min-height:501px)]:grid-cols-[minmax(0,1fr)_20rem] [@media(min-width:800px)_and_(min-height:501px)]:grid-rows-[minmax(0,1fr)] [@media(min-width:800px)_and_(min-height:501px)]:gap-6`}>
-      <ScrollPart className="items-center gap-3 [@media(min-width:800px)_and_(min-height:501px)]:before:mt-auto [@media(min-width:800px)_and_(min-height:501px)]:before:content-[''] [@media(min-width:800px)_and_(min-height:501px)]:after:mb-auto [@media(min-width:800px)_and_(min-height:501px)]:after:content-['']">
+      <ScrollPart className={`items-center gap-3 ${firstTown ? 'first-scroll' : ''} [@media(min-width:800px)_and_(min-height:501px)]:before:mt-auto [@media(min-width:800px)_and_(min-height:501px)]:before:content-[''] [@media(min-width:800px)_and_(min-height:501px)]:after:mb-auto [@media(min-width:800px)_and_(min-height:501px)]:after:content-['']`}>
         <h2 className="sr-only">{t(cheer)}</h2>
-        <GuideBubble
-          end
-          dense
-          speaker={guide}
-          expression="happy"
-          bounce="cheer"
-          text={firstTown ? `${t(cheer)} ${t('reward.meetRoom')} ${t('reward.meetMap')}` : t(cheer)}
-          say={firstTown ? [spokenCheer, t('reward.meetRoom'), t('reward.meetMap')] : [spokenCheer]}
-        />
+        {/* 첫 놀이 뒤의 긴 말은 작은 폰에서 친구를 조금 작게 하고 글을 넓게 흘려 밀지 않아도 끝까지 보이게 (index.css .first-bubble) */}
+        <div className={firstTown ? 'first-bubble' : ''}>
+          <GuideBubble
+            end
+            dense
+            speaker={guide}
+            expression="happy"
+            bounce="cheer"
+            text={firstTown ? `${t(cheer)} ${t('reward.meetRoom')} ${t('reward.meetMap')}` : t(cheer)}
+            say={firstTown ? [spokenCheer, t('reward.meetRoom'), t('reward.meetMap')] : [spokenCheer]}
+          />
+        </div>
         {/* 받은 재료: 이 화면에서 가장 궁금한 것이라 말풍선 바로 아래. 단추가 가장 많은 첫 놀이 뒤의 폰에서는 맨 위에 두어 밀지 않아도 보인다 (index.css .reward-got) */}
         <section aria-labelledby="reward-got" className={`reward-got ${firstTown ? 'reward-first' : ''} ${bonusEntries.length > 0 ? '!bg-none' : ''} storybook-card h-fit w-full max-w-md self-center rounded-3xl`}>
           <h3 id="reward-got" className="sr-only">
@@ -211,7 +214,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
         </section>
       </ScrollPart>
 
-      <div className="end-buttons grid w-full shrink-0 grid-cols-1 gap-2 [@media(max-height:500px)]:content-end [@media(min-width:800px)_and_(min-height:501px)]:content-center">
+      <div className={`end-buttons ${firstTown ? 'first-buttons' : ''} grid w-full shrink-0 grid-cols-1 gap-2 [@media(max-height:500px)]:content-end [@media(min-width:800px)_and_(min-height:501px)]:content-center`}>
         {onCheck && (
           <BigButton size="lg" onClick={onCheck}>
             {t('check.yes')}
