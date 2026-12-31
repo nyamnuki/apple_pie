@@ -191,15 +191,20 @@ for (const way of WAYS) {
 }
 
 // 좁고 낮은 폰의 오늘의 문제: 다 푼 뒤 돌아가는 단추 (가운데 놀이판은 따로 민다)
+// 문제의 수와 낱말은 날마다 바뀐다. 오늘 하루만 보면 짧은 낱말인 날에는 통과하고 긴 낱말인 날에 깨져서 (2026-12-31 달팽이), 글이 가장 긴 날도 늘 함께 본다
+const LONGEST_DAY = '2027-01-24T12:00:00'; // 맞아요! 10마리와 3마리를 더하면 무당벌레 13마리예요.
+for (const day of ['', LONGEST_DAY])
 for (const text of ['normal', 'large', 'xlarge'] as const)
-  test(`끝난 화면 맞춤: 오늘의 문제 (글씨 ${text})`, async ({ page }) => {
+  test(`끝난 화면 맞춤: 오늘의 문제 (글씨 ${text}${day && ', 글이 가장 긴 날'})`, async ({ page }) => {
     test.setTimeout(240_000);
+    if (day) await page.clock.setFixedTime(new Date(day));
     const way = { name: '', locale: 'ko', text } as unknown as Way;
     await open(page, way, ['counting1', 'addition1'], { store: { 'mathTown.dailyPick': { date: 'TODAY', lessonId: 'addition1' } } });
     await startApp(page);
     await page.locator('[data-daily]').click();
     await expect(page.locator('[data-play-board]')).toBeVisible();
     await mash(page, { presses: 2000, ms: 90_000, leave: leave(way), stop: ko.daily.back });
+    if (day) await expect(page.getByText('무당벌레 13마리').first()).toBeAttached();
     for (const [width, height] of SIZES) {
       await page.setViewportSize({ width, height });
       await expect(async () => {

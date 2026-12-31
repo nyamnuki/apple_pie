@@ -61,8 +61,8 @@ const SPECIES: Record<OpponentId, { parts: Part[]; face: (cv: Canvas) => void }>
     ],
     face: (cv) => {
       eyes(cv, [9, 17], 13, 2);
-      cv.rect(13, 17, 14, 17, EYE);
-      smile(cv, 12, 19);
+      cv.rect(13, 16, 14, 16, EYE);
+      smile(cv, 12, 18);
       cheeks(cv, [6, 20], 17);
       // 모자 꼭지와 꼬리 줄무늬
       cv.rect(13, 1, 14, 3, C.wood[0]);
@@ -194,8 +194,8 @@ const SPECIES: Record<OpponentId, { parts: Part[]; face: (cv: Canvas) => void }>
     ],
     face: (cv) => {
       eyes(cv, [10, 17], 13);
-      cv.rect(13, 17, 14, 17, rgb('#C07888'));
-      smile(cv, 12, 18);
+      cv.rect(13, 16, 14, 16, rgb('#C07888'));
+      smile(cv, 12, 17);
       cheeks(cv, [8, 19], 16);
       // 금 방울과 빨간 끈
       cv.rect(9, 20, 18, 20, C.red[1]);

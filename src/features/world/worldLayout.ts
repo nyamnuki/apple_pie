@@ -90,11 +90,9 @@ export function worldMap(): WorldMap {
       // 가게 그림 (2×2칸): 문 바로 위, 길에서 먼 쪽으로
       places.push({ kind: 'shop', id: `shop-${shop.id}`, shopId: shop.id, lower: region.id, rect: { c: side === 'left' ? sdoor.c : sdoor.c - 1, r: r0, w: 2, h: 2 }, door: sdoor });
     }
-    // 이정표: 다음 마을로 꺾어 오르는 길목 (다음 마을 띠의 맨 아래 가로길 바로 위 풀밭)
-    if (i < last) {
-      const next = roadColOf(i + 1);
-      signs.push({ to: REGIONS[i + 1].id, tile: { c: Math.round((col + next) / 2), r: r0 - 2 } });
-    }
+    // 이정표: 다음 마을로 오르는 돌계단 바로 아래 길가, 마을 집들 쪽
+    // (예전에는 계단을 다 올라 이미 다음 마을 안에 서 있어서, 달빛 숲 안에서 '달빛 숲 가는 길'이라고 했다)
+    if (i < last) signs.push({ to: REGIONS[i + 1].id, tile: { c: side === 'left' ? col - 1 : col + 1, r: r0 + 3 } });
   });
 
   // 출발 광장: 첫 마을 길이 내려와 가로길과 만난다. 왼쪽 천하제일 수학대회 천막, 오른쪽 루루의 집

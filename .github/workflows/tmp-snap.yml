@@ -14,21 +14,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [after, fit-chromium, fit-iphone]
+        project: [chromium, iphone]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        if: matrix.variant == 'before'
-        with: { ref: main, path: old }
-      - if: matrix.variant == 'before'
-        run: rm -rf src && mv old/src src && rm -rf old
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
       - run: npx tsc --noEmit
       - run: timeout 600 npx playwright install --with-deps chromium webkit
-      - if: matrix.variant != 'after'
-        run: npx playwright test --project=$(echo ${{ matrix.variant }} | sed 's/fit-//') --retries=0 tests/resultFit.spec.ts -g "보상"
-      - if: matrix.variant == 'after'
-        run: npx playwright test --project=chromium --retries=0 tests/zzFirst.spec.ts
-        env: { VARIANT: "${{ matrix.variant }}" }
+      - run: npx playwright test --project=${{ matrix.project }} --retries=0 tests/zzList.spec.ts
+        env: { VARIANT: "before" }
