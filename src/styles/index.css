@@ -762,9 +762,9 @@ html[data-text='xlarge'] .end-buttons button svg {
 
 /* 옆으로 돌린 아이폰 SE (높이 331): 머리말의 소리 단추와 바로 아래 줄 단추 사이를 8px 띄운 만큼, 줄 사이를 좁혀 답 단추가 화면 밖으로 밀리지 않게 */
 @media (max-height: 335px) {
-  .play-split,
-  .lesson-split {
-    row-gap: 4px !important;
+  main .play-split,
+  main .lesson-split {
+    row-gap: 4px !important; /* main 을 붙여 단추 틀의 !gap 보다 앞선다 */
   }
   /* 힌트 단추가 없을 때는 몇 번째인지 적은 줄도 낮춘다 (힌트가 있으면 단추 높이만큼 저절로 늘어난다) */
   .play-split > :first-child {
