@@ -906,6 +906,24 @@ button:is(:active, [data-pressed]):not(:disabled) {
   }
 }
 
+/* 낮은 폰의 아주 큰 글씨에서 단추가 둘일 때: 그림이 커서 낱말이 잘렸다 (영어는 "Toda y's…"). 그림을 줄이고, 낱말이 긴 영어는 그림을 위에 둔다 */
+@media (min-height: 501px) and (max-height: 739px) and (max-width: 599px) {
+  .room-xl [data-room-extras]:not([data-many]) > div > [data-small] {
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  .room-xl [data-room-extras]:not([data-many]) > div > [data-small] > :first-child {
+    margin: -0.3rem;
+    transform: scale(0.7);
+  }
+  .room-xl:lang(en) [data-room-extras]:not([data-many]) > div > [data-small] {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+  }
+}
+
 /* ===== 내 방의 방 그림 위 둥근 단추, 아주 큰 글씨의 내 방 (room/RoomScreen.tsx) =====
    아래 메뉴까지 400px 넘게 밀어야 했다 (2027-01-01). 글자 크기는 줄이지 않고, 글씨를 따라 같이 커지던 그림·둥근 단추·틈만 보통 크기로 둔다 */
 [data-room-pic] button {
