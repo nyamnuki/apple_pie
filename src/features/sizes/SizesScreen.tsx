@@ -54,7 +54,7 @@ export default function SizesScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={FOREST} fit>
+      <AppShell background={FOREST} fit part="end">
         <ScreenHeader title={t('sizes.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('sizes.done')}${result.up ? ` ${t('sizes.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

@@ -54,7 +54,7 @@ export default function SolidsScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={GRASS} fit>
+      <AppShell background={GRASS} fit part="end">
         <ScreenHeader title={t('solids.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('solids.done')}${result.up ? ` ${t('solids.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

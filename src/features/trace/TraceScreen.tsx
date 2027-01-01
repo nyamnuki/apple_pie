@@ -44,7 +44,7 @@ export default function TraceScreen({ onBack }: { onBack: () => void }) {
 
   if (result !== null) {
     return (
-      <AppShell background={MEADOW} fit>
+      <AppShell background={MEADOW} fit part="end">
         <ScreenHeader title={t('trace.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('trace.done')}${result > stage ? ` ${t('trace.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

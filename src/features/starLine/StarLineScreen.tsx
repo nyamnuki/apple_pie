@@ -48,7 +48,7 @@ export default function StarLineScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={SKY} fit>
+      <AppShell background={SKY} fit part="end">
         <ScreenHeader title={t('starLine.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('starLine.done')}${result.up ? ` ${t('starLine.moreNext')}` : ''}`} say={[t('starLine.done'), ...(result.up ? [t('starLine.moreNext')] : [])]} />

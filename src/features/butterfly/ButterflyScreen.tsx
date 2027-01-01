@@ -51,7 +51,7 @@ export default function ButterflyScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={FOREST} fit>
+      <AppShell background={FOREST} fit part="end">
         <ScreenHeader title={t('butterfly.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('butterfly.done')}${result.up ? ` ${t('butterfly.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

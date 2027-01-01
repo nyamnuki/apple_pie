@@ -57,7 +57,7 @@ export default function FrogScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={MEADOW} fit>
+      <AppShell background={MEADOW} fit part="end">
         <ScreenHeader title={t('frog.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('frog.done')}${result.up ? ` ${t('frog.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

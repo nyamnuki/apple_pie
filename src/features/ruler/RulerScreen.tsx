@@ -52,7 +52,7 @@ export default function RulerScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={HILL} fit>
+      <AppShell background={HILL} fit part="end">
         <ScreenHeader title={t('ruler.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('ruler.done')}${result.up ? ` ${t('ruler.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

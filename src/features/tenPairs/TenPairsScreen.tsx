@@ -41,7 +41,7 @@ export default function TenPairsScreen({ onBack }: { onBack: () => void }) {
     const unit = unitOf(stage);
     const doneLine = t(unit > 1 ? 'tenPairs.done100' : 'tenPairs.done');
     return (
-      <AppShell background="bg-gradient-to-b from-apricot/60 via-cream to-wheat" fit>
+      <AppShell background="bg-gradient-to-b from-apricot/60 via-cream to-wheat" fit part="end">
         <ScreenHeader title={t('tenPairs.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${doneLine}${result.up ? ` ${t('tenPairs.moreNext')}` : ''}`} say={unit > 1 ? [t('math.completeTitle')] : [doneLine, ...(result.up ? [t('tenPairs.moreNext')] : [])]} tapReads={unit > 1} />

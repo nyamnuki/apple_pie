@@ -42,7 +42,7 @@ export default function CheckScreen({ onRoom, onMap }: { onRoom: () => void; onM
 
   if (step === 'intro') {
     return (
-      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit>
+      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit part="intro">
         <ScreenHeader title={t('check.title')} onBack={onRoom} />
         <ScrollPart>
           <GuideBubble end speaker="lulu" expression="thinking" text={`${t('check.ask')} ${t('check.intro')}`} say={[t('check.ask'), t('check.intro')]} />
@@ -61,7 +61,7 @@ export default function CheckScreen({ onRoom, onMap }: { onRoom: () => void; onM
 
   if (step === 'result') {
     return (
-      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit>
+      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit part="end">
         <ScreenHeader title={t('check.title')} onBack={onRoom} />
         <ScrollPart>
           <GuideBubble

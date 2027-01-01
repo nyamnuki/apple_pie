@@ -58,7 +58,7 @@ export default function HearNumberScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={ORCHARD} fit>
+      <AppShell background={ORCHARD} fit part="end">
         <ScreenHeader title={t('hearNumber.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('hearNumber.done')}${result.up ? ` ${t('hearNumber.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
