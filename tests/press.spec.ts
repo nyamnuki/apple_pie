@@ -81,8 +81,7 @@ for (const reduceMotion of [false, true])
     await open(page, { reduceMotion });
     await page.getByRole('button', { name: ko.a11y.openSettings }).click();
     const sizes = page.getByRole('radio', { name: ko.settings.textLarge, exact: true });
-    const box = (await sizes.boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, box.y + 1);
+    await sizes.hover({ position: { x: 48, y: 1 } });
     await page.mouse.down();
     expect(await sizes.evaluate((e) => getComputedStyle(e).translate)).toBe(reduceMotion ? 'none' : '0px 4px');
     expect(await sizes.evaluate((e) => getComputedStyle(e).filter)).toBe('brightness(0.88)');

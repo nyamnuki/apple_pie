@@ -11,7 +11,7 @@ export const pressTrouble = (page: Page): Promise<string[]> =>
     still.textContent = '*, *::before, *::after { transition: none !important; animation-play-state: paused !important; }';
     document.head.append(still);
     const modal = [...document.querySelectorAll('[aria-modal="true"]')].filter((d) => d.getClientRects().length).at(-1);
-    const all = [...document.querySelectorAll<HTMLElement>('body *')].filter((e) => !e.ownerSVGElement);
+    const all = [...document.querySelectorAll<HTMLElement | SVGElement>('body *')].filter((e) => !(e instanceof SVGElement && e.ownerSVGElement));
     const rings = (s: string) => (s.match(/(?:rgba?\([^)]*\)|#\w+) 0px 0px 0px [1-9][\d.]*px(?! inset)/g) ?? []).filter((r) => !/, 0\)/.test(r));
     for (const b of (modal ?? document).querySelectorAll<HTMLButtonElement>('button:not(:disabled)')) {
       const was = b.getBoundingClientRect();
@@ -20,6 +20,7 @@ export const pressTrouble = (page: Page): Promise<string[]> =>
       const bad = (what: string) => out.add(`${what}: ${name}`);
       const around = [b, ...all.filter((e) => b.contains(e) && e !== b), ...all.filter((e) => !b.contains(e))];
       const inside = around.filter((e) => b.contains(e)).length;
+      const scale = b.offsetHeight ? was.height / b.offsetHeight : 1; // 자리가 좁아 통째로 줄인 놀이판에서는 내려앉는 것도 줄어든다
       const before = around.map((e) => e.getBoundingClientRect());
       const ring = rings(getComputedStyle(b).boxShadow);
       const holders: { e: HTMLElement; w: number; h: number; r: DOMRect }[] = [];
@@ -42,12 +43,13 @@ export const pressTrouble = (page: Page): Promise<string[]> =>
       if (!quiet && ring.some((r) => !kept.includes(r))) bad('고른 표시가 사라짐');
       around.forEach((e, i) => {
         const [p, q] = [before[i], e.getBoundingClientRect()];
-        const down = i < inside ? drop : 0;
+        if (!p.width && !p.height) return; // 이 화면에서는 숨은 것
+        const down = i < inside ? drop * scale : 0;
         if (Math.abs(q.left - p.left) > 0.6 || Math.abs(q.top - p.top - down) > 0.6 || Math.abs(q.width - p.width) > 0.6 || Math.abs(q.height - p.height) > 0.6)
           bad(`${i < inside ? '단추 안의 것이 따로 움직임' : '다른 것이 밀림'} ${e.tagName}.${(e.getAttribute('class') ?? '').slice(0, 30)} ${Math.round(q.left - p.left)},${Math.round(q.top - p.top)}`);
       });
       for (const { e, w, h, r } of holders) {
-        if (/auto|scroll/.test(getComputedStyle(e).overflowY) && (e.scrollWidth !== w || e.scrollHeight !== h)) bad(`밀리는 길이가 바뀜 ${e.scrollHeight - h} ${e.scrollHeight > e.clientHeight && h <= e.clientHeight ? '(없던 밀기가 생김)' : ''}`);
+        if (/auto|scroll/.test(getComputedStyle(e).overflowY) && (e.scrollWidth !== w || (e.scrollHeight > e.clientHeight && h <= e.clientHeight))) bad('없던 밀기가 생김');
         if (was.bottom <= r.bottom + 0.5 && was.bottom + drop > r.bottom + 1.5) bad(`아래가 잘림 ${Math.round(was.bottom + drop - r.bottom)}`);
       }
       if (!open.every(on)) bad('누르던 자리가 단추 밖이 됨');

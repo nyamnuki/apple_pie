@@ -851,11 +851,16 @@ button:is(:active, [data-pressed]):not(:disabled) {
   transition-duration: 0s;
   transition-delay: 0s;
 }
+/* 투명한 테두리를 둔 단추(고르면 테두리에 색이 든다): 그늘이 그 안쪽에 겹줄로 생기지 않게 테두리 자리를 그늘로 채운다 */
+button.border-transparent:is(:active, [data-pressed]):not(:disabled) {
+  border-color: rgb(var(--color-text) / 0.28);
+  box-shadow: inset 0 2px 0 0 rgb(var(--color-text) / 0.28);
+}
 @supports (translate: 0 1px) {
   button:is(:active, [data-pressed]):not(:disabled)::after {
     content: '';
     position: absolute;
-    inset: calc(-5px - var(--press)) -4px 0;
+    inset: calc(-5px - var(--press)) 0 0;
   }
 }
 /* .tap: 제자리에서 눌리는 단추. 그림 속에 붙어 있는 칸이나 넘치는 것을 자르는 단추라 내려앉으면 이웃이나 틀에 걸린다 */
