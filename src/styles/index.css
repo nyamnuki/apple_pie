@@ -934,9 +934,15 @@ button:is(:active, [data-pressed]):not(:disabled) {
   width: 56px;
   height: 56px;
 }
-/* 낮은 폰의 아주 큰 글씨는 방이 110px: 두 단추가 위아래로 들어가게 */
+/* 낮은 폰의 아주 큰 글씨는 방이 110px: 두 단추가 위아래로 들어가게 (영어는 높이 700까지) */
 @media (min-height: 501px) and (max-height: 600px) {
   .room-xl [data-room-pic] button {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (min-height: 601px) and (max-height: 700px) {
+  .room-tight.room-xl [data-room-pic]:has(> button) button {
     width: 48px;
     height: 48px;
   }
@@ -950,35 +956,144 @@ button:is(:active, [data-pressed]):not(:disabled) {
   height: 52px;
 }
 @media (min-height: 501px) and (max-width: 599px) {
-  .room-xl,
-  .room-xl [data-room-menu],
-  .room-xl [data-room-menu] > nav {
+  :is(.room-xl, .room-tight),
+  :is(.room-xl, .room-tight) [data-room-menu],
+  :is(.room-xl, .room-tight) [data-room-menu] > nav {
     gap: 8px !important;
   }
-  .room-xl [data-today] {
+  :is(.room-xl, .room-tight) [data-today] {
     gap: 6px;
   }
   /* 말풍선: 줄 사이와 스피커를 줄여 글이 넓게 흐르게 */
-  .room-xl [data-room-tip] > div {
+  :is(.room-xl, .room-tight) [data-room-tip] > div {
     gap: 6px;
   }
-  html .room-xl [data-room-tip] p {
+  html :is(.room-xl, .room-tight) [data-room-tip] p {
     padding: 8px 10px 8px 14px !important;
     line-height: 1.3 !important;
   }
-  .room-xl [data-room-tip] p > span {
+  :is(.room-xl, .room-tight) [data-room-tip] p > span {
     width: 46px;
     height: 44px;
   }
-  .room-xl [data-room-tip] [data-read-aloud] {
+  :is(.room-xl, .room-tight) [data-room-tip] [data-read-aloud] {
     top: 4px;
     right: 4px;
     width: 48px;
     height: 48px;
   }
-  .room-xl [data-today] > button {
+  :is(.room-xl, .room-tight) [data-today] > button {
     gap: 8px;
     padding-inline: 8px 10px;
+  }
+}
+
+/* 좁은 폰의 영어 내 방 (RoomScreen 의 tight). 낱말이 길어 줄이 늘던 곳에 폭을 더 준다. 글자 크기는 그대로 (tests/roomEnglish.spec.ts)
+   1) 화면 양옆 여백을 16px 로  2) 루루는 길 표시 줄의 빈 오른쪽에 앉고 말풍선이 폭을 다 쓴다
+   3) 오늘의 놀이는 '오늘의 놀이 · 마을' 줄을 위로 올리고, 듣기를 단추 안에, 오늘 목표 알맹이를 그림 아래에 */
+main:has(> .room-tight) {
+  padding: max(env(safe-area-inset-top), 16px) max(env(safe-area-inset-right), 16px) calc(env(safe-area-inset-bottom, 0px) + 16px) max(env(safe-area-inset-left), 16px);
+}
+@media (min-height: 601px) {
+  .room-tight [data-room-tip] > div {
+    position: relative;
+  }
+  .room-tight [data-room-tip] > div > :first-child {
+    position: absolute;
+    right: 20px;
+    bottom: 100%;
+    line-height: 0;
+    zoom: 0.67;
+    pointer-events: none;
+  }
+  .room-tight [data-room-tip] .storybook-card {
+    border-radius: 24px 4px 24px 24px;
+  }
+}
+html .room-tight [data-room-tip] p > span {
+  display: block;
+}
+.room-tight [data-room-tip] [data-read-aloud] {
+  bottom: auto;
+}
+.room-tight [data-today] {
+  position: relative;
+}
+.room-tight [data-today] > button:first-child {
+  display: grid;
+  grid-template: 'where where' auto 'pic name' 1fr 'goal name' auto / auto minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: center;
+  padding: 6px 10px 8px;
+}
+.room-tight [data-today] > button:first-child > :first-child {
+  grid-area: pic;
+  justify-self: center;
+}
+.room-tight [data-today-words] {
+  display: contents;
+}
+.room-tight [data-today-words] > :first-child {
+  grid-area: where;
+  padding-left: 4px;
+}
+.room-tight [data-today-words] > :last-child {
+  grid-area: name;
+  padding-right: 52px;
+}
+.room-tight [data-today-goal] {
+  grid-area: goal;
+  flex-direction: row;
+  justify-content: center;
+}
+.room-tight [data-today] > button:last-child:not(:first-child) {
+  position: absolute;
+  right: 6px;
+  bottom: 8px;
+  width: 52px;
+  height: 52px;
+}
+/* 가장 좁은 폰의 아주 큰 글씨: 위 줄이 어차피 두 줄이라 듣기를 그 옆에 두고, 놀이 이름이 폭을 다 쓴다 */
+@media (max-width: 339px) {
+  .room-tight.room-xl [data-today-words] > :first-child {
+    padding-right: 52px;
+  }
+  .room-tight.room-xl [data-today-words] > :last-child {
+    padding-right: 0;
+  }
+  .room-tight.room-xl [data-today] > button:last-child:not(:first-child) {
+    top: 6px;
+    bottom: auto;
+  }
+}
+/* 셋째 작은 단추 (Mix-up basket): 이름 듣기 바로 앞까지 글이 오게 */
+.room-tight [data-room-extras='pairs'] > div:nth-child(3) > [data-small] {
+  gap: 6px;
+  padding-right: 62px;
+}
+/* 가장 좁은 폰의 조금 큰 글씨에서 셋이 나란할 때: 'problems' 가 잘리지 않게 */
+.room-tight [data-room-extras='tile'][data-many] > div > [data-small] {
+  padding-inline: 1px;
+}
+.room-tight [data-room-extras='tile'][data-many] > div > [data-small] > :first-child {
+  margin-left: 4px;
+}
+/* 아래 네 단추가 둘씩 두 줄인 좁은 폰: 그림과 틈을 보통 크기로 */
+@media (max-width: 359px) {
+  .room-tight:not(.room-xl) [data-room-menu] > nav > button:not(:first-child) {
+    gap: 2px !important;
+    padding-block: 4px !important;
+    line-height: 1.15;
+  }
+  .room-tight:not(.room-xl) [data-room-menu] > nav > button:not(:first-child) > svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+/* 'Sticker Book' 이 두 줄이 되는 가장 좁은 폰: 아랫줄 두 단추는 그림을 글자 옆에 */
+@media (max-width: 339px) {
+  .room-tight.room-xl [data-room-menu] > nav > button:nth-child(n + 4) {
+    flex-direction: row;
   }
 }
 

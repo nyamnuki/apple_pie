@@ -42,7 +42,7 @@ export default function TodayButton({ pick, onPlay, className = '' }: { pick: To
         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
           <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={42} />
         </span>
-        <span className="min-w-0 flex-1">
+        <span data-today-words="" className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-semibold leading-tight">
             <span>{basket ? t('today.basket') : pick.kind === 'review' ? t('today.again') : t('today.label')}</span>
             {region && (

@@ -25,6 +25,7 @@ import { HEAD_BUTTON } from '../../components/soundSpot';
 import { useI18n } from '../../i18n';
 import TodayButton from '../math/TodayButton';
 import SpeakButton from '../../components/SpeakButton';
+import { useMedia } from '../../components/useMedia';
 import type { TodayPick } from '../math/todayPick';
 import AssetIcon from '../../components/AssetIcon';
 import { MATH_ITEMS } from '../../data/math/items';
@@ -129,6 +130,8 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
   // 셋이면 낮은 화면에서 한 줄에 셋: 그림을 작게 (키 큰 화면은 한 줄에 하나씩)
   const three = [showDaily, showPractice, showBasket || extra].filter(Boolean).length > 2;
   const big = textSize === 'xlarge'; // 아주 큰 글씨: 글자는 그대로 크게 두고 그림·여백·놓는 모양에서 자리를 아낀다 (index.css 의 .room-xl)
+  // 좁은 폰의 영어: 낱말이 길어 줄이 늘고 아래 메뉴가 멀어진다 (2027-01-01 에 잰 것: 400px 넘게 밀어야 했다). 글자는 그대로 두고 놓는 자리만 바꾼다 (index.css 의 .room-tight)
+  const tight = useMedia(TIGHT[textSize]) && locale === 'en';
   // 키 큰 화면에서 작은 단추를 놓는 모양. line: 그림·이름·이름 듣기를 옆으로, tile: 이름을 아래 줄에 (단추가 셋이거나, 글씨가 크거나, 낱말이 긴 영어),
   // pairs: 아주 큰 글씨는 앞의 둘을 반씩 나란히, 셋째는 그 아래 한 줄에 (셋을 나란히 두면 이름이 안 들어간다)
   const extrasFit = big ? 'pairs' : !three && textSize === 'normal' && locale === 'ko' ? 'line' : 'tile';
@@ -142,15 +145,15 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
       <ScreenHeader
         title={t('room.title')}
         onBack={onBack}
-        snug={big}
+        snug={big || tight}
         right={
-          <BigButton variant="soft" size="icon" className={big ? HEAD_BUTTON : ''} onClick={onSettings} aria-label={t('a11y.openSettings')}>
+          <BigButton variant="soft" size="icon" className={big || tight ? HEAD_BUTTON : ''} onClick={onSettings} aria-label={t('a11y.openSettings')}>
             <Settings size={28} aria-hidden />
           </BigButton>
         }
       />
 
-      <div className={`flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:701px)_and_(max-height:799px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row ${big ? 'room-xl' : ''}`}>
+      <div className={`flex min-h-0 flex-1 flex-col gap-4 [@media(min-height:701px)_and_(max-height:799px)]:gap-2 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:flex-row ${big ? 'room-xl' : ''} ${tight ? 'room-tight' : ''}`}>
         <div className="relative flex flex-1 flex-col [@media(max-height:500px)]:min-h-0">
           {/* 루루가 지금 하면 좋은 것을 알려 준다. 낮은 화면(아이폰 SE, 옆으로 돌린 폰)은 메뉴 다섯 개가 다 보이는 게 먼저라
               방 그림 아래쪽에 겹쳐 띄우고, 누르면 치운다. 읽어 주기를 꺼도 안내를 볼 수 있게 (숨기지 않는다).
@@ -167,6 +170,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
             {quiz ? (
               <GuideBubble
                 compact
+                end
                 text={quiz.solved ? t('room.quiz.right', { n: formatNumber(quiz.q.answer) }) : quiz.tried.length > 0 ? `${t('room.quiz.countTogether')} ${t(quiz.q.question)}` : t(quiz.q.question)}
                 say={quiz.solved ? [t('say.room.quizRight')] : quiz.tried.length > 0 ? [t('room.quiz.countTogether'), t(quiz.q.question)] : [t(quiz.q.question)]}
                 expression={quiz.solved ? 'happy' : quiz.tried.length > 0 ? 'cheer' : 'thinking'}
@@ -182,7 +186,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
               />
             )}
           </div>
-          <section data-room-pic="" className={`relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:899px)]:min-h-[150px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px] ${big && !quiz ? BIG_ROOM : three && !quiz ? THREE_ROOM : ''}`}>
+          <section data-room-pic="" className={`relative flex min-h-[240px] flex-1 flex-col [@media(max-height:500px)]:min-h-0 [@media(min-height:701px)_and_(max-height:899px)]:min-h-[150px] [@media(max-height:700px)]:min-h-[150px] [@media(min-height:501px)_and_(max-height:600px)]:!min-h-[110px] ${tight && !quiz ? TIGHT_ROOM : big && !quiz ? BIG_ROOM : three && !quiz ? THREE_ROOM : ''}`}>
             {/* 꾸미기와 같은 확대. 조명·친구·질문으로 세는 물건이 휴대폰에서 44px보다 작을 때 크게 눌러 본다. */}
             <ZoomableRoom className="min-h-0 w-full flex-1">
               <div ref={roomRef} className="h-full w-full">
@@ -380,6 +384,15 @@ const THREE_ROOM = '[@media(min-height:740px)_and_(max-height:899px)]:!min-h-[13
 
 // 아주 큰 글씨: 글과 단추가 커진 만큼 세로 폰에서는 방 그림이 조금 내어 준다 (방 안 단추도 .room-xl 에서 56px 로 두어 서로 겹치지 않는다)
 const BIG_ROOM = '[@media(min-height:740px)_and_(max-width:599px)]:!min-h-[130px] [@media(min-height:900px)_and_(max-width:599px)]:!min-h-[150px]';
+
+// 좁은 폰의 영어로 볼 화면 (세운 폰만). 글씨가 클수록 더 넓은 폰에서도 줄이 늘어난다.
+// 높이 600 이하는 안내가 방 위에 떠 있어 이미 짧다: 가장 좁은 폰의 보통·조금 큰 글씨에서만 줄어든다
+const TIGHT = {
+  normal: '(min-height: 601px) and (max-width: 379px), (min-height: 501px) and (max-width: 339px)',
+  large: '(min-height: 601px) and (max-width: 480px), (min-height: 501px) and (max-width: 339px)',
+  xlarge: '(min-height: 601px) and (max-width: 480px)',
+} as const;
+const TIGHT_ROOM = '[@media(min-height:601px)]:!min-h-[130px] [@media(min-height:601px)_and_(max-height:700px)]:[html[data-text=xlarge]_&]:!min-h-[110px] [@media(min-height:900px)]:!min-h-[150px]';
 
 // 작은 단추 안 이름 듣기: 낮은 화면에서는 자리가 없어 숨김
 const EXTRA_SPEAK = 'bg-cream/90 [@media(max-height:739px)]:hidden';
