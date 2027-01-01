@@ -47,7 +47,7 @@ export default function ChoiceButtons({ choices, scene, tried = [], chosen = nul
             disabled={isTried || chosen !== null || locked}
             onClick={() => onChoose(c)}
             aria-label={isTried ? t('math.a11y.triedChoice', { choice: label }) : label}
-            className={`relative flex min-h-[72px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:335px)]:!min-h-[48px] [@media(min-height:501px)_and_(max-height:700px)]:min-h-[60px] items-center justify-center gap-2 rounded-3xl ${items && choices.length > 3 ? 'px-1 [@media(min-height:501px)_and_(max-height:600px)]:!py-0.5' : longWord ? 'px-1' : 'px-3'} py-2 font-bold shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${
+            className={`relative flex min-h-[72px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:335px)]:!min-h-[48px] [@media(min-height:501px)_and_(max-height:700px)]:min-h-[60px] items-center justify-center gap-2 rounded-3xl ${items && choices.length > 3 ? 'px-1 [@media(min-height:501px)_and_(max-height:600px)]:!py-0.5' : longWord ? 'px-1' : 'px-3'} py-2 font-bold shadow-pop ${
               // 비교 문제 답(글자)은 좁은 폰에서도 한 줄에 3개가 들어가도록 조금 작게, 필요하면 두 줄
               numeric ? `text-4xl ${isTried ? "[html[data-text='xlarge']_&]:text-3xl" : ''}` : items ? 'text-xl' : longWord ? 'text-[min(1.05rem,4.1vw)] leading-tight' : 'text-lg leading-tight sm:text-xl'
             } ${isChosen ? 'bg-sage ring-4 ring-wood' : 'bg-cream'} ${isTried ? TRIED : locked && !isChosen ? RESTING : ''}`}

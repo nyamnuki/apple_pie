@@ -126,7 +126,7 @@ export default function PracticeScreen({ onBack }: { onBack: () => void }) {
     );
   }
 
-  const card = 'flex min-h-[72px] min-w-0 flex-1 items-center gap-3 rounded-3xl py-2 pl-3 pr-2 text-left text-lg font-bold leading-tight shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm';
+  const card = 'flex min-h-[72px] min-w-0 flex-1 items-center gap-3 rounded-3xl py-2 pl-3 pr-2 text-left text-lg font-bold leading-tight shadow-pop';
   return (
     <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat">
       <ScreenHeader title={t('practice.title')} onBack={onBack} />

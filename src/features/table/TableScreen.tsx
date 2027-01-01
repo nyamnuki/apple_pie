@@ -254,7 +254,7 @@ function Filling({ round, index, total, onBack, onNext }: { round: TableRound; i
               {round.picks.map((p) => {
                 const off = wrong.includes(pieceId(p));
                 return (
-                  <button key={pieceId(p)} type="button" data-table-pick={pieceId(p)} aria-label={name(t, p)} disabled={off} onClick={() => pick(p)} className={`tap h-[min(72px,14vh)] min-h-[52px] min-w-0 rounded-2xl border-2 border-bark/25 bg-cream p-1.5 ${off ? TRIED : ''}`}>
+                  <button key={pieceId(p)} type="button" data-table-pick={pieceId(p)} aria-label={name(t, p)} disabled={off} onClick={() => pick(p)} className={`h-[min(72px,14vh)] min-h-[52px] min-w-0 rounded-2xl border-2 border-bark/25 bg-cream p-1.5 ${off ? TRIED : ''}`}>
                     {off && <TriedMark picture />}
                     <PieceArt piece={p} />
                   </button>

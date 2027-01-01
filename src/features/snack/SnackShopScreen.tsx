@@ -60,7 +60,7 @@ export default function SnackShopScreen({ shopId, onBack }: { shopId: SnackShopI
                 type="button"
                 onClick={() => pick(snack.id)}
                 data-snack={snack.id}
-                className="flex min-h-[112px] w-full flex-col items-center justify-center gap-1 rounded-2xl bg-apricot/40 p-2 text-center active:translate-y-0.5"
+                className="flex min-h-[112px] w-full flex-col items-center justify-center gap-1 rounded-2xl bg-apricot/40 p-2 text-center"
               >
                 <AssetIcon path={snack.assetPath} emoji={snack.emoji} size={56} />
                 <span className="max-w-full text-base font-bold leading-tight [overflow-wrap:anywhere]">{t(`snack.items.${snack.id}`)}</span>

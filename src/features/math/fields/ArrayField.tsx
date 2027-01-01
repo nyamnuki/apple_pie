@@ -41,7 +41,7 @@ export default function ArrayField({ scene, mode, onDone }: { scene: Scene; mode
           );
           const frame = `flex items-center gap-2 rounded-2xl px-2 ${thin ? 'border-2' : 'min-h-14 border-4 py-1'} ${n >= 0 ? 'border-wood/60 bg-apricot/50' : 'border-dashed border-oak/60 bg-cream/70'}`;
           return mode === 'interactive' && n < 0 ? (
-            <button key={row} type="button" onClick={() => pick(row)} aria-label={t('math.a11y.countRow', { n: formatNumber(scene.cols) })} className={`${frame} shadow-pop-sm transition-transform active:scale-[0.98]`}>
+            <button key={row} type="button" onClick={() => pick(row)} aria-label={t('math.a11y.countRow', { n: formatNumber(scene.cols) })} className={`${frame} shadow-pop-sm`}>
               {body}
             </button>
           ) : (

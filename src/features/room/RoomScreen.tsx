@@ -407,7 +407,7 @@ function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: 
       type="button"
       data-small=""
       onClick={onClick}
-      className={`relative flex min-h-[52px] [@media(max-height:400px)]:min-h-[48px] [@media(max-height:400px)]:py-0 min-w-0 flex-1 items-center gap-2 rounded-2xl border-2 border-bark/15 ${tone} px-2.5 py-1 text-left text-base font-bold leading-tight shadow-pop-sm active:translate-y-0.5`}
+      className={`relative flex min-h-[52px] [@media(max-height:400px)]:min-h-[48px] [@media(max-height:400px)]:py-0 min-w-0 flex-1 items-center gap-2 rounded-2xl border-2 border-bark/15 ${tone} px-2.5 py-1 text-left text-base font-bold leading-tight shadow-pop-sm`}
       {...rest}
     >
       <span className="shrink-0" aria-hidden="true">

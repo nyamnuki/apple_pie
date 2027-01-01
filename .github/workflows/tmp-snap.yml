@@ -14,27 +14,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: [after, tests, webkit]
+        g: [s1, s2, s3, s4, before, after, tests, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
-      - if: startsWith(matrix.g, 'before')
-        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src
+      - if: matrix.g == 'before'
+        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src tailwind.config.js
       - run: npx tsc --noEmit
       - run: |
           B=${{ matrix.g == 'webkit' && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
-      - if: matrix.g == 'before'
-        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzRow.spec.ts --grep "수업"
-        env: { VARIANT: before }
-      - if: matrix.g == 'before-hint'
-        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzRow.spec.ts --grep-invert "수업"
-        env: { VARIANT: before }
-      - if: matrix.g == 'after'
-        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzRow.spec.ts
+      - if: startsWith(matrix.g, 's')
+        run: g=${{ matrix.g }}; npx playwright test --project=chromium --retries=0 --workers=4 --shard=${g#s}/4 tests/zzPress.spec.ts
+      - if: matrix.g == 'before' || matrix.g == 'after'
+        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzShot.spec.ts
+        env: { VARIANT: '${{ matrix.g }}' }
       - if: matrix.g == 'tests'
-        run: npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/stageRow.spec.ts tests/today.spec.ts tests/contrast.spec.ts tests/lessonFit.spec.ts
+        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/press.spec.ts tests/tapFeel.spec.ts tests/noLoupe.spec.ts tests/moonlight.spec.ts tests/ui.spec.ts tests/still.spec.ts tests/taps.spec.ts
       - if: matrix.g == 'webkit'
-        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/stageRow.spec.ts
+        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/press.spec.ts tests/tapFeel.spec.ts tests/noLoupe.spec.ts

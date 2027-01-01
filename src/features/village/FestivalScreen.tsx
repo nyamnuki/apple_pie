@@ -135,7 +135,7 @@ export default function FestivalScreen({ start, onLesson, onMap }: Props) {
                 aria-label={label}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => goPlace(p)}
-                className={`absolute flex items-start justify-end rounded-2xl outline-offset-2 ${art.painted ? '' : 'border-2 border-bark/40 bg-cream/80'}`}
+                className={`tap absolute flex items-start justify-end rounded-2xl outline-offset-2 ${art.painted ? '' : 'border-2 border-bark/40 bg-cream/80'}`}
                 style={{
                   left: `calc(${p.spot.x}% - max(${big ? 22 : 13}%, 24px))`,
                   top: `calc(${p.spot.y}% - max(${big ? 6 : 6.5}%, 24px))`,

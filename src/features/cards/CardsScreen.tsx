@@ -219,7 +219,7 @@ function Making({ round, fresh, index, total, onBack, onNext }: { round: CardsRo
                 aria-label={t(i === 0 ? 'cards.a11y.tens' : 'cards.a11y.ones', { n: n === null ? t('cards.a11y.empty') : num(n) })}
                 disabled={done !== null || n === null}
                 onClick={() => takeBack(i)}
-                className={`${CARD} h-[76px] w-[56px] border-4 text-4xl text-bark ${n === null ? 'border-dashed border-bark/40' : done ? 'border-moss bg-cream' : 'border-wood bg-cream shadow-pop-sm active:translate-y-0.5'}`}
+                className={`${CARD} h-[76px] w-[56px] border-4 text-4xl text-bark ${n === null ? 'border-dashed border-bark/40' : done ? 'border-moss bg-cream' : 'border-wood bg-cream shadow-pop-sm'}`}
               >
                 {n === null ? '' : num(n)}
               </button>
@@ -240,7 +240,7 @@ function Making({ round, fresh, index, total, onBack, onNext }: { round: CardsRo
                 {round.cards.map((n) => {
                   const off = full || put.includes(n);
                   return (
-                    <button key={n} type="button" data-cards-pick={n} aria-label={num(n)} disabled={off} onClick={() => place(n)} className={`${CARD} min-h-[64px] min-w-0 max-w-[96px] flex-1 bg-sun text-4xl text-bark shadow-pop active:translate-y-1 active:shadow-pop-sm [@media(max-height:335px)]:!min-h-[52px] ${off ? USED : ''}`}>
+                    <button key={n} type="button" data-cards-pick={n} aria-label={num(n)} disabled={off} onClick={() => place(n)} className={`${CARD} min-h-[64px] min-w-0 max-w-[96px] flex-1 bg-sun text-4xl text-bark shadow-pop [@media(max-height:335px)]:!min-h-[52px] ${off ? USED : ''}`}>
                       {num(n)}
                     </button>
                   );

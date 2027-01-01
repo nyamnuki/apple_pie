@@ -224,7 +224,7 @@ function Listening({ round, index, total, onBack, onNext }: { round: HearRound; 
               const on = done !== null && x === n;
               const off = wrong.includes(x);
               return (
-                <button key={x} type="button" data-hear-pick={x} aria-label={num(x)} disabled={off} onClick={() => pick(x)} className={`tap flex min-h-[52px] min-w-0 items-center justify-center rounded-3xl border-4 p-0.5 ${on ? 'border-moss bg-cream' : 'border-transparent'} ${off ? TRIED : ''}`}>
+                <button key={x} type="button" data-hear-pick={x} aria-label={num(x)} disabled={off} onClick={() => pick(x)} className={`flex min-h-[52px] min-w-0 items-center justify-center rounded-3xl border-4 p-0.5 ${on ? 'border-moss bg-cream' : 'border-transparent'} ${off ? TRIED : ''}`}>
                   {off && <TriedMark picture />}
                   <NumberApple n={num(x)} />
                 </button>

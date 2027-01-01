@@ -218,7 +218,7 @@ function Fitting({ round, index, total, onBack, onNext }: { round: PieceRound; i
               {picks.map((p, i) => {
                 const off = wrong.includes(i);
                 return (
-                  <button key={i} type="button" data-piece-pick={i} aria-label={t('piece.a11y.piece', { n: num(i + 1) })} disabled={off} onClick={() => pick(i)} className={`tap h-[min(84px,15vh)] min-h-[56px] min-w-0 rounded-2xl border-2 border-bark/25 bg-cream p-1 ${off ? TRIED : ''}`}>
+                  <button key={i} type="button" data-piece-pick={i} aria-label={t('piece.a11y.piece', { n: num(i + 1) })} disabled={off} onClick={() => pick(i)} className={`h-[min(84px,15vh)] min-h-[56px] min-w-0 rounded-2xl border-2 border-bark/25 bg-cream p-1 ${off ? TRIED : ''}`}>
                     {off && <TriedMark picture />}
                     <ShapeArt shape={p} />
                   </button>
