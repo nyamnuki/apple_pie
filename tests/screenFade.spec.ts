@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { goToRegion, makeSave, seed, startApp } from './helpers';
 import { GAMES, OPEN, openBonus } from './bonusGames';
 import { mash } from './mash';
+import { en } from '../src/i18n/locales/en';
 import { ko } from '../src/i18n/locales/ko';
 
 // 화면이 바뀔 때: 앞 화면의 바탕이 얇게 덮였다가 걷힌다 (src/components/screenFade.ts).
@@ -11,8 +12,8 @@ const QUIET = { voice: false, music: false, sound: false, breakMinutes: 0, reduc
 const veil = (page: Page) => page.locator('[data-screen-veil]');
 
 // 덮개가 생길 때마다 적는다. blocked: 그 순간 눌러도 닿지 않는 단추 (덮개가 가로막으면 여기에 모인다)
-async function open(page: Page, { settings = {}, hold = false } = {}) {
-  await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+async function open(page: Page, { settings = {}, hold = false, locale = 'ko' as 'ko' | 'en' } = {}) {
+  await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale });
   await page.context().addInitScript(
     ([s, slow]) => {
       if (s) localStorage.setItem('mathTown.settings', JSON.stringify(s));
@@ -43,10 +44,13 @@ async function open(page: Page, { settings = {}, hold = false } = {}) {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 }
 const veils = (page: Page) => page.evaluate(() => (window as unknown as { __veils: Veil[] }).__veils.splice(0));
-const back = (page: Page) => page.getByRole('button', { name: ko.a11y.goBack, exact: true }).click();
 
-test('화면마다 한 번씩 덮였다가 걷히고, 덮인 동안에도 바로 눌린다', async ({ page }) => {
-  await open(page, { hold: true });
+for (const [locale, textSize, width, height] of [['ko', 'normal', 390, 844], ['ko', 'xlarge', 320, 568], ['en', 'xlarge', 390, 664], ['en', 'normal', 667, 331]] as const)
+test(`화면마다 한 번씩 덮였다가 걷히고, 덮인 동안에도 바로 눌린다 (${locale} ${textSize} ${width}x${height})`, async ({ page }) => {
+  const w = locale === 'ko' ? ko : en;
+  const back = () => page.getByRole('button', { name: w.a11y.goBack, exact: true }).click();
+  await page.setViewportSize({ width, height });
+  await open(page, { hold: true, locale, settings: { textSize } });
   expect(await veils(page)).toEqual([]); // 앱을 처음 열 때는 덮지 않는다
   const moved = async (from: string) => {
     await expect(veil(page)).toHaveCount(1);
@@ -67,19 +71,19 @@ test('화면마다 한 번씩 덮였다가 걷히고, 덮인 동안에도 바로
     })).toBe(true);
   };
   // 덮개를 오래 잡아 둔 채로 계속 누른다: 모두 바로 눌린다
-  await page.getByRole('button', { name: ko.a11y.openSettings }).click();
+  await page.getByRole('button', { name: w.a11y.openSettings }).click();
   await moved('from-mist');
-  await back(page);
+  await back();
   await moved('bg-cream');
-  await page.getByRole('button', { name: ko.menu.start, exact: true }).click();
+  await page.getByRole('button', { name: w.menu.start, exact: true }).click();
   await moved('from-mist');
-  await page.getByRole('button', { name: ko.menu.play, exact: true }).click();
+  await page.getByRole('button', { name: w.menu.play, exact: true }).click();
   await moved('from-apricot');
-  await goToRegion(page, new RegExp(`^${ko.regions.acornVillage}`));
+  await goToRegion(page, new RegExp(`^${w.regions.acornVillage}`));
   await moved('pixel-meadow');
-  await page.getByRole('button', { name: ko.lessons.counting1.title }).first().click();
+  await page.getByRole('button', { name: w.lessons.counting1.title }).first().click();
   await moved('from-sky');
-  await back(page);
+  await back();
   await page.evaluate(() => document.getElementById('hold')!.remove());
   await expect(veil(page)).toHaveCount(0);
 });
