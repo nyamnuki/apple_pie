@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
@@ -121,6 +122,7 @@ function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidR
   const { ask, solid } = round;
   const [found, setFound] = useState<ThingId[]>([]); // find: 찾아낸 물건
   const [wrong, setWrong] = useState<string[]>([]);
+  const [slipped, setSlipped] = useState(false); // 방금 누른 것이 틀렸는지 (찾기에서 다음 것을 맞게 누르면 ✕ 표시를 치운다)
   const [hinted, setHinted] = useState(false);
   const [rolled, setRolled] = useState<ThingId | null>(null); // roll: 비탈에 놓아 본 물건
   const [done, setDone] = useState<'found' | 'together' | null>(null);
@@ -130,6 +132,7 @@ function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidR
     play.tryAgain();
     const tried = [...wrong, c];
     setWrong(tried);
+    setSlipped(true);
     if (tried.length < 2) return;
     setDone('together'); // 두 번 틀리면 같이 본다
     if (ask === 'find') setFound(right);
@@ -146,6 +149,7 @@ function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidR
     if (ask !== 'find') return win();
     const all = [...found, id];
     setFound(all);
+    setSlipped(false);
     if (all.length === right.length) win();
     else play.place();
   };
@@ -198,7 +202,7 @@ function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidR
           {!done && !helped && <HintButton slim onHint={hint} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble answer={answerMark(done, slipped ? wrong.length : 0)} waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section
           data-solids-board={solid}

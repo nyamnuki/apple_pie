@@ -10,26 +10,28 @@ concurrency:
 jobs:
   snap:
     runs-on: ubuntu-24.04
-    timeout-minutes: 28
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        project: [chromium, iphone]
-        v: [after]
-        g: [en, tests]
+        g: [ko-normal, ko-large, ko-xlarge, en-normal, en-large, en-xlarge, before, tests, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
-      - if: matrix.v == 'before'
+      - if: matrix.g == 'before'
         run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src
       - run: npx tsc --noEmit
       - run: |
-          B=${{ matrix.project == 'iphone' && 'webkit' || 'chromium' }}
+          B=${{ matrix.g == 'webkit' && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
-      - if: matrix.g != 'tests'
-        run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 tests/zzVillage.spec.ts --grep "마을 ${{ matrix.g }} "
-        env: { VARIANT: "${{ matrix.v }}" }
+      - if: matrix.g == 'before'
+        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzMark.spec.ts --grep "표시 ko-normal "
+        env: { VARIANT: before }
+      - if: matrix.g != 'tests' && matrix.g != 'before' && matrix.g != 'webkit'
+        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzMark.spec.ts --grep "표시 ${{ matrix.g }} "
       - if: matrix.g == 'tests'
-        run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 tests/villageList.spec.ts tests/villageFirst.spec.ts tests/shortScreen.spec.ts --pass-with-no-tests
+        run: npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/answerMark.spec.ts
+      - if: matrix.g == 'webkit'
+        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/answerMark.spec.ts

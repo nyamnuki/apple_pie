@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerE
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
@@ -175,7 +176,7 @@ function Digit({ n, index, dotted, onBack, onNext }: { n: number; index: number;
           {!done && !demo && <HintButton slim onHint={() => setDemo({ stroke: pen.stroke, at: pen.at })} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} tapReads brief={!done && index > 0} say={say} soon={[t('math.rightPrefix')]} />
+          <GuideBubble answer={answerMark(done)} waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} tapReads brief={!done && index > 0} say={say} soon={[t('math.rightPrefix')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div

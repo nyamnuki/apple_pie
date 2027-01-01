@@ -2,6 +2,7 @@ import { useEffect, useReducer, useRef, type ReactNode } from 'react';
 import AppShell from '../../../components/AppShell';
 import ScreenHeader from '../../../components/ScreenHeader';
 import GuideBubble from '../../../components/GuideBubble';
+import { answerMark } from '../../../components/AnswerMark';
 import BigButton from '../../../components/BigButton';
 import ChoiceButtons from './ChoiceButtons';
 import PlayBoard from './PlayBoard';
@@ -86,7 +87,7 @@ export default function ProblemScreen({ lesson, title, status, actions, nextLabe
           </span>
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble quiet={quick?.quiet && !attempt.solved && attempt.level === 0} dense waiting={!attempt.solved} inPlay compact speaker="lulu" expression={attempt.solved ? 'happy' : attempt.level > 0 ? 'cheer' : 'thinking'} text={text} say={say} soon={attempt.solved ? [] : [sayPart('correct'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} />
+          <GuideBubble answer={answerMark(attempt.solved && (attempt.assisted ? 'together' : 'found'), attempt.wrong.length)} quiet={quick?.quiet && !attempt.solved && attempt.level === 0} dense waiting={!attempt.solved} inPlay compact speaker="lulu" expression={attempt.solved ? 'happy' : attempt.level > 0 ? 'cheer' : 'thinking'} text={text} say={say} soon={attempt.solved ? [] : [sayPart('correct'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} />
         </div>
         <PlayBoard scene={lesson.apply}>
           {/* 직접 해 보기 → 같이 해 보기로 넘어갈 때 장면을 새로 연다 (안 그러면 이미 끝난 장면으로 남아 시범이 끝나지 않는다) */}

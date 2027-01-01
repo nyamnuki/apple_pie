@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type PointerEvent } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import { RotateCcw, RotateCw } from '../../components/icons';
@@ -231,7 +232,7 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
           {!done && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={whole} tapReads brief={!done && said === null && !whole} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), t('setClock.exact', { now: target.now })]} />
+          <GuideBubble answer={answerMark(done, said ? tries : 0)} waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={whole} tapReads brief={!done && said === null && !whole} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), t('setClock.exact', { now: target.now })]} />
         </div>
         <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 [@media(max-height:500px)]:flex-row">
           {/* 맞출 시각 */}

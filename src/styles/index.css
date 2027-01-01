@@ -563,6 +563,48 @@ html[data-text='xlarge'] .end-buttons button svg {
     animation: reward-bag 0.9s ease-out both;
   }
 }
+/* 답한 뒤의 표시 (AnswerMark.tsx): 친구의 아래쪽 어깨에 걸친다. 말풍선 테두리는 그림자로 둘러 자리를 차지하지 않는다 */
+.answer-mark {
+  right: -9px;
+  bottom: -5px;
+  box-shadow: 0 0 0 2px rgb(var(--color-cream)), 0 2px 5px 1px rgb(var(--color-text) / 0.35);
+}
+html:not([data-reduce-motion]) .answer-mark {
+  animation: pop 0.25s ease-out both;
+}
+html:not([data-reduce-motion]) .answer-mark[data-answer-mark='again'] {
+  animation: pop 0.25s ease-out both, shake 0.4s ease-in-out 0.25s;
+}
+.storybook-card[data-answer] {
+  border-color: rgb(var(--color-wood));
+}
+.storybook-card[data-answer='right'] {
+  box-shadow: 0 0 0 4px rgb(var(--color-sage));
+}
+.storybook-card[data-answer='again'] {
+  box-shadow: 0 0 0 4px rgb(var(--color-coral));
+}
+.storybook-card[data-answer='together'] {
+  box-shadow: 0 0 0 4px rgb(var(--color-sun));
+}
+/* 옆으로 돌린 낮은 폰의 긴 말: 친구 그림은 빼고(GuideBubble side) 표시만 말풍선 왼쪽 위 귀퉁이에 */
+@media (max-height: 400px) {
+  .answer-alone {
+    width: 0;
+    margin-right: -6px;
+  }
+  .answer-alone > :first-child {
+    display: none;
+  }
+  .answer-alone > .answer-mark {
+    right: auto;
+    bottom: auto;
+    left: -16px;
+    top: -14px;
+    width: 26px;
+    height: 26px;
+  }
+}
 @keyframes hint-still {
   0%,
   100% {

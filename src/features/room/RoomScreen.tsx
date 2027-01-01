@@ -6,6 +6,7 @@ import RoomView from './RoomView';
 import ZoomableRoom from './decorate/ZoomableRoom';
 import { useRoom } from './RoomProvider';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import { useGame } from '../../app/GameProvider';
 import { newCraftableCount, roomTip, unplacedCount } from './roomTip';
 import { freshBonusRegions } from '../bonus/bonus';
@@ -173,6 +174,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                 end
                 text={quiz.solved ? t('room.quiz.right', { n: formatNumber(quiz.q.answer) }) : quiz.tried.length > 0 ? `${t('room.quiz.countTogether')} ${t(quiz.q.question)}` : t(quiz.q.question)}
                 say={quiz.solved ? [t('say.room.quizRight')] : quiz.tried.length > 0 ? [t('room.quiz.countTogether'), t(quiz.q.question)] : [t(quiz.q.question)]}
+                answer={answerMark(quiz.solved, quiz.tried.length)}
                 expression={quiz.solved ? 'happy' : quiz.tried.length > 0 ? 'cheer' : 'thinking'}
               />
             ) : (

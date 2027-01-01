@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
@@ -150,7 +151,7 @@ function Covered({ round, index, onBack, onNext }: { round: CoverRound; index: n
           {covered && !done && !slots && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || (!covered && index === 0)} tapReads brief={!covered && index > 0} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), whole]} />
+          <GuideBubble answer={answerMark(done, wrong.length)} waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || (!covered && index === 0)} tapReads brief={!covered && index > 0} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), whole]} />
         </div>
         <section className="flex min-h-[170px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div
