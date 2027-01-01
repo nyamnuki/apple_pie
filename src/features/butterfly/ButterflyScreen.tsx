@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
@@ -218,7 +219,7 @@ function Folding({ round, fresh, kinds, index, total, onBack, onNext }: { round:
           {!done && !hinted && tries === 0 && <HintButton slim onHint={hint} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : tries > 0 ? 'cheer' : 'thinking'} text={text} asked={(hinted || fresh) && tries === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble answer={answerMark(done, said ? tries : 0)} waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : tries > 0 ? 'cheer' : 'thinking'} text={text} asked={(hinted || fresh) && tries === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section
           data-wing-board={JSON.stringify(round)}

@@ -4,6 +4,7 @@ import AppShell from '../../components/AppShell';
 import BigButton from '../../components/BigButton';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import StageProgress from './components/StageProgress';
 import { OpponentPortrait } from '../world/WorldArt';
 import { OPPONENT_OF } from '../world/opponents';
@@ -437,7 +438,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
             )}
           </div>
           <div className="[grid-area:guide]">
-            <GuideBubble dense waiting={myTurn} text={guide} say={guideSay} soon={guideSoon} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
+            <GuideBubble answer={state.stage === 'apply' ? answerMark(state.solved && (state.assisted ? 'together' : 'found'), state.wrong.length) : null} dense waiting={myTurn} text={guide} say={guideSay} soon={guideSoon} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
           </div>
 
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}

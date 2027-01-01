@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
@@ -240,7 +241,7 @@ function Making({ round, index, onBack, onNext }: { round: GraphRound; index: nu
           {!ready && !hinted && tries === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : look.length > 0 || wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={(hinted || index === 0) && tries === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble answer={answerMark(done ?? (wrong.length > 0 ? null : ready), ready ? wrong.length : look.length > 0 ? tries : 0)} waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : look.length > 0 || wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={(hinted || index === 0) && tries === 0} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section data-graph-board={roundId(round)} data-graph-state={state} className="flex min-h-[150px] flex-1 justify-center gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={t('graph.a11y.pile', { list: round.counts.map((n, k) => `${name(k)} ${num(n)}`).join(', ') })} className="flex min-w-0 flex-[4] flex-col items-center">

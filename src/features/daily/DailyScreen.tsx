@@ -6,6 +6,7 @@ import { getResource } from '../../data/resources/resources';
 import { STAMPS_PER_GOLDEN, goldenForStamp } from '../../app/gameState';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import BigButton from '../../components/BigButton';
 import ChoiceButtons from '../math/components/ChoiceButtons';
 import PlayBoard from '../math/components/PlayBoard';
@@ -106,7 +107,7 @@ export default function DailyScreen({ onBack }: { onBack: () => void }) {
           {canHint(attempt) && <HintButton onHint={() => act({ type: 'hint', handsOn: lesson.apply.kind !== 'chain' })} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble dense waiting={!solved} inPlay compact text={text} say={say} soon={solved ? [] : [sayPart('correct'), t('daily.stamp'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
+          <GuideBubble answer={answerMark(solved && (assisted ? 'together' : 'found'), wrong.length)} dense waiting={!solved} inPlay compact text={text} say={say} soon={solved ? [] : [sayPart('correct'), t('daily.stamp'), t('math.tryAgain'), ...(['hint1', 'hint2', 'hint3'] as const).map(sayPart)]} speaker={GUIDE_OF[lesson.region]} expression={solved ? 'happy' : level > 0 ? 'cheer' : 'thinking'} />
         </div>
         <PlayBoard scene={lesson.apply}>
           <SceneField

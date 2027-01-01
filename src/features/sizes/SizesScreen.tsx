@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
@@ -189,7 +190,7 @@ function Ordering({ round, fresh, index, onBack, onNext }: { round: SizeRound; f
           {!done && !helped && <HintButton aside onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : misses > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={done ? [prefix] : misses > 0 ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
+          <GuideBubble answer={answerMark(done, shaken ? misses : 0)} waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : misses > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={done ? [prefix] : misses > 0 ? [t('math.tryAgain')] : []} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain')]} />
         </div>
         <section role="group" aria-label={ask} data-sizes-board={order.join('')} data-sizes-state={done ?? 'open'} data-sizes-kind={kind} className={`flex min-h-[176px] flex-1 gap-2 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 ${kind === 'length' || tilt ? 'flex-col' : ''}`}>
           {tilt && (

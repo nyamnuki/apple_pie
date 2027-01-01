@@ -4,6 +4,7 @@ import { firstTimeToday } from '../services/speech/dailyRead';
 import { Volume2 } from './icons';
 import { HEAD_BUTTON, SoundSpot } from './soundSpot';
 import Character from './characters/Character';
+import AnswerMark, { type Answer } from './AnswerMark';
 import { CHARACTERS, type CharacterId, type Expression } from '../data/characters/characters';
 import { useI18n } from '../i18n';
 import { useSound } from '../services/audio/SoundProvider';
@@ -29,6 +30,7 @@ interface Props {
   waiting?: boolean; // 아이가 할 차례: 한동안 가만히 있으면 이 말을 한 번 더 읽는다 (useStill.ts)
   dense?: boolean; // 수업, 오늘의 문제, 바구니, 짧은 확인, 카드가 많은 놀이: 낮은 가로 화면(옆으로 돌린 아이폰 SE)에서 말풍선을 더 작게
   end?: boolean; // 놀이가 끝난 화면: 세로 화면의 아주 큰 글씨에서 친구를 작게 하고 스피커를 위로 올려 글이 넓게 흐르게 (좁은 폰에서 한 줄에 두 글자씩 놓이던 것)
+  answer?: Answer | null; // 방금 한 답이 맞았는지 틀렸는지: 친구 옆의 표시와 말풍선 테두리 (AnswerMark.tsx). 답을 고르는 화면은 모두 넘긴다
   daily?: string; // 화면 이름: 들어올 때의 첫 안내는 그날 한 번만 저절로 읽는다 (그 뒤 바뀌는 말은 그대로 읽는다)
 }
 
@@ -36,7 +38,7 @@ interface Props {
 // 화면 읽기 프로그램이 바뀐 말을 읽어 주도록 aria-live 를 쓴다.
 // 스피커 버튼은 놀이 화면에서는 머리말 오른쪽 끝에(soundSpot.ts), 다른 화면에서는 말풍선 안에 있다.
 // 스피커 버튼을 누르면 소리 내어 읽어 주고, 설정의 '읽어 주기'가 켜져 있으면 말이 바뀔 때마다 자동으로 읽는다.
-export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, tapReads = false, asked = false, brief = false, quiet = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, end = false, daily }: Props) {
+export default function GuideBubble({ text, expression: mood = 'default', speaker = 'lulu', compact = false, say, tapReads = false, asked = false, brief = false, quiet = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, end = false, answer = null, daily }: Props) {
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted, textSize } = useSound();
   const summary = short || (inPlay && textSize === 'xlarge');
@@ -62,6 +64,9 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   const readable = speakable && onTap.length > 0;
   const spot = useContext(SoundSpot);
   const inside = readable && !spot; // 스피커가 말풍선 안에 있다
+  // 답한 뒤에는 친구 얼굴도 어느 놀이에서나 같다: 맞으면 기쁨, 틀리면 응원
+  const expression = answer ? (answer.kind === 'again' ? 'cheer' : 'happy') : mood;
+  const cheer = bounce === 'cheer' || answer?.kind === 'right'; // 스스로 맞히면 어느 놀이에서나 똑같이 크게 폴짝
   const first = useRef(true);
   // 한동안 가만히 있을 때 한 번 더 읽을 말: 스피커를 눌렀을 때와 같다 (녹음이 없는 안내도 기기 음성으로 들려준다)
   const againKey = onTap.join('\n');
@@ -96,10 +101,12 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   return (
     <div className={`flex items-start gap-3 ${side ? '[@media(max-height:400px)]:!gap-1.5' : ''}`}>
       {/* 기쁘거나 놀랄 때 한 번 폴짝 (표정이 바뀔 때마다 다시) */}
-      <span key={`${expression}-${bounce ?? ''}`} className={`${bounce === 'cheer' && !summary ? 'animate-cheer-hop' : expression === 'happy' || expression === 'surprised' ? 'animate-hop' : ''} ${side ? (text.length > 36 ? '[@media(max-height:400px)]:hidden' : '[@media(max-height:400px)]:[zoom:0.67]') : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:[zoom:0.67]' : ''}`}>
+      <span key={`${expression}-${cheer ? 'cheer' : ''}`} className={`relative shrink-0 ${cheer && !summary ? 'animate-cheer-hop' : expression === 'happy' || expression === 'surprised' ? 'animate-hop' : ''} ${side ? (text.length > 36 ? (answer ? 'answer-alone' : '[@media(max-height:400px)]:hidden') : '[@media(max-height:400px)]:[zoom:0.67]') : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:[zoom:0.67]' : ''}`}>
         <Character id={speaker} expression={expression} size={summary ? 48 : compact ? 58 : 72} bob />
+        {/* 답 표시는 친구의 아래쪽 어깨에: 말풍선의 글을 가리거나 자리를 밀지 않는다 */}
+        {answer && <AnswerMark answer={answer} />}
       </span>
-      <div className={`storybook-card relative min-w-0 flex-1 rounded-3xl rounded-tl-none ${summary ? 'min-h-[48px]' : 'min-h-[3.5rem]'}`}>
+      <div data-answer={answer?.kind} className={`storybook-card relative min-w-0 flex-1 rounded-3xl rounded-tl-none ${summary ? 'min-h-[48px]' : 'min-h-[3.5rem]'}`}>
         <p aria-live="polite" aria-label={`${t('math.a11y.guide', { name: tKey(CHARACTERS[speaker].nameKey) })}: ${text}`} className={`${summary ? 'pl-4' : 'pl-5'} font-semibold ${summary ? 'truncate py-2.5 text-xl' : compact ? 'py-3 text-lg leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:700px)]:text-base [@media(min-height:501px)_and_(max-height:700px)]:leading-snug' : 'py-4 text-xl leading-snug [@media(max-height:400px)]:py-2 [@media(max-height:400px)]:text-lg [@media(max-height:400px)]:leading-snug [@media(min-height:501px)_and_(max-height:700px)]:py-2.5 [@media(min-height:501px)_and_(max-height:700px)]:text-lg [@media(min-height:501px)_and_(max-height:700px)]:leading-snug'} ${inside ? 'pr-16' : !spot ? 'pr-12' : summary ? 'pr-9' : 'pr-4'} ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:!py-2 [@media(min-height:501px)_and_(max-height:700px)]:!pr-3 [@media(min-height:501px)_and_(max-height:600px)]:!text-base [@media(min-height:501px)_and_(max-height:600px)]:!leading-tight' : ''} ${side ? `[@media(max-height:400px)]:!py-2 [@media(max-height:400px)]:!pl-3 [@media(max-height:400px)]:!pr-2 [@media(max-height:400px)]:!leading-tight ${text.length > 60 ? '[@media(max-height:400px)]:!text-[15px]' : '[@media(max-height:400px)]:!text-base'}` : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:!pl-4 [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:!pr-3 [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:!text-lg' : ''}`}>
           {/* 스피커가 말풍선 밖에 있으면 오른쪽 위 풀잎만 비켜 간다 (첫 줄만 조금 짧게) */}
           {spot && !summary && <span aria-hidden="true" className="float-right block h-5 w-7" />}
