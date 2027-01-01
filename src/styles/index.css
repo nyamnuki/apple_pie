@@ -1321,8 +1321,8 @@ html .village-tight .village-bubble p > span {
   width: 28px;
   height: 28px;
 }
-/* 가장 좁은 폰: 놀이가 다섯인 마을도 동그라미와 스티커가 한 줄에 */
-@media (max-width: 340px) {
+/* 가장 작은 폰(세로와 가로): 놀이가 다섯인 마을도 동그라미와 스티커가 한 줄에 */
+@media (max-width: 340px), (max-height: 500px) and (max-width: 639px) {
   .village-tight .village-sign > span > :nth-child(3) {
     column-gap: 8px;
   }
@@ -1341,10 +1341,10 @@ html .village-tight .village-bubble p > span {
 }
 @media (max-height: 500px) and (max-width: 639px) {
   .village-tight .village-sign {
-    max-width: 240px;
+    max-width: 248px;
   }
 }
-@media (max-height: 500px) and (min-width: 640px) {
+@media (max-height: 500px) and (min-width: 660px) {
   .village-tight .village-sign > svg {
     grid-row: 1 / 3;
     width: 34px;
