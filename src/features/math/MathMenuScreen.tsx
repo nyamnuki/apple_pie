@@ -54,7 +54,7 @@ const TIGHT = {
   en: {
     normal: '(max-height: 500px) and (min-width: 560px) and (max-width: 700px)',
     large: '(max-height: 500px) and (min-width: 560px) and (max-width: 700px), (min-height: 501px) and (max-width: 340px)',
-    xlarge: '(max-height: 500px) and (min-width: 560px) and (max-width: 740px), (min-height: 401px) and (max-height: 500px) and (min-width: 560px), (min-height: 501px) and (max-width: 480px)',
+    xlarge: '(max-height: 500px) and (min-width: 560px), (min-height: 501px) and (max-width: 480px)',
   },
 } as const;
 

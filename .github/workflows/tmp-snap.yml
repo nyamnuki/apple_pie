@@ -16,7 +16,7 @@ jobs:
       matrix:
         project: [chromium, iphone]
         v: [after]
-        g: [ko, en, tests]
+        g: [en, tests]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
