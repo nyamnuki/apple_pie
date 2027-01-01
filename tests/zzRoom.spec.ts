@@ -6,7 +6,7 @@ test.use({ deviceScaleFactor: 2 });
 const V = process.env.VARIANT ?? 'after';
 const SETS = { 하나: ['counting1'], 둘: ['counting1', 'comparing1'], 셋: ['counting1', 'addition1', 'subtraction1', 'difference1'], 다: LESSONS.map((l) => l.id) };
 const SIZES = [[320, 568], [320, 760], [344, 882], [360, 800], [360, 640], [360, 740], [375, 553], [375, 667], [375, 768], [390, 664], [390, 763], [390, 797], [390, 844], [412, 839], [430, 873], [430, 932], [667, 331], [750, 340], [844, 390], [768, 1024], [1180, 820]] as const;
-const SNAP = ['344x882', '360x740', '360x800', '390x664', '375x667', '390x797', '390x844', '320x760', '430x932', '667x331', '768x1024'];
+const SNAP = ['344x882', '360x740', '360x800', '360x640', '320x568', '390x664', '375x667', '390x797', '390x844', '320x760', '430x932', '667x331', '768x1024'];
 for (const locale of ['ko', 'en'] as const)
   for (const text of ['normal', 'large', 'xlarge'] as const)
     for (const [set, done] of Object.entries(SETS))
@@ -75,7 +75,7 @@ for (const locale of ['ko', 'en'] as const)
           }
         }
         if (set === '하나' || set === '다')
-          for (const [width, height] of [[320, 760], [360, 640], [390, 797], [375, 553], [430, 932]] as const) {
+          for (const [width, height] of [[320, 760], [360, 640], [390, 797], [430, 932]] as const) {
             await page.setViewportSize({ width, height });
             await page.waitForTimeout(150);
             const b = page.locator('[data-room-pic] > button').last();

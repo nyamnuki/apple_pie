@@ -385,9 +385,14 @@ const THREE_ROOM = '[@media(min-height:740px)_and_(max-height:899px)]:!min-h-[13
 // 아주 큰 글씨: 글과 단추가 커진 만큼 세로 폰에서는 방 그림이 조금 내어 준다 (방 안 단추도 .room-xl 에서 56px 로 두어 서로 겹치지 않는다)
 const BIG_ROOM = '[@media(min-height:740px)_and_(max-width:599px)]:!min-h-[130px] [@media(min-height:900px)_and_(max-width:599px)]:!min-h-[150px]';
 
-// 좁은 폰의 영어로 볼 화면 폭 (세운 폰만). 글씨가 클수록 더 넓은 폰에서도 줄이 늘어난다
-const TIGHT = { normal: '(min-height: 501px) and (max-width: 379px)', large: '(min-height: 501px) and (max-width: 480px)', xlarge: '(min-height: 501px) and (max-width: 480px)' } as const;
-const TIGHT_ROOM = '[@media(min-height:601px)]:!min-h-[130px] [@media(min-height:900px)]:!min-h-[150px]';
+// 좁은 폰의 영어로 볼 화면 (세운 폰만). 글씨가 클수록 더 넓은 폰에서도 줄이 늘어난다.
+// 높이 600 이하는 안내가 방 위에 떠 있어 이미 짧다: 가장 좁은 폰의 보통·조금 큰 글씨에서만 줄어든다
+const TIGHT = {
+  normal: '(min-height: 601px) and (max-width: 379px), (min-height: 501px) and (max-width: 339px)',
+  large: '(min-height: 601px) and (max-width: 480px), (min-height: 501px) and (max-width: 339px)',
+  xlarge: '(min-height: 601px) and (max-width: 480px)',
+} as const;
+const TIGHT_ROOM = '[@media(min-height:601px)]:!min-h-[130px] [@media(min-height:601px)_and_(max-height:700px)]:[html[data-text=xlarge]_&]:!min-h-[110px] [@media(min-height:900px)]:!min-h-[150px]';
 
 // 작은 단추 안 이름 듣기: 낮은 화면에서는 자리가 없어 숨김
 const EXTRA_SPEAK = 'bg-cream/90 [@media(max-height:739px)]:hidden';
