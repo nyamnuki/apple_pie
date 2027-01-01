@@ -13,7 +13,7 @@ export const nextMark = (page: Page, seen: Mark[], leave: string[], ms = 25_000)
       const end = performance.now() + ms;
       while (performance.now() < end) {
         const list = [...document.querySelectorAll<HTMLButtonElement>('main button:not([disabled])')].filter(
-          (b) => b.getClientRects().length > 0 && !b.matches('[data-hint-button], [data-read-aloud]') && !b.closest('header, [data-trail]') && !leave.includes(b.getAttribute('aria-label') || b.innerText.trim()),
+          (b) => b.getClientRects().length > 0 && !b.matches('[data-hint-button], [data-read-aloud]') && !b.closest('header, [data-trail], [role="dialog"]') && !leave.includes(b.getAttribute('aria-label') || b.innerText.trim()),
         );
         if (list.length > 0) list[Math.floor(rand() * list.length)].click();
         await new Promise((r) => setTimeout(r, list.length > 0 ? 30 : 60));

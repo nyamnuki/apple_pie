@@ -13,12 +13,12 @@ const LEAVE = [ko, en].flatMap((m) => [m.quick.back, m.a11y.goBack, m.a11y.hear,
 async function look(page: Page, mark: Mark) {
   await expect(page.locator('.storybook-card[data-answer]')).toHaveAttribute('data-answer', mark);
   expect(await markTrouble(page), mark).toEqual([]);
-  // 친구 얼굴도 함께: 맞으면 기쁨, 틀리면 응원
+  // 친구 얼굴도 함께: 맞으면 기쁨, 틀리면 응원 (GuideBubble)
   await expect(page.locator('[data-answer-mark]').locator('xpath=..').getByRole('img')).toHaveAttribute('aria-label', new RegExp(mark === 'again' ? ko.characters.moods.cheer : ko.characters.moods.happy));
 }
 
-// 숫자 따라 그리기는 틀린 답이 없고 단추로 하지 않는다 (trace.spec.ts 에서 본다)
-for (const game of GAMES.filter((g) => g.id !== 'trace'))
+// 숫자 따라 그리기는 틀린 답이 없고 단추로 하지 않는다 (trace.spec.ts 에서 본다). 점 잇기는 차례대로 눌러야 끝나서 아래에 따로
+for (const game of GAMES.filter((g) => g.id !== 'trace' && g.id !== 'dots'))
   test(`맞음·틀림 표시: ${game.id}`, async ({ page, context }, info) => {
     test.setTimeout(150_000);
     await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
@@ -35,6 +35,19 @@ for (const game of GAMES.filter((g) => g.id !== 'trace'))
     }
     expect(problems).toEqual([]);
   });
+
+test('맞음·틀림 표시: 점 잇기', async ({ page, context }) => {
+  await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+  await openBonus(page, { ...GAMES.find((g) => g.id === 'dots')!, stage: 0 });
+  await page.locator('[data-dot="3"]').click();
+  await look(page, 'again');
+  const dots = await page.locator('[data-dot]').count();
+  for (let n = 1; n <= dots; n++) {
+    await page.locator(`[data-dot="${n}"]`).click();
+    if (n < dots) await expect(page.locator('[data-answer-mark]')).toHaveCount(0); // 맞는 점을 이으면 ✕ 는 사라진다
+  }
+  await look(page, 'right');
+});
 
 test('맞음·틀림 표시: 오늘의 문제, 골고루 바구니, 마음껏 풀기', async ({ page, context }) => {
   test.setTimeout(150_000);

@@ -10,7 +10,7 @@ import { ko } from '../src/i18n/locales/ko';
 test.use({ deviceScaleFactor: 2 });
 const V = process.env.VARIANT ?? 'after';
 const SIZES = [[320, 568], [320, 640], [360, 640], [360, 740], [375, 553], [375, 667], [390, 664], [390, 844], [430, 932], [568, 320], [640, 360], [667, 331], [750, 340], [844, 390], [932, 430], [820, 1180]] as const;
-const LEAVE = [ko, en].flatMap((m) => [m.quick.back, m.a11y.goBack, m.a11y.hear, m.daily.back, m.room.quiz.done]);
+const LEAVE = [ko, en].flatMap((m) => [m.quick.back, m.a11y.goBack, m.a11y.hear, m.daily.back, m.room.quiz.done, m.math.watchAgain]);
 const ALL = LESSONS.map((l) => l.id);
 const before = V === 'before';
 // 고치기 전에는 표시가 없다: 친구의 표정으로 같은 때를 찾는다

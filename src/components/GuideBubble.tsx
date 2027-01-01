@@ -38,7 +38,7 @@ interface Props {
 // 화면 읽기 프로그램이 바뀐 말을 읽어 주도록 aria-live 를 쓴다.
 // 스피커 버튼은 놀이 화면에서는 머리말 오른쪽 끝에(soundSpot.ts), 다른 화면에서는 말풍선 안에 있다.
 // 스피커 버튼을 누르면 소리 내어 읽어 주고, 설정의 '읽어 주기'가 켜져 있으면 말이 바뀔 때마다 자동으로 읽는다.
-export default function GuideBubble({ text, expression = 'default', speaker = 'lulu', compact = false, say, tapReads = false, asked = false, brief = false, quiet = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, end = false, answer = null, daily }: Props) {
+export default function GuideBubble({ text, expression: mood = 'default', speaker = 'lulu', compact = false, say, tapReads = false, asked = false, brief = false, quiet = false, soon, bounce, summary: short = false, inPlay = false, waiting = false, dense = false, end = false, answer = null, daily }: Props) {
   const { t, tKey, locale } = useI18n();
   const { voiceOn, interacted, textSize } = useSound();
   const summary = short || (inPlay && textSize === 'xlarge');
@@ -64,6 +64,8 @@ export default function GuideBubble({ text, expression = 'default', speaker = 'l
   const readable = speakable && onTap.length > 0;
   const spot = useContext(SoundSpot);
   const inside = readable && !spot; // 스피커가 말풍선 안에 있다
+  // 답한 뒤에는 친구 얼굴도 어느 놀이에서나 같다: 맞으면 기쁨, 틀리면 응원
+  const expression = answer ? (answer.kind === 'again' ? 'cheer' : 'happy') : mood;
   const cheer = bounce === 'cheer' || answer?.kind === 'right'; // 스스로 맞히면 어느 놀이에서나 똑같이 크게 폴짝
   const first = useRef(true);
   // 한동안 가만히 있을 때 한 번 더 읽을 말: 스피커를 눌렀을 때와 같다 (녹음이 없는 안내도 기기 음성으로 들려준다)

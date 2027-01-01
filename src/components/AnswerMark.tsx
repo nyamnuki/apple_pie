@@ -26,8 +26,8 @@ const LOOK: Record<AnswerKind, { tone: string; Icon: typeof Check }> = {
 export default function AnswerMark({ answer }: { answer: Answer }) {
   const { tone, Icon } = LOOK[answer.kind];
   return (
-    <span key={`${answer.kind}-${answer.n}`} aria-hidden="true" data-answer-mark={answer.kind} className={`answer-mark pointer-events-none absolute z-10 flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 border-wood text-bark ${tone}`}>
-      <Icon size={22} strokeWidth={3.4} />
+    <span key={`${answer.kind}-${answer.n}`} aria-hidden="true" data-answer-mark={answer.kind} className={`answer-mark pointer-events-none absolute z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 border-wood text-bark ${tone}`}>
+      <Icon size={24} strokeWidth={3.4} />
     </span>
   );
 }

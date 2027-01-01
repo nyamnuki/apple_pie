@@ -566,7 +566,7 @@ html[data-text='xlarge'] .end-buttons button svg {
 /* 답한 뒤의 표시 (AnswerMark.tsx): 친구의 아래쪽 어깨에 걸친다. 말풍선 테두리는 그림자로 둘러 자리를 차지하지 않는다 */
 .answer-mark {
   right: -9px;
-  bottom: -5px;
+  bottom: -7px;
   box-shadow: 0 0 0 2px rgb(var(--color-cream)), 0 2px 5px 1px rgb(var(--color-text) / 0.35);
 }
 html:not([data-reduce-motion]) .answer-mark {
@@ -587,7 +587,7 @@ html:not([data-reduce-motion]) .answer-mark[data-answer-mark='again'] {
 .storybook-card[data-answer='together'] {
   box-shadow: 0 0 0 4px rgb(var(--color-sun));
 }
-/* 옆으로 돌린 낮은 폰의 긴 말: 친구 그림은 빼고(GuideBubble side) 표시만 말풍선 왼쪽 위 귀퉁이에 */
+/* 옆으로 돌린 낮은 폰의 긴 말: 친구 그림은 빼고(GuideBubble side) 표시만 말풍선 왼쪽 끝에 걸친다 (글은 12px 안쪽에서 시작한다) */
 @media (max-height: 400px) {
   .answer-alone {
     width: 0;
@@ -599,8 +599,8 @@ html:not([data-reduce-motion]) .answer-mark[data-answer-mark='again'] {
   .answer-alone > .answer-mark {
     right: auto;
     bottom: auto;
-    left: -16px;
-    top: -14px;
+    left: -18px;
+    top: 3px;
     width: 26px;
     height: 26px;
   }

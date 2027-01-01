@@ -32,6 +32,6 @@ jobs:
       - if: matrix.g != 'tests' && matrix.g != 'before' && matrix.g != 'webkit'
         run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzMark.spec.ts --grep "표시 ${{ matrix.g }} "
       - if: matrix.g == 'tests'
-        run: npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/answerMark.spec.ts
+        run: npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/answerMark.spec.ts tests/trace.spec.ts
       - if: matrix.g == 'webkit'
-        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/answerMark.spec.ts
+        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/answerMark.spec.ts tests/trace.spec.ts
