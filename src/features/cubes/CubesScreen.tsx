@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
@@ -147,7 +148,7 @@ function Counting({ round, fresh, index, onBack, onNext }: { round: CubeRound; f
           {!done && !helped && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), t('cubes.exact', { n: num(total) })]} />
+          <GuideBubble answer={answerMark(done, wrong.length)} waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : wrong.length > 0 ? 'cheer' : 'thinking'} text={text} asked={hinted || fresh} tapReads say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), t('cubes.exact', { n: num(total) })]} />
         </div>
         <section
           data-cubes-board={round.pile.map((c) => c.join('')).join('/')}

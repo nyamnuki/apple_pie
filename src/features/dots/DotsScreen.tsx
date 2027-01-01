@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEven
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
@@ -204,7 +205,7 @@ function Picture({ round, index, onBack, onNext }: { round: Round; index: number
           {!done && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} asked={hinted || slips > 0 || index === 0} tapReads say={done ? [t('math.rightPrefix')] : []} soon={[t('math.rightPrefix')]} />
+          <GuideBubble answer={answerMark(done, slips)} waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : 'thinking'} text={text} asked={hinted || slips > 0 || index === 0} tapReads say={done ? [t('math.rightPrefix')] : []} soon={[t('math.rightPrefix')]} />
         </div>
         <section className="flex min-h-[150px] flex-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-1 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div ref={boardRef} data-dots-board={round.picture} data-dots-linked={linked} data-dots-state={done ? 'done' : 'play'} className="flex min-h-0 min-w-0 flex-1 touch-none select-none items-center justify-center" onPointerMove={slide}>

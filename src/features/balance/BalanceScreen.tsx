@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
@@ -141,7 +142,7 @@ function Round({ round, index, onBack, onNext }: { round: BalanceRound; index: n
           {!done && !hinted && wrong.length === 0 && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="doto" expression={done ? 'happy' : placed !== null ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t('math.rightPrefix'), t('balance.same'), t('balance.heavy'), t('balance.light'), t('balance.meaning'), t('math.foundTogether'), t('balance.ask')]} />
+          <GuideBubble answer={answerMark(done, wrong.length)} waiting={!done} inPlay compact speaker="doto" expression={done ? 'happy' : placed !== null ? 'cheer' : 'thinking'} text={lines.join(' ')} say={lines} soon={[t('math.rightPrefix'), t('balance.same'), t('balance.heavy'), t('balance.light'), t('balance.meaning'), t('math.foundTogether'), t('balance.ask')]} />
         </div>
         <section className="flex min-h-[170px] flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={label} data-balance-state={right === total ? 'even' : right > total ? 'right' : 'left'} data-balance-placed={placed ?? undefined} className="flex min-h-0 w-full flex-1 items-center justify-center">

@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import TriedMark, { TRIED } from '../../components/TriedMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
@@ -189,7 +190,7 @@ function Telling({ round, index, showFirst, onBack, onNext }: { round: StoryRoun
           {!done && !hinted && !missedAny && <HintButton slim onHint={() => setHinted(true)} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : missedAny ? 'cheer' : 'thinking'} text={text} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), answerWord]} />
+          <GuideBubble answer={answerMark(done ?? (wrongAnswers.length > 0 ? null : chosen), chosen ? wrongAnswers.length : wrongExprs.length)} waiting={!done} inPlay compact speaker="momo" expression={done ? 'happy' : missedAny ? 'cheer' : 'thinking'} text={text} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), answerWord]} />
         </div>
         <section
           data-story-board={`${round.tale}:${round.a}:${round.b}`}

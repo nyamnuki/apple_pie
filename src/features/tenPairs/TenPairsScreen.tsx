@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import GuideBubble from '../../components/GuideBubble';
+import { answerMark } from '../../components/AnswerMark';
 import BigButton from '../../components/BigButton';
 import { BonusEndButtons, BonusEndPicture } from '../bonus/BonusEnd';
 import HintButton from '../math/components/HintButton';
@@ -142,7 +143,7 @@ function Board({ board, stage, index, onBack, onNext }: { board: TenCard[]; stag
           {!done && hint === null && <HintButton slim onHint={() => setState(askHint(state, board))} />}
         </div>
         <div className="[grid-area:guide]">
-          <GuideBubble dense waiting={!done} inPlay compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={quiet ? [] : lines} tapReads={quiet} asked={quiet} soon={[...(tens ? [] : [t(askKey), t('tenPairs.many')]), t('math.rightPrefix'), t('tenPairs.nextPair'), t('tenPairs.few'), t('tenPairs.star'), t('tenPairs.boardDone'), t('tenPairs.pick')]} />
+          <GuideBubble answer={result?.kind === 'ten' ? { kind: 'right', n: state.matched.length } : answerMark(null, result ? state.misses : 0)} dense waiting={!done} inPlay compact speaker="lulu" expression={result?.kind === 'ten' ? 'happy' : state.tries > 0 ? 'cheer' : 'thinking'} text={lines.join(' ')} say={quiet ? [] : lines} tapReads={quiet} asked={quiet} soon={[...(tens ? [] : [t(askKey), t('tenPairs.many')]), t('math.rightPrefix'), t('tenPairs.nextPair'), t('tenPairs.few'), t('tenPairs.star'), t('tenPairs.boardDone'), t('tenPairs.pick')]} />
         </div>
         <section className="flex min-h-[130px] flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-3 [grid-area:field] [@media(max-height:500px)]:!min-h-0">
           <div role="img" aria-label={boxLabel} data-ten-box={covered ? 'covered' : `${a}+${b}`} className="flex min-h-0 w-full flex-1 items-center justify-center">
