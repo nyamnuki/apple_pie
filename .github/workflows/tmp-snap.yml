@@ -15,13 +15,23 @@ jobs:
       fail-fast: false
       matrix:
         project: [chromium, iphone]
-        g: [ko, en]
+        v: [before, after]
+        g: [ko, en, tests]
+        exclude:
+          - { v: before, g: tests }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
+      - if: matrix.v == 'before'
+        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src
       - run: npx tsc --noEmit
-      - run: timeout 600 npx playwright install --with-deps ${{ matrix.project == 'iphone' && 'webkit' || 'chromium' }}
-      - run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 tests/zzVillage.spec.ts --grep "마을 ${{ matrix.g }} "
-        env: { VARIANT: before }
+      - run: |
+          B=${{ matrix.project == 'iphone' && 'webkit' || 'chromium' }}
+          timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
+      - if: matrix.g != 'tests'
+        run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 tests/zzVillage.spec.ts --grep "마을 ${{ matrix.g }} "
+        env: { VARIANT: "${{ matrix.v }}" }
+      - if: matrix.g == 'tests'
+        run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 tests/villageList.spec.ts tests/villageFirst.spec.ts tests/shortScreen.spec.ts --pass-with-no-tests

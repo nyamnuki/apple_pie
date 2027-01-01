@@ -30,6 +30,7 @@ const measure = () => {
   for (const r of lines(sign)) if (r.right > box(sign).right - 4) over.push(['간판 밖', n(box(sign).right - r.right)]);
   const o = pal && hit(box(pal), box(sign)); if (o) over.push(['간판', '친구', o]);
   if (pal && (box(pal).right > innerWidth || box(pal).left < 0)) over.push('친구가 화면 밖');
+  for (const k of cards) { const kb = box(k), a = box(k.querySelector('.game-art')!), nm = (k.querySelector('.text-xl')!.textContent ?? ''); for (const e of k.querySelectorAll('.game-words')) for (const r of lines(e)) { if (r.left < kb.left + 4 || r.right > kb.right - 4 || r.top < kb.top + 2 || r.bottom > kb.bottom - 2) over.push(['카드 밖', nm, n(kb.right - r.right), n(kb.bottom - r.bottom)]); const o2 = hit(r, a); if (o2) over.push(['카드글', '그림', nm, o2]); } }
   const sc = main.parentElement!;
   const cs = getComputedStyle(bub), lh = parseFloat(cs.lineHeight);
   return {
@@ -58,7 +59,7 @@ for (const locale of ['ko', 'en'] as const)
         await goToRegion(page, new RegExp(`^${translate(locale, region.nameKey)}`));
         for (const [width, height] of SIZES) {
           await page.setViewportSize({ width, height });
-          await page.waitForTimeout(120);
+          await page.waitForTimeout(SHOT.includes(`${width}x${height}`) ? 500 : 120);
           const size = `${width}x${height}`;
           console.log(`[마을] ${JSON.stringify({ v: V, way: `${locale}-${text}`, region: region.id, size, ...(await page.evaluate(measure)) })}`);
           if (SHOT.includes(size) && ['acornVillage', 'moonlightForest'].includes(region.id) && (locale === 'en' || text !== 'normal')) {

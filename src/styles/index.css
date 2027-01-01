@@ -1248,3 +1248,122 @@ html .room-tight [data-room-tip] p > span {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* 첫 놀이가 화면 아래로 밀리던 폰 (MathMenuScreen 의 TIGHT). 글자 크기와 여백은 그대로 두고 빈자리를 쓴다 (tests/villageFirst.spec.ts)
+   1) 안내 친구는 길 표시 줄의 빈 오른쪽에 앉고 말풍선이 폭을 다 쓴다
+   2) 간판은 지붕을 첫 줄 옆에만 두어 마을 이름이 한 줄에, 동그라미와 스티커도 한 줄에
+   3) 글씨를 따라 같이 커지던 뒤로·스피커 단추는 64px, 48px */
+.village-tight {
+  position: relative;
+}
+main:has(> .village-tight) > div:first-child > header > button {
+  width: min(3.5rem, 64px);
+  height: min(3.5rem, 64px);
+}
+.village-tight .village-bubble > div > span:first-child {
+  position: absolute;
+  right: 20px;
+  bottom: 100%;
+  line-height: 0;
+  zoom: 0.67;
+  pointer-events: none;
+}
+.village-tight .village-bubble .storybook-card {
+  border-radius: 24px;
+}
+html .village-tight .village-bubble p {
+  line-height: 1.35 !important;
+}
+html .village-tight .village-bubble p > span {
+  width: 46px;
+  height: 44px;
+}
+.village-tight .village-bubble button {
+  width: 48px;
+  height: 48px;
+}
+.village-tight .village-sign {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 8px;
+}
+.village-tight .village-sign > svg {
+  width: 30px;
+  height: 27px;
+}
+.village-tight .village-sign > span {
+  display: contents;
+}
+.village-tight .village-sign > span > :nth-child(n + 2) {
+  grid-column: 1 / -1;
+}
+.village-tight .village-sign > span > :nth-child(3) {
+  column-gap: 12px;
+}
+.village-tight [data-hall-progress] {
+  gap: 4px;
+}
+.village-tight [data-hall-progress] > span {
+  width: 14px;
+  height: 14px;
+}
+.village-tight [data-hall-next-sticker] {
+  width: 28px;
+  height: 28px;
+}
+/* 옆으로 돌린 폰: 친구가 말풍선 바로 위에 있다 */
+@media (max-height: 500px) {
+  .village-tight .village-bubble .storybook-card {
+    border-top-right-radius: 4px;
+  }
+}
+@media (max-height: 500px) and (max-width: 639px) {
+  .village-tight .village-sign {
+    max-width: 240px;
+  }
+}
+/* 옆으로 돌린 좁은 폰은 놀이가 두 줄이라 카드 안 글자 자리가 좁다: 그림과 틈을 세운 폰과 같게 */
+@media (max-height: 500px) and (min-width: 640px) {
+  .village-tight ~ .village-list .game-card {
+    gap: 12px;
+  }
+  .village-tight ~ .village-list .game-art {
+    width: 64px;
+    height: 64px;
+  }
+  .village-tight ~ .village-list .game-speak {
+    width: 56px;
+    height: 56px;
+  }
+}
+/* 그림을 위로 올린 카드: 그림 옆 빈자리에 '세기' 같은 분류 이름을 두어 놀이 이름이 한 줄 위로 */
+@media (max-width: 379px) {
+  html[data-text='xlarge'] .game-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+  }
+  html[data-text='xlarge'] .game-words {
+    display: contents;
+  }
+  html[data-text='xlarge'] .game-words > :not(.game-kind) {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+@media (max-width: 340px) and (min-height: 601px) {
+  html[data-text='large'] .game-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+  }
+  html[data-text='large'] .game-words {
+    display: contents;
+  }
+  html[data-text='large'] .game-words > :not(.game-kind) {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
