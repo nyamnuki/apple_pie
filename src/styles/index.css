@@ -817,6 +817,17 @@ html:not([data-reduce-motion]) .answer-mark[data-answer-mark='again'] {
   }
 }
 
+/* 수업의 단계 줄: 글씨를 키우면 힌트·다시 보기 단추가 넓어져 잎과 이름의 자리가 없어진다.
+   폰에서는 작은 폰처럼 그림만 보이고(이름은 화면 읽기용으로 그대로), 그림 양옆 빈틈은 글씨를 따라 커지지 않게 한다. 누르는 자리는 48px 이상 그대로 */
+@media (max-width: 559px) {
+  html:is([data-text='large'], [data-text='xlarge']) [data-stage-row] > button {
+    padding-inline: 12px !important;
+  }
+  html:is([data-text='large'], [data-text='xlarge']) [data-stage-row] > button > span {
+    display: none;
+  }
+}
+
 /* ===== 눌린 느낌 =====
    짧게 톡 눌러도 눌린 것이 보이게: 누르는 순간 바로(0초) 조금 어두워지고, 손을 떼면 천천히 돌아온다.
    내려가거나 작아지는 움직임은 바로 하지 않고 천천히 둔다: 단추가 바로 움직이면 가장자리를 누른 손가락이
