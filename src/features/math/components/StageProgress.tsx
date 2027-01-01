@@ -57,7 +57,7 @@ export default function StageProgress({ stage }: { stage: Stage }) {
         ))}
       </ol>
       {/* 좁은 화면에서는 '6/6 해 보기'처럼 짧게. 긴 문장은 화면 읽기용으로 남긴다 */}
-      <p className="min-w-0 text-sm whitespace-nowrap font-semibold leading-tight min-[360px]:text-base min-[420px]:text-lg [@media(max-height:500px)]:text-base">
+      <p className="min-w-0 text-sm whitespace-nowrap font-semibold !leading-[1.15] min-[360px]:text-base min-[420px]:text-lg [@media(max-height:500px)]:text-base">
         <span className="sr-only">{full}</span>
         <span aria-hidden="true">{short}</span>
       </p>
