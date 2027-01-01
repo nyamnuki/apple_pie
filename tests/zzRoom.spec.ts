@@ -20,7 +20,8 @@ for (const locale of ['ko', 'en'] as const)
         for (const [width, height] of SIZES) {
           await page.setViewportSize({ width, height });
           await page.waitForTimeout(250);
-          const m = await page.evaluate(() => {
+          const measure = () => page.evaluate(() => {
+            const all0 = document.querySelector('main')!; all0.style.display = 'none'; void all0.offsetHeight; all0.style.display = ''; // 사파리가 앞 크기의 줄바꿈을 기억하지 않게
             const n = (x: number) => Math.round(x * 10) / 10;
             const box = (e: Element) => e.getBoundingClientRect();
             const nav = [...document.querySelectorAll('nav.grid button')];
@@ -38,6 +39,15 @@ for (const locale of ['ko', 'en'] as const)
             const center = btns.filter((b) => b.matches('[data-small]')).filter((b) => { const r = box(b); const h = b.parentElement!.querySelector('button:not([data-small])'); if (!h || !vis(h)) return false; const s = box(h); const [x, y] = [(r.left + r.right) / 2, (r.top + r.bottom) / 2]; return Math.max(s.left - x, y - s.bottom, s.top - y) < 3; }).map(name);
             const covered = btns.filter((b) => b.matches('[data-small]')).map((b) => { const h = b.parentElement!.querySelector('button:not([data-small])'); if (!h || !vis(h)) return null; const o = [b.children[0], b.children[1]].map((c, i) => hits(i ? range(c) : box(c), box(h))).filter(Boolean); return o.length ? [name(b), o] : null; }).filter(Boolean);
             const badge = nav.map((b) => { const d = b.querySelector('[data-new-badge]'); const t = [...b.childNodes].find((c) => c.nodeType === 3)!; const r = document.createRange(); r.selectNodeContents(t); const lines = [...r.getClientRects()]; const o = d && lines.map((l) => hits(l as DOMRect, box(d))).find(Boolean); return o ? [name(b), o] : null; }).filter(Boolean);
+            const lines = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()] as DOMRect[]; };
+            const talk: unknown[] = [];
+            const pairs: [string, string][] = [['[data-room-tip] p', '[data-room-tip] [data-read-aloud]'], ['[data-today] > button:first-child > span:nth-child(2)', '[data-today] > button:last-child:not(:first-child)'], ['[data-today] > button:first-child > span:nth-child(2)', '[data-today-goal]']];
+            for (const [a, b] of pairs) { const [x, y] = [document.querySelector(a), document.querySelector(b)]; if (x && y && vis(y)) { const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) { const r = document.createRange(); r.selectNodeContents(t); for (const l of r.getClientRects()) { const o = hits(l as DOMRect, box(y)); if (o) talk.push([b, t.textContent, o]); } } } }
+            const lulu = document.querySelector('[data-room-tip] [role=img]'); const gear = document.querySelector('main header button:last-of-type');
+            if (lulu && gear) { const o = hits(box(lulu), box(gear)); if (o) talk.push(['루루-설정', o]); const c = document.querySelector('[data-trail]:not([class*=hidden ])'); }
+            const tb = document.querySelector('[data-today] > button:first-child'), ts = document.querySelector('[data-today] > button:last-child:not(:first-child)');
+            if (tb && ts) { const [r, s] = [box(tb), box(ts)]; const [x, y] = [(r.left + r.right) / 2, (r.top + r.bottom) / 2]; if (Math.max(s.left - x, y - s.bottom, s.top - y) < 3) talk.push('오늘 가운데 가림'); }
+            void lines;
             const h = (s: string) => { const e = document.querySelector(s); return e && vis(e) ? n(box(e).height) : 0; };
             const sc = document.querySelector('main')!.parentElement!;
             const menu = nav[0].closest('nav')!.parentElement!;
@@ -46,12 +56,13 @@ for (const locale of ['ko', 'en'] as const)
               옆: sc.scrollWidth - sc.clientWidth,
               높이: { 머리: h('main > div:first-child'), 말: h('[data-room-tip]'), 방: h('main section'), 오늘: h('[data-today]'), 작은: h('[data-room-extras]'), 메뉴: h('nav.grid') },
               nav: nav.map((b) => `${name(b)} ${n(box(b).width)}x${n(box(b).height)}`), 작은: btns.filter((b) => b.matches('[data-small]')).map((b) => `${name(b)} ${n(box(b).width)}x${n(box(b).height)}`),
-              over, cut, small, center, covered, badge,
+              over, cut, small, center, covered, badge, talk,
             };
           });
+          const m = await measure();
           const size = `${width}x${height}`;
           console.log(`[방] ${JSON.stringify({ v: V, set, way: `${locale}-${text}`, size, ...m })}`);
-          if (text === 'xlarge' && SNAP.includes(size) && (locale === 'en' || size === '390x797') && set !== '하나') {
+          if (SNAP.includes(size) && locale === 'en' && (text === 'xlarge' ? set !== '둘' : set !== '둘' && ['320x760', '344x882', '360x740', '390x664'].includes(size))) {
             for (const full of [false, true]) {
               if (full && (m.밀기 <= 0 || width > 430)) continue;
               if (full) await page.setViewportSize({ width, height: height + Math.ceil(Math.max(0, m.밀기)) });
@@ -63,4 +74,22 @@ for (const locale of ['ko', 'en'] as const)
             }
           }
         }
+        if (set === '하나' || set === '다')
+          for (const [width, height] of [[320, 760], [360, 640], [390, 797], [375, 553], [430, 932]] as const) {
+            await page.setViewportSize({ width, height });
+            await page.waitForTimeout(150);
+            const b = page.locator('[data-room-pic] > button').last();
+            await b.click();
+            await page.waitForTimeout(300);
+            await page.evaluate(() => { const m = document.querySelector('main')!; m.style.display = 'none'; void m.offsetHeight; m.style.display = ''; });
+            const q = await page.evaluate(() => {
+              const p = document.querySelector('[data-room-tip] p')!, sp = document.querySelector('[data-room-tip] [data-read-aloud]')!.getBoundingClientRect(); const out: number[][] = [];
+              const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) { const r = document.createRange(); r.selectNodeContents(t); for (const l of r.getClientRects()) { const a = Math.min(l.right, sp.right) - Math.max(l.left, sp.left), c = Math.min(l.bottom, sp.bottom) - Math.max(l.top, sp.top); if (a > 1 && c > 1) out.push([Math.round(a), Math.round(c)]); } }
+              const sc = document.querySelector('main')!.parentElement!; return { 겹침: out, 밀기: sc.scrollHeight - sc.clientHeight };
+            });
+            console.log(`[질문] ${JSON.stringify({ v: V, set, way: `${locale}-${text}`, size: `${width}x${height}`, ...q })}`);
+            if (width === 320 || width === 390) console.log(`[[SNAP ${V}__q${set}__${locale}-${text}__${width}x${height} ${(await page.screenshot({ type: 'jpeg', quality: 70, scale: 'css' })).toString('base64')}]]`);
+            await page.locator('main button').last().click();
+            await page.waitForTimeout(200);
+          }
       });

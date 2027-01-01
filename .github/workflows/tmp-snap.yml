@@ -14,9 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { project: chromium, v: before, args: "tests/zzRoom.spec.ts" }
-          - { project: iphone, v: before, args: "tests/zzRoom.spec.ts" }
+        project: [chromium, iphone]
+        v: [before, after]
+        g: [ko-normal, ko-large, ko-xlarge, en-normal, en-large, en-xlarge]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +25,6 @@ jobs:
       - if: matrix.v == 'before'
         run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src
       - run: npx tsc --noEmit
-      - run: timeout 600 npx playwright install --with-deps chromium webkit
-      - run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 ${{ matrix.args }}
+      - run: timeout 600 npx playwright install --with-deps ${{ matrix.project == 'iphone' && 'webkit' || 'chromium' }}
+      - run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 tests/zzRoom.spec.ts --grep "$(echo ${{ matrix.g }} | tr - ' ')$"
         env: { VARIANT: "${{ matrix.v }}" }
