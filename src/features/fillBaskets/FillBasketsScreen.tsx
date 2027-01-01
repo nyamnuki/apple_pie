@@ -53,7 +53,7 @@ export default function FillBasketsScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={ORCHARD} fit>
+      <AppShell background={ORCHARD} fit part="end">
         <ScreenHeader title={t('fillBaskets.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('fillBaskets.done')}${result.up ? ` ${t('fillBaskets.moreNext')}` : ''}`} say={[t('fillBaskets.done'), ...(result.up ? [t('fillBaskets.moreNext')] : [])]} />

@@ -51,7 +51,7 @@ export default function PieceScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={CAVE} fit>
+      <AppShell background={CAVE} fit part="end">
         <ScreenHeader title={t('piece.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('piece.done')}${result.up ? ` ${t('piece.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

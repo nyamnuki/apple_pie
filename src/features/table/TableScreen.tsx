@@ -53,7 +53,7 @@ export default function TableScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={VILLAGE} fit>
+      <AppShell background={VILLAGE} fit part="end">
         <ScreenHeader title={t('table.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('table.done')}${result.up ? ` ${t('table.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

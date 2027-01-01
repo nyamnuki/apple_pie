@@ -48,7 +48,7 @@ export default function NumberBoardScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={HILL} fit>
+      <AppShell background={HILL} fit part="end">
         <ScreenHeader title={t('numberBoard.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('numberBoard.done')}${result.up ? ` ${t('numberBoard.moreNext')}` : ''}`} say={[t('numberBoard.done'), ...(result.up ? [t('numberBoard.moreNext')] : [])]} />

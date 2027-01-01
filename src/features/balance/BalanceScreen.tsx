@@ -48,7 +48,7 @@ export default function BalanceScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={CAVE} fit>
+      <AppShell background={CAVE} fit part="end">
         <ScreenHeader title={t('balance.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="doto" expression="happy" bounce="cheer" text={`${t('balance.done')}${result.up ? ` ${t('balance.moreNext')}` : ''}`} say={[t('balance.done'), ...(result.up ? [t('balance.moreNext')] : [])]} />

@@ -52,7 +52,7 @@ export default function CardsScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={MEADOW} fit>
+      <AppShell background={MEADOW} fit part="end">
         <ScreenHeader title={t('cards.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('cards.done')}${result.up ? ` ${t('cards.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />
