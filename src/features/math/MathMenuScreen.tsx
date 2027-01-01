@@ -10,6 +10,8 @@ import { getRegion } from '../../data/regions/regions';
 import { STICKERS, nextSticker, stickerEmoji } from '../../data/stickers/stickers';
 import RegionIcon from '../../components/RegionIcon';
 import GuideBubble from '../../components/GuideBubble';
+import { useMedia } from '../../components/useMedia';
+import { useSound } from '../../services/audio/SoundProvider';
 import SpeakButton from '../../components/SpeakButton';
 import { GUIDE_OF } from '../../data/regions/guides';
 import type { LessonId, MathArea } from '../../types/math';
@@ -44,6 +46,17 @@ const AREA_KEY: Record<MathArea, TranslationKey> = {
 
 // 놀이마다 그림 칸 색을 돌려 가며 (모두 같은 색이면 아이가 놀이를 그림 말고 자리로만 구별해야 한다). 글자 대비는 모두 4.5 넘음
 const TILE_TONES = ['bg-sun', 'bg-sky', 'bg-petal', 'bg-lavender', 'bg-coral', 'bg-apricot'] as const;
+
+// 안내가 길어 첫 놀이가 화면 아래로 밀리던 화면 (2027-01-01 에 잰 것: 아주 큰 글씨의 좁은 폰은 영어 470px, 한국어 290px 을 밀어야 첫 놀이가 다 보였다).
+// 글자 크기는 그대로 두고 놓는 자리만 바꾼다 (index.css 의 .village-tight)
+const TIGHT = {
+  ko: { normal: 'not all', large: 'not all', xlarge: '(min-height: 501px) and (max-width: 480px)' },
+  en: {
+    normal: '(max-height: 500px) and (min-width: 560px) and (max-width: 700px)',
+    large: '(max-height: 500px) and (min-width: 560px) and (max-width: 700px), (min-height: 501px) and (max-width: 340px)',
+    xlarge: '(max-height: 500px) and (min-width: 560px) and (max-width: 740px), (min-height: 401px) and (max-height: 500px) and (min-width: 560px), (min-height: 501px) and (max-width: 480px)',
+  },
+} as const;
 
 interface Props {
   regionId: RegionId;
@@ -88,7 +101,8 @@ const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; lin
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).
 // 상대 친구는 놀이 화면 안에서 나온다
 export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, onBack }: Props) {
-  const { t, tKey, formatNumber } = useI18n();
+  const { t, tKey, locale, formatNumber } = useI18n();
+  const tight = useMedia(TIGHT[locale][useSound().textSize]);
   const { game } = useGame();
   const region = getRegion(regionId);
   const bonuses = bonusesIn(regionId).map((b) => ({ ...BONUS_CARD[b.screen], screen: b.screen, played: playedAt(b.key) }));
@@ -103,7 +117,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
       {/* 간판과 안내: 옆으로 돌린 폰에서는 나란히 두어 놀이 단추가 밀지 않아도 보이게 한다 (index.css .village-top) */}
-      <div className="village-top">
+      <div className={`village-top ${tight ? 'village-tight' : ''}`}>
         {/* 마을 이름 간판 (배움터) */}
         <div className="village-sign inline-flex items-center gap-2 rounded-xl border-2 border-[#8C6B52]/60 bg-[#F6E3C4]/95 px-3 py-1.5 shadow-[0_3px_0_#B9855A]" data-hall={region.id}>
           <HallRoof />
@@ -159,17 +173,19 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
                   <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={54} />
                 </span>
                 <span className="game-words min-w-0 flex-1">
-                  {/* 다음에 할 놀이: 글자 띠와 테두리 (색만으로 알리지 않게 글자도) */}
-                  {here && (
-                    <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-[#F2CF5B] px-2 text-sm font-bold text-bark" data-here-badge="">
-                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                        <path d="M8 1.5 l1.9 4 l4.4 .5 l-3.3 3 l.9 4.4 l-3.9 -2.2 l-3.9 2.2 l.9 -4.4 l-3.3 -3 l4.4 -.5 z" fill="#fff8ea" stroke="#6B5444" strokeWidth="1.2" strokeLinejoin="round" />
-                      </svg>
-                      {t('today.startHere')}
-                    </span>
-                  )}
-                  {/* 분류 이름이 놀이 이름과 같으면 ('더하기 / 더하기') 한 번만 */}
-                  {t(AREA_KEY[lesson.area]) !== t(lessonKey(lesson.id, 'title')) && <span className="block text-sm font-semibold text-wood">{t(AREA_KEY[lesson.area])}</span>}
+                  <span className="game-kind block">
+                    {/* 다음에 할 놀이: 글자 띠와 테두리 (색만으로 알리지 않게 글자도) */}
+                    {here && (
+                      <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-[#F2CF5B] px-2 text-sm font-bold text-bark" data-here-badge="">
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                          <path d="M8 1.5 l1.9 4 l4.4 .5 l-3.3 3 l.9 4.4 l-3.9 -2.2 l-3.9 2.2 l.9 -4.4 l-3.3 -3 l4.4 -.5 z" fill="#fff8ea" stroke="#6B5444" strokeWidth="1.2" strokeLinejoin="round" />
+                        </svg>
+                        {t('today.startHere')}
+                      </span>
+                    )}
+                    {/* 분류 이름이 놀이 이름과 같으면 ('더하기 / 더하기') 한 번만 */}
+                    {t(AREA_KEY[lesson.area]) !== t(lessonKey(lesson.id, 'title')) && <span className="block text-sm font-semibold text-wood">{t(AREA_KEY[lesson.area])}</span>}
+                  </span>
                   <span className="block text-xl font-bold leading-tight">{t(lessonKey(lesson.id, 'title'))}</span>
                   {/* 해 본 놀이: 체크, '해 보기'를 한 번에 맞힌 적이 있으면 별 (글자와 모양으로 표시) */}
                   {game.completedLessons.includes(lesson.id) && (
@@ -215,11 +231,11 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
             </span>
             <span className="game-words min-w-0 flex-1">
               {again === bonus.screen ? (
-                <span data-bonus-again="" className="mb-0.5 inline-block rounded-full border-2 border-bark/40 bg-cream px-2 text-sm font-bold leading-tight text-bark">
+                <span data-bonus-again="" className="game-kind mb-0.5 inline-block rounded-full border-2 border-bark/40 bg-cream px-2 text-sm font-bold leading-tight text-bark">
                   {t('quick.playAgain')}
                 </span>
               ) : (
-                <span className="block text-sm font-semibold text-bark">{t('quick.extra')}</span>
+                <span className="game-kind block text-sm font-semibold text-bark">{t('quick.extra')}</span>
               )}
               <span className="block text-xl font-bold leading-tight">{t(bonus.title)}</span>
               <span className="block text-sm font-semibold">{t(bonus.line)}</span>
