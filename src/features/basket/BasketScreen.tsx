@@ -47,7 +47,7 @@ export default function BasketScreen({ onBack, onComplete }: { onBack: () => voi
 
   if (finished) {
     return (
-      <AppShell background="bg-gradient-to-b from-petal/50 via-cream to-wheat" fit>
+      <AppShell background="bg-gradient-to-b from-petal/50 via-cream to-wheat" fit part="end">
         <ScreenHeader title={t('basket.title')} onBack={onBack} />
         <ScrollPart>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={t('basket.done')} say={[t('basket.done')]} />

@@ -349,7 +349,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
       : null;
 
   const screen = (
-    <AppShell background="bg-gradient-to-b from-lavender/50 via-cream to-wheat" fit>
+    <AppShell background="bg-gradient-to-b from-lavender/50 via-cream to-wheat" fit part={state.stage === 'complete' && earned ? 'end' : ''}>
       <ScreenHeader title={t(k('title'))} onBack={requestExit} />
 
       {state.stage === 'complete' && earned ? (

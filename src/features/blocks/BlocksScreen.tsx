@@ -58,7 +58,7 @@ export default function BlocksScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={CAVE} fit>
+      <AppShell background={CAVE} fit part="end">
         <ScreenHeader title={t('blocks.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('blocks.done')}${result.up ? ` ${t('blocks.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

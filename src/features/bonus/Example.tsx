@@ -28,7 +28,7 @@ export function useScenes(times: readonly number[]): number {
 export default function Example({ title, text, label, background, onBack, onStart, children }: { title: string; text: string; label: string; background: string; onBack: () => void; onStart: () => void; children: ReactNode }) {
   const { t } = useI18n();
   return (
-    <AppShell background={background} fit>
+    <AppShell background={background} fit part="example">
       <ScreenHeader title={title} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2">
         <p className="min-h-[32px] text-lg font-semibold leading-tight text-bark [grid-area:from]">{t('quick.example')}</p>

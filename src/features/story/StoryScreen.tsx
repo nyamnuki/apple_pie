@@ -59,7 +59,7 @@ export default function StoryScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={HILL} fit>
+      <AppShell background={HILL} fit part="end">
         <ScreenHeader title={t('story.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('story.done')}${result.up ? ` ${t('story.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

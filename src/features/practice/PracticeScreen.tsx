@@ -55,7 +55,7 @@ export default function PracticeScreen({ onBack }: { onBack: () => void }) {
   if (now && resting) {
     const row = solved % REST_EVERY || REST_EVERY;
     return (
-      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit>
+      <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" fit part="end">
         <ScreenHeader title={t('practice.title')} onBack={onBack} />
         {/* 화면이 낮으면 가운데만 밀어 보고, 단추는 늘 보이게 */}
         <div tabIndex={0} className="min-h-0 flex-1 overflow-y-auto rounded-2xl">
@@ -128,7 +128,7 @@ export default function PracticeScreen({ onBack }: { onBack: () => void }) {
 
   const card = 'flex min-h-[72px] min-w-0 flex-1 items-center gap-3 rounded-3xl py-2 pl-3 pr-2 text-left text-lg font-bold leading-tight shadow-pop';
   return (
-    <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat">
+    <AppShell background="bg-gradient-to-b from-mist/70 via-cream to-wheat" part="pick">
       <ScreenHeader title={t('practice.title')} onBack={onBack} />
       <div className="mb-4">
         <GuideBubble compact speaker="lulu" expression="happy" text={t('practice.pick')} say={[t('practice.pick')]} />

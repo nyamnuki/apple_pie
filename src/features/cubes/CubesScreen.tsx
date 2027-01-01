@@ -53,7 +53,7 @@ export default function CubesScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={FIELD} fit>
+      <AppShell background={FIELD} fit part="end">
         <ScreenHeader title={t('cubes.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('cubes.done')}${result.up ? ` ${t('cubes.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

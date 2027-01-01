@@ -18,6 +18,7 @@ import MusicManager from '../services/audio/MusicManager';
 import { trackFor, type TrackId } from '../services/audio/music';
 import type { LessonId } from '../types/math';
 import type { LoadStatus } from '../services/storage/gameSave';
+import { ScreenName, shownBackground } from '../components/screenFade';
 import { useBackHandler } from './backButton';
 import { useGame } from './GameProvider';
 import { FIRST_LESSON, isNewChild } from '../features/math/firstPlay';
@@ -188,9 +189,11 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
   return (
     <>
       <MusicManager track={track} />
-      {/* 나중에 불러오는 화면을 받는 동안은 빈 배경 (보통 눈에 띄지 않을 만큼 짧다) */}
+      {/* 나중에 불러오는 화면을 받는 동안은 앞 화면의 바탕만 (보통 눈에 띄지 않을 만큼 짧다) */}
       <TrailProvider value={trailFor(screen)}>
-        <Suspense fallback={<Loading onBack={loadingBack()} />}>{renderScreen()}</Suspense>
+        <ScreenName.Provider value={screen === 'lesson' ? `lesson ${lessonId}` : screen}>
+          <Suspense fallback={<Loading onBack={loadingBack()} />}>{renderScreen()}</Suspense>
+        </ScreenName.Provider>
       </TrailProvider>
       <BreakReminder />
       {/* 어른 화면(설정·어른 확인·어른 설정)을 보는 시간은 아이 놀이 시간이 아니다 */}
@@ -643,5 +646,5 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
 
 function Loading({ onBack }: { onBack?: () => void }) {
   useBackHandler(onBack);
-  return <div className="min-h-dvh bg-cream" aria-busy="true" />;
+  return <div className={`min-h-dvh ${shownBackground()}`} aria-busy="true" />;
 }

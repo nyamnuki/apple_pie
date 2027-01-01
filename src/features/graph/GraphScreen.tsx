@@ -59,7 +59,7 @@ export default function GraphScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={ORCHARD} fit>
+      <AppShell background={ORCHARD} fit part="end">
         <ScreenHeader title={t('graph.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('graph.done')}${result.up ? ` ${t('graph.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

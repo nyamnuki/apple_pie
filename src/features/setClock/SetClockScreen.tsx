@@ -57,7 +57,7 @@ export default function SetClockScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={LAKE} fit>
+      <AppShell background={LAKE} fit part="end">
         <ScreenHeader title={t('setClock.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('setClock.done')}${result.up ? ` ${t('setClock.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

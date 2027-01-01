@@ -52,7 +52,7 @@ export default function TrainScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={ORCHARD} fit>
+      <AppShell background={ORCHARD} fit part="end">
         <ScreenHeader title={t('train.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('train.done')}${result.up ? ` ${t('train.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

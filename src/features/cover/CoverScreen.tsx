@@ -53,7 +53,7 @@ export default function CoverScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={WOODS} fit>
+      <AppShell background={WOODS} fit part="end">
         <ScreenHeader title={t('cover.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="momo" expression="happy" bounce="cheer" text={`${t('cover.done')}${result.up ? ` ${t('cover.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

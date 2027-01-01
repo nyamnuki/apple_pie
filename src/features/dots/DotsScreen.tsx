@@ -45,7 +45,7 @@ export default function DotsScreen({ onBack }: { onBack: () => void }) {
 
   if (result !== null) {
     return (
-      <AppShell background={SKY} fit>
+      <AppShell background={SKY} fit part="end">
         <ScreenHeader title={t('dots.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('dots.done')}${result > stage ? ` ${t('dots.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

@@ -55,7 +55,7 @@ export default function DuckWalkScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={LAKE} fit>
+      <AppShell background={LAKE} fit part="end">
         <ScreenHeader title={t('duckWalk.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('duckWalk.done')}${result.up ? ` ${t('duckWalk.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

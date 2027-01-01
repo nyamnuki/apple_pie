@@ -52,7 +52,7 @@ export default function PieScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={LAKE} fit>
+      <AppShell background={LAKE} fit part="end">
         <ScreenHeader title={t('pie.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="lulu" expression="happy" bounce="cheer" text={`${t('pie.done')}${result.up ? ` ${t('pie.moreNext')}` : ''}`} tapReads say={[t('math.completeTitle')]} />

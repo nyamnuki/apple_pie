@@ -48,7 +48,7 @@ export default function EvenPondsScreen({ onBack }: { onBack: () => void }) {
 
   if (result) {
     return (
-      <AppShell background={LAKE} fit>
+      <AppShell background={LAKE} fit part="end">
         <ScreenHeader title={t('evenPonds.title')} onBack={onBack} />
         <BonusEndPicture>
           <GuideBubble end speaker="doto" expression="happy" bounce="cheer" text={`${t('evenPonds.done')}${result.up ? ` ${t('evenPonds.moreNext')}` : ''}`} say={[t('evenPonds.done'), ...(result.up ? [t('evenPonds.moreNext')] : [])]} />
