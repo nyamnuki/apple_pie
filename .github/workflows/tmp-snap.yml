@@ -17,10 +17,6 @@ jobs:
         include:
           - { project: chromium, v: before, args: "tests/zzRoom.spec.ts" }
           - { project: iphone, v: before, args: "tests/zzRoom.spec.ts" }
-          - { project: chromium, v: after, args: "tests/zzRoom.spec.ts" }
-          - { project: iphone, v: after, args: "tests/zzRoom.spec.ts" }
-          - { project: chromium, v: after, args: "tests/roomBigText.spec.ts tests/speech.spec.ts" }
-          - { project: iphone, v: after, args: "tests/roomBigText.spec.ts" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -5,8 +5,8 @@ import { LESSONS } from '../src/data/math/lessons';
 test.use({ deviceScaleFactor: 2 });
 const V = process.env.VARIANT ?? 'after';
 const SETS = { 하나: ['counting1'], 둘: ['counting1', 'comparing1'], 셋: ['counting1', 'addition1', 'subtraction1', 'difference1'], 다: LESSONS.map((l) => l.id) };
-const SIZES = [[320, 568], [320, 760], [360, 640], [360, 740], [375, 553], [375, 667], [375, 768], [390, 664], [390, 763], [390, 797], [390, 844], [412, 839], [430, 873], [430, 932], [667, 331], [750, 340], [844, 390], [768, 1024], [1180, 820]] as const;
-const SNAP = ['375x667', '390x797', '390x844', '320x760', '430x932', '667x331', '768x1024'];
+const SIZES = [[320, 568], [320, 760], [344, 882], [360, 800], [360, 640], [360, 740], [375, 553], [375, 667], [375, 768], [390, 664], [390, 763], [390, 797], [390, 844], [412, 839], [430, 873], [430, 932], [667, 331], [750, 340], [844, 390], [768, 1024], [1180, 820]] as const;
+const SNAP = ['344x882', '360x740', '360x800', '390x664', '375x667', '390x797', '390x844', '320x760', '430x932', '667x331', '768x1024'];
 for (const locale of ['ko', 'en'] as const)
   for (const text of ['normal', 'large', 'xlarge'] as const)
     for (const [set, done] of Object.entries(SETS))
@@ -51,9 +51,9 @@ for (const locale of ['ko', 'en'] as const)
           });
           const size = `${width}x${height}`;
           console.log(`[방] ${JSON.stringify({ v: V, set, way: `${locale}-${text}`, size, ...m })}`);
-          if (text === 'xlarge' && SNAP.includes(size) && (set === '셋' || (set === '다' && locale === 'en') || set === '둘')) {
+          if (text === 'xlarge' && SNAP.includes(size) && (locale === 'en' || size === '390x797') && set !== '하나') {
             for (const full of [false, true]) {
-              if (full && !['390x844', '390x797', '320x760'].includes(size)) continue;
+              if (full && (m.밀기 <= 0 || width > 430)) continue;
               if (full) await page.setViewportSize({ width, height: height + Math.ceil(Math.max(0, m.밀기)) });
               if (full && m.밀기 > 0) { await page.setViewportSize({ width, height }); await page.evaluate(() => { const s = document.querySelector('main')!.parentElement!; s.scrollTop = s.scrollHeight; }); }
               await page.waitForTimeout(150);
