@@ -409,7 +409,7 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
         <div className={leftHand
           ? `lesson-split grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 ${rows} [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'progress_field'_'guide_field'_'controls_field']`
           : `lesson-split grid min-h-0 min-w-0 w-full flex-1 grid-cols-1 grid-rows-[auto_auto_minmax(11rem,1fr)_auto] gap-4 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 ${rows} [grid-template-areas:'progress'_'guide'_'field'_'controls'] [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] [@media(max-height:500px)]:gap-3 [@media(max-height:400px)]:!gap-2 [@media(max-height:500px)]:[grid-template-areas:'field_progress'_'field_guide'_'field_controls']`}>
-          <div className="flex items-center gap-2 [grid-area:progress]">
+          <div data-stage-row="" className="flex items-center gap-2 [grid-area:progress]">
             {/* 이 마을의 상대 친구 (도트 그림): 함께 놀이를 하는 중 */}
             <span className="relative shrink-0" data-opponent-lesson={friendId}>
               <OpponentPortrait id={friendId} size={44} />
