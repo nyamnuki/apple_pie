@@ -64,6 +64,7 @@ test('다섯 숫자를 따라 그리면 끝나고, 단계가 기억되며 게임
     await expect(page.locator('[data-trace-arrow]').first()).toBeAttached();
     await traceDigit(page, n);
     await expect(board(page)).toHaveAttribute('data-trace-state', 'done');
+    await expect(page.locator('[data-answer-mark]')).toHaveAttribute('data-answer-mark', 'right'); // 다른 놀이와 같은 ✓ 표시
     await page.getByRole('button', { name: n === 5 ? 'Finish' : 'Next', exact: true }).click();
   }
   await expect(page.locator('[data-trace-summary] li')).toHaveCount(5);
