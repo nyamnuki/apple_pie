@@ -31,6 +31,7 @@ const measure = () => {
   const o = pal && hit(box(pal), box(sign)); if (o) over.push(['간판', '친구', o]);
   if (pal && (box(pal).right > innerWidth || box(pal).left < 0)) over.push('친구가 화면 밖');
   for (const k of cards) { const kb = box(k), a = box(k.querySelector('.game-art')!), nm = (k.querySelector('.text-xl')!.textContent ?? ''); for (const e of k.querySelectorAll('.game-words')) for (const r of lines(e)) { if (r.left < kb.left + 4 || r.right > kb.right - 4 || r.top < kb.top + 2 || r.bottom > kb.bottom - 2) over.push(['카드 밖', nm, n(kb.right - r.right), n(kb.bottom - r.bottom)]); const o2 = hit(r, a); if (o2) over.push(['카드글', '그림', nm, o2]); } }
+  for (const b of document.querySelectorAll('[data-here-badge]')) { const x = box(b).right, y = box(b.closest('.game-card')!).right; if (x > y - 8) over.push(['띠 밖', n(y - x)]); }
   const sc = main.parentElement!;
   const cs = getComputedStyle(bub), lh = parseFloat(cs.lineHeight);
   return {

@@ -15,10 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         project: [chromium, iphone]
-        v: [before, after]
+        v: [after]
         g: [ko, en, tests]
-        exclude:
-          - { v: before, g: tests }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

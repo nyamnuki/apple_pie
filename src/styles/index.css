@@ -1249,12 +1249,22 @@ html .room-tight [data-room-tip] p > span {
   }
 }
 
-/* 첫 놀이가 화면 아래로 밀리던 폰 (MathMenuScreen 의 TIGHT). 글자 크기와 여백은 그대로 두고 빈자리를 쓴다 (tests/villageFirst.spec.ts)
+/* 첫 놀이가 화면 아래로 밀리던 폰 (MathMenuScreen 의 TIGHT). 글자 크기는 그대로 두고 빈자리를 쓴다 (tests/villageFirst.spec.ts)
    1) 안내 친구는 길 표시 줄의 빈 오른쪽에 앉고 말풍선이 폭을 다 쓴다
    2) 간판은 지붕을 첫 줄 옆에만 두어 마을 이름이 한 줄에, 동그라미와 스티커도 한 줄에
-   3) 글씨를 따라 같이 커지던 뒤로·스피커 단추는 64px, 48px */
+   3) 글씨를 따라 같이 커지던 것은 보통 글씨와 비슷한 크기로: 뒤로 단추 64px, 스피커 48px, 화면 양옆 여백 20px, 간판과 말풍선과 목록 사이. 말풍선 안 여백은 그대로 */
 .village-tight {
   position: relative;
+}
+@media (min-height: 501px) {
+  main:has(> .village-tight) {
+    padding-left: max(env(safe-area-inset-left), 20px);
+    padding-right: max(env(safe-area-inset-right), 20px);
+  }
+  .village-tight {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
 }
 main:has(> .village-tight) > div:first-child > header > button {
   width: min(3.5rem, 64px);
@@ -1272,7 +1282,7 @@ main:has(> .village-tight) > div:first-child > header > button {
   border-radius: 24px;
 }
 html .village-tight .village-bubble p {
-  line-height: 1.35 !important;
+  line-height: 1.3 !important;
 }
 html .village-tight .village-bubble p > span {
   width: 46px;
@@ -1288,8 +1298,8 @@ html .village-tight .village-bubble p > span {
   gap: 0 8px;
 }
 .village-tight .village-sign > svg {
-  width: 30px;
-  height: 27px;
+  width: 27px;
+  height: 24px;
 }
 .village-tight .village-sign > span {
   display: contents;
@@ -1311,6 +1321,18 @@ html .village-tight .village-bubble p > span {
   width: 28px;
   height: 28px;
 }
+/* 가장 좁은 폰: 놀이가 다섯인 마을도 동그라미와 스티커가 한 줄에 */
+@media (max-width: 340px) {
+  .village-tight .village-sign > span > :nth-child(3) {
+    column-gap: 8px;
+  }
+  .village-tight [data-hall-progress] {
+    gap: 3px;
+  }
+  .village-tight [data-hall-stickers] {
+    gap: 4px;
+  }
+}
 /* 옆으로 돌린 폰: 친구가 말풍선 바로 위에 있다 */
 @media (max-height: 500px) {
   .village-tight .village-bubble .storybook-card {
@@ -1320,6 +1342,16 @@ html .village-tight .village-bubble p > span {
 @media (max-height: 500px) and (max-width: 639px) {
   .village-tight .village-sign {
     max-width: 240px;
+  }
+}
+@media (max-height: 500px) and (min-width: 640px) {
+  .village-tight .village-sign > svg {
+    grid-row: 1 / 3;
+    width: 34px;
+    height: 31px;
+  }
+  .village-tight .village-sign > span > :nth-child(2) {
+    grid-column: 2;
   }
 }
 /* 옆으로 돌린 좁은 폰은 놀이가 두 줄이라 카드 안 글자 자리가 좁다: 그림과 틈을 세운 폰과 같게 */
@@ -1350,6 +1382,13 @@ html .village-tight .village-bubble p > span {
   html[data-text='xlarge'] .game-words > :not(.game-kind) {
     grid-column: 1 / -1;
     margin-top: 0;
+  }
+}
+/* '여기부터' 띠는 그림 옆에 안 들어간다: 그림 위 한 줄에 */
+@media (max-width: 359px) {
+  html[data-text='xlarge'] .game-words > .game-kind:has([data-here-badge]) {
+    grid-column: 1 / -1;
+    order: -1;
   }
 }
 @media (max-width: 340px) and (min-height: 601px) {
