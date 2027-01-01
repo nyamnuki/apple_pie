@@ -142,9 +142,10 @@
   button {
     @apply font-title;
   }
-  /* 모든 단추: 손을 떼면 눌림이 천천히 풀린다 (아래 '눌린 느낌') */
+  /* 모든 단추: 손을 떼면 눌린 모습이 아주 잠깐(60ms) 남았다가 천천히 풀린다 (아래 '눌린 느낌').
+     잠깐 남기는 것은 지연이라 움직임 줄이기(바뀜 0초)에서도 그대로여서, 아주 짧게 톡 눌러도 보인다 */
   button {
-    transition: transform 160ms ease-out, filter 160ms ease-out;
+    transition: transform 160ms ease-out 60ms, translate 160ms ease-out 60ms, filter 160ms ease-out 60ms, box-shadow 160ms ease-out 60ms;
   }
   img {
     -webkit-user-drag: none;
@@ -749,7 +750,7 @@ html:not([data-reduce-motion]) .answer-mark[data-answer-mark='again'] {
     border: 4px solid #3b2a1e;
     border-radius: 14px;
     font-weight: 800;
-    transition: transform 100ms;
+    --press: 5px;
   }
   .pixel-btn-gold {
     background-color: #f2cf5b;
@@ -760,7 +761,6 @@ html:not([data-reduce-motion]) .answer-mark[data-answer-mark='again'] {
     box-shadow: inset 0 4px 0 #fffaf0, inset 0 -6px 0 #e3cc9e, 0 6px 0 #3b2a1e;
   }
   .pixel-btn:is(:active, [data-pressed]):not(:disabled) {
-    transform: translateY(5px);
     box-shadow: inset 0 4px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.12), 0 1px 0 #3b2a1e;
   }
   /* 진행 점: 끝낸 놀이는 노란 별 칸, 남은 놀이는 빈 칸 */
@@ -829,31 +829,73 @@ html:not([data-reduce-motion]) .answer-mark[data-answer-mark='again'] {
 }
 
 /* ===== 눌린 느낌 =====
-   짧게 톡 눌러도 눌린 것이 보이게: 누르는 순간 바로(0초) 조금 어두워지고, 손을 떼면 천천히 돌아온다.
-   내려가거나 작아지는 움직임은 바로 하지 않고 천천히 둔다: 단추가 바로 움직이면 가장자리를 누른 손가락이
-   단추 밖에 놓이게 되어 누른 것이 사라진다 (tests/moonlight.spec.ts '친구 바로 옆 틈').
-   .tap: 그림 카드처럼 내려가는 그림자가 없는 평평한 단추. 자리와 크기는 그대로 두고 안쪽에 나무색 테두리를 두른다. */
+   모든 화면의 모든 단추가 똑같이 (2027-01-02): 누르는 순간 바로(0초) 조금 어두워지고, 4px 내려앉고,
+   아래 그림자 대신 안쪽에 그늘이 진다. 손을 떼면 천천히 돌아온다 (위의 button transition).
+   단추마다 active: 를 따로 쓰지 않는다. 새 단추는 아무것도 안 해도 이 모습이 된다 (tests/press.spec.ts).
+   - 고른 표시(ring)는 눌려도 남는다: Tailwind 가 ring 도 box-shadow 로 그려서 앞에 그대로 잇는다.
+   - translate 는 transform 과 따로라서 기울어진 스티커, 위로 들린 카드도 제 모양 그대로 내려앉는다.
+   - ::after: 내려앉아 비는 위쪽 틈까지 누르는 자리로 둔다. 가장자리를 누른 손가락이 단추 밖에 놓여 누른 것이 사라지지 않게.
+   - 움직임 줄이기: 자리는 그대로 두고 어두워짐과 안쪽 그늘만.
+   누를 수 없는 단추(:disabled)는 아무 반응이 없다. */
+button {
+  --press: 4px;
+}
 button:is(:active, [data-pressed]):not(:disabled) {
   filter: brightness(0.88);
-  transition-duration: 100ms, 0s; /* transform, filter 차례 */
-}
-.tap {
-  transition: filter 160ms ease-out, box-shadow 160ms ease-out;
-}
-.tap:is(:active, [data-pressed]):not(:disabled) {
-  box-shadow: inset 0 0 0 3px rgb(var(--color-wood) / 0.7);
+  translate: 0 var(--press);
+  box-shadow:
+    var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000),
+    inset 0 4px 0 0 rgb(var(--color-text) / 0.28),
+    inset 0 0 0 2px rgb(var(--color-text) / 0.28);
   transition-duration: 0s;
+  transition-delay: 0s;
+}
+/* 투명한 테두리를 둔 단추(고르면 테두리에 색이 든다): 그늘이 그 안쪽에 겹줄로 생기지 않게 테두리 자리를 그늘로 채운다 */
+button.border-transparent:is(:active, [data-pressed]):not(:disabled) {
+  border-color: rgb(var(--color-text) / 0.28);
+  box-shadow: inset 0 2px 0 0 rgb(var(--color-text) / 0.28);
+}
+@supports (translate: 0 1px) {
+  button:is(:active, [data-pressed]):not(:disabled)::after {
+    content: '';
+    position: absolute;
+    inset: calc(-5px - var(--press)) 0 0;
+  }
+}
+/* .tap: 제자리에서 눌리는 단추. 그림 속에 붙어 있는 칸이나 넘치는 것을 자르는 단추라 내려앉으면 이웃이나 틀에 걸린다. 내려앉지 않는 만큼 그늘을 조금 진하게 */
+button.tap:is(:active, [data-pressed]):not(:disabled) {
+  translate: none;
+  box-shadow: inset 0 5px 0 0 rgb(var(--color-text) / 0.4), inset 0 0 0 3px rgb(var(--color-text) / 0.4);
+}
+button.tap:is(:active, [data-pressed]):not(:disabled)::after {
+  content: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  button:is(:active, [data-pressed]):not(:disabled) {
+    translate: none;
+  }
+  button:is(:active, [data-pressed]):not(:disabled)::after {
+    content: none;
+  }
+}
+html[data-reduce-motion] button:is(:active, [data-pressed]):not(:disabled) {
+  translate: none;
+}
+html[data-reduce-motion] button:is(:active, [data-pressed]):not(:disabled)::after {
+  content: none;
 }
 /* .tap-cell: 누르는 자리가 보이는 동그라미보다 넓은 단추 (점 이어 그림 그리기). 테두리는 보이는 동그라미(.tap-face)에 두른다 */
 .tap-face {
-  transition: box-shadow 160ms ease-out;
+  transition: box-shadow 160ms ease-out 60ms;
 }
-.tap-cell:is(:active, [data-pressed]):not(:disabled) {
+button.tap-cell:is(:active, [data-pressed]):not(:disabled) {
   box-shadow: none;
 }
 .tap-cell:is(:active, [data-pressed]):not(:disabled) > * > .tap-face {
-  box-shadow: inset 0 0 0 3px rgb(var(--color-wood) / 0.7);
+  box-shadow: inset 0 4px 0 0 rgb(var(--color-text) / 0.4), inset 0 0 0 2px rgb(var(--color-text) / 0.4);
   transition-duration: 0s;
+  transition-delay: 0s;
 }
 .tap-cell:focus-visible {
   outline: none;
@@ -861,6 +903,11 @@ button:is(:active, [data-pressed]):not(:disabled) {
 .tap-cell:focus-visible > * > .tap-face {
   outline: 4px solid rgb(var(--color-wood));
   outline-offset: -3px;
+}
+
+/* 지도의 마을·가게 자리: 지도 그림 위의 보이지 않는 단추. 누르면 루루가 바로 걷기 시작하는 것이 눌린 표시다 */
+button.press-none:is(:active, [data-pressed]):not(:disabled) {
+  box-shadow: none;
 }
 
 /* 방금 누른 자리에 새로 나온 단추는 잠깐 손가락을 받지 않는다 (src/app/tapRest.ts) */

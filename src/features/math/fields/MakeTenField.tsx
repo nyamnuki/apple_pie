@@ -43,7 +43,7 @@ export default function MakeTenField({ scene, mode, onDone }: { scene: Scene; mo
               type="button"
               onClick={() => pick(k)}
               aria-label={t('math.a11y.fillSpot')}
-              className={`${cellSize} rounded-2xl border-4 border-dashed border-oak/60 bg-cream/60 shadow-pop-sm transition-transform active:scale-95`}
+              className={`${cellSize} rounded-2xl border-4 border-dashed border-oak/60 bg-cream/60 shadow-pop-sm`}
             />
           ) : (
             <span key={cell} aria-hidden="true" className={`${cellSize} rounded-2xl border-4 border-dashed border-oak/60 bg-cream/60`} />

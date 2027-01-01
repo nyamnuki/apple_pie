@@ -183,7 +183,7 @@ function Looking({ round, fresh, index, total, onBack, onNext }: { round: SolidR
         aria-pressed={ask === 'find' ? on : undefined}
         disabled={off}
         onClick={() => tapThing(id)}
-        className={`tap flex min-h-0 min-w-0 items-center justify-center rounded-2xl border-4 p-0.5 ${on ? 'border-moss bg-sage/40' : off ? `border-bark/10 ${TRIED}` : 'border-bark/10 bg-cream'} ${className}`}
+        className={`flex min-h-0 min-w-0 items-center justify-center rounded-2xl border-4 p-0.5 ${on ? 'border-moss bg-sage/40' : off ? `border-bark/10 ${TRIED}` : 'border-bark/10 bg-cream'} ${className}`}
       >
         {off && <TriedMark picture />}
         <ThingArt id={id} className="h-full w-full" />

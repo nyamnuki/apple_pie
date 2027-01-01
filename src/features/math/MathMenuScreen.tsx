@@ -166,7 +166,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
               <button
                 type="button"
                 onClick={() => onPick(lesson.id)}
-                className={`game-card flex min-h-[96px] min-w-0 flex-1 items-center gap-4 rounded-3xl bg-cream px-3 py-3 text-left shadow-pop transition-transform active:translate-y-1 active:shadow-pop-sm ${here ? 'ring-4 ring-[#E0A93B]' : ''}`}
+                className={`game-card flex min-h-[96px] min-w-0 flex-1 items-center gap-4 rounded-3xl bg-cream px-3 py-3 text-left shadow-pop ${here ? 'ring-4 ring-[#E0A93B]' : ''}`}
               >
                 {/* 그림을 크게, 글자는 조금 작게 (글을 아직 못 읽는 아이는 그림으로 고른다: 개선 프롬프트 1-3) */}
                 <span data-tile="" className={`game-art flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl ${TILE_TONES[i % TILE_TONES.length]}`}>
@@ -218,7 +218,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
           <button
             type="button"
             onClick={() => onBonus(bonus.screen)}
-            className={`game-card flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 px-3 py-2 text-left shadow-pop-sm transition-transform active:translate-y-1 ${bonus.tone}`}
+            className={`game-card flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 px-3 py-2 text-left shadow-pop-sm ${bonus.tone}`}
           >
             <span className="game-art relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
               <BonusArt screen={bonus.screen} />

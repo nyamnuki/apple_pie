@@ -46,7 +46,7 @@ export default function ItemToken({ item, badge, removed, leaving, onClick, labe
 
   if (onClick)
     return (
-      <button type="button" data-token="" onClick={onClick} aria-label={label} style={frameStyle} className={`${frame} bg-cream/70 shadow-pop-sm transition-transform active:scale-90`}>
+      <button type="button" data-token="" onClick={onClick} aria-label={label} style={frameStyle} className={`${frame} bg-cream/70 shadow-pop-sm`}>
         {body}
       </button>
     );

@@ -117,7 +117,7 @@ export default function GuideBubble({ text, expression: mood = 'default', speake
         {spot?.el &&
           readable &&
           createPortal(
-            <button type="button" data-read-aloud="" onClick={() => speak(onTap, locale)} aria-label={t('a11y.readAloud')} className={`flex shrink-0 items-center justify-center rounded-full bg-apricot text-xl text-bark shadow-pop ring-2 ring-bark/10 active:translate-y-0.5 ${HEAD_BUTTON}`}>
+            <button type="button" data-read-aloud="" onClick={() => speak(onTap, locale)} aria-label={t('a11y.readAloud')} className={`flex shrink-0 items-center justify-center rounded-full bg-apricot text-xl text-bark shadow-pop ring-2 ring-bark/10 ${HEAD_BUTTON}`}>
               <Volume2 size={28} aria-hidden />
             </button>,
             spot.el,
@@ -128,7 +128,7 @@ export default function GuideBubble({ text, expression: mood = 'default', speake
             data-read-aloud=""
             onClick={() => speak(onTap, locale)}
             aria-label={t('a11y.readAloud')}
-            className={`absolute ${summary ? 'bottom-0' : 'bottom-1.5'} right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm active:translate-y-0.5 ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:bottom-auto [@media(min-height:501px)_and_(max-height:700px)]:top-1 [@media(min-height:501px)_and_(max-height:700px)]:right-1' : ''} ${side ? '[@media(max-height:400px)]:bottom-auto [@media(max-height:400px)]:right-1 [@media(max-height:400px)]:top-1' : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:bottom-auto [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:right-1 [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:top-1' : ''}`}
+            className={`absolute ${summary ? 'bottom-0' : 'bottom-1.5'} right-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-apricot text-bark shadow-pop-sm ${long ? '[@media(min-height:501px)_and_(max-height:700px)]:bottom-auto [@media(min-height:501px)_and_(max-height:700px)]:top-1 [@media(min-height:501px)_and_(max-height:700px)]:right-1' : ''} ${side ? '[@media(max-height:400px)]:bottom-auto [@media(max-height:400px)]:right-1 [@media(max-height:400px)]:top-1' : ''} ${wide ? '[@media(orientation:portrait)]:[html[data-text=xlarge]_&]:bottom-auto [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:right-1 [@media(orientation:portrait)]:[html[data-text=xlarge]_&]:top-1' : ''}`}
           >
             <Volume2 size={26} aria-hidden />
           </button>

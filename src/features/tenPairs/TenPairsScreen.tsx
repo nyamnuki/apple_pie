@@ -178,7 +178,7 @@ function Card({ n, unit, tone, dots, selected, matched, star, onTap }: { n: numb
   const num = formatNumber(n * unit);
   const label = matched ? t('tenPairs.a11y.found', { n: num }) : star ? t('tenPairs.a11y.star', { n: num }) : num;
   // 찾은 카드는 자리를 지킨 채 점선과 체크로 (자리가 움직이면 남은 카드를 다시 찾아야 한다)
-  const look = matched ? 'border-dashed border-bark/40 bg-cream/60' : selected ? `border-wood ${tone} -translate-y-1 shadow-pop ring-4 ring-wood/50` : star ? `border-bark ${tone} shadow-pop ring-4 ring-[#E0A93B]` : `border-bark/15 ${tone} shadow-pop active:translate-y-1`;
+  const look = matched ? 'border-dashed border-bark/40 bg-cream/60' : selected ? `border-wood ${tone} -translate-y-1 shadow-pop ring-4 ring-wood/50` : star ? `border-bark ${tone} shadow-pop ring-4 ring-[#E0A93B]` : `border-bark/15 ${tone} shadow-pop`;
   return (
     <button
       type="button"
