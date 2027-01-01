@@ -41,7 +41,7 @@ test('눌린 모습: 처음 화면, 설정, 내 방과 그 메뉴', async ({ pag
   await see(page, '내 방');
   for (const name of [ko.menu.decorate, ko.menu.workshop, ko.menu.inventory, ko.stickers.title]) {
     await page.locator('main nav button').filter({ hasText: name }).click();
-    await expect(page.locator('main nav')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: ko.a11y.goBack, exact: true })).toBeVisible();
     await see(page, name);
     await back(page);
   }

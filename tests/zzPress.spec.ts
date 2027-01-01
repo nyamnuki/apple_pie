@@ -13,7 +13,7 @@ import { ko } from '../src/i18n/locales/ko';
 test.beforeEach(({}, info) => test.skip(info.project.name === 'none', '색은 크로미움에서만 잰다'));
 
 const ALL = LESSONS.map((l) => l.id);
-const QUIET = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true };
+const QUIET = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: 'xlarge' };
 const LEAVE = [ko.quick.back, ko.a11y.goBack, ko.a11y.hear];
 const TALL = { width: 412, height: 2600 }; // 길게 밀어 보는 화면을 한 번에
 
@@ -251,7 +251,7 @@ for (const game of GAMES)
     test.setTimeout(170_000);
     await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
     const found: string[] = [];
-    await openBonus(page, game);
+    await openBonus(page, game, { textSize: 'xlarge' });
     found.push(...(await faintAlong(page, `${game.id} 단계 ${game.stage}`, { ms: 15_000, leave: LEAVE })));
     // 나머지 단계는 처음 모습만: 단계마다 놓이는 것이 다르다.
     // 여는 때마다 처음 온 아이로 (seed 가 다시 심게): 앞에서 마구 눌러 틀린 기록이 남아 있으면 놀이 대신 보기가 나온다

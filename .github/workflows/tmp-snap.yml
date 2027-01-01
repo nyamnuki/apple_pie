@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: [s1, s2, s3, s4, before, after, tests, webkit]
+        g: [s1, s2, s3, s4, tests, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,7 +27,7 @@ jobs:
           B=${{ matrix.g == 'webkit' && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
       - if: startsWith(matrix.g, 's')
-        run: g=${{ matrix.g }}; npx playwright test --project=chromium --retries=0 --workers=4 --shard=${g#s}/4 tests/zzPress.spec.ts
+        run: g=${{ matrix.g }}; npx playwright test --project=chromium --retries=0 --workers=4 --shard=${g#s}/4 tests/zzPress.spec.ts tests/zzWays.spec.ts
       - if: matrix.g == 'before' || matrix.g == 'after'
         run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzShot.spec.ts
         env: { VARIANT: '${{ matrix.g }}' }

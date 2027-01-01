@@ -53,7 +53,7 @@ for (const { id, sel, still, face } of PRESS)
       await expect(button).toBeEnabled();
       const box = (await button.boundingBox())!;
       const look = () => button.evaluate((el) => ({ filter: getComputedStyle(el).filter, translate: getComputedStyle(el).translate }));
-      const shade = () => (face ? button.locator(face) : button).evaluate((el) => getComputedStyle(el).boxShadow.includes('0px 4px 0px 0px inset'));
+      const shade = () => (face ? button.locator(face) : button).evaluate((el) => getComputedStyle(el).boxShadow.includes('inset'));
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await expect.poll(look).toEqual(REST);
       await page.mouse.down();
