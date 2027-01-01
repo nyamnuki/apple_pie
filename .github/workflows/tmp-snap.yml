@@ -15,21 +15,13 @@ jobs:
       fail-fast: false
       matrix:
         project: [chromium, iphone]
-        v: [before, after]
-        g: [ko-normal, ko-large, ko-xlarge, en-normal, en-large, en-xlarge, tests]
-        exclude:
-          - { v: before, g: tests }
+        g: [ko, en]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
-      - if: matrix.v == 'before'
-        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src
       - run: npx tsc --noEmit
       - run: timeout 600 npx playwright install --with-deps ${{ matrix.project == 'iphone' && 'webkit' || 'chromium' }}
-      - if: matrix.g != 'tests'
-        run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 tests/zzRoom.spec.ts --grep "$(echo ${{ matrix.g }} | tr - ' ')$"
-        env: { VARIANT: "${{ matrix.v }}" }
-      - if: matrix.g == 'tests'
-        run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 tests/roomBigText.spec.ts tests/roomEnglish.spec.ts tests/today.spec.ts tests/shortScreen.spec.ts
+      - run: npx playwright test --project=${{ matrix.project }} --retries=0 --workers=3 tests/zzVillage.spec.ts --grep "마을 ${{ matrix.g }} "
+        env: { VARIANT: before }
