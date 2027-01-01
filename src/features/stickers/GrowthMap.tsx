@@ -39,7 +39,7 @@ export default function GrowthMap() {
                 type="button"
                 aria-label={lineOf(id, status)}
                 onClick={() => speak(lineOf(id, status), locale)}
-                className={`relative flex min-h-[88px] w-full flex-col items-center justify-center gap-1 rounded-2xl border-2 px-1 py-2 text-center active:translate-y-0.5 ${lit ? 'border-[#E0A93B] bg-[#FFF4D6] shadow-pop-sm' : 'border-dashed border-bark/60 bg-white/50'}`}
+                className={`relative flex min-h-[88px] w-full flex-col items-center justify-center gap-1 rounded-2xl border-2 px-1 py-2 text-center ${lit ? 'border-[#E0A93B] bg-[#FFF4D6] shadow-pop-sm' : 'border-dashed border-bark/60 bg-white/50'}`}
               >
                 <span aria-hidden="true">
                   {icon && <AssetIcon path={icon.assetPath} emoji={icon.emoji} size={40} />}

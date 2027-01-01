@@ -143,7 +143,7 @@ function Round({ round, counts, index, onBack, onNext }: { round: PondRound; cou
         disabled={done !== null || n === 0}
         aria-label={t(`evenPonds.a11y.${side}`, { n: formatNumber(n) })}
         onClick={() => move(side)}
-        className="relative flex min-h-[100px] min-w-0 flex-1 flex-col items-center overflow-hidden rounded-[2rem] border-[3px] border-bark/25 bg-sky/70 p-1 transition-transform enabled:active:translate-y-0.5 [@media(max-height:500px)]:min-h-0"
+        className="tap relative flex min-h-[100px] min-w-0 flex-1 flex-col items-center overflow-hidden rounded-[2rem] border-[3px] border-bark/25 bg-sky/70 p-1 [@media(max-height:500px)]:min-h-0"
       >
         <Ducks n={n} lonely={helped && !done ? pairs : null} />
         {(counts || helped || done) && (

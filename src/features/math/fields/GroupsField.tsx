@@ -70,7 +70,7 @@ export default function GroupsField({ scene, mode, onDone }: { scene: Scene; mod
               type="button"
               onClick={() => pick(g)}
               aria-label={t('math.a11y.countGroup', { n: formatNumber(scene.size) })}
-              className={`${frame} shadow-pop-sm transition-transform active:scale-95`}
+              className={`${frame} shadow-pop-sm`}
             >
               {body}
             </button>

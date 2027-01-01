@@ -212,7 +212,7 @@ function Ordering({ round, fresh, index, onBack, onNext }: { round: SizeRound; f
                   disabled={on || done !== null}
                   aria-label={on ? t('sizes.a11y.placed', { i: num(i + 1), n: num(at + 1) }) : t('sizes.a11y.item', { i: num(i + 1) })}
                   onClick={() => press(i)}
-                  className={`tap relative flex min-h-[48px] min-w-0 flex-1 rounded-2xl border-2 p-1 ${on ? 'border-wood bg-sun/50' : 'border-bark/25 bg-cream shadow-pop-sm'}`}
+                  className={`relative flex min-h-[48px] min-w-0 flex-1 rounded-2xl border-2 p-1 ${on ? 'border-wood bg-sun/50' : 'border-bark/25 bg-cream shadow-pop-sm'}`}
                 >
                   <span key={shaken?.i === i ? shaken.time : 0} className={`flex min-h-0 min-w-0 flex-1 ${shaken?.i === i ? 'animate-shake' : ''}`}>
                     <Picture kind={kind} item={item} mark={i} helped={helped} />

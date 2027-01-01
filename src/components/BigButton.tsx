@@ -29,7 +29,7 @@ const SIZES: Record<Size, string> = {
 // 누를 수 없는 버튼: 흐리게만 하지 않고 평평한 회갈색 + 점선 테두리로 바꾼다 (색만으로 알리지 않게).
 // 글자는 진하게 남겨서 '다음' 같은 문구를 계속 읽을 수 있다.
 const DISABLED =
-  'disabled:cursor-not-allowed disabled:bg-bark/10 disabled:text-bark disabled:shadow-none disabled:outline-dashed disabled:outline-2 disabled:outline-bark/40 disabled:outline-offset-[-5px] disabled:active:translate-y-0';
+  'disabled:cursor-not-allowed disabled:bg-bark/10 disabled:text-bark disabled:shadow-none disabled:outline-dashed disabled:outline-2 disabled:outline-bark/40 disabled:outline-offset-[-5px]';
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -44,7 +44,7 @@ export default function BigButton({ variant = 'primary', size = 'md', className 
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center gap-2 text-center font-semibold leading-tight ${variant === 'pixel' || variant === 'pixelCream' ? '' : 'rounded-3xl shadow-pop transition-transform duration-100 active:translate-y-1 active:shadow-pop-sm'} ${VARIANTS[variant]} ${DISABLED} ${SIZES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 text-center font-semibold leading-tight ${variant === 'pixel' || variant === 'pixelCream' ? '' : 'rounded-3xl shadow-pop'} ${VARIANTS[variant]} ${DISABLED} ${SIZES[size]} ${className}`}
       {...rest}
     >
       {children}

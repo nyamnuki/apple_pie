@@ -85,7 +85,7 @@ export default function InventoryScreen({ onBack, onWorkshop, onDecorate, onPlac
               <button
                 type="button"
                 onClick={() => onPlace(f.id)}
-                className={`flex h-full w-full flex-col items-center gap-1 rounded-2xl p-3 text-center shadow-pop-sm transition-transform active:translate-y-0.5 ${
+                className={`flex h-full w-full flex-col items-center gap-1 rounded-2xl p-3 text-center shadow-pop-sm ${
                   leftOf(f) > 0 ? 'bg-sun/50 ring-4 ring-sun' : 'bg-wheat/60'
                 }`}
               >

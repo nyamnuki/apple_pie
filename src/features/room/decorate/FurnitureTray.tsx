@@ -35,7 +35,7 @@ export default function FurnitureTray({ layout, owned, onPick }: Props) {
             <button
               type="button"
               onClick={() => onPick(def.id)}
-              className="flex h-full w-[6.5rem] flex-col items-center gap-1 rounded-3xl bg-cream p-2 text-center shadow-pop-sm transition-transform active:translate-y-0.5"
+              className="flex h-full w-[6.5rem] flex-col items-center gap-1 rounded-3xl bg-cream p-2 text-center shadow-pop-sm"
             >
               <AssetThumb def={def} size={64} />
               <span className="text-base font-semibold leading-tight">{tKey(def.nameKey)}</span>

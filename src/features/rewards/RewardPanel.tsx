@@ -128,7 +128,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
               type="button"
               onClick={() => setCloseUp(true)}
               aria-label={t('stickers.look', { name: tKey(stickerDef.nameKey) })}
-              className="flex h-20 w-20 shrink-0 rotate-[-4deg] items-center justify-center rounded-3xl bg-white shadow-pop-sm ring-4 ring-white transition-transform active:scale-95"
+              className="flex h-20 w-20 shrink-0 rotate-[-4deg] items-center justify-center rounded-3xl bg-white shadow-pop-sm ring-4 ring-white"
             >
               <ItemArt path={stickerDef.art} size={60} />
             </button>

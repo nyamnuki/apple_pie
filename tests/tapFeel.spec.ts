@@ -29,21 +29,22 @@ for (const game of GAMES) {
   });
 }
 
-const REST = { filter: 'none', transform: 'none' };
+// 눌린 모습은 어느 단추나 같다 (src/styles/index.css '눌린 느낌'). 모든 화면을 훑는 검사는 tests/press.spec.ts
+const REST = { filter: 'none', translate: 'none' };
 const PRESS = [
-  { id: 'pie', sel: '[data-pie-pick]', flat: true },
-  { id: 'piece', sel: '[data-piece-pick]', flat: true },
-  { id: 'table', sel: '[data-table-pick]', flat: true },
-  { id: 'hearNumber', sel: '[data-hear-pick]', flat: true },
-  { id: 'sizes', sel: '[data-sizes-item]:enabled', flat: true },
-  { id: 'butterfly', sel: '[data-wing-cell]', flat: true },
-  { id: 'dots', sel: '[data-dot]', flat: true, face: '[data-dot-face]' }, // 테두리는 보이는 동그라미에
-  { id: 'cards', sel: '[data-cards-pick]', flat: false },
-  { id: 'coins', sel: '[data-coin-add]', flat: false },
-  { id: 'ruler', sel: '[data-ruler-pick]', flat: false },
-] as { id: string; sel: string; flat: boolean; face?: string }[];
+  { id: 'pie', sel: '[data-pie-pick]' },
+  { id: 'piece', sel: '[data-piece-pick]' },
+  { id: 'table', sel: '[data-table-pick]' },
+  { id: 'hearNumber', sel: '[data-hear-pick]' },
+  { id: 'sizes', sel: '[data-sizes-item]:enabled' },
+  { id: 'butterfly', sel: '[data-wing-cell]', still: true }, // 그림 속에 붙어 있는 칸은 제자리에서
+  { id: 'dots', sel: '[data-dot]', still: true, face: '[data-dot-face]' }, // 그늘은 보이는 동그라미에
+  { id: 'cards', sel: '[data-cards-pick]' },
+  { id: 'coins', sel: '[data-coin-add]' },
+  { id: 'ruler', sel: '[data-ruler-pick]' },
+] as { id: string; sel: string; still?: boolean; face?: string }[];
 
-for (const { id, sel, flat, face } of PRESS)
+for (const { id, sel, still, face } of PRESS)
   for (const reduceMotion of [false, true])
     test(`눌리면 바로 보인다: ${id}${reduceMotion ? ' (움직임 줄이기)' : ''}`, async ({ page, context }) => {
       await seed(context, { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
@@ -51,18 +52,14 @@ for (const { id, sel, flat, face } of PRESS)
       const button = page.locator(sel).first();
       await expect(button).toBeEnabled();
       const box = (await button.boundingBox())!;
-      const look = () => button.evaluate((el) => ({ filter: getComputedStyle(el).filter, transform: getComputedStyle(el).transform }));
-      const ring = () => (face ? button.locator(face) : button).evaluate((el) => getComputedStyle(el).boxShadow.includes('inset') && getComputedStyle(el).boxShadow.includes('3px'));
+      const look = () => button.evaluate((el) => ({ filter: getComputedStyle(el).filter, translate: getComputedStyle(el).translate }));
+      const shade = () => (face ? button.locator(face) : button).evaluate((el) => getComputedStyle(el).boxShadow.includes('inset'));
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await expect.poll(look).toEqual(REST);
       await page.mouse.down();
-      // 누르자마자 (기다리지 않고) 어두워져 있다
-      expect((await look()).filter).toBe('brightness(0.88)');
-      if (flat) {
-        // 그림 카드는 안쪽 테두리. 자리와 크기는 그대로라 가장자리를 눌러도 누른 것이 사라지지 않는다
-        expect(await ring()).toBe(true);
-        expect((await look()).transform).toBe('none');
-      } else await expect.poll(async () => (await look()).transform).not.toBe('none');
+      // 누르자마자 (기다리지 않고) 어두워지고, 안쪽에 그늘이 지고, 내려앉아 있다 (움직임 줄이기에서는 제자리)
+      expect(await look()).toEqual({ filter: 'brightness(0.88)', translate: still || reduceMotion ? 'none' : '0px 4px' });
+      expect(await shade()).toBe(true);
       // 단추 밖에서 떼서 답을 고르지는 않는다. 떼면 제 모습으로 돌아온다
       await page.mouse.move(2, 2);
       await page.mouse.up();

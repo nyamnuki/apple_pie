@@ -56,7 +56,7 @@ export default function ShapesField({ scene, mode, onDone }: { scene: Scene; mod
           );
           const frame = `relative flex ${tight ? 'h-14 w-14' : 'h-16 w-16'} items-center justify-center rounded-2xl ${shaking === i ? 'animate-shake' : ''}`;
           return mode === 'interactive' && !counted ? (
-            <button key={i} type="button" onClick={() => tap(i)} aria-label={t(SHAPE_NAME[spec.shape])} className={`${frame} bg-cream/70 shadow-pop-sm active:scale-90`}>
+            <button key={i} type="button" onClick={() => tap(i)} aria-label={t(SHAPE_NAME[spec.shape])} className={`${frame} bg-cream/70 shadow-pop-sm`}>
               {body}
             </button>
           ) : (

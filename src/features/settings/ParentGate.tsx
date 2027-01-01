@@ -32,7 +32,7 @@ export default function ParentGate({ onPass, onBack }: { onPass: () => void; onB
   };
 
   // 숫자판 버튼 (가로 화면에서는 높이를 조금 줄인다, 최소 48px)
-  const key = 'flex h-16 items-center justify-center rounded-2xl bg-cream text-3xl font-bold shadow-pop-sm active:translate-y-0.5 [@media(max-height:500px)]:h-12';
+  const key = 'flex h-16 items-center justify-center rounded-2xl bg-cream text-3xl font-bold shadow-pop-sm [@media(max-height:500px)]:h-12';
 
   return (
     <AppShell>

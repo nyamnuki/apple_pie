@@ -405,7 +405,7 @@ export default function WorldScreen({ start, onVillage, onShop, onFestival, onHo
                     e.stopPropagation();
                     goPlace(p);
                   }}
-                  className="absolute z-[5] flex items-start justify-center rounded-2xl outline-offset-[-4px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#F2CF5B]"
+                  className="tap press-none absolute z-[5] flex items-start justify-center rounded-2xl outline-offset-[-4px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#F2CF5B]"
                   style={hitBox(p)}
                 />
               );
