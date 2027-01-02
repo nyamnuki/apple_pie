@@ -14,29 +14,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: [after, tests1]
+        g: [chromium-lost, webkit-lost, chromium-load]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
-      - if: matrix.g == 'before'
-        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src tailwind.config.js
-      - if: matrix.g != 'before'
-        run: npx tsc --noEmit
       - run: |
-          B=${{ matrix.g == 'webkit' && 'webkit' || 'chromium' }}
+          B=${{ contains(matrix.g, 'webkit') && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
-      - if: matrix.g == 'before' || matrix.g == 'after'
-        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzShots.spec.ts -g "fillBaskets|setClock"
-        env: { VARIANT: '${{ matrix.g }}' }
-      - if: matrix.g == 'tests1'
-        run: npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/bonusMash.spec.ts tests/bonusFit.spec.ts tests/shortScreen.spec.ts -g "setClock|fillBaskets|시계|사과"
-      - if: matrix.g == 'tests2'
-        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/lessonFit.spec.ts tests/dailyFit.spec.ts
-      - if: matrix.g == 'webkit'
-        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/nearTap.spec.ts
-      - if: contains(matrix.g, '-')
-        run: |
-          IFS=- read L T M <<< "${{ matrix.g }}"; export L T M
-          npx playwright test --project=chromium --retries=0 --workers=4 tests/zzTap.spec.ts
+      - run: |
+          IFS=- read B MODE <<< "${{ matrix.g }}"; export MODE
+          export N=$([ $B = webkit ] && echo 9 || echo 30)
+          npx playwright test --project=$([ $B = webkit ] && echo iphone || echo chromium) --retries=0 --workers=$([ $MODE = load ] && echo 2 || echo 4) tests/zzOpen.spec.ts
+      - if: always()
+        run: ls -laS dist/assets/*.js | awk '{print "[조각]", $5, $9}'
