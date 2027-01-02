@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Check } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
 import AppShell from '../../components/AppShell';
@@ -63,6 +64,8 @@ interface Props {
   startHere?: LessonId | null; // 오늘의 놀이 (이 마을 놀이면 '여기부터' 표시)
   onPick: (id: LessonId) => void;
   onBonus: (screen: BonusScreen) => void; // 놀이 목록 아래 덤 놀이 (있는 마을만)
+  prepare: (region: RegionId) => void; // 이 마을 놀이 화면들을 미리 받기
+  waitFor: (game: BonusScreen | 'lesson') => Promise<boolean> | null; // 누른 놀이를 아직 받는 중이면 다 받을 때까지의 약속
   onBack: () => void;
 }
 
@@ -100,7 +103,7 @@ const BONUS_CARD: Record<BonusScreen, { mark: string; title: TranslationKey; lin
 
 // 마을에 도착해서 놀이 유형 고르기 (그 마을의 놀이만). 지도 그림 없이 간판과 놀이 목록만 (사용자 결정 2026-12-17).
 // 상대 친구는 놀이 화면 안에서 나온다
-export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, onBack }: Props) {
+export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, prepare, waitFor, onBack }: Props) {
   const { t, tKey, locale, formatNumber } = useI18n();
   const tight = useMedia(TIGHT[locale][useSound().textSize]);
   const { game } = useGame();
@@ -113,6 +116,21 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
   const regionStickers = STICKERS.filter((s) => s.region === regionId);
   const stickersHave = regionStickers.filter((s) => game.stickers.includes(s.id)).length;
   const comingSticker = nextSticker(regionId, game.stickers);
+  useEffect(() => prepare(regionId), [prepare, regionId]);
+  // 누른 놀이: 다 받아 두었으면 바로 연다. 아직이면 목록을 그대로 두고 그 카드가 눌린 채로 기다렸다가 연다.
+  // 기다리는 사이에 다른 놀이를 누르면 그 놀이로, 뒤로 가면 열지 않는다
+  const [opening, setOpening] = useState<LessonId | BonusScreen | null>(null);
+  const asked = useRef<LessonId | BonusScreen | null>(null);
+  useEffect(() => () => void (asked.current = null), []);
+  const open = (id: LessonId | BonusScreen, kind: BonusScreen | 'lesson', go: () => void) => {
+    const wait = waitFor(kind);
+    if (wait && asked.current === id) return;
+    asked.current = id;
+    if (!wait) return go();
+    setOpening(id);
+    const then = () => asked.current === id && go();
+    wait.then((got) => got && then(), then); // 끝내 못 받으면 그 화면이 안내를 보여 준다
+  };
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
@@ -165,7 +183,8 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
             <li key={lesson.id} className="flex items-center gap-3" data-start-here={here ? '' : undefined}>
               <button
                 type="button"
-                onClick={() => onPick(lesson.id)}
+                onClick={() => open(lesson.id, 'lesson', () => onPick(lesson.id))}
+                aria-busy={opening === lesson.id || undefined}
                 className={`game-card flex min-h-[96px] min-w-0 flex-1 items-center gap-4 rounded-3xl bg-cream px-3 py-3 text-left shadow-pop ${here ? 'ring-4 ring-[#E0A93B]' : ''}`}
               >
                 {/* 그림을 크게, 글자는 조금 작게 (글을 아직 못 읽는 아이는 그림으로 고른다: 개선 프롬프트 1-3) */}
@@ -217,7 +236,8 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, o
         <div key={bonus.screen} className="mt-4 flex items-center gap-3" data-bonus-row="" {...{ [bonus.mark]: '' }}>
           <button
             type="button"
-            onClick={() => onBonus(bonus.screen)}
+            onClick={() => open(bonus.screen, bonus.screen, () => onBonus(bonus.screen))}
+            aria-busy={opening === bonus.screen || undefined}
             className={`game-card flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 px-3 py-2 text-left shadow-pop-sm ${bonus.tone}`}
           >
             <span className="game-art relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream">
