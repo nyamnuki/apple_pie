@@ -25,32 +25,37 @@ test('칸 사이를 눌러도 가까운 칸이 세어지고, 센 것 옆과 두 
   const counted = page.locator('[data-play-board] [data-token]:not(button)');
   const total = await open.count();
   const boxes = (await page.locator('[data-play-board] [data-token]').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()))) as DOMRect[];
-  const [a, b, c] = boxes;
-  expect(b.top).toBe(a.top); // 한 줄에 나란히
-  expect(b.left - a.right).toBeGreaterThan(2);
-  const y = a.top + a.height / 2;
+  // i 번째와 그다음 칸 사이 가운데의 한 점과, 거기서 더 가까운 칸 (점은 정수로: 브라우저마다 반올림이 다르다)
+  const between = (i: number) => {
+    const [l, r] = [boxes[i], boxes[i + 1]];
+    expect(r.top).toBe(l.top); // 한 줄에 나란히
+    expect(r.left - l.right).toBeGreaterThan(2);
+    const x = Math.round((l.right + r.left) / 2);
+    return { x, y: Math.round(l.top + l.height / 2), near: x - l.right < r.left - x ? i : i + 1 };
+  };
 
-  // 첫째와 둘째 사이, 둘째 쪽: 누르는 동안 둘째가 눌린 모습이고, 떼면 둘째가 세어진다
-  await page.mouse.move(b.left - 1, y);
+  // 누르는 동안 가까운 칸이 눌린 모습이고, 떼면 그 칸이 세어진다
+  const one = between(0);
+  await page.mouse.move(one.x, one.y);
   await page.mouse.down();
-  await expect(open.nth(1)).toHaveAttribute('data-pressed', '');
+  await expect(open.nth(one.near)).toHaveAttribute('data-pressed', '');
   await page.mouse.up();
   await expect(counted).toHaveCount(1);
   await expect(page.locator('[data-pressed]')).toHaveCount(0);
   const where = await counted.first().evaluate((e) => e.getBoundingClientRect().left);
-  expect(Math.abs(where - b.left)).toBeLessThan(2);
+  expect(Math.abs(where - boxes[one.near].left)).toBeLessThan(2);
 
-  // 이미 센 둘째 쪽으로 빗나간 누름은 첫째를 세지 않는다
+  // 같은 곳을 조금 뒤에 또 누르면 이미 센 칸이 더 가깝다: 옆 칸을 세지 않는다
   await page.waitForTimeout(350);
-  await page.mouse.click(b.left - 1, y);
+  await page.mouse.click(one.x, one.y);
   await page.waitForTimeout(100);
   await expect(counted).toHaveCount(1);
 
-  // 센 둘째와 셋째 사이, 셋째 쪽을 톡톡 두 번: 하나만
+  // 다른 사이를 톡톡 두 번: 하나만
   await page.waitForTimeout(350);
-  const x = c.left - 1;
-  await page.mouse.click(x, y);
-  await page.mouse.click(x, y);
+  const two = between(3);
+  await page.mouse.click(two.x, two.y);
+  await page.mouse.click(two.x, two.y);
   await expect(counted).toHaveCount(2);
   await page.waitForTimeout(100);
   await expect(open).toHaveCount(total - 2);

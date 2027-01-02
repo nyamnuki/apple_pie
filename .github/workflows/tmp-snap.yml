@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: [before, after, tests1, webkit]
+        g: [tests1, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,7 +35,7 @@ jobs:
       - if: matrix.g == 'tests2'
         run: npx playwright test --project=chromium --retries=0 --workers=4 tests/lessonFit.spec.ts tests/dailyFit.spec.ts
       - if: matrix.g == 'webkit'
-        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/nearTap.spec.ts
+        run: npx playwright test --project=iphone --retries=0 --workers=3 --repeat-each=3 tests/nearTap.spec.ts
       - if: contains(matrix.g, '-')
         run: |
           IFS=- read L T M <<< "${{ matrix.g }}"; export L T M
