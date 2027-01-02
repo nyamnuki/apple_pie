@@ -10,22 +10,30 @@ concurrency:
 jobs:
   snap:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        g: [chromium-lost, webkit-lost, chromium-load]
+        g: [before-lost-a-0, before-lost-b-0, before-lost-a-400, before-load-x-0, after-load-x-0, before-pic-x-0, after-pic-x-0, after-tests-x-0, after-iphone-x-0]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
+      - if: startsWith(matrix.g, 'before')
+        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src tailwind.config.js
+      - if: startsWith(matrix.g, 'after')
+        run: npx tsc --noEmit
       - run: |
-          B=${{ contains(matrix.g, 'webkit') && 'webkit' || 'chromium' }}
+          B=${{ contains(matrix.g, 'iphone') && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
       - run: |
-          IFS=- read B MODE <<< "${{ matrix.g }}"; export MODE
-          export N=$([ $B = webkit ] && echo 9 || echo 30)
-          npx playwright test --project=$([ $B = webkit ] && echo iphone || echo chromium) --retries=0 --workers=$([ $MODE = load ] && echo 2 || echo 4) tests/zzOpen.spec.ts
+          IFS=- read VARIANT MODE W WAIT <<< "${{ matrix.g }}"; export VARIANT MODE W WAIT N=130
+          case $MODE in
+            tests) npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts tests/screenFade.spec.ts tests/villageList.spec.ts tests/tapRest.spec.ts tests/offline.spec.ts tests/press.spec.ts ;;
+            iphone) npx playwright test --project=iphone --retries=0 --workers=3 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts tests/screenFade.spec.ts ;;
+            load) npx playwright test --project=chromium --retries=0 --workers=2 tests/zzOpen.spec.ts ;;
+            *) npx playwright test --project=chromium --retries=0 --workers=4 tests/zzOpen.spec.ts ;;
+          esac
       - if: always()
         run: ls -laS dist/assets/*.js | awk '{print "[조각]", $5, $9}'
