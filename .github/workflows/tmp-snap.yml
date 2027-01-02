@@ -10,26 +10,20 @@ concurrency:
 jobs:
   snap:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        g: [before, after, tests, webkit]
+        w: [ko-normal-normal, ko-normal-hard, ko-xlarge-hard, en-normal-hard, en-xlarge-hard]
+        s: [1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
-      - if: matrix.g == 'before'
-        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src tailwind.config.js
       - run: npx tsc --noEmit
       - run: |
-          B=${{ matrix.g == 'webkit' && 'webkit' || 'chromium' }}
-          timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
-      - if: matrix.g == 'before' || matrix.g == 'after'
-        run: npx playwright test --project=chromium --retries=0 --workers=1 tests/zzFade.spec.ts
-        env: { VARIANT: '${{ matrix.g }}' }
-      - if: matrix.g == 'tests'
-        run: npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/screenFade.spec.ts tests/a11y.spec.ts tests/contrast.spec.ts tests/press.spec.ts tests/ui.spec.ts tests/tapRest.spec.ts tests/taps.spec.ts tests/staleChunk.spec.ts
-      - if: matrix.g == 'webkit'
-        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/screenFade.spec.ts tests/noLoupe.spec.ts
+          timeout 240 npx playwright install --with-deps chromium || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps chromium)
+      - run: |
+          IFS=- read L T M <<< "${{ matrix.w }}"; export L T M
+          npx playwright test --project=chromium --retries=0 --workers=4 --shard=${{ matrix.s }}/2 tests/zzTap.spec.ts
