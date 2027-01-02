@@ -269,7 +269,7 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
               {index + 1 >= ROUNDS ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
-            <div className="grid gap-2">
+            <div className="grid grid-cols-1 gap-2">
               <div className="flex gap-2">
                 {stepper('hour', 0)}
                 {step > 0 && stepper('minute', step)}
