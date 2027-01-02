@@ -12,7 +12,7 @@ test('스티커로 열린 옷만 고를 수 있고, 고른 옷은 저장된다',
   await page.getByRole('button', { name: 'Sticker Book' }).click();
 
   await expect(page.getByRole('heading', { name: "Lulu's Closet" })).toBeVisible();
-  await expect(page.getByText('3 more stickers for something new to wear!')).toBeVisible();
+  await expect(page.getByText('Stickers to go for something new to wear: 3')).toBeVisible();
   const hats = page.getByRole('radiogroup', { name: 'Hats' });
   await expect(hats.getByRole('radio', { name: 'Nothing' })).toBeChecked();
   // 안 열린 옷: 자물쇠와 필요한 스티커 수, 눌러도 바뀌지 않는다

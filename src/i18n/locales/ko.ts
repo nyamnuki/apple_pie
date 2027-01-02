@@ -26,7 +26,7 @@ export const ko: Messages = {
     // 지도에서 루루 머리 위 말풍선: 다음에 갈 마을 (루루가 있는 곳이 아니다)
     goTo: '{region}에 가요!',
     startHere: '여기부터',
-    basket: '오늘의 놀이 · 골고루 바구니',
+    basket: '오늘의 놀이 · 여러 놀이를 섞어서',
     goal: '오늘 {total}개 가운데 {n}개 했어요',
   },
   // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
@@ -362,12 +362,12 @@ export const ko: Messages = {
     thinking: '{name}도 몰래 하나 골랐어요.',
     guess: '{name} 예상: {answer}',
     bothRight: '{name}: 우리 둘 다 딱 맞았어!',
-    friendRight: '{name}: 이번엔 내 예상이 맞았네! 같이 세어서 좋았어.',
+    friendRight: '{name}: 이번엔 내 예상이 맞았네! 같이 해서 좋았어.',
     youRight: '{name}: 네 예상이 맞았어! 나는 달랐네.',
-    bothOff: '{name}: 우리 둘 다 달랐네! 세어 보니 알겠다.',
+    bothOff: '{name}: 우리 둘 다 달랐네! 확인해 보니 알겠다.',
     reward1: '{name}: 같이 해서 좋았어! 또 놀자.',
     reward2: '{name}: 같이 하니까 금방 찾았어!',
-    reward3: '{name}: 천천히 같이 세니까 다 알겠다!',
+    reward3: '{name}: 천천히 같이 하니까 다 알겠다!',
   },
   // 아이가 보는 '내가 할 수 있게 된 것' 지도 (스티커 책 맨 위)
   growth: {
@@ -1878,7 +1878,7 @@ export const ko: Messages = {
     firstTimeBonus: '처음 해낸 보너스!',
     goWorkshop: '공방에서 만들어 보기',
     canMake: '공방에서 {name} 만들기!',
-    levelUp: '도전 단계 {n}! 다음에는 더 큰 수로 해 봐요.',
+    levelUp: '도전 단계 {n}! 스스로 잘 풀고 있어요.',
     newRegion: '새로운 곳이 열렸어요: {region}!',
     newPet: '새 친구가 방에 왔어요: {name}!',
     newOutfit: '루루 옷장에 새 옷: {name}! 스티커 도감에서 입혀 봐요.',
