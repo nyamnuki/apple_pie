@@ -1,5 +1,6 @@
-import { createContext, useContext, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { boardScale, isTight, shrinkToFit, widenToFit, WIDEN_BELOW } from './playScale';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { boardScale, isTight, shrinkToFit, widenToFit } from './playScale';
+import { watchNearTaps } from './nearTap';
 
 const ScaleContext = createContext(1);
 const TightContext = createContext(false);
@@ -59,9 +60,10 @@ export default function PlayScale({ pieces, shrink = false, children }: { pieces
       if (shrink && natural > roomH + 1 && el.clientWidth - padX < 500) squeezed.current = true;
       setTight(isTight(el.clientWidth - padX, roomH) || (squeezed.current && el.clientWidth - padX < 500));
       const plain = shrink ? shrinkToFit(natural, roomH) : 1;
-      // 물건이 아주 많아 많이 줄여야 하면: 한 줄에 더 놓이게 펼쳐서 덜 줄인다
-      const wide = plain < WIDEN_BELOW;
-      const by = wide ? widenToFit(heightAt, roomH) : plain;
+      // 줄여야 하면: 한 줄에 더 놓이게 펼쳐서 덜 줄인다 (누르는 칸이 그만큼 커진다). 펼쳐도 나아지지 않으면 그대로 줄인다
+      const spread = plain < 1 ? widenToFit(heightAt, roomH) : 0;
+      const wide = spread >= plain;
+      const by = wide ? spread : plain;
       const height = wide ? heightAt(by) : natural;
       setFit((prev) => (prev.by === by && prev.height === height && prev.wide === wide ? prev : { by, height, wide }));
       setScale((prev) => (Math.abs(prev - next) < 0.02 ? prev : next));
@@ -77,6 +79,11 @@ export default function PlayScale({ pieces, shrink = false, children }: { pieces
     if (contentRef.current) ro.observe(contentRef.current);
     return () => ro.disconnect();
   }, [pieces, shrink]);
+  // 칸 사이를 누르면 가장 가까운 칸이 눌린다 (nearTap.ts)
+  useEffect(() => {
+    const el = rootRef.current?.parentElement;
+    return el ? watchNearTaps(el) : undefined;
+  }, []);
   // 조이거나 줄여서 다시 그린 모습으로 바로 한 번 더 잰다: 크기 알림(ResizeObserver)만 기다리면 조이기 전에 잰 배율이 남을 때가 있다
   useLayoutEffect(() => {
     if (redraws.current++ < 6) again.current();

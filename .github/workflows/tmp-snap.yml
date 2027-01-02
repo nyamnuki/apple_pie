@@ -14,16 +14,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        w: [ko-normal-normal, ko-normal-hard, ko-xlarge-hard, en-normal-hard, en-xlarge-hard]
-        s: [1, 2, 3]
+        g: [before, after, tests1, tests2, webkit, ko-normal-normal, ko-normal-hard, ko-xlarge-hard, en-xlarge-hard]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
-      - run: npx tsc --noEmit
+      - if: matrix.g == 'before'
+        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src tailwind.config.js
+      - if: matrix.g != 'before'
+        run: npx tsc --noEmit
       - run: |
-          timeout 240 npx playwright install --with-deps chromium || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps chromium)
-      - run: |
-          IFS=- read L T M <<< "${{ matrix.w }}"; export L T M
-          npx playwright test --project=chromium --retries=0 --workers=4 --shard=${{ matrix.s }}/3 tests/zzTap.spec.ts
+          B=${{ matrix.g == 'webkit' && 'webkit' || 'chromium' }}
+          timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
+      - if: matrix.g == 'before' || matrix.g == 'after'
+        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzShots.spec.ts
+        env: { VARIANT: '${{ matrix.g }}' }
+      - if: matrix.g == 'tests1'
+        run: npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/nearTap.spec.ts tests/tapFeel.spec.ts tests/taps.spec.ts tests/press.spec.ts tests/tapRest.spec.ts tests/math.spec.ts tests/setClock.spec.ts tests/orchard.spec.ts
+      - if: matrix.g == 'tests2'
+        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/lessonFit.spec.ts tests/dailyFit.spec.ts
+      - if: matrix.g == 'webkit'
+        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/nearTap.spec.ts tests/dailyFit.spec.ts tests/tapFeel.spec.ts
+      - if: contains(matrix.g, '-')
+        run: |
+          IFS=- read L T M <<< "${{ matrix.g }}"; export L T M
+          npx playwright test --project=chromium --retries=0 --workers=4 tests/zzTap.spec.ts
