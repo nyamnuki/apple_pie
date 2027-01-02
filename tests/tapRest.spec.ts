@@ -58,9 +58,12 @@ test('이미 손가락이 내려간 단추는 쉬게 하지 않는다', async ({
       const b = document.createElement('button');
       b.style.cssText = 'position:fixed;left:20px;top:20px;width:80px;height:80px;z-index:999';
       if (pressed) b.setAttribute('data-pressed', '');
+      // 쉬게 하는 일은 화면을 그릴 때마다 본다. 시험 기계의 사파리 엔진은 한 번 그리는 데 오래 걸리기도 해서, 시간 대신 그린 횟수로 기다린다
+      let rest = false;
+      new MutationObserver(() => (rest ||= b.hasAttribute('data-tap-rest'))).observe(b, { attributes: true });
       document.body.append(b);
-      await new Promise((r) => setTimeout(r, 150));
-      const rest = b.hasAttribute('data-tap-rest');
+      for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r));
+      await new Promise((r) => setTimeout(r));
       b.remove();
       return rest;
     }, pressed);
