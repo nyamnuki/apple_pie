@@ -8,7 +8,7 @@ import { HEAD_BUTTON, SoundSpot } from './soundSpot';
 
 // 놀이 이름: 양쪽 단추 사이에 두 줄까지 들어가게 (두 줄이어도 머리말 높이가 그대로라 놀이판이 밀리지 않는다)
 const PLAY_TITLE =
-  'break-words text-[length:min(1.5rem,6.6vw)] !leading-[1.15] sm:text-3xl [html[data-text=xlarge]_&]:text-[length:min(1.5rem,7vw)] sm:[html[data-text=xlarge]_&]:text-3xl [@media(max-height:500px)]:!text-2xl [@media(max-height:500px)]:!leading-[1.15]';
+  'break-words text-[length:min(1.5rem,6.6vw)] !leading-[1.15] sm:text-3xl [html[data-text=xlarge]_&]:text-[length:min(1.5rem,7vw)] sm:[html[data-text=xlarge]_&]:text-3xl [@media(max-height:500px)]:!text-2xl [@media(max-height:500px)]:!leading-[1.15] [@media(max-height:335px)]:!text-xl [@media(max-height:335px)]:!leading-[1.1]';
 const SNUG_TITLE = 'break-words text-[length:min(1.5rem,6.6vw)] !leading-[1.15] sm:text-3xl';
 
 // 하위 화면 머리말: 뒤로 가기 버튼 + 제목 (+ 오른쪽 추가 영역)

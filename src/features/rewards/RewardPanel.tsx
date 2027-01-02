@@ -107,6 +107,17 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
           </div>
         </section>
 
+        {/* 오늘 배운 것: 칭찬과 친구 말보다 먼저. 아래에 두면 폰에서는 밀어야 보였다 (2027-01-02) */}
+        <section data-reward-learned="" className="w-full max-w-md rounded-3xl bg-wheat/70 p-3">
+          <p className="text-lg font-semibold">{discovery}</p>
+          {equation && (
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-reward-equation>
+              <span className="text-base font-semibold text-bark/85">{t('math.equation')}</span>
+              <EquationLine eq={equation} />
+            </div>
+          )}
+        </section>
+
         {/* 그 판에 한 일에 맞는 칭찬 한마디 (과정). 짧은 칭찬과 겹치지 않게 따로. */}
         <p className="text-lg font-semibold text-wood">{t(praise)}</p>
         {/* 같이 놀이한 상대 친구: 깡충 뛰며 한마디 (말풍선 글만. 점수·이기고 지기 없음) */}
@@ -203,15 +214,6 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             <RegionIcon id={newRegion} size={36} inline /> {t('reward.newRegion', { region: tKey(getRegion(newRegion).nameKey) })}
           </p>
         )}
-        <section className="w-full max-w-md rounded-3xl bg-wheat/70 p-3">
-          <p className="text-lg font-semibold">{discovery}</p>
-          {equation && (
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-reward-equation>
-              <span className="text-base font-semibold text-bark/85">{t('math.equation')}</span>
-              <EquationLine eq={equation} />
-            </div>
-          )}
-        </section>
       </ScrollPart>
 
       <div className={`end-buttons ${firstTown ? 'first-buttons' : ''} grid w-full shrink-0 grid-cols-1 gap-2 [@media(max-height:500px)]:content-end [@media(min-width:800px)_and_(min-height:501px)]:content-center`}>

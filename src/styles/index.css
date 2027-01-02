@@ -1128,6 +1128,33 @@ button.press-none:is(:active, [data-pressed], [aria-busy='true']):not(:disabled)
   }
 }
 
+/* 가장 낮은 세로 폰(320×568)의 내 방: 방 그림에 겹쳐 띄운 말풍선이 '루루의 질문'과 사진 단추를 덮어 눌리지 않았다 (2027-01-02).
+   두 단추를 그림 왼쪽에 위아래로 두고, 말풍선은 그 오른쪽에 둔다. 친구 그림은 자리가 없어 뺀다 */
+@media (min-height: 501px) and (max-height: 600px) {
+  .room-tip-over {
+    left: 56px !important;
+  }
+  .room-tip-over > div > :first-child {
+    display: none;
+  }
+  html .room-tip-over p {
+    padding: 8px 10px 8px 14px !important;
+    font-size: 1rem !important;
+    line-height: 1.25 !important;
+  }
+  button.room-photo,
+  button.room-ask {
+    left: 0;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  button.room-photo {
+    top: auto;
+    right: auto;
+    bottom: 0;
+  }
+}
+
 /* 좁은 폰의 영어 내 방 (RoomScreen 의 tight). 낱말이 길어 줄이 늘던 곳에 폭을 더 준다. 글자 크기는 그대로 (tests/roomEnglish.spec.ts)
    1) 화면 양옆 여백을 16px 로  2) 루루는 길 표시 줄의 빈 오른쪽에 앉고 말풍선이 폭을 다 쓴다
    3) 오늘의 놀이는 '오늘의 놀이 · 마을' 줄을 위로 올리고, 듣기를 단추 안에, 오늘 목표 알맹이를 그림 아래에 */

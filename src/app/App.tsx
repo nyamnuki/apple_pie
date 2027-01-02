@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { loadQuietly, part, type Part } from './part';
+import { useOpening } from './useOpening';
 import type { BonusScreen, RoomDoor, Screen } from './screens';
 import TitleScreen from './screens/TitleScreen';
 import RoomScreen from '../features/room/RoomScreen';
@@ -38,10 +39,10 @@ const InventoryScreen = part(() => import('../features/inventory/InventoryScreen
 const StickerBookScreen = part(() => import('../features/stickers/StickerBookScreen'));
 const BasketScreen = part(() => import('../features/basket/BasketScreen'));
 const PracticeScreen = part(() => import('../features/practice/PracticeScreen'));
-const ParentGate = lazy(() => import('../features/settings/ParentGate'));
-const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
+const ParentGate = part(() => import('../features/settings/ParentGate'));
+const ParentScreen = part(() => import('../features/settings/ParentScreen'));
 const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
-const SnackShopScreen = lazy(() => import('../features/snack/SnackShopScreen'));
+const SnackShopScreen = part(() => import('../features/snack/SnackShopScreen'));
 // 마을의 덤 놀이: 마을에 들어가면 그 마을 것을 미리 받아 둔다 (아래 prepareVillage)
 const BONUS: Record<BonusScreen, Part<{ onBack: () => void }>> = {
   quick: part(() => import('../features/quick/QuickLookScreen')),
@@ -81,10 +82,10 @@ const loadFestival = () => import('../features/village/FestivalScreen');
 const loadWrapUp = () => import('../features/wrapUp/WrapUpScreen');
 const LessonScreen = part(loadLesson);
 const DailyScreen = part(loadDaily);
-const FestivalScreen = lazy(loadFestival);
+const FestivalScreen = part(loadFestival);
 const WrapUpScreen = lazy(loadWrapUp);
 function preloadPlayScreens() {
-  const go = () => [LessonScreen.load, DailyScreen.load, loadFestival, loadWrapUp].forEach((load) => load().catch(() => {}));
+  const go = () => [LessonScreen.load, DailyScreen.load, FestivalScreen.load, loadWrapUp, SettingsScreen.load, ParentGate.load].forEach((load) => load().catch(() => {}));
   if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(go, { timeout: 2000 });
   else setTimeout(go, 800);
 }
@@ -109,6 +110,10 @@ const prepare = (doors: RoomDoor[]) => doors.forEach((d) => PARTS[d].ready() || 
 const prepareVillage = (region: RegionId) => prepare(['lesson', ...bonusesIn(region).map((b) => b.screen)]);
 // 누른 화면이 아직 덜 받아졌으면 다 받을 때까지의 약속, 다 받아 두었으면 null
 const waitFor = (door: RoomDoor) => (PARTS[door].ready() ? null : PARTS[door].load());
+
+// 그 밖에 처음 열 때 빈 화면이 잠깐 보이던 곳: 간식가게, 수학대회, 처음 화면의 설정, 어른 화면 (2027-01-02)
+const LATER = { settings: SettingsScreen, parentGate: ParentGate, parent: ParentScreen, snack: SnackShopScreen, festival: FestivalScreen } as const;
+type LaterDoor = keyof typeof LATER;
 
 // 화면 전환. 설정에서 '뒤로'를 누르면 설정을 열기 전 화면으로 돌아간다.
 export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
@@ -194,15 +199,23 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
     setScreen('lesson');
   };
 
-  const openSettings = (from: Screen) => {
-    setSettingsFrom(from);
-    setScreen('settings');
-  };
+  // 아직 덜 받은 화면은 다 받을 때까지 지금 화면을 그대로 둔다. 그사이 다른 화면으로 가면 열지 않는다
+  const { open: openLater, stay } = useOpening<LaterDoor>();
+  useEffect(() => stay(), [screen]); // eslint-disable-line react-hooks/exhaustive-deps
+  const enter = (door: LaterDoor, go: () => void = () => {}) =>
+    openLater(door, LATER[door].ready() ? null : LATER[door].load(), () => {
+      go();
+      setScreen(door);
+    });
+  // 다음에 누를 만한 화면을 조용히 받아 둔다
+  useEffect(() => {
+    const soon: LaterDoor[] = screen === 'map' ? ['snack', 'festival'] : screen === 'settings' ? ['parentGate', 'parent'] : screen === 'parentGate' ? ['parent'] : [];
+    soon.forEach((d) => LATER[d].ready() || loadQuietly(LATER[d].load));
+  }, [screen]);
 
-  const openParent = (from: Screen) => {
-    setParentFrom(from);
-    setScreen('parentGate');
-  };
+  const openSettings = (from: Screen) => enter('settings', () => setSettingsFrom(from));
+
+  const openParent = (from: Screen) => enter('parentGate', () => setParentFrom(from));
 
   // 배경 음악: 마을·바깥은 day_a, 내 방·안은 day_b, 달빛 숲은 밤, 수정 동굴은 동굴.
   // 설정·어른 화면은 직전 곡을 유지한다 (trackFor 가 null).
@@ -459,7 +472,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'settings':
         return <SettingsScreen onBack={() => setScreen(settingsFrom)} onParent={() => openParent('settings')} canSave={loadStatus !== 'unavailable'} />;
       case 'parentGate':
-        return <ParentGate onPass={() => setScreen('parent')} onBack={() => setScreen(parentFrom)} />;
+        return <ParentGate onPass={() => enter('parent')} onBack={() => setScreen(parentFrom)} />;
       case 'parent':
         return <ParentScreen onBack={() => setScreen(parentFrom)} />;
       case 'map':
@@ -469,16 +482,14 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
             goal={today && !basketDay ? getLesson(today.lessonId).region : null}
             basketGoal={basketDay}
             onShop={(id) => {
-              setShopId(id);
-              setScreen('snack');
+              enter('snack', () => setShopId(id));
             }}
             onVillage={(id) => {
               setRegionId(id);
               setScreen('math');
             }}
             onFestival={() => {
-              setFestivalStart({});
-              setScreen('festival');
+              enter('festival', () => setFestivalStart({}));
             }}
             onHome={() => setScreen('room')}
           />

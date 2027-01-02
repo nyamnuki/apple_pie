@@ -48,7 +48,7 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
 
   return (
     <div className="flex w-full max-w-full flex-col gap-2 [@media(max-height:600px)]:gap-1" data-chain-demo data-restored={demo?.restored ? '1' : '0'}>
-      <ol className="flex flex-col gap-2 [@media(max-height:600px)]:gap-0.5">
+      <ol className={`flex flex-col [@media(max-height:600px)]:gap-0.5 ${mode === 'revealed' ? 'gap-1' : 'gap-2'}`}>
         {blocks.map((block, i) => (
           <BoxRow
             key={block.index}
@@ -64,7 +64,7 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
         ))}
       </ol>
       {mode === 'revealed' && tampered && (
-        <button type="button" data-demo-undo onClick={() => demo?.undo()} className="min-h-12 rounded-3xl bg-apricot px-4 text-lg font-bold text-bark shadow-pop">
+        <button type="button" data-demo-undo onClick={() => demo?.undo()} className="min-h-[64px] rounded-3xl bg-apricot px-4 text-xl font-bold text-bark shadow-pop [@media(max-height:500px)]:min-h-[80px] [@media(max-height:500px)]:text-2xl">
           {t('ledger.demo.undo')}
         </button>
       )}
@@ -95,7 +95,8 @@ function BoxRow({
   // '3번 상자' 테두리는 살펴보기(아직 안 바꾼 때)에만. 되돌린 뒤에는 모두 보통 모습.
   const look = mode === 'static' && !mismatch && block.index === scene.look;
   // 낮은 화면(가로로 돌린 휴대폰)에서는 상자 여섯 줄이 한눈에 보이게 줄을 낮춘다. 누르는 상자는 손가락 크기 그대로.
-  const low = canSwap ? '' : '[@media(max-height:600px)]:min-h-[34px]';
+  // 맞힌 뒤에는 아래에 '되돌리기'와 답이 함께 있어 어느 폰에서나 낮춘다: 놀이판에 맞추느라 단추까지 작아지지 않게 (2027-01-02)
+  const low = canSwap ? '' : mode === 'revealed' ? '!min-h-[34px] !py-0' : '[@media(max-height:600px)]:min-h-[34px]';
   const frame = `flex min-h-12 ${low} w-full items-center gap-2 rounded-2xl border-[3px] px-2 py-1 [@media(max-height:600px)]:py-0 ${
     mismatch ? 'border-dashed border-[#E0796B] bg-cream' : look ? 'border-solid border-wood bg-cream' : 'border-transparent bg-moss/50'
   }`;

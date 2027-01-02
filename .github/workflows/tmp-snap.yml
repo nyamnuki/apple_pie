@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{"g":"unit"},{"g":"spec","specs":"tests/solvedPicture.spec.ts tests/lessonFit.spec.ts tests/shortScreen.spec.ts"},{"g":"b","specs":"tests/zzShots.spec.ts","sizes":"375x667","when":"manipulated,solved"},{"g":"c","specs":"tests/zzShots.spec.ts","sizes":"568x320","when":"solved"}]
+        include: [{"g":"unit"},{"g":"small","specs":"tests/smallScreens.spec.ts tests/openAtOnce.spec.ts"},{"g":"fit1","specs":"tests/bonusFit.spec.ts tests/hintGap.spec.ts"},{"g":"fit2","specs":"tests/comfort.spec.ts tests/roomBigText.spec.ts tests/roomEnglish.spec.ts tests/setClock.spec.ts tests/lessonFit.spec.ts tests/shortScreen.spec.ts tests/finishFit.spec.ts tests/resultFit.spec.ts"}]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

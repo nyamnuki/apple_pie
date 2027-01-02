@@ -23,12 +23,8 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
   const makePair = mode === 'interactive' && !finished ? () => pick(pairs) : undefined;
   const showLeftover = finished && mode !== 'static';
 
-  // 다 꺼낸 그릇은 치운다: 빈 그릇이 자리를 차지해 아래쪽 짝이 놀이판 밖으로 밀렸다 (2027-01-02)
-  const many = pairsNeeded > 8; // 짝이 많으면 지은 짝을 조금 작게
-  const pairIcon = many ? 24 : compact ? 30 : 40;
-
-  const bowl = (item: MathItemId, count: number) => pairs > 0 && count === pairs ? null : (
-    <div className={`relative flex flex-1 flex-wrap content-start justify-center rounded-3xl bg-wheat/70 ${tight ? 'gap-1.5 p-2' : 'gap-2 p-3'} ${compact ? 'min-h-[64px]' : 'min-h-[96px]'} ${many && pairs > 0 ? '!min-h-0' : ''} ${beside ? '[@media(min-height:501px)_and_(max-height:600px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:600px)]:!p-1' : ''}`}>
+  const bowl = (item: MathItemId, count: number) => (
+    <div className={`relative flex flex-1 flex-wrap content-start justify-center rounded-3xl bg-wheat/70 ${tight ? 'gap-1.5 p-2' : 'gap-2 p-3'} ${compact ? 'min-h-[64px]' : 'min-h-[96px]'} ${beside ? '[@media(min-height:501px)_and_(max-height:600px)]:!gap-0.5 [@media(min-height:501px)_and_(max-height:600px)]:!p-1' : ''}`}>
       {range(count - pairs).map((i) => (
         <ItemToken compact={compact} tight={tight} tiny={tiny} key={i} item={item} onClick={makePair} label={t('math.a11y.pairItem')} />
       ))}
@@ -47,12 +43,12 @@ export default function CompareField({ scene, mode, onDone }: { scene: Scene; mo
       </div>
       {/* 만든 짝: 위아래로 한 쌍씩 */}
       {pairs > 0 && (
-        <div data-pairs="" className={`flex flex-wrap justify-center ${many ? 'gap-1.5' : 'gap-2'}`} aria-hidden="true">
+        <div className="flex flex-wrap justify-center gap-2" aria-hidden="true">
           {range(pairs).map((i) => (
-            <div key={i} className="flex flex-col items-center rounded-2xl bg-apricot/60 px-1 py-1" data-pair="">
-              <ItemToken compact item={scene.itemA} size={pairIcon} />
-              <span className={`${many ? 'h-1' : 'h-2'} w-1 rounded bg-wood`} />
-              <ItemToken compact item={scene.itemB} size={pairIcon} />
+            <div key={i} className="flex flex-col items-center rounded-2xl bg-apricot/60 px-1 py-1">
+              <ItemToken compact item={scene.itemA} size={compact ? 30 : 40} />
+              <span className="h-2 w-1 rounded bg-wood" />
+              <ItemToken compact item={scene.itemB} size={compact ? 30 : 40} />
             </div>
           ))}
         </div>
