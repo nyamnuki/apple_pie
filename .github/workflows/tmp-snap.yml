@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: [after-lost-a-0, after-lost-a-00, after-lost-a-000, after-lost-a-0000, after-tests-x-0, after-iphone-x-0]
+        g: [after-iphone-x-0, after-tests-x-0]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,8 +30,8 @@ jobs:
       - run: |
           IFS=- read VARIANT MODE W WAIT <<< "${{ matrix.g }}"; export VARIANT MODE W WAIT N=150
           case $MODE in
-            tests) npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts tests/screenFade.spec.ts tests/villageList.spec.ts tests/tapRest.spec.ts tests/offline.spec.ts tests/press.spec.ts ;;
-            iphone) npx playwright test --project=iphone --retries=0 --workers=3 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts tests/screenFade.spec.ts tests/tapRest.spec.ts ;;
+            tests) npx playwright test --project=chromium --retries=0 --workers=4 --repeat-each=8 tests/tapRest.spec.ts ;;
+            iphone) npx playwright test --project=iphone --retries=0 --workers=3 --repeat-each=8 tests/tapRest.spec.ts tests/zzFrame.spec.ts ;;
             load) npx playwright test --project=chromium --retries=0 --workers=2 tests/zzOpen.spec.ts ;;
             *) npx playwright test --project=chromium --retries=0 --workers=4 tests/zzOpen.spec.ts ;;
           esac
