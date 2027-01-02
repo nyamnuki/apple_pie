@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{"g":"small","specs":"tests/zzSmall.spec.ts"},{"g":"fit","specs":"tests/bonusFit.spec.ts tests/lessonFit.spec.ts"}]
+        include: [{"g":"fin","specs":"tests/finishFit.spec.ts tests/screenFade.spec.ts tests/smallScreens.spec.ts tests/bonusFit.spec.ts"}]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

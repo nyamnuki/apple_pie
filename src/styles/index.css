@@ -1285,6 +1285,10 @@ html .room-tight [data-room-tip] p > span {
   html[data-text='xlarge'] .lesson-solved [role='group'] > button {
     min-height: 60px;
   }
+  /* 안내를 끝까지 보여 주느라 말풍선이 두세 줄이 되어도 '끝내기'가 밀리지 않게 (2027-01-02) */
+  html[data-text='xlarge'] .lesson-split:has(.lesson-solved) {
+    row-gap: 8px;
+  }
 }
 @media (max-height: 400px) {
   .lesson-solved [role='group'] > button {
