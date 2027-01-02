@@ -441,9 +441,10 @@ export default function LessonScreen({ lessonId, onExit, onWorkshop, onNext, onN
             <GuideBubble answer={state.stage === 'apply' ? answerMark(state.solved && (state.assisted ? 'together' : 'found'), state.wrong.length) : null} dense waiting={myTurn} text={guide} say={guideSay} soon={guideSoon} expression={expression} speaker={speaker} bounce={celebrate ? 'cheer' : undefined} summary={textSize === 'xlarge'} />
           </div>
 
+          {/* 만져 보기는 누르는 동안 물건이 작아지지 않게 줄이지 않고, 다 하고 나면 (누를 것이 없다) 한눈에 보이게 줄인다 */}
           {/* 놀이판: 장면이 크면 이 안에서만 스크롤된다. 짧으면 가운데, 길면 맨 위부터 스크롤된다. */}
           <section data-play-board="" className="min-h-0 min-w-0 overflow-auto rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-4 shadow-[inset_0_2px_10px_rgb(89_72_60/0.08)] [grid-area:field] max-[380px]:px-1 [@media(max-height:400px)]:py-1 [@media(min-height:501px)_and_(max-height:700px)]:py-2 [@media(min-height:501px)_and_(max-height:600px)]:!py-1">
-            <PlayScale pieces={pieceCount(field.scene)} shrink={state.stage !== 'manipulate'}>
+            <PlayScale pieces={pieceCount(field.scene)} shrink={state.stage !== 'manipulate' || state.manipulated}>
               {/* 도장 사슬은 맞힌 뒤에도 '다시 맞추기' 버튼이 장면에 남아 있어야 한다 */}
               {celebrate && field.scene.kind !== 'chain' ? (
                 <CheerBurst scene={field.scene} label={cheerLabel} />
