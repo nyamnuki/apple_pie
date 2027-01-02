@@ -25,7 +25,7 @@ export const en = {
     // speech bubble above Lulu on the map: the village to go to next (not where Lulu is)
     goTo: "Let's go to {region}!",
     startHere: 'Start here',
-    basket: "Today's game · Mix-up basket",
+    basket: "Today's game · A bit of everything",
     goal: 'Done today: {n} of {total}',
   },
   // 어른 설정에서 고르는 문제 어려움 단계 (처음 값은 보통)
@@ -367,12 +367,12 @@ export const en = {
     thinking: '{name} secretly picked one too.',
     guess: "{name}'s guess: {answer}",
     bothRight: '{name}: We both got it!',
-    friendRight: '{name}: My guess was right this time! Counting together was fun.',
+    friendRight: '{name}: My guess was right this time! Checking together was fun.',
     youRight: '{name}: Your guess was right! Mine was different.',
     bothOff: '{name}: We were both different! Now we know.',
     reward1: "{name}: That was fun together! Let's play again.",
     reward2: '{name}: Playing with you made it quick!',
-    reward3: '{name}: Counting slowly together, we figured it out!',
+    reward3: '{name}: Going slowly together, we figured it out!',
   },
   // 아이가 보는 '내가 할 수 있게 된 것' 지도 (스티커 책 맨 위)
   growth: {
@@ -1769,7 +1769,7 @@ export const en = {
     none: 'Nothing',
     needs: '{n} stickers',
     lockedLabel: '{name}: opens with {n} stickers',
-    next: '{n} more stickers for something new to wear!',
+    next: 'Stickers to go for something new to wear: {n}',
     newOne: 'New to wear',
     newCount: '{n} new to wear',
     acornCap: 'Acorn Cap',
@@ -1835,7 +1835,7 @@ export const en = {
     stamp: 'You got a stamp!',
     stamps: 'Puzzle stamps: {n}',
     golden: 'A gift for 3 stamps:',
-    nextGolden: '{n} more stamps for a golden acorn!',
+    nextGolden: 'Stamps to go for a golden acorn: {n}',
     back: 'Back to my room',
   },
   pets: {
@@ -1867,7 +1867,7 @@ export const en = {
     firstTimeBonus: 'First-time bonus!',
     goWorkshop: 'Make something in the Workshop',
     canMake: 'Make the {name} in the Workshop!',
-    levelUp: 'Challenge level {n}! Next time the numbers get bigger.',
+    levelUp: 'Challenge level {n}! You are solving these on your own.',
     newRegion: 'A new place opened: {region}!',
     newPet: 'A new friend came to your room: {name}!',
     newOutfit: "New in Lulu's closet: {name}! Try it on in the Sticker Book.",

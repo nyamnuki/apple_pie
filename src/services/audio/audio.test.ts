@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FALLBACK_VOLUME, SAMPLE_DEBOUNCE_MS, SAMPLE_GAIN, SAMPLE_MAX_COPIES, sampleAllowed } from './sound';
+import { bonusesIn, regionOfBonus } from '../../features/bonus/bonus';
 import { KEEP_BUFFERS, LOOP_FROM, LOOP_SECONDS, MUSIC_GAIN, RETRY_MS, trackFor } from './music';
 
 describe('배경 음악 곡 고르기', () => {
@@ -24,6 +25,15 @@ describe('배경 음악 곡 고르기', () => {
     expect(trackFor('lesson', 'moonlightForest')).toBe('night');
     expect(trackFor('math', 'crystalCave')).toBe('cave');
     expect(trackFor('lesson', 'crystalCave')).toBe('cave');
+  });
+
+  it('보너스 놀이에서도 그 마을의 곡이 이어진다', () => {
+    for (const region of ['moonlightForest', 'crystalCave', 'windyHill'] as const)
+      for (const { screen } of bonusesIn(region)) {
+        expect(regionOfBonus(screen), screen).toBe(region);
+        expect(trackFor(screen, regionOfBonus(screen)), screen).toBe(region === 'moonlightForest' ? 'night' : region === 'crystalCave' ? 'cave' : 'village');
+      }
+    expect(regionOfBonus('room')).toBeNull();
   });
 
   it('설정과 어른 화면은 곡을 바꾸지 않는다', () => {

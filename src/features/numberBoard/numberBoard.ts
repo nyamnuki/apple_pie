@@ -43,12 +43,19 @@ export function neighbours(i: number): { side: number[]; vertical: number[] } {
 }
 
 // 보기 4개: 정답, 하나 차이, 열 차이, 그리고 자리를 바꿔 읽은 수(35 → 53)나 또 다른 가까운 수
-export function boardChoices(n: number, max: number, rand: () => number = Math.random): number[] {
-  const ok = (x: number) => x >= 1 && x <= max && x !== n;
-  const out = [n, pick([n - 1, n + 1].filter(ok), rand), pick([n - 10, n + 10].filter(ok), rand)];
+// seen: 판에 꼭 보여야 하는 수 (옆 하나, 위아래 하나). 보기로 쓰지 않는다: 판에 이미 보이는 수는 세어 보지 않고도 답이 아닌 것을 안다
+export function boardChoices(n: number, max: number, rand: () => number = Math.random, seen: readonly number[] = []): number[] {
+  const ok = (x: number) => x >= 1 && x <= max && x !== n && !seen.includes(x);
+  const out = [n];
+  // 하나 차이와 열 차이를 하나씩. 그쪽 끝이라 쓸 수가 없으면 다음으로 가까운 수
+  for (const [near, next] of [[[n - 1, n + 1], [n - 2, n + 2]], [[n - 10, n + 10], [n - 9, n + 9, n - 11, n + 11]]]) {
+    const free = near.some(ok) ? near.filter(ok) : next.filter(ok);
+    if (free.length) out.push(pick(free, rand));
+  }
   const swapped = n >= 10 ? (n % 10) * 10 + Math.floor(n / 10) : 0;
   const rest = [n - 11, n - 9, n + 9, n + 11, n - 2, n + 2].filter((x) => ok(x) && !out.includes(x));
-  out.push(ok(swapped) && !out.includes(swapped) ? swapped : pick(rest, rand));
+  if (ok(swapped) && !out.includes(swapped)) out.push(swapped);
+  while (out.length < 4) out.push(pick(rest.filter((x) => !out.includes(x)), rand));
   return out.sort((a, b) => a - b);
 }
 
@@ -62,13 +69,14 @@ export function boardRounds(stage: number, level: Level = 'normal', rand: () => 
     const target = Math.floor(rand() * cells.length);
     if (rounds.some((r) => r.cells[r.target] === cells[target])) continue;
     const { side, vertical } = neighbours(target);
-    // 가린 판에서도 옆 하나와 위아래 하나는 꼭 보인다. 그 밖에 3칸 더
+    // 가린 판에서도 옆 하나와 위아래 하나는 꼭 보인다. 그 밖에 3칸 더. 보기에 나온 수는 판에서 가린다 (보이는 수를 빼기만 해도 맞던 것: 2027-01-02)
     const keep = new Set([pick(side, rand), pick(vertical, rand)]);
+    const choices = boardChoices(cells[target], max, rand, [...keep].map((i) => cells[i]));
     while (keep.size < 5) {
       const i = Math.floor(rand() * cells.length);
-      if (i !== target) keep.add(i);
+      if (!choices.includes(cells[i])) keep.add(i);
     }
-    rounds.push({ cells, target, shown: cells.map((_, i) => i !== target && (!sparse || keep.has(i))), choices: boardChoices(cells[target], max, rand) });
+    rounds.push({ cells, target, shown: cells.map((x, i) => !choices.includes(x) && (!sparse || keep.has(i))), choices });
   }
   return rounds;
 }

@@ -1,5 +1,6 @@
 import type { Screen } from '../../app/screens';
 import type { RegionId } from '../../types/resources';
+import { SCREENS as BONUS_SCREENS } from '../../features/bonus/bonus';
 import { audio, existingAudio } from './sound';
 
 // ===== 배경 음악 =====
@@ -17,8 +18,10 @@ export const MUSIC_GAIN = 0.16;
 
 // 화면(과 놀이 마을)에 맞는 곡. 설정·어른 화면은 null — 직전 곡을 유지한다.
 export function trackFor(screen: Screen, region: RegionId | null): TrackId | null {
-  if ((screen === 'math' || screen === 'lesson' || screen === 'starLine' || screen === 'cover' || screen === 'sizes') && region === 'moonlightForest') return 'night';
-  if ((screen === 'math' || screen === 'lesson' || screen === 'balance' || screen === 'coins' || screen === 'blocks') && region === 'crystalCave') return 'cave';
+  // 마을 안(놀이 목록, 수업, 보너스 놀이)은 모두 그 마을의 곡
+  const inVillage = screen === 'math' || screen === 'lesson' || BONUS_SCREENS.has(screen);
+  if (inVillage && region === 'moonlightForest') return 'night';
+  if (inVillage && region === 'crystalCave') return 'cave';
   switch (screen) {
     case 'title':
     case 'map':

@@ -19,7 +19,7 @@ export default function OrdinalField({ scene, mode, onDone }: { scene: Scene; mo
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="flex items-end gap-1 border-b-8 border-dotted border-oak/50 px-1 pb-1 min-[400px]:gap-2">
+      <div className="flex items-end gap-1 border-b-8 border-dotted border-oak/50 px-1 pb-1 min-[400px]:gap-2 [@media(max-height:500px)_and_(max-width:700px)]:!gap-1">
         {scene.items.map((item, i) => {
           const step = back ? n - 1 - i : i; // 몇 번째로 세는 친구인지 (0부터)
           const counted = picked.includes(step);
@@ -34,7 +34,7 @@ export default function OrdinalField({ scene, mode, onDone }: { scene: Scene; mo
               )}
             </>
           );
-          const frame = `relative flex h-11 w-11 min-[400px]:h-14 min-[400px]:w-14 items-center justify-center rounded-2xl ${target ? 'ring-4 ring-wood' : ''} ${counted ? 'bg-apricot/60' : ''}`;
+          const frame = `relative flex h-11 w-11 min-[400px]:h-14 min-[400px]:w-14 [@media(max-height:500px)_and_(max-width:700px)]:!h-11 [@media(max-height:500px)_and_(max-width:700px)]:!w-11 items-center justify-center rounded-2xl ${target ? 'ring-4 ring-wood' : ''} ${counted ? 'bg-apricot/60' : ''}`;
           // 좁은 폰에서는 친구가 44px 라서, 사이 틈까지(4px) 눌리게 넓힌다
           return next ? (
             <button key={item} type="button" onClick={() => pick(step)} aria-label={t(back ? 'math.a11y.lineItemBack' : 'math.a11y.lineItem')} className={`${frame} bg-cream shadow-pop-sm before:absolute before:-inset-1 before:content-['']`} data-line={i}>

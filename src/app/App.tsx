@@ -10,7 +10,7 @@ import PlayTimeTracker from '../features/settings/PlayTimeTracker';
 import WorldScreen, { type WorldStart } from '../features/world/WorldScreen';
 import { prewarmWorld } from '../features/world/WorldArt';
 import type { FestivalStart } from '../features/village/FestivalScreen';
-import { bonusesIn } from '../features/bonus/bonus';
+import { bonusesIn, regionOfBonus } from '../features/bonus/bonus';
 import { getLesson, lessonKey } from '../data/math/lessons';
 import { getRegion } from '../data/regions/regions';
 import type { TranslationKey } from '../i18n/types';
@@ -206,7 +206,7 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
 
   // 배경 음악: 마을·바깥은 day_a, 내 방·안은 day_b, 달빛 숲은 밤, 수정 동굴은 동굴.
   // 설정·어른 화면은 직전 곡을 유지한다 (trackFor 가 null).
-  const here: RegionId | null = screen === 'math' ? regionId : screen === 'lesson' ? getLesson(lessonId).region : null;
+  const here: RegionId | null = screen === 'math' ? regionId : screen === 'lesson' ? getLesson(lessonId).region : regionOfBonus(screen);
   const nextTrack = trackFor(screen, here);
   const [track, setTrack] = useState<TrackId>('village');
   useEffect(() => {
