@@ -26,7 +26,7 @@ describe.each(['ko', 'en'] as const)('읽어 주는 말의 수 (%s)', (locale) =
   const t = (key: string, vars?: Record<string, string | number>) => translate(locale, key, vars);
   const vars = (scene: MathScene) => sceneVars(scene, String, (key) => translate(locale, key));
   const plays = LESSONS.flatMap((lesson) =>
-    (['normal', 'hard'] as const).flatMap((level) => Array.from({ length: MAX_BOOST + 2 }, (_, b) => b - 1).flatMap((boost) => Array.from({ length: 12 }, (_, p) => ({ id: lesson.id, ...lessonForPlay(lesson, p, level, boost) })))),
+    (['normal', 'hard'] as const).flatMap((level) => Array.from({ length: MAX_BOOST + 2 }, (_, b) => b - 1).flatMap((boost) => Array.from({ length: 12 }, (_, p) => lessonForPlay(lesson, p, level, boost)))),
   );
 
   it('문제의 수를 모두 말한다', () => {
