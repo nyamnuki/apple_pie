@@ -12,7 +12,7 @@ const spy = () => {
   for (const k of ['pointerdown', 'pointerup', 'click']) addEventListener(k, (e) => { w.__log.push(`${Math.round(performance.now())} ${k} ${name(e.target)}`); if (k === 'click') w.__t.click = performance.now(); }, true);
   new MutationObserver((l) => {
     for (const m of l) if (m.type === 'attributes') w.__log.push(`${Math.round(performance.now())} ${(m.target as Element).hasAttribute('data-tap-rest') ? '쉼 시작' : '쉼 끝'} ${name(m.target)}`);
-    const s = document.querySelector('[data-hall]') ? 'list' : document.querySelector('[aria-busy=true]') ? 'blank' : document.querySelector('[data-world]') ? 'map' : document.querySelector('.play-split') ? 'game' : 'other';
+    const s = document.querySelector('div[aria-busy=true]') ? 'blank' : document.querySelector('[data-hall]') ? 'list' : document.querySelector('[data-world]') ? 'map' : document.querySelector('.play-split') ? 'game' : 'other';
     if (w.__log.at(-1)?.split(' ')[1] !== s && (w as unknown as { s?: string }).s !== s) { (w as unknown as { s?: string }).s = s; w.__t[s] = performance.now(); w.__log.push(`${Math.round(performance.now())} 화면 ${s}`); }
   }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-tap-rest'] });
 };
