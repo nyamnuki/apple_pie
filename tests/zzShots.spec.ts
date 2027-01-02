@@ -73,34 +73,14 @@ async function playThrough(page: Page, l: L, id: (typeof ALL)[number], play: num
 }
 
 const go = async (page: Page, l: L, id: (typeof ALL)[number]) => { const t = T(l); const lesson = LESSONS.find((x) => x.id === id)!; await startApp(page); await page.getByRole('button', { name: t('menu.play'), exact: true }).click(); await goToRegion(page, new RegExp(`^${t(getRegion(lesson.region).nameKey)}`)); await page.getByRole('button', { name: t(lessonKey(id, 'title')) }).first().click(); };
-// 놀이판 안의 물건 가운데 놀이판 밖으로 잘려 안 보이는 것
-const hidden = (page: Page) => page.evaluate(() => { const b = document.querySelector('[data-play-board]')!; const r = b.getBoundingClientRect(); const all = [...b.querySelectorAll('img, [data-token]')].map((e) => e.getBoundingClientRect()).filter((x) => x.width > 4); const out = all.filter((x) => x.bottom > r.bottom + 2 || x.top < r.top - 2); return { scroll: b.scrollHeight - b.clientHeight, things: all.length, cutOff: out.length, rows: new Set(all.map((x) => Math.round(x.top))).size, layout: b.querySelector('[data-add-layout]')?.getAttribute('data-add-layout') }; });
-for (const [width, height] of [[390, 844], [375, 667], [360, 740], [390, 664], [430, 932], [820, 1180]] as const)
-  for (const id of ['addition1', 'comparing1'] as const)
-    test(`다시 ${id} ${width}x${height}`, async ({ page }) => {
-      test.setTimeout(200_000); await page.setViewportSize({ width, height });
-      await open(page, 'ko', { reduceMotion: false }, makeSave({ completedLessons: ALL.filter((x) => x !== id) })); await go(page, 'ko', id);
-      await playThrough(page, 'ko', id, 0, async (n) => { if (['observe', 'manipulated', 'verify', 'discover', 'apply'].includes(n)) { await page.waitForTimeout(1500); console.log(`[판] ${id} ${n} ${width}x${height} ${JSON.stringify(await hidden(page))}`); if (n === 'manipulated' && (width === 390 || width === 820)) await snap(page, `V-${id}-${n}`); } });
-    });
-for (const id of ['patterns1', 'makeTen1', 'share1', 'evenOdd1', 'clock1'] as const)
-  test(`다시 맞힌 뒤 ${id}`, async ({ page }) => {
-    test.setTimeout(200_000); await page.setViewportSize({ width: 390, height: 844 }); await open(page, 'ko', {}, makeSave({ completedLessons: ALL.filter((x) => x !== id) })); await go(page, 'ko', id);
-    await playThrough(page, 'ko', id, 0, async (n) => { if (n === 'solved') { await page.waitForTimeout(1500); await snap(page, `V-${id}-solved`); } });
-  });
-for (const [l, width, height, textSize] of [['en', 568, 320, 'normal'], ['ko', 568, 320, 'normal'], ['en', 667, 331, 'normal'], ['en', 667, 375, 'normal'], ['ko', 667, 331, 'xlarge']] as const)
-  test(`다시 시계 ${l} ${width}x${height} ${textSize}`, async ({ page, context }) => {
-    test.setTimeout(100_000); await page.setViewportSize({ width, height }); await seed(context, { save: played(), locale: l }); await openBonus(page, GAMES.find((g) => g.id === 'setClock')!, { textSize }, l); await page.waitForTimeout(800);
-    console.log(`[시계] ${l} ${width}x${height} ${textSize} ${JSON.stringify(await page.evaluate(() => { const r = document.querySelector('[data-clock-now]')!.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }))}`); await snap(page, `V-clock-${l}`);
-  });
-for (const [width, height] of [[390, 844], [430, 932]] as const)
-  test(`다시 큰 글씨 ${width}`, async ({ page }) => {
-    test.setTimeout(200_000); await page.setViewportSize({ width, height }); await open(page, 'ko', { textSize: 'xlarge' }, makeSave({ completedLessons: ALL.filter((x) => x !== 'numberLine1') })); await go(page, 'ko', 'numberLine1');
-    await playThrough(page, 'ko', 'numberLine1', 0, async (n) => { if (['observe', 'predict', 'apply', 'discover'].includes(n)) await see(page, `V-numberLine1-${n}`, { pic: true }); });
-  });
 
-for (const [width, height] of [[390, 844], [430, 932], [375, 667], [390, 664]] as const)
-  test(`다시 보상 ${width}x${height}`, async ({ page }) => {
-    test.setTimeout(200_000); await page.setViewportSize({ width, height }); await open(page, 'ko', {}, { ...makeSave({ completedLessons: ['counting1', 'comparing1'] }) }); await go(page, 'ko', 'addition1');
-    await playThrough(page, 'ko', 'addition1', 0, async () => {}); await expect(page.locator('.reward-got')).toBeVisible(); await page.waitForTimeout(2000);
-    console.log(`[배운 것] ${width}x${height} ${JSON.stringify(await page.evaluate(() => { const e = document.querySelector('[data-reward-equation]')!.parentElement!; const r = e.getBoundingClientRect(); let p = e.parentElement; while (p && getComputedStyle(p).overflowY === 'visible') p = p.parentElement; const b = p!.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), boxBottom: Math.round(b.bottom) }; }))}`); await snap(page, 'V-reward');
-  });
+const SIZES = (process.env.SIZES ?? '390x844').split(',').map((x) => x.split('x').map(Number));
+const WHEN = (process.env.WHEN ?? 'solved').split(',');
+const IDS = process.env.IDS ? process.env.IDS.split(',') : ALL;
+for (const [width, height] of SIZES)
+  for (const id of ALL.filter((x) => IDS.includes(x)))
+    test(`찍기 ${id} ${width}x${height}`, async ({ page }) => {
+      test.setTimeout(240_000); await page.setViewportSize({ width, height });
+      await open(page, 'ko', { textSize: process.env.TEXT ?? 'normal' }, makeSave({ completedLessons: ALL.filter((x) => x !== id) })); await go(page, 'ko', id);
+      await playThrough(page, 'ko', id, 0, async (n) => { if (WHEN.includes(n)) { await page.waitForTimeout(900); await snap(page, `${process.env.TEXT === 'xlarge' ? 'X-' : ''}${id}-${n}`); } });
+    });
