@@ -4,7 +4,7 @@ import { GAMES, OPEN, openBonus } from './bonusGames';
 import { LESSONS, lessonKey } from '../src/data/math/lessons';
 import { getRegion } from '../src/data/regions/regions';
 import { translate } from '../src/i18n/translate';
-import { lessonForPlay } from '../src/data/math/variation';
+import { lessonForPlay } from '../src/features/math/variation';
 import type { LessonId } from '../src/types/math';
 
 // 작은 폰과 아주 큰 글씨: 가려지거나 잘려서 읽거나 누를 수 없던 곳 (자체 점검, 2027-01-02)
