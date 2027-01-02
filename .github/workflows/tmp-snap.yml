@@ -1,11 +1,11 @@
 name: tmp-result-snap
 on:
   push:
-    branches: [tmp/result-snap]
+    branches: [tmp/result-snap-2]
 permissions:
   contents: read
 concurrency:
-  group: tmp-result-snap
+  group: tmp-result-snap-2
   cancel-in-progress: true
 jobs:
   snap:
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: [screens, lessons, bonus, misc, iphone]
+        g: [again, iphone]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +23,6 @@ jobs:
       - run: |
           B=${{ matrix.g == 'iphone' && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
-      - run: MODE=${{ matrix.g }} npx playwright test --project=${{ matrix.g == 'iphone' && 'iphone' || 'chromium' }} --retries=1 --workers=${{ matrix.g == 'misc' && 1 || 4 }} tests/zzCheck.spec.ts
+      - run: MODE=${{ matrix.g }} npx playwright test --project=${{ matrix.g == 'iphone' && 'iphone' || 'chromium' }} --retries=1 --workers=${{ matrix.g == 'iphone' && 3 || 4 }} tests/zzCheck2.spec.ts
       - if: always()
         run: du -sb dist dist/voice dist/assets; ls -la dist | head -30; find dist -name '*.mp3' -not -path '*/voice/*' | xargs ls -la
