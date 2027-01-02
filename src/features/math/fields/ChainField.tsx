@@ -48,7 +48,7 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
 
   return (
     <div className="flex w-full max-w-full flex-col gap-2 [@media(max-height:600px)]:gap-1" data-chain-demo data-restored={demo?.restored ? '1' : '0'}>
-      <ol className={`flex flex-col [@media(max-height:600px)]:gap-0.5 ${mode === 'revealed' ? 'gap-1' : 'gap-2'}`}>
+      <ol className={`flex flex-col [@media(max-height:600px)]:gap-0.5 ${mode === 'revealed' ? 'gap-0.5' : 'gap-2'}`}>
         {blocks.map((block, i) => (
           <BoxRow
             key={block.index}
@@ -64,7 +64,7 @@ export default function ChainField({ scene, mode, onDone }: { scene: Scene; mode
         ))}
       </ol>
       {mode === 'revealed' && tampered && (
-        <button type="button" data-demo-undo onClick={() => demo?.undo()} className="min-h-[64px] rounded-3xl bg-apricot px-4 text-xl font-bold text-bark shadow-pop [@media(max-height:500px)]:min-h-[80px] [@media(max-height:500px)]:text-2xl">
+        <button type="button" data-demo-undo onClick={() => demo?.undo()} className="min-h-[64px] rounded-3xl bg-apricot px-4 text-xl font-bold text-bark shadow-pop [@media(min-height:701px)_and_(max-height:780px)]:min-h-[96px] [@media(min-height:701px)_and_(max-height:780px)]:text-3xl [@media(max-height:500px)]:min-h-[80px] [@media(max-height:500px)]:text-2xl">
           {t('ledger.demo.undo')}
         </button>
       )}

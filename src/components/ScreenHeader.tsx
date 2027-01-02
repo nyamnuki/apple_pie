@@ -9,6 +9,8 @@ import { HEAD_BUTTON, SoundSpot } from './soundSpot';
 // 놀이 이름: 양쪽 단추 사이에 두 줄까지 들어가게 (두 줄이어도 머리말 높이가 그대로라 놀이판이 밀리지 않는다)
 const PLAY_TITLE =
   'break-words text-[length:min(1.5rem,6.6vw)] !leading-[1.15] sm:text-3xl [html[data-text=xlarge]_&]:text-[length:min(1.5rem,7vw)] sm:[html[data-text=xlarge]_&]:text-3xl [@media(max-height:500px)]:!text-2xl [@media(max-height:500px)]:!leading-[1.15] [@media(max-height:335px)]:!text-xl [@media(max-height:335px)]:!leading-[1.1]';
+// 가장 낮은 가로 화면의 두 줄 제목: 바로 아래 힌트 단추에 닿지 않게 (영어, 2027-01-02)
+const LONG_TITLE = '[@media(max-height:335px)]:!self-start [@media(max-height:335px)]:!text-lg [@media(max-height:335px)]:!leading-[1.05]';
 const SNUG_TITLE = 'break-words text-[length:min(1.5rem,6.6vw)] !leading-[1.15] sm:text-3xl';
 
 // 하위 화면 머리말: 뒤로 가기 버튼 + 제목 (+ 오른쪽 추가 영역)
@@ -35,7 +37,7 @@ export default function ScreenHeader({ title, onBack, right, look, snug = false 
           </BigButton>
         )}
         <PathBar compact className="hidden self-center [@media(max-height:500px)]:block" />
-        <h1 ref={titleRef} tabIndex={-1} className={`min-w-0 flex-1 self-center font-bold outline-none ${spot ? PLAY_TITLE : snug ? SNUG_TITLE : 'text-2xl sm:text-3xl'}`}>
+        <h1 ref={titleRef} tabIndex={-1} className={`min-w-0 flex-1 self-center font-bold outline-none ${spot ? `${PLAY_TITLE} ${title.length > 20 ? LONG_TITLE : ''}` : snug ? SNUG_TITLE : 'text-2xl sm:text-3xl'}`}>
           {look === 'pixel' ? <span className="pixel-plaque inline-block px-4 py-0.5">{title}</span> : title}
         </h1>
         {right}

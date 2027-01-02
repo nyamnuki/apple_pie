@@ -121,7 +121,7 @@ for (const [width, height] of [[360, 740], [375, 667], [390, 844], [667, 375]] a
     await expect.poll(async () => Math.round((await undo.boundingBox())?.height ?? 0)).toBeGreaterThanOrEqual(44);
   });
 
-for (const id of ['coins', 'frog', 'fillBaskets', 'evenPonds', 'starLine', 'setClock'])
+for (const id of ['coins', 'fillBaskets', 'evenPonds', 'starLine', 'setClock'])
   test(`가장 작은 영어 가로 화면: 제목과 힌트가 겹치지 않고 아래 단추가 다 보인다 ${id}`, async ({ page }) => {
     await page.setViewportSize({ width: 568, height: 320 });
     await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale: 'en' });

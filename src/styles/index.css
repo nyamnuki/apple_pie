@@ -403,6 +403,15 @@ html[data-text='xlarge'] .end-buttons button svg {
 .reward-got-row {
   gap: var(--got-gap);
 }
+/* 아이폰 미니처럼 조금 낮은 폰: 받은 것과 배운 것이 밀지 않아도 함께 보이게 (2027-01-02) */
+@media (min-height: 701px) and (max-height: 830px) and (orientation: portrait) {
+  .reward-got {
+    --got-pad: 0.5rem 1rem;
+  }
+  .reward-learned {
+    padding: 0.5rem 0.75rem;
+  }
+}
 .reward-bonus {
   flex: 1 1 min-content;
   max-width: max-content;
