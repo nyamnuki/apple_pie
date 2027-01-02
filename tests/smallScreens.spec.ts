@@ -133,10 +133,11 @@ for (const id of ['coins', 'fillBaskets', 'evenPonds', 'starLine', 'setClock'])
       const title = range.getBoundingClientRect();
       const hint = document.querySelector('[data-hint-button]')!.getBoundingClientRect();
       const low = [...document.querySelectorAll('main button')].filter((b) => b.getBoundingClientRect().width).map((b) => Math.round(b.getBoundingClientRect().bottom));
-      return { over: hint.left < title.right && hint.right > title.left ? Math.round(title.bottom - hint.top) : 0, low: Math.max(...low) };
+      return { over: hint.left < title.right && hint.right > title.left ? Math.round(title.bottom - hint.top) : 0, low: Math.max(...low), right: Math.max(...[...document.querySelectorAll('main button')].map((b) => Math.round(b.getBoundingClientRect().right))) };
     });
     expect(seen.over).toBeLessThanOrEqual(3); // 글자 둘레의 빈칸만큼
     expect(seen.low).toBeLessThanOrEqual(322);
+    expect(seen.right).toBeLessThanOrEqual(568);
   });
 
 test('설정: 언어 이름이 낱말 가운데에서 끊기지 않는다', async ({ page }) => {

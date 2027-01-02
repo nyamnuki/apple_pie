@@ -47,7 +47,7 @@ export default function GuideBubble({ text, expression: mood = 'default', speake
   // 수업과 오늘의 문제를 낮은 가로 화면(옆으로 돌린 아이폰 SE)에서 볼 때: 말풍선이 오른쪽 반에만 있어서 글이 조금만 길어도 답 단추가 밀린다.
   // 스피커를 위로 올리고 글자를 줄이고, 더 길면 옆의 친구 그림을 뺀다 (상대 친구 그림은 바로 위 줄에 그대로 있다)
   // 덤 놀이의 긴 안내(영어 첫 문제)도 같다: 가장 작은 가로 화면에서 아래 단추가 화면 밖으로 밀렸다 (2027-01-02)
-  const side = !summary && ((dense && text.length > 18) || (inPlay && text.length > 44));
+  const side = !summary && ((dense && text.length > 18) || (inPlay && text.length > 36));
   const wide = end && !summary;
   const speakable = useCanSpeak(locale);
 

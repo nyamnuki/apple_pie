@@ -134,10 +134,11 @@ for (const id of ['coins', 'fillBaskets', 'evenPonds', 'starLine', 'setClock'])
       const title = range.getBoundingClientRect();
       const hint = document.querySelector('[data-hint-button]')!.getBoundingClientRect();
       const low = [...document.querySelectorAll('main button')].filter((b) => b.getBoundingClientRect().width).map((b) => Math.round(b.getBoundingClientRect().bottom));
-      return { over: hint.left < title.right && hint.right > title.left ? Math.round(title.bottom - hint.top) : 0, low: Math.max(...low) };
+      return { over: hint.left < title.right && hint.right > title.left ? Math.round(title.bottom - hint.top) : 0, low: Math.max(...low), right: Math.max(...[...document.querySelectorAll('main button')].map((b) => Math.round(b.getBoundingClientRect().right))) };
     });
     expect(seen.over).toBeLessThanOrEqual(3); // 글자 둘레의 빈칸만큼
     expect(seen.low).toBeLessThanOrEqual(322);
+    expect(seen.right).toBeLessThanOrEqual(568);
   });
 
 test('설정: 언어 이름이 낱말 가운데에서 끊기지 않는다', async ({ page }) => {
@@ -169,10 +170,7 @@ for (const id of ['counting1', 'subtraction1', 'addition1'] as const)
       await page.getByRole('button', { name: t('menu.play'), exact: true }).click();
       await goToRegion(page, new RegExp(`^${t(getRegion(LESSONS.find((l) => l.id === id)!.region).nameKey)}`));
       await page.getByRole('button', { name: t(lessonKey(id, 'title')) }).first().click();
-      for (let i = 0; i < 2; i++) { await page.locator('[data-hint-button]').click(); await page.waitForTimeout(400); }
-      const items = page.locator('[data-play-board] button');
-      await expect(items.first()).toBeVisible();
-      await page.waitForTimeout(500);
-      const w = await items.evaluateAll((l) => l.map((b) => Math.round(Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))));
+      await page.waitForTimeout(900);
+      const w = await page.locator('[data-play-board] img').evaluateAll((l) => { const b = l.map((x) => x.getBoundingClientRect()).filter((r) => r.width > 8); const o: number[] = []; for (let k = 1; k < b.length; k++) if (Math.abs(b[k].top - b[k - 1].top) < 2) o.push(Math.round(b[k].left - b[k - 1].left)); return o; });
       console.log(`[큰판] ${id} ${width}x${height} n=${w.length} min=${Math.min(...w)}`);
     });
