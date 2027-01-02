@@ -25,7 +25,7 @@ export function scaledPx(px: number, scale: number): number {
 // 놀이판(section) 크기가 바뀌면 배율을 다시 잰다. 놀이판의 바로 안쪽에 둔다.
 // 놀이판은 제 자리에서 찾는다: 부모가 준 ref 는 이 효과가 처음 돌 때 아직 비어 있어서, 첫 단계가 재지 않은 크기로 그려졌다
 // shrink: 장면이 판보다 길면 먼저 조이고, 그래도 길면 통째로 줄여 한눈에 보이게 한다.
-// 셀 물건이 판 아래에 숨으면 아이가 틀리게 세기 때문. 수업의 만져 보기만 누를 자리가 작아지지 않게 쓰지 않는다
+// 셀 물건이 판 아래에 숨으면 아이가 틀리게 세기 때문. 수업의 만져 보기만 다 누를 때까지 누를 자리가 작아지지 않게 쓰지 않는다
 export default function PlayScale({ pieces, shrink = false, children }: { pieces: number; shrink?: boolean; children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
