@@ -35,7 +35,7 @@ export function nearest(x: number, y: number, open: readonly Box[], done: readon
 
 // board: 놀이판 칸. 돌려주는 것을 부르면 그만 본다
 export function watchNearTaps(board: HTMLElement): () => void {
-  let pressed: Element | null = null;
+  let chosen: HTMLButtonElement | null = null; // 손가락을 댈 때 고른 칸. 뗄 때 다시 고르지 않는다 (반올림 때문에 옆 칸으로 바뀌지 않게)
   let last = { x: 0, y: 0, at: -Infinity };
 
   const find = (e: MouseEvent): HTMLButtonElement | null => {
@@ -49,22 +49,20 @@ export function watchNearTaps(board: HTMLElement): () => void {
     const i = nearest(e.clientX, e.clientY, open.map((b) => b.getBoundingClientRect()), [...done].filter((d) => !open.some((b) => d.contains(b))).map((d) => d.getBoundingClientRect()));
     return open[i] ?? null;
   };
-  const release = () => {
-    pressed?.removeAttribute('data-pressed');
-    pressed = null;
-  };
+  const release = () => chosen?.removeAttribute('data-pressed');
   const down = (e: PointerEvent) => {
     release();
-    if (!e.isPrimary || e.button !== 0) return;
-    pressed = find(e);
-    pressed?.setAttribute('data-pressed', ''); // 바로 누른 것과 똑같이 눌린 모습 (index.css '눌린 느낌')
+    chosen = e.isPrimary && e.button === 0 ? find(e) : null;
+    chosen?.setAttribute('data-pressed', ''); // 바로 누른 것과 똑같이 눌린 모습 (index.css '눌린 느낌')
   };
   const click = (e: MouseEvent) => {
     release();
     if (e.detail === 0) return; // 자판, 화면 읽기, 그리고 아래에서 대신 누른 것
     const again = e.timeStamp - last.at < TWICE_MS && Math.hypot(e.clientX - last.x, e.clientY - last.y) < SAME_SPOT;
     last = { x: e.clientX, y: e.clientY, at: e.timeStamp };
-    if (!again) find(e)?.click();
+    const button = chosen;
+    chosen = null;
+    if (!again && button && !button.disabled && (e.target as Element).contains(button)) button.click();
   };
 
   board.addEventListener('pointerdown', down);

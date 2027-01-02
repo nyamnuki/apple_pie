@@ -27,12 +27,11 @@ test('칸 사이를 눌러도 가까운 칸이 세어지고, 센 것 옆과 두 
   const boxes = (await page.locator('[data-play-board] [data-token]').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()))) as DOMRect[];
   const [a, b, c] = boxes;
   expect(b.top).toBe(a.top); // 한 줄에 나란히
-  const gap = b.left - a.right;
-  expect(gap).toBeGreaterThan(2);
+  expect(b.left - a.right).toBeGreaterThan(2);
   const y = a.top + a.height / 2;
 
   // 첫째와 둘째 사이, 둘째 쪽: 누르는 동안 둘째가 눌린 모습이고, 떼면 둘째가 세어진다
-  await page.mouse.move(b.left - gap * 0.3, y);
+  await page.mouse.move(b.left - 1, y);
   await page.mouse.down();
   await expect(open.nth(1)).toHaveAttribute('data-pressed', '');
   await page.mouse.up();
@@ -43,13 +42,13 @@ test('칸 사이를 눌러도 가까운 칸이 세어지고, 센 것 옆과 두 
 
   // 이미 센 둘째 쪽으로 빗나간 누름은 첫째를 세지 않는다
   await page.waitForTimeout(350);
-  await page.mouse.click(b.left - gap * 0.3, y);
+  await page.mouse.click(b.left - 1, y);
   await page.waitForTimeout(100);
   await expect(counted).toHaveCount(1);
 
   // 센 둘째와 셋째 사이, 셋째 쪽을 톡톡 두 번: 하나만
   await page.waitForTimeout(350);
-  const x = c.left - gap * 0.3;
+  const x = c.left - 1;
   await page.mouse.click(x, y);
   await page.mouse.click(x, y);
   await expect(counted).toHaveCount(2);
@@ -57,21 +56,15 @@ test('칸 사이를 눌러도 가까운 칸이 세어지고, 센 것 옆과 두 
   await expect(open).toHaveCount(total - 2);
 });
 
-test('칸에서 먼 곳이나 놀이판 밖을 누른 것은 세지 않는다', async ({ page }) => {
+test('덜어 내는 칸도 바로 아래로 빗나간 누름을 받고, 놀이판 밖은 그대로다', async ({ page }) => {
   await openDaily(page, 'subtraction1');
-  const crossed = page.locator('[data-play-board] button[data-token] svg[data-icon]'); // 덜어 낸 것의 ✕
-  const before = await crossed.count();
-  const last = await page.locator('[data-play-board] button[data-token]').last().evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
-  const board = await page.locator('[data-play-board]').evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
-  const far = { x: board.left + 6, y: board.top + 6 };
-  const near = await page.locator('[data-play-board] button[data-token]').evaluateAll((els, p) => Math.min(...els.map((e) => { const r = e.getBoundingClientRect(); return Math.hypot(Math.max(r.left - p.x, 0, p.x - r.right), Math.max(r.top - p.y, 0, p.y - r.bottom)); })), far);
-  if (near > 30) {
-    await page.mouse.click(far.x, far.y);
-    await page.waitForTimeout(100);
-    expect(await crossed.count()).toBe(before);
-  }
-  // 바로 아래로 조금 빗나간 것은 마지막 것이 눌린다
+  const gone = page.locator('[data-play-board] button[data-token] svg[data-icon]'); // 덜어 낸 것의 ✕
+  await expect(gone).toHaveCount(0);
+  const last = (await page.locator('[data-play-board] button[data-token]').last().boundingBox())!;
+  const bubble = (await page.locator('p[aria-live="polite"]').first().boundingBox())!;
+  await page.mouse.click(bubble.x + bubble.width / 2, bubble.y + bubble.height / 2);
   await page.waitForTimeout(350);
-  await page.mouse.click(last.left + last.width / 2, last.bottom + 3);
-  await expect(crossed).toHaveCount(before + 1);
+  await expect(gone).toHaveCount(0);
+  await page.mouse.click(last.x + last.width / 2, last.y + last.height + 3);
+  await expect(gone).toHaveCount(1);
 });

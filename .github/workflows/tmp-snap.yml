@@ -14,15 +14,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: [chromium, webkit]
+        g: [before, after, tests1, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
+      - if: matrix.g == 'before'
+        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src tailwind.config.js
       - if: matrix.g != 'before'
         run: npx tsc --noEmit
       - run: |
           B=${{ matrix.g == 'webkit' && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
-      - run: npx playwright test --project=${{ matrix.g == 'webkit' && 'iphone' || 'chromium' }} --retries=0 tests/zzDbg.spec.ts
+      - if: matrix.g == 'before' || matrix.g == 'after'
+        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/zzShots.spec.ts
+        env: { VARIANT: '${{ matrix.g }}' }
+      - if: matrix.g == 'tests1'
+        run: npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/nearTap.spec.ts tests/tapFeel.spec.ts
+      - if: matrix.g == 'tests2'
+        run: npx playwright test --project=chromium --retries=0 --workers=4 tests/lessonFit.spec.ts tests/dailyFit.spec.ts
+      - if: matrix.g == 'webkit'
+        run: npx playwright test --project=iphone --retries=0 --workers=3 tests/nearTap.spec.ts
+      - if: contains(matrix.g, '-')
+        run: |
+          IFS=- read L T M <<< "${{ matrix.g }}"; export L T M
+          npx playwright test --project=chromium --retries=0 --workers=4 tests/zzTap.spec.ts
