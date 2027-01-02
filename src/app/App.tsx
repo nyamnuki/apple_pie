@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { loadQuietly, part, type Part } from './part';
-import type { BonusScreen, Screen } from './screens';
+import type { BonusScreen, RoomDoor, Screen } from './screens';
 import TitleScreen from './screens/TitleScreen';
 import RoomScreen from '../features/room/RoomScreen';
 import MathMenuScreen from '../features/math/MathMenuScreen';
@@ -30,17 +30,18 @@ import type { SnackShopId } from '../data/map/route';
 import { markStoppedToday, markWrapUpShown, readDayLog, stoppedToday, wrapUpDue } from '../features/wrapUp/dayLog';
 
 // 처음 화면에 필요 없는 화면은 들어갈 때 불러온다 (첫 화면을 빨리 열려고. 인터넷 없이 쓰기용 sw.js 는 이 조각들도 미리 받아 둔다)
-const DecorateScreen = lazy(() => import('../features/room/decorate/DecorateScreen'));
-const SettingsScreen = lazy(() => import('../features/settings/SettingsScreen'));
-const WorkshopScreen = lazy(() => import('../features/workshop/WorkshopScreen'));
-const InventoryScreen = lazy(() => import('../features/inventory/InventoryScreen'));
-const StickerBookScreen = lazy(() => import('../features/stickers/StickerBookScreen'));
+// 내 방에서 여는 화면: 내 방에 들어가면 미리 받아 둔다 (RoomScreen 의 prepare)
+const DecorateScreen = part(() => import('../features/room/decorate/DecorateScreen'));
+const SettingsScreen = part(() => import('../features/settings/SettingsScreen'));
+const WorkshopScreen = part(() => import('../features/workshop/WorkshopScreen'));
+const InventoryScreen = part(() => import('../features/inventory/InventoryScreen'));
+const StickerBookScreen = part(() => import('../features/stickers/StickerBookScreen'));
+const BasketScreen = part(() => import('../features/basket/BasketScreen'));
+const PracticeScreen = part(() => import('../features/practice/PracticeScreen'));
 const ParentGate = lazy(() => import('../features/settings/ParentGate'));
 const ParentScreen = lazy(() => import('../features/settings/ParentScreen'));
 const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
 const SnackShopScreen = lazy(() => import('../features/snack/SnackShopScreen'));
-const BasketScreen = lazy(() => import('../features/basket/BasketScreen'));
-const PracticeScreen = lazy(() => import('../features/practice/PracticeScreen'));
 // 마을의 덤 놀이: 마을에 들어가면 그 마을 것을 미리 받아 둔다 (아래 prepareVillage)
 const BONUS: Record<BonusScreen, Part<{ onBack: () => void }>> = {
   quick: part(() => import('../features/quick/QuickLookScreen')),
@@ -79,23 +80,35 @@ const loadDaily = () => import('../features/daily/DailyScreen');
 const loadFestival = () => import('../features/village/FestivalScreen');
 const loadWrapUp = () => import('../features/wrapUp/WrapUpScreen');
 const LessonScreen = part(loadLesson);
-const DailyScreen = lazy(loadDaily);
+const DailyScreen = part(loadDaily);
 const FestivalScreen = lazy(loadFestival);
 const WrapUpScreen = lazy(loadWrapUp);
 function preloadPlayScreens() {
-  const go = () => [LessonScreen.load, loadDaily, loadFestival, loadWrapUp].forEach((load) => load().catch(() => {}));
+  const go = () => [LessonScreen.load, DailyScreen.load, loadFestival, loadWrapUp].forEach((load) => load().catch(() => {}));
   if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(go, { timeout: 2000 });
   else setTimeout(go, 800);
 }
 
+// 받아 두었는지 물어보고 기다릴 수 있는 화면들 (내 방에서 여는 화면, 마을의 놀이)
+const PARTS: Record<RoomDoor, Pick<Part<object>, 'ready' | 'load'>> = {
+  decorate: DecorateScreen,
+  workshop: WorkshopScreen,
+  inventory: InventoryScreen,
+  stickers: StickerBookScreen,
+  settings: SettingsScreen,
+  daily: DailyScreen,
+  practice: PracticeScreen,
+  basket: BasketScreen,
+  lesson: LessonScreen,
+  ...BONUS,
+};
+const prepare = (doors: RoomDoor[]) => doors.forEach((d) => PARTS[d].ready() || loadQuietly(PARTS[d].load));
+
 // 마을에 들어가면 그 마을 목록의 놀이를 조용히 받아 둔다: 새 버전이 올라간 뒤 처음 열었을 때는 아직 휴대폰에 없어서,
 // 놀이를 누른 뒤에야 인터넷에서 받느라 빈 화면을 보며 기다렸다 (2027-01-02)
-const prepareVillage = (region: RegionId) => [LessonScreen, ...bonusesIn(region).map((b) => BONUS[b.screen])].forEach((p) => p.ready() || loadQuietly(p.load));
-// 누른 놀이가 아직 덜 받아졌으면 다 받을 때까지의 약속, 다 받아 두었으면 null
-const waitFor = (game: BonusScreen | 'lesson') => {
-  const p = game === 'lesson' ? LessonScreen : BONUS[game];
-  return p.ready() ? null : p.load();
-};
+const prepareVillage = (region: RegionId) => prepare(['lesson', ...bonusesIn(region).map((b) => b.screen)]);
+// 누른 화면이 아직 덜 받아졌으면 다 받을 때까지의 약속, 다 받아 두었으면 null
+const waitFor = (door: RoomDoor) => (PARTS[door].ready() ? null : PARTS[door].load());
 
 // 화면 전환. 설정에서 '뒤로'를 누르면 설정을 열기 전 화면으로 돌아간다.
 export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
@@ -413,6 +426,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'room':
         return (
           <RoomScreen
+            prepare={prepare}
+            waitFor={waitFor}
             today={today}
             onToday={(pick) => openToday(pick, 'room')}
             onDaily={() => setScreen('daily')}

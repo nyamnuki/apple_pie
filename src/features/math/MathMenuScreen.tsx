@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import { Check } from '../../components/icons';
 import { useGame } from '../../app/GameProvider';
+import { useOpening } from '../../app/useOpening';
 import AppShell from '../../components/AppShell';
 import ScreenHeader from '../../components/ScreenHeader';
 import AssetIcon from '../../components/AssetIcon';
@@ -117,20 +118,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, p
   const stickersHave = regionStickers.filter((s) => game.stickers.includes(s.id)).length;
   const comingSticker = nextSticker(regionId, game.stickers);
   useEffect(() => prepare(regionId), [prepare, regionId]);
-  // 누른 놀이: 다 받아 두었으면 바로 연다. 아직이면 목록을 그대로 두고 그 카드가 눌린 채로 기다렸다가 연다.
-  // 기다리는 사이에 다른 놀이를 누르면 그 놀이로, 뒤로 가면 열지 않는다
-  const [opening, setOpening] = useState<LessonId | BonusScreen | null>(null);
-  const asked = useRef<LessonId | BonusScreen | null>(null);
-  useEffect(() => () => void (asked.current = null), []);
-  const open = (id: LessonId | BonusScreen, kind: BonusScreen | 'lesson', go: () => void) => {
-    const wait = waitFor(kind);
-    if (wait && asked.current === id) return;
-    asked.current = id;
-    if (!wait) return go();
-    setOpening(id);
-    const then = () => asked.current === id && go();
-    wait.then((got) => got && then(), then); // 끝내 못 받으면 그 화면이 안내를 보여 준다
-  };
+  const { opening, open } = useOpening<LessonId | BonusScreen>();
   return (
     <AppShell background="bg-gradient-to-b from-sky/50 via-cream to-wheat">
       <ScreenHeader title={t('math.title')} onBack={onBack} />
@@ -183,7 +171,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, p
             <li key={lesson.id} className="flex items-center gap-3" data-start-here={here ? '' : undefined}>
               <button
                 type="button"
-                onClick={() => open(lesson.id, 'lesson', () => onPick(lesson.id))}
+                onClick={() => open(lesson.id, waitFor('lesson'), () => onPick(lesson.id))}
                 aria-busy={opening === lesson.id || undefined}
                 className={`game-card flex min-h-[96px] min-w-0 flex-1 items-center gap-4 rounded-3xl bg-cream px-3 py-3 text-left shadow-pop ${here ? 'ring-4 ring-[#E0A93B]' : ''}`}
               >
@@ -236,7 +224,7 @@ export default function MathMenuScreen({ regionId, startHere, onPick, onBonus, p
         <div key={bonus.screen} className="mt-4 flex items-center gap-3" data-bonus-row="" {...{ [bonus.mark]: '' }}>
           <button
             type="button"
-            onClick={() => open(bonus.screen, bonus.screen, () => onBonus(bonus.screen))}
+            onClick={() => open(bonus.screen, waitFor(bonus.screen), () => onBonus(bonus.screen))}
             aria-busy={opening === bonus.screen || undefined}
             className={`game-card flex min-h-[80px] min-w-0 flex-1 items-center gap-4 rounded-3xl border-2 border-dashed border-bark/25 px-3 py-2 text-left shadow-pop-sm ${bonus.tone}`}
           >
