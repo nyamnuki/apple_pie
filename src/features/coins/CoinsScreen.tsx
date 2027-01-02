@@ -170,7 +170,7 @@ function Purse({ round, stage, index, onBack, onNext }: { round: CoinRound; stag
     <AppShell background={CAVE} fit>
       <ScreenHeader title={t('coins.title')} onBack={onBack} />
       <div className="flex min-h-0 flex-1 flex-col gap-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:grid-rows-[auto_1fr_auto] play-split [@media(max-height:700px)]:gap-2 [@media(max-height:335px)]:!gap-1">
-        <div className="flex min-h-[32px] items-center justify-between gap-2 [grid-area:from]">
+        <div className="flex min-h-[32px] items-center justify-between gap-2 [grid-area:from] [@media(max-height:335px)]:pt-2">
           <p data-coins-progress={index + 1} className="min-w-0 text-lg font-semibold leading-tight text-bark">
             {t('quick.progress', { n: num(index + 1), total: num(ROUNDS) })}
           </p>

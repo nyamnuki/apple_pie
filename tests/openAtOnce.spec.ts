@@ -213,3 +213,29 @@ test('내 방: 기다리는 사이에 다른 단추를 누르면 그것이 열�
   await expect(page.locator('button[aria-busy]')).toHaveCount(0);
   await noBlank(page);
 });
+
+// ===== 처음 화면의 설정과 어른 화면 (2027-01-02) =====
+test('처음 화면의 설정과 어른 확인: 받는 동안 앞 화면을 그대로 두고, 빈 화면 없이 열린다', async ({ page }) => {
+  const settings = await hold(page, 'SettingsScreen');
+  const gate = await hold(page, 'ParentGate');
+  await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+  await page.context().addInitScript(() =>
+    new MutationObserver(() => {
+      if (document.querySelector('div[aria-busy]')) document.documentElement.dataset.sawBlank = '';
+    }).observe(document, { subtree: true, childList: true }),
+  );
+  await page.goto('/');
+  const open = page.getByRole('button', { name: ko.a11y.openSettings, exact: true });
+  await open.click();
+  await page.waitForTimeout(500);
+  await expect(open).toBeVisible();
+  settings();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(ko.settings.title);
+  const parent = page.getByRole('button', { name: ko.parent.entry });
+  await parent.click();
+  await page.waitForTimeout(500);
+  await expect(parent).toBeVisible();
+  gate();
+  await expect(parent).toHaveCount(0);
+  await noBlank(page);
+});

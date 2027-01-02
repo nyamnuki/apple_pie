@@ -14,13 +14,14 @@ export default function CountField({ scene, mode, onDone, selfCount = false }: {
   const { t, formatNumber } = useI18n();
   const compact = scene.total > 10; // 물건이 많으면 조금 작게
   const tight = useTight(); // 낮은 놀이판: 셀 물건이 아래로 숨지 않게
+  const many = scene.total > 24; // 사이를 좁혀 물건을 크게: 어려움의 높은 단계는 놀이판에 맞추느라 물건이 손가락보다 작아진다 (2027-01-02)
   const order = range(scene.total);
   const tally = selfCount && mode === 'static';
   const { picked, pick } = useSequence({ steps: scene.total, mode: tally ? 'interactive' : mode, demoOrder: order, onDone: tally ? undefined : onDone });
 
   return (
     <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
-      <div className={`flex max-w-full flex-wrap justify-center ${tight ? 'gap-1.5' : 'gap-3'}`}>
+      <div className={`flex max-w-full flex-wrap justify-center ${many ? 'gap-1' : tight ? 'gap-1.5' : 'gap-3'}`}>
         {order.map((i) => {
           const n = picked.indexOf(i);
           return (

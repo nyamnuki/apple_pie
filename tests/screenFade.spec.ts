@@ -120,7 +120,7 @@ for (const [name, settings, device] of [['앱 설정', { reduceMotion: true }, n
     expect(await veils(page)).toEqual([]);
   });
 
-test('늦게 받는 화면을 기다리는 동안에는 앞 화면의 바탕이 이어진다', async ({ page }) => {
+test('늦게 받는 화면을 기다리는 동안에는 앞 화면이 그대로 있다', async ({ page }) => {
   await open(page);
   let go = () => {};
   const wait = new Promise<void>((r) => (go = r));
@@ -129,7 +129,9 @@ test('늦게 받는 화면을 기다리는 동안에는 앞 화면의 바탕이 
     await route.continue();
   });
   await page.getByRole('button', { name: ko.a11y.openSettings }).click();
-  await expect(page.locator('[aria-busy="true"]')).toHaveClass(/from-mist/);
+  await page.waitForTimeout(500);
+  await expect(page.getByRole('button', { name: ko.a11y.openSettings })).toBeVisible();
+  await expect(page.getByRole('heading', { name: ko.settings.title })).toHaveCount(0);
   go();
   await expect(page.getByRole('heading', { name: ko.settings.title })).toBeVisible();
   const [v] = await veils(page);

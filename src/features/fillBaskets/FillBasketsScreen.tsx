@@ -143,8 +143,8 @@ function Round({ round, index, onBack, onNext }: { round: BasketRound; index: nu
       <BigButton variant="soft" className={STEP} aria-label={t(`fillBaskets.a11y.${part}Less`)} data-fill-less={part} disabled={packed[part] <= 1} onClick={() => change(part, -1)}>
         <Sign />
       </BigButton>
-      {/* 좁은 화면·큰 글씨에서도 두 묶음이 나란히 들어가게 그림 아래에 수 (크기는 화면 점으로) */}
-      <span className="flex min-w-0 flex-col items-center text-[22px] font-bold leading-none min-[420px]:flex-row min-[420px]:gap-1" aria-live="polite">
+      {/* 좁은 화면·큰 글씨·눕힌 작은 폰에서도 두 묶음이 나란히 들어가게 그림 아래에 수 (크기는 화면 점으로) */}
+      <span className="flex min-w-0 flex-col items-center text-[22px] font-bold leading-none min-[640px]:flex-row min-[640px]:gap-1 [@media(min-width:420px)_and_(min-height:501px)]:flex-row [@media(min-width:420px)_and_(min-height:501px)]:gap-1" aria-live="polite">
         {part === 'groups' ? <AssetIcon path={getResource('basket').assetPath} emoji={getResource('basket').placeholder.emoji} size={24} /> : <AssetIcon path={MATH_ITEMS.apple.assetPath} emoji={MATH_ITEMS.apple.emoji} size={24} />}
         <span data-fill-count={part}>{num(packed[part])}</span>
       </span>
