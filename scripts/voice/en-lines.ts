@@ -17,7 +17,7 @@ import { bonusLines } from '../../src/data/voice/bonusLines';
 import { SKILL_GROUPS } from '../../src/features/settings/skills';
 import { sceneVars } from '../../src/features/math/answers';
 import { lessonForPlay, MAX_BOOST } from '../../src/features/math/variation';
-import { spokenPart } from '../../src/features/math/speech';
+import { spokenLines } from '../../src/features/math/speech';
 import { withoutPrefix } from '../../src/features/math/equation';
 import { lineKey } from '../../src/services/speech/clips';
 import { readAloud } from '../../src/services/speech/readAloud';
@@ -76,13 +76,13 @@ export function collectEnglishDraft(): EnglishLine[] {
           const v = lessonForPlay(lesson, p, level, boost);
           for (const part of ['predict', 'verify'] as LessonTextPart[]) {
             const shown = screen(lesson.id, part, v.predict);
-            add(lessonKey(lesson.id, part), shown, spokenPart(lesson.id, part, varsOf(v.predict), t));
+            for (const line of spokenLines(lesson.id, part, varsOf(v.predict), t)) add(lessonKey(lesson.id, part), shown, line);
           }
           for (const part of ['apply', 'hint1', 'hint2', 'hint3', 'correct'] as LessonTextPart[]) {
             const shown = screen(lesson.id, part, v.apply);
-            add(lessonKey(lesson.id, part), shown, spokenPart(lesson.id, part, varsOf(v.apply), t));
+            for (const line of spokenLines(lesson.id, part, varsOf(v.apply), t)) add(lessonKey(lesson.id, part), shown, line);
           }
-          const correct = spokenPart(lesson.id, 'correct', varsOf(v.apply), t);
+          const correct = spokenLines(lesson.id, 'correct', varsOf(v.apply), t)[0];
           add(`math.foundTogether+${lesson.id}`, t('math.foundTogether'), withoutPrefix(correct, t('math.rightPrefix')));
         }
   }
