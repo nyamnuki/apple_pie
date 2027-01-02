@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         w: [ko-normal-normal, ko-normal-hard, ko-xlarge-hard, en-normal-hard, en-xlarge-hard]
-        s: [1, 2]
+        s: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,4 +26,4 @@ jobs:
           timeout 240 npx playwright install --with-deps chromium || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps chromium)
       - run: |
           IFS=- read L T M <<< "${{ matrix.w }}"; export L T M
-          npx playwright test --project=chromium --retries=0 --workers=4 --shard=${{ matrix.s }}/2 tests/zzTap.spec.ts
+          npx playwright test --project=chromium --retries=0 --workers=4 --shard=${{ matrix.s }}/3 tests/zzTap.spec.ts

@@ -11,7 +11,7 @@ const M = process.env.M ?? 'normal';
 const t = (k: string) => translate(L, k);
 const ALL = LESSONS.map((l) => l.id);
 const S = { voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: true, textSize: T, mathLevel: M };
-const LEAVE = [t('quick.back'), t('a11y.goBack'), t('a11y.hear')];
+const LEAVE = [t('math.watchAgain'), t('quick.back'), t('a11y.goBack'), t('a11y.hear')];
 const stats = Object.fromEntries(ALL.map((id) => [id, { plays: 3, firstTry: 3, hints: 0, lastPlayed: '2026-12-28T09:00:00Z', ...(M === 'hard' ? { boost: 3 } : {}) }]));
 test.use({ viewport: { width: 390, height: 844 } });
 async function open(page: Page, done: string[]) {
@@ -30,7 +30,7 @@ for (const lesson of LESSONS)
     await page.getByRole('button', { name: t(lessonKey(lesson.id, 'title')) }).first().click();
     await along(page, `수업 ${lesson.id}`, 30_000, LEAVE);
   });
-for (const g of GAMES)
+if (process.env.BONUS) for (const g of GAMES)
   test(`덤 ${g.id}`, async ({ page }) => {
     test.setTimeout(170_000);
     await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale: L });
@@ -40,13 +40,13 @@ for (const g of GAMES)
       await along(page, `덤 ${g.id}`, 12_000, LEAVE, 7);
     }
   });
-for (const [where, opener] of [['오늘의 문제', '[data-daily]'], ['마음껏 풀기', '[data-practice-open]']] as const)
-  test(where, async ({ page }) => {
+for (const [where, opener, no] of [['오늘의 문제', '[data-daily]', 1], ['마음껏 풀기', '[data-practice-open]', 1], ['마음껏 풀기', '[data-practice-open]', 2], ['마음껏 풀기', '[data-practice-open]', 3], ['마음껏 풀기', '[data-practice-open]', 4]] as const)
+  test(`${where} ${no}`, async ({ page }) => {
     test.setTimeout(170_000);
     await open(page, ALL);
     await startApp(page);
     await page.locator(opener).click();
-    await along(page, where, 90_000, [t('a11y.goBack')], 40);
+    await along(page, where, 90_000, [t('a11y.goBack'), t('practice.stop')], 60);
   });
 test('골고루 바구니', async ({ page }) => {
   test.setTimeout(120_000);

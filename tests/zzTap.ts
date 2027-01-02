@@ -14,7 +14,10 @@ export const tapSizes = (page: Page) =>
       const p = b.closest('[data-play-board]') ? 'board:' : '';
       return p + (b.getAttribute('aria-label') || b.textContent || '').trim().replace(/[\d\s]+/g, '').slice(0, 14);
     };
-    const all = list.map((b) => ({ k: key(b), r: b.getBoundingClientRect(), play: !!b.closest('.play-split, [aria-modal]'), head: !b.closest('.play-split, [aria-modal]') }));
+    const all = list.map((b) => ({ k: key(b), r: b.getBoundingClientRect(), head: !modal && (!b.closest('main') || !!b.closest('header') || b.matches('[data-read-aloud]')) }));
+    const sh = document.querySelector('[data-shrink]')?.getAttribute('data-shrink') ?? '1';
+    const bd = document.querySelector('[data-play-board]');
+    const info = bd ? `${sh} ${bd.clientWidth}x${bd.clientHeight} scroll ${bd.scrollHeight - bd.clientHeight} 물건 ${bd.querySelectorAll('[data-scene] button:not(:disabled)').length} ${bd.querySelector('[data-scene] [data-count]') ? 'hands' : ''}` : '';
     const out: Record<string, { n: number; w: number; h: number; gap: number; by: string; out: number }> = {};
     for (const a of all) {
       if (a.head) continue;
@@ -33,10 +36,10 @@ export const tapSizes = (page: Page) =>
       if (gap < o.gap) [o.gap, o.by] = [Math.round(gap * 10) / 10, by];
       if (a.r.bottom > innerHeight + 1 || a.r.right > innerWidth + 1 || a.r.top < -1 || a.r.left < -1) o.out++;
     }
-    return out;
+    return { info, out };
   });
 const sig = (page: Page) =>
-  page.evaluate(() => [...document.querySelectorAll('.play-split button:not(:disabled), [aria-modal] button, .play-split [role=button]')].filter((b) => b.getClientRects().length).map((b) => `${[...b.attributes].map((a) => a.name).join()}|${b.getAttribute('class')}|${b.parentElement?.getAttribute('class')}`).sort().join('\n') + `#${document.querySelectorAll('.play-split button').length}`);
+  page.evaluate(() => [...document.querySelectorAll('main button:not(:disabled), [aria-modal] button, main [role=button]')].filter((b) => b.getClientRects().length).map((b) => `${[...b.attributes].map((a) => a.name).join()}|${b.getAttribute('class')}|${b.parentElement?.getAttribute('class')}`).sort().join('\n') + `#${document.querySelectorAll('main button').length}`);
 export async function look(page: Page, screen: string, seen?: Set<string>) {
   const s = await sig(page);
   if (seen?.has(s)) return;
