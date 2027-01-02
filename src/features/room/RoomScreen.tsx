@@ -178,7 +178,7 @@ export default function RoomScreen({ prepare, waitFor, today, onToday, onDaily, 
               질문할 때는 세는 물건을 가리지 않게 겹치지 않는다 (낮은 가로 화면은 답 단추 위에 질문이 있다) */}
           <div
             data-room-tip=""
-            className={quiz ? 'mb-2 [@media(max-height:500px)]:hidden' : `mb-2 ${tipClosed && note !== 'room.photoFailed' ? '[@media(max-height:600px)]:hidden' : ''} [@media(max-height:600px)]:absolute [@media(max-height:600px)]:inset-x-0 [@media(max-height:600px)]:bottom-0 [@media(max-height:600px)]:z-10 [@media(max-height:600px)]:mb-0`}
+            className={quiz ? 'mb-2 [@media(max-height:500px)]:hidden' : `mb-2 ${tipClosed && note !== 'room.photoFailed' ? '[@media(max-height:600px)]:hidden' : ''} room-tip-over [@media(max-height:600px)]:absolute [@media(max-height:600px)]:inset-x-0 [@media(max-height:600px)]:bottom-0 [@media(max-height:600px)]:z-10 [@media(max-height:600px)]:mb-0`}
             onClick={(e) => {
               if ((e.target as HTMLElement).closest('button')) return; // 스피커는 듣기만
               setTipClosed(true);
@@ -221,13 +221,13 @@ export default function RoomScreen({ prepare, waitFor, today, onToday, onDaily, 
             {flash > 0 && <div key={flash} aria-hidden="true" className="pointer-events-none absolute inset-0 animate-flash rounded-3xl bg-white" />}
             {/* 방 사진 찍기 (그림 파일로 기기에 저장) */}
             {!quiz && (
-              <BigButton variant="soft" size="icon" className="absolute right-0 top-0" aria-label={t('room.photo')} onClick={takePhoto}>
+              <BigButton variant="soft" size="icon" className="room-photo absolute right-0 top-0" aria-label={t('room.photo')} onClick={takePhoto}>
                 <Camera size={28} aria-hidden />
               </BigButton>
             )}
             {/* 루루의 질문 열기 (방에 셀 물건이 있을 때) */}
             {!quiz && roomQuiz(layout, asked) && (
-              <BigButton variant="soft" size="icon" className="absolute left-0 top-0" aria-label={t('room.quiz.button')} onClick={openQuiz}>
+              <BigButton variant="soft" size="icon" className="room-ask absolute left-0 top-0" aria-label={t('room.quiz.button')} onClick={openQuiz}>
                 <Question size={28} aria-hidden />
               </BigButton>
             )}

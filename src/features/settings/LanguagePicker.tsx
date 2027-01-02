@@ -34,7 +34,8 @@ export default function LanguagePicker() {
             <span className="text-4xl" aria-hidden>
               {label.flag}
             </span>
-            <span className="min-w-0 flex-1">
+            {/* 언어 이름은 한 낱말이라 가운데에서 끊지 않는다 ('Engli/sh'): 자리가 모자라면 '선택됨'이 아래로 간다 */}
+            <span className="min-w-min flex-1 [overflow-wrap:normal]">
               <span className="block text-2xl font-bold">{label.native}</span>
               {/* 현재 언어로 번역한 이름 (예: 한국어 화면에서 '영어') — 같으면 생략 */}
               {translated !== label.native && <span className="block text-base text-bark/85">{translated}</span>}

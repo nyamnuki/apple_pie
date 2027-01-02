@@ -234,11 +234,11 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
         <div className="[grid-area:guide]">
           <GuideBubble answer={answerMark(done, said ? tries : 0)} waiting={!done} inPlay compact speaker="lulu" expression={done ? 'happy' : said ? 'cheer' : 'thinking'} text={text} asked={whole} tapReads brief={!done && said === null && !whole} say={say} soon={[t('math.rightPrefix'), t('math.foundTogether'), t('math.tryAgain'), t('setClock.exact', { now: target.now })]} />
         </div>
-        <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 [@media(max-height:500px)]:flex-row">
-          {/* 맞출 시각 */}
-          <p data-clock-want={`${want.hour}:${want.minute}`} className="shrink-0 rounded-2xl border-2 border-bark/15 bg-cream px-4 py-1 text-center text-[min(1.75rem,7vw)] font-bold leading-tight">
+        <section className="flex min-h-[150px] flex-1 flex-col items-center gap-1 overflow-hidden rounded-[2rem] border-2 border-bark/10 bg-cream/85 p-2 [grid-area:field] [@media(max-height:500px)]:!min-h-0 [@media(max-height:500px)]:!p-1.5">
+          {/* 맞출 시각. 옆으로 돌린 폰에서도 시계 위에 둔다: 옆에 두면 '2시간 뒤' 문제에서 시계가 아주 작아졌다 (2027-01-02) */}
+          <p data-clock-want={`${want.hour}:${want.minute}`} className="shrink-0 rounded-2xl border-2 border-bark/15 bg-cream px-4 py-1 text-center text-[min(1.75rem,7vw)] font-bold leading-tight [@media(max-height:500px)]:!py-0 [@media(max-height:500px)]:!text-xl">
             {later && !done ? (
-              <span className="flex flex-wrap items-center justify-center gap-x-2 text-[min(1.375rem,5.6vw)]">
+              <span className="flex flex-wrap items-center justify-center gap-x-2 text-[min(1.375rem,5.6vw)] [@media(max-height:500px)]:!text-lg">
                 <TimeText time={from} />
                 <span data-clock-wait={want.after} className="flex items-center gap-1">
                   <RotateCw size={22} aria-hidden /> {t('setClock.later', { wait })}
