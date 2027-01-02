@@ -10,11 +10,11 @@ concurrency:
 jobs:
   snap:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        g: [after-iphone-x-0, after-tests-x-0]
+        g: [before-load, after-load, before-first, after-first, before-pic, after-pic, after-tests, after-iphone]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,12 +28,12 @@ jobs:
           B=${{ contains(matrix.g, 'iphone') && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
       - run: |
-          IFS=- read VARIANT MODE W WAIT <<< "${{ matrix.g }}"; export VARIANT MODE W WAIT N=150
+          IFS=- read VARIANT MODE <<< "${{ matrix.g }}"; export VARIANT MODE
           case $MODE in
-            tests) npx playwright test --project=chromium --retries=0 --workers=4 --repeat-each=8 tests/tapRest.spec.ts ;;
-            iphone) npx playwright test --project=iphone --retries=0 --workers=3 --repeat-each=8 tests/tapRest.spec.ts tests/zzFrame.spec.ts ;;
-            load) npx playwright test --project=chromium --retries=0 --workers=2 tests/zzOpen.spec.ts ;;
-            *) npx playwright test --project=chromium --retries=0 --workers=4 tests/zzOpen.spec.ts ;;
+            tests) npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts tests/screenFade.spec.ts tests/room.spec.ts tests/back.spec.ts tests/press.spec.ts tests/offline.spec.ts tests/today.spec.ts ;;
+            iphone) npx playwright test --project=iphone --retries=0 --workers=3 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts ;;
+            pic) npx playwright test --project=chromium --retries=0 --workers=4 tests/zzDoor.spec.ts ;;
+            *) npx playwright test --project=chromium --retries=0 --workers=2 tests/zzDoor.spec.ts ;;
           esac
       - if: always()
         run: ls -laS dist/assets/*.js | awk '{print "[조각]", $5, $9}'
