@@ -19,7 +19,7 @@ import { ROUNDS, SET_CLOCK_KEY, START, clockRounds, hourAngle, judge, minuteAngl
 // 소리는 이미 녹음된 말만 쓴다: 정각과 30분은 시각을 말해 주고, 5분 단위 시각은 글로만 (스피커를 누르면 기기 음성)
 
 // 하나씩 바꾸는 단추: 두 묶음이 나란히 들어가는 폭에서는 더 넓게, 키 큰 화면에서는 더 높게
-const STEP = '!min-h-[52px] !w-[48px] shrink-0 !px-0 !py-0 [@media(min-width:360px)_and_(min-height:501px)]:!w-[56px] [@media(min-height:701px)]:!min-h-[60px] [@media(max-height:600px)]:!min-h-[48px]';
+const STEP = '!min-h-[52px] !w-[48px] shrink-0 !px-0 !py-0 [@media(min-width:360px)_and_(max-width:389px)_and_(min-height:501px)]:!w-[56px] [@media(min-width:390px)_and_(min-height:501px)]:!w-[64px] [@media(min-width:740px)_and_(max-height:500px)]:!w-[56px] [@media(min-height:701px)]:!min-h-[60px] [@media(max-height:600px)]:!min-h-[48px]';
 const LAKE = 'bg-gradient-to-b from-lavender/55 via-cream to-wheat';
 // 짧은바늘과 '몇 시', 긴바늘과 '몇 분'은 같은 색
 const SHORT = '#B0432F';
@@ -215,7 +215,7 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
           {d === 1 ? <RotateCw size={26} aria-hidden /> : <RotateCcw size={26} aria-hidden />}
         </BigButton>
       ))}
-      <svg viewBox="0 0 44 14" className="order-2 h-[14px] w-[40px] shrink" aria-hidden="true">
+      <svg viewBox="0 0 44 14" className="order-2 h-[14px] w-[40px] min-w-0 shrink" aria-hidden="true">
         <path d={hand === 'hour' ? 'M12 7 H31' : 'M4 7 H40'} stroke={hand === 'hour' ? SHORT : LONG} strokeWidth={hand === 'hour' ? 9 : 5} strokeLinecap="round" />
       </svg>
     </div>
@@ -269,7 +269,7 @@ function Setting({ want, stage, index, onBack, onNext }: { want: Time; stage: nu
               {index + 1 >= ROUNDS ? t('math.finish') : t('math.next')}
             </BigButton>
           ) : (
-            <div className="grid gap-2">
+            <div className="grid grid-cols-1 gap-2">
               <div className="flex gap-2">
                 {stepper('hour', 0)}
                 {step > 0 && stepper('minute', step)}

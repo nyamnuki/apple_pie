@@ -21,7 +21,7 @@ import { MAX_COUNT, ROUNDS, basketRounds, judge, nextStage, readStage, startPack
 // 바구니 수와 한 바구니의 사과 수를 단추로 바꾸면 그림이 바로 바뀐다.
 
 // 하나씩 바꾸는 단추: 두 묶음이 나란히 들어가는 폭에서는 더 넓게, 키 큰 화면에서는 더 높게
-const STEP = '!min-h-[52px] !w-[48px] shrink-0 !px-0 !py-0 [@media(min-width:360px)_and_(min-height:501px)]:!w-[56px] [@media(min-height:701px)]:!min-h-[60px] [@media(max-height:600px)]:!min-h-[48px]';
+const STEP = '!min-h-[52px] !w-[48px] shrink-0 !px-0 !py-0 [@media(min-width:360px)_and_(max-width:389px)_and_(min-height:501px)]:!w-[56px] [@media(min-width:390px)_and_(min-height:501px)]:!w-[64px] [@media(min-width:740px)_and_(max-height:500px)]:!w-[56px] [@media(min-height:701px)]:!min-h-[60px] [@media(max-height:600px)]:!min-h-[48px]';
 const ORCHARD = 'bg-gradient-to-b from-sun/55 via-cream to-wheat';
 
 export default function FillBasketsScreen({ onBack }: { onBack: () => void }) {
