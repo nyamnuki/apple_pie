@@ -48,14 +48,15 @@ for (const [id, level, boost] of [['counting1', 'hard', 3], ['counting1', 'norma
       console.log(`[자리] ${JSON.stringify({ V, id, level, vp: `${width}x${height}`, ...r })}`);
       await snap(page, `${id}-${level}__${width}x${height}`);
     });
-for (const g of ['fillBaskets', 'setClock'] as const) for (const [width, height] of [[390, 844], [375, 553], [360, 740], [844, 390], [320, 568]] as const)
-  test(`${g} ${width}x${height}`, async ({ page }) => {
+for (const g of ['fillBaskets', 'setClock'] as const) for (const [width, height] of [[390, 844], [375, 553], [360, 740], [844, 390], [320, 568]] as const) for (const ts of ['normal', 'xlarge'])
+  test(`${g} ${ts} ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
-    await openBonus(page, GAMES.find((x) => x.id === g)!);
+    await openBonus(page, GAMES.find((x) => x.id === g)!, { textSize: ts });
     await page.waitForTimeout(300);
     for (let i = 0; i < 11; i++) await page.evaluate(() => document.querySelectorAll<HTMLButtonElement>('[data-fill-more]:enabled, [data-clock-turn="hour+"]').forEach((b) => b.click()));
+    const edge = await page.evaluate(() => Math.round(Math.max(...[...document.querySelectorAll('.play-split button')].map((b) => b.getBoundingClientRect().right)) - innerWidth));
     const over = await page.evaluate(() => [...document.querySelectorAll('.play-split [role=group]')].map((e) => [e.scrollWidth - e.clientWidth, ...[...e.children].map((c) => Math.round(c.getBoundingClientRect().width))].join(',')));
-    console.log(`[단추] ${V} ${g} ${width}x${height} ${over.join(' | ')}`);
-    await snap(page, `${g}__${width}x${height}`);
+    console.log(`[단추] ${V} ${g} ${ts} ${width}x${height} 오른쪽 끝 ${edge} ${over.join(' | ')}`);
+    await snap(page, `${g}${ts === 'normal' ? '' : '-xl'}__${width}x${height}`);
   });
