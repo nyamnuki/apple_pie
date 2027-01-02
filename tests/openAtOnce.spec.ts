@@ -1,9 +1,9 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { goToRegion, makeSave, seed, startApp } from './helpers';
 import { GAMES, OPEN } from './bonusGames';
 import { ko } from '../src/i18n/locales/ko';
 
-// 마을 놀이 목록에서 누른 놀이는 바로 열리고, 아직 받는 중이면 목록을 그대로 둔 채 누른 카드가 눌린 채로 기다린다 (2027-01-02).
+// 마을 놀이 목록과 내 방에서 누른 것은 바로 열리고, 아직 받는 중이면 목록을 그대로 둔 채 누른 카드가 눌린 채로 기다린다 (2027-01-02).
 // 새 버전이 올라간 뒤 처음 열면 놀이 화면이 아직 휴대폰에 없어서, 누른 뒤에 빈 바탕만 보였다
 const MAP = ko.map.title;
 const fill = GAMES.find((g) => g.id === 'fillBaskets')!;
@@ -125,5 +125,91 @@ test('인터넷이 끊긴 채 마을에 들어갔다가 다시 이어지면, 누
   expect(asked).toBe(0);
   await card(page, fill).click();
   await expect(page.locator(fill.field)).toBeVisible();
+  await noBlank(page);
+});
+
+// ===== 내 방에서 여는 화면 =====
+const nav = (name: string) => (page: Page) => page.locator('[data-room-menu] nav button').filter({ hasText: name });
+const DOORS: [what: string, chunk: string, button: (page: Page) => Locator, title: string][] = [
+  ['방 꾸미기', 'DecorateScreen', nav(ko.menu.decorate), ko.decorate.title],
+  ['공방', 'WorkshopScreen', nav(ko.menu.workshop), ko.workshop.title],
+  ['가방', 'InventoryScreen', nav(ko.menu.inventory), ko.inventory.title],
+  ['스티커 도감', 'StickerBookScreen', nav(ko.menu.stickers), ko.stickers.title],
+  ['설정', 'SettingsScreen', (page) => page.getByRole('button', { name: ko.a11y.openSettings, exact: true }), ko.settings.title],
+  ['오늘의 문제', 'DailyScreen', (page) => page.locator('[data-daily]'), ko.daily.title],
+  ['마음껏 풀기', 'PracticeScreen', (page) => page.locator('[data-practice-open]'), ko.practice.title],
+  ['골고루 바구니', 'BasketScreen', (page) => page.locator('[data-basket-open]'), ko.basket.title],
+];
+const inRoom = (page: Page) => page.locator('[data-room-menu]');
+const title = (page: Page, name: string) => page.getByRole('heading', { level: 1, name, exact: true });
+async function toRoom(page: Page) {
+  await seed(page.context(), { save: makeSave({ completedLessons: OPEN }), locale: 'ko' });
+  await page.context().addInitScript(() => {
+    localStorage.setItem('mathTown.settings', JSON.stringify({ voice: false, music: false, sound: false, breakMinutes: 0, reduceMotion: false }));
+    new MutationObserver(() => {
+      if (document.querySelector('div[aria-busy]')) document.documentElement.dataset.sawBlank = '';
+    }).observe(document, { subtree: true, childList: true });
+  });
+  await page.goto('/');
+  await startApp(page);
+}
+
+for (const [what, chunk, button, name] of DOORS)
+  test(`내 방: 아직 받는 중이면 방이 그대로 있고 단추가 눌린 채로 기다렸다가 열린다: ${what}`, async ({ page }) => {
+    const release = await hold(page, chunk);
+    await toRoom(page);
+    const it = button(page);
+    await it.click();
+    await page.mouse.move(1, 1);
+    await page.waitForTimeout(600);
+    await expect(inRoom(page)).toBeVisible();
+    await expect(it).toHaveAttribute('aria-busy', 'true');
+    await expect(it).toHaveCSS('filter', 'brightness(0.88)');
+    await expect(page.locator('button[aria-busy]')).toHaveCount(1);
+    await it.click(); // 또 눌러도 그대로
+    release();
+    await expect(title(page, name)).toBeVisible();
+    await noBlank(page);
+  });
+
+test('내 방: 들어가면 미리 받아 두어, 어느 단추든 누르는 그 순간 열린다', async ({ page }) => {
+  await toRoom(page);
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(500);
+  for (const [, , button, name] of DOORS) {
+    const gone = await button(page).evaluate((b) => {
+      (b as HTMLButtonElement).click();
+      return new Promise<boolean>((r) => queueMicrotask(() => queueMicrotask(() => r(!document.querySelector('[data-room-menu]')))));
+    });
+    expect(gone, name).toBe(true);
+    await expect(title(page, name)).toBeVisible();
+    await page.getByRole('button', { name: ko.a11y.goBack, exact: true }).click();
+    await expect(inRoom(page)).toBeVisible();
+  }
+  await noBlank(page);
+});
+
+test('내 방: 기다리는 사이에 다른 단추를 누르면 그것이 열리고, 뒤로 가거나 질문을 열면 끼어들지 않는다', async ({ page }) => {
+  const release = await hold(page, 'DecorateScreen');
+  await toRoom(page);
+  const decorate = nav(ko.menu.decorate)(page);
+  const back = page.getByRole('button', { name: ko.a11y.goBack, exact: true });
+  await decorate.click();
+  await expect(decorate).toHaveAttribute('aria-busy', 'true');
+  await nav(ko.menu.inventory)(page).click();
+  await expect(title(page, ko.inventory.title)).toBeVisible();
+  await back.click();
+  await decorate.click();
+  await expect(decorate).toHaveAttribute('aria-busy', 'true');
+  await back.click(); // 처음 화면으로
+  await startApp(page);
+  await expect(page.locator('button[aria-busy]')).toHaveCount(0);
+  await decorate.click();
+  await page.getByRole('button', { name: ko.room.quiz.button, exact: true }).click();
+  release();
+  await page.waitForTimeout(500);
+  await page.getByRole('button', { name: ko.room.quiz.done, exact: true }).click();
+  await expect(inRoom(page)).toBeVisible();
+  await expect(page.locator('button[aria-busy]')).toHaveCount(0);
   await noBlank(page);
 });

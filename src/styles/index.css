@@ -561,8 +561,9 @@ main:has(+ [data-screen-veil='inside']) > div:first-child {
   html:not([data-reduce-motion]) .hint-still {
     animation: hint-still 0.8s ease-in-out 3;
   }
-  /* 누른 놀이를 받느라 기다리는 카드: 그림 칸이 천천히 갸웃거린다 (금방 열리면 움직이기 전에 넘어간다) */
-  html:not([data-reduce-motion]) .game-card[aria-busy='true'] .game-art {
+  /* 누른 화면을 받느라 기다리는 단추: 그림이 천천히 갸웃거린다 (금방 열리면 움직이기 전에 넘어간다) */
+  html:not([data-reduce-motion]) .game-card[aria-busy='true'] .game-art,
+  html:not([data-reduce-motion]) [data-room-menu] button:not([data-small])[aria-busy='true'] > :first-child {
     animation: game-coming 1.2s ease-in-out 0.3s infinite;
   }
   html:not([data-reduce-motion]) .village-now {
@@ -871,7 +872,7 @@ html:not([data-reduce-motion]) .answer-mark[data-answer-mark='again'] {
    - translate 는 transform 과 따로라서 기울어진 스티커, 위로 들린 카드도 제 모양 그대로 내려앉는다.
    - ::after: 내려앉아 비는 위쪽 틈까지 누르는 자리로 둔다. 가장자리를 누른 손가락이 단추 밖에 놓여 누른 것이 사라지지 않게.
    - 움직임 줄이기: 자리는 그대로 두고 어두워짐과 안쪽 그늘만.
-   - aria-busy: 누른 놀이를 아직 받는 중. 손을 떼도 열릴 때까지 눌린 채로 있다 (MathMenuScreen).
+   - aria-busy: 누른 화면을 아직 받는 중. 손을 떼도 열릴 때까지 눌린 채로 있다 (src/app/useOpening.ts).
    누를 수 없는 단추(:disabled)는 아무 반응이 없다. */
 button {
   --press: 4px;

@@ -14,12 +14,13 @@ import { readBonusDays } from '../bonus/bonusDays';
 import { roomBonus } from '../bonus/nextBonus';
 import BonusArt from '../bonus/BonusArt';
 import { getLesson } from '../../data/math/lessons';
-import type { BonusScreen } from '../../app/screens';
+import type { BonusScreen, RoomDoor } from '../../app/screens';
+import { useOpening } from '../../app/useOpening';
 import type { RegionId } from '../../types/resources';
 import { roomQuiz, type RoomQuiz } from './roomQuiz';
 import { saveRoomPhoto } from '../photo/roomPhoto';
 import ChoiceButtons from '../math/components/ChoiceButtons';
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSound } from '../../services/audio/SoundProvider';
 import { petsFor } from '../pets/pets';
 import { HEAD_BUTTON } from '../../components/soundSpot';
@@ -37,6 +38,8 @@ import { unseenOutfits, unseenStickers } from '../stickers/newStickers';
 import { OUTFITS, isUnlocked } from '../outfits/outfits';
 
 interface Props {
+  prepare: (doors: RoomDoor[]) => void; // 여기서 여는 화면들을 미리 받기
+  waitFor: (door: RoomDoor) => Promise<boolean> | null; // 누른 화면을 아직 받는 중이면 다 받을 때까지의 약속
   today?: TodayPick | null; // 오늘의 놀이 (끝낸 놀이가 있는 아이). 누르면 바로 첫 장면
   onToday?: (pick: TodayPick) => void;
   onDaily?: () => void; // 오늘의 문제 (끝낸 놀이에서 한 문제, 하루 한 번 도장)
@@ -53,7 +56,7 @@ interface Props {
 }
 
 // 내 방(홈) 화면: 지금 꾸며진 방을 보여주고, 놀이하기·방 꾸미기로 갈 수 있다.
-export default function RoomScreen({ today, onToday, onDaily, onPractice, onBasket, onBonus, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onSettings, onBack }: Props) {
+export default function RoomScreen({ prepare, waitFor, today, onToday, onDaily, onPractice, onBasket, onBonus, onPlay, onDecorate, onWorkshop, onInventory, onStickers, onSettings, onBack }: Props) {
   const { t, tKey, locale, formatNumber } = useI18n();
   const { layout } = useRoom();
   const { game } = useGame();
@@ -74,12 +77,17 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
         }
       : undefined;
   const { play, textSize } = useSound();
+  // 이 방에서 여는 화면은 누르는 그 순간 열린다. 아직 받는 중이면 방을 그대로 두고 누른 단추가 눌린 채로 기다린다
+  const { opening, open, stay } = useOpening<RoomDoor>();
+  const go = (door: RoomDoor, then: () => void) => () => open(door, waitFor(door), then);
+  const busy = (door: RoomDoor) => opening === door || undefined;
   // 루루의 질문 (방 속 수학). asked: 몇 번째 질문인지 (열 때마다 다음 종류)
   const [asked, setAsked] = useState(0);
   const [quiz, setQuiz] = useState<{ q: RoomQuiz; tried: number[]; solved: boolean } | null>(null);
   const openQuiz = () => {
     const q = roomQuiz(layout, asked);
     if (!q) return;
+    stay(); // 받고 있던 화면이 질문 위로 끼어들지 않게
     setAsked((n) => n + 1);
     setQuiz({ q, tried: [], solved: false });
   };
@@ -128,6 +136,15 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
   // 바구니 단추 자리가 비면(오늘 채웠거나 오늘의 놀이가 바구니인 날) 덤 놀이 하나를 바로 열게: 마을 목록 맨 아래까지 찾아가지 않아도
   const extra = onBonus && basketOpen && !showBasket ? roomBonus(today ? getLesson(today.lessonId).region : 'acornVillage', game.completedLessons, game.startRegion) : null;
   const showPractice = Boolean(onPractice) && practiceReady(game.completedLessons);
+  const todayDoor: RoomDoor = today && isBasketDay(today, game.completedLessons) ? 'basket' : 'lesson';
+  // 지금 보이는 단추들이 여는 화면을 조용히 미리 받아 둔다: 새 버전이 올라간 뒤 처음 누르면 빈 바탕을 보며 기다렸다 (2027-01-02)
+  const doors: RoomDoor[] = ['decorate', 'workshop', 'inventory', 'stickers', 'settings', todayDoor];
+  if (showDaily) doors.push('daily');
+  if (showPractice) doors.push('practice');
+  if (showBasket) doors.push('basket');
+  if (extra) doors.push(extra.screen);
+  const doorList = doors.join();
+  useEffect(() => prepare(doorList.split(',') as RoomDoor[]), [prepare, doorList]);
   // 셋이면 낮은 화면에서 한 줄에 셋: 그림을 작게 (키 큰 화면은 한 줄에 하나씩)
   const three = [showDaily, showPractice, showBasket || extra].filter(Boolean).length > 2;
   const big = textSize === 'xlarge'; // 아주 큰 글씨: 글자는 그대로 크게 두고 그림·여백·놓는 모양에서 자리를 아낀다 (index.css 의 .room-xl)
@@ -148,7 +165,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
         onBack={onBack}
         snug={big || tight}
         right={
-          <BigButton variant="soft" size="icon" className={big || tight ? HEAD_BUTTON : ''} onClick={onSettings} aria-label={t('a11y.openSettings')}>
+          <BigButton variant="soft" size="icon" className={big || tight ? HEAD_BUTTON : ''} onClick={go('settings', onSettings)} aria-busy={busy('settings')} aria-label={t('a11y.openSettings')}>
             <Settings size={28} aria-hidden />
           </BigButton>
         }
@@ -233,7 +250,7 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
           <div data-room-menu="" className="flex flex-col gap-3 [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(min-height:701px)_and_(max-height:799px)]:gap-2 [@media(min-height:501px)_and_(max-height:600px)]:!gap-1.5 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:w-96 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:p-2 [@media(max-height:400px)]:!gap-1 [@media(max-height:400px)]:!p-0.5 [@media(max-height:500px)]:[justify-content:safe_center]">
             {/* 오늘의 놀이: 한 번 눌러 바로 첫 문제 (개선 프롬프트 1-1).
                 낮은 가로 화면에서는 메뉴가 높아서 이 칸만 위아래로 밀어 본다 (넘쳐서 머리말을 덮지 않게) */}
-            {today && onToday && <TodayButton pick={today} onPlay={() => onToday(today)} />}
+            {today && onToday && <TodayButton pick={today} busy={busy(todayDoor)} onPlay={go(todayDoor, () => onToday(today))} />}
             {/* 한 줄에 나란히 (2026-12-28 의견: 한 줄에 하나씩이면 가로로 너무 길다). 키 큰 화면은 단추 안에 이름 듣기 (글을 아직 못 읽는 아이),
                 낮은 화면은 자리가 없어 이름 듣기 없이. 놓는 모양은 src/styles/index.css 의 [data-room-extras] */}
             {(showDaily || showPractice || showBasket || extra) && (
@@ -241,7 +258,8 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                 {showDaily && (
                   <div className="flex min-w-0 flex-1 items-stretch">
                     <SmallButton
-                      onClick={onDaily!}
+                      onClick={go('daily', onDaily!)}
+                      aria-busy={busy('daily')}
                       tone="bg-sun/70"
                       data-daily=""
                       label={t('daily.title')}
@@ -258,7 +276,8 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                 {showPractice && (
                   <div className="flex min-w-0 flex-1 items-stretch">
                     <SmallButton
-                      onClick={onPractice!}
+                      onClick={go('practice', onPractice!)}
+                      aria-busy={busy('practice')}
                       tone="bg-mist"
                       data-practice-open=""
                       label={t('practice.title')}
@@ -275,7 +294,8 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                 {showBasket && (
                   <div className="flex min-w-0 flex-1 items-stretch">
                     <SmallButton
-                      onClick={onBasket!}
+                      onClick={go('basket', onBasket!)}
+                      aria-busy={busy('basket')}
                       tone="bg-petal/70"
                       data-basket-open=""
                       label={t('basket.title')}
@@ -292,7 +312,8 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                 {extra && (
                   <div className="flex min-w-0 flex-1 items-stretch">
                     <SmallButton
-                      onClick={() => onBonus!(extra.region, extra.screen)}
+                      onClick={go(extra.screen, () => onBonus!(extra.region, extra.screen))}
+                      aria-busy={busy(extra.screen)}
                       tone="bg-lavender/70"
                       data-room-bonus={extra.screen}
                       label={t(`${extra.screen}.title`)}
@@ -313,13 +334,14 @@ export default function RoomScreen({ today, onToday, onDaily, onPractice, onBask
                 가장 많이 누르는 '놀이하기'는 첫 줄에 길게, 나머지 네 개는 그 아래 같은 크기로 (2026-12-28 의견) */}
             <nav className={`grid grid-cols-2 gap-3 ${big ? '' : `${MENU_IN_FOURS} ${FOUR_LABEL}`}`}>
               <NavButton wide variant="sage" onClick={onPlay} icon={<MapFold size={32} aria-hidden />} label={t('menu.play')} />
-              <NavButton big={big} variant="petal" onClick={onDecorate} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} badge={badgeOf(toPlace, 'room.badge.place')} />
-              <NavButton big={big} variant="coral" onClick={onWorkshop} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} badge={badgeOf(toMake, 'room.badge.make')} />
-              <NavButton big={big} variant="sky" onClick={onInventory} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
+              <NavButton big={big} variant="petal" onClick={go('decorate', onDecorate)} busy={busy('decorate')} icon={<Sofa size={32} aria-hidden />} label={t('menu.decorate')} badge={badgeOf(toPlace, 'room.badge.place')} />
+              <NavButton big={big} variant="coral" onClick={go('workshop', onWorkshop)} busy={busy('workshop')} icon={<Hammer size={32} aria-hidden />} label={t('menu.workshop')} badge={badgeOf(toMake, 'room.badge.make')} />
+              <NavButton big={big} variant="sky" onClick={go('inventory', onInventory)} busy={busy('inventory')} icon={<Backpack size={32} aria-hidden />} label={t('menu.inventory')} />
               <NavButton
                 big={big}
                 variant="lavender"
-                onClick={onStickers}
+                onClick={go('stickers', onStickers)}
+                busy={busy('stickers')}
                 icon={<BookHeart size={32} aria-hidden />}
                 label={t('menu.stickers')}
                 badge={bookBadge}
@@ -353,13 +375,14 @@ const BIG_NAV_EN = '[@media(max-width:480px)]:!text-base [@media(max-width:480px
 // wide: 한 줄을 다 쓰는 단추 (놀이하기). 그림과 글자를 나란히, 글자를 조금 크게
 // 아주 큰 글씨(big)에서는 글자가 단추 폭을 거의 다 써서 수를 위로 조금 올려 글자와 겹치지 않게 한다.
 // 단추 안쪽 귀퉁이에 둔다 (밖으로 삐져나오면 좁은 화면에서 단추 글자가 잘린 것처럼 넘친다)
-function NavButton({ variant, onClick, icon, label, badge, wide = false, big = false }: { wide?: boolean; big?: boolean; variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
+function NavButton({ variant, onClick, busy, icon, label, badge, wide = false, big = false }: { wide?: boolean; big?: boolean; busy?: boolean; variant: Variant; onClick: () => void; icon: ReactNode; label: string; badge?: { n: string; label: string } }) {
   const { locale } = useI18n();
   return (
     <BigButton
       variant={variant}
       className={wide ? WIDE_NAV : big ? `${BIG_NAV} ${locale === 'en' ? BIG_NAV_EN : ''}` : SQUARE_NAV}
       onClick={onClick}
+      aria-busy={busy}
       aria-label={badge ? `${label}, ${badge.label}` : undefined}
     >
       {icon}
@@ -401,7 +424,7 @@ const EXTRA_SPEAK = 'bg-cream/90 [@media(max-height:739px)]:hidden';
 
 // 오늘의 놀이 아래 작은 단추 (오늘의 문제·골고루 바구니): 그림 + 이름 한 줄. 자세한 상태는 소리·읽기 이름으로.
 // 색은 들어가면 보이는 길 표시 방울과 같다 (오늘의 문제 해님색, 바구니 꽃잎색: src/app/trail.tsx)
-function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: () => void; label: string; tone: string; icon: ReactNode; badge?: string; 'aria-label': string; 'data-daily'?: string; 'data-basket-open'?: string; 'data-practice-open'?: string; 'data-room-bonus'?: string }) {
+function SmallButton({ onClick, label, icon, badge, tone, ...rest }: { onClick: () => void; label: string; tone: string; icon: ReactNode; badge?: string; 'aria-label': string; 'aria-busy'?: boolean; 'data-daily'?: string; 'data-basket-open'?: string; 'data-practice-open'?: string; 'data-room-bonus'?: string }) {
   return (
     <button
       type="button"
