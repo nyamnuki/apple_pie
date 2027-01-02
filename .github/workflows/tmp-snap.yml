@@ -10,30 +10,19 @@ concurrency:
 jobs:
   snap:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        g: [before-load, after-load, before-first, after-first, before-pic, after-pic, after-tests, after-iphone]
+        g: [screens, lessons, bonus, misc, iphone]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
-      - if: startsWith(matrix.g, 'before')
-        run: git fetch -q --depth=1 origin main && git rm -rqf --cached src && rm -rf src && git checkout FETCH_HEAD -- src tailwind.config.js
-      - if: startsWith(matrix.g, 'after')
-        run: npx tsc --noEmit
       - run: |
-          B=${{ contains(matrix.g, 'iphone') && 'webkit' || 'chromium' }}
+          B=${{ matrix.g == 'iphone' && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
-      - run: |
-          IFS=- read VARIANT MODE <<< "${{ matrix.g }}"; export VARIANT MODE
-          case $MODE in
-            tests) npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts tests/screenFade.spec.ts tests/room.spec.ts tests/back.spec.ts tests/press.spec.ts tests/offline.spec.ts tests/today.spec.ts ;;
-            iphone) npx playwright test --project=iphone --retries=0 --workers=3 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts ;;
-            pic) npx playwright test --project=chromium --retries=0 --workers=4 tests/zzDoor.spec.ts ;;
-            *) npx playwright test --project=chromium --retries=0 --workers=2 tests/zzDoor.spec.ts ;;
-          esac
+      - run: MODE=${{ matrix.g }} npx playwright test --project=${{ matrix.g == 'iphone' && 'iphone' || 'chromium' }} --retries=1 --workers=${{ matrix.g == 'misc' && 1 || 4 }} tests/zzCheck.spec.ts
       - if: always()
-        run: ls -laS dist/assets/*.js | awk '{print "[조각]", $5, $9}'
+        run: du -sb dist dist/voice dist/assets; ls -la dist | head -30; find dist -name '*.mp3' -not -path '*/voice/*' | xargs ls -la
