@@ -22,7 +22,9 @@ export function watchTaps(doc: Document = document) {
       const look = () => {
         if (my !== turn) return;
         const button = doc.elementFromPoint(x, y)?.closest(BUTTONS);
-        if (button && !before.has(button)) {
+        // 이미 손가락이 내려간 단추는 쉬게 하지 않는다: 누르는 사이에 쉬면 눌린 모습만 보이고 아무 일도 없다
+        // (목록을 밀어 그 자리로 온 놀이 카드에서 130번에 두 번, 2027-01-02)
+        if (button && !before.has(button) && !button.matches(':active, [data-pressed]')) {
           before.add(button);
           button.setAttribute(REST_ATTR, '');
           setTimeout(() => button.removeAttribute(REST_ATTR), REST_MS);

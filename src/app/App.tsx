@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import type { Screen } from './screens';
+import { loadQuietly, part, type Part } from './part';
+import type { BonusScreen, Screen } from './screens';
 import TitleScreen from './screens/TitleScreen';
 import RoomScreen from '../features/room/RoomScreen';
 import MathMenuScreen from '../features/math/MathMenuScreen';
@@ -9,6 +10,7 @@ import PlayTimeTracker from '../features/settings/PlayTimeTracker';
 import WorldScreen, { type WorldStart } from '../features/world/WorldScreen';
 import { prewarmWorld } from '../features/world/WorldArt';
 import type { FestivalStart } from '../features/village/FestivalScreen';
+import { bonusesIn } from '../features/bonus/bonus';
 import { getLesson, lessonKey } from '../data/math/lessons';
 import { getRegion } from '../data/regions/regions';
 import type { TranslationKey } from '../i18n/types';
@@ -39,49 +41,61 @@ const CheckScreen = lazy(() => import('../features/check/CheckScreen'));
 const SnackShopScreen = lazy(() => import('../features/snack/SnackShopScreen'));
 const BasketScreen = lazy(() => import('../features/basket/BasketScreen'));
 const PracticeScreen = lazy(() => import('../features/practice/PracticeScreen'));
-const QuickLookScreen = lazy(() => import('../features/quick/QuickLookScreen'));
-const TenPairsScreen = lazy(() => import('../features/tenPairs/TenPairsScreen'));
-const StarLineScreen = lazy(() => import('../features/starLine/StarLineScreen'));
-const BalanceScreen = lazy(() => import('../features/balance/BalanceScreen'));
-const NumberBoardScreen = lazy(() => import('../features/numberBoard/NumberBoardScreen'));
-const EvenPondsScreen = lazy(() => import('../features/evenPonds/EvenPondsScreen'));
-const FillBasketsScreen = lazy(() => import('../features/fillBaskets/FillBasketsScreen'));
-const TraceScreen = lazy(() => import('../features/trace/TraceScreen'));
-const DotsScreen = lazy(() => import('../features/dots/DotsScreen'));
-const CoverScreen = lazy(() => import('../features/cover/CoverScreen'));
-const CoinsScreen = lazy(() => import('../features/coins/CoinsScreen'));
-const FrogScreen = lazy(() => import('../features/frog/FrogScreen'));
-const SetClockScreen = lazy(() => import('../features/setClock/SetClockScreen'));
-const GraphScreen = lazy(() => import('../features/graph/GraphScreen'));
-const SizesScreen = lazy(() => import('../features/sizes/SizesScreen'));
-const CubesScreen = lazy(() => import('../features/cubes/CubesScreen'));
-const SolidsScreen = lazy(() => import('../features/solids/SolidsScreen'));
-const DuckWalkScreen = lazy(() => import('../features/duckWalk/DuckWalkScreen'));
-const HearNumberScreen = lazy(() => import('../features/hearNumber/HearNumberScreen'));
-const CardsScreen = lazy(() => import('../features/cards/CardsScreen'));
-const TrainScreen = lazy(() => import('../features/train/TrainScreen'));
-const RulerScreen = lazy(() => import('../features/ruler/RulerScreen'));
-const PieScreen = lazy(() => import('../features/pie/PieScreen'));
-const PieceScreen = lazy(() => import('../features/piece/PieceScreen'));
-const TableScreen = lazy(() => import('../features/table/TableScreen'));
-const ButterflyScreen = lazy(() => import('../features/butterfly/ButterflyScreen'));
-const StoryScreen = lazy(() => import('../features/story/StoryScreen'));
-const BlocksScreen = lazy(() => import('../features/blocks/BlocksScreen'));
+// 마을의 덤 놀이: 마을에 들어가면 그 마을 것을 미리 받아 둔다 (아래 prepareVillage)
+const BONUS: Record<BonusScreen, Part<{ onBack: () => void }>> = {
+  quick: part(() => import('../features/quick/QuickLookScreen')),
+  tenPairs: part(() => import('../features/tenPairs/TenPairsScreen')),
+  starLine: part(() => import('../features/starLine/StarLineScreen')),
+  balance: part(() => import('../features/balance/BalanceScreen')),
+  numberBoard: part(() => import('../features/numberBoard/NumberBoardScreen')),
+  evenPonds: part(() => import('../features/evenPonds/EvenPondsScreen')),
+  fillBaskets: part(() => import('../features/fillBaskets/FillBasketsScreen')),
+  trace: part(() => import('../features/trace/TraceScreen')),
+  dots: part(() => import('../features/dots/DotsScreen')),
+  cover: part(() => import('../features/cover/CoverScreen')),
+  coins: part(() => import('../features/coins/CoinsScreen')),
+  frog: part(() => import('../features/frog/FrogScreen')),
+  setClock: part(() => import('../features/setClock/SetClockScreen')),
+  graph: part(() => import('../features/graph/GraphScreen')),
+  sizes: part(() => import('../features/sizes/SizesScreen')),
+  cubes: part(() => import('../features/cubes/CubesScreen')),
+  solids: part(() => import('../features/solids/SolidsScreen')),
+  duckWalk: part(() => import('../features/duckWalk/DuckWalkScreen')),
+  hearNumber: part(() => import('../features/hearNumber/HearNumberScreen')),
+  cards: part(() => import('../features/cards/CardsScreen')),
+  train: part(() => import('../features/train/TrainScreen')),
+  ruler: part(() => import('../features/ruler/RulerScreen')),
+  pie: part(() => import('../features/pie/PieScreen')),
+  piece: part(() => import('../features/piece/PieceScreen')),
+  table: part(() => import('../features/table/TableScreen')),
+  butterfly: part(() => import('../features/butterfly/ButterflyScreen')),
+  story: part(() => import('../features/story/StoryScreen')),
+  blocks: part(() => import('../features/blocks/BlocksScreen')),
+};
 // 놀이 화면들: 첫 화면에는 필요 없어 따로 불러오고, 첫 화면이 뜬 뒤 한가할 때 미리 받아 둔다
 // (아이가 놀이를 누를 때 빈 화면이 보이지 않게. 같은 import 는 한 번만 받는다)
 const loadLesson = () => import('../features/math/LessonScreen');
 const loadDaily = () => import('../features/daily/DailyScreen');
 const loadFestival = () => import('../features/village/FestivalScreen');
 const loadWrapUp = () => import('../features/wrapUp/WrapUpScreen');
-const LessonScreen = lazy(loadLesson);
+const LessonScreen = part(loadLesson);
 const DailyScreen = lazy(loadDaily);
 const FestivalScreen = lazy(loadFestival);
 const WrapUpScreen = lazy(loadWrapUp);
 function preloadPlayScreens() {
-  const go = () => [loadLesson, loadDaily, loadFestival, loadWrapUp].forEach((load) => load().catch(() => {}));
+  const go = () => [LessonScreen.load, loadDaily, loadFestival, loadWrapUp].forEach((load) => load().catch(() => {}));
   if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(go, { timeout: 2000 });
   else setTimeout(go, 800);
 }
+
+// 마을에 들어가면 그 마을 목록의 놀이를 조용히 받아 둔다: 새 버전이 올라간 뒤 처음 열었을 때는 아직 휴대폰에 없어서,
+// 놀이를 누른 뒤에야 인터넷에서 받느라 빈 화면을 보며 기다렸다 (2027-01-02)
+const prepareVillage = (region: RegionId) => [LessonScreen, ...bonusesIn(region).map((b) => BONUS[b.screen])].forEach((p) => p.ready() || loadQuietly(p.load));
+// 누른 놀이가 아직 덜 받아졌으면 다 받을 때까지의 약속, 다 받아 두었으면 null
+const waitFor = (game: BonusScreen | 'lesson') => {
+  const p = game === 'lesson' ? LessonScreen : BONUS[game];
+  return p.ready() ? null : p.load();
+};
 
 // 화면 전환. 설정에서 '뒤로'를 누르면 설정을 열기 전 화면으로 돌아간다.
 export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
@@ -472,6 +486,8 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
         return (
           <MathMenuScreen
             regionId={regionId}
+            prepare={prepareVillage}
+            waitFor={waitFor}
             startHere={basketDay ? null : (today?.lessonId ?? null)}
             onPick={(id) => {
               setLessonId(id);
@@ -564,61 +580,36 @@ export default function App({ loadStatus }: { loadStatus: LoadStatus }) {
       case 'basket':
         return <BasketScreen onComplete={() => setFinished(true)} onBack={() => leaveLesson(() => setScreen(basketFrom))} />;
       case 'quick':
-        return <QuickLookScreen onBack={leaveBonus} />;
       case 'tenPairs':
-        return <TenPairsScreen onBack={leaveBonus} />;
       case 'starLine':
-        return <StarLineScreen onBack={leaveBonus} />;
       case 'balance':
-        return <BalanceScreen onBack={leaveBonus} />;
       case 'numberBoard':
-        return <NumberBoardScreen onBack={leaveBonus} />;
       case 'evenPonds':
-        return <EvenPondsScreen onBack={leaveBonus} />;
       case 'fillBaskets':
-        return <FillBasketsScreen onBack={leaveBonus} />;
       case 'trace':
-        return <TraceScreen onBack={leaveBonus} />;
       case 'dots':
-        return <DotsScreen onBack={leaveBonus} />;
       case 'cover':
-        return <CoverScreen onBack={leaveBonus} />;
       case 'coins':
-        return <CoinsScreen onBack={leaveBonus} />;
       case 'frog':
-        return <FrogScreen onBack={leaveBonus} />;
       case 'setClock':
-        return <SetClockScreen onBack={leaveBonus} />;
       case 'graph':
-        return <GraphScreen onBack={leaveBonus} />;
       case 'sizes':
-        return <SizesScreen onBack={leaveBonus} />;
       case 'cubes':
-        return <CubesScreen onBack={leaveBonus} />;
       case 'solids':
-        return <SolidsScreen onBack={leaveBonus} />;
       case 'duckWalk':
-        return <DuckWalkScreen onBack={leaveBonus} />;
       case 'hearNumber':
-        return <HearNumberScreen onBack={leaveBonus} />;
       case 'cards':
-        return <CardsScreen onBack={leaveBonus} />;
       case 'train':
-        return <TrainScreen onBack={leaveBonus} />;
       case 'ruler':
-        return <RulerScreen onBack={leaveBonus} />;
       case 'pie':
-        return <PieScreen onBack={leaveBonus} />;
       case 'piece':
-        return <PieceScreen onBack={leaveBonus} />;
       case 'table':
-        return <TableScreen onBack={leaveBonus} />;
       case 'butterfly':
-        return <ButterflyScreen onBack={leaveBonus} />;
       case 'story':
-        return <StoryScreen onBack={leaveBonus} />;
-      case 'blocks':
-        return <BlocksScreen onBack={leaveBonus} />;
+      case 'blocks': {
+        const Bonus = BONUS[screen];
+        return <Bonus onBack={leaveBonus} />;
+      }
       case 'stickers':
         return <StickerBookScreen onBack={() => setScreen('room')} />;
       case 'inventory':
