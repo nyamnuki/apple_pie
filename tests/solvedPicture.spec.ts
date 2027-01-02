@@ -27,7 +27,8 @@ async function manipulate(page: Page) {
   await next(page).click();
   const items = page.locator('[data-play-board] button:not([disabled])');
   for (let i = 0; i < 60 && !(await next(page).isEnabled()); i++) {
-    if (await items.count()) await items.first().click({ timeout: 3000 }).catch(() => {});
+    const n = await items.count();
+    if (n) await items.nth(i % n).click({ timeout: 3000 }).catch(() => {});
     else await page.waitForTimeout(150);
   }
   await expect(next(page)).toBeEnabled();
