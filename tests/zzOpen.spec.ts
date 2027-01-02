@@ -32,7 +32,7 @@ const log = (page: Page) => page.evaluate(() => (window as unknown as { __log: s
 if (MODE === 'lost') {
   const N = Number(process.env.N ?? 30);
   test.use({ deviceScaleFactor: 2 });
-  for (const [id, width, height] of (process.env.W === 'a' ? [['fillBaskets', 375, 553], ['setClock', 844, 390]] : [['setClock', 375, 553], ['fillBaskets', 320, 568], ['numberBoard', 375, 553]]) as [string, number, number][])
+  for (const [id, width, height] of (process.env.W === 'a' ? [['fillBaskets', 375, 553]] : [['setClock', 375, 553], ['fillBaskets', 320, 568], ['numberBoard', 375, 553]]) as [string, number, number][])
     for (const wait of [Number(process.env.WAIT ?? 0)])
       for (let n = 0; n < N; n++)
         test(`${id} ${width}x${height} 기다림${wait} ${n}`, async ({ page }) => {

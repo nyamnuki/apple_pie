@@ -25,10 +25,12 @@ export function part<P extends object>(from: Load<P>): Part<P> {
   return Object.assign(Screen, { ready: () => got !== null, load: () => load().then(Boolean) });
 }
 
-// 곧 누를 것 같은 화면을 조용히 미리 받는다. 못 받아도 아무 일도 없다: 정말 누르면 그때 다시 받는다
+// 곧 누를 것 같은 화면을 조용히 미리 받는다. 못 받아도 아무 일도 없다.
+// 한 번 못 받은 조각은 브라우저가 다시 받지 않아서, 그 놀이를 누르면 앱을 한 번 다시 연다 (staleChunk.ts). 그래서 인터넷이 끊긴 것을 알면 미리 받지 않는다
 let quiet = 0;
 export const loadingQuietly = () => quiet > 0;
 export function loadQuietly(load: () => Promise<unknown>) {
+  if (navigator.onLine === false) return;
   quiet++;
   load()
     .catch(() => {})

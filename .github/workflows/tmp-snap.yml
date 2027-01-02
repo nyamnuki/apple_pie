@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: [before-lost-a-0, before-lost-b-0, before-lost-a-400, before-load-x-0, after-load-x-0, before-pic-x-0, after-pic-x-0, after-tests-x-0, after-iphone-x-0]
+        g: [after-lost-a-0, after-lost-a-00, after-lost-a-000, after-lost-a-0000, after-tests-x-0, after-iphone-x-0]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,10 +28,10 @@ jobs:
           B=${{ contains(matrix.g, 'iphone') && 'webkit' || 'chromium' }}
           timeout 240 npx playwright install --with-deps $B || (sudo pkill -9 -x apt-get || true; sleep 10; sudo dpkg --configure -a || true; sudo sed -i 's/azure.archive/archive/' /etc/apt/apt-mirrors.txt; timeout 600 npx playwright install --with-deps $B)
       - run: |
-          IFS=- read VARIANT MODE W WAIT <<< "${{ matrix.g }}"; export VARIANT MODE W WAIT N=130
+          IFS=- read VARIANT MODE W WAIT <<< "${{ matrix.g }}"; export VARIANT MODE W WAIT N=150
           case $MODE in
             tests) npm run test:unit; npx playwright test --project=chromium --retries=0 --workers=4 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts tests/screenFade.spec.ts tests/villageList.spec.ts tests/tapRest.spec.ts tests/offline.spec.ts tests/press.spec.ts ;;
-            iphone) npx playwright test --project=iphone --retries=0 --workers=3 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts tests/screenFade.spec.ts ;;
+            iphone) npx playwright test --project=iphone --retries=0 --workers=3 tests/openAtOnce.spec.ts tests/staleChunk.spec.ts tests/screenFade.spec.ts tests/tapRest.spec.ts ;;
             load) npx playwright test --project=chromium --retries=0 --workers=2 tests/zzOpen.spec.ts ;;
             *) npx playwright test --project=chromium --retries=0 --workers=4 tests/zzOpen.spec.ts ;;
           esac

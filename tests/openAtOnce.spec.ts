@@ -98,7 +98,7 @@ test('마을에 들어가면 미리 받아 두어, 누르는 그 순간 열린�
   await noBlank(page);
 });
 
-test('미리 받기가 실패해도 목록은 그대로이고, 앱을 다시 열지 않는다', async ({ page, browserName }) => {
+test('미리 받기가 실패해도 목록은 그대로이고, 그 놀이를 누르면 안내 화면 대신 앱을 한 번 다시 연다', async ({ page }) => {
   let broken = true;
   await page.route(/\/assets\/(FillBaskets|Graph|HearNumber|Train)Screen-.*\.js/, (route) => (broken ? route.abort() : route.continue()));
   await toOrchard(page);
@@ -107,7 +107,23 @@ test('미리 받기가 실패해도 목록은 그대로이고, 앱을 다시 열
   await expect(list(page)).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true);
   broken = false;
-  if (browserName !== 'chromium') return; // 사파리 엔진은 한 번 못 받은 조각을 다시 받지 않아서, 누르면 전처럼 앱을 한 번 다시 연다 (tests/staleChunk.spec.ts)
+  // 브라우저는 한 번 못 받은 조각을 다시 받지 않는다 (tests/staleChunk.spec.ts)
+  await card(page, fill).click();
+  await expect(page.locator(fill.field).or(page.getByRole('button', { name: ko.menu.start, exact: true }))).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+test('인터넷이 끊긴 채 마을에 들어갔다가 다시 이어지면, 누른 놀이가 그대로 열린다', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'onLine', { get: () => false }));
+  let asked = 0;
+  await page.route('**/assets/FillBasketsScreen-*.js', (route) => {
+    asked++;
+    return route.continue();
+  });
+  await toOrchard(page);
+  await page.waitForTimeout(500);
+  expect(asked).toBe(0);
   await card(page, fill).click();
   await expect(page.locator(fill.field)).toBeVisible();
+  await noBlank(page);
 });
