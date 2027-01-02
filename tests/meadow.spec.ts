@@ -64,11 +64,11 @@ test('놀이: 짝이 될까, 하나 남을까? (한국어)', async ({ page, cont
   await expect(choices.getByRole('button')).toHaveText(['짝수', '홀수']);
   await choices.getByRole('button', { name: '홀수' }).click();
   await waitLastButtonEnabled(page);
-  await expect(guide(page)).toHaveText(/4쌍, 남은 것 1마리/);
+  await expect(guide(page)).toHaveText(/4쌍이 되고, 하나가 남으니까 홀수예요\./);
   await page.getByRole('button', { name: '다음' }).click();
   await page.getByRole('button', { name: '다음' }).click();
   await choices.getByRole('button', { name: '짝수' }).click();
-  await expect(guide(page)).toHaveText('맞아요! 7쌍, 남은 것 0송이예요.');
+  await expect(guide(page)).toHaveText('맞아요! 7쌍이 되고, 남는 것이 없으니까 짝수예요.');
   expect(await englishWords(page)).toBeNull();
 });
 

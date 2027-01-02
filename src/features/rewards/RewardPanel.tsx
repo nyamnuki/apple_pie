@@ -66,7 +66,7 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
     // 받은 것은 길면 그 안에서만 밀어 보고, 단추는 어느 화면에서나 아래에 늘 보인다 (긴 폰에서도: 예전에는 780px 넘는 폰에서 단추가 화면 밖으로 밀렸다).
     // 높이가 낮은 가로 화면과 태블릿: 왼쪽 받은 것, 오른쪽 단추. 첫 놀이에는 단추가 많아서 가로 화면에서 단추 쪽을 넓힌다.
     <div className={`flex min-h-0 flex-1 flex-col gap-3 text-center [@media(min-height:501px)_and_(max-height:700px)]:gap-2 [@media(max-height:500px)]:grid ${firstTown ? '[@media(max-height:500px)]:grid-cols-[5fr_6fr]' : '[@media(max-height:500px)]:grid-cols-2'} [@media(max-height:500px)]:grid-rows-[minmax(0,1fr)] [@media(min-width:800px)_and_(min-height:501px)]:grid [@media(min-width:800px)_and_(min-height:501px)]:grid-cols-[minmax(0,1fr)_20rem] [@media(min-width:800px)_and_(min-height:501px)]:grid-rows-[minmax(0,1fr)] [@media(min-width:800px)_and_(min-height:501px)]:gap-6`}>
-      <ScrollPart className={`items-center gap-3 ${firstTown ? 'first-scroll' : ''} [@media(min-width:800px)_and_(min-height:501px)]:before:mt-auto [@media(min-width:800px)_and_(min-height:501px)]:before:content-[''] [@media(min-width:800px)_and_(min-height:501px)]:after:mb-auto [@media(min-width:800px)_and_(min-height:501px)]:after:content-['']`}>
+      <ScrollPart className={`items-center gap-3 [@media(min-height:701px)_and_(max-height:830px)]:gap-2 ${firstTown ? 'first-scroll' : ''} [@media(min-width:800px)_and_(min-height:501px)]:before:mt-auto [@media(min-width:800px)_and_(min-height:501px)]:before:content-[''] [@media(min-width:800px)_and_(min-height:501px)]:after:mb-auto [@media(min-width:800px)_and_(min-height:501px)]:after:content-['']`}>
         <h2 className="sr-only">{t(cheer)}</h2>
         {/* 첫 놀이 뒤의 긴 말은 작은 폰에서 친구를 조금 작게 하고 글을 넓게 흘려 밀지 않아도 끝까지 보이게 (index.css .first-bubble) */}
         <div className={firstTown ? 'first-bubble' : ''}>
@@ -105,6 +105,17 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
               </div>
             )}
           </div>
+        </section>
+
+        {/* 오늘 배운 것: 칭찬과 친구 말보다 먼저. 아래에 두면 폰에서는 밀어야 보였다 (2027-01-02) */}
+        <section data-reward-learned="" className="reward-learned w-full max-w-md rounded-3xl bg-wheat/70 p-3">
+          <p className="text-lg font-semibold">{discovery}</p>
+          {equation && (
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-reward-equation>
+              <span className="text-base font-semibold text-bark/85">{t('math.equation')}</span>
+              <EquationLine eq={equation} />
+            </div>
+          )}
         </section>
 
         {/* 그 판에 한 일에 맞는 칭찬 한마디 (과정). 짧은 칭찬과 겹치지 않게 따로. */}
@@ -203,15 +214,6 @@ export default function RewardPanel({ rewards, bonus, discovery, equation, newRe
             <RegionIcon id={newRegion} size={36} inline /> {t('reward.newRegion', { region: tKey(getRegion(newRegion).nameKey) })}
           </p>
         )}
-        <section className="w-full max-w-md rounded-3xl bg-wheat/70 p-3">
-          <p className="text-lg font-semibold">{discovery}</p>
-          {equation && (
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-reward-equation>
-              <span className="text-base font-semibold text-bark/85">{t('math.equation')}</span>
-              <EquationLine eq={equation} />
-            </div>
-          )}
-        </section>
       </ScrollPart>
 
       <div className={`end-buttons ${firstTown ? 'first-buttons' : ''} grid w-full shrink-0 grid-cols-1 gap-2 [@media(max-height:500px)]:content-end [@media(min-width:800px)_and_(min-height:501px)]:content-center`}>

@@ -117,7 +117,7 @@ export function sceneVars(scene: MathScene, formatNumber: (n: number) => string,
     case 'hops':
       return { ...vars, start: formatNumber(scene.start), hop: formatNumber(Math.abs(scene.hop)) };
     case 'pairs':
-      return { ...vars, ...itemWords('item', scene.item, tr), total: formatNumber(scene.total), pairs: formatNumber(Math.floor(scene.total / 2)), left: formatNumber(scene.total % 2) };
+      return { ...vars, ...itemWords('item', scene.item, tr), total: formatNumber(scene.total), pairs: formatNumber(Math.floor(scene.total / 2)), left: formatNumber(scene.total % 2), evenOddWhy: tr(`math.evenOdd.${answer}Why`) };
     case 'clock':
       // hourWord: 소리로 읽는 말 ('세' 시 / 'three' o'clock)
       return { ...vars, hour: formatNumber(scene.hour), hourWord: tr(`hourWords.h${scene.hour}`) };

@@ -28,7 +28,7 @@ export default function ResourceChip({ id, amount, need, prefix = '', size = 'md
       role="img"
       aria-label={label}
       className={`inline-flex border-2 ${lacking ? 'border-dashed border-bark/40' : 'border-transparent'} ${
-        withName ? 'min-w-0 flex-col items-center gap-0.5 rounded-2xl px-2 py-1' : `items-center gap-1.5 rounded-full ${big ? 'px-3 py-1.5' : 'px-2 py-0.5'}`
+        withName ? 'min-w-min flex-col items-center gap-0.5 rounded-2xl px-2 py-1' : `items-center gap-1.5 rounded-full ${big ? 'px-3 py-1.5' : 'px-2 py-0.5'}`
       }`}
       style={{ background: `${def.placeholder.color}99` }}
     >
@@ -48,8 +48,8 @@ export default function ResourceChip({ id, amount, need, prefix = '', size = 'md
         {need !== undefined && <span> / {formatNumber(need)}</span>}
       </span>
       </span>
-      {/* 재료 이름 (그림만으로는 구분하기 어려운 곳에서만 보여 준다) */}
-      {withName && <span className="max-w-[7rem] text-center text-sm font-semibold leading-tight text-bark">{name}</span>}
+      {/* 재료 이름 (그림만으로는 구분하기 어려운 곳에서만 보여 준다). 낱말 가운데에서는 끊지 않는다 ('군도토/리') */}
+      {withName && <span className="max-w-[7rem] text-center [overflow-wrap:normal] text-sm font-semibold leading-tight text-bark">{name}</span>}
     </span>
   );
 }

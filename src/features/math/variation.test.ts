@@ -526,3 +526,38 @@ describe('천천히 단계 (도전 단계 -1: 자주 못 맞히는 아이에게 
     expect(clampBoost(Number.NaN)).toBe(0);
   });
 });
+
+describe('정답 단추의 자리가 한곳에 몰리지 않는다 (자체 점검 10번, 2027-01-02)', () => {
+  for (const id of ['clock1', 'clock2', 'ordinal1'] as const)
+    it(`${id}: 네 자리에 모두 나오고 절반을 넘는 자리가 없다`, () => {
+      const lesson = LESSONS.find((l) => l.id === id)!;
+      const at = [0, 0, 0, 0];
+      let n = 0;
+      for (const level of ['normal', 'hard'] as const)
+        for (let p = 1; p <= 150; p++) {
+          const v = lessonForPlay(lesson, p, level);
+          for (const part of ['predict', 'apply'] as const) {
+            const choices = part === 'predict' ? v.predictChoices : v.applyChoices;
+            expect(new Set(choices).size).toBe(4);
+            at[choices.indexOf(answerOf(v[part]))] += 1;
+            n += 1;
+          }
+        }
+      expect(Math.min(...at) / n, String(at)).toBeGreaterThan(0.1);
+      expect(Math.max(...at) / n, String(at)).toBeLessThan(0.45);
+    });
+});
+
+describe('보통의 도전 단계는 오를수록 작은 수가 빠진다 (자체 점검 27번, 2027-01-02)', () => {
+  it('20 안에 머물면서 가장 작은 문제가 커지고, 답은 세 가지 넘게 나온다', () => {
+    for (const id of ['counting1', 'addition1', 'subtraction1', 'difference1', 'tens1', 'numberLine1', 'double1', 'equalGroups1', 'array1', 'times1'] as const) {
+      const lesson = LESSONS.find((l) => l.id === id)!;
+      const plays = (boost: number) => Array.from({ length: 60 }, (_, p) => lessonForPlay(lesson, p + 1, 'normal', boost).apply);
+      const least = (boost: number) => Math.min(...plays(boost).map(sceneSize));
+      expect(least(1), id).toBeGreaterThanOrEqual(least(0));
+      expect(least(3), id).toBeGreaterThan(least(0));
+      expect(new Set(plays(3).map(answerOf)).size, id).toBeGreaterThanOrEqual(3);
+      for (const scene of plays(3)) expect(sizeOk(scene, 'normal'), id).toBe(true);
+    }
+  });
+});

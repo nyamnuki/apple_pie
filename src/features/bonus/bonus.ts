@@ -66,6 +66,9 @@ const MORE: Partial<Record<RegionId, { screen: BonusScreen; key: string }[]>> = 
 // 덤 놀이 화면 이름 모두
 export const SCREENS: ReadonlySet<string> = new Set([...Object.values(BONUS_OF), ...Object.values(MORE).flat()].map((b) => b.screen));
 
+// 덤 놀이가 있는 마을 (배경 음악). 덤 놀이가 아니면 null
+export const regionOfBonus = (screen: string): RegionId | null => ([...new Set([...Object.keys(BONUS_OF), ...Object.keys(MORE)])] as RegionId[]).find((r) => bonusesIn(r).some((b) => b.screen === screen)) ?? null;
+
 // 마을의 놀이 목록 아래에 보이는 덤 놀이 모두
 export const bonusesIn = (region: RegionId): { screen: BonusScreen; key: string }[] => [...(BONUS_OF[region] ? [BONUS_OF[region]] : []), ...(MORE[region] ?? [])];
 

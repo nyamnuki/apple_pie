@@ -52,7 +52,7 @@ export default function SubtractField({
 
   return (
     <div className={`flex flex-col items-center ${tight ? 'gap-2' : 'gap-4'}`}>
-      <div className={`flex max-w-full flex-wrap items-start justify-center rounded-3xl bg-wheat/70 ${tight ? 'gap-1.5 p-2' : 'gap-3 p-3'}`}>
+      <div className={`flex max-w-full flex-wrap items-start justify-center rounded-3xl bg-wheat/70 ${tight || scene.start > 24 ? 'gap-1.5 p-2' : 'gap-3 p-3'}`}>
         {range(boxes).map((b) => (
           <TenBox key={`b${b}`} item={scene.item} badge={finished && mode !== 'static' ? formatNumber((b + 1) * 10) : undefined} />
         ))}

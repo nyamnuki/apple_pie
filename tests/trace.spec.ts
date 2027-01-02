@@ -165,7 +165,7 @@ test('두 자리 수: 앞자리부터 두 숫자를 그리면 10막대와 낱개
     await expect(page.locator('[data-trace-one]')).toHaveCount(n % 10);
     await traceDigit(page, n);
     await expect(board(page)).toHaveAttribute('data-trace-state', 'done');
-    await expect(page.getByText(`Yes! ${n}! One long bar is 10.`)).toBeVisible();
+    await expect(page.getByText(`Yes! ${n}! One rod is 10.`)).toBeVisible();
     await page.getByRole('button', { name: i === 5 ? 'Finish' : 'Next', exact: true }).click();
   }
   await expect(page.locator('[data-trace-summary] li')).toHaveCount(5);

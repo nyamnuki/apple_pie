@@ -340,6 +340,22 @@ function fromBack(scene: Extract<MathScene, { kind: 'ordinal' }>, rng: Rng): Mat
   return { ...scene, position: pick(rng, spots), from: 'back' };
 }
 
+// 보통의 도전 단계에서 낼 가장 작은 크기: 나올 수 있는 크기 가운데 아래쪽 1/4, 1/2, 3/4 을 뺀다.
+// 크기가 적어도 다섯 가지는 남게 한다: 두세 가지만 나오면 세지 않고 번갈아 고를 수 있고, 같은 문제가 금방 다시 나온다
+const floors = new Map<string, number>();
+function boostFloor(scene: MathScene, boost: number): number {
+  const t = Math.min(boost, MAX_BOOST);
+  const alike = scene.kind === 'groups' ? `${scene.size}:${scene.ones > 0}` : scene.kind === 'hops' ? `${scene.hop > 0}` : scene.kind === 'compare' ? `${scene.a === scene.b}` : '';
+  const key = `${scene.kind}:${alike}:${t}`;
+  const known = floors.get(key);
+  if (known !== undefined) return known;
+  const rng = makeRng(2027);
+  const sizes = [...new Set(Array.from({ length: 400 }, () => sceneSize(varyScene(scene, rng, 'normal'))))].sort((a, b) => a - b);
+  const floor = sizes[Math.max(0, Math.min(Math.floor((sizes.length * t) / (MAX_BOOST + 1)), sizes.length - 5))];
+  floors.set(key, floor);
+  return floor;
+}
+
 // 장면 하나를 같은 종류·같은 가르치는 점으로 새로 만든다 (단계에 따라 수의 크기만 달라진다)
 export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', boost = 0): MathScene {
   if (scene.kind === 'pattern') return varyPattern(scene, rng, level, boost); // 수 크기가 아니라 짜임새로 어려워진다
@@ -356,13 +372,11 @@ export function varyScene(scene: MathScene, rng: Rng, level: Level = 'normal', b
       const big = boostedHard(scene, rng, Math.min(boost, MAX_BOOST));
       if (big) return big;
     } else {
-      // 보통: 후보를 (도전 단계 + 1)개 만들어 가장 큰 것을 고른다 (보통의 범위 안에서 위쪽으로 치우친다)
-      let best = varyScene(scene, rng, level);
-      for (let i = 0; i < Math.min(boost, MAX_BOOST); i++) {
-        const next = varyScene(scene, rng, level);
-        if (sceneSize(next) > sceneSize(best)) best = next;
-      }
-      return best;
+      // 보통: 20 안에서, 단계가 오를 때마다 작은 수부터 빼고 낸다 (전에는 큰 쪽으로 조금 치우치기만 해서 단계가 올라도 첫 단계의 작은 수가 그대로 나왔다)
+      const floor = boostFloor(scene, boost);
+      let next = varyScene(scene, rng, level);
+      for (let i = 0; i < 40 && sceneSize(next) < floor; i++) next = varyScene(scene, rng, level);
+      return next;
     }
   }
   switch (scene.kind) {
@@ -521,28 +535,35 @@ export function numberChoices(scene: MathScene, rng: Rng): number[] {
   const pool = [...new Set([...shuffle(rng, likely), ...shuffle(rng, near)])].filter((n) => n > 0 && n !== answer);
   const above = pool.filter((n) => n > answer);
   const below = pool.filter((n) => n < answer);
-  const wantAbove = Math.max(3 - below.length, Math.min(above.length, pick(rng, [0, 1, 1, 2, 2, 3])));
+  const wantAbove = Math.max(3 - below.length, Math.min(above.length, int(rng, 0, 3))); // 정답이 네 자리에 고르게 놓이게
   return [answer, ...above.slice(0, wantAbove), ...below.slice(0, 3 - wantAbove)].sort((x, y) => x - y);
 }
 
-// 시계 선택지: 정답 + 한 시간 차이 + (30분이면 정각, 정각이면 30분) + 짧은바늘·긴바늘을 바꿔 읽은 실수
+// 시계 선택지: 정답 + 한 시간 차이 + (30분이면 정각, 정각이면 30분) + 짧은바늘·긴바늘을 바꿔 읽은 실수 + 바로 옆 30분·정각
 export function clockChoices(scene: Extract<MathScene, { kind: 'clock' }>, rng: Rng): MathAnswer[] {
   const t = (h: number, half: boolean) => `${((h + 11) % 12) + 1}:${half ? '30' : '00'}` as MathAnswer;
   const right = t(scene.hour, scene.half);
   // 옆 시각은 바로 옆이거나 하나 건너: 늘 앞뒤로 한 시간씩이면 가운데 것만 골라도 맞는다
   const near = shuffle(rng, [1, 2, -1, -2]).slice(0, 2);
-  const pool = [...near.map((d) => t(scene.hour + d, scene.half)), t(scene.hour, !scene.half), scene.half ? t(6, false) : t(12, false)];
-  const wrong = [...new Set(shuffle(rng, pool))].filter((x) => x !== right).slice(0, 3);
-  return [right, ...wrong].sort((a, b) => parseFloat(String(a).replace(':', '.')) - parseFloat(String(b).replace(':', '.')));
+  const pool = [...near.map((d) => t(scene.hour + d, scene.half)), t(scene.hour, !scene.half), scene.half ? t(6, false) : t(12, false), scene.half ? t(scene.hour + 1, false) : t(scene.hour - 1, true)];
+  // 나머지 옆 시각은 자리가 모자랄 때만
+  const wrong = [...new Set([...shuffle(rng, pool), ...shuffle(rng, [1, 2, -1, -2].map((d) => t(scene.hour + d, scene.half)))])].filter((x) => x !== right);
+  // 이른 시각부터 늘어놓되, 정답이 네 자리에 고르게 놓이게 앞뒤 시각의 수를 판마다 바꾼다 (마지막 자리에는 한 번도 없었다: 2027-01-02)
+  const at = (x: MathAnswer) => parseFloat(String(x).replace(':', '.'));
+  const later = wrong.filter((x) => at(x) > at(right));
+  const earlier = wrong.filter((x) => at(x) < at(right));
+  const wantLater = Math.max(3 - earlier.length, Math.min(later.length, int(rng, 0, 3)));
+  return [right, ...later.slice(0, wantLater), ...earlier.slice(0, 3 - wantLater)].sort((a, b) => at(a) - at(b));
 }
 
-// 몇 번째 선택지: 정답 + 바로 앞·뒤 (하나 덜·더 센 실수) + 뒤에서 센 것. 줄에 선 순서대로
-export function ordinalChoices(scene: Extract<MathScene, { kind: 'ordinal' }>): MathAnswer[] {
+// 몇 번째 선택지: 정답 + 바로 앞·뒤 (하나 덜·더 센 실수) + 뒤에서 센 것.
+// 줄에 선 순서가 아니라 섞어서: 순서대로 두면 줄을 세지 않고 셋째 단추만 골라도 절반은 맞았다 (2027-01-02)
+export function ordinalChoices(scene: Extract<MathScene, { kind: 'ordinal' }>, rng: Rng): MathAnswer[] {
   const n = scene.items.length;
   const p = scene.from === 'back' ? n - scene.position : scene.position - 1;
   const picks = new Set([p, p - 1, p + 1, n - 1 - p].filter((i) => i >= 0 && i < n));
   for (let i = 0; picks.size < Math.min(4, n); i++) picks.add(i);
-  return [...picks].sort((a, b) => a - b).map((i) => scene.items[i]);
+  return shuffle(rng, [...picks]).map((i) => scene.items[i]);
 }
 
 // 규칙 문제 선택지: 묶음에 나온 물건 모두 + 묶음 밖의 '함정' 물건 (원래 선택지 수만큼)
@@ -556,7 +577,7 @@ function choicesFor(scene: MathScene, original: MathAnswer[], rng: Rng, pool?: M
   if (scene.kind === 'pattern') return pool ? patternChoices(scene, original.length, pool, rng) : original;
   if (scene.kind === 'compare' || scene.kind === 'pairs') return original; // 'a/b/같다', '짝수/홀수'는 그대로
   if (scene.kind === 'clock') return clockChoices(scene, rng);
-  if (scene.kind === 'ordinal') return ordinalChoices(scene);
+  if (scene.kind === 'ordinal') return ordinalChoices(scene, rng);
   return numberChoices(scene, rng);
 }
 

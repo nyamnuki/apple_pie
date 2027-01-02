@@ -29,15 +29,18 @@ describe('숫자판 빈칸', () => {
           expect(wrong).toEqual([]);
           const n = r.cells[r.target];
           expect(r.shown[r.target]).toBe(false);
-          expect(r.shown.filter(Boolean)).toHaveLength(sparse ? 5 : COLS * ROWS - 1);
+          // 보기에 나온 수는 판에 보이지 않는다: 보이는 수를 빼는 것만으로는 답을 알 수 없다
+          expect(r.choices.filter((c) => r.shown[r.cells.indexOf(c)])).toEqual([]);
+          if (sparse) expect(r.shown.filter(Boolean)).toHaveLength(5);
+          else expect(r.shown.filter(Boolean).length).toBeGreaterThanOrEqual(COLS * ROWS - 4);
           const near = neighbours(r.target);
           expect(near.side.some((i) => r.shown[i])).toBe(true);
           expect(near.vertical.some((i) => r.shown[i])).toBe(true);
           expect(r.choices).toContain(n);
           expect(new Set(r.choices).size).toBe(4);
           for (const c of r.choices) expect(c >= 1 && c <= max).toBe(true);
-          expect(r.choices.some((c) => Math.abs(c - n) === 1)).toBe(true);
-          expect(r.choices.some((c) => Math.abs(c - n) === 10)).toBe(true);
+          expect(r.choices.some((c) => c !== n && Math.abs(c - n) <= 2)).toBe(true); // 하나를 잘못 센 수
+          expect(r.choices.some((c) => Math.abs(c - n) >= 9)).toBe(true); // 줄을 잘못 읽은 수
         }
       }
   });

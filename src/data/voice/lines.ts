@@ -6,7 +6,7 @@ import { STICKERS } from '../stickers/stickers';
 import { PETS } from '../../features/pets/pets';
 import { sceneVars } from '../../features/math/answers';
 import { lessonForPlay, MAX_BOOST, MIN_BOOST } from '../../features/math/variation';
-import { spokenPart } from '../../features/math/speech';
+import { spokenLines } from '../../features/math/speech';
 import { withoutPrefix } from '../../features/math/equation';
 import { countWord } from '../../services/speech/speech';
 import { lineKey } from '../../services/speech/clips';
@@ -43,10 +43,10 @@ export function voiceLines(locale: Locale): string[] {
       for (let boost = MIN_BOOST; boost <= MAX_BOOST; boost++)
         for (let p = 0; p < PLAYS; p++) {
           const v = lessonForPlay(lesson, p, level, boost);
-          for (const part of ['predict', 'verify'] as LessonTextPart[]) add(spokenPart(lesson.id, part, vars(v.predict), t));
-          for (const part of ['apply', 'hint1', 'hint2', 'hint3', 'correct'] as LessonTextPart[]) add(spokenPart(lesson.id, part, vars(v.apply), t));
+          for (const part of ['predict', 'verify'] as LessonTextPart[]) spokenLines(lesson.id, part, vars(v.predict), t).forEach(add);
+          for (const part of ['apply', 'hint1', 'hint2', 'hint3', 'correct'] as LessonTextPart[]) spokenLines(lesson.id, part, vars(v.apply), t).forEach(add);
           // 같이 찾았을 때: '같이 찾았어요!' 다음에 정답 문장에서 '맞아요!'를 뺀 나머지
-          add(withoutPrefix(spokenPart(lesson.id, 'correct', vars(v.apply), t), t('math.rightPrefix')));
+          add(withoutPrefix(spokenLines(lesson.id, 'correct', vars(v.apply), t)[0], t('math.rightPrefix')));
         }
   }
 
